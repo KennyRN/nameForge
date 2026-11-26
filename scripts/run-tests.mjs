@@ -23,7 +23,7 @@ try {
     logLevel: "warning",
   });
   const files = readdirSync(outdir).map((file) => join(outdir, file));
-  const { status } = spawnSync(process.execPath, ["--test", ...files], { stdio: "inherit" });
+  const { status } = spawnSync(process.execPath, ["--test", ...(process.env.REPORTER ? [`--test-reporter=${process.env.REPORTER}`] : []), ...files], { stdio: "inherit" });
   process.exitCode = status ?? 1;
 } finally {
   rmSync(outdir, { recursive: true, force: true });
