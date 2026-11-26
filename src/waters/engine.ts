@@ -4,7 +4,7 @@
 // and reuses its places, peoples, kingdoms and capitals, the group engine's weighted draws and tone
 // factor, the river and vessel engines, the star draw and the space safeguards. No Obsidian imports.
 
-import { SIX_D_TOWNS } from "../sixD";
+import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { ENGINE_ALIAS, engineCulture, readCelticView, readsBritishRegionWords, regionsOfCulture, type LensEra } from "../lens";
 import { hasEnglishRank, MODULE_BIOME, OWN_FILL_CULTURES } from "../tier6a";
 import { isRealTownName } from "../realPlaces";
@@ -345,7 +345,12 @@ function godName(ctx: Ctx): string | undefined {
   if (world.length > 0) return pickOne(world, ctx.rng);
   const hooks = deityHooks();
   if (!hooks || !hooks.cultureOffered(ctx.culture.key)) return undefined;
-  return hooks.deityTitle({ culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, tone: ctx.tone, rng: ctx.rng, vocab: ctx.vocab });
+  // Brief 6d fixes §3: a collective title ("They Who Walk Beneath") never owns a place.
+  const first = hooks.deityTitle({ culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, tone: ctx.tone, rng: ctx.rng, vocab: ctx.vocab });
+  if (!first || !collectiveTitle(first)) return first;
+  // A collective title is replaced by a person's name drawn from a stream seeded by the title, so that no draw of the batch's stream moves.
+  const people = personNames(ctx.culture.key);
+  return people.length > 0 ? people[hashText(first) % people.length] : undefined;
 }
 
 const godAvailable = (ctx: Ctx) => !ctx.culture.sensitive && !SIX_D_TOWNS.has(ctx.culture.key) && (godNames(ctx.culture.key).length > 0 || !!deityHooks()?.cultureOffered(ctx.culture.key));

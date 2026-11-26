@@ -4,6 +4,7 @@
 // places and culture animals, the biomes' terrain words and the tribal engine's peoples.
 // No Obsidian imports.
 
+import { grammarFix } from "../grammarFix";
 import { drawSeed, fillGenre, registerResolver } from "../fill";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -555,6 +556,9 @@ const SMALL = new Set(["of", "the", "and", "for", "in", "at", "by", "on", "to", 
 
 /** §10: capitals, a lower-case leading "the", no doubled "the". */
 export function realmCapitals(text: string): string {
+  return grammarFix(realmCapitalsRaw(text));
+}
+function realmCapitalsRaw(text: string): string {
   return text
     .replace(/\bthe the\b/gi, "the")
     .replace(/\s+/g, " ")

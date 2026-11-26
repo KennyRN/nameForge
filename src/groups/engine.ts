@@ -2,7 +2,7 @@
 // families of organisations for fantasy, modern and sci-fi settings, built from shapes and lists.
 // No Obsidian imports.
 
-import { SIX_D_TOWNS, unfitTown } from "../sixD";
+import { fitFor } from "../sixD";
 import "../lexiconWiring";
 import { drawSeed, fillGenre, registerResolver } from "../fill";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -576,8 +576,7 @@ function townPool(key: string, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): str
       ? generatePlaceNames({ recipe: britishPlaceNamesRecipe(undefined), slots: {}, count: 300, seed: 1789, catalogue }).names.map((n) => n.text)
       : generateWorldPlaceNames({ culture: key, count: 300, seed: 1789, catalogue }).names.map((n) => n.text);
   // Brief 6d fixes §3: for the five cultures of batch 6d a settlement name that is a phrase, holds a possessive or is a calendar day sign is not a town inside another name.
-  const fit = SIX_D_TOWNS.has(key) ? names.filter((n) => !unfitTown(n)) : names;
-  found = (fit.length >= 20 ? fit : names).filter((n) => !n.includes("["));
+  found = names.filter((n) => !n.includes("["));
   pools.set(key, found);
   return found;
 }
@@ -807,7 +806,7 @@ function inventedTown(ctx: Ctx, type: GroupType): string {
   }
   if (source) {
     const names = townPool(source);
-    if (names.length > 0) return pickOne(names, rng);
+    if (names.length > 0) return fitFor(pickOne(names, rng), names, source);
   }
   return `${pick(ctx, "townPrefix", type)}${pick(ctx, "townSuffix", type)}`;
 }
@@ -834,7 +833,7 @@ export function groupTown(setting: GroupSetting, source: string | undefined, rng
   const { ctx, type } = sharedCtx(setting, rng);
   if (setting !== "SF" && source) {
     const names = townPool(source, catalogue);
-    if (names.length > 0) return pickOne(names, rng);
+    if (names.length > 0) return fitFor(pickOne(names, rng), names, source);
   }
   if (setting !== "SF") return `${pickWeighted(pool(ctx, "townPrefix", type), rng)}${pickWeighted(pool(ctx, "townSuffix", type), rng)}`;
   return inventedTown(ctx, type);

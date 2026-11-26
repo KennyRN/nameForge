@@ -5,6 +5,7 @@
 // factor, places, saints and safeguards, bynames' ranks, the tribal engine's peoples and realms'
 // short names. No Obsidian imports.
 
+import { grammarFix } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -548,6 +549,10 @@ const SMALL = new Set(["of", "the", "and", "to", "from", "in", "at", "by", "on",
 /** §10: capitals (after hyphens and dashes too), small words lower case after the first word, so a
  * leading "The" (fixed space names) keeps its capital. */
 export function routeCapitals(text: string): string {
+  return grammarFix(capitalise(text));
+}
+
+function capitalise(text: string): string {
   let bracket = false;
   return text
     .replace(/\s+/g, " ")

@@ -6,6 +6,7 @@
 // folk, realms and rivers at M6). Until a source has a resolver the bracket is left as the engine made it,
 // so the filler can be wired in module by module without changing any output on the way.
 
+import { grammarFix } from "../grammarFix";
 import FILL from "../data/fill.json";
 
 export type FillMode = "real" | "generated";
@@ -263,7 +264,7 @@ export function fillSlots(name: string, ctx: FillContext): string {
     return fill;
   });
   // A name the filler changed never starts with a lower-case "the"; one it left alone is as the engine made it.
-  const out = any ? withArticles(filled.replace(/^the\b/, "The")) : filled;
+  const out = any ? grammarFix(withArticles(filled.replace(/^the\b/, "The"))) : filled;
   return ctx.onlyLabels ? out : completeTitles(out, ctx, era, period, resolvers);
 }
 

@@ -39,13 +39,19 @@ test("§2: no culture draws a saint from another culture's list, and none before
   assert.deepEqual([...new Set(bad)].slice(0, 15), [], `${bad.length} saints from the wrong list or era`);
 });
 
-test("§2: Stone Circle is not drawn for the five cultures of batch 6d; no Indigenous sacred being is a word of their lists", async () => {
+const CIRCLES = new Set(["welsh", "scottish", "irish", "cornish", "norman-british", "anglo-saxon", "french", "scandinavian", "celtic", "english"]);
+
+test("§2: Stone Circle is drawn only by the cultures with stone circles (every culture, deities and sacred places); no Indigenous sacred being is a word of the lists", async () => {
   const { isRealGroup: isRealPlace } = await import("../src/realPlaces");
+  const { probeOfferedCultures } = await import("./fixtures/lensOffersProbe");
   const specs = probeSpecs().filter((s: { key: string }) => ["deityNames", "sacredPlaces"].includes(s.key));
   for (const spec of specs as { key: string; culture: string; state: () => Record<string, unknown>; run: (s: Record<string, unknown>, seed: number) => string[] }[]) {
-    for (const culture of ["aztec", "maya", "american"]) {
+    for (const culture of probeOfferedCultures(spec as never) as string[]) {
       for (const era of ["AN", "MD", "EM", "ST", "MO"]) for (let seed = 1; seed <= 8; seed++) {
-        for (const text of spec.run({ ...spec.state(), [spec.culture]: culture, era, count: 12, people: "invented" }, seed)) assert.ok(!/Stone Circle|Thunderbird|Sasquatch|Feathered Serpent/.test(text), `${spec.key} ${culture} ${era}: ${text}`);
+        for (const text of spec.run({ ...spec.state(), [spec.culture]: culture, era, count: 12, people: "invented" }, seed)) {
+          if (!CIRCLES.has(culture)) assert.ok(!/Stone Circle/.test(text), `${spec.key} ${culture} ${era}: ${text}`);
+          if (["aztec", "maya", "american"].includes(culture)) assert.ok(!/Thunderbird|Sasquatch|Feathered Serpent/.test(text), `${spec.key} ${culture} ${era}: ${text}`);
+        }
       }
     }
   }

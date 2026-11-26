@@ -3,6 +3,7 @@
 // groups, the bynames modules, realms, peoples and tongues, ships, aircraft and land vehicles. A culture's own frames take
 // `SIGNATURE_SHARE` of a batch's names (§11.3); the rest come from the module's own draw. No Obsidian imports.
 
+import { grammarFix } from "./grammarFix";
 import north from "./data/north5c.json";
 import north5d from "./data/north5d.json";
 import { mulberry32 } from "./markov";
@@ -256,7 +257,8 @@ export function applySignature<T extends { text: string }>(
     const ctx: DrawCtx = { ...opts.ctx, ...opts.ctxOf?.(n), sex };
     const tries = opts.force?.(n) ? 30 : 6;
     for (let attempt = 0; attempt < tries; attempt++) {
-      const text = native ? resolveSexed(pick(opts.native!.forms, rng), sex) : draw(rng, ctx);
+      const drawn = native ? resolveSexed(pick(opts.native!.forms, rng), sex) : draw(rng, ctx);
+      const text = drawn ? grammarFix(drawn) : drawn;
       if (!text || seen.has(text.toLowerCase()) || !allowed(text)) continue;
       seen.add(text.toLowerCase());
       return set(n, text.replace(/(\S) The /g, "$1 the "));

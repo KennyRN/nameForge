@@ -4,7 +4,7 @@
 // Words come from the shared settlement pools (settlement/vocab.ts, with vocabulary packs); colours
 // from group names, saints from group names, places from the route engine. No Obsidian imports.
 
-import { SIX_D_TOWNS } from "../sixD";
+import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { drawSeed, registerResolver } from "../fill";
 import type { BiomeCatalogue } from "../biomes";
 import deityData from "../data/deity-names.json";
@@ -273,8 +273,10 @@ function domainWord(ctx: Ctx): { w: string; sg: string } | undefined {
 
 /** §7.3: `{deity}` for a sacred place: the batch's deity, or a title (archetype, A, B, C or D, any gender). */
 function deityRef(ctx: Ctx): string | undefined {
-  const title = ctx.deityRef ?? deityTitleIn(ctx, ["archetype", "A", "B", "C", "D"]);
-  if (!title) return undefined;
+  let title = ctx.deityRef ?? deityTitleIn(ctx, ["archetype", "A", "B", "C", "D"]);
+  // Brief 6d fixes §3: "They Who Walk Beneath" never owns a place: another title is drawn from a stream of its own (no draw of the batch's stream moves).
+  for (let attempt = 1; title && collectiveTitle(title) && attempt <= 8; attempt++) title = ctx.deityRef ? undefined : deityTitleIn({ ...ctx, rng: mulberry32(hashText(title) + attempt) }, ["archetype", "A", "B", "C", "D"]);
+  if (!title || collectiveTitle(title)) return undefined;
   // "Grove of She Who Remembers"; "Mountain of the Storm Bringer".
   if (/^(He|She|They) Who /.test(title)) return title;
   return `the ${title.replace(/^the /, "")}`;
@@ -684,7 +686,12 @@ registerResolver("deity", (req) => {
     return /\[/.test(person) ? undefined : person;
   }
   try {
-    return generateDeityNames({ signature: false, culture: req.culture, era: req.era, kind: "deity", count: 1, seed: drawSeed(req.rng) }).names[0]?.text;
+    const seed = drawSeed(req.rng);
+    const first = generateDeityNames({ signature: false, culture: req.culture, era: req.era, kind: "deity", count: 1, seed }).names[0]?.text;
+    if (!first || !collectiveTitle(first)) return first;
+    // A collective title is replaced by a person's name (drawn from a stream seeded by the title).
+    const person = fillSlots("[name]", { culture: req.culture, era: req.era, region: req.region, mode: req.mode, rng: mulberry32(hashText(first)) });
+    return /\[/.test(person) ? undefined : person;
   } catch {
     return undefined;
   }

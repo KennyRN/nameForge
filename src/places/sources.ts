@@ -5,7 +5,8 @@
 // every roll comes from the stream the module passes in.
 
 import { isRealPlace } from "../realPlaces";
-import { SIX_D_TOWNS, unfitTown } from "../sixD";
+import { hashText, unfitTown } from "../sixD";
+import { mulberry32 } from "../markov";
 import { legacyWeightOf } from "../northData";
 import { MIX_HALVES } from "../tier6a";
 import { lensErasFor } from "../lens";
@@ -283,13 +284,24 @@ const EARLIER: Record<string, string> = { "norman-british": "anglo-saxon" };
 
 /** A delegated name may carry person brackets of its own ("[personal name]\'s Fleet"): they are filled here. */
 const settled = (name: string | undefined, req: FillRequest): string | undefined => (name ? fillSlots(name, { culture: req.culture, era: req.era, region: req.region, mode: req.mode, rng: req.rng }) : undefined);
-const unfitPlace = (name: string, culture: string): boolean => SIX_D_TOWNS.has(culture) && unfitTown(name);
+const unfitPlace = (name: string, culture: string): boolean => unfitTown(name, culture);
 /** A drawn place whose own brackets are filled; one that still holds a bracket is drawn again (a few times). */
-const placeFill = (draw: () => string | undefined, req: FillRequest): string | undefined => {
+const placeFill = (draw: (rng?: () => number) => string | undefined, req: FillRequest): string | undefined => {
   let last: string | undefined;
   for (let attempt = 0; attempt < (req.settlementPlaces ? 12 : 6); attempt++) {
     last = settled(draw(), req);
-    if (last !== undefined && !/\[/.test(last) && !isRealPlace(last) && !unfitPlace(last, req.culture)) return last;
+    // A place that would read badly inside another name is replaced by another drawn from a stream seeded by the place, so that no draw of the batch's stream moves.
+    if (last !== undefined && !/\[/.test(last) && unfitPlace(last, req.culture)) {
+      const faulty = last;
+      for (let k = 1; k <= 12; k++) {
+        const again = settled(draw(mulberry32(hashText(faulty) + k)), req);
+        if (again !== undefined && !/\[/.test(again) && !unfitPlace(again, req.culture)) {
+          last = again;
+          break;
+        }
+      }
+    }
+    if (last !== undefined && !/\[/.test(last) && !isRealPlace(last)) return last;
   }
   // Brief 5d §14.1 item 3: a place in a title, group, realm or craft name is a settlement's, never a person's: General's settlement names are the last resort.
   if (req.settlementPlaces && (req.mode === "real" || req.mode === "generated")) {
@@ -300,7 +312,7 @@ const placeFill = (draw: () => string | undefined, req: FillRequest): string | u
     return undefined;
   }
   // Northern Europe brief 5c §13.1: no bracket from a fill reaches another module's output in real or generated mode: a drawn name that still holds one gives way to a person's name.
-  if (last !== undefined && (/\[/.test(last) || unfitPlace(last, req.culture)) && (req.mode === "real" || req.mode === "generated")) {
+  if (last !== undefined && /\[/.test(last) && (req.mode === "real" || req.mode === "generated")) {
     const bare = fillSlots(req.rng() < 0.5 ? "[surname]" : "[name]", { culture: req.culture, era: req.era, region: req.region, mode: req.mode, rng: req.rng });
     return /\[/.test(bare) ? undefined : bare;
   }
@@ -322,6 +334,6 @@ function germanPlace(req: FillRequest): string | undefined {
   // Brief 5b: otherwise the German settlement names (the world culture) fill the place.
   return undefined;
 }
-registerResolver("place", (req) => (req.culture === "german" ? germanPlace(req) : undefined) ?? placeFill(() => fillPlace(req.culture, req.region, req.rng, !!req.placeBefore, req.era, req.rest), req));
+registerResolver("place", (req) => (req.culture === "german" ? germanPlace(req) : undefined) ?? placeFill((r) => fillPlace(req.culture, req.region, r ?? req.rng, !!req.placeBefore, req.era, req.rest), req));
 registerResolver("earlierPlace", (req) => (req.culture === "german" ? germanPlace(req) : undefined) ?? placeFill(() => fillPlace(EARLIER[req.culture] ?? req.culture, req.region, req.rng, !!req.placeBefore) ?? fillPlace(req.culture, req.region, req.rng, !!req.placeBefore), req));
 registerResolver("river", (req) => settled(drawFromDelegate({ engine: "rivers" }, { where: "home", culture: req.culture, region: req.region, rng: req.rng }), req));

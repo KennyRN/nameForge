@@ -210,14 +210,18 @@ writeFileSync(new URL("../docs/northern-europe-5a.md", import.meta.url), `${md.j
   const fix = (o) => {
     if (Array.isArray(o)) o.forEach(fix);
     else if (o && typeof o === "object") {
-      if (typeof o.p === "string" && (SIX_D.has(o.culture) || (Array.isArray(o.c) && o.c.length === 1 && SIX_D.has(o.c[0])))) o.p = o.p.replace(/ beside /g, " near ").replace(/\{deityRef(:poss)?\}/g, "{place$1}");
+      if (typeof o.p === "string") {
+        // "beside" is no longer generated, for any culture (brief 6d fixes §3); a deity title never owns a place of the batch cultures.
+        o.p = o.p.replace(/ beside /g, " near ");
+        if (SIX_D.has(o.culture) || (Array.isArray(o.c) && o.c.length === 1 && SIX_D.has(o.c[0]))) o.p = o.p.replace(/\{deityRef(:poss)?\}/g, "{place$1}");
+      }
       for (const v of Object.values(o)) fix(v);
     }
   };
   fix(out);
   // The sacred places' frames are keyed by culture, not tagged with one.
-  const swap = (o) => { if (Array.isArray(o)) o.forEach(swap); else if (o && typeof o === "object") { if (typeof o.p === "string") o.p = o.p.replace(/ beside /g, " near ").replace(/\{deityRef(:poss)?\}/g, "{place$1}"); Object.values(o).forEach(swap); } };
-  for (const key of SIX_D) if (out.deities.styles[key]) swap(out.deities.styles[key]);
+  const swap = (o, six) => { if (Array.isArray(o)) o.forEach((x) => swap(x, six)); else if (o && typeof o === "object") { if (typeof o.p === "string") { o.p = o.p.replace(/ beside /g, " near "); if (six) o.p = o.p.replace(/\{deityRef(:poss)?\}/g, "{place$1}"); } Object.values(o).forEach((x) => swap(x, six)); } };
+  for (const key of Object.keys(out.deities.styles)) swap(out.deities.styles[key], SIX_D.has(key));
 }
 writeFileSync(new URL("../src/data/north5a.json", import.meta.url), `${JSON.stringify(out)}\n`);
 await import("./north5a/patchPools.mjs");

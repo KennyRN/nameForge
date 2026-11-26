@@ -1,6 +1,7 @@
 // Northern Europe tables brief, batch 5d: writes src/data/north5d.json and docs/northern-europe-5d.md from the authored content in
 // scripts/north5d/. Run with `node scripts/make-north5d.mjs`. The output is generated: edit the content, not the JSON.
 import { writeFileSync } from "node:fs";
+const STONE_CIRCLES = new Set(["welsh", "scottish", "irish", "cornish", "english", "norman-british", "anglo-saxon", "french", "scandinavian", "celtic"]);
 const hashText = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619) >>> 0; return h; };
 import { KINDS, WORDS } from "./north5d/content-words.mjs";
 import { ADJ, CELTIC_FRAMES, CLASS, FRAMES, STYLE } from "./north5d/content-frames.mjs";
@@ -92,8 +93,8 @@ function fillFromPools(module, culture, lists, nt) {
       const m = item.match(/^([012]):([^@]+)@(\S+)$/);
       if (!m) throw new Error(`bad pool word ${item}`);
       const [, k, word, tag] = m;
-      // Brief 6d fixes §2: only the cultures with stone circles draw "Stone Circle"; of the batch cultures, none does.
-      if (NEW6D.includes(culture) && /Stone Circle/.test(word)) continue;
+      // Brief 6d fixes §2: only the cultures with stone circles draw "Stone Circle": the four nations, Norman and British, Anglo-Saxon, French (Brittany) and Scandinavian.
+      if (!STONE_CIRCLES.has(culture) && /Stone Circle/.test(word)) continue;
       if (own && (FOREIGN.test(word) || (module === "moneyNames" && FOREIGN_MONEY.test(word)) || (!keepsChurch && CHRISTIAN.test(word)))) continue;
       // Second pass (6c Part A §5): peat is cut only where it is (the four nations, English, Dutch, German, Scandinavian, Norse); a month is not a "Time" or a "Fair".
       if (/Peat/i.test(word) && !["welsh", "scottish", "irish", "cornish", "norman-british", "anglo-saxon", "dutch", "german", "scandinavian", "norse", "celtic", "english"].includes(culture)) continue;
