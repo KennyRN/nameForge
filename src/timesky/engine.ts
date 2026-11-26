@@ -166,6 +166,8 @@ interface Plan {
 interface Ctx {
   rng: () => number;
   culture: string;
+  /** The culture as the user chose it (Mongol reads the steppe tables as Turkic does, in words of its own). */
+  requested?: string;
   era: RouteEra;
   setting: GroupSetting;
   fantastic: boolean;
@@ -485,7 +487,8 @@ function renderPattern(ctx: Ctx, pattern: string): string | undefined {
     }
     return piece;
   });
-  return failed ? undefined : out;
+  if (failed) return undefined;
+  return pattern === "{position} Month of {season}" ? out.replace(/^(\S+) Month of (.+)$/, (_m, position: string, season: string) => monthOfSeason(ctx, cap(position), season)) : out;
 }
 
 // ── Rendering (§11) ─────────────────────────────────────────────────────────
@@ -644,13 +647,20 @@ function rowsFor(ctx: Ctx, kind: TimeKind, systems: string[]): CultureRow[] {
   return cultureRows(ctx.culture, kind).filter((r) => inEras(r.e, ctx.era) && (!r.sys || r.sys.some((s) => systems.includes(s))));
 }
 
+/** "First Month of Spring". Brief 6d fixes §4: Mongol and Turkic read the one steppe table, so Mongol words the same month its own way ("Early Spring Month"), wherever one is built. It draws nothing. */
+function monthOfSeason(ctx: Ctx, position: string, season: string): string {
+  if (ctx.requested !== "mongol") return `${position} Month of ${season}`;
+  return `${position === "First" ? "Early" : position === "Last" ? "Late" : position} ${cap(season)} Month`;
+}
+const positionWord = (pos: string): string => cap(TIME_SKY.lists.position[pos === "first" ? 0 : pos === "middle" ? 1 : 2].toLowerCase());
+
 /** §8.4 (and §9.1): the seasonal form "First Month of Spring" counts as a culture name for steppe, chinese and korean. */
 function seasonalForms(ctx: Ctx, systems: string[]): string[] {
   const allowed = TIME_SKY.seasonalMonths[ctx.culture];
   if (!allowed || !allowed.some((s) => systems.includes(s)) || !ctx.cycle) return [];
   const months = TIME_SKY.years[systems[0]]?.months ?? 12;
   const ring = layoutRing(months, ctx.cycle);
-  return [...new Set(ring.map((slot) => `${cap(TIME_SKY.lists.position[slot.pos === "first" ? 0 : slot.pos === "middle" ? 1 : 2].toLowerCase())} Month of ${seasonPhrase(slot.season!)}`))];
+  return [...new Set(ring.map((slot) => monthOfSeason(ctx, positionWord(slot.pos), seasonPhrase(slot.season!))))];
 }
 
 /** §8.1: a separate culture name: any position for months and days, any eligible row. */
@@ -821,7 +831,7 @@ function monthCandidates(S: Series, system: string, line: Line, kind: "month" | 
   const names = out.filter((r) => !r.n.includes("{ordinal}") || !!line.after).map((r) => ({ text: r.n.replace("{ordinal}", ordinalWord(line.after ?? 1)), row: r }));
   if (line.type === "month" && kind === "month") {
     for (const text of seasonalForms(ctx, [system])) {
-      const slotText = line.slot ? `${cap(TIME_SKY.lists.position[line.slot.pos === "first" ? 0 : line.slot.pos === "middle" ? 1 : 2].toLowerCase())} Month of ${seasonPhrase(line.slot.season!)}` : "";
+      const slotText = line.slot ? monthOfSeason(ctx, positionWord(line.slot.pos), seasonPhrase(line.slot.season!)) : "";
       if (text === slotText) names.push({ text: timeCapitals(text), row: undefined as unknown as CultureRow });
     }
   }
@@ -1398,6 +1408,7 @@ function generateTimeSkyNamesCore(options: TimeSkyOptions): TimeBatch {
   const ctx: Ctx = {
     rng,
     culture,
+    requested: options.culture,
     era,
     setting: routeSetting(era, fantastic),
     fantastic,

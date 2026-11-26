@@ -54,7 +54,7 @@ export const SLAVIC = {
 };
 export const GREEK = {
   style: "first", adj: ["Old", "Great", "Little"],
-  streets: ["Street|Alley|Lane|Sacred Way|Steps|Passage|Avenue|Boulevard|Nymph's Alley|Way", "Agora|Market Square|Colonnade|Fountain Square|Theatre Square|Gymnasium Square|Promenade|Roundabout|Haunted Square|Green", "Quarter|Acropolis Quarter|Foreigners' Quarter|Old Town|Hill Quarter|Port Quarter|Suburb|Estate|Ghost Quarter|District"],
+  streets: ["Sacred Way|Colonnade Walk|Stoa Street|Steps|Passage|Terrace Walk|Avenue|Boulevard|Nymph's Alley|Way", "Agora|Market Square|Colonnade|Fountain Square|Theatre Square|Gymnasium Square|Promenade|Roundabout|Haunted Square|Green", "Quarter|Acropolis Quarter|Foreigners' Quarter|Old Town|Hill Quarter|Port Quarter|Suburb|Estate|Ghost Quarter|District"],
   inns: ["Inn|Hostelry|Guest Lodge|Wayside Inn|Posting House|Pilgrims' Inn|Guest House|Hotel|Nymph's Inn|House", "Tavern|Wine Shop|Taproom|Dram Shop|Wine Bar|Taverna|Cafe|Bar|Satyr's Tavern|Cellar", "Resting Place|Pilgrims' Hostel|Muleteers' Stop|Wayside Hut|Relay Stage|Hospice|Hostel|Service Station|Crossroads Haunt|Rest"],
   buildings: ["Acropolis|Fort|Watchtower|Tower|Gate|Citadel|Barracks|Arsenal|Titan's Tower|Keep", "Temple|Sanctuary|Oracle|Altar House|Shrine|Chapel|Treasury|Church|Nymph's Shrine|Hall", "Council House|Stoa|Theatre|Exchange|Gymnasium|Palace|Prytaneum|Library|Assembly House|House"],
   monuments: ["Standing Stone|Herm|Hero's Tomb|Milestone|Boundary Stone|Cairn|Memorial Stone|Roadside Stone|Giant's Stone|Stone", "Roadside Shrine|Calvary|Wayside Altar|Churchyard Cross|Stone Cross|Column Cross|Memorial Cross|Summit Chapel|Giant's Altar|Altar", "Memorial|Statue|Fountain|Column|Plaque|Obelisk|War Memorial|Monument|Ghost Memorial|Tablet"],
