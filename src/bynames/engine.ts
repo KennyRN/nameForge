@@ -2,6 +2,7 @@
 // names for twenty cultures, built from shapes and lists. Reuses the group engine's weighted draws,
 // setting tags, tone factor, invented places and safeguards. No Obsidian imports.
 
+import { mendBatch } from "../grammarFix";
 import "../lexiconWiring";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { withArticles } from "../fill";
@@ -722,7 +723,12 @@ export function sexedRanks(text: string, sex: Sex): string {
   return text;
 }
 
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateBynames(options: BynameOptions): BynameBatch {
+  return mendBatch(generateBynamesUnmended(options));
+}
+
+function generateBynamesUnmended(options: BynameOptions): BynameBatch {
   const inner = generateBynamesInner(options);
   // Second pass (brief §12 §6): a place's "The" is lower case in the middle of a name ("Sultana of the Red Island").
   const tidy = (text: string): string => withArticles(text.replace(/(\S) The /g, "$1 the "));
@@ -756,7 +762,7 @@ function generateBynamesInner(options: BynameOptions): BynameBatch {
 
 function generateBynamesCore(options: BynameOptions): BynameBatch {
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateBynames({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.genre, settlementPlaces: true });
+  if (fillMode) return fillPeopleBatch(generateBynamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.genre, settlementPlaces: true });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(seed);
   const module = options.module;

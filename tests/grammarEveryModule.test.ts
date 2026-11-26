@@ -20,7 +20,7 @@ const PATTERNS: Record<string, RegExp> = {
   // A stray hyphen ("Frontier-League").
   hyphen: /\b(?:Frontier|Plains|Forest|Highland|Island|River|Coast|Lake|Hanse|Steadings|Marches|Mountain|Valley|Border|Free|Great|Old|New|Coastal|Northern|Southern|Eastern|Western)-(?:League|Alliance|Confederacy|Union|Realm|Republic|Kingdom|Territory|Domain|Province|Colony|Commonwealth|Domains|Realms)\b/,
   // A double possessive ("Thomas's Crossing's Fur Stone").
-  doublePossessive: /'s [A-Z][a-z]+'s /,
+  doublePossessive: /(?:'s|s') [A-Z][A-Za-z-]*(?:'s|s') (?!(?:of|the|and|to|from|in|at|by|on|for|near|above|below|beyond|behind|under|over|off|past|upon|with)\b)/,
 };
 
 let result: { modules: string[]; runs: number; inBatch: Map<string, string[]>; outside: Map<string, number> } | undefined;

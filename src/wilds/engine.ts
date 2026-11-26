@@ -5,6 +5,7 @@
 // tone factor, and the river engine. The helpers are mirrored from the waters engine so that its
 // fixtures can't move. No Obsidian imports.
 
+import { mendBatch } from "../grammarFix";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { engineCulture, ENGINE_ALIAS, readCelticView, readsBritishRegionWords, regionsOfCulture, type LensEra } from "../lens";
 import { hasEnglishRank, MODULE_BIOME, OWN_FILL_CULTURES } from "../tier6a";
@@ -860,13 +861,18 @@ function kindShapes(ctx: Ctx, kind: string): WildsShape[] {
 
 // ── Batches ─────────────────────────────────────────────────────────────────
 
-/** §7: a batch of unique names for one of the six modules. */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateWildsNames(options: WildsOptions): WildsBatch {
+  return mendBatch(generateWildsNamesUnmended(options));
+}
+
+/** §7: a batch of unique names for one of the six modules. */
+function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
   // Northern Europe brief 5a §3.1: a stored Celtic state with a nation's region reads as that nation, and a nation always has its region.
   if (options.culture === "celtic" && options.region && options.region !== "all") options = { ...options, ...readCelticView("celtic", options.region) };
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateWildsNames({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: placePersonsAsFounders(options.module, options.era) });
+  if (fillMode) return fillPeopleBatch(generateWildsNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: placePersonsAsFounders(options.module, options.era) });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   let rng = mulberry32(seed);
   const notices: string[] = [];

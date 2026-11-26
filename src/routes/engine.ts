@@ -5,7 +5,7 @@
 // factor, places, saints and safeguards, bynames' ranks, the tribal engine's peoples and realms'
 // short names. No Obsidian imports.
 
-import { grammarFix } from "../grammarFix";
+import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -549,10 +549,6 @@ const SMALL = new Set(["of", "the", "and", "to", "from", "in", "at", "by", "on",
 /** §10: capitals (after hyphens and dashes too), small words lower case after the first word, so a
  * leading "The" (fixed space names) keeps its capital. */
 export function routeCapitals(text: string): string {
-  return grammarFix(capitalise(text));
-}
-
-function capitalise(text: string): string {
   let bracket = false;
   return text
     .replace(/\s+/g, " ")
@@ -741,13 +737,18 @@ function compassValues(ctx: Ctx, token: string): string[] {
 
 // ── Batches ─────────────────────────────────────────────────────────────────
 
-/** §7: a batch of unique route names. */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateRouteNames(options: RouteOptions): RouteBatch {
+  return mendBatch(generateRouteNamesUnmended(options));
+}
+
+/** §7: a batch of unique route names. */
+function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
   // Northern Europe brief 5a §3.1: a stored Celtic state with a nation's region reads as that nation.
   if (options.culture === "celtic" && options.region) options = { ...options, ...readCelticView("celtic", options.region) };
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateRouteNames({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateRouteNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   let rng = mulberry32(seed);
   const notices: string[] = [];

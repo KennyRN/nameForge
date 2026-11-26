@@ -94,13 +94,14 @@ function fillFromPools(module, culture, lists, nt) {
       if (!m) throw new Error(`bad pool word ${item}`);
       const [, k, word, tag] = m;
       // Brief 6d fixes §2: only the cultures with stone circles draw "Stone Circle": the four nations, Norman and British, Anglo-Saxon, French (Brittany) and Scandinavian.
-      if (!STONE_CIRCLES.has(culture) && /Stone Circle/.test(word)) continue;
+      // The five cultures of batch 6d pass over it; every other culture without stone circles takes another word in its place, so that the list keeps its length and only a name that held it changes.
+      if (NEW6D.includes(culture) && /Stone Circle/.test(word)) continue;
       if (own && (FOREIGN.test(word) || (module === "moneyNames" && FOREIGN_MONEY.test(word)) || (!keepsChurch && CHRISTIAN.test(word)))) continue;
       // Second pass (6c Part A §5): peat is cut only where it is (the four nations, English, Dutch, German, Scandinavian, Norse); a month is not a "Time" or a "Fair".
       if (/Peat/i.test(word) && !["welsh", "scottish", "irish", "cornish", "norman-british", "anglo-saxon", "dutch", "german", "scandinavian", "norse", "celtic", "english"].includes(culture)) continue;
       if (module === "calendarNames" && / (Time|Fair)$/.test(word)) continue;
       if (lists.some((l) => l.some((w) => w.toLowerCase() === word.toLowerCase()))) continue;
-      lists[Number(k)].push(word);
+      lists[Number(k)].push(!STONE_CIRCLES.has(culture) && word === "Stone Circle" ? "Boundary Stone" : word);
       nt[Number(k)].push(tag);
     }
   };

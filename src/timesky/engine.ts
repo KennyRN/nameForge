@@ -3,6 +3,7 @@
 // settlement pools (with vocabulary packs); gods, saints, places, realms and events from the deities,
 // groups, routes and events engines; lands from biomes. One seeded stream a batch. No Obsidian imports.
 
+import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { legacyWeightOf } from "../northData";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -1348,7 +1349,12 @@ function festivalSeries(S: Series, cycleKey: string): TimeName[] {
 
 export const timeKindDefault = (module: "calendar" | "sky"): TimeKind => (module === "calendar" ? "month" : "constellation");
 
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateTimeSkyNames(options: TimeSkyOptions): TimeBatch {
+  return mendBatch(generateTimeSkyNamesUnmended(options));
+}
+
+function generateTimeSkyNamesUnmended(options: TimeSkyOptions): TimeBatch {
   const batch = generateTimeSkyNamesCore(options);
   // Northern Europe brief 5d: a core culture's own frames take their share of the names (the filler path applies them inside, on the placeholders run).
   // Months, festivals and moons; constellations and lights. A series, days and signs (fixed systems), the neutral sky and the tests' patterns keep the module's own draw.
@@ -1369,7 +1375,7 @@ export function generateTimeSkyNames(options: TimeSkyOptions): TimeBatch {
 function generateTimeSkyNamesCore(options: TimeSkyOptions): TimeBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateTimeSkyNames({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateTimeSkyNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, series: options.series });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(seed);
   const notices: string[] = [];

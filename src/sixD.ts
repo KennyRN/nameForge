@@ -3,10 +3,12 @@
 export const SIX_D_TOWNS = new Set(["aztec", "maya", "andean", "polynesian", "american"]);
 /** A settlement name that is a phrase ("On the Marsh", "Place of Amaranths", "Where the Deer Rises", "Crossing to Yaxun"): it names a place by itself, not inside "Stela of …". */
 const PHRASE_TOWN = /^(?:On|In|At|Among|Where|Place of|Crossing to|Mouth of|Seat of|Beyond|Within|Beside)\b/;
+/** A phrase behind an owner ("Rostislav's Beyond the River") is a phrase too. */
+const POSSESSED_PHRASE = /'s (?:On|In|At|Among|Where|Beyond|Within|Beside|Near|Behind|Above|Below|Under) /;
 /** The 260-day calendar's day signs are calendar words, never settlement names. */
 const DAY_SIGN_TOWN = /\b(?:Cipactli|Ehecatl|Calli|Cuetzpalin|Coatl|Miquiztli|Mazatl|Tochtli|Atl|Itzcuintli|Itzcuin|Ozomatli|Malinalli|Acatl|Ocelotl|Cuauhtli|Cozcacuauhtli|Ollin|Tecpatl|Quiahuitl|Xochitl|Matlactli|Imix|Akbal|Chikchan|Kimi|Manik|Lamat|Muluk|Chuwen|Kaban|Etznab|Kawak)\b/;
 /** A possessive settlement name ("Balam's Mountain") cannot take another possessive ("Balam's Mountain's Stone"). */
-export const unfitTown = (name: string, culture?: string): boolean => PHRASE_TOWN.test(name) || DAY_SIGN_TOWN.test(name) || (!!culture && SIX_D_TOWNS.has(culture) && /'s\b/.test(name));
+export const unfitTown = (name: string, culture?: string): boolean => PHRASE_TOWN.test(name) || DAY_SIGN_TOWN.test(name) || POSSESSED_PHRASE.test(name) || (!!culture && SIX_D_TOWNS.has(culture) && /'s\b/.test(name));
 /** Brief 6d fixes §3: a deity title of the collective kind ("They Who Walk Beneath", "the Five Who Speak Twice") is never the owner of a place: the owner is a person or a place. */
 export const collectiveTitle = (title: string): boolean => /^(?:They|Those) Who\b|^the [A-Za-z]+ Who\b/i.test(title.trim());
 
@@ -16,8 +18,24 @@ export const hashText = (t: string): number => {
   return h;
 };
 /** A town that would read badly inside another name is replaced by one of the culture's fit towns, chosen by the name itself, so that no draw of the batch's stream moves. */
-export function fitFor(name: string, pool: readonly string[], culture?: string): string {
-  if (!unfitTown(name, culture)) return name;
-  const fit = pool.filter((n) => !unfitTown(n, culture) && !n.includes("["));
-  return fit.length > 0 ? fit[hashText(name) % fit.length] : name;
+const GENERIC_WORD = /\b(?:Town|City|Village|Settlement|Camp|Way|Road|Street|Lane|Quarter|District|Square|Market|Bridge|Gate|Hill|House|Houses)\b/;
+export function fitFor(name: string, pool: readonly string[], culture?: string, replace = false): string {
+  if (!replace && !unfitTown(name, culture)) return name;
+  // A replacement is never itself a phrase of any kind ("Under the Kola Tree"), wider than what counts as a fault in a drawn name.
+  const fit = pool.filter((n) => !unfitTown(n, culture) && !n.includes("[") && !/(?:^|'s )(?:Under|Above|Below|Behind|Near|By|Beyond|Within|Beside) /i.test(n));
+  // A replacement of one or two plain words repeats no word of the name it goes into, so the name is not refused and drawn again.
+  const plain = fit.filter((n) => n.split(" ").length <= 2 && !GENERIC_WORD.test(n));
+  const from = plain.length >= 5 ? plain : fit;
+  return from.length > 0 ? from[hashText(name) % from.length] : name;
+}
+
+/**
+ * A culture's town list, as it stood when its faults were first mended: the five cultures of batch 6d had the unfit towns taken out of their lists (so their draws index the shorter list), and
+ * every other culture's list is whole. Keeping each list as it was means that a repair changes only a name that had a fault; whatever is still drawn unfit is replaced by `fitFor`, for every culture.
+ */
+export function townList(names: readonly string[], culture: string): string[] {
+  const all = names.filter((n) => !n.includes("["));
+  if (!SIX_D_TOWNS.has(culture)) return all;
+  const fit = names.filter((n) => !unfitTown(n, culture) && !n.includes("["));
+  return fit.length >= 20 ? fit : all;
 }

@@ -4,6 +4,7 @@
 // Words come from the shared settlement pools (settlement/vocab.ts, with vocabulary packs); colours
 // from group names, saints from group names, places from the route engine. No Obsidian imports.
 
+import { mendBatch } from "../grammarFix";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { drawSeed, registerResolver } from "../fill";
 import type { BiomeCatalogue } from "../biomes";
@@ -476,8 +477,13 @@ export function deityCulture(key: string | undefined): { culture: string; notice
   return { culture: DEITY5A_CULTURES.some((c) => c.key === key) ? key! : "general" };
 }
 
-/** §7: a batch of unique deity, pantheon and sacred place names; with series on, one pantheon (§8). */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateDeityNames(options: DeityOptions): DeityBatch {
+  return mendBatch(generateDeityNamesUnmended(options));
+}
+
+/** §7: a batch of unique deity, pantheon and sacred place names; with series on, one pantheon (§8). */
+function generateDeityNamesUnmended(options: DeityOptions): DeityBatch {
   const batch = generateDeityNamesCore(options);
   // Northern Europe brief 5d: a core culture's own frames take their share of the deities' names. A chosen kind (a pantheon, a sacred place), a
   // domain, a gender, a name pack or placeholders, a pantheon (series) and the tests' forms keep the module's own draw.
@@ -646,14 +652,14 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
 /** §10: one deity title for the back-links (archetype, A, B or D; any gender; the culture's style). */
 export function deityTitle(o: { culture?: string; era?: RouteEra; fantastic?: boolean; tone?: GroupToneChoice; rng: () => number; safeguards?: GroupSafeguards; vocab?: Vocabulary }): string | undefined {
   if (o.culture && DEITY_DATA.unoffered.includes(o.culture)) return undefined;
-  const b = generateDeityNames({ ...o, kind: "deity", forms: ["archetype", "A", "B", "D"], count: 1, seed: Math.floor(o.rng() * 0xffffffff) });
+  const b = generateDeityNamesUnmended({ ...o, kind: "deity", forms: ["archetype", "A", "B", "D"], count: 1, seed: Math.floor(o.rng() * 0xffffffff) });
   return b.names[0]?.title;
 }
 
 /** §10.2: one sacred place for pilgrim roads ("Mountain of the Storm Lord", "Holy Mountain"), without "the". */
 export function sacredPlace(o: { culture?: string; era?: RouteEra; fantastic?: boolean; tone?: GroupToneChoice; rng: () => number; safeguards?: GroupSafeguards; vocab?: Vocabulary }): string | undefined {
   if (o.culture && DEITY_DATA.unoffered.includes(o.culture)) return undefined;
-  const b = generateDeityNames({ ...o, kind: "place", forms: ["L1", "L2"], count: 1, seed: Math.floor(o.rng() * 0xffffffff) });
+  const b = generateDeityNamesUnmended({ ...o, kind: "place", forms: ["L1", "L2"], count: 1, seed: Math.floor(o.rng() * 0xffffffff) });
   return b.names[0]?.title.replace(/^the /, "");
 }
 
@@ -687,11 +693,13 @@ registerResolver("deity", (req) => {
   }
   try {
     const seed = drawSeed(req.rng);
-    const first = generateDeityNames({ signature: false, culture: req.culture, era: req.era, kind: "deity", count: 1, seed }).names[0]?.text;
+    const first = generateDeityNamesUnmended({ signature: false, culture: req.culture, era: req.era, kind: "deity", count: 1, seed }).names[0]?.text;
     if (!first || !collectiveTitle(first)) return first;
     // A collective title is replaced by a person's name (drawn from a stream seeded by the title).
     const person = fillSlots("[name]", { culture: req.culture, era: req.era, region: req.region, mode: req.mode, rng: mulberry32(hashText(first)) });
-    return /\[/.test(person) ? undefined : person;
+    if (/\[/.test(person)) return undefined;
+    req.standsIn?.();
+    return person;
   } catch {
     return undefined;
   }

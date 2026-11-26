@@ -6,7 +6,6 @@
 // folk, realms and rivers at M6). Until a source has a resolver the bracket is left as the engine made it,
 // so the filler can be wired in module by module without changing any output on the way.
 
-import { grammarFix } from "../grammarFix";
 import FILL from "../data/fill.json";
 
 export type FillMode = "real" | "generated";
@@ -50,6 +49,8 @@ export interface FillContext {
 
 /** What a resolver is asked for. */
 export interface FillRequest {
+  /** Called by a resolver whose draw is a person standing in for a collective title: it takes no article ("Desert of Constantine"). Per request, so no draw touches another. */
+  standsIn?: () => void;
   label: string;
   source: string;
   slot?: string;
@@ -219,6 +220,7 @@ export function fillSlots(name: string, ctx: FillContext): string {
     const plain = (info.source === "holy" || info.source === "person" || info.source === "folk") && followsBareGeneric(name.slice(0, offset), name.slice(offset + whole.length));
     if (plain && info.source === "folk") info = { source: "person", slot: "founder" };
     let fill = ctx.series?.get(key);
+    let standInFill = false;
     if (fill === undefined) {
       const resolver = resolvers[info.source];
       if (!resolver) return whole;
@@ -234,11 +236,14 @@ export function fillSlots(name: string, ctx: FillContext): string {
       const placeBefore = place && placeDone > 0;
       // Brief 6d A3: where a culture's personal name is a common English word or a famous place, a possessive fill ("Park's Tea House", "Fuji's Eating House") takes another.
       const possessive = POSSESSIVE_GUARD.has(ctx.culture) && /^['’]s\b/.test(name.slice(offset + whole.length));
+      let standIn = false;
       for (let attempt = 0; attempt < tries; attempt++) {
-        fill = resolver({ label: key, source: info.source, slot, culture: ctx.culture, era, period, region: ctx.region, biome: ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...(plain ? { plain } : {}), ...(place ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...(placeBefore ? { placeBefore } : {}), ...(ctx.settlementPlaces ? { settlementPlaces: true } : {}) } : {}), avoid });
+        standIn = false;
+        fill = resolver({ standsIn: () => { standIn = true; }, label: key, source: info.source, slot, culture: ctx.culture, era, period, region: ctx.region, biome: ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...(plain ? { plain } : {}), ...(place ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...(placeBefore ? { placeBefore } : {}), ...(ctx.settlementPlaces ? { settlementPlaces: true } : {}) } : {}), avoid });
         if (fill === undefined || (!avoid.has(fill) && !/\[/.test(fill) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive && READS_AS_WORD.has(fill.toLowerCase())))) break;
       }
       if (fill === undefined) return whole;
+      standInFill = standIn;
       // Brief 6a Part A §2: a fill that is itself a drawn name with a bracket of its own (a realm "of [dynasty]") has that bracket filled once; one that still has a bracket leaves the label as it was.
       if (/\[/.test(fill)) {
         if (ctx.nested) return whole;
@@ -256,7 +261,7 @@ export function fillSlots(name: string, ctx: FillContext): string {
     // A folk fill after "of" takes "the" ("Isle of the Fell People").
     else if (info.source === "folk" && /\bof\s$/i.test(before) && !/^the\s/i.test(fill)) fill = `the ${fill}`;
     // Brief 5b §12.3: a deity fill is an epithet ("Keeper of Masks"): after "of" it takes "the" ("Valley of the Keeper of Masks").
-    else if (info.source === "deity" && /\bof\s$/i.test(before) && !/^(the|she|he|they|one)\s/i.test(fill)) fill = `the ${fill}`;
+    else if (info.source === "deity" && /\bof\s$/i.test(before) && !/^(the|she|he|they|one)\s/i.test(fill) && !standInFill) fill = `the ${fill}`;
     // Second pass (brief §12 §6): a fill that starts with "The" is "the" in the middle of a name ("Inn of the Three Taverns").
     if (/\S\s$/.test(before) && /^The\s/.test(fill)) fill = `the${fill.slice(3)}`;
     if (/^['’]s\b/.test(after)) fill = fill.replace(/['’]s$/, "");
@@ -264,7 +269,7 @@ export function fillSlots(name: string, ctx: FillContext): string {
     return fill;
   });
   // A name the filler changed never starts with a lower-case "the"; one it left alone is as the engine made it.
-  const out = any ? grammarFix(withArticles(filled.replace(/^the\b/, "The"))) : filled;
+  const out = any ? withArticles(filled.replace(/^the\b/, "The")) : filled;
   return ctx.onlyLabels ? out : completeTitles(out, ctx, era, period, resolvers);
 }
 

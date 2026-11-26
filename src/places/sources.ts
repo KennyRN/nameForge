@@ -5,7 +5,7 @@
 // every roll comes from the stream the module passes in.
 
 import { isRealPlace } from "../realPlaces";
-import { hashText, unfitTown } from "../sixD";
+import { SIX_D_TOWNS, hashText, unfitTown } from "../sixD";
 import { mulberry32 } from "../markov";
 import { legacyWeightOf } from "../northData";
 import { MIX_HALVES } from "../tier6a";
@@ -291,7 +291,11 @@ const placeFill = (draw: (rng?: () => number) => string | undefined, req: FillRe
   for (let attempt = 0; attempt < (req.settlementPlaces ? 12 : 6); attempt++) {
     last = settled(draw(), req);
     // A place that would read badly inside another name is replaced by another drawn from a stream seeded by the place, so that no draw of the batch's stream moves.
-    if (last !== undefined && !/\[/.test(last) && unfitPlace(last, req.culture)) {
+    // The five cultures of batch 6d draw again from the batch's own stream, as they did when their faults were first mended (see `townList`).
+    const six = SIX_D_TOWNS.has(req.culture);
+    // A place that is the whole name stands in no other name, so it has no fault and is left as drawn.
+    const whole = req.rest !== undefined && req.rest.trim() === "";
+    if (!six && !whole && last !== undefined && !/\[/.test(last) && unfitPlace(last, req.culture)) {
       const faulty = last;
       for (let k = 1; k <= 12; k++) {
         const again = settled(draw(mulberry32(hashText(faulty) + k)), req);
@@ -301,7 +305,7 @@ const placeFill = (draw: (rng?: () => number) => string | undefined, req: FillRe
         }
       }
     }
-    if (last !== undefined && !/\[/.test(last) && !isRealPlace(last)) return last;
+    if (last !== undefined && !/\[/.test(last) && !isRealPlace(last) && !(six && unfitPlace(last, req.culture))) return last;
   }
   // Brief 5d §14.1 item 3: a place in a title, group, realm or craft name is a settlement's, never a person's: General's settlement names are the last resort.
   if (req.settlementPlaces && (req.mode === "real" || req.mode === "generated")) {
@@ -312,7 +316,7 @@ const placeFill = (draw: (rng?: () => number) => string | undefined, req: FillRe
     return undefined;
   }
   // Northern Europe brief 5c §13.1: no bracket from a fill reaches another module's output in real or generated mode: a drawn name that still holds one gives way to a person's name.
-  if (last !== undefined && /\[/.test(last) && (req.mode === "real" || req.mode === "generated")) {
+  if (last !== undefined && (/\[/.test(last) || (SIX_D_TOWNS.has(req.culture) && unfitPlace(last, req.culture))) && (req.mode === "real" || req.mode === "generated")) {
     const bare = fillSlots(req.rng() < 0.5 ? "[surname]" : "[name]", { culture: req.culture, era: req.era, region: req.region, mode: req.mode, rng: req.rng });
     return /\[/.test(bare) ? undefined : bare;
   }

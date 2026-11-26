@@ -4,7 +4,7 @@
 // places and culture animals, the biomes' terrain words and the tribal engine's peoples.
 // No Obsidian imports.
 
-import { grammarFix } from "../grammarFix";
+import { mendBatch } from "../grammarFix";
 import { drawSeed, fillGenre, registerResolver } from "../fill";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -556,9 +556,6 @@ const SMALL = new Set(["of", "the", "and", "for", "in", "at", "by", "on", "to", 
 
 /** §10: capitals, a lower-case leading "the", no doubled "the". */
 export function realmCapitals(text: string): string {
-  return grammarFix(realmCapitalsRaw(text));
-}
-function realmCapitalsRaw(text: string): string {
   return text
     .replace(/\bthe the\b/gi, "the")
     .replace(/\s+/g, " ")
@@ -607,8 +604,13 @@ function tribalPool(tradition: string, biome: Biome, terrain: string, custom?: B
 
 type ShapeKind = "land" | "place" | "dynasty" | "stars" | "collective" | "people" | "character";
 
-/** §4: a batch of unique names. */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateRealmNames(options: RealmOptions): RealmBatch {
+  return mendBatch(generateRealmNamesUnmended(options));
+}
+
+/** §4: a batch of unique names. */
+function generateRealmNamesUnmended(options: RealmOptions): RealmBatch {
   const batch = generateRealmNamesCore(options);
   // Northern Europe brief 5c: a core culture's own frames take their share of the names (the filler path applies them inside, on the placeholders run).
   if (options.signature === false || fillModeOf(options.people) || options.character || (options.namedFor && options.namedFor !== "anything")) return batch;
@@ -630,7 +632,7 @@ export function generateRealmNames(options: RealmOptions): RealmBatch {
 function generateRealmNamesCore(options: RealmOptions): RealmBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateRealmNames({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era ?? options.genre, settlementPlaces: true });
+  if (fillMode) return fillPeopleBatch(generateRealmNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era ?? options.genre, settlementPlaces: true });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(seed);
   const notices: string[] = [];
@@ -679,10 +681,12 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
       .filter(([, w]) => w > 0);
 
   /** §4: the shape for a name: character shapes, collectives or the namedFor's. */
+  // A colonial shape has never been offered here: the test since the 6c work read a key that this string does not have, so it always failed. The type error is mended without changing a
+  // draw; whether the colonial cultures should have these shapes is a decision of its own (it would move recorded output).
   const chooseShape = (character: string, nf: RealmNamedFor): { shape: RealmShape; kind: ShapeKind; nf: string; t: GroupTone[] } | undefined => {
     const weigh = (shapes: RealmShape[], extra: GroupTone[] = []) =>
       shapes
-        .filter((s) => (!s.eras || s.eras.includes(era)) && (!s.ceremonialOnly || length === "ceremonial") && (!/Colonial/.test(s.p) || COLONIAL_CULTURES.has(culture.key)))
+        .filter((s) => (!s.eras || s.eras.includes(era)) && (!s.ceremonialOnly || length === "ceremonial") && !/Colonial/.test(s.p))
         .map((s): [RealmShape, number] => [s, s.w * toneFactor([...extra, ...(s.t ?? [])], tone)])
         .filter(([, w]) => w > 0);
     const own = REALM_DATA.characterShapes[character];
@@ -812,7 +816,7 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
 }
 
 // Aircraft and land brief §7.5: the vessels engine names realms by their short forms (state coaches, airships) through this.
-registerRealmSource(({ culture, era, genre, seed, catalogue }) => generateRealmNames({ culture, era, genre, namedFor: "anything", output: "short", people: "invented", count: 1, seed, catalogue }).names[0]?.short);
+registerRealmSource(({ culture, era, genre, seed, catalogue }) => generateRealmNamesUnmended({ culture, era, genre, namedFor: "anything", output: "short", people: "invented", count: 1, seed, catalogue }).names[0]?.short);
 
 /** §11: a short form from the shape's template and the values drawn ("same": the plain name). */
 function renderShort(ctx: Ctx, template: string, plain: string): string {
@@ -845,7 +849,7 @@ export function realmHistoryLabel(genre: GroupGenre, fantastic: boolean, culture
 // The filler's realm source (shared tables brief §5.2): "[realm]", "[kingdom]": a short realm name.
 registerResolver("realm", (req) => {
   try {
-    return generateRealmNames({ culture: req.culture, era: req.era, genre: fillGenre(req.era), namedFor: "anything", output: "short", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]?.short;
+    return generateRealmNamesUnmended({ culture: req.culture, era: req.era, genre: fillGenre(req.era), namedFor: "anything", output: "short", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]?.short;
   } catch {
     return undefined;
   }

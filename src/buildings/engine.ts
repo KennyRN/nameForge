@@ -5,6 +5,7 @@
 // packs); places, people, gods and figures come from the route engine, creatures and colours from
 // group names, dynasties from realms, and the settings and rendering from inns. No Obsidian imports.
 
+import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -344,11 +345,16 @@ function setup(options: BuildingOptions, seed = 0): Setup {
   };
 }
 
-/** §7: a batch of unique building and landmark names. */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateBuildingNames(options: BuildingOptions): BuildingBatch {
+  return mendBatch(generateBuildingNamesUnmended(options));
+}
+
+/** §7: a batch of unique building and landmark names. */
+function generateBuildingNamesUnmended(options: BuildingOptions): BuildingBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateBuildingNames({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateBuildingNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const s = setup(options, seed);
   const { rng, culture, era } = s;
@@ -436,7 +442,7 @@ export function buildingName(o: {
   vocab?: Vocabulary;
   catalogue?: BiomeCatalogue;
 }): string | undefined {
-  const batch = generateBuildingNames({ ...o, count: 8, seed: Math.floor(o.rng() * 0xffffffff), safeguards: o.safeguards });
+  const batch = generateBuildingNamesUnmended({ ...o, count: 8, seed: Math.floor(o.rng() * 0xffffffff), safeguards: o.safeguards });
   for (const n of batch.names) {
     const text = n.text.replace(/^the /, "");
     if (text.split(" ").length <= 3) return text;

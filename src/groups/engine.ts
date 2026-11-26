@@ -2,7 +2,8 @@
 // families of organisations for fantasy, modern and sci-fi settings, built from shapes and lists.
 // No Obsidian imports.
 
-import { fitFor } from "../sixD";
+import { mendBatch } from "../grammarFix";
+import { fitFor, townList } from "../sixD";
 import "../lexiconWiring";
 import { drawSeed, fillGenre, registerResolver } from "../fill";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -576,7 +577,7 @@ function townPool(key: string, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): str
       ? generatePlaceNames({ recipe: britishPlaceNamesRecipe(undefined), slots: {}, count: 300, seed: 1789, catalogue }).names.map((n) => n.text)
       : generateWorldPlaceNames({ culture: key, count: 300, seed: 1789, catalogue }).names.map((n) => n.text);
   // Brief 6d fixes §3: for the five cultures of batch 6d a settlement name that is a phrase, holds a possessive or is a calendar day sign is not a town inside another name.
-  found = names.filter((n) => !n.includes("["));
+  found = townList(names, key);
   pools.set(key, found);
   return found;
 }
@@ -829,11 +830,15 @@ function sharedCtx(setting: GroupSetting, rng: () => number, scale: ScaleChoice 
 }
 
 /** §8.4: an invented place: a pool for a world culture or "britain", else a land compound; SF patterns in SF. */
-export function groupTown(setting: GroupSetting, source: string | undefined, rng: () => number, catalogue?: BiomeCatalogue): string {
+export function groupTown(setting: GroupSetting, source: string | undefined, rng: () => number, catalogue?: BiomeCatalogue, alone = false): string {
   const { ctx, type } = sharedCtx(setting, rng);
   if (setting !== "SF" && source) {
     const names = townPool(source, catalogue);
-    if (names.length > 0) return fitFor(pickOne(names, rng), names, source);
+    // Brief 6d fixes §3: a phrase settlement name that stands as a whole name has no fault; it is replaced only where it goes inside another name.
+    if (names.length > 0) {
+      const picked = pickOne(names, rng);
+      return alone ? picked : fitFor(picked, names, source);
+    }
   }
   if (setting !== "SF") return `${pickWeighted(pool(ctx, "townPrefix", type), rng)}${pickWeighted(pool(ctx, "townSuffix", type), rng)}`;
   return inventedTown(ctx, type);
@@ -1294,8 +1299,13 @@ function generateSeries(
   return { names, seriesTone };
 }
 
-/** §4: a batch of unique names. */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateGroupNames(options: GroupOptions): GroupBatch {
+  return mendBatch(generateGroupNamesUnmended(options));
+}
+
+/** §4: a batch of unique names. */
+function generateGroupNamesUnmended(options: GroupOptions): GroupBatch {
   const batch = generateGroupNamesInner(options);
   // 5d §14.1 item 6: a core culture's guilds take their own form in English; English livery forms are for English only, and none is all but a real company's name.
   const culture = options.culture ?? (options.tradition && GROUP_OWN_TRADITIONS.includes(options.tradition) ? options.tradition : undefined);
@@ -1333,7 +1343,7 @@ function generateGroupNamesInner(options: GroupOptions): GroupBatch {
 function generateGroupNamesCore(options: GroupOptions): GroupBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateGroupNames({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true });
+  if (fillMode) return fillPeopleBatch(generateGroupNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true });
   const family = findFamily(options.family);
   if (!family) throw new Error(`Unknown family “${options.family}”.`);
   if (options.series && !options.type) throw new Error("Series needs a type.");
@@ -1431,7 +1441,7 @@ export function groupHistoryLabel(
 registerResolver("company", (req) => {
   try {
     const tradition = traditionForCulture(req.culture);
-    return generateGroupNames({ family: "trade", tradition, genre: fillGenre(req.era), form: "everyday", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]?.text;
+    return generateGroupNamesUnmended({ family: "trade", tradition, genre: fillGenre(req.era), form: "everyday", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]?.text;
   } catch {
     return undefined;
   }

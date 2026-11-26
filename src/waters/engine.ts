@@ -4,6 +4,7 @@
 // and reuses its places, peoples, kingdoms and capitals, the group engine's weighted draws and tone
 // factor, the river and vessel engines, the star draw and the space safeguards. No Obsidian imports.
 
+import { mendBatch } from "../grammarFix";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { ENGINE_ALIAS, engineCulture, readCelticView, readsBritishRegionWords, regionsOfCulture, type LensEra } from "../lens";
 import { hasEnglishRank, MODULE_BIOME, OWN_FILL_CULTURES } from "../tier6a";
@@ -623,13 +624,18 @@ const SERIES_MODULES = new Set<WatersModule>(["coastsIslands", "seaCharts", "hyp
 /** Whether a module offers the series link (§0). */
 export const watersHasSeries = (module: WatersModule) => SERIES_MODULES.has(module);
 
-/** §7: a batch of unique names for one of the four modules. */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateWatersNames(options: WatersOptions): WatersBatch {
+  return mendBatch(generateWatersNamesUnmended(options));
+}
+
+/** §7: a batch of unique names for one of the four modules. */
+function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
   // Northern Europe brief 5a §3.1: a stored Celtic state with a nation's region reads as that nation.
   if (options.culture === "celtic" && options.region && options.region !== "all") options = { ...options, ...readCelticView("celtic", options.region) };
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateWatersNames({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: !!options.era && ["ST", "MO", "NF", "IS"].includes(options.era) });
+  if (fillMode) return fillPeopleBatch(generateWatersNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: !!options.era && ["ST", "MO", "NF", "IS"].includes(options.era) });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   let rng = mulberry32(seed);
   const notices: string[] = [];

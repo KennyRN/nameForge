@@ -4,6 +4,7 @@
 // vocabulary packs); places, realms and figures from the route engine, saints and companies from group
 // names, animals from bynames. No Obsidian imports.
 
+import { mendBatch } from "../grammarFix";
 import "../lexiconWiring";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -1049,8 +1050,13 @@ function applyValues(ladder: MoneyLadder, coins: MoneyName[]) {
   });
 }
 
-/** §6: a batch of unique money names; a coinage when the series says so (§9, §10). */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateMoneyNames(options: MoneyOptions): MoneyBatch {
+  return mendBatch(generateMoneyNamesUnmended(options));
+}
+
+/** §6: a batch of unique money names; a coinage when the series says so (§9, §10). */
+function generateMoneyNamesUnmended(options: MoneyOptions): MoneyBatch {
   const batch = generateMoneyNamesCore(options);
   // Northern Europe brief 5d: a core culture's own frames take their share of the separate names (the filler path applies them inside, on the placeholders run).
   // A chosen kind, a series, the loanword setting and the tests' shapes keep the module's own draw.
@@ -1069,7 +1075,7 @@ export function generateMoneyNames(options: MoneyOptions): MoneyBatch {
 function generateMoneyNamesCore(options: MoneyOptions): MoneyBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateMoneyNames({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, series: !!options.series });
+  if (fillMode) return fillPeopleBatch(generateMoneyNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, series: !!options.series });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(seed);
   const notices: string[] = [];

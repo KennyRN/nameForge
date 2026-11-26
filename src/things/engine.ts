@@ -3,6 +3,7 @@
 // packs); people, places, realms, folk, gods and saints from the groups, routes, bynames and deities
 // engines. One seeded stream a batch. No Obsidian imports.
 
+import { mendBatch } from "../grammarFix";
 import { creaturesFor } from "../creatures";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -629,7 +630,12 @@ function describe(ctx: Ctx, name: string): string {
 
 // ── Batches ─────────────────────────────────────────────────────────────────
 
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateThingNames(options: ThingsOptions): ThingsBatch {
+  return mendBatch(generateThingNamesUnmended(options));
+}
+
+function generateThingNamesUnmended(options: ThingsOptions): ThingsBatch {
   const batch = generateThingNamesCore(options);
   // Northern Europe brief 5d: a core culture's own frames take their share of the names (the filler path applies them inside, on the placeholders run).
   // A chosen kind, an owner's pack, a description and the tests' patterns keep the module's own draw.
@@ -648,7 +654,7 @@ export function generateThingNames(options: ThingsOptions): ThingsBatch {
 function generateThingNamesCore(options: ThingsOptions): ThingsBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateThingNames({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era });
+  if (fillMode) return fillPeopleBatch(generateThingNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(seed);
   const module = options.module;

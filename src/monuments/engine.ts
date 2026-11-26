@@ -6,6 +6,7 @@
 // the name the places around it take (§8), and streets, squares, districts, inns and the settlement
 // kit draw monuments back from here (§11–§12). No Obsidian imports.
 
+import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -475,11 +476,16 @@ function siteOf(shape: MonumentShape, text: string, values: Record<string, strin
   return innCapitals(site ?? text).replace(/^the /, "");
 }
 
-/** §4–§9: a batch of unique monument and statue names. */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateMonumentNames(options: MonumentOptions): MonumentBatch {
+  return mendBatch(generateMonumentNamesUnmended(options));
+}
+
+/** §4–§9: a batch of unique monument and statue names. */
+function generateMonumentNamesUnmended(options: MonumentOptions): MonumentBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateMonumentNames({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateMonumentNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const s = setup(options, seed);
   const { rng, culture, era } = s;
@@ -599,7 +605,7 @@ export function monumentName(o: {
   vocab?: Vocabulary;
   catalogue?: BiomeCatalogue;
 }): { text: string; site: string; districtWorthy: boolean } | undefined {
-  const batch = generateMonumentNames({ ...o, count: 8, seed: Math.floor(o.rng() * 0xffffffff) });
+  const batch = generateMonumentNamesUnmended({ ...o, count: 8, seed: Math.floor(o.rng() * 0xffffffff) });
   for (const n of batch.names) {
     if (n.text.replace(/^the /, "").split(" ").length <= 3) return { text: n.text, site: n.site, districtWorthy: n.districtWorthy };
   }

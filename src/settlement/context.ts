@@ -3,7 +3,7 @@
 // runs through each engine's optional `context` option. Also the small helpers the engines share for
 // it: which `{town}` is this place, and the ×4 weights for the context's words. No Obsidian imports.
 
-import { fitFor } from "../sixD";
+import { fitFor, townList } from "../sixD";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import {
   type GroupPeople,
@@ -109,6 +109,7 @@ export function settlementTownPool(culture: string, size: Exclude<SizeKey, "any"
   if (!found) {
     // The size's fallback notices are not shown in the kit.
     found = generateSettlementNames({ setting: "native", culture: source, size, region: code, count: 300, seed: 1789, catalogue }).names.map((n) => n.text).filter((n) => !n.includes("["));
+    found = townList(found, source);
     pools.set(key, found);
   }
   return found;
@@ -137,6 +138,8 @@ export function buildContext(o: ContextOptions, rng: () => number): SettlementCo
   const setting = routeSetting(o.era, o.fantastic);
   const blocked = o.blocked ?? defaultBlocked;
   const taken: string[] = [];
+  // Brief 6d fixes §3: `taken` holds the towns as drawn, so that the same draws are refused as before a repair; `mended` gives the name that stands for one that had to be replaced.
+  const mended = new Map<string, string>();
   const pool = isFuture(o.era) ? [] : settlementTownPool(o.culture, o.size ?? "town", o.region, o.catalogue);
   const holyWords = holyNamesIn(o.culture);
   // §3: a real name even in placeholder mode; in NF–IS, a station or colony name (GN §8.4 SF row).
@@ -146,11 +149,16 @@ export function buildContext(o: ContextOptions, rng: () => number): SettlementCo
       const t = isFuture(o.era)
         ? groupTown("SF", undefined, rng, o.catalogue)
         : pool.length > 0
-          ? ((n) => (holyWords && holyWords.test(n) ? undefined : fitFor(n, pool, o.culture)))(pool[Math.floor(rng() * pool.length)])
+          ? ((n) => (holyWords && holyWords.test(n) ? undefined : n))(pool[Math.floor(rng() * pool.length)])
           : routePlace(o.culture, setting, rng, o.catalogue);
       if (t && !t.includes("[") && !blocked(t) && !taken.some((x) => x.toLowerCase() === t.toLowerCase())) {
         taken.push(t);
-        return t;
+        const used = [...taken, ...mended.values()].map((x) => x.toLowerCase());
+        // A town drawn after it has already stood in for a replaced one is itself replaced, so that no town is given twice.
+        const clash = [...mended.values()].some((x) => x.toLowerCase() === t.toLowerCase());
+        const out = fitFor(t, pool.filter((n) => !used.includes(n.toLowerCase())), o.culture, clash);
+        if (out !== t) mended.set(t, out);
+        return out;
       }
     }
     // A culture with few places: number the last ones rather than fail.

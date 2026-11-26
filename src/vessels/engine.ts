@@ -3,6 +3,7 @@
 // tags, tone factor, invented people and places, possessives, repetition check and safeguards.
 // No Obsidian imports.
 
+import { mendBatch } from "../grammarFix";
 import { creaturesFor, type Habitat } from "../creatures";
 import "../lexiconWiring";
 import { drawSeed, fillGenre, registerResolver } from "../fill";
@@ -434,6 +435,8 @@ interface Ctx {
   /** Settlement kit §4. */
   context?: SettlementContext;
   turn?: TownTurn;
+  /** Brief 6d fixes §3: the pattern being rendered is a town and nothing else. */
+  alone?: boolean;
   /** Aircraft and land brief §3.3: the highest native ship level, which the ships lists' tags read. */
   shipCustoms: string;
   /** Northern Europe brief 5d §14.1 item 9: the culture the state asked for (German and Scandinavian read General's and Norse's tables, but have navies of their own). */
@@ -638,7 +641,7 @@ function town(ctx: Ctx): string | undefined {
   // §14.3: no deity or saint names in the no-gods cultures' places (bynames' rule).
   const holy = holyNamesIn(ctx.culture.key);
   for (let i = 0; i < 20; i++) {
-    const t = groupTown(setting, source, rng, ctx.catalogue);
+    const t = groupTown(setting, source, rng, ctx.catalogue, ctx.alone);
     if (!holy || !holy.test(t)) return t;
   }
   return undefined;
@@ -785,6 +788,7 @@ interface Hooks {
 
 /** Renders a pattern's tokens; undefined when one has nothing to offer. */
 function renderPattern(ctx: Ctx, pattern: string, hooks?: Hooks): string | undefined {
+  ctx.alone = pattern === "{town}";
   const outer = ctx.turn;
   if (ctx.context) ctx.turn = new TownTurn(ctx.context, VESSEL_SELF.has(pattern));
   try {
@@ -1188,8 +1192,13 @@ function typeShapes(ctx: Ctx, family: string): TypeShape[] {
 
 // ── Batches ─────────────────────────────────────────────────────────────────
 
-/** §5: a batch of unique names. */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateVesselNames(options: VesselOptions): VesselBatch {
+  return mendBatch(generateVesselNamesUnmended(options));
+}
+
+/** §5: a batch of unique names. */
+function generateVesselNamesUnmended(options: VesselOptions): VesselBatch {
   const batch = generateVesselNamesCore(options);
   // Northern Europe brief 5c: a core culture's own frames take their share of the names (the filler path applies them inside, on the placeholders run).
   // Spacecraft is left to the style tables brief; a series and the settlement kit keep their own names.
@@ -1217,7 +1226,7 @@ function generateVesselNamesCore(options: VesselOptions): VesselBatch {
   if (options.culture && options.culture !== "general" && options.culture !== "norman-british" && findVesselCulture(options.culture)?.key === "general" && options.prefixes && options.module !== "ships") options = { ...options, prefixes: false };
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateVesselNames({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.genre, series: options.series, settlementPlaces: true });
+  if (fillMode) return fillPeopleBatch(generateVesselNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.genre, series: options.series, settlementPlaces: true });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(seed);
   const module = options.module;
@@ -1660,7 +1669,7 @@ export function vesselHistoryLabel(module: VesselModule, genre: GroupGenre, fant
 // The filler's ship source (review amendment, brief §12.3): "[ship]", a ship of the state's culture and era.
 registerResolver("ship", (req) => {
   try {
-    return generateVesselNames({ module: "ships", culture: req.culture, genre: fillGenre(req.era), people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]?.text;
+    return generateVesselNamesUnmended({ module: "ships", culture: req.culture, genre: fillGenre(req.era), people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]?.text;
   } catch {
     return undefined;
   }

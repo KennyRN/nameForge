@@ -5,6 +5,7 @@
 // words exist (§3.1). Every draw comes from one seeded stream; the pipeline runs tradition → biome →
 // group type → perspective and tone → theme → template → words → rendering → safeguards (§4).
 
+import { mendBatch } from "../grammarFix";
 import "../lexiconWiring";
 import { drawSeed, registerResolver } from "../fill";
 import { tribalCultureWeights } from "../lens";
@@ -1389,8 +1390,13 @@ export interface TribalBatchResult {
   notices: string[];
 }
 
-/** §4: `count` names, unique case-insensitively, at most count × 50 attempts. */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateTribalNames(options: TribalOptions & { count: number; seed?: number }): TribalBatchResult {
+  return mendBatch(generateTribalNamesUnmended(options));
+}
+
+/** §4: `count` names, unique case-insensitively, at most count × 50 attempts. */
+function generateTribalNamesUnmended(options: TribalOptions & { count: number; seed?: number }): TribalBatchResult {
   const batch = generateTribalNamesCore(options);
   // Northern Europe brief 5c: a core tradition's own frames take their share of the names (homeland runs only: a chosen biome has its own words).
   if (options.signature === false || options.constraints || (options.biome && options.biome !== "homeland") || options.biomeData) return batch;
@@ -1516,7 +1522,7 @@ registerResolver("folk", (req) => {
   try {
     for (let attempt = 0; attempt < 24; attempt++) {
       // Brief 5c: the core traditions' own frames begin "The …"; the fill says its own article.
-      let name = generateTribalNames({ tradition, ...(biome ? { biome } : {}), count: 1, seed: drawSeed(req.rng) }).names[0]?.name;
+      let name = generateTribalNamesUnmended({ tradition, ...(biome ? { biome } : {}), count: 1, seed: drawSeed(req.rng) }).names[0]?.name;
       if (name !== undefined && ["english", "welsh", "scottish", "irish", "cornish", "norse", "scandinavian", "german"].includes(tradition)) name = name.replace(/^The /, "");
       if (name === undefined) return undefined;
       if (FOLK_WORDS(name) <= 2) return onePeople(name);

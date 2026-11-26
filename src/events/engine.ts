@@ -4,6 +4,7 @@
 // vocabulary packs); places, peoples, realms, people and figures come from the route engine, dynasties
 // from realms, epithets from bynames, colours and numbers from group names. No Obsidian imports.
 
+import { mendBatch } from "../grammarFix";
 import { drawSeed, registerResolver } from "../fill";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
@@ -395,8 +396,13 @@ function plans(ctx: Ctx, kind: EventKind, only?: string): [EventShape, number][]
 
 // ── Batches ─────────────────────────────────────────────────────────────────
 
-/** §6: a batch of unique event names; with series on, a chronicle in order (§8). */
+/** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateEventNames(options: EventOptions): EventBatch {
+  return mendBatch(generateEventNamesUnmended(options));
+}
+
+/** §6: a batch of unique event names; with series on, a chronicle in order (§8). */
+function generateEventNamesUnmended(options: EventOptions): EventBatch {
   const batch = generateEventNamesCore(options);
   // Northern Europe brief 5d: a core culture's own frames take their share of the names (the filler path applies them inside, on the placeholders run).
   // A chosen kind, a history (series), the settlement kit and the tests' shapes keep the module's own draw.
@@ -414,7 +420,7 @@ export function generateEventNames(options: EventOptions): EventBatch {
 function generateEventNamesCore(options: EventOptions): EventBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateEventNames({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateEventNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, series: options.series });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(seed);
   const notices: string[] = [];
@@ -594,7 +600,7 @@ function generateEventNamesCore(options: EventOptions): EventBatch {
 // The filler's battle source (review amendment, brief §12.3): "[battle]", a battle of the state's culture and era.
 registerResolver("battle", (req) => {
   try {
-    return generateEventNames({ culture: req.culture, era: req.era, kind: "battle", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]?.text;
+    return generateEventNamesUnmended({ culture: req.culture, era: req.era, kind: "battle", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]?.text;
   } catch {
     return undefined;
   }
@@ -607,7 +613,7 @@ registerResolver("event", (req) => {
     try {
       const kind = kinds[Math.floor(req.rng() * kinds.length)];
       // A culture with no events of that kind in the era (Egyptian in the modern world) gives way to General's.
-      const text = generateEventNames({ culture: attempt < 6 ? req.culture : "general", era: req.era, kind, people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]?.text;
+      const text = generateEventNamesUnmended({ culture: attempt < 6 ? req.culture : "general", era: req.era, kind, people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]?.text;
       const bare = text?.replace(/^the /i, "").replace(/^(Battle|Treaty) of /i, "");
       if (bare && !bare.includes("[") && bare.split(/\s+/).length <= 2) return bare;
     } catch {
