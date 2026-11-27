@@ -1,0 +1,1 @@
+The owner’s decision: Ethiopian saints start in the medieval era, not the ancient one; this replaces the earlier ruling, so record it in §16. Byzantine keeps its ancient saints. Use the era years in lens.json (early modern to c. 1750) and recheck any saint dated near 1750. Then finish the lists and do all four sections in one pass, with one baseline diff and one re-record.
