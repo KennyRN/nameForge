@@ -8,8 +8,13 @@ import { measureStates } from "./helpers/probeStates";
 
 const D = (lens as unknown as { distinctness: { general: string[]; excludedModules: string[] } }).distinctness;
 
+// The local cultures are swept too. The four Indigenous ones with no people tables are skipped: their native names stay bracketed by rule (shared tables brief rule 4; fill.json
+// stayBracketedFor), so that no name is invented for those peoples.
+const STAYS_BRACKETED = new Set(["arctic", "nw-coast", "na-woodlands", "sahul"]);
+const LOCAL = (lens as unknown as { cultures: { key: string; tier?: string }[] }).cultures.filter((c) => c.tier === "local" && !STAYS_BRACKETED.has(c.key)).map((c) => c.key);
+
 test("default state: no module gives a bracket label for any culture (seeds 1 to 3)", () => {
-  const m = measureStates([...new Set(D.general)], [1, 2, 3], D.excludedModules, "default");
+  const m = measureStates([...new Set([...D.general, ...LOCAL])], [1, 2, 3], D.excludedModules, "default");
   const found: string[] = [];
   for (const [module, byCulture] of Object.entries(m.names)) for (const [culture, bySeed] of Object.entries(byCulture)) for (const names of Object.values(bySeed)) for (const n of names) if (n.includes("[")) found.push(`${module} ${culture}: ${n}`);
   assert.deepEqual([...new Set(found)].slice(0, 20), []);

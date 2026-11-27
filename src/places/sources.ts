@@ -5,7 +5,7 @@
 // every roll comes from the stream the module passes in.
 
 import { isRealPlace } from "../realPlaces";
-import { SIX_D_TOWNS, hashText, unfitTown } from "../sixD";
+import { SIX_D_TOWNS, foreignGod, hashText, unfitTown } from "../sixD";
 import { mulberry32 } from "../markov";
 import { legacyWeightOf } from "../northData";
 import { MIX_HALVES } from "../tier6a";
@@ -295,7 +295,8 @@ const placeFill = (draw: (rng?: () => number) => string | undefined, req: FillRe
     const six = SIX_D_TOWNS.has(req.culture);
     // A place that is the whole name stands in no other name, so it has no fault and is left as drawn.
     const whole = req.rest !== undefined && req.rest.trim() === "";
-    if (!six && !whole && last !== undefined && !/\[/.test(last) && unfitPlace(last, req.culture)) {
+    // Another culture's god is a fault wherever it stands, so it is replaced even as a whole name.
+    if (!six && (!whole || (last !== undefined && foreignGod(last, req.culture))) && last !== undefined && !/\[/.test(last) && unfitPlace(last, req.culture)) {
       const faulty = last;
       for (let k = 1; k <= 12; k++) {
         const again = settled(draw(mulberry32(hashText(faulty) + k)), req);

@@ -5,6 +5,7 @@
 
 import peoplesData from "../data/peoples-tongues.json";
 import { pluralOf } from "../biomes";
+import { grammarFix } from "../grammarFix";
 import { BYNAME_CULTURES_5C } from "../bynames/engine";
 import { type GroupSafeguards, type GroupToneChoice, normForBlock, pickWeighted, repeatsContent, toneFactor } from "../groups/engine";
 import { mulberry32 } from "../markov";
@@ -637,8 +638,9 @@ export function makePeopleDrawer(options: PeopleDrawerOptions): (name: string) =
       family: final.family,
       ...(final.person ? { person: final.person } : {}),
       adjective: final.adjective,
-      people: final.people,
-      language: lang.current,
+      // A word the form and the name both bring is said once ("the Valley-Men", not "the Valley Valley-Men").
+      people: grammarFix(final.people),
+      language: grammarFix(lang.current),
       ...(lang.earlier ? { earlier: lang.earlier } : {}),
       ...(lang.dialects ? { dialects: lang.dialects } : {}),
     };
@@ -687,7 +689,7 @@ export function generatePeopleRows(options: PeopleOptions): PeopleBatch {
       const people = peopleOf(rng, ctx);
       const language = tongueOf(rng, ctx);
       if (!people || !language) return row;
-      const changed = { ...row, people, language };
+      const changed = { ...row, people: grammarFix(people), language: grammarFix(language) };
       return { ...changed, text: formatPeopleRow(changed, giving) };
     }),
     seed,

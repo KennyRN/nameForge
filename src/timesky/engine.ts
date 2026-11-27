@@ -644,7 +644,9 @@ interface Candidate {
 
 /** The rows of a culture and kind for an era in a system (or any of `systems`). */
 function rowsFor(ctx: Ctx, kind: TimeKind, systems: string[]): CultureRow[] {
-  return cultureRows(ctx.culture, kind).filter((r) => inEras(r.e, ctx.era) && (!r.sys || r.sys.some((s) => systems.includes(s))));
+  const rows = cultureRows(ctx.culture, kind).filter((r) => inEras(r.e, ctx.era) && (!r.sys || r.sys.some((s) => systems.includes(s))));
+  // A Greek god is Greek's and Greek-and-Byzantine's own, not pure Byzantine's: the month named for Poseidon keeps its place in the list under the midwinter it falls in, so no draw moves.
+  return ctx.requested === "byzantine" ? rows.map((r) => (/\bPoseidon's\b/.test(r.n) ? { ...r, n: r.n.replace("Poseidon's", "Midwinter") } : r)) : rows;
 }
 
 /** "First Month of Spring". Brief 6d fixes §4: Mongol and Turkic read the one steppe table, so Mongol words the same month its own way ("Early Spring Month"), wherever one is built. It draws nothing. */

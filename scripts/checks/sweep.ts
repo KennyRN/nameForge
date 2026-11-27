@@ -5,6 +5,7 @@
 import "../../src/lensRosterSources";
 import "../../src/fill/batch";
 import "../../src/places/sources";
+import { STACKED_POSSESSIVES } from "../../src/grammarFix";
 import { probeOfferedCultures, probeSpecs } from "../../tests/fixtures/lensOffersProbe";
 
 const args = process.argv.slice(2);
@@ -16,7 +17,8 @@ const samples = Number(arg("samples", "5"));
 const patterns: [string, RegExp][] = [
   ["bracket label", /\[[a-z]+\]/],
   ["capitalised Beside", / Beside /],
-  ["double possessive", /'s [A-Z][\w-]*'s\b/],
+  // Two possessives in one phrase, anywhere in the name ("Leo's Water Nymph's Vale"); "Pilgrims' Road to Saint Chad's Well" is two phrases.
+  ["double possessive", STACKED_POSSESSIVES],
   ["plural possessive (check by eye: surnames such as Davies's are right)", /ies's\b/],
   ["deity title owning a place", /\bof (They|He|She) Who\b/],
   ["words run together", /\b[A-Z][a-z]+[A-Z][a-z]+\b/],
@@ -27,6 +29,8 @@ const patterns: [string, RegExp][] = [
 ];
 // settlementKit prints markdown (headings, list items, blank lines): only the name patterns apply to it.
 const markdownSafe = new Set(["capitalised 'The' mid-name", "empty or spaced"]);
+// The Indigenous local cultures with no people tables: their native names stay bracketed by rule (shared tables brief rule 4; fill.json stayBracketedFor), so a bracket is not a fault in theirs.
+const staysBracketed = new Set(["arctic", "nw-coast", "na-woodlands", "sahul"]);
 const ignoreRunTogether = /^(Mc|Mac|De|Di|Du|La|Le|Van|Von|Fitz|O)[A-Z]/;
 
 const found: Record<string, string[]> = {};
@@ -45,6 +49,7 @@ for (const spec of probeSpecs()) {
             const match = name.match(re);
             if (!match) continue;
             if (spec.key === "settlementKit" && markdownSafe.has(label)) continue;
+            if (label === "bracket label" && staysBracketed.has(culture)) continue;
             if (label === "words run together" && ignoreRunTogether.test(match[0])) continue;
             (found[label] ??= []).push(`${spec.key}/${culture}/s${seed}: ${name}`);
           }

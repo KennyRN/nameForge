@@ -7,10 +7,26 @@ const PHRASE_TOWN = /^(?:On|In|At|Among|Where|Place of|Crossing to|Mouth of|Seat
 const POSSESSED_PHRASE = /'s (?:On|In|At|Among|Where|Beyond|Within|Beside|Near|Behind|Above|Below|Under) /;
 /** The 260-day calendar's day signs are calendar words, never settlement names. */
 const DAY_SIGN_TOWN = /\b(?:Cipactli|Ehecatl|Calli|Cuetzpalin|Coatl|Miquiztli|Mazatl|Tochtli|Atl|Itzcuintli|Itzcuin|Ozomatli|Malinalli|Acatl|Ocelotl|Cuauhtli|Cozcacuauhtli|Ollin|Tecpatl|Quiahuitl|Xochitl|Matlactli|Imix|Akbal|Chikchan|Kimi|Manik|Lamat|Muluk|Chuwen|Kaban|Etznab|Kawak)\b/;
+/**
+ * The real gods by tradition, with the cultures each tradition is the own of. A culture's own gods may stand in its place names ("City of Hera" for Greek, "Thor's Grove" for Norse);
+ * another culture's may not. A name that people or saints also bear (Brigid, Mary, Santiago) is not listed.
+ */
+const GOD_TRADITIONS: readonly { gods: string; own: readonly string[] }[] = [
+  { gods: "Zeus|Hera|Athena|Artemis|Poseidon|Demeter|Hermes|Dionysus|Hephaestus|Ares|Aphrodite|Hades|Hestia|Persephone|Helios", own: ["greek", "greek-byzantine", "hellenistic"] },
+  // Apollo was a god of both peoples.
+  { gods: "Apollo", own: ["greek", "greek-byzantine", "hellenistic", "roman"] },
+  { gods: "Jupiter|Juno|Mars|Venus|Minerva|Neptune|Mercury|Saturn|Janus|Diana|Vesta|Ceres|Bacchus|Vulcan|Sulis", own: ["roman"] },
+  { gods: "Odin|Thor|Frey|Freyja|Frigg|Tyr|Njord|Ull|Balder|Heimdall|Loki", own: ["norse", "scandinavian"] },
+  { gods: "Woden|Thunor|Tiw", own: ["anglo-saxon", "english"] },
+  { gods: "Osiris|Isis|Horus|Anubis|Thoth|Amun|Ptah|Bastet|Sobek|Hathor|Sekhmet", own: ["egyptian"] },
+];
+const GOD_MATCHERS = GOD_TRADITIONS.map((t) => ({ re: new RegExp(`(?<![\\p{L}-])(?:${t.gods})(?![\\p{L}-])`, "u"), own: new Set(t.own) }));
+export const foreignGod = (name: string, culture?: string): boolean => !!culture && GOD_MATCHERS.some((m) => !m.own.has(culture) && m.re.test(name));
 /** A possessive settlement name ("Balam's Mountain") cannot take another possessive ("Balam's Mountain's Stone"). */
-export const unfitTown = (name: string, culture?: string): boolean => PHRASE_TOWN.test(name) || DAY_SIGN_TOWN.test(name) || POSSESSED_PHRASE.test(name) || (!!culture && SIX_D_TOWNS.has(culture) && /'s\b/.test(name));
+export const unfitTown = (name: string, culture?: string): boolean => foreignGod(name, culture) || faultyForm(name, culture);
+const faultyForm = (name: string, culture?: string): boolean => PHRASE_TOWN.test(name) || DAY_SIGN_TOWN.test(name) || POSSESSED_PHRASE.test(name) || (!!culture && SIX_D_TOWNS.has(culture) && /'s\b/.test(name));
 /** Brief 6d fixes §3: a deity title of the collective kind ("They Who Walk Beneath", "the Five Who Speak Twice") is never the owner of a place: the owner is a person or a place. */
-export const collectiveTitle = (title: string): boolean => /^(?:They|Those) Who\b|^the [A-Za-z]+ Who\b/i.test(title.trim());
+export const collectiveTitle = (title: string): boolean => /^(?:They|Those|He|She) Who\b|^the [A-Za-z]+ Who\b/i.test(title.trim());
 
 export const hashText = (t: string): number => {
   let h = 2166136261;
@@ -22,11 +38,16 @@ const GENERIC_WORD = /\b(?:Town|City|Village|Settlement|Camp|Way|Road|Street|Lan
 export function fitFor(name: string, pool: readonly string[], culture?: string, replace = false): string {
   if (!replace && !unfitTown(name, culture)) return name;
   // A replacement is never itself a phrase of any kind ("Under the Kola Tree"), wider than what counts as a fault in a drawn name.
-  const fit = pool.filter((n) => !unfitTown(n, culture) && !n.includes("[") && !/(?:^|'s )(?:Under|Above|Below|Behind|Near|By|Beyond|Within|Beside) /i.test(n));
+  // Another culture's god is no part of the choice below, so that an earlier repair keeps its replacement; a choice that holds one gives way to the next.
+  const fit = pool.filter((n) => !faultyForm(n, culture) && !n.includes("[") && !/(?:^|'s )(?:Under|Above|Below|Behind|Near|By|Beyond|Within|Beside) /i.test(n));
   // A replacement of one or two plain words repeats no word of the name it goes into, so the name is not refused and drawn again.
   const plain = fit.filter((n) => n.split(" ").length <= 2 && !GENERIC_WORD.test(n));
   const from = plain.length >= 5 ? plain : fit;
-  return from.length > 0 ? from[hashText(name) % from.length] : name;
+  for (let k = 0; k < from.length; k++) {
+    const choice = from[(hashText(name) + k) % from.length];
+    if (!foreignGod(choice, culture)) return choice;
+  }
+  return name;
 }
 
 /**

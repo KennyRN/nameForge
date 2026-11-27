@@ -266,3 +266,16 @@ This section is a dated amendment; earlier sections are as they were. Where it c
 *Known margins, untuned.* On seeds 11 to 20 four pairs of inn lists share 6% to 8% of their names (limit 5%): Spanish and Greek 8%, Japanese and Korean 7%, Spanish and Byzantine 6%, Greek and Byzantine 6%. The inn lists are not changed. Anglo-Saxon and Indian epithets are also over on those seeds (33%, limit 30%). On seeds 11 to 15 (60 names for each pair) five pairs are over their limits: Anglo-Saxon and Indian epithets 37%, French and Spanish sky lore 33%, Turkic and Persian wetlands 32%, Italian and Aztec epithets 32%, and Welsh and Cornish rivers 30% (sibling limit 25%).
 
 **5. Loanwords.** Polylepis and Puya were looked up on collinsdictionary.com and oed.com (the word only): Polylepis has no entry; Puya has only the Spanish word for a goad (OED, 1808), not the plant. Both replacements stand (`docs/loanwords.md`).
+
+**6. For brief 7: “Mercury” in newspaper names (added 27 November 2026).** Mercury is a real god of Rome, and a culture's names take no other culture's gods. In a newspaper's name it is an ordinary newspaper word for the four nations, Norman and British, Anglo-Saxon and American, and Rome's own god is its own. The other cultures' uses are left unchanged for now, for brief 7 to settle. These are the ones found in book names at seeds 1 to 10, every era, with the people link on placeholders and on real:
+
+- General: “the [place] Mercury”; “the [place] Weekly Mercury”; “the [place] Mercury and Sentinel”; “The Sweet Stream Mercury”; “The Small Stone Weekly Mercury”; “The Shrine Mercury and Sentinel”; “the Evening Mercury”; “The Little Moor Weekly Mercury”; “The Black Peak Mercury”.
+- Norse: “the [place] Weekly Mercury”; “The Church Farm Weekly Mercury”; “The Wolf Ness Weekly Mercury”.
+- Greek and Byzantine: “the [place] Weekly Mercury”; “the [place] Mercury and Sentinel”; “The Dion's Port Weekly Mercury”; “The New Town Mercury and Sentinel”.
+- Steppe: “the [place] Weekly Mercury”; “The Mountain Village Weekly Mercury”; “The Cedar Village Weekly Mercury”; “the [place] Mercury”; “The Little Heights Mercury”.
+- Arabic and Persian: “the [place] Mercury”; “The Fortunate Mercury”; “the [place] Weekly Mercury”; “The Palace of Jafar Weekly Mercury”; “the Evening Mercury”; “The Gate of Lamentation Weekly Mercury”; “The Palace of Fatima Weekly Mercury”.
+- Scandinavian: “the [place] Mercury”; “The Leif's Croft Mercury”.
+- German: “the [place] Mercury and Sentinel”; “The Franz Mercury and Sentinel”.
+- French: “the [place] Mercury and Sentinel”; “The Port of Baudouin Mercury and Sentinel”.
+- Italian: “the [place] Mercury and Sentinel”; “The Station of Galeazzo Mercury and Sentinel”.
+- Iberian: “the [place] Weekly Mercury”; “the [place] Mercury and Sentinel”; “The Saint Fructuosus Weekly Mercury”; “The Bridge of Juan Mercury and Sentinel”; “the Evening Mercury”.

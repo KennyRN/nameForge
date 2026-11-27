@@ -89781,14 +89781,13 @@ var river_names_default = {
 // src/grammarFix.ts
 var SMALL = /* @__PURE__ */ new Set(["of", "the", "and", "to", "from", "in", "at", "by", "on", "for"]);
 var POSSESSIVE_SURNAMES = /* @__PURE__ */ new Set(["Davies", "Alves", "Goncalves", "Gon\xE7alves", "Menzies", "Vries", "Reeves", "Graves", "Eaves", "Hodges", "Mathies", "Ives", "Moves"]);
-var POSSESSIVE = /(?:'s|s')$/;
 var OUTER = /^[A-Z][A-Za-z-]*(?:'s|s')$/;
 var ENDS_HEAD = /* @__PURE__ */ new Set([...SMALL, "near", "above", "below", "beyond", "behind", "under", "over", "off", "past", "upon", "with"]);
 function outerToOf(text) {
   var _a9;
   let words = (_a9 = text.match(/\[[^\]]*\]\S*|\S+/g)) != null ? _a9 : [];
   for (let pass = 0; pass < 3; pass++) {
-    const i = words.findIndex((w, k) => POSSESSIVE.test(w) && k + 2 < words.length && OUTER.test(words[k + 1]) && !ENDS_HEAD.has(words[k + 2].toLowerCase()));
+    const i = words.findIndex((w, k) => possessiveWord(w) && k + 2 < words.length && possessiveWord(words[k + 1]) && OUTER.test(words[k + 1]) && !ENDS_HEAD.has(words[k + 2].toLowerCase()));
     if (i < 0) break;
     let from = i;
     while (from > 0 && !SMALL.has(words[from - 1].toLowerCase()) && /^(?:\[|[A-Z])/.test(words[from - 1])) from--;
@@ -89800,28 +89799,82 @@ function outerToOf(text) {
   }
   return words.join(" ");
 }
-function grammarFix(text) {
+var SAID_TWICE = /* @__PURE__ */ new Set(["bora", "pago", "wagga", "walla", "chan", "chitty", "bang", "baden"]);
+var sayOnce = (text) => text.replace(/(?<![\p{L}\p{N}'’-])(\p{L}+) (\1)(?![\p{L}\p{N}'’])/giu, (m, first, second) => SAID_TWICE.has(first.toLowerCase()) ? m : /^\p{Lu}/u.test(first) ? first : second);
+var JOINERS2 = ["of", "and", "to", "from", "in", "at", "by", "on", "for", "near", "above", "below", "beyond", "behind", "under", "over", "off", "past", "upon", "with", "within"].flatMap((w) => [w, w[0].toUpperCase() + w.slice(1)]).join("|");
+var PLURAL_BEFORE_S = "\\b(?:[Mm]en|[Ww]omen|[Cc]hildren|[Pp]eople|[Ff]olk)|(?:[Ff]isher|[Cc]rafts|[Tt]rades|[Hh]erds|[Bb]oat|[Bb]ow|[Ss]word|[Ss]pear|[Hh]orse|[Cc]lans|[Tt]owns|[Kk]ins)(?:wo)?men";
+var SINGULAR = `(?:(?<!(?:${PLURAL_BEFORE_S}))'s|(?<=\\bJames)')`;
+var STACKED_POSSESSIVES = new RegExp(`${SINGULAR} (?:(?!(?:${JOINERS2})\\b)[^\\s,;:()]+ )*?(?!(?:${JOINERS2})\\b)[\\p{L}-]+${SINGULAR} (?!(?:${JOINERS2}|the)\\b)`, "u");
+var SINGULAR_END = new RegExp(`${SINGULAR}$`);
+var possessiveWord = (token17) => SINGULAR_END.test(token17);
+var holdsPossessive = (word) => word.split(" ").slice(0, -1).some(possessiveWord);
+var joins = (token17) => new RegExp(`^(?:${JOINERS2}|the)$`, "i").test(token17) || /[,;:()*]$/.test(token17) || token17 === "-";
+function dropOwner(text, words, shape) {
+  var _a9, _b4;
+  const ownerSlot = typeof shape === "string" && /^\{[^{}]+\} \{[^{}]+\}$/.test(shape);
   let out = text;
+  for (const entry of words) {
+    const drawn = (_a9 = entry.word) != null ? _a9 : entry.w;
+    if (typeof drawn !== "string") continue;
+    const word = drawn.replace(/^\[[^\]]+\]'s (?=\S+(?:'s|s') )/, "");
+    if (!holdsPossessive(word)) continue;
+    const at = out.toLowerCase().indexOf(word.toLowerCase());
+    if (at <= 0 || out[at - 1] !== " ") continue;
+    const tokens = (_b4 = out.slice(0, at - 1).match(/\[[^\]]*\]\S*|\S+/g)) != null ? _b4 : [];
+    let from = ownerSlot ? 0 : tokens.length;
+    while (from > 0 && !joins(tokens[from - 1])) from--;
+    let head = from;
+    while (head > 0 && /^(?:of|the)$/i.test(tokens[head - 1])) head--;
+    if (from < tokens.length && head < from && tokens.slice(0, head).some(possessiveWord)) {
+      while (head > 0 && (/^(?:of|the)$/i.test(tokens[head - 1]) || !joins(tokens[head - 1]))) head--;
+      from = head;
+    }
+    if (!tokens.slice(from).some(possessiveWord)) continue;
+    const kept = [...tokens.slice(0, from), out.slice(at)].join(" ");
+    out = /^\p{Lu}/u.test(out) ? kept.charAt(0).toUpperCase() + kept.slice(1) : kept;
+  }
+  return out;
+}
+var UNRECORDED = ["Hunter's Belt"].map((word) => ({ word }));
+function grammarFix(text) {
+  let out = dropOwner(sayOnce(text.replace(/\bHoly Holy Ghost\b/g, "Holy Cross")), UNRECORDED);
+  out = out.replace(/\bof (Lake|Sky|Coast|Forest|Mountain|Sea|River|Hearth|Market|Moon|Sun)$/, "of the $1");
   if (/'s\b|s'(?= )/.test(out)) {
-    if (/(?:'s|s') [A-Z][A-Za-z-]*(?:'s|s') /.test(out)) out = outerToOf(out);
+    if (STACKED_POSSESSIVES.test(out)) out = outerToOf(out);
     out = out.replace(/\b([A-Z][a-z]*(?:ies|ves))'s\b/g, (m, w) => POSSESSIVE_SURNAMES.has(w) ? m : `${w}'`);
   }
   out = out.replace(/\b(?!(?:Over|Under|Arch|Sub|Super|Inter|Vice|Pan|Anti)-)([A-Z][a-z]+)-(League|Alliance|Confederacy|Union|Realm|Republic|Kingdom|Territory|Domain|Province|Colony|Commonwealth|Domains|Realms|Kingdoms|City-State)\b/g, "$1 $2");
   out = out.replace(/\bthe (She|He|They) Who\b/g, "$1 Who");
   return out && /^[a-z]/.test(out) && /^[A-Z]/.test(text) ? out.charAt(0).toUpperCase() + out.slice(1) : out;
 }
+var APART = ["Old", "Long", "High", "Far"];
+var toldApart = (text, word) => /(?:'s|s') /.test(text) ? text.replace(/^(.*(?:'s|s') )/, `$1${word} `) : /^[Tt]he /.test(text) ? `${text.slice(0, 4)}${word} ${text.slice(4)}` : `${word} ${text}`;
 var MENDED_FIELDS = ["text", "sign", "title", "official", "short", "name", "inText"];
 function mendBatch(batch) {
   const list = batch.names;
   if (!Array.isArray(list)) return batch;
   let changed = false;
+  const textOf = (n) => {
+    var _a9;
+    return String((_a9 = n.text) != null ? _a9 : "").toLowerCase();
+  };
+  const drawn = new Set(list.map(textOf));
+  const given2 = /* @__PURE__ */ new Set();
   const names = list.map((n) => {
+    var _a9;
     const record = n;
     let next;
+    const words = record.words;
     for (const field of MENDED_FIELDS) {
       const value = record[field];
       if (typeof value !== "string") continue;
-      const fixed = grammarFix(value);
+      let fixed = grammarFix(Array.isArray(words) ? dropOwner(value, words, record.shape) : value);
+      const taken = (t) => given2.has(`${field} ${t.toLowerCase()}`) || field === "text" && drawn.has(t.toLowerCase()) && t.toLowerCase() !== value.toLowerCase();
+      if (fixed !== value && taken(fixed)) {
+        const plain = fixed;
+        fixed = (_a9 = APART.map((word) => toldApart(plain, word)).find((t) => !taken(t))) != null ? _a9 : fixed;
+      }
+      given2.add(`${field} ${fixed.toLowerCase()}`);
       if (fixed !== value) (next != null ? next : next = { ...record })[field] = fixed;
     }
     if (next) changed = true;
@@ -89939,7 +89992,8 @@ var fill_default = {
     cultures: {
       "nw-coast": "an Indigenous local culture with no people tables: native peoples' names stay bracketed (brief rule 4)",
       arctic: "as nw-coast",
-      "na-woodlands": "as nw-coast"
+      "na-woodlands": "as nw-coast",
+      sahul: "as nw-coast"
     },
     modules: {
       deities: "invented gods only (brief 1.1 rule 4): the module has no people link, and a god's [place] is the user's own place"
@@ -90066,6 +90120,7 @@ function fillSlots(name, ctx) {
         if (fill === void 0 || !avoid.has(fill) && !/\[/.test(fill) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive3 && READS_AS_WORD.has(fill.toLowerCase()))) break;
       }
       if (fill === void 0) return whole;
+      fill = fill.trim();
       standInFill = standIn;
       if (/\[/.test(fill)) {
         if (ctx.nested) return whole;
@@ -90087,7 +90142,9 @@ function fillSlots(name, ctx) {
     any = true;
     return fill;
   });
-  const out = any ? withArticles(filled.replace(/^the\b/, "The")) : filled;
+  let out = any ? withArticles(filled.replace(/^the\b/, "The")) : filled;
+  const wordName = any && POSSESSIVE_GUARD.has(ctx.culture) && /\sof \[[^\]]+\]$/.test(name) ? /^(?:[Tt]he )?(.+?) of (\S+)$/.exec(out) : null;
+  if (wordName && /^(?:moon|sun)$/i.test(wordName[2]) && !/\bof\b/.test(wordName[1])) out = `${wordName[2]} ${wordName[1]}`;
   return ctx.onlyLabels ? out : completeTitles(out, ctx, era, period, resolvers);
 }
 function completeTitles(text, ctx, era, period, resolvers) {
@@ -94979,8 +95036,20 @@ var SIX_D_TOWNS = /* @__PURE__ */ new Set(["aztec", "maya", "andean", "polynesia
 var PHRASE_TOWN = /^(?:On|In|At|Among|Where|Place of|Crossing to|Mouth of|Seat of|Beyond|Within|Beside)\b/;
 var POSSESSED_PHRASE = /'s (?:On|In|At|Among|Where|Beyond|Within|Beside|Near|Behind|Above|Below|Under) /;
 var DAY_SIGN_TOWN = /\b(?:Cipactli|Ehecatl|Calli|Cuetzpalin|Coatl|Miquiztli|Mazatl|Tochtli|Atl|Itzcuintli|Itzcuin|Ozomatli|Malinalli|Acatl|Ocelotl|Cuauhtli|Cozcacuauhtli|Ollin|Tecpatl|Quiahuitl|Xochitl|Matlactli|Imix|Akbal|Chikchan|Kimi|Manik|Lamat|Muluk|Chuwen|Kaban|Etznab|Kawak)\b/;
-var unfitTown = (name, culture) => PHRASE_TOWN.test(name) || DAY_SIGN_TOWN.test(name) || POSSESSED_PHRASE.test(name) || !!culture && SIX_D_TOWNS.has(culture) && /'s\b/.test(name);
-var collectiveTitle = (title) => /^(?:They|Those) Who\b|^the [A-Za-z]+ Who\b/i.test(title.trim());
+var GOD_TRADITIONS = [
+  { gods: "Zeus|Hera|Athena|Artemis|Poseidon|Demeter|Hermes|Dionysus|Hephaestus|Ares|Aphrodite|Hades|Hestia|Persephone|Helios", own: ["greek", "greek-byzantine", "hellenistic"] },
+  // Apollo was a god of both peoples.
+  { gods: "Apollo", own: ["greek", "greek-byzantine", "hellenistic", "roman"] },
+  { gods: "Jupiter|Juno|Mars|Venus|Minerva|Neptune|Mercury|Saturn|Janus|Diana|Vesta|Ceres|Bacchus|Vulcan|Sulis", own: ["roman"] },
+  { gods: "Odin|Thor|Frey|Freyja|Frigg|Tyr|Njord|Ull|Balder|Heimdall|Loki", own: ["norse", "scandinavian"] },
+  { gods: "Woden|Thunor|Tiw", own: ["anglo-saxon", "english"] },
+  { gods: "Osiris|Isis|Horus|Anubis|Thoth|Amun|Ptah|Bastet|Sobek|Hathor|Sekhmet", own: ["egyptian"] }
+];
+var GOD_MATCHERS = GOD_TRADITIONS.map((t) => ({ re: new RegExp(`(?<![\\p{L}-])(?:${t.gods})(?![\\p{L}-])`, "u"), own: new Set(t.own) }));
+var foreignGod = (name, culture) => !!culture && GOD_MATCHERS.some((m) => !m.own.has(culture) && m.re.test(name));
+var unfitTown = (name, culture) => foreignGod(name, culture) || faultyForm(name, culture);
+var faultyForm = (name, culture) => PHRASE_TOWN.test(name) || DAY_SIGN_TOWN.test(name) || POSSESSED_PHRASE.test(name) || !!culture && SIX_D_TOWNS.has(culture) && /'s\b/.test(name);
+var collectiveTitle = (title) => /^(?:They|Those|He|She) Who\b|^the [A-Za-z]+ Who\b/i.test(title.trim());
 var hashText = (t) => {
   let h = 2166136261;
   for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619) >>> 0;
@@ -94989,10 +95058,14 @@ var hashText = (t) => {
 var GENERIC_WORD = /\b(?:Town|City|Village|Settlement|Camp|Way|Road|Street|Lane|Quarter|District|Square|Market|Bridge|Gate|Hill|House|Houses)\b/;
 function fitFor(name, pool3, culture, replace = false) {
   if (!replace && !unfitTown(name, culture)) return name;
-  const fit = pool3.filter((n) => !unfitTown(n, culture) && !n.includes("[") && !/(?:^|'s )(?:Under|Above|Below|Behind|Near|By|Beyond|Within|Beside) /i.test(n));
+  const fit = pool3.filter((n) => !faultyForm(n, culture) && !n.includes("[") && !/(?:^|'s )(?:Under|Above|Below|Behind|Near|By|Beyond|Within|Beside) /i.test(n));
   const plain = fit.filter((n) => n.split(" ").length <= 2 && !GENERIC_WORD.test(n));
   const from = plain.length >= 5 ? plain : fit;
-  return from.length > 0 ? from[hashText(name) % from.length] : name;
+  for (let k = 0; k < from.length; k++) {
+    const choice = from[(hashText(name) + k) % from.length];
+    if (!foreignGod(choice, culture)) return choice;
+  }
+  return name;
 }
 function townList(names, culture) {
   const all = names.filter((n) => !n.includes("["));
@@ -105901,6 +105974,12 @@ function context(req) {
   const source = peopleSourceFor(req.culture, req.region, req.era, req.rng);
   return source ? { req, culture: source.culture, period: source.period, table: source.table } : void 0;
 }
+function titlePerson(culture, era, title) {
+  const source = peopleSourceFor(culture, void 0, era, () => 0.999999);
+  if (!source) return void 0;
+  const names = [...source.table.male, ...source.table.female].filter((e) => !(typeof e[2] === "string" && /[rs]/.test(e[2])) && !isBlockedName(e[0])).map((e) => e[0]);
+  return names.length > 0 ? names[hashText(title) % names.length] : void 0;
+}
 var personResolver = (req) => {
   const c = context(req);
   if (!c || !req.slot) return void 0;
@@ -108503,7 +108582,7 @@ function groupTown(setting, source, rng, catalogue, alone = false) {
     const names = townPool(source, catalogue);
     if (names.length > 0) {
       const picked = pickOne(names, rng);
-      return alone ? picked : fitFor(picked, names, source);
+      return alone && !foreignGod(picked, source) ? picked : fitFor(picked, names, source);
     }
   }
   if (setting !== "SF") return `${pickWeighted7(pool(ctx, "townPrefix", type), rng)}${pickWeighted7(pool(ctx, "townSuffix", type), rng)}`;
@@ -130284,8 +130363,9 @@ function makePeopleDrawer(options) {
       family: final.family,
       ...final.person ? { person: final.person } : {},
       adjective: final.adjective,
-      people: final.people,
-      language: lang.current,
+      // A word the form and the name both bring is said once ("the Valley-Men", not "the Valley Valley-Men").
+      people: grammarFix(final.people),
+      language: grammarFix(lang.current),
       ...lang.earlier ? { earlier: lang.earlier } : {},
       ...lang.dialects ? { dialects: lang.dialects } : {}
     };
@@ -130311,7 +130391,7 @@ function generatePeopleRows(options) {
       const people2 = peopleOf(rng, ctx);
       const language = tongueOf(rng, ctx);
       if (!people2 || !language) return row;
-      const changed = { ...row, people: people2, language };
+      const changed = { ...row, people: grammarFix(people2), language: grammarFix(language) };
       return { ...changed, text: formatPeopleRow(changed, giving) };
     }),
     seed,
@@ -131051,8 +131131,8 @@ function domainWord(ctx) {
 function deityRef(ctx) {
   var _a9;
   let title = (_a9 = ctx.deityRef) != null ? _a9 : deityTitleIn(ctx, ["archetype", "A", "B", "C", "D"]);
-  for (let attempt2 = 1; title && collectiveTitle(title) && attempt2 <= 8; attempt2++) title = ctx.deityRef ? void 0 : deityTitleIn({ ...ctx, rng: mulberry32(hashText(title) + attempt2) }, ["archetype", "A", "B", "C", "D"]);
-  if (!title || collectiveTitle(title)) return void 0;
+  if (!title) return void 0;
+  if (collectiveTitle(title)) return ctx.deityRef ? void 0 : titlePerson(ctx.culture, ctx.era, title);
   if (/^(He|She|They) Who /.test(title)) return title;
   return `the ${title.replace(/^the /, "")}`;
 }
@@ -150935,7 +151015,7 @@ var placeFill = (draw3, req) => {
     last = settled(draw3(), req);
     const six = SIX_D_TOWNS.has(req.culture);
     const whole = req.rest !== void 0 && req.rest.trim() === "";
-    if (!six && !whole && last !== void 0 && !/\[/.test(last) && unfitPlace(last, req.culture)) {
+    if (!six && (!whole || last !== void 0 && foreignGod(last, req.culture)) && last !== void 0 && !/\[/.test(last) && unfitPlace(last, req.culture)) {
       const faulty = last;
       for (let k = 1; k <= 12; k++) {
         const again = settled(draw3(mulberry32(hashText(faulty) + k)), req);
@@ -167881,7 +167961,8 @@ function buildName(ctx, kind, filter, only) {
   return void 0;
 }
 function rowsFor(ctx, kind, systems) {
-  return cultureRows(ctx.culture, kind).filter((r) => inEras2(r.e, ctx.era) && (!r.sys || r.sys.some((s) => systems.includes(s))));
+  const rows = cultureRows(ctx.culture, kind).filter((r) => inEras2(r.e, ctx.era) && (!r.sys || r.sys.some((s) => systems.includes(s))));
+  return ctx.requested === "byzantine" ? rows.map((r) => /\bPoseidon's\b/.test(r.n) ? { ...r, n: r.n.replace("Poseidon's", "Midwinter") } : r) : rows;
 }
 function monthOfSeason(ctx, position, season) {
   if (ctx.requested !== "mongol") return `${position} Month of ${season}`;

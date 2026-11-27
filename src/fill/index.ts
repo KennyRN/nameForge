@@ -243,6 +243,7 @@ export function fillSlots(name: string, ctx: FillContext): string {
         if (fill === undefined || (!avoid.has(fill) && !/\[/.test(fill) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive && READS_AS_WORD.has(fill.toLowerCase())))) break;
       }
       if (fill === undefined) return whole;
+      fill = fill.trim();
       standInFill = standIn;
       // Brief 6a Part A §2: a fill that is itself a drawn name with a bracket of its own (a realm "of [dynasty]") has that bracket filled once; one that still has a bracket leaves the label as it was.
       if (/\[/.test(fill)) {
@@ -269,7 +270,10 @@ export function fillSlots(name: string, ctx: FillContext): string {
     return fill;
   });
   // A name the filler changed never starts with a lower-case "the"; one it left alone is as the engine made it.
-  const out = any ? withArticles(filled.replace(/^the\b/, "The")) : filled;
+  let out = any ? withArticles(filled.replace(/^the\b/, "The")) : filled;
+  // "Square of Moon": a personal name that reads as an English word does not end a name after "of"; it goes in front ("Moon Square").
+  const wordName = any && POSSESSIVE_GUARD.has(ctx.culture) && /\sof \[[^\]]+\]$/.test(name) ? /^(?:[Tt]he )?(.+?) of (\S+)$/.exec(out) : null;
+  if (wordName && /^(?:moon|sun)$/i.test(wordName[2]) && !/\bof\b/.test(wordName[1])) out = `${wordName[2]} ${wordName[1]}`;
   return ctx.onlyLabels ? out : completeTitles(out, ctx, era, period, resolvers);
 }
 

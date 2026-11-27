@@ -11,6 +11,7 @@ import PEOPLE from "../data/people.json";
 import { NORTH } from "../northData";
 import { eraWeights, PERSON_SLOT_FORMS, peopleSourceFor, type PeopleEntry, type PeoplePeriod, type PeopleTable } from "../people";
 import { generatedName, type GeneratedList } from "../peopleGenerated";
+import { hashText } from "../sixD";
 import { registerResolver, type FillRequest, type Resolver } from "./index";
 
 type Form = [string, number];
@@ -151,6 +152,18 @@ function holy(c: Ctx, plain = false): string {
 function context(req: FillRequest): Ctx | undefined {
   const source = peopleSourceFor(req.culture, req.region, req.era, req.rng);
   return source ? { req, culture: source.culture, period: source.period, table: source.table } : undefined;
+}
+
+/**
+ * The person who stands in for a deity title that may not own a place ("She Who Weaves"): a given name from the culture's own people table, chosen by the text of the title. It draws from no
+ * random stream, so no other name moves. Famous and holy figures are passed over.
+ */
+export function titlePerson(culture: string, era: string, title: string): string | undefined {
+  // A constant in place of a stream: a mix reads one fixed table, and no other culture's table is drawn for the future eras.
+  const source = peopleSourceFor(culture, undefined, era, () => 0.999999);
+  if (!source) return undefined;
+  const names = [...source.table.male, ...source.table.female].filter((e) => !(typeof e[2] === "string" && /[rs]/.test(e[2])) && !isBlockedName(e[0])).map((e) => e[0]);
+  return names.length > 0 ? names[hashText(title) % names.length] : undefined;
 }
 
 export const personResolver: Resolver = (req) => {

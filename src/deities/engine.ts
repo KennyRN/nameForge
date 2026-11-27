@@ -13,6 +13,7 @@ import { BYNAME_CULTURES_5C } from "../bynames/engine";
 import { applySignature } from "../north5c";
 import deityShared from "../data/deity-shared.json";
 import { fillSlots } from "../fill";
+import { titlePerson } from "../fill/people";
 import {
   type GroupSafeguards,
   type GroupSetting,
@@ -275,9 +276,10 @@ function domainWord(ctx: Ctx): { w: string; sg: string } | undefined {
 /** §7.3: `{deity}` for a sacred place: the batch's deity, or a title (archetype, A, B, C or D, any gender). */
 function deityRef(ctx: Ctx): string | undefined {
   let title = ctx.deityRef ?? deityTitleIn(ctx, ["archetype", "A", "B", "C", "D"]);
-  // Brief 6d fixes §3: "They Who Walk Beneath" never owns a place: another title is drawn from a stream of its own (no draw of the batch's stream moves).
-  for (let attempt = 1; title && collectiveTitle(title) && attempt <= 8; attempt++) title = ctx.deityRef ? undefined : deityTitleIn({ ...ctx, rng: mulberry32(hashText(title) + attempt) }, ["archetype", "A", "B", "C", "D"]);
-  if (!title || collectiveTitle(title)) return undefined;
+  if (!title) return undefined;
+  // "They Who Walk Beneath" and "She Who Weaves" never own a place. A title that would have been replaced gives way to a person of the culture, chosen by the title's own text; where the title
+  // is the series' own deity, the sacred place must name a deity of the batch (§8 rule 4), so the shape is refused, as it was before.
+  if (collectiveTitle(title)) return ctx.deityRef ? undefined : titlePerson(ctx.culture, ctx.era, title);
   // "Grove of She Who Remembers"; "Mountain of the Storm Bringer".
   if (/^(He|She|They) Who /.test(title)) return title;
   return `the ${title.replace(/^the /, "")}`;

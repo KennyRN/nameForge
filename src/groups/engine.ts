@@ -3,7 +3,7 @@
 // No Obsidian imports.
 
 import { mendBatch } from "../grammarFix";
-import { fitFor, townList } from "../sixD";
+import { fitFor, foreignGod, townList } from "../sixD";
 import "../lexiconWiring";
 import { drawSeed, fillGenre, registerResolver } from "../fill";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -837,7 +837,7 @@ export function groupTown(setting: GroupSetting, source: string | undefined, rng
     // Brief 6d fixes §3: a phrase settlement name that stands as a whole name has no fault; it is replaced only where it goes inside another name.
     if (names.length > 0) {
       const picked = pickOne(names, rng);
-      return alone ? picked : fitFor(picked, names, source);
+      return alone && !foreignGod(picked, source) ? picked : fitFor(picked, names, source);
     }
   }
   if (setting !== "SF") return `${pickWeighted(pool(ctx, "townPrefix", type), rng)}${pickWeighted(pool(ctx, "townSuffix", type), rng)}`;

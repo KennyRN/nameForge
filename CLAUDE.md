@@ -40,7 +40,7 @@ The owner is Kenny. Prompts come from a planning session; each prompt says what 
 
 - **English output.** A loanword only if it is in Collins or the OED: look it up on collinsdictionary.com or oed.com, sending only the word, and record the result in `docs/loanwords.md` as you go. If not found, use its English sense and record what replaced what. Never decide from memory.
 - **Nothing real and famous** as a fixed name or fill: places, events, objects, groups, realms or craft. Check against `src/data/real-places.json` and extend it.
-- **No real gods** as deity names or place words; deities are invented.
+- **Real gods.** The ban covers three things only: deity names, which stay invented; Polynesian and Andean, which stay sensitive; and another culture's gods in a culture's names. A culture's own gods may appear in its own place, temple, farm, hill, month, constellation, coin and newspaper names.
 - **People tables hold people only.** Famous figures are flagged and held to a fifth of a list's weight; ordinary names lead.
 - **Polynesian and Andean are sensitive cultures.** Every sensitive gate (deities, sacred places, pilgrim roads, faith kinds, calendars and sky lore, the vehicles' sensitive roles) stays closed. Changing that needs its own brief.
 - **No other people's sacred beings or saints.** A culture draws saints only from its own list, and only in its Christian eras.

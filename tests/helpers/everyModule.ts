@@ -12,8 +12,8 @@ interface Spec {
 }
 export const FAULT_ERAS = ["AN", "MD", "EM", "ST", "MO", "NF", "IS"];
 
-/** Calls `visit(module, culture, text)` for every name of every module, culture, era (where the module has one) and seed. */
-export function sweepEveryModule(seeds: number[], visit: (module: string, culture: string, text: string) => void): { modules: string[]; runs: number } {
+/** Calls `visit(module, culture, text, era)` for every name of every module, culture, era (where the module has one) and seed. */
+export function sweepEveryModule(seeds: number[], visit: (module: string, culture: string, text: string, era?: string) => void): { modules: string[]; runs: number } {
   const modules: string[] = [];
   let runs = 0;
   for (const spec of probeSpecs() as unknown as Spec[]) {
@@ -31,7 +31,7 @@ export function sweepEveryModule(seeds: number[], visit: (module: string, cultur
               continue;
             }
             runs++;
-            for (const t of names) visit(spec.key, culture, t);
+            for (const t of names) visit(spec.key, culture, t, era ?? (base.genre as string | undefined));
           }
         }
       }
