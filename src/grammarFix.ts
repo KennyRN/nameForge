@@ -5,6 +5,20 @@
 
 import PEOPLE from "./data/people.json";
 
+/**
+ * §17: the plural nouns that end a place name ("Eight Passes") or stand as an owner ("the Peasants"): they take an apostrophe alone. A word that is also a person's surname ("Wells's Croft",
+ * "Mills's Spear") keeps 's unless "the" or "of" shows it is the noun.
+ */
+const PLURAL_NOUNS = "Ancestors|Baboons|Bats|Books|Chicks|Chiefs|Clouds|Councils|Crossroads|Eagles|Embers|Emperors|Farmers|Fathers|Fields|Founders|Gallows|Gods|Herbs|Herders|Herds|Hummingbirds|Jarls|Kings|Lands|Letters|Lords|Masks|Orchards|Origins|Passes|Peasants|Pilgrims|Rains|Railways|Rapids|Reeds|Regiments|Sages|Saints|Seasons|Settlers|Shrines|Stars|Storms|Tapirs|Thresholds|Tides|Towns|Voyages|Wars|Waters|Weavers|Wells";
+const SURNAMES = new Set(
+  Object.values((PEOPLE as unknown as { cultures: Record<string, Record<string, { surnames?: [string][] }>> }).cultures).flatMap((periods) => Object.values(periods).flatMap((t) => (t.surnames ?? []).map((e) => e[0]))),
+);
+/** Each plural noun given 's, with the apostrophe alone; a surname spelt like one keeps it. */
+export const pluralApostrophes = (text: string): string => text.replace(pluralGivenS, (m, lead: string | undefined, noun: string) => (!lead && SURNAMES.has(noun) ? m : `${lead ?? ""}${noun}'`));
+/** A plural noun given 's. */
+export const PLURAL_GIVEN_S = new RegExp(`\\b(?:${PLURAL_NOUNS})'s(?![\\p{L}])`, "u");
+const pluralGivenS = new RegExp(`(\\b(?:the|of) (?:[\\p{Lu}][\\p{L}-]* )*?)?\\b(${PLURAL_NOUNS})'s(?![\\p{L}])`, "gu");
+
 const SMALL = new Set(["of", "the", "and", "to", "from", "in", "at", "by", "on", "for"]);
 const POSSESSIVE_SURNAMES = new Set(["Davies", "Alves", "Goncalves", "Gonçalves", "Menzies", "Vries", "Reeves", "Graves", "Eaves", "Hodges", "Mathies", "Ives", "Moves"]);
 
@@ -38,14 +52,14 @@ const sayOnce = (text: string): string => text.replace(/(?<![\p{L}\p{N}'’-])(\
 const JOINERS = ["of", "and", "to", "from", "in", "at", "by", "on", "for", "near", "above", "below", "beyond", "behind", "under", "over", "off", "past", "upon", "with", "within"].flatMap((w) => [w, w[0].toUpperCase() + w.slice(1)]).join("|");
 /** Plurals that take 's: "Fishermen's", "Blue Men's", "Fair Folk's". */
 const PLURAL_BEFORE_S = "\\b(?:[Mm]en|[Ww]omen|[Cc]hildren|[Pp]eople|[Ff]olk)|(?:[Ff]isher|[Cc]rafts|[Tt]rades|[Hh]erds|[Bb]oat|[Bb]ow|[Ss]word|[Ss]pear|[Hh]orse|[Cc]lans|[Tt]owns|[Kk]ins)(?:wo)?men";
-/** The mark of a singular possessive: 's, unless on such a plural; or the apostrophe alone on James. A plural possessive ("Pilgrims'") is not one. */
-const SINGULAR = `(?:(?<!(?:${PLURAL_BEFORE_S}))'s|(?<=\\bJames)')`;
+/** People's names that end in s take the apostrophe alone and are singular ("Claes' Harbour", "Jacques' Clearing"): no plural mark. */
+const NAMES_IN_S = [...new Set(JSON.stringify([(PEOPLE as unknown as { cultures: unknown }).cultures, (PEOPLE as unknown as { saints: { lists: unknown; colonialBase: unknown } }).saints.lists]).match(/(?<=")\p{Lu}[\p{L}-]*s(?=")/gu) ?? [])].join("|");
+/** The mark of a singular possessive: 's, unless on such a plural; or the apostrophe alone on a person's name that ends in s. A plural possessive ("Pilgrims'") is not one. */
+const SINGULAR = `(?:(?<!(?:${PLURAL_BEFORE_S}))'s|(?<=(?<![\\p{L}-])(?:${NAMES_IN_S}))'(?![\\p{L}]))`;
 /** Two singular possessives in one phrase, the second followed by what it owns. The grammar test and scripts/checks/sweep.ts use the same pattern. */
 export const STACKED_POSSESSIVES = new RegExp(`${SINGULAR} (?:(?!(?:${JOINERS})\\b)[^\\s,;:()]+ )*?(?!(?:${JOINERS})\\b)[\\p{L}-]+${SINGULAR} (?!(?:${JOINERS}|the)\\b)`, "u");
 /** The mark of a plural possessive: "Pilgrims'", "Fishermen's". */
-const PLURAL = `(?:(?<!\\bJames)(?<=s)'(?![\\p{L}])|(?<=${PLURAL_BEFORE_S})'s)`;
-/** People's names that end in s take the apostrophe alone and are singular ("Claes' Harbour"): no plural mark. */
-const NAMES_IN_S = [...new Set(JSON.stringify((PEOPLE as unknown as { cultures: unknown }).cultures).match(/(?<=")\p{Lu}[\p{L}-]*s(?=")/gu) ?? [])].join("|");
+const PLURAL = `(?:(?<!(?<![\\p{L}-])(?:${NAMES_IN_S}))(?<=s)'(?![\\p{L}])|(?<=${PLURAL_BEFORE_S})'s)`;
 /** §16: three more faults, mended below; scripts/checks/sweep.ts and tests/nameShapes.test.ts look for them with these patterns. */
 /** A name that ends on a possessive owns nothing ("Shrine of the Hermit's"). An owner alone, "Old" or not, is a house's name and stands ("Old Skuli's"). */
 export const UNFINISHED_POSSESSIVE = new RegExp(`^(?!(?:The )?(?:(?:Old|Young) )?[\\p{L}-]+['’]s$).*(?:${SINGULAR}|${PLURAL})(?=(?: \\([^()]*\\))?$)`, "u");
@@ -54,7 +68,7 @@ const SPATIAL = "(?:Near|Under|Below|Above|Behind|Beyond|Beside|Within|Among)";
 /** A phrase name set inside another name: after a joining word ("Stone of Near the Woods"), or with its owner before what the name is ("Yaroslav's Beyond the Marsh Spring"). */
 export const PHRASE_IN_NAME = new RegExp(`\\b(?:of|to|from|at|by|for|and)(?: the)? ${SPATIAL} (?:the|a) |\\b(?:Near|of) [\\p{L}-]+'s ${SPATIAL} the |[\\p{L}-]+'s ${SPATIAL} the [\\p{L}-]+ (?=\\p{Lu})`, "u");
 /** A plural possessive in front of a singular one in one phrase ("Pilgrims' Saint's Way"); an owner in front of a plural possessive name stands ("Elvira's Pilgrims' Lodge"). */
-export const PLURAL_THEN_SINGULAR = new RegExp(`(?<![^ ])(?!(?:${NAMES_IN_S})['’] )[\\p{L}-]+${PLURAL} (?=(?:(?!(?:${JOINERS}|the)\\b)[^\\s,;:()]+ )*?(?!(?:${JOINERS}|the)\\b)[\\p{L}-]+${SINGULAR} )`, "u");
+export const PLURAL_THEN_SINGULAR = new RegExp(`(?<![^ ])[\\p{L}-]+${PLURAL} (?=(?:(?!(?:${JOINERS}|the)\\b)[^\\s,;:()]+ )*?(?!(?:${JOINERS}|the)\\b)[\\p{L}-]+${SINGULAR} )`, "u");
 
 /** "Holy Spring Near Igor's Beyond the Hills" is "Igor's Holy Spring Beyond the Hills"; a head with an owner of its own keeps that one alone. */
 const ownedPhrase = new RegExp(`^(.+?) (?:Near|of) ([\\p{L}-]+'s) (${SPATIAL} the [\\p{L}-]+)$`, "u");
@@ -115,6 +129,7 @@ export function grammarFix(text: string): string {
   let out = dropOwner(sayOnce(text.replace(/\bHoly Holy Ghost\b/g, "Holy Cross")), UNRECORDED);
   // "The Gang of Market", "The Dark Court of Lake": a common noun that ends a name after "of" takes "the" ("Year of Frost" is a season, and stands).
   out = out.replace(/\bof (Lake|Sky|Coast|Forest|Mountain|Sea|River|Hearth|Market|Moon|Sun)$/, "of the $1");
+  out = pluralApostrophes(out);
   if (/'s\b|s'(?= )/.test(out)) {
     if (STACKED_POSSESSIVES.test(out)) out = outerToOf(out);
     out = out.replace(/\b([A-Z][a-z]*(?:ies|ves))'s\b/g, (m, w: string) => (POSSESSIVE_SURNAMES.has(w) ? m : `${w}'`));

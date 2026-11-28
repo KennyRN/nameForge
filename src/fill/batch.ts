@@ -28,6 +28,8 @@ export interface FillWhere {
   onlyLabels?: ReadonlySet<string>;
   /** Brief 5d §14.1 item 3: a `[place]` is filled from settlement names only (never a person's name). */
   settlementPlaces?: boolean;
+  /** §17: no saint and no sacred word in any fill. */
+  noSacred?: boolean;
 }
 
 const sexOf = (n: object): "male" | "female" | undefined => {
@@ -43,7 +45,7 @@ export function fillPeopleBatch<T extends { names: { text: string }[]; seed: num
   const batchSeen = series ? undefined : new Map<string, Set<string>>();
   return {
     ...batch,
-    names: batch.names.map((n) => ({ ...n, text: fillSlots(n.text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, biome: where.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where.personAsFounder, onlyLabels: where.onlyLabels, settlementPlaces: where.settlementPlaces, saintCulture: where.saintCulture, saintEra: where.saintEra }) })),
+    names: batch.names.map((n) => ({ ...n, text: fillSlots(n.text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, biome: where.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where.personAsFounder, onlyLabels: where.onlyLabels, settlementPlaces: where.settlementPlaces, saintCulture: where.saintCulture, saintEra: where.saintEra, noSacred: where.noSacred }) })),
   };
 }
 

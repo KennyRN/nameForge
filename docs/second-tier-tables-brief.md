@@ -334,3 +334,21 @@ A culture's first era opens every later one, the near future and interstellar in
 **16. Colonial realm names.** *Received 27 November 2026.* The fault that kept "{compassAdj} Colonial Authority" from ever being offered is mended. *Received 28 November 2026.* The name is offered in early modern, steam age, modern, near future and interstellar realms (realms have no separate steam age: their eras are ancient, medieval, early modern, modern, near future and interstellar), never ancient or medieval, and only to the cultures marked colonised or colonising under the 6c Part A rule (listed in `docs/second-tier-6b.md`), read by the culture asked for. The six recorded entries expected to change were wrong: all six are ancient or medieval, so none changes. The "Colonial Authority" form of government is unchanged.
 
 **17. Duplicates.** *Received 28 November 2026.* When the rule that tells two like names apart changes a name that begins with a possessive, the extra word goes in front: "Old Witch's Alley", not "Witch's Old Alley".
+
+## 17. Amendment, 28 November 2026: the last sensitive-culture and grammar faults
+
+This section is a dated amendment; earlier sections are as they were. Where it contradicts them, it governs.
+
+**1. No real famous people in the sensitive cultures.** For every culture key that maps to Polynesian or Andean, flagged famous people (rulers, chiefs, prophets and war leaders) take weight 0 in every fill. The famous-fifth rule isn't enough for living Indigenous peoples. Every regnal name in the two cultures is now flagged, the surviving older Andean lists included. Where a slot asks for a ruler, an ordinary given name takes the ruler's form of address ("King Sione"). In the near future and interstellar eras, a name these cultures borrow from another culture's table is never a flagged or regnal one. The starter templates for the two cultures leave the flagged names out.
+
+**2. No holy people.** The two cultures' holy forms and holy-people lists are removed, and no family names a holy person by title for them. Where a bracket still asks for a holy person and the culture names no saint, an ordinary person stands there. "Kahuna", "tohunga" and "prophet" are sensitive words (§16 item 13). Andean named saints stay under the saint rules, except in mystic orders.
+
+**3. Mystic orders.** For these cultures, mystic orders draw no holy person, prophet, saint or sacred word, in shapes, fills or signature frames. Neither Andean exception applies there. The lists stay full.
+
+**4. "Holy Faith"** (Santa Fe) is restored with the other Christian dedications in Andean saint eras. Holy Wisdom, Holy Church, Holy One, Holy See, Holy Lance, Holy Grail, "Holy Friars", "the Blessed Friars" and "Sisters of the Blessed Lantern" stay removed.
+
+**5. Possessives.** A person's name that ends in s, written with an apostrophe only ("Jacques'"), counts as a singular possessive, in the check and the sweep, and is mended like any other double possessive. A plural noun takes an apostrophe only ("Eight Passes' Crane Spring"), in settlement names as well as inside other names, and wherever the plural noun is the owner ("the Peasants' Campaign"). A surname spelt like a plural noun ("Mills's") keeps 's.
+
+**6. A place containing "of" after "of": held.** The third fault (a shape ending "of {place}" taking a place name that already contains " of ") is not fixed. It needs a further decision from the owner.
+
+**7. Saint lists.** Scottish drops Mungo, who is Kentigern. Ethiopian drops Lalibela, whose name is also the rock-hewn church site on the real-names list. Abreha and Atsbeha stay flagged. Every list keeps at least twenty counted names in every era.

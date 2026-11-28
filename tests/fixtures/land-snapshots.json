@@ -5901,8 +5901,8 @@
    "template": "Fort of {person}"
   },
   {
-   "text": "Church of Drostan",
-   "etymology": "church of [holy person: Drostan]",
+   "text": "Church of Cuthbert",
+   "etymology": "church of [holy person: Cuthbert]",
    "template": "Church of {saint}"
   },
   {
@@ -8170,8 +8170,8 @@
    "template": "Mount of {saint}"
   },
   {
-   "text": "Church of Lalibela in the Rock",
-   "etymology": "church of [holy person: Lalibela] in the rock",
+   "text": "Church of Tekle Haymanot in the Rock",
+   "etymology": "church of [holy person: Tekle Haymanot] in the rock",
    "template": "Church of {saint} in the Rock"
   },
   {
@@ -8180,8 +8180,8 @@
    "template": "{king:pos} Town"
   },
   {
-   "text": "Mount of Ewostatewos",
-   "etymology": "mount of [holy person: Ewostatewos]",
+   "text": "Mount of Iyasus Moa",
+   "etymology": "mount of [holy person: Iyasus Moa]",
    "template": "Mount of {saint}"
   },
   {

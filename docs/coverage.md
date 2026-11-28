@@ -1149,7 +1149,7 @@ People lists against brief §3.1 (core 60/60/60/15/15/24, second tier 30/30/30/8
 | aztec | historic, modern | 41/42 | 36 | 8/8 | 38 | 8/12 |
 | maya | historic, modern | 38/37 | 32 | 8/8 | 37 | 8/12 |
 | andean | historic, modern | 33/33 | 35 | 8/8 | 40 | 8/12 |
-| polynesian | historic, modern | 34/34 | – | 8/8 | 12 | 8/12 |
+| polynesian | historic, modern | 34/34 | – | 8/8 | 0 | 8/12 |
 | american | historic, modern | 35/34 | 42 | 8/8 | 12 | 8/12 |
 | general | – | – | – | – | – | 30/30 |
 

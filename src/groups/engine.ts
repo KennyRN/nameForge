@@ -12,7 +12,7 @@ import { type BiomeCatalogue, BUILT_IN_BIOMES, pluralOf } from "../biomes";
 import { deityHooks } from "../deities/hook";
 import { tribalCultureWeights } from "../lens";
 import { mulberry32 } from "../markov";
-import { breaksSaintsOrStones, sensitiveParent, drawSaint } from "../saints";
+import { breaksSaintsOrStones, sensitiveParent, drawSaint, saintsAllowed, SACRED_WORDS, SAINT_WORDING } from "../saints";
 import { boostContext, contextSaint, selfPatterns, TownTurn, type SettlementContext } from "../settlement/contextShared";
 import { generatePlaceNames } from "../names/engine";
 import { britishPlaceNamesRecipe } from "../names/recipe";
@@ -944,6 +944,8 @@ function initialsToken(ctx: Ctx, type: GroupType): Piece | undefined {
 /** A shape's weight here (§3.3, §8.3, §9). */
 function shapeWeight(ctx: Ctx, shape: GroupShape): number {
   if (shape.s && !shape.s.includes(ctx.setting)) return 0;
+  // §17: a sensitive culture's mystic orders draw no holy person, and no family of its names one where it has no saint.
+  if (/\{holy[}:]/.test(shape.p) && (noHolyPeople(ctx) || (!!sensitiveParent(ctx.saintCulture) && !saintsAllowed(sensitiveParent(ctx.saintCulture), ctx.saintEra)))) return 0;
   if (shape.deity && !deityShapeAllowed(ctx, shape)) return 0;
   // §8.3: invented surnames and houses only with General, Celtic and Germanic.
   if (ctx.mode === "invented" && /\{(surname|house)\}/.test(shape.p) && !GROUP_DATA.people.surnameTraditions.includes(ctx.people?.key ?? "general")) {
@@ -1066,6 +1068,8 @@ function renderShape(ctx: Ctx, type: GroupType, listType: GroupType, shape: Grou
   };
 }
 
+const noHolyPeople = (ctx: Ctx): boolean => ctx.family.key === "mystic" && !!sensitiveParent(ctx.saintCulture);
+
 /** §11.2, §11.5 and §12: length, repetition and safeguards. */
 function acceptable(ctx: Ctx, text: string, formal: boolean): boolean {
   const words = text.split(" ").filter((w) => w && w !== "&");
@@ -1078,6 +1082,8 @@ function acceptable(ctx: Ctx, text: string, formal: boolean): boolean {
   if (ctx.setting === "SF" && hasSpaceBlock(text)) return false;
   if (breaksGroupColourRule(text)) return false;
   if (breaksSaintsOrStones(text, ctx.saintCulture, ctx.saintEra)) return false;
+  // §17: nor a prophet or any sacred word, with neither Andean exception.
+  if (noHolyPeople(ctx) && SACRED_WORDS.test(text)) return false;
   return true;
 }
 
@@ -1323,7 +1329,8 @@ function generateGroupNamesInner(options: GroupOptions): GroupBatch {
   if (!culture || !family || !contentKey(culture)) return batch;
   const guards = options.safeguards ?? { block: GROUP_DATA.safeguards.block, flag: GROUP_DATA.safeguards.flag, flagListBlocks: GROUP_DATA.safeguards.flagListBlocks };
   const block = new Set([...guards.block, ...(guards.flagListBlocks ? guards.flag : [])].map(norm));
-  const ok = (text: string) => !breaksSaintsOrStones(text, culture, options.genre ?? "fantasy") && !block.has(norm(text)) && !breaksGroupColourRule(text) && (options.people !== "invented" || noBracket(text));
+  const bare = family.key === "mystic" && !!sensitiveParent(culture);
+  const ok = (text: string) => !(bare && (SACRED_WORDS.test(text) || SAINT_WORDING.test(text))) && !breaksSaintsOrStones(text, culture, options.genre ?? "fantasy") && !block.has(norm(text)) && !breaksGroupColourRule(text) && (options.people !== "invented" || noBracket(text));
   // 5d §14.1: the words are drawn to fit the setting's eras and to be fantastic only where it is (a supernatural court always is).
   const genre = options.genre ?? "fantasy";
   const ctx = { eras: GENRE_ERAS[genre], fantastic: family.section === "supernaturalCourts" || (!!options.fantastic && genre !== "scifi") };
@@ -1333,7 +1340,7 @@ function generateGroupNamesInner(options: GroupOptions): GroupBatch {
 function generateGroupNamesCore(options: GroupOptions): GroupBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateGroupNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true, saintCulture: options.culture ?? options.tradition });
+  if (fillMode) return fillPeopleBatch(generateGroupNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true, saintCulture: options.culture ?? options.tradition, noSacred: options.family === "mystic" && !!sensitiveParent(options.culture ?? options.tradition) });
   const family = findFamily(options.family);
   if (!family) throw new Error(`Unknown family “${options.family}”.`);
   if (options.series && !options.type) throw new Error("Series needs a type.");

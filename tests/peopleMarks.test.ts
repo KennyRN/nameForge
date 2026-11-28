@@ -31,5 +31,6 @@ test("Polynesian marks: every name the filler gives is a table name with its mar
     assert.ok(known.has(given), `${given} is not a table name`);
     if (MARKED.test(given)) marked++;
   }
-  assert.ok(marked > 20, `${marked} marked names in 200`);
+  // §17: the flagged names, six of them marked, are no longer drawn, so the marked share is lower than it was.
+  assert.ok(marked >= 15, `${marked} marked names in 200`);
 });

@@ -1920,11 +1920,9 @@ Polynesian, Aztec, Maya, Andean and American, rewritten: ordinary attested names
 
 **Female given names** (34): Leilani (10), Mere (10), Seini (10), Sina (10), Tiare (10), Nalani (7), Aroha (7), Lupe (7), Losa (7), Hinano (7), Malia (5), Huia (5), ʻEmeli (5), Tala (5), Moeata (5), Pua (5), Kiri (3), Sela (3), Ioana (3), Vaiana (3), Keala (3), Rina (3), Kalolaine (3), Heiata (3), Noelani (2), Ruiha (2), Sisilia (2), Tehani (2), ʻAna (2), Ngaio (2), Kaʻahumanu (2)ʳ, Liliʻuokalani (2)ʳ, Kapiʻolani (2)ʳ, Sālote (2)ʳ
 
-**Regnal names, male:** Kamehameha (10), Liholiho (10), Kauikeaouli (10), Lunalilo (10), Kalākaua (10), Pōmare (7), Tāwhiao (7), Taufaʻāhau (7)
+**Regnal names, male:** Kamehameha (10)ʳ, Liholiho (10)ʳ, Kauikeaouli (10)ʳ, Lunalilo (10)ʳ, Kalākaua (10)ʳ, Pōmare (7)ʳ, Tāwhiao (7)ʳ, Taufaʻāhau (7)ʳ
 
-**Regnal names, female:** Liliʻuokalani (10), Kapiʻolani (10), Emma (10), Sālote (10), Kaʻahumanu (10), Kīnaʻu (7), Kaʻiulani (7), Pauahi (7)
-
-**Holy and wise:** Te Kooti (10), Te Whiti (10), Tohu (10), Rua Kenana (10), Wiremu Rātana (10), Papahurihia (7), Titokowaru (7), Damien (7), Marianne (7), Kapihe (7), Kamakau (5), Haumata (5)
+**Regnal names, female:** Liliʻuokalani (10)ʳ, Kapiʻolani (10)ʳ, Emma (10)ʳ, Sālote (10)ʳ, Kaʻahumanu (10)ʳ, Kīnaʻu (7)ʳ, Kaʻiulani (7)ʳ, Pauahi (7)ʳ
 
 #### modern
 
@@ -1940,11 +1938,9 @@ Polynesian, Aztec, Maya, Andean and American, rewritten: ordinary attested names
 
 **Female given names** (46): Leilani (10, ST MO), Mere (10, ST MO), Seini (10, ST MO), Sina (10, ST MO), Tiare (10, ST MO), Nalani (7, ST), Aroha (7, ST), Lupe (7, ST), Losa (7, ST), Hinano (7, ST), Malia (5, ST), Huia (5, ST), ʻEmeli (5, ST), Tala (5, ST), Moeata (5, ST), Pua (5, ST), Kiri (3, ST), Sela (3, ST), Ioana (3, ST), Vaiana (3, ST), Keala (3, ST), Rina (3, ST), Kalolaine (3, ST), Heiata (3, ST), Noelani (2, ST), Ruiha (2, ST), Sisilia (2, ST), Tehani (2, ST), ʻAna (2, ST), Ngaio (2, ST), Moana (2, MO), Mahina (2, MO), Kalea (2, MO), Anahera (2, MO), Kahurangi (2, MO), Mereana (2, MO), Maia (2, MO), Ailani (2, MO), Hinewai (2, MO), Kiele (2, MO), Alana (2, MO), Hana (2, MO), Marama (2, MO), Kaia (2, MO), Pania (2, MO), Awhina (2, MO)
 
-**Regnal names, male:** Kamehameha (10), Liholiho (10), Kauikeaouli (10), Lunalilo (10), Kalākaua (10), Pōmare (7), Tāwhiao (7), Taufaʻāhau (7)
+**Regnal names, male:** Kamehameha (10)ʳ, Liholiho (10)ʳ, Kauikeaouli (10)ʳ, Lunalilo (10)ʳ, Kalākaua (10)ʳ, Pōmare (7)ʳ, Tāwhiao (7)ʳ, Taufaʻāhau (7)ʳ
 
-**Regnal names, female:** Liliʻuokalani (10), Kapiʻolani (10), Emma (10), Sālote (10), Kaʻahumanu (10), Kīnaʻu (7), Kaʻiulani (7), Pauahi (7)
-
-**Holy and wise:** Te Kooti (10), Te Whiti (10), Tohu (10), Rua Kenana (10), Wiremu Rātana (10), Papahurihia (7), Titokowaru (7), Damien (7), Marianne (7), Kapihe (7), Kamakau (5), Haumata (5)
+**Regnal names, female:** Liliʻuokalani (10)ʳ, Kapiʻolani (10)ʳ, Emma (10)ʳ, Sālote (10)ʳ, Kaʻahumanu (10)ʳ, Kīnaʻu (7)ʳ, Kaʻiulani (7)ʳ, Pauahi (7)ʳ
 
 ### Aztec
 
@@ -1986,8 +1982,6 @@ Polynesian, Aztec, Maya, Andean and American, rewritten: ordinary attested names
 
 **Regnal names, female:** Isabel (10), Maria (10), Victoria (10), Eugenia (10), Amelia (10), Carlota (7), Mercedes (7), Cristina (7)
 
-**Holy and wise:** Teresa (10), Ignatius (10), John (10), Francis (10), Vincent (10), Rita (7), Joseph (7), Isidore (7), Josemaria (7), Dominic (7), Rose (5), Anthony (5)
-
 ### Maya
 
 #### historic
@@ -2028,8 +2022,6 @@ Polynesian, Aztec, Maya, Andean and American, rewritten: ordinary attested names
 
 **Regnal names, female:** Isabel (10), Maria (10), Victoria (10), Eugenia (10), Amelia (10), Carlota (7), Mercedes (7), Cristina (7)
 
-**Holy and wise:** Teresa (10), Ignatius (10), John (10), Francis (10), Vincent (10), Rita (7), Joseph (7), Isidore (7), Josemaria (7), Dominic (7), Rose (5), Anthony (5)
-
 ### Andean
 
 #### historic
@@ -2046,11 +2038,9 @@ Polynesian, Aztec, Maya, Andean and American, rewritten: ordinary attested names
 
 **Female given names** (33): Sisa (10), Chaska (10), Wayra (10), Sumaq (10), Mayu (10), Yana (7), Chimpu (7), Cura Ocllo (7)ʳ, Contarhuacho (7)ʳ, Chimpu Ocllo (7)ʳ, Maria (5, EM ST), Isabel (5, EM ST), Ana (5, EM ST), Juana (5, EM ST), Catalina (5, EM ST), Francisca (5, EM ST), Beatriz (3, EM ST), Magdalena (3, EM ST), Lucia (3, EM ST), Marta (3, EM ST), Luisa (3, EM ST), Ines (3, EM ST), Leonor (3, EM ST), Dominga (3, EM ST), Petrona (2, EM ST), Rosa (2, EM ST), Josefa (2, EM ST), Ursula (2, EM ST), Paula (2, EM ST), Teresa (2, EM ST), Rosario (2, EM ST), Clara (2, EM ST), Antonia (2, EM ST)
 
-**Regnal names, male:** Pachacuti (10), Tupac Yupanqui (10), Huayna Capac (10), Huascar (10), Atahualpa (10), Manco Inca (7), Viracocha Inca (7), Inca Roca (7)
+**Regnal names, male:** Pachacuti (10)ʳ, Tupac Yupanqui (10)ʳ, Huayna Capac (10)ʳ, Huascar (10)ʳ, Atahualpa (10)ʳ, Manco Inca (7)ʳ, Viracocha Inca (7)ʳ, Inca Roca (7)ʳ
 
-**Regnal names, female:** Anahuarque (10), Chuqui Llanto (10), Rahua Ocllo (10), Cusi Rimay (10), Contarhuacho (10), Chimpu Ocllo (7), Cura Ocllo (7), Pillcu Huaco (7)
-
-**Holy and wise:** Guaman Poma (10), Santacruz Pachacuti (10), Rose (10), Martin de Porres (10), Toribius (10), Francis Solano (7), Juan Macias (7), Titu Atauchi (7), Wari Kuri (7), Juan Santos (7), Calixto (5), Santiago (5), Miguel (5), Anthony (5)
+**Regnal names, female:** Anahuarque (10)ʳ, Chuqui Llanto (10)ʳ, Rahua Ocllo (10)ʳ, Cusi Rimay (10)ʳ, Contarhuacho (10)ʳ, Chimpu Ocllo (7)ʳ, Cura Ocllo (7)ʳ, Pillcu Huaco (7)ʳ
 
 #### modern
 
@@ -2066,11 +2056,9 @@ Polynesian, Aztec, Maya, Andean and American, rewritten: ordinary attested names
 
 **Female given names** (46): Maria (10, ST MO), Rosa (10, ST MO), Juana (10, ST MO), Ana (10, ST MO), Carmen (10, ST MO), Julia (7, ST), Gladys (7, ST), Elena (7, ST), Teresa (7, ST), Luz (7, ST), Marleni (5, ST), Sonia (5, ST), Norma (5, ST), Flor (5, ST), Marta (5, ST), Lucia (5, ST), Isabel (3, ST), Victoria (3, ST), Silvia (3, ST), Paulina (3, ST), Dina (3, ST), Nancy (3, ST), Yolanda (3, ST), Edith (3, ST), Margarita (2, ST), Beatriz (2, ST), Gloria (2, ST), Felicitas (2, ST), Justina (2, ST), Eulalia (2, ST), Valentina (2, MO), Camila (2, MO), Luciana (2, MO), Mia (2, MO), Sofia (2, MO), Isabella (2, MO), Ximena (2, MO), Sumaq (2, MO), Chaska (2, MO), Wayra (2, MO), Kiara (2, MO), Nayeli (2, MO), Mariana (2, MO), Natalia (2, MO), Luna (2, MO), Alessia (2, MO)
 
-**Regnal names, male:** Alfonso (10), Carlos (10), Juan (10), Felipe (10), Fernando (10), Luis (7), Pedro (7), Joao (7)
+**Regnal names, male:** Alfonso (10)ʳ, Carlos (10)ʳ, Juan (10)ʳ, Felipe (10)ʳ, Fernando (10)ʳ, Luis (7)ʳ, Pedro (7)ʳ, Joao (7)ʳ
 
-**Regnal names, female:** Isabel (10), Maria (10), Victoria (10), Eugenia (10), Amelia (10), Carlota (7), Mercedes (7), Cristina (7)
-
-**Holy and wise:** Teresa (10), Ignatius (10), John (10), Francis (10), Vincent (10), Rita (7), Joseph (7), Isidore (7), Josemaria (7), Dominic (7), Rose (5), Anthony (5)
+**Regnal names, female:** Isabel (10)ʳ, Maria (10)ʳ, Victoria (10)ʳ, Eugenia (10)ʳ, Amelia (10)ʳ, Carlota (7)ʳ, Mercedes (7)ʳ, Cristina (7)ʳ
 
 ### American
 
@@ -2131,9 +2119,9 @@ David MD; Teilo MD; Dyfrig MD; Illtyd MD; Padarn MD; Beuno MD; Deiniol MD; Cadog
 
 ### scottish
 
-Counted names by era: MD 25, EM 25, ST 25, MO 25.
+Counted names by era: MD 24, EM 24, ST 24, MO 24.
 
-Columba MD; Kentigern MD; Ninian MD; Moluag MD; Adomnan MD; Margaret MD (C); Machar MD; Serf MD; Cuthbert MD; Drostan MD; Fillan MD; Maelrubha MD; Brendan MD; Donnan MD; Bride MD; Mungo MD; Ethernan MD; Kessog MD; Blane MD; Comgall MD; Magnus MD; Duthac MD; Baithene MD; Bega MD; Andrew MD (C).
+Columba MD; Kentigern MD; Ninian MD; Moluag MD; Adomnan MD; Margaret MD (C); Machar MD; Serf MD; Cuthbert MD; Drostan MD; Fillan MD; Maelrubha MD; Brendan MD; Donnan MD; Bride MD; Ethernan MD; Kessog MD; Blane MD; Comgall MD; Magnus MD; Duthac MD; Baithene MD; Bega MD; Andrew MD (C).
 
 ### irish
 
@@ -2215,9 +2203,9 @@ Basil AN; Gregory MD; Athanasius MD; Demetrius AN; Spyridon AN; Helena AN (U); J
 
 ### ethiopian
 
-Counted names by era: MD 28, EM 29, ST 29, MO 29.
+Counted names by era: MD 27, EM 28, ST 28, MO 28.
 
-Frumentius MD; Aregawi MD; Pantelewon MD; Garima MD; Aftse MD; Alef MD; Sehma MD; Guba MD; Liqanos MD; Yimata MD; Abreha MD (flagged); Atsbeha MD (flagged); Yared MD; Kaleb MD; Lalibela MD; Tekle Haymanot MD; Gebre Menfes Kidus MD; Ewostatewos MD; Iyasus Moa MD; Samuel of Waldebba MD; Zena Marqos MD; Kristos Samra MD; Walatta Petros EM; George MD (C); Hanna MD (U); Mary MD (U); Michael MD (U); Gabriel MD (U); John the Baptist MD (U); Peter MD (U); Paul MD (U).
+Frumentius MD; Aregawi MD; Pantelewon MD; Garima MD; Aftse MD; Alef MD; Sehma MD; Guba MD; Liqanos MD; Yimata MD; Abreha MD (flagged); Atsbeha MD (flagged); Yared MD; Kaleb MD; Tekle Haymanot MD; Gebre Menfes Kidus MD; Ewostatewos MD; Iyasus Moa MD; Samuel of Waldebba MD; Zena Marqos MD; Kristos Samra MD; Walatta Petros EM; George MD (C); Hanna MD (U); Mary MD (U); Michael MD (U); Gabriel MD (U); John the Baptist MD (U); Peter MD (U); Paul MD (U).
 
 ### egyptian
 

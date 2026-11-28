@@ -31,6 +31,8 @@ const SECOND_SIZES = { male: 30, female: 30, surnames: 30, regnalMale: 8, regnal
 /** Minimums (review amendment: a list may be larger when a built-in template is). */
 const SIZES = { male: 60, female: 60, surnames: 60, regnalMale: 15, regnalFemale: 15, holy: 24 } as const;
 
+const NO_HOLY = ["polynesian", "andean"];
+
 test("every core culture has the periods the brief names: Anglo-Saxon historic only, the rest both", () => {
   assert.deepEqual([...PEOPLE_CULTURES].sort(), [...CORE, ...SECOND].sort());
   assert.equal(SECOND.length, 30);
@@ -55,7 +57,8 @@ test("list sizes meet the §3.1 minimums for the core cultures", () => {
         }
         assert.ok((list?.length ?? 0) >= n, `${c}/${p}/${k}: ${list?.length} < ${n}`);
       }
-      assert.ok(t.holyForms.length > 0 && t.rulerForms.male.length > 0 && t.rulerForms.female.length > 0, `${c}/${p} forms`);
+      // §17: Polynesian and Andean have no holy people and no form of address for one.
+      assert.ok((t.holyForms.length > 0) !== NO_HOLY.includes(c) && t.rulerForms.male.length > 0 && t.rulerForms.female.length > 0, `${c}/${p} forms`);
     }
   }
 });
@@ -72,13 +75,15 @@ test("list sizes meet the §3.1 second-tier minimums, and surnames are absent ex
           continue;
         }
         // Brief §16: for these four the saint list replaces the "holy" table.
-        if (k === "holy" && SAINT_LIST_ONLY.has(c)) {
-          assert.equal(list, undefined, `${c}/${p} has one saint source`);
+        // §17: Polynesian has no holy people at all.
+        if (k === "holy" && (SAINT_LIST_ONLY.has(c) || NO_HOLY.includes(c))) {
+          assert.equal(list, undefined, `${c}/${p} has one saint source or none`);
           continue;
         }
         assert.ok((list?.length ?? 0) >= n, `${c}/${p}/${k}: ${list?.length} < ${n}`);
       }
-      assert.ok(t.holyForms.length > 0 && t.rulerForms.male.length > 0 && t.rulerForms.female.length > 0, `${c}/${p} forms`);
+      // §17: Polynesian and Andean have no holy people and no form of address for one.
+      assert.ok((t.holyForms.length > 0) !== NO_HOLY.includes(c) && t.rulerForms.male.length > 0 && t.rulerForms.female.length > 0, `${c}/${p} forms`);
     }
   }
 });
@@ -101,7 +106,7 @@ test("no duplicates in a list, every weight a positive whole number, and at most
         const flagged = list.filter((e) => entryFlag(e) !== "").length;
         assert.ok(flagged <= list.length / 5, `${c}/${p}/${k}: ${flagged} royal or saintly names of ${list.length}`);
       }
-      for (const forms of [t.holyForms, t.rulerForms.male, t.rulerForms.female]) assert.equal(forms.reduce((s, f) => s + f[1], 0), 100, `${c}/${p} form weights`);
+      for (const forms of [...(NO_HOLY.includes(c) ? [] : [t.holyForms]), t.rulerForms.male, t.rulerForms.female]) assert.equal(forms.reduce((s, f) => s + f[1], 0), 100, `${c}/${p} form weights`);
     }
   }
 });

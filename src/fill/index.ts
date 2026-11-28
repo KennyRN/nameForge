@@ -7,7 +7,7 @@
 // so the filler can be wired in module by module without changing any output on the way.
 
 import FILL from "../data/fill.json";
-import { breaksSaintsOrStones } from "../saints";
+import { breaksSaintsOrStones, SACRED_WORDS, SAINT_WORDING } from "../saints";
 
 export type FillMode = "real" | "generated";
 export type FillPeriod = "historic" | "modern";
@@ -24,6 +24,8 @@ export interface FillContext {
   culture: string;
   /** Brief §16: whose saints a holy fill draws, where that isn't the fill culture (a group's picked culture). */
   saintCulture?: string;
+  /** §17: no saint and no sacred word in any fill (a sensitive culture's mystic orders). */
+  noSacred?: boolean;
   /** Brief §16: the era whose saint rules apply, where the fill era doesn't say it (a realm's own era names). */
   saintEra?: string;
   /** An era code, or a band's genre (`fantasy`, `modern`, `scifi`) for the modules that store only a band. */
@@ -201,7 +203,8 @@ const NAME_TITLES: Record<string, "male" | "female"> = { Sir: "male", Lord: "mal
 const BARE_TITLE = new RegExp(`^(${Object.keys(NAME_TITLES).join("|")})(?=['’]s\\b|$)`);
 
 /** §16: a fill keeps the saint and standing-stone rules of the state it fills; American mission names are settlement names (§15). */
-const breaksFill = (fill: string, ctx: FillContext, era: FillEra): boolean => ctx.culture !== "american" && breaksSaintsOrStones(fill, ctx.saintCulture ?? ctx.culture, ctx.saintEra ?? era);
+const breaksFill = (fill: string, ctx: FillContext, era: FillEra): boolean =>
+  (!!ctx.noSacred && (SACRED_WORDS.test(fill) || SAINT_WORDING.test(fill))) || (ctx.culture !== "american" && breaksSaintsOrStones(fill, ctx.saintCulture ?? ctx.culture, ctx.saintEra ?? era));
 
 /**
  * Replaces each bracket in a name that a registered source can fill, by the rules of brief §5.3:

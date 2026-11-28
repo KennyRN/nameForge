@@ -25,7 +25,7 @@ export const LISTS = {
     ["Columba", 10, "MD"], ["Kentigern", 10, "MD"], ["Ninian", 10, "MD"], ["Moluag", 10, "MD"], ["Adomnan", 10, "MD"],
     ["Margaret", 10, "MD"], ["Machar", 7, "MD"], ["Serf", 7, "MD"], ["Cuthbert", 7, "MD"], ["Drostan", 7, "MD"],
     ["Fillan", 5, "MD"], ["Maelrubha", 5, "MD"], ["Brendan", 5, "MD"], ["Donnan", 5, "MD"], ["Bride", 5, "MD"],
-    ["Mungo", 5, "MD"], ["Ethernan", 3, "MD"], ["Kessog", 3, "MD"], ["Blane", 3, "MD"], ["Comgall", 3, "MD"],
+    ["Ethernan", 3, "MD"], ["Kessog", 3, "MD"], ["Blane", 3, "MD"], ["Comgall", 3, "MD"],
     ["Magnus", 3, "MD"], ["Duthac", 3, "MD"], ["Baithene", 3, "MD"], ["Bega", 3, "MD"], ["Andrew", 10, "MD"]
   ],
   "irish": [
@@ -144,7 +144,7 @@ export const LISTS = {
   "ethiopian": [
     ["Frumentius", 10, "MD"], ["Aregawi", 10, "MD"], ["Pantelewon", 10, "MD"], ["Garima", 10, "MD"], ["Aftse", 10, "MD"],
     ["Alef", 7, "MD"], ["Sehma", 7, "MD"], ["Guba", 7, "MD"], ["Liqanos", 7, "MD"], ["Yimata", 7, "MD"],
-    ["Abreha", 5, "MD", "?"], ["Atsbeha", 5, "MD", "?"], ["Yared", 5, "MD"], ["Kaleb", 5, "MD"], ["Lalibela", 5, "MD"],
+    ["Abreha", 5, "MD", "?"], ["Atsbeha", 5, "MD", "?"], ["Yared", 5, "MD"], ["Kaleb", 5, "MD"],
     ["Tekle Haymanot", 5, "MD"], ["Gebre Menfes Kidus", 3, "MD"], ["Ewostatewos", 3, "MD"], ["Iyasus Moa", 3, "MD"], ["Samuel of Waldebba", 3, "MD"],
     ["Zena Marqos", 3, "MD"], ["Kristos Samra", 3, "MD"], ["Walatta Petros", 3, "EM"], ["George", 10, "MD"], ["Hanna", 5, "MD"],
     ["Mary", 5, "MD"], ["Michael", 5, "MD"], ["Gabriel", 5, "MD"], ["John the Baptist", 5, "MD"], ["Peter", 5, "MD"],

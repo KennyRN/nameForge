@@ -17,6 +17,8 @@ const made = [];
 for (const [culture, periods] of Object.entries(people.cultures)) {
   for (const [period, table] of Object.entries(periods)) {
     if (COVERED.has(`${culture}/${period}`)) continue;
+    // §17: no famous figure in a sensitive culture's template.
+    if (["polynesian", "andean"].includes(culture)) for (const key of ["male", "female"]) table[key] = table[key].filter((e) => !e[2]?.includes("r"));
     const sections = [
       { name: "Male", items: table.male.map((e) => e[0]) },
       { name: "Female", items: table.female.map((e) => e[0]) },

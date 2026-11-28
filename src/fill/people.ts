@@ -9,7 +9,7 @@ import BYNAMES from "../data/bynames.json";
 import FILL from "../data/fill.json";
 import PEOPLE from "../data/people.json";
 import GROUP_NAMES from "../data/group-names.json";
-import { SAINT_DATA, SAINT_WORDING, saintPool } from "../saints";
+import { SAINT_DATA, SAINT_WORDING, saintPool, sensitiveParent } from "../saints";
 import { NORTH } from "../northData";
 import { eraWeights, PERSON_SLOT_FORMS, peopleSourceFor, peopleTable, type PeopleEntry, type PeoplePeriod, type PeopleTable } from "../people";
 import { generatedName, type GeneratedList } from "../peopleGenerated";
@@ -107,7 +107,11 @@ function surname(c: Ctx, sex: "male" | "female"): string {
   return draw(c.table.surnames, c.req.era, c.req.rng, c.req.avoid, CAPPED.has(c.culture));
 }
 
-const regnal = (c: Ctx, sex: "male" | "female"): string => draw(sex === "male" ? c.table.regnalMale : c.table.regnalFemale, c.req.era, c.req.rng, c.req.avoid, CAPPED.has(c.culture));
+/** A ruler's name; where the table has none to give (§17), an ordinary given name. */
+const regnal = (c: Ctx, sex: "male" | "female"): string => {
+  const list = sex === "male" ? c.table.regnalMale : c.table.regnalFemale;
+  return list.length > 0 ? draw(list, c.req.era, c.req.rng, c.req.avoid, CAPPED.has(c.culture)) : given(c, sex);
+};
 
 /** Says one person slot in its form. */
 function person(c: Ctx, slot: string, known?: "male" | "female", plain = false): string | undefined {
@@ -165,6 +169,8 @@ function holy(c: Ctx, plain = false): string {
     const styles = SAINT_DATA.universal.includes(name) || SAINT_DATA.colonialRegional[c.req.saintCulture ?? c.req.culture] ? [] : c.table.holyForms.filter((f) => SAINT_STYLE.test(f[0]));
     return (styles.length > 0 ? weighted(styles, roll) : "Saint {n}").replace("{n}", name);
   }
+  // §17: a sensitive culture has no holy people: where it names no saint, an ordinary person stands there.
+  if (sensitiveParent(c.req.culture)) return draw(c.table.male, c.req.era, c.req.rng, c.req.avoid);
   let list = holyPeople(c.culture, c.table);
   let table = c.table;
   if (list.length === 0) {

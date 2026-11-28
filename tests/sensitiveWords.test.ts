@@ -25,9 +25,9 @@ function allowed(name: string, module: string, culture: string, era: string): bo
 }
 
 test("§16: the words, their forms and compounds are matched, and only the two exceptions pass", () => {
-  for (const name of ["Sacred Ground", "Marae of Teiva", "the Holy Keepers", "the Hallowed Register", "The Pilgrims' Road", "Priest's Bay", "Herbs-Holy Charter", "Wars-Ancestral Epic", "Ancestors-Black Charter", "Spirit Lamp"])
+  for (const name of ["Sacred Ground", "Marae of Teiva", "the Holy Keepers", "the Hallowed Register", "The Pilgrims' Road", "Priest's Bay", "Herbs-Holy Charter", "Wars-Ancestral Epic", "Ancestors-Black Charter", "Spirit Lamp", "the Kahuna's Cove", "Tohunga Rise", "[prophet]'s Circle", "League of the Holy Friars"])
     for (const c of SENSITIVE) assert.ok(breaksSacred(name, c, "MD"), `${c}: ${name}`);
-  for (const name of ["Spiritualist Circle", "Pack of the Bronze Shallows"]) for (const c of SENSITIVE) assert.ok(!breaksSacred(name, c, "MO"), name);
+  for (const name of ["Spiritualist Circle", "Pack of the Bronze Shallows", "Book of Prophecy"]) for (const c of SENSITIVE) assert.ok(!breaksSacred(name, c, "MO"), name);
   assert.ok(!breaksSacred("the Blessed Teresa's Ford", "andean", "NF"));
   assert.ok(breaksSacred("Sisters of the Blessed Lantern", "andean", "MO"));
   assert.ok(breaksSacred("the Blessed Teresa", "andean", "AN"), "not before the saint eras");

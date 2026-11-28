@@ -4,7 +4,7 @@ import "../src/fill/batch";
 import "../src/places/sources";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { grammarFix, mendBatch, PHRASE_IN_NAME, PLURAL_THEN_SINGULAR, UNFINISHED_POSSESSIVE } from "../src/grammarFix";
+import { grammarFix, mendBatch, PHRASE_IN_NAME, PLURAL_GIVEN_S, PLURAL_THEN_SINGULAR, STACKED_POSSESSIVES, UNFINISHED_POSSESSIVE } from "../src/grammarFix";
 import { probeOfferedCultures, probeSpecs } from "./fixtures/lensOffersProbe";
 
 function mends(pattern: RegExp, cases: [string, string][]) {
@@ -33,7 +33,28 @@ test("a phrase name inside another name reads as one name", () => {
 
 test("a plural possessive in front of a singular one goes; an owner in front of a plural one stands", () => {
   mends(PLURAL_THEN_SINGULAR, [["Pilgrims' Saint's Way", "Saint's Way"], ["Drovers' Satrap's Causeway", "Satrap's Causeway"], ["Chandlers' Chief's Quarter", "Chief's Quarter"], ["Long Pilgrims' Hermit's Path", "Long Hermit's Path"]]);
-  stands(["Elvira's Pilgrims' Lodge", "Pilgrims' Road to Saint Chad's Well", "James' Hall", "Claes' Harbour Saint's Fountain", "Pilgrims' Way"]);
+  stands(["Elvira's Pilgrims' Lodge", "Pilgrims' Road to Saint Chad's Well", "James' Hall", "Claes' Harbour", "Pilgrims' Way"]);
+});
+
+test("§17: a person's name that ends in s, with the apostrophe alone, is a singular possessive in a double", () => {
+  for (const name of ["Jacques' Clearing Hermit's Peak", "Claes' Harbour Saint's Fountain"]) assert.ok(STACKED_POSSESSIVES.test(name), name);
+  assert.equal(mendBatch({ names: [{ text: "Jacques' Clearing Hermit's Peak", words: [{ word: "Hermit's Peak" }] }] }).names[0].text, "Hermit's Peak");
+  stands(["Jacques' Clearing", "Claes' Harbour"]);
+});
+
+test("§17: a plural noun takes an apostrophe alone; a surname spelt like one keeps 's", () => {
+  mends(PLURAL_GIVEN_S, [["Eight Passes's Crane Spring", "Eight Passes' Crane Spring"], ["the Peasants's Campaign", "the Peasants' Campaign"], ["Lady of the Fields's Month", "Lady of the Fields' Month"]]);
+  stands(["Alfred Mills's Library", "Edward Wells's Croft", "Davies's Mill", "Thomas's Crossing"]);
+});
+
+test("§17: no module gives a plural noun 's at seeds 1 to 3, people real", () => {
+  const bad: string[] = [];
+  for (const spec of probeSpecs() as any[]) for (const culture of probeOfferedCultures(spec) as string[]) for (const seed of [1, 2, 3]) {
+    const state = { ...spec.state(), [spec.culture]: culture };
+    for (const name of spec.run("people" in state ? { ...state, people: "real" } : state, seed) as string[])
+      if (PLURAL_GIVEN_S.test(name)) bad.push(`${spec.key}/${culture}/s${seed}: ${name}`);
+  }
+  assert.deepEqual(bad.slice(0, 20), []);
 });
 
 test("a mended name that would repeat another takes its extra word in front of a possessive", () => {

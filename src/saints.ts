@@ -56,7 +56,7 @@ export const breaksStones = (text: string, culture: string | undefined): boolean
  * letters ("Shallows", "Spiritualist") is another word. Andean saint wording stands under the saint rules: "the Blessed" before a name on the Andean list, in its saint eras. "Sun Temple of
  * {town}" is allowed only where the buildings engine says so.
  */
-export const SACRED_WORDS = /(?<!\p{L})(?:sacred|maraes?|holy|hallowed|temples?|shrines?|oracles?|priests?|pilgrims?|pilgrimages?|blessed|spirits?|ancestors?|ancestral)(?!\p{L})/iu;
+export const SACRED_WORDS = /(?<!\p{L})(?:sacred|maraes?|holy|hallowed|temples?|shrines?|oracles?|priests?|pilgrims?|pilgrimages?|blessed|spirits?|ancestors?|ancestral|prophets?|kahunas?|tohungas?)(?!\p{L})/iu;
 const SENSITIVE = new Set(["polynesian", "andean"]);
 /** The local culture keys, and the lens cultures each stands under (lens.json: the vehicle mapping's local entries). */
 const LOCAL = (LENS as unknown as { mappings: { cultures: { vehicle: { entries: Record<string, { lens: string[]; local?: boolean }> } } } }).mappings.cultures.vehicle.entries;
@@ -66,7 +66,7 @@ export function sensitiveParent(culture: string | undefined): string | undefined
   return SENSITIVE.has(key) ? key : LOCAL[key]?.lens.find((l) => SENSITIVE.has(l));
 }
 /** §16: the Christian dedications that hold a sacred word; Andean's saint eras keep them. */
-export const CHRISTIAN_DEDICATIONS = ["Holy Cross", "Holy Trinity", "Holy Spirit", "Holy Ghost"];
+export const CHRISTIAN_DEDICATIONS = ["Holy Cross", "Holy Trinity", "Holy Spirit", "Holy Ghost", "Holy Faith"];
 const DEDICATION = new RegExp(`(?<!\\p{L})(?:${CHRISTIAN_DEDICATIONS.join("|")})(?!\\p{L})`, "gu");
 export function breaksSacred(text: string, culture: string | undefined, era: string | undefined): boolean {
   const parent = sensitiveParent(culture);

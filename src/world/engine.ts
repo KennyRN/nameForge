@@ -6,6 +6,7 @@
 // culture's own names. All randomness comes from one seeded stream; Markov models take sub-seeds
 // from it, as the river engine does.
 
+import { PLURAL_GIVEN_S, pluralApostrophes } from "../grammarFix";
 import "../lexiconWiring";
 import LENS from "../data/lens.json";
 import { breaksSacred, breaksStones, drawSaint, SAINT_WORDING, saintFault, saintsAllowed } from "../saints";
@@ -603,7 +604,8 @@ export function generateWorldPlaceNames(options: WorldOptions & { count: number;
   }
   const notices = renderer.getNotices();
   if (names.length < count) notices.push(`Only ${names.length} names could be generated.`);
-  return { names, seed, notices };
+  // §17: a name on a plural noun takes an apostrophe alone ("Reeds' City"), mended once the batch is drawn.
+  return { names: names.map((n) => (PLURAL_GIVEN_S.test(n.text) ? { ...n, text: pluralApostrophes(n.text) } : n)), seed, notices };
 }
 
 /** History label: "world place names · Egyptian · Pharaonic" (the era only where there is a choice). */

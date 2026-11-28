@@ -5,7 +5,7 @@
 import "../../src/lensRosterSources";
 import "../../src/fill/batch";
 import "../../src/places/sources";
-import { PHRASE_IN_NAME, PLURAL_THEN_SINGULAR, STACKED_POSSESSIVES, UNFINISHED_POSSESSIVE } from "../../src/grammarFix";
+import { PHRASE_IN_NAME, PLURAL_GIVEN_S, PLURAL_THEN_SINGULAR, STACKED_POSSESSIVES, UNFINISHED_POSSESSIVE } from "../../src/grammarFix";
 import { probeOfferedCultures, probeSpecs } from "../../tests/fixtures/lensOffersProbe";
 
 const args = process.argv.slice(2);
@@ -19,6 +19,7 @@ const patterns: [string, RegExp][] = [
   ["capitalised Beside", / Beside /],
   // Two possessives in one phrase, anywhere in the name ("Leo's Water Nymph's Vale"); "Pilgrims' Road to Saint Chad's Well" is two phrases.
   ["double possessive", STACKED_POSSESSIVES],
+  ["plural noun given 's", PLURAL_GIVEN_S],
   ["unfinished possessive", UNFINISHED_POSSESSIVE],
   ["phrase name inside a name", PHRASE_IN_NAME],
   ["plural possessive before a singular one", PLURAL_THEN_SINGULAR],

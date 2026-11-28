@@ -9,7 +9,7 @@
 
 import builtin from "./data/builtin-templates.json";
 import { BREAKDOWN_MIN_NAMES, MarkovModel } from "./markov";
-import { peopleTable, type PeopleEntry, type PeoplePeriod } from "./people";
+import { drawnPeopleTable as peopleTable, type PeopleEntry, type PeoplePeriod } from "./people";
 
 export type GeneratedList = "male" | "female" | "surnames";
 

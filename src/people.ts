@@ -49,6 +49,24 @@ export function peopleTable(culture: string, period: PeoplePeriod): PeopleTable 
   return CULTURES[culture]?.[period];
 }
 
+/** §17: in the sensitive cultures no fill draws a famous real person: every flagged name is out, regnal names with them (the filler's ruler takes an ordinary name). */
+const NO_FAMOUS = ["polynesian", "andean"];
+const isFamous = (e: PeopleEntry): boolean => !!e[2]?.includes("r");
+const ordinaryTables = new Map<PeopleTable, PeopleTable>();
+/** A culture's table as a fill may draw it: the whole table, but for the famous in a sensitive culture. */
+export function drawnPeopleTable(culture: string, period: PeoplePeriod): PeopleTable | undefined {
+  const t = peopleTable(culture, period);
+  return t && NO_FAMOUS.includes(culture) ? ordinary(t) : t;
+}
+function ordinary(t: PeopleTable): PeopleTable {
+  let found = ordinaryTables.get(t);
+  if (!found) {
+    const keep = (list: PeopleEntry[]) => list.filter((e) => !isFamous(e));
+    ordinaryTables.set(t, (found = { ...t, male: keep(t.male), female: keep(t.female), surnames: t.surnames && keep(t.surnames), regnalMale: keep(t.regnalMale), regnalFemale: keep(t.regnalFemale) }));
+  }
+  return found;
+}
+
 /**
  * The people culture a module's culture (and region) reads. `celtic` with no region draws evenly
  * from Welsh, Scottish, Irish and Cornish; WAL, COR and the Scottish regions pick their view's table.
@@ -76,8 +94,10 @@ export function peopleSourceFor(culture: string, region: string | undefined, era
   if (!base) return undefined;
   let own = base;
   if ((era === "NF" || era === "IS") && rng() < PEOPLE.nearFuture.otherShare) own = otherCulture(own, rng) ?? own;
-  let table = peopleTable(own, period) ?? peopleTable(peopleCultureFor(own, undefined, rng, period) ?? own, period);
+  let table = drawnPeopleTable(own, period) ?? drawnPeopleTable(peopleCultureFor(own, undefined, rng, period) ?? own, period);
   if (!table) return undefined;
+  // §17: nor from another culture's table in the future eras, whose rulers are famous whether or not a list flags them.
+  if (own !== base && NO_FAMOUS.includes(base)) table = { ...ordinary(table), regnalMale: [], regnalFemale: [] };
   const extra = own === base ? extraFor(culture) : undefined;
   if (extra) table = withExtra(table, extra);
   return { culture: own, period, table };

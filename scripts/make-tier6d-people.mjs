@@ -56,7 +56,7 @@ function check(culture, period, t) {
   }
   if (t.male.length < 30 || t.female.length < 30) problems.push(`${where}: ${t.male.length} male, ${t.female.length} female`);
   if (t.regnalMale.length < 8 || t.regnalFemale.length < 8) problems.push(`${where}: regnal lists short`);
-  if (t.holy.length < 12) problems.push(`${where}: ${t.holy.length} holy`);
+  if (t.holy && t.holy.length < 12) problems.push(`${where}: ${t.holy.length} holy`);
   for (const key of ["male", "female"]) {
     const flagged = t[key].filter((e) => e[2] === "r");
     if (flagged.length * 5 > t[key].length) problems.push(`${where} ${key}: ${flagged.length} flagged of ${t[key].length}`);
@@ -67,6 +67,7 @@ function check(culture, period, t) {
   for (const e of [...t.male, ...t.female]) if (blocked.has(e[0].toLowerCase())) problems.push(`${where}: ${e[0]} is a blocked full name`);
 }
 
+const NO_HOLY = ["polynesian", "andean"];
 const before = {};
 const built = {};
 for (const [key, def] of Object.entries({ polynesian: POLYNESIAN, aztec: AZTEC, maya: MAYA, andean: ANDEAN, american: AMERICAN })) {
@@ -81,8 +82,13 @@ for (const [key, def] of Object.entries({ polynesian: POLYNESIAN, aztec: AZTEC, 
     t.regnalMale ??= old.regnalMale;
     t.regnalFemale ??= old.regnalFemale;
     t.holy ??= old.holy;
+    if (!t.holy) delete t.holy;
     if (old.saintOnly) t.saintOnly = old.saintOnly;
     t.holyForms = old.holyForms;
+    // §17: no holy people in the two sensitive cultures, and no form of address for one.
+    if (NO_HOLY.includes(key)) { delete t.holy; t.holyForms = []; }
+    // §17: every regnal name is a real ruler's, the surviving older lists included.
+    if (NO_HOLY.includes(key)) for (const list of ["regnalMale", "regnalFemale"]) t[list] = t[list].map(([name, w]) => [name, w, "r"]);
     t.rulerForms = old.rulerForms;
     built[key][period] = t;
     check(key, period, t);
@@ -105,12 +111,15 @@ for (const [key, label] of [["polynesian", "Polynesian"], ["aztec", "Aztec"], ["
     const t = built[key][period];
     lines.push(`#### ${period}`, "", `**Before, first ten male:** ${before[key][period].male.join(", ")}`, "", `**After, first ten male:** ${t.male.slice(0, 10).map((e) => `${e[0]}:${e[1]}`).join(", ")}`, "", `**Before, first ten female:** ${before[key][period].female.join(", ")}`, "", `**After, first ten female:** ${t.female.slice(0, 10).map((e) => `${e[0]}:${e[1]}`).join(", ")}`, "");
     lines.push(`**Male given names** (${t.male.length}): ${t.male.map((e) => fmt(e, true)).join(", ")}`, "", `**Female given names** (${t.female.length}): ${t.female.map((e) => fmt(e, true)).join(", ")}`, "");
-    lines.push(`**Regnal names, male:** ${t.regnalMale.map((e) => fmt(e)).join(", ")}`, "", `**Regnal names, female:** ${t.regnalFemale.map((e) => fmt(e)).join(", ")}`, "", `**Holy and wise:** ${t.holy.map((e) => fmt(e)).join(", ")}`, "");
+    lines.push(`**Regnal names, male:** ${t.regnalMale.map((e) => fmt(e)).join(", ")}`, "", `**Regnal names, female:** ${t.regnalFemale.map((e) => fmt(e)).join(", ")}`, "", ...(t.holy ? [`**Holy and wise:** ${t.holy.map((e) => fmt(e)).join(", ")}`, ""] : []));
   }
 }
 lines.push("<!-- tier6d-people:end -->", "");
 let doc = readFileSync(DOC, "utf8");
+const END = "<!-- tier6d-people:end -->";
 const start = doc.indexOf("<!-- tier6d-people:start -->");
+// Only this script's own section is replaced; whatever follows it stays.
+const after = start >= 0 && doc.includes(END) ? doc.slice(doc.indexOf(END) + END.length).replace(/^\n+/, "") : "";
 doc = (start >= 0 ? doc.slice(0, start) : doc).trimEnd() + "\n\n";
-writeFileSync(DOC, doc + lines.join("\n"));
+writeFileSync(DOC, doc + lines.join("\n").trimEnd() + "\n" + (after ? "\n" + after : ""));
 console.log("wrote people tables for polynesian, aztec, maya, andean, american");
