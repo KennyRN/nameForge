@@ -31,7 +31,7 @@ import { normaliseMoney } from "./money/sentence";
 import { findThingCulture, findThingKind, thingKindsOffered, type ThingModule } from "./things/engine";
 import { PEOPLE_CULTURES, type PeopleDetail, type PeopleGiving } from "./peoples/engine";
 import { placesOffered, type PeopleSource } from "./peoples/sentence";
-import { findTimeCulture, findTimeKind, kindsOffered as timeKindsOffered, TIME_SKY, type TimeKind, type TimeModule, type TimeWords } from "./timesky/data";
+import { findTimeCulture, findTimeKind, isSensitive, kindsOffered as timeKindsOffered, TIME_SKY, type TimeKind, type TimeModule, type TimeWords } from "./timesky/data";
 import { DEITY_KINDS, DEITY_DOMAINS, deityCulture, type DeityGender, type DeityKind, type DeityNames } from "./deities/engine";
 import { isPlaceClass, type PlaceClass } from "./places/classes";
 import { scaleOf } from "./places/space";
@@ -1724,7 +1724,7 @@ function parseTimePreset(values: Record<string, string>, body: string, fileName:
   const kind = pick<TimeKind>("kind", fallbackKind, (v) => findTimeKind(v)?.module === timeModule);
   const fantasticRaw = values.fantastic;
   if (fantasticRaw && fantasticRaw !== "true" && fantasticRaw !== "false") problems.push(`Unknown fantastic “${fantasticRaw}”.`);
-  const sensitive = TIME_SKY.sensitive.includes(culture);
+  const sensitive = isSensitive(culture);
   let tone = pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v));
   if (sensitive && (tone === "light" || tone === "grim")) tone = "any";
   const seriesRaw = pick<"on" | "off">("series", "off", (v) => v === "on" || v === "off");

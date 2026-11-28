@@ -388,7 +388,8 @@ function generateBuildingNamesUnmended(options: BuildingOptions): BuildingBatch 
     if (breaksBuildingWords(text)) return false;
     if (isFuture(era) && hasSpaceBlock(text)) return false;
     if (hasChristianBuilding(text) && !cultureAllowed(["christian"], culture.key, era)) return false;
-    if (breaksSaintsOrStones(text, culture.key, era)) return false;
+    // §16: "Sun Temple of {town}" stays Andean's faith building, as §15 kept it; the rest of the name is held to the sacred words.
+    if (breaksSaintsOrStones(culture.key === "andean" ? text.replace(/^Sun Temple of /, "") : text, culture.key, era)) return false;
     return true;
   };
 

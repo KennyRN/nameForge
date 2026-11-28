@@ -43,6 +43,13 @@ test("place fills: every [place] fill of a culture is the shape of one of its ow
   }
 });
 
+/** Brief §16: a settlement name that is a phrase is mended inside another name: "Stone of Near the Woods" is "Stone of the Woods", and "Yaroslav's Beyond the Marsh Spring" is "Yaroslav's Spring Beyond the Marsh" (a head with an owner of its own keeps that one alone). */
+function mendedForm(own: string, text: string): boolean {
+  const m = /^(?:([\p{L}-]+['’]s) )?((?:near|under|below|above|behind|beyond|beside|within|among) (?:the|a) .+)$/u.exec(own);
+  if (!m) return false;
+  if (!m[1]) return text.endsWith(` of ${own.slice(own.indexOf(" ") + 1)}`);
+  return text.endsWith(` ${m[2]}`) && (text.startsWith(`${m[1]} `) || /^[\p{L}-]+['’]s /u.test(text));
+}
 // Brief §16: every culture's sacred places draw their place fills from its own settlement names only.
 test("place fills: every culture's sacred places read its own settlement names only, in every era", async () => {
   const { generateDeityNames, sacredPlaceSources } = await import("../src/deities/engine");
@@ -69,10 +76,11 @@ test("place fills: every culture's sacred places read its own settlement names o
       for (const n of generateDeityNames({ ...(sacredPlaceAsDeityState({ ...DEFAULT_SACRED_PLACE_STATE, culture, era } as never) as never as object), kinds: ["place"], count: 12, seed, signature: false } as never).names) {
         if (!/\{place[}:]/.test(n.shape)) continue;
         // The grammar mend drops the owner where two possessives would stack ("Saint's Well"): no place is left to judge.
-        if (/^[\p{L}-]+['’]s?( [\p{L}-]+){1,2}$/u.test(n.text)) continue;
+        // A name told apart from its like takes a word in front (§16: "Old Saint's Well").
+        if (/^(?:(?:Old|Long|High|Far) )?[\p{L}-]+['’]s?( [\p{L}-]+){1,2}$/u.test(n.text)) continue;
         seen++;
         const text = n.text.toLowerCase();
-        if (!own.some((t) => text.includes(t))) bad.push(`${culture} ${era}: ${n.text} (${n.shape})`);
+        if (!own.some((t) => text.includes(t) || mendedForm(t, text))) bad.push(`${culture} ${era}: ${n.text} (${n.shape})`);
       }
     }
   }

@@ -51,8 +51,33 @@ export const breaksSaints = (text: string, culture: string | undefined, era: str
 const STONES = /\b(?:Standing Stones?|Stone Circles?)\b/i;
 const STONE_CULTURES = new Set((LENS as unknown as { cultureSets: Record<string, { cultures: string[] }> }).cultureSets.stoneCircles.cultures);
 export const breaksStones = (text: string, culture: string | undefined): boolean => STONES.test(text) && !STONE_CULTURES.has(culture ?? "general");
-/** Both rules, as every module applies them to a finished name or a fill. */
-export const breaksSaintsOrStones = (text: string, culture: string | undefined, era: string | undefined): boolean => breaksStones(text, culture) || breaksSaints(text, culture, era);
+/**
+ * §16: no sacred word in a Polynesian or Andean name, in any module: a whole word, its plural or possessive, or a part of a hyphenated name ("Herbs-Holy"). A word that only holds the
+ * letters ("Shallows", "Spiritualist") is another word. Andean saint wording stands under the saint rules: "the Blessed" before a name on the Andean list, in its saint eras. "Sun Temple of
+ * {town}" is allowed only where the buildings engine says so.
+ */
+export const SACRED_WORDS = /(?<!\p{L})(?:sacred|maraes?|holy|hallowed|temples?|shrines?|oracles?|priests?|pilgrims?|pilgrimages?|blessed|spirits?|ancestors?|ancestral)(?!\p{L})/iu;
+const SENSITIVE = new Set(["polynesian", "andean"]);
+/** The local culture keys, and the lens cultures each stands under (lens.json: the vehicle mapping's local entries). */
+const LOCAL = (LENS as unknown as { mappings: { cultures: { vehicle: { entries: Record<string, { lens: string[]; local?: boolean }> } } } }).mappings.cultures.vehicle.entries;
+/** §16: Polynesian or Andean, for those two and every culture key that maps to one of them; every sensitive gate reads it. */
+export function sensitiveParent(culture: string | undefined): string | undefined {
+  const key = culture ?? "general";
+  return SENSITIVE.has(key) ? key : LOCAL[key]?.lens.find((l) => SENSITIVE.has(l));
+}
+/** §16: the Christian dedications that hold a sacred word; Andean's saint eras keep them. */
+export const CHRISTIAN_DEDICATIONS = ["Holy Cross", "Holy Trinity", "Holy Spirit", "Holy Ghost"];
+const DEDICATION = new RegExp(`(?<!\\p{L})(?:${CHRISTIAN_DEDICATIONS.join("|")})(?!\\p{L})`, "gu");
+export function breaksSacred(text: string, culture: string | undefined, era: string | undefined): boolean {
+  const parent = sensitiveParent(culture);
+  if (!parent || !SACRED_WORDS.test(text)) return false;
+  let rest = text;
+  if (parent === "andean" && saintsAllowed(parent, era)) rest = rest.replace(DEDICATION, "");
+  if (parent === "andean") for (const [name] of saintPool(parent, era)) rest = rest.replace(new RegExp(`(?<!\\p{L})[Tt]he Blessed (?=${name}(?!\\p{L}))`, "gu"), "");
+  return SACRED_WORDS.test(rest);
+}
+/** The rules above, as every module applies them to a finished name or a fill. */
+export const breaksSaintsOrStones = (text: string, culture: string | undefined, era: string | undefined): boolean => breaksStones(text, culture) || breaksSaints(text, culture, era) || breaksSacred(text, culture, era);
 
 /** A shape that names a saint takes its eras from saintEras, never from the christian group: the group is dropped from its `c` list. */
 export const namesSaint = (pattern: string): boolean => /\{holy[}:]/.test(pattern);

@@ -60,7 +60,7 @@ var MarkovModel = class _MarkovModel {
    * casing is reapplied (first letter only) at generation time.
    */
   static build(names) {
-    var _a9;
+    var _a10;
     const tables = [
       /* @__PURE__ */ new Map(),
       /* @__PURE__ */ new Map(),
@@ -94,7 +94,7 @@ var MarkovModel = class _MarkovModel {
             table = /* @__PURE__ */ new Map();
             tables[k].set(ctx, table);
           }
-          table.set(ch, ((_a9 = table.get(ch)) != null ? _a9 : 0) + 1);
+          table.set(ch, ((_a10 = table.get(ch)) != null ? _a10 : 0) + 1);
         }
       }
     }
@@ -125,9 +125,9 @@ var MarkovModel = class _MarkovModel {
    * reproduced later by passing the same seed back in.
    */
   generateDetailed(options) {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     const count = Math.max(0, Math.floor(options.count));
-    const faithfulness = clampInt((_a9 = options.faithfulness) != null ? _a9 : 2, 1, 3);
+    const faithfulness = clampInt((_a10 = options.faithfulness) != null ? _a10 : 2, 1, 3);
     const strictness = clampInt((_b4 = options.strictness) != null ? _b4 : 3, 1, 5);
     const allowCopies = (_c4 = options.allowSourceCopies) != null ? _c4 : false;
     const novelty = clampInt((_d3 = options.novelty) != null ? _d3 : 0, 0, 3);
@@ -251,7 +251,7 @@ var MarkovModel = class _MarkovModel {
    * blend (the main cause of verbatim source copies).
    */
   getDist(context2, wbase) {
-    var _a9;
+    var _a10;
     const key2 = context2.length <= KMAX ? context2.join("") : context2.slice(-KMAX).join("");
     const cached = this.distCache.get(key2);
     if (cached !== void 0) return cached;
@@ -267,7 +267,7 @@ var MarkovModel = class _MarkovModel {
       const confidence = tot / (tot + d.size);
       const w = Math.pow(wbase, k) * confidence;
       for (const [ch, cnt] of d) {
-        scores.set(ch, ((_a9 = scores.get(ch)) != null ? _a9 : 0) + w * cnt / tot);
+        scores.set(ch, ((_a10 = scores.get(ch)) != null ? _a10 : 0) + w * cnt / tot);
       }
     }
     let dist = null;
@@ -735,8 +735,8 @@ var PlaceNameModel = class _PlaceNameModel {
     this.templateTot = trun;
   }
   static build(names, options) {
-    var _a9, _b4, _c4, _d3, _e3, _f;
-    const minSuffixCount = Math.max(1, (_a9 = options == null ? void 0 : options.minSuffixCount) != null ? _a9 : 2);
+    var _a10, _b4, _c4, _d3, _e3, _f;
+    const minSuffixCount = Math.max(1, (_a10 = options == null ? void 0 : options.minSuffixCount) != null ? _a10 : 2);
     const minStemLength = Math.max(1, (_b4 = options == null ? void 0 : options.minStemLength) != null ? _b4 : 2);
     const gazetteer = new Set(PLACE_SUFFIX_GAZETTEER);
     for (const s of (_c4 = options == null ? void 0 : options.knownSuffixes) != null ? _c4 : []) {
@@ -782,8 +782,8 @@ var PlaceNameModel = class _PlaceNameModel {
       }
     }
     const qualifies = (suffix) => {
-      var _a10;
-      return gazetteer.has(suffix) || ((_a10 = endingCounts.get(suffix)) != null ? _a10 : 0) >= minSuffixCount;
+      var _a11;
+      return gazetteer.has(suffix) || ((_a11 = endingCounts.get(suffix)) != null ? _a11 : 0) >= minSuffixCount;
     };
     const stems = [];
     const chosen = /* @__PURE__ */ new Map();
@@ -844,9 +844,9 @@ var PlaceNameModel = class _PlaceNameModel {
     return null;
   }
   generateDetailed(options) {
-    var _a9, _b4, _c4, _d3, _e3;
+    var _a10, _b4, _c4, _d3, _e3;
     const count = Math.max(0, Math.floor(options.count));
-    const faithfulness = clampInt((_a9 = options.faithfulness) != null ? _a9 : 2, 1, 3);
+    const faithfulness = clampInt((_a10 = options.faithfulness) != null ? _a10 : 2, 1, 3);
     const strictness = clampInt((_b4 = options.strictness) != null ? _b4 : 3, 1, 5);
     const allowCopies = (_c4 = options.allowSourceCopies) != null ? _c4 : false;
     const novelty = clampInt((_d3 = options.novelty) != null ? _d3 : 0, 0, 3);
@@ -908,13 +908,13 @@ var PlaceNameModel = class _PlaceNameModel {
   }
   /** Seeded weighted pick over the discovered endings ("" possible). */
   pickEnding(rng) {
-    var _a9;
+    var _a10;
     if (this.endingTot <= 0) return "";
     const r = rng() * this.endingTot;
     for (let i = 0; i < this.endingCum.length; i++) {
       if (r < this.endingCum[i]) return this.endingChars[i];
     }
-    return (_a9 = this.endingChars[this.endingChars.length - 1]) != null ? _a9 : "";
+    return (_a10 = this.endingChars[this.endingChars.length - 1]) != null ? _a10 : "";
   }
 };
 function normalisePlaceName(raw, gazetteer) {
@@ -1022,9 +1022,9 @@ function generateCompoundNamesDetailed(parts, options) {
   const poolSize = Math.max(count, 30);
   const loosened = [];
   const pools2 = parts.map((part, index) => {
-    var _a9, _b4, _c4, _d3, _e3;
+    var _a10, _b4, _c4, _d3, _e3;
     if (part.length === 0) return [];
-    const partGenerator = options.generator === "combined" ? (_b4 = (_a9 = options.partGenerators) == null ? void 0 : _a9[index]) != null ? _b4 : "breakdown" : options.generator;
+    const partGenerator = options.generator === "combined" ? (_b4 = (_a10 = options.partGenerators) == null ? void 0 : _a10[index]) != null ? _b4 : "breakdown" : options.generator;
     if (partGenerator === "list") {
       const generator = new ListGenerator();
       generator.train(part);
@@ -1050,8 +1050,8 @@ function generateCompoundNamesDetailed(parts, options) {
   let tries = 0;
   const maxTries = Math.max(1e3, count * 300);
   const use = pools2.map((_, i) => {
-    var _a9, _b4;
-    return (_b4 = (_a9 = options.partUse) == null ? void 0 : _a9[i]) != null ? _b4 : 100;
+    var _a10, _b4;
+    return (_b4 = (_a10 = options.partUse) == null ? void 0 : _a10[i]) != null ? _b4 : 100;
   });
   while (result.length < count && tries < maxTries) {
     tries++;
@@ -1083,7 +1083,7 @@ function buildWeightedCorpus(sources2) {
   return out;
 }
 function generateMixNamesDetailed(sources2, options) {
-  var _a9, _b4;
+  var _a10, _b4;
   const count = Math.max(0, Math.floor(options.count));
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   const viable3 = sources2.filter((source) => source.names.length > 0 && source.weight > 0);
@@ -1093,7 +1093,7 @@ function generateMixNamesDetailed(sources2, options) {
   const model = MarkovModel.build(corpus);
   const result = model.generateDetailed({
     count,
-    faithfulness: (_a9 = options.faithfulness) != null ? _a9 : 2,
+    faithfulness: (_a10 = options.faithfulness) != null ? _a10 : 2,
     strictness: (_b4 = options.strictness) != null ? _b4 : 3,
     seed
   });
@@ -1176,9 +1176,9 @@ function labelledLists(s) {
   return lists;
 }
 var labelOf = (r, s) => {
-  var _a9, _b4;
+  var _a10, _b4;
   if (!r.section && !r.gender) return "the whole pack";
-  const section = r.section ? (_b4 = (_a9 = s.sections.find((x) => same(x.name, r.section))) == null ? void 0 : _a9.name) != null ? _b4 : r.section : void 0;
+  const section = r.section ? (_b4 = (_a10 = s.sections.find((x) => same(x.name, r.section))) == null ? void 0 : _a10.name) != null ? _b4 : r.section : void 0;
   const gender = r.gender ? r.gender.charAt(0).toUpperCase() + r.gender.slice(1) : void 0;
   return [section, gender].filter(Boolean).join(" \xB7 ");
 };
@@ -1248,8 +1248,8 @@ function mergeSectionedNames(derived, template) {
     const d = derived.sections.find((x) => same(x.name, t.name));
     if (!d) return t;
     const subsections = t.subsections.map((ts) => {
-      var _a9;
-      return (_a9 = d.subsections.find((ds) => same(ds.name, ts.name))) != null ? _a9 : ts;
+      var _a10;
+      return (_a10 = d.subsections.find((ds) => same(ds.name, ts.name))) != null ? _a10 : ts;
     });
     for (const ds of d.subsections) if (!t.subsections.some((ts) => same(ts.name, ds.name))) subsections.push(ds);
     return { name: t.name, names: d.names.length > 0 ? d.names : t.names, subsections };
@@ -1397,8 +1397,8 @@ function wordListSection(list, categoryLabel) {
 }
 function mergeWordLists(derived, template) {
   const sections = template.sections.map((t) => {
-    var _a9;
-    return (_a9 = derived.sections.find((d) => same2(d.name, t.name))) != null ? _a9 : t;
+    var _a10;
+    return (_a10 = derived.sections.find((d) => same2(d.name, t.name))) != null ? _a10 : t;
   });
   for (const d of derived.sections) if (!template.sections.some((t) => same2(t.name, d.name))) sections.push(d);
   const ownUnsectioned = derived.unsectioned.length > 0 || derived.unsectionedPacks.length > 0;
@@ -1427,8 +1427,8 @@ function parseCompoundGenerator(raw) {
 function parseCompoundUse(raw, count) {
   const words = unquote(raw != null ? raw : "").split(",").map((w) => w.trim().toLowerCase());
   return Array.from({ length: count }, (_, i) => {
-    var _a9;
-    return COMPOUND_USES.includes((_a9 = words[i]) != null ? _a9 : "") ? words[i] : "all";
+    var _a10;
+    return COMPOUND_USES.includes((_a10 = words[i]) != null ? _a10 : "") ? words[i] : "all";
   });
 }
 function parseCompoundPartGenerators(raw, count) {
@@ -1447,10 +1447,10 @@ function parseCompoundBody(body, partCount) {
   const matches = [...body.matchAll(H1_PART)];
   const texts = Array.from({ length: partCount }, () => "");
   matches.forEach((m, i) => {
-    var _a9, _b4;
+    var _a10, _b4;
     const n = Number(m[1]) - 1;
     if (n >= partCount || m.index === void 0) return;
-    const end = (_b4 = (_a9 = matches[i + 1]) == null ? void 0 : _a9.index) != null ? _b4 : body.length;
+    const end = (_b4 = (_a10 = matches[i + 1]) == null ? void 0 : _a10.index) != null ? _b4 : body.length;
     texts[n] += body.slice(m.index + m[0].length, end);
   });
   return texts.map((text) => {
@@ -1462,10 +1462,10 @@ function parseCompoundBody(body, partCount) {
 function splitOldParts(body, partCount) {
   const matches = [...body.matchAll(H2_PART)];
   return Array.from({ length: partCount }, (_, i) => {
-    var _a9, _b4;
+    var _a10, _b4;
     const match = matches[i];
     if (!match || match.index === void 0) return "";
-    const end = (_b4 = (_a9 = matches[i + 1]) == null ? void 0 : _a9.index) != null ? _b4 : body.length;
+    const end = (_b4 = (_a10 = matches[i + 1]) == null ? void 0 : _a10.index) != null ? _b4 : body.length;
     return body.slice(match.index + match[0].length, end);
   });
 }
@@ -1479,11 +1479,11 @@ function compoundPartFromText(text) {
   return { names: allSectionedNames(sectioned), sectioned };
 }
 function compoundTitles(parts) {
-  var _a9, _b4;
+  var _a10, _b4;
   const seen = /* @__PURE__ */ new Set();
   const titles = [];
   for (const part of parts) {
-    for (const section of (_b4 = (_a9 = part.sectioned) == null ? void 0 : _a9.sections) != null ? _b4 : []) {
+    for (const section of (_b4 = (_a10 = part.sectioned) == null ? void 0 : _a10.sections) != null ? _b4 : []) {
       const key2 = section.name.trim().toLowerCase();
       if (seen.has(key2)) continue;
       seen.add(key2);
@@ -1496,31 +1496,31 @@ function compoundPartsFor(parts, title) {
   if (!title) return parts.map((p) => p.names);
   const key2 = title.trim().toLowerCase();
   return parts.map((p) => {
-    var _a9;
-    const section = (_a9 = p.sectioned) == null ? void 0 : _a9.sections.find((s) => s.name.trim().toLowerCase() === key2);
+    var _a10;
+    const section = (_a10 = p.sectioned) == null ? void 0 : _a10.sections.find((s) => s.name.trim().toLowerCase() === key2);
     return section ? sectionNames(section) : p.names;
   });
 }
 function partIsBreakdown(generator, partGenerators, index) {
-  var _a9;
-  if (generator === "combined") return ((_a9 = partGenerators == null ? void 0 : partGenerators[index]) != null ? _a9 : "breakdown") === "breakdown";
+  var _a10;
+  if (generator === "combined") return ((_a10 = partGenerators == null ? void 0 : partGenerators[index]) != null ? _a10 : "breakdown") === "breakdown";
   return generator === "breakdown";
 }
 function compoundUsePercents(uses) {
   return uses == null ? void 0 : uses.map((u) => COMPOUND_USE_PERCENT[u]);
 }
 function compoundSettings(parsed) {
-  var _a9, _b4;
+  var _a10, _b4;
   return {
-    generator: (_a9 = parsed.compoundGenerator) != null ? _a9 : "breakdown",
+    generator: (_a10 = parsed.compoundGenerator) != null ? _a10 : "breakdown",
     joining: (_b4 = parsed.compoundJoining) != null ? _b4 : "joined",
     partUse: compoundUsePercents(parsed.compoundPartUse),
     partGenerators: parsed.compoundPartGenerators
   };
 }
 function compoundPartData(parsed) {
-  var _a9, _b4;
-  return (_b4 = parsed.compoundPartData) != null ? _b4 : ((_a9 = parsed.parts) != null ? _a9 : []).map((names) => ({ names }));
+  var _a10, _b4;
+  return (_b4 = parsed.compoundPartData) != null ? _b4 : ((_a10 = parsed.parts) != null ? _a10 : []).map((names) => ({ names }));
 }
 function generateCompoundTitled(parts, options) {
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
@@ -1533,11 +1533,11 @@ function generateCompoundTitled(parts, options) {
   const batches = titles.map(() => void 0);
   const cursors = titles.map(() => 0);
   const batch = (i) => {
-    var _a9;
+    var _a10;
     if (!batches[i]) {
       const resolved = compoundPartsFor(parts, titles[i]);
       const result = generateCompoundNamesDetailed(resolved, { ...options, count, seed: subSeeds[i] });
-      for (const p of (_a9 = result.loosened) != null ? _a9 : []) loosened.push({ title: titles[i], part: p + 1, count: resolved[p].length });
+      for (const p of (_a10 = result.loosened) != null ? _a10 : []) loosened.push({ title: titles[i], part: p + 1, count: resolved[p].length });
       batches[i] = result.names;
     }
     return batches[i];
@@ -1589,7 +1589,7 @@ function isValidNamePackContent(content) {
   return /^type:\s*namePack\s*$/m.test(frontmatter) && hasName;
 }
 function parseNamesFileContent(content) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
+  var _a10, _b4, _c4, _d3, _e3, _f;
   const frontmatterMatch = content.match(/^---\s*\n([\s\S]*?)\n---\s*/);
   let packName = "nameForge";
   let body = content;
@@ -1615,7 +1615,7 @@ function parseNamesFileContent(content) {
     }
     templateFields = parseTemplateFields(frontmatter);
     body = content.slice(frontmatterMatch[0].length);
-    packName = (_a9 = packNameFromBody(body)) != null ? _a9 : packName;
+    packName = (_a10 = packNameFromBody(body)) != null ? _a10 : packName;
     const placeGenerator2 = packType === "placePack" ? parsePlaceGenerator((_b4 = frontmatter.match(/^placeGenerator:\s*(.*)$/m)) == null ? void 0 : _b4[1]) : void 0;
     if (packType === "compoundPack" || placeGenerator2 === "compound") {
       const compoundPartsMatch = frontmatter.match(/^compoundParts:\s*(.+)$/m);
@@ -1685,18 +1685,18 @@ function applyTemplate(derived, template) {
   return { parsed: mergeWithTemplate(derived, template) };
 }
 function mergeWithTemplate(derived, template) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const merged2 = { ...derived };
   if (isCompoundPack(derived)) {
-    const count = (_b4 = (_a9 = derived.compoundParts) != null ? _a9 : template.compoundParts) != null ? _b4 : 2;
+    const count = (_b4 = (_a10 = derived.compoundParts) != null ? _a10 : template.compoundParts) != null ? _b4 : 2;
     merged2.parts = Array.from({ length: count }, (_, i) => {
-      var _a10, _b5, _c5, _d3;
-      const own = (_b5 = (_a10 = derived.parts) == null ? void 0 : _a10[i]) != null ? _b5 : [];
+      var _a11, _b5, _c5, _d3;
+      const own = (_b5 = (_a11 = derived.parts) == null ? void 0 : _a11[i]) != null ? _b5 : [];
       return own.length > 0 ? own : (_d3 = (_c5 = template.parts) == null ? void 0 : _c5[i]) != null ? _d3 : [];
     });
     merged2.compoundPartData = Array.from({ length: count }, (_, i) => {
-      var _a10, _b5, _c5, _d3;
-      const own = (_b5 = (_a10 = derived.parts) == null ? void 0 : _a10[i]) != null ? _b5 : [];
+      var _a11, _b5, _c5, _d3;
+      const own = (_b5 = (_a11 = derived.parts) == null ? void 0 : _a11[i]) != null ? _b5 : [];
       const from = own.length > 0 ? derived : template;
       return (_d3 = (_c5 = from.compoundPartData) == null ? void 0 : _c5[i]) != null ? _d3 : { names: merged2.parts[i] };
     });
@@ -1707,8 +1707,8 @@ function mergeWithTemplate(derived, template) {
     return merged2;
   }
   const asSections = (p) => {
-    var _a10;
-    return (_a10 = p.sectioned) != null ? _a10 : { unsectioned: p.names, sections: [] };
+    var _a11;
+    return (_a11 = p.sectioned) != null ? _a11 : { unsectioned: p.names, sections: [] };
   };
   const sectioned = mergeSectionedNames(asSections(derived), asSections(template));
   merged2.names = allSectionedNames(sectioned);
@@ -1746,14 +1746,14 @@ function createCompoundNamesFileContent(packName, parts, generator, joining, tem
 ${text}` : `# Part ${index + 1}`;
   }).join("\n\n");
   const use = parts.map((_, i) => {
-    var _a9, _b4;
-    return (_b4 = (_a9 = options.partUse) == null ? void 0 : _a9[i]) != null ? _b4 : "all";
+    var _a10, _b4;
+    return (_b4 = (_a10 = options.partUse) == null ? void 0 : _a10[i]) != null ? _b4 : "all";
   });
   const useLine = use.some((u) => u !== "all") ? `compoundPartUse: ${use.join(", ")}
 ` : "";
   const gens = parts.map((_, i) => {
-    var _a9, _b4;
-    return (_b4 = (_a9 = options.partGenerators) == null ? void 0 : _a9[i]) != null ? _b4 : "breakdown";
+    var _a10, _b4;
+    return (_b4 = (_a10 = options.partGenerators) == null ? void 0 : _a10[i]) != null ? _b4 : "breakdown";
   });
   const gensLine = generator === "combined" && gens.some((g) => g !== "breakdown") ? `compoundPartGenerators: ${gens.join(", ")}
 ` : "";
@@ -1854,11 +1854,11 @@ function findPackInIndex(index, ref) {
   if (!normalized) return void 0;
   const fileName = normalized.split("/").pop() || normalized;
   return index.find((entry) => {
-    var _a9;
+    var _a10;
     if (entry.parsed.packName === normalized || entry.parsed.packName === fileName) {
       return true;
     }
-    const entryFile = ((_a9 = entry.path.split("/").pop()) == null ? void 0 : _a9.replace(/\.md$/i, "")) || "";
+    const entryFile = ((_a10 = entry.path.split("/").pop()) == null ? void 0 : _a10.replace(/\.md$/i, "")) || "";
     if (entryFile === fileName || entryFile === normalized) {
       return true;
     }
@@ -1866,20 +1866,20 @@ function findPackInIndex(index, ref) {
   });
 }
 function namesFromParsedPack(parsed) {
-  var _a9;
+  var _a10;
   if (isCompoundPack(parsed)) {
-    return ((_a9 = parsed.parts) != null ? _a9 : []).flat().filter((name) => name.trim().length > 0);
+    return ((_a10 = parsed.parts) != null ? _a10 : []).flat().filter((name) => name.trim().length > 0);
   }
   return parsed.names.filter((name) => name.trim().length > 0);
 }
 function resolveMixSources(mixPath, mixData, index, visiting = /* @__PURE__ */ new Set(), sectionRequest2) {
-  var _a9;
+  var _a10;
   if (visiting.has(mixPath)) {
     return { sources: [], error: `Mix pack cycle involving ${mixData.packName || mixPath}.` };
   }
   visiting.add(mixPath);
   const sources2 = [];
-  const refs = (_a9 = mixData.mixSources) != null ? _a9 : [];
+  const refs = (_a10 = mixData.mixSources) != null ? _a10 : [];
   for (const ref of refs) {
     const found = findPackInIndex(index, ref.packName);
     if (!found) {
@@ -1927,8 +1927,8 @@ function parseWordListFileContent(content, fallbackName = "Word list") {
   const fm = content.match(/^---\s*\n([\s\S]*?)\n---\s*/);
   const frontmatter = fm ? fm[1] : "";
   const field = (key2) => {
-    var _a9, _b4;
-    return (_b4 = (_a9 = frontmatter.match(new RegExp(`^${key2}:\\s*(.*)$`, "m"))) == null ? void 0 : _a9[1].trim().replace(/^['"]|['"]$/g, "")) != null ? _b4 : "";
+    var _a10, _b4;
+    return (_b4 = (_a10 = frontmatter.match(new RegExp(`^${key2}:\\s*(.*)$`, "m"))) == null ? void 0 : _a10[1].trim().replace(/^['"]|['"]$/g, "")) != null ? _b4 : "";
   };
   return {
     packName: field("packName") || fallbackName,
@@ -2067,8 +2067,8 @@ function folderSettingsData(settings) {
   };
 }
 function mergeFolderSettings(stored, note2, current) {
-  var _a9, _b4;
-  const hasStoredFolder = !!((_a9 = stored == null ? void 0 : stored.folderPath) == null ? void 0 : _a9.trim());
+  var _a10, _b4;
+  const hasStoredFolder = !!((_a10 = stored == null ? void 0 : stored.folderPath) == null ? void 0 : _a10.trim());
   const hasStoredSettlements = stored != null && typeof stored.settlementsFolder === "string" && "settlementsFolder" in stored;
   return normalizeSettingsFolder({
     ...current,
@@ -2232,9 +2232,9 @@ var NameForgeSettingTab = class extends import_obsidian3.PluginSettingTab {
     void this.refreshLegacyFolder();
   }
   getControlValue(key2) {
-    var _a9, _b4;
+    var _a10, _b4;
     if (key2 === "folderPath" || key2 === "settlementsFolder") {
-      return (_b4 = (_a9 = this.pendingFolders[key2]) != null ? _a9 : this.plugin.settings[key2]) != null ? _b4 : "";
+      return (_b4 = (_a10 = this.pendingFolders[key2]) != null ? _a10 : this.plugin.settings[key2]) != null ? _b4 : "";
     }
     return super.getControlValue(key2);
   }
@@ -2776,8 +2776,8 @@ var EnterFolderPathModal = class extends import_obsidian5.Modal {
     cancelButton.addEventListener("click", () => this.close());
   }
   async submit() {
-    var _a9, _b4;
-    const rawValue = ((_b4 = (_a9 = this.inputEl) == null ? void 0 : _a9.value) == null ? void 0 : _b4.trim()) || "";
+    var _a10, _b4;
+    const rawValue = ((_b4 = (_a10 = this.inputEl) == null ? void 0 : _a10.value) == null ? void 0 : _b4.trim()) || "";
     const cleaned = rawValue.replace(/^\/+|\/+$/g, "");
     const targetPath = (0, import_obsidian5.normalizePath)(cleaned || DEFAULT_NAMES_FOLDER);
     try {
@@ -15707,13 +15707,13 @@ function normalise(raw) {
 }
 var BIOMES = BIOME_DATA.biomes.map(normalise);
 var BRITAIN = (() => {
-  var _a9;
+  var _a10;
   const b = BIOME_DATA.britain;
   const base = BIOMES.find((x) => x.id === b.inherits);
   const entries = {};
   const lists = {};
   for (const [list, category] of Object.entries(b.builtInLists)) {
-    const items = (_a9 = NAME_WORD_LISTS[category]) != null ? _a9 : [];
+    const items = (_a10 = NAME_WORD_LISTS[category]) != null ? _a10 : [];
     entries[list] = items;
     if (list !== "shortLand" && list !== "shortWater") lists[list] = items.map((e) => [e.modern, 1]);
   }
@@ -15733,32 +15733,32 @@ var SPACE_BIOMES = BIOME_DATA.spaceBiomes.map(normalise);
 var isSpaceBiome = (biome) => !!(biome == null ? void 0 : biome.space);
 var spaceBiomeFor = (scale) => SPACE_BIOMES.find((b) => b.scale === scale);
 function biomeCatalogue(custom = []) {
-  var _a9;
+  var _a10;
   const overrides = /* @__PURE__ */ new Map();
   for (const b of custom) {
-    const id = (_a9 = b.custom) == null ? void 0 : _a9.overrides;
+    const id = (_a10 = b.custom) == null ? void 0 : _a10.overrides;
     if (id && !overrides.has(id)) overrides.set(id, b);
   }
   const swap = (b) => {
-    var _a10;
-    return (_a10 = overrides.get(b.id)) != null ? _a10 : b;
+    var _a11;
+    return (_a11 = overrides.get(b.id)) != null ? _a11 : b;
   };
   const claimed = new Set(overrides.values());
   const own = custom.filter((b) => !claimed.has(b)).sort((x, y) => x.label.localeCompare(y.label));
   const all = [swap(BRITAIN), ...BIOMES.map(swap), ...own];
   const space = SPACE_BIOMES.map(swap);
   const matches = (id) => (b) => {
-    var _a10;
-    return b.id === id || ((_a10 = b.custom) == null ? void 0 : _a10.path) === id || !!b.custom && id === `pack:${b.custom.path}`;
+    var _a11;
+    return b.id === id || ((_a11 = b.custom) == null ? void 0 : _a11.path) === id || !!b.custom && id === `pack:${b.custom.path}`;
   };
   const byPath = new Map(custom.filter((b) => b.custom).map((b) => [b.custom.path, b]));
   return {
     all,
     space,
     find(id) {
-      var _a10;
+      var _a11;
       if (!id) return void 0;
-      return (_a10 = all.find(matches(id))) != null ? _a10 : space.find(matches(id));
+      return (_a11 = all.find(matches(id))) != null ? _a11 : space.find(matches(id));
     },
     rootOf(biome) {
       const seen = /* @__PURE__ */ new Set();
@@ -15775,13 +15775,13 @@ function biomeCatalogue(custom = []) {
 }
 var biomeChoiceId = (b) => b.custom && !b.custom.overrides ? b.custom.path : b.id;
 var biomeMatches = (b, id) => {
-  var _a9;
-  return !!id && (b.id === id || ((_a9 = b.custom) == null ? void 0 : _a9.path) === id || !!b.custom && id === `pack:${b.custom.path}`);
+  var _a10;
+  return !!id && (b.id === id || ((_a10 = b.custom) == null ? void 0 : _a10.path) === id || !!b.custom && id === `pack:${b.custom.path}`);
 };
 var isBuiltInBritain = (biome) => (biome == null ? void 0 : biome.id) === "britain" && !biome.custom;
 var biomeRoot = (catalogue, biome) => {
-  var _a9, _b4;
-  return (_b4 = (_a9 = biome.custom) == null ? void 0 : _a9.overrides) != null ? _b4 : catalogue.rootOf(biome);
+  var _a10, _b4;
+  return (_b4 = (_a10 = biome.custom) == null ? void 0 : _a10.overrides) != null ? _b4 : catalogue.rootOf(biome);
 };
 var NATURAL_BIOME_IDS = BIOMES.map((b) => b.id);
 function biomesRootedIn(catalogue, ids = NATURAL_BIOME_IDS) {
@@ -15792,31 +15792,31 @@ function findBiome(id, custom = []) {
   return (custom.length > 0 ? biomeCatalogue(custom) : BUILT_IN_BIOMES).find(id);
 }
 function biomeWords(biome, list) {
-  var _a9;
-  return (_a9 = biome[list]) != null ? _a9 : [];
+  var _a10;
+  return (_a10 = biome[list]) != null ? _a10 : [];
 }
 function terrainWords(biome, kind, terrain) {
-  var _a9, _b4, _c4;
-  const universal = biome.universalWords === false ? [] : ((_b4 = (_a9 = BIOME_DATA.universal[terrain]) == null ? void 0 : _a9[kind]) != null ? _b4 : []).map((w) => [w, 1]);
+  var _a10, _b4, _c4;
+  const universal = biome.universalWords === false ? [] : ((_b4 = (_a10 = BIOME_DATA.universal[terrain]) == null ? void 0 : _a10[kind]) != null ? _b4 : []).map((w) => [w, 1]);
   const own = ((_c4 = biome[kind][terrain]) != null ? _c4 : []).map(([w, n]) => [w, 2 * n]);
   return [...universal, ...own];
 }
 function availableTerrains(biome) {
-  var _a9;
+  var _a10;
   const builtIn = TERRAIN_CHOICES.filter((t) => {
-    var _a10;
-    return t.id !== "any" && ((_a10 = biome.terrainWeights[t.id]) != null ? _a10 : 0) > 0;
+    var _a11;
+    return t.id !== "any" && ((_a11 = biome.terrainWeights[t.id]) != null ? _a11 : 0) > 0;
   });
-  return [...builtIn, ...((_a9 = biome.customTerrains) != null ? _a9 : []).filter((t) => {
-    var _a10;
-    return ((_a10 = biome.terrainWeights[t.id]) != null ? _a10 : 0) > 0;
+  return [...builtIn, ...((_a10 = biome.customTerrains) != null ? _a10 : []).filter((t) => {
+    var _a11;
+    return ((_a11 = biome.terrainWeights[t.id]) != null ? _a11 : 0) > 0;
   })];
 }
 function terrainWeights(biome, choice, multipliers = {}) {
   if (choice && choice !== "any") return { [choice]: 100 };
   return Object.fromEntries(Object.entries(biome.terrainWeights).map(([t, w]) => {
-    var _a9;
-    return [t, w * ((_a9 = multipliers[t]) != null ? _a9 : 1)];
+    var _a10;
+    return [t, w * ((_a10 = multipliers[t]) != null ? _a10 : 1)];
   }));
 }
 var biomeTitleCase = (word) => word.replace(/(^|[\s-])([a-z])/g, (_, sep, c) => sep + c.toUpperCase());
@@ -15837,12 +15837,12 @@ function pluralOf(word) {
 }
 var wordEntry = (word) => ({ modern: word, plural: pluralOf(word), forms: [biomeTitleCase(word)], fuses: "no" });
 function shortWords(biome, kind, terrain) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g;
   if (biome.terrainTags) {
-    const list = (_b4 = (_a9 = biome.entries) == null ? void 0 : _a9[kind === "land" ? "shortLand" : "shortWater"]) != null ? _b4 : [];
+    const list = (_b4 = (_a10 = biome.entries) == null ? void 0 : _a10[kind === "land" ? "shortLand" : "shortWater"]) != null ? _b4 : [];
     return list.filter((e) => {
-      var _a10;
-      return (_a10 = biome.terrainTags[e.modern]) == null ? void 0 : _a10.includes(terrain);
+      var _a11;
+      return (_a11 = biome.terrainTags[e.modern]) == null ? void 0 : _a11.includes(terrain);
     }).map((e) => [e, 1]);
   }
   const out = /* @__PURE__ */ new Map();
@@ -15863,27 +15863,27 @@ var SLOT_LISTS = {
   season: "seasons"
 };
 function biomeEntries(biome, categoryId, terrain) {
-  var _a9;
+  var _a10;
   if (categoryId === "landform" || categoryId === "water-or-wetland-feature") {
     if (!terrain) return void 0;
     return shortWords(biome, categoryId === "landform" ? "land" : "water", terrain);
   }
   const list = SLOT_LISTS[categoryId];
   if (!list) return void 0;
-  const full = (_a9 = biome.entries) == null ? void 0 : _a9[list];
+  const full = (_a10 = biome.entries) == null ? void 0 : _a10[list];
   if (full) return full.map((e) => [e, 1]);
   return biome[list].map(([word, weight]) => [wordEntry(word), weight]);
 }
 function environmentMultipliers(biome, terrain) {
-  var _a9, _b4;
+  var _a10, _b4;
   const t = terrain && terrain !== "any" ? terrain : void 0;
   const plainBiome = !biome || biome.id === "britain";
   if (plainBiome && !t) return void 0;
-  const terrainEntry = t ? (_b4 = TERRAIN_CHOICES.find((x) => x.id === t)) != null ? _b4 : (_a9 = biome == null ? void 0 : biome.customTerrains) == null ? void 0 : _a9.find((x) => x.id === t) : void 0;
+  const terrainEntry = t ? (_b4 = TERRAIN_CHOICES.find((x) => x.id === t)) != null ? _b4 : (_a10 = biome == null ? void 0 : biome.customTerrains) == null ? void 0 : _a10.find((x) => x.id === t) : void 0;
   const merge = (a = {}, b = {}) => {
-    var _a10;
+    var _a11;
     const out = { ...a };
-    for (const [k, v] of Object.entries(b)) out[k] = ((_a10 = out[k]) != null ? _a10 : 1) * v;
+    for (const [k, v] of Object.entries(b)) out[k] = ((_a11 = out[k]) != null ? _a11 : 1) * v;
     return out;
   };
   const own = plainBiome ? void 0 : biome.shapeMultipliers;
@@ -26064,8 +26064,8 @@ var signatureShareFor = (culture, module2) => {
   const base = legacy === void 0 ? SHARES.signature : 1 - legacy;
   const entry = module2 && !module2.startsWith("$") ? SHARES.module[module2] : void 0;
   const applies = (e) => {
-    var _a9;
-    return culture && (((_a9 = e.except) == null ? void 0 : _a9.includes(culture)) || e.only && !e.only.includes(culture)) ? 0 : e.share;
+    var _a10;
+    return culture && (((_a10 = e.except) == null ? void 0 : _a10.includes(culture)) || e.only && !e.only.includes(culture)) ? 0 : e.share;
   };
   const floor = entry === void 0 ? 0 : typeof entry === "number" ? entry : Array.isArray(entry) ? Math.max(...entry.map(applies)) : applies(entry);
   return Math.max(base, floor);
@@ -26090,8 +26090,8 @@ function balanceSignature(plans5, isSig, isRegional = () => false, culture, modu
 }
 var REGION_EXEMPT = lens_default.regionExempt;
 function regionSeed(seed, region, module2) {
-  var _a9;
-  if (!region || ((_a9 = REGION_EXEMPT[module2]) != null ? _a9 : []).includes(region)) return seed;
+  var _a10;
+  if (!region || ((_a10 = REGION_EXEMPT[module2]) != null ? _a10 : []).includes(region)) return seed;
   let h = 2166136261;
   for (const ch of region) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   return (seed ^ h) >>> 0;
@@ -26111,8 +26111,8 @@ function balanceRegion(plans5, isRegional) {
   return plans5.map(([p, w]) => [p, isRegional(p) ? w * k : w]);
 }
 var regionWeighted = (rows, tag, region) => {
-  var _a9, _b4;
-  return !!tag && !!region && ((_b4 = (_a9 = rows[tag]) == null ? void 0 : _a9[region]) != null ? _b4 : 0) >= 1;
+  var _a10, _b4;
+  return !!tag && !!region && ((_b4 = (_a10 = rows[tag]) == null ? void 0 : _a10[region]) != null ? _b4 : 0) >= 1;
 };
 var _a;
 var NOUN_POOLS = /* @__PURE__ */ new Set([...NORTH.nounPools, ...(_a = north5b_default.nounPools) != null ? _a : []]);
@@ -26123,22 +26123,22 @@ function freshNouns(batch, pool3, items) {
   const used = NOUN_USE.get(batch);
   if (!used) return items;
   const kept = items.filter(([e]) => {
-    var _a9;
-    return ((_a9 = used.get(e.w.toLowerCase())) != null ? _a9 : 0) < NOUN_LIMIT;
+    var _a10;
+    return ((_a10 = used.get(e.w.toLowerCase())) != null ? _a10 : 0) < NOUN_LIMIT;
   });
   return kept.length > 0 ? kept : items;
 }
 function noteNoun(batch, pool3, word) {
-  var _a9;
+  var _a10;
   if (!NOUN_POOLS.has(pool3)) return;
   let used = NOUN_USE.get(batch);
   if (!used) NOUN_USE.set(batch, used = /* @__PURE__ */ new Map());
-  used.set(word.toLowerCase(), ((_a9 = used.get(word.toLowerCase())) != null ? _a9 : 0) + 1);
+  used.set(word.toLowerCase(), ((_a10 = used.get(word.toLowerCase())) != null ? _a10 : 0) + 1);
 }
 function mergeRegionColumns(base, columns, extra) {
-  var _a9, _b4;
+  var _a10, _b4;
   const out = {};
-  for (const [tag, row] of Object.entries(base)) out[tag] = { ...row, ...(_a9 = columns == null ? void 0 : columns[tag]) != null ? _a9 : {} };
+  for (const [tag, row] of Object.entries(base)) out[tag] = { ...row, ...(_a10 = columns == null ? void 0 : columns[tag]) != null ? _a10 : {} };
   for (const [tag, row] of Object.entries(extra != null ? extra : {})) out[tag] = { ...(_b4 = out[tag]) != null ? _b4 : {}, ...row };
   return out;
 }
@@ -26148,10 +26148,10 @@ function combeFor(text, culture, region) {
 var CELTIC_MIX = ["welsh", "scottish", "irish", "cornish"];
 var CELTIC_MIX_WEIGHT = 0.25;
 function shapesOf(list, key2) {
-  var _a9;
+  var _a10;
   const out = [];
   for (const s of list) {
-    if (s.culture === key2 || !s.culture && ((_a9 = s.c) == null ? void 0 : _a9.includes(key2))) out.push(s);
+    if (s.culture === key2 || !s.culture && ((_a10 = s.c) == null ? void 0 : _a10.includes(key2))) out.push(s);
     else if (key2 === "celtic" && s.culture && CELTIC_MIX.includes(s.culture)) out.push({ ...s, w: s.w * CELTIC_MIX_WEIGHT });
     else if (MIX_HALVES[key2] && s.culture && MIX_HALVES[key2].includes(s.culture)) out.push({ ...s, w: s.w * MIX_HALF_WEIGHT });
   }
@@ -26161,17 +26161,17 @@ function shapesOf(list, key2) {
 // src/northData5b.ts
 var NORTH5B = north5b_default;
 function mapShapes(map, key2) {
-  var _a9;
+  var _a10;
   if (!map) return [];
-  const own = (_a9 = map[key2]) != null ? _a9 : [];
+  const own = (_a10 = map[key2]) != null ? _a10 : [];
   if (MIX_HALVES[key2]) return [...own, ...MIX_HALVES[key2].flatMap((k) => {
-    var _a10;
-    return ((_a10 = map[k]) != null ? _a10 : []).map((s) => ({ ...s, w: s.w * MIX_HALF_WEIGHT }));
+    var _a11;
+    return ((_a11 = map[k]) != null ? _a11 : []).map((s) => ({ ...s, w: s.w * MIX_HALF_WEIGHT }));
   })];
   if (key2 !== "celtic") return own;
   return [...own, ...CELTIC_MIX.flatMap((k) => {
-    var _a10;
-    return ((_a10 = map[k]) != null ? _a10 : []).map((s) => ({ ...s, w: s.w * CELTIC_MIX_WEIGHT }));
+    var _a11;
+    return ((_a11 = map[k]) != null ? _a11 : []).map((s) => ({ ...s, w: s.w * CELTIC_MIX_WEIGHT }));
   })];
 }
 
@@ -26193,15 +26193,15 @@ var B = tier6b_default;
 var C = tier6c_default;
 var D = tier6d_default;
 var mergeAugment = (a, b) => {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const out = { ...a };
-  for (const [id, add2] of Object.entries(b)) out[id] = { eras: { ...(_b4 = (_a9 = out[id]) == null ? void 0 : _a9.eras) != null ? _b4 : {}, ...add2.eras }, lists: { ...(_d3 = (_c4 = out[id]) == null ? void 0 : _c4.lists) != null ? _d3 : {}, ...add2.lists } };
+  for (const [id, add2] of Object.entries(b)) out[id] = { eras: { ...(_b4 = (_a10 = out[id]) == null ? void 0 : _a10.eras) != null ? _b4 : {}, ...add2.eras }, lists: { ...(_d3 = (_c4 = out[id]) == null ? void 0 : _c4.lists) != null ? _d3 : {}, ...add2.lists } };
   return out;
 };
 var mergeEras = (a, b) => {
-  var _a9;
+  var _a10;
   const out = { ...a };
-  for (const [id, eras] of Object.entries(b)) out[id] = [...(_a9 = out[id]) != null ? _a9 : [], ...eras];
+  for (const [id, eras] of Object.entries(b)) out[id] = [...(_a10 = out[id]) != null ? _a10 : [], ...eras];
   return out;
 };
 var TIER6B_FILLS = { ...tier6b_default.fills, ...tier6c_default.fills, ...tier6d_default.fills };
@@ -26244,30 +26244,30 @@ function sizesToTry(size) {
   return SIZE_FALLBACK_ORDER.slice(SIZE_FALLBACK_ORDER.indexOf(size));
 }
 function sizeAllows(codes, size) {
-  var _a9;
+  var _a10;
   if (codes === void 0) return false;
   if (size === "any") return true;
-  const code = (_a9 = SETTLEMENT_SIZES.find((s) => s.key === size)) == null ? void 0 : _a9.code;
+  const code = (_a10 = SETTLEMENT_SIZES.find((s) => s.key === size)) == null ? void 0 : _a10.code;
   return !!code && codes.includes(code);
 }
 var genericAllowed = (genericId, size) => sizeAllows(SETTLEMENT_DATA.generics[genericId], size);
 var spaceSiteAllowed = (groupId, size) => SETTLEMENT_DATA.spaceSiteGroups.groups.includes(groupId) && sizeAllows(SETTLEMENT_DATA.spaceSiteGroups.sizes, size);
 function affixFormAllowed(typeId, text, size) {
-  var _a9;
+  var _a10;
   const forms = SETTLEMENT_DATA.affixes[typeId];
-  return !!forms && sizeAllows((_a9 = forms[text]) != null ? _a9 : forms["*"], size);
+  return !!forms && sizeAllows((_a10 = forms[text]) != null ? _a10 : forms["*"], size);
 }
 var worldTemplateAllowed = (cultureId, eraId, template, size) => {
-  var _a9, _b4;
-  return sizeAllows((_b4 = (_a9 = SETTLEMENT_DATA.world[cultureId]) == null ? void 0 : _a9.eras[eraId]) == null ? void 0 : _b4[template], size);
+  var _a10, _b4;
+  return sizeAllows((_b4 = (_a10 = SETTLEMENT_DATA.world[cultureId]) == null ? void 0 : _a10.eras[eraId]) == null ? void 0 : _b4[template], size);
 };
 function entryWord(raw) {
   const body = raw.endsWith("~") ? raw.slice(0, -1) : raw;
   return body.split("|")[0];
 }
 function filterWorldList(cultureId, key2, entries, size) {
-  var _a9;
-  const words = (_a9 = SETTLEMENT_DATA.world[cultureId]) == null ? void 0 : _a9.lists[key2];
+  var _a10;
+  const words = (_a10 = SETTLEMENT_DATA.world[cultureId]) == null ? void 0 : _a10.lists[key2];
   if (!words) return void 0;
   const listed = entries.filter((e) => words[entryWord(e)] !== void 0);
   const atSize = listed.filter((e) => sizeAllows(words[entryWord(e)], size));
@@ -29530,12 +29530,12 @@ var PLAIN_WORDING_SALT = 437918234;
 var PLACE_SHAPE_DATA = place_shapes_default;
 var TIER_ORDER = ["dominant", "common", "occasional", "rare", "unlikely"];
 function resolveProfile(group, genericId, source = PLACE_SHAPE_DATA) {
-  var _a9;
+  var _a10;
   const tiers = new Map(source.categories.map((c) => [c.id, "unlikely"]));
   const apply = (profile) => {
-    var _a10;
+    var _a11;
     for (const tier of TIER_ORDER) {
-      for (const id of (_a10 = profile[tier]) != null ? _a10 : []) tiers.set(id, tier);
+      for (const id of (_a11 = profile[tier]) != null ? _a11 : []) tiers.set(id, tier);
     }
   };
   if (group.profile) apply(group.profile);
@@ -29545,14 +29545,14 @@ function resolveProfile(group, genericId, source = PLACE_SHAPE_DATA) {
       for (const id of tiers.keys()) tiers.set(id, "unlikely");
       apply(override.replace);
     }
-    for (const [id, tier] of Object.entries((_a9 = override.set) != null ? _a9 : {})) tiers.set(id, tier);
+    for (const [id, tier] of Object.entries((_a10 = override.set) != null ? _a10 : {})) tiers.set(id, tier);
   }
   return tiers;
 }
 var PLACE_SHAPE_REGION_DATA = place_shape_regions_default;
 var PLACE_SHAPE_REGIONS = PLACE_SHAPE_REGION_DATA.regions;
 function resolveRegion(code, regions) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   if (!regions.regions.some((r) => r.code === code)) throw new Error(`Unknown place-shape region: ${code}`);
   const genericMultiplier = /* @__PURE__ */ new Map();
   for (const tied of regions.tiedGenerics) {
@@ -29561,7 +29561,7 @@ function resolveRegion(code, regions) {
   }
   const structure = regions.structure[code];
   return {
-    groupMultiplier: (_a9 = regions.groupMultipliers[code]) != null ? _a9 : {},
+    groupMultiplier: (_a10 = regions.groupMultipliers[code]) != null ? _a10 : {},
     genericMultiplier,
     categoryMultiplier: (_b4 = regions.categoryMultipliers[code]) != null ? _b4 : {},
     wordOrder: Object.entries(regions.wordOrder[code]).filter(([, w]) => w > 0),
@@ -29595,8 +29595,8 @@ var PlaceShapeGenerator = class {
     this.genericWeights = /* @__PURE__ */ new Map();
     /** Feature filter "settlement": the two sides and the landscape share. */
     this.sides = null;
-    var _a9, _b4, _c4;
-    this.excluded = new Set((_a9 = filters.excludedCategories) != null ? _a9 : []);
+    var _a10, _b4, _c4;
+    this.excluded = new Set((_a10 = filters.excludedCategories) != null ? _a10 : []);
     this.filteredGenerics = !!filters.genericIds;
     let groups = filters.groupIds ? source.groups.filter((g) => filters.groupIds.includes(g.id)) : source.groups;
     const settlement = filters.settlement;
@@ -29637,8 +29637,8 @@ var PlaceShapeGenerator = class {
     const stackGroup = source.groups.find((g) => g.id === STACK_SOURCE_GROUP);
     this.stackGenerics = ((_c4 = stackGroup == null ? void 0 : stackGroup.generics) != null ? _c4 : []).map((g) => g.id).filter((id) => !FOLK_GROUP_GENERICS.has(id) && (!settlement || genericAllowed(id, settlement.size)));
     this.affixWeights = source.affixes.filter((a) => !(this.filteredGenerics && a.id === "function")).map((a) => this.filteredGenerics && a.id === "location" ? { ...a, forms: a.forms.filter((f) => f.text !== "by" && f.text !== "with") } : a).map((a) => settlement ? { ...a, forms: a.forms.filter((f) => affixFormAllowed(a.id, f.text, settlement.size)) } : a).filter((a) => a.forms.length > 0).map((a) => {
-      var _a10, _b5;
-      return [a, ((_a10 = regions.affixBaseline[a.id]) != null ? _a10 : 0) * ((_b5 = region == null ? void 0 : region.affixMultiplier[a.id]) != null ? _b5 : 1)];
+      var _a11, _b5;
+      return [a, ((_a11 = regions.affixBaseline[a.id]) != null ? _a11 : 0) * ((_b5 = region == null ? void 0 : region.affixMultiplier[a.id]) != null ? _b5 : 1)];
     }).filter(([, w]) => w > 0);
   }
   /** Weighted picks with a region or an environment; otherwise part 1's uniform picks. */
@@ -29646,12 +29646,12 @@ var PlaceShapeGenerator = class {
     return !!this.region || !!this.environment;
   }
   groupWeight(id) {
-    var _a9, _b4, _c4, _d3;
-    return ((_b4 = (_a9 = this.region) == null ? void 0 : _a9.groupMultiplier[id]) != null ? _b4 : 1) * ((_d3 = (_c4 = this.environment) == null ? void 0 : _c4.groups[id]) != null ? _d3 : 1);
+    var _a10, _b4, _c4, _d3;
+    return ((_b4 = (_a10 = this.region) == null ? void 0 : _a10.groupMultiplier[id]) != null ? _b4 : 1) * ((_d3 = (_c4 = this.environment) == null ? void 0 : _c4.groups[id]) != null ? _d3 : 1);
   }
   genericWeight(id) {
-    var _a9, _b4, _c4, _d3;
-    return ((_b4 = (_a9 = this.region) == null ? void 0 : _a9.genericMultiplier.get(id)) != null ? _b4 : 1) * ((_d3 = (_c4 = this.environment) == null ? void 0 : _c4.generics[id]) != null ? _d3 : 1);
+    var _a10, _b4, _c4, _d3;
+    return ((_b4 = (_a10 = this.region) == null ? void 0 : _a10.genericMultiplier.get(id)) != null ? _b4 : 1) * ((_d3 = (_c4 = this.environment) == null ? void 0 : _c4.generics[id]) != null ? _d3 : 1);
   }
   /** Tier weight × regional category multiplier. Unlikely is 0 and stays 0. */
   categoryWeights(group, genericId) {
@@ -29659,10 +29659,10 @@ var PlaceShapeGenerator = class {
     let weights = this.profiles.get(key2);
     if (!weights) {
       weights = [...resolveProfile(group, genericId, this.source)].map(([id, tier]) => {
-        var _a9, _b4;
+        var _a10, _b4;
         return [
           id,
-          this.excluded.has(id) ? 0 : PLACE_SHAPE_WEIGHTS.tier[tier] * ((_b4 = (_a9 = this.region) == null ? void 0 : _a9.categoryMultiplier[id]) != null ? _b4 : 1)
+          this.excluded.has(id) ? 0 : PLACE_SHAPE_WEIGHTS.tier[tier] * ((_b4 = (_a10 = this.region) == null ? void 0 : _a10.categoryMultiplier[id]) != null ? _b4 : 1)
         ];
       }).filter(([, w]) => w > 0);
       this.profiles.set(key2, weights);
@@ -29679,7 +29679,7 @@ var PlaceShapeGenerator = class {
     return this.weighted ? pickWeighted(this.groupWeights, rng) : pickUniform(this.groups, rng);
   }
   next(rng) {
-    var _a9, _b4, _c4, _d3, _e3;
+    var _a10, _b4, _c4, _d3, _e3;
     const region = this.region;
     const group = this.pickGroup(rng);
     const generic = this.weighted ? pickWeighted(this.genericWeights.get(group.id), rng) : pickUniform(group.generics, rng);
@@ -29691,7 +29691,7 @@ var PlaceShapeGenerator = class {
       structure: "two-part-compound",
       wordOrder: "germanic"
     };
-    const connectiveChance = (_a9 = region == null ? void 0 : region.connectiveChance) != null ? _a9 : PLACE_SHAPE_WEIGHTS.connectiveChance;
+    const connectiveChance = (_a10 = region == null ? void 0 : region.connectiveChance) != null ? _a10 : PLACE_SHAPE_WEIGHTS.connectiveChance;
     const stackedGenericChance = (_b4 = region == null ? void 0 : region.stackedGenericChance) != null ? _b4 : PLACE_SHAPE_WEIGHTS.stackedGenericChance;
     const affixChance = (_c4 = region == null ? void 0 : region.affixChance) != null ? _c4 : PLACE_SHAPE_WEIGHTS.affixChance;
     if (categoryId === EMPTY_SLOT) {
@@ -29774,12 +29774,12 @@ var PlaceShapeFormatter = class {
    * variants added. `pick` is the secondary RNG; it is only drawn when a generic has two words.
    */
   formatPlain(shape, region, pick5) {
-    var _a9;
+    var _a10;
     const rewrite = this.words.rewrites.find((r) => r.generic === shape.genericId);
     const effective = rewrite ? {
       ...shape,
       categoryId: rewrite.category,
-      structure: (_a9 = rewrite.structure) != null ? _a9 : shape.structure === "folk-connective" || shape.structure === "associative-connective" ? "two-part-compound" : shape.structure
+      structure: (_a10 = rewrite.structure) != null ? _a10 : shape.structure === "folk-connective" || shape.structure === "associative-connective" ? "two-part-compound" : shape.structure
     } : shape;
     return this.layout(effective, (id, plural4) => {
       if (rewrite && id === shape.genericId) return plural4 ? rewrite.plural || rewrite.word : rewrite.word;
@@ -29797,20 +29797,20 @@ var PlaceShapeFormatter = class {
    * inside its brackets, e.g. "[domestic animal: ox] + [river crossing]".
    */
   formatEtymology(shape, specificFill, affixFill) {
-    var _a9;
+    var _a10;
     const withFill = (id, fill) => {
-      var _a10;
-      return fill ? `[${((_a10 = this.categories.get(id)) != null ? _a10 : "?").toLowerCase()}: ${fill}]` : bracket(this.categories.get(id));
+      var _a11;
+      return fill ? `[${((_a11 = this.categories.get(id)) != null ? _a11 : "?").toLowerCase()}: ${fill}]` : bracket(this.categories.get(id));
     };
     return this.layout(
       shape,
       (id, plural4) => `${bracket(this.generics.get(id))}${plural4 ? " (plural)" : ""}`,
       withFill(shape.categoryId, specificFill),
-      ((_a9 = shape.affix) == null ? void 0 : _a9.form.slotCategory) ? withFill(shape.affix.form.slotCategory, affixFill) : void 0
+      ((_a10 = shape.affix) == null ? void 0 : _a10.form.slotCategory) ? withFill(shape.affix.form.slotCategory, affixFill) : void 0
     );
   }
   layout(shape, genericText, specificOverride, affixCategoryOverride) {
-    var _a9;
+    var _a10;
     const specific = specificOverride != null ? specificOverride : bracket(this.categories.get(shape.categoryId));
     let text;
     switch (shape.structure) {
@@ -29828,7 +29828,7 @@ var PlaceShapeFormatter = class {
         break;
       case "stacked-generic": {
         const generic = genericText(shape.genericId, false);
-        text = `${specific} + ${generic} + ${genericText((_a9 = shape.stackedGenericId) != null ? _a9 : "", false)}`;
+        text = `${specific} + ${generic} + ${genericText((_a10 = shape.stackedGenericId) != null ? _a10 : "", false)}`;
         break;
       }
       default: {
@@ -36024,13 +36024,13 @@ function colonialContexts(part) {
   return COLONIAL_DATA.contexts[part];
 }
 function isTraditionAvailable(traditionId, part) {
-  var _a9, _b4;
-  return (_b4 = (_a9 = COLONIAL_TRADITIONS.find((t) => t.id === traditionId)) == null ? void 0 : _a9.parts.includes(part)) != null ? _b4 : false;
+  var _a10, _b4;
+  return (_b4 = (_a10 = COLONIAL_TRADITIONS.find((t) => t.id === traditionId)) == null ? void 0 : _a10.parts.includes(part)) != null ? _b4 : false;
 }
 var NEW_GROUP_SIDES = new Map(
   COLONIAL_DATA.groups.filter((g) => !g.inherited).map((g) => {
-    var _a9;
-    return [g.id, (_a9 = g.side) != null ? _a9 : "settlement"];
+    var _a10;
+    return [g.id, (_a10 = g.side) != null ? _a10 : "settlement"];
   })
 );
 var PART1_GROUPS = new Map(PLACE_SHAPE_DATA.groups.map((g) => [g.id, g]));
@@ -36041,14 +36041,14 @@ function groupSide(group) {
   return group.inherited ? PART1_GROUPS.get(group.id).side : NEW_GROUP_SIDES.get(group.id);
 }
 function resolveColonialProfile(group, genericId, data = COLONIAL_DATA) {
-  var _a9;
+  var _a10;
   const tiers = /* @__PURE__ */ new Map();
   for (const c of data.inheritedCategories) tiers.set(c.id, "unlikely");
   for (const c of data.categories) tiers.set(c.id, "unlikely");
   if (group.inherited) {
     const part1 = resolveProfile(PART1_GROUPS.get(group.id), genericId);
     for (const [id, tier] of part1) if (tiers.has(id)) tiers.set(id, tier);
-    for (const [id, tier] of Object.entries((_a9 = group.set) != null ? _a9 : {})) tiers.set(id, tier);
+    for (const [id, tier] of Object.entries((_a10 = group.set) != null ? _a10 : {})) tiers.set(id, tier);
   } else if (group.profile) {
     for (const tier of ["common", "occasional", "rare"]) {
       for (const id of group.profile[tier]) tiers.set(id, tier);
@@ -36083,8 +36083,8 @@ function deriveRenamingType(shape, data = COLONIAL_DATA) {
   const hasNative = used.some((c) => native.has(c));
   const colonialSpecific = used.some(
     (c) => {
-      var _a9;
-      return colonialCategoryIds.has(c) && COLONIAL_SPECIFIC_FAMILIES.has((_a9 = categoryFamily.get(c)) != null ? _a9 : "") || c === "colonial-deity";
+      var _a10;
+      return colonialCategoryIds.has(c) && COLONIAL_SPECIFIC_FAMILIES.has((_a10 = categoryFamily.get(c)) != null ? _a10 : "") || c === "colonial-deity";
     }
   );
   const colonialGeneric = COLONIAL_GENERIC_GROUPS.has(shape.groupId);
@@ -36104,7 +36104,7 @@ var ColonialShapeGenerator = class {
     this.data = data;
     this.groups = [];
     this.sides = null;
-    var _a9, _b4, _c4, _d3, _e3, _f;
+    var _a10, _b4, _c4, _d3, _e3, _f;
     const { part } = options;
     const tradition = options.tradition ? data.traditions.find((t) => t.id === options.tradition) : data.general;
     if (!tradition) throw new Error(`Unknown colonial tradition: ${options.tradition}`);
@@ -36117,7 +36117,7 @@ var ColonialShapeGenerator = class {
       ...data.categories.map((c) => [c.id, c.parts])
     ]);
     const inPart = (parts) => (parts != null ? parts : ["2", "2a"]).includes(part);
-    const excluded = new Set((_a9 = options.excludedCategories) != null ? _a9 : []);
+    const excluded = new Set((_a10 = options.excludedCategories) != null ? _a10 : []);
     const settlement = options.settlement;
     const feature = settlement ? "settlement" : options.feature && options.feature !== "any" ? options.feature : void 0;
     const settlementGeneric = (groupId, id) => !settlement || genericAllowed(id, settlement.size) || !!this.space && spaceSiteAllowed(groupId, settlement.size);
@@ -36153,31 +36153,31 @@ var ColonialShapeGenerator = class {
     }
     const source = data.groups.find((g) => g.id === (this.space ? "space-settlement" : data.structures.stackedGeneric.sourceGroup));
     this.stackSource = source.generics.filter((entry) => typeof entry === "string" || inPart(entry.parts)).filter((entry) => !this.space || this.spaceGenericLive(source.id, genericIdOf(entry))).filter((entry) => settlementGeneric(source.id, genericIdOf(entry))).map((entry) => {
-      var _a10;
-      return [genericIdOf(entry), (_a10 = this.profile.genericMultipliers[genericIdOf(entry)]) != null ? _a10 : 1];
+      var _a11;
+      return [genericIdOf(entry), (_a11 = this.profile.genericMultipliers[genericIdOf(entry)]) != null ? _a11 : 1];
     }).filter(([, w]) => w > 0);
     const spaceFits = (f) => !this.space || !f.slotCategory || this.spaceCategoryMultiplier(f.slotCategory) > 0;
     const formFits = (f) => {
-      var _a10;
-      return (!f.slotCategory || inPart((_a10 = categoryParts.get(f.slotCategory)) != null ? _a10 : [])) && spaceFits(f);
+      var _a11;
+      return (!f.slotCategory || inPart((_a11 = categoryParts.get(f.slotCategory)) != null ? _a11 : [])) && spaceFits(f);
     };
     const sizeFits = (typeId, f) => !settlement || affixFormAllowed(typeId, f.text, settlement.size);
     const types = [
       ...PLACE_SHAPE_DATA.affixes.map((a) => {
-        var _a10;
+        var _a11;
         return {
           id: a.id,
           // Shared tables brief §13.2 item 3: under a source filter, no linking "by" or "with" ("Kiln-by-Ridge").
           forms: a.forms.filter((f) => formFits(f) && sizeFits(a.id, f) && !(options.only && a.id === "location" && (f.text === "by" || f.text === "with"))),
-          weight: (_a10 = PLACE_SHAPE_REGION_DATA.affixBaseline[a.id]) != null ? _a10 : 0
+          weight: (_a11 = PLACE_SHAPE_REGION_DATA.affixBaseline[a.id]) != null ? _a11 : 0
         };
       }),
       // Place split fixes: a source's feature never takes the City affix ("Kiln City"); only when a filter is set.
       ...Object.entries(data.affixTypes).filter(([id]) => !(options.only && id === "city")).map(([id, a]) => ({ id, forms: a.forms.filter((f) => spaceFits(f) && sizeFits(id, f)), weight: a.weight }))
     ];
     this.affixWeights = types.filter((t) => t.forms.length > 0).map((t) => {
-      var _a10;
-      return [t, t.weight * ((_a10 = this.profile.affixTypeMultipliers[t.id]) != null ? _a10 : 1)];
+      var _a11;
+      return [t, t.weight * ((_a11 = this.profile.affixTypeMultipliers[t.id]) != null ? _a11 : 1)];
     }).filter(([, w]) => w > 0);
   }
   get space() {
@@ -36185,14 +36185,14 @@ var ColonialShapeGenerator = class {
   }
   /** Stellar brief §5.5: space groups are live only under a space biome, at their scale; of the rest, only the listed few. */
   spaceGroupWeight(group) {
-    var _a9;
+    var _a10;
     const space = this.space;
     if (!space) return group.space ? 0 : 1;
     if (group.space) return !group.scale || group.scale === space.scale ? 1 : 0;
     const rules = this.data.space;
     const scales = rules.groupScales[group.id];
     if (scales && !scales.includes(space.scale)) return 0;
-    return (_a9 = rules.groups[group.id]) != null ? _a9 : 0;
+    return (_a10 = rules.groups[group.id]) != null ? _a10 : 0;
   }
   /** Stellar brief §5.5: a generic of a listed group may be limited to some generics or scales. */
   spaceGenericLive(groupId, genericId) {
@@ -36204,31 +36204,31 @@ var ColonialShapeGenerator = class {
   }
   /** Stellar brief §5.6, §5.8: the category layer under a space biome. */
   spaceCategoryMultiplier(id) {
-    var _a9;
+    var _a10;
     const space = this.space;
     if (!space) return 1;
     const rules = this.data.space;
     if (id === "crop" || id === "produce") return rules.cropScales.includes(space.scale) ? 1 : 0;
     if (id === "native-people-or-tribe") return this.options.part === "2" && !space.aliens ? 0 : 1;
     if (id === "local-deity") return space.aliens ? 1 : 0;
-    return (_a9 = rules.categories[id]) != null ? _a9 : 1;
+    return (_a10 = rules.categories[id]) != null ? _a10 : 1;
   }
   groupMultiplier(group) {
-    var _a9, _b4, _c4, _d3, _e3;
+    var _a10, _b4, _c4, _d3, _e3;
     const id = group.id;
-    return ((_a9 = this.profile.groupMultipliers[id]) != null ? _a9 : 1) * ((_c4 = (_b4 = this.context) == null ? void 0 : _b4.groupMultipliers[id]) != null ? _c4 : 1) * ((_e3 = (_d3 = this.options.environment) == null ? void 0 : _d3.groups[id]) != null ? _e3 : 1) * this.spaceGroupWeight(group);
+    return ((_a10 = this.profile.groupMultipliers[id]) != null ? _a10 : 1) * ((_c4 = (_b4 = this.context) == null ? void 0 : _b4.groupMultipliers[id]) != null ? _c4 : 1) * ((_e3 = (_d3 = this.options.environment) == null ? void 0 : _d3.groups[id]) != null ? _e3 : 1) * this.spaceGroupWeight(group);
   }
   categoryMultiplier(id) {
-    var _a9, _b4, _c4;
-    return ((_a9 = this.profile.categoryMultipliers[id]) != null ? _a9 : 1) * ((_c4 = (_b4 = this.context) == null ? void 0 : _b4.categoryMultipliers[id]) != null ? _c4 : 1) * this.spaceCategoryMultiplier(id);
+    var _a10, _b4, _c4;
+    return ((_a10 = this.profile.categoryMultipliers[id]) != null ? _a10 : 1) * ((_c4 = (_b4 = this.context) == null ? void 0 : _b4.categoryMultipliers[id]) != null ? _c4 : 1) * this.spaceCategoryMultiplier(id);
   }
   /** §7 base chance × tradition × context structure multipliers, capped at 1.0. */
   chance(key2, base) {
-    var _a9, _b4, _c4;
-    return cap(base * ((_a9 = this.profile.structureMultipliers[key2]) != null ? _a9 : 1) * ((_c4 = (_b4 = this.context) == null ? void 0 : _b4.structureMultipliers[key2]) != null ? _c4 : 1));
+    var _a10, _b4, _c4;
+    return cap(base * ((_a10 = this.profile.structureMultipliers[key2]) != null ? _a10 : 1) * ((_c4 = (_b4 = this.context) == null ? void 0 : _b4.structureMultipliers[key2]) != null ? _c4 : 1));
   }
   next(rng) {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const s = this.data.structures;
     const { part } = this.options;
     let pool3 = this.groups;
@@ -36249,8 +36249,8 @@ var ColonialShapeGenerator = class {
     };
     const pickFrom = (candidates, fallback) => {
       const weighted4 = candidates.map((c) => {
-        var _a10;
-        return [c, (_a10 = generic.categoryWeight.get(c)) != null ? _a10 : 0];
+        var _a11;
+        return [c, (_a11 = generic.categoryWeight.get(c)) != null ? _a11 : 0];
       }).filter(([, w]) => w > 0);
       return weighted4.length > 0 ? pickWeighted(weighted4, rng) : fallback;
     };
@@ -36290,7 +36290,7 @@ var ColonialShapeGenerator = class {
       const orders = ["specific-first", "generic-first-direct", "generic-first-linked"].map((o) => [o, distribution[o]]).filter(([, w]) => w > 0);
       shape.wordOrder = pickWeighted(orders, rng);
     }
-    const split = (_b4 = (_a9 = this.context) == null ? void 0 : _a9.nativeTreatment) != null ? _b4 : this.profile.nativeTreatment;
+    const split = (_b4 = (_a10 = this.context) == null ? void 0 : _a10.nativeTreatment) != null ? _b4 : this.profile.nativeTreatment;
     const native = s.nativeTreatment.categories;
     const usesSpecific = shape.structure !== "locative" && shape.structure !== "simplex";
     if (usesSpecific && native.includes(shape.categoryId)) shape.treatments.specific = rng() < split.adopted ? "adopted" : "adapted";
@@ -36321,12 +36321,12 @@ var genericLabels = new Map([
 function formatColonialShape(shape, fills = {}) {
   const fillFor = (id) => id === shape.categoryId ? fills.specific : id === shape.secondCategoryId ? fills.second : void 0;
   const category = (id, treatment, fill = fillFor(id)) => {
-    var _a9;
-    return `[${((_a9 = labels.get(id)) != null ? _a9 : "?").toLowerCase()}${treatment ? `, ${treatment}` : ""}${fill ? `: ${fill}` : ""}]`;
+    var _a10;
+    return `[${((_a10 = labels.get(id)) != null ? _a10 : "?").toLowerCase()}${treatment ? `, ${treatment}` : ""}${fill ? `: ${fill}` : ""}]`;
   };
   const generic = (id) => {
-    var _a9;
-    return `[${((_a9 = genericLabels.get(id)) != null ? _a9 : "?").toLowerCase()}]`;
+    var _a10;
+    return `[${((_a10 = genericLabels.get(id)) != null ? _a10 : "?").toLowerCase()}]`;
   };
   const specific = category(shape.categoryId, shape.treatments.specific);
   const the = (text2) => shape.definite ? `The ${text2}` : text2;
@@ -36574,7 +36574,7 @@ function recognisability(a, b) {
   return Math.max(0, 1 - normalisedDistance(a, b));
 }
 function buildInventory(targetNames, extraEndings = []) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const names = targetNames.map((n) => n.trim().toLowerCase()).filter((n) => n.length > 0);
   const vowelCounts = /* @__PURE__ */ new Map();
   const consonantUnits = /* @__PURE__ */ new Set();
@@ -36587,7 +36587,7 @@ function buildInventory(targetNames, extraEndings = []) {
       for (const seg of segment(word)) {
         if (seg.vowel) {
           const run = seg.units.join("");
-          vowelCounts.set(run, ((_a9 = vowelCounts.get(run)) != null ? _a9 : 0) + 1);
+          vowelCounts.set(run, ((_a10 = vowelCounts.get(run)) != null ? _a10 : 0) + 1);
         } else {
           for (const u of seg.units) consonantUnits.add(u);
         }
@@ -36613,8 +36613,8 @@ function buildInventory(targetNames, extraEndings = []) {
 var AGEING_MOVES = /* @__PURE__ */ new Set(["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9"]);
 var TAKEOVER_MOVES = /* @__PURE__ */ new Set(["M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11"]);
 function firstUnit(segments) {
-  var _a9, _b4;
-  return (_b4 = (_a9 = segments[0]) == null ? void 0 : _a9.units[0]) != null ? _b4 : "";
+  var _a10, _b4;
+  return (_b4 = (_a10 = segments[0]) == null ? void 0 : _a10.units[0]) != null ? _b4 : "";
 }
 function valid(before, after, firstMayChange) {
   if (Array.from(after).length < AGEING.minLetters) return false;
@@ -37017,8 +37017,8 @@ function samePackNotice(nativePath, takeoverPath) {
   return nativePath && nativePath === takeoverPath ? "Choose a different takeover pack." : null;
 }
 function* takeOverSteps(input) {
-  var _a9;
-  const seed = ((_a9 = input.seed) != null ? _a9 : Math.floor(Math.random() * 4294967296)) >>> 0;
+  var _a10;
+  const seed = ((_a10 = input.seed) != null ? _a10 : Math.floor(Math.random() * 4294967296)) >>> 0;
   const batchSize = Math.max(0, Math.floor(input.batchSize));
   const nativeRng = mulberry32(seed);
   const cap3 = TAKEOVER.nativeCapFactor * batchSize;
@@ -89028,11 +89028,11 @@ function bayerName(rng) {
   return `${weighted2(greek, rng)} ${STARS.genitives[Math.floor(rng() * STARS.genitives.length)]}`;
 }
 function possessiveName(rng, opts) {
-  var _a9;
+  var _a10;
   const real = STARS.possessiveReal;
   const person3 = opts == null ? void 0 : opts.person;
   if (!person3 || rng() < STARS.possessiveRealShare) return real[Math.floor(rng() * real.length)];
-  const who = (_a9 = person3()) == null ? void 0 : _a9.replace(/^the /i, "");
+  const who = (_a10 = person3()) == null ? void 0 : _a10.replace(/^the /i, "");
   if (!who) return real[Math.floor(rng() * real.length)];
   return `${who}'s Star`;
 }
@@ -89049,8 +89049,8 @@ function drawStarOfKind(kind, rng, pickProper, opts) {
   }
 }
 function drawStarKind(scale, rng) {
-  var _a9;
-  const row = (_a9 = STARS.kindWeights[scale]) != null ? _a9 : STARS.kindWeights.any;
+  var _a10;
+  const row = (_a10 = STARS.kindWeights[scale]) != null ? _a10 : STARS.kindWeights.any;
   return weighted2(Object.entries(row).filter(([, w]) => w > 0), rng);
 }
 function drawStar(scale, rng, pickProper, opts) {
@@ -89085,11 +89085,11 @@ function spokenNumber(n) {
   return `${small(high)}-${pair(low)}`;
 }
 function spokenCatalogue(name) {
-  var _a9;
+  var _a10;
   const m = /^.*?[ -](\d+)(?: ([b-h]))?$/.exec(name.trim());
   if (!m) return name;
   const base = spokenNumber(Number(m[1]));
-  return m[2] ? `${base} ${(_a9 = STARS.letterWords[m[2]]) != null ? _a9 : m[2]}` : base;
+  return m[2] ? `${base} ${(_a10 = STARS.letterWords[m[2]]) != null ? _a10 : m[2]}` : base;
 }
 
 // src/data/river-names.json
@@ -89709,246 +89709,6 @@ var river_names_default = {
         weight: 2
       }
     ]
-  }
-};
-
-// src/grammarFix.ts
-var SMALL = /* @__PURE__ */ new Set(["of", "the", "and", "to", "from", "in", "at", "by", "on", "for"]);
-var POSSESSIVE_SURNAMES = /* @__PURE__ */ new Set(["Davies", "Alves", "Goncalves", "Gon\xE7alves", "Menzies", "Vries", "Reeves", "Graves", "Eaves", "Hodges", "Mathies", "Ives", "Moves"]);
-var OUTER = /^[A-Z][A-Za-z-]*(?:'s|s')$/;
-var ENDS_HEAD = /* @__PURE__ */ new Set([...SMALL, "near", "above", "below", "beyond", "behind", "under", "over", "off", "past", "upon", "with"]);
-function outerToOf(text) {
-  var _a9;
-  let words = (_a9 = text.match(/\[[^\]]*\]\S*|\S+/g)) != null ? _a9 : [];
-  for (let pass = 0; pass < 3; pass++) {
-    const i = words.findIndex((w, k) => possessiveWord(w) && k + 2 < words.length && possessiveWord(words[k + 1]) && OUTER.test(words[k + 1]) && !ENDS_HEAD.has(words[k + 2].toLowerCase()));
-    if (i < 0) break;
-    let from = i;
-    while (from > 0 && !SMALL.has(words[from - 1].toLowerCase()) && /^(?:\[|[A-Z])/.test(words[from - 1])) from--;
-    let end = i + 2;
-    while (end < words.length && !ENDS_HEAD.has(words[end].toLowerCase())) end++;
-    const outer = words[i + 1];
-    const owned = words.slice(i + 2, end);
-    words = [...words.slice(0, from), ...owned, "of", ...words.slice(from, i + 1), outer.endsWith("'s") ? outer.slice(0, -2) : outer.slice(0, -1), ...words.slice(end)];
-  }
-  return words.join(" ");
-}
-var SAID_TWICE = /* @__PURE__ */ new Set(["bora", "pago", "wagga", "walla", "chan", "chitty", "bang", "baden"]);
-var sayOnce = (text) => text.replace(/(?<![\p{L}\p{N}'’-])(\p{L}+) (\1)(?![\p{L}\p{N}'’])/giu, (m, first, second) => SAID_TWICE.has(first.toLowerCase()) ? m : /^\p{Lu}/u.test(first) ? first : second);
-var JOINERS2 = ["of", "and", "to", "from", "in", "at", "by", "on", "for", "near", "above", "below", "beyond", "behind", "under", "over", "off", "past", "upon", "with", "within"].flatMap((w) => [w, w[0].toUpperCase() + w.slice(1)]).join("|");
-var PLURAL_BEFORE_S = "\\b(?:[Mm]en|[Ww]omen|[Cc]hildren|[Pp]eople|[Ff]olk)|(?:[Ff]isher|[Cc]rafts|[Tt]rades|[Hh]erds|[Bb]oat|[Bb]ow|[Ss]word|[Ss]pear|[Hh]orse|[Cc]lans|[Tt]owns|[Kk]ins)(?:wo)?men";
-var SINGULAR = `(?:(?<!(?:${PLURAL_BEFORE_S}))'s|(?<=\\bJames)')`;
-var STACKED_POSSESSIVES = new RegExp(`${SINGULAR} (?:(?!(?:${JOINERS2})\\b)[^\\s,;:()]+ )*?(?!(?:${JOINERS2})\\b)[\\p{L}-]+${SINGULAR} (?!(?:${JOINERS2}|the)\\b)`, "u");
-var SINGULAR_END = new RegExp(`${SINGULAR}$`);
-var possessiveWord = (token17) => SINGULAR_END.test(token17);
-var holdsPossessive = (word) => word.split(" ").slice(0, -1).some(possessiveWord);
-var joins = (token17) => new RegExp(`^(?:${JOINERS2}|the)$`, "i").test(token17) || /[,;:()*]$/.test(token17) || token17 === "-";
-function dropOwner(text, words, shape) {
-  var _a9, _b4;
-  const ownerSlot = typeof shape === "string" && /^\{[^{}]+\} \{[^{}]+\}$/.test(shape);
-  let out = text;
-  for (const entry of words) {
-    const drawn = (_a9 = entry.word) != null ? _a9 : entry.w;
-    if (typeof drawn !== "string") continue;
-    const word = drawn.replace(/^\[[^\]]+\]'s (?=\S+(?:'s|s') )/, "");
-    if (!holdsPossessive(word)) continue;
-    const at = out.toLowerCase().indexOf(word.toLowerCase());
-    if (at <= 0 || out[at - 1] !== " ") continue;
-    const tokens = (_b4 = out.slice(0, at - 1).match(/\[[^\]]*\]\S*|\S+/g)) != null ? _b4 : [];
-    let from = ownerSlot ? 0 : tokens.length;
-    while (from > 0 && !joins(tokens[from - 1])) from--;
-    let head = from;
-    while (head > 0 && /^(?:of|the)$/i.test(tokens[head - 1])) head--;
-    if (from < tokens.length && head < from && tokens.slice(0, head).some(possessiveWord)) {
-      while (head > 0 && (/^(?:of|the)$/i.test(tokens[head - 1]) || !joins(tokens[head - 1]))) head--;
-      from = head;
-    }
-    if (!tokens.slice(from).some(possessiveWord)) continue;
-    const kept = [...tokens.slice(0, from), out.slice(at)].join(" ");
-    out = /^\p{Lu}/u.test(out) ? kept.charAt(0).toUpperCase() + kept.slice(1) : kept;
-  }
-  return out;
-}
-var UNRECORDED = ["Hunter's Belt"].map((word) => ({ word }));
-function grammarFix(text) {
-  let out = dropOwner(sayOnce(text.replace(/\bHoly Holy Ghost\b/g, "Holy Cross")), UNRECORDED);
-  out = out.replace(/\bof (Lake|Sky|Coast|Forest|Mountain|Sea|River|Hearth|Market|Moon|Sun)$/, "of the $1");
-  if (/'s\b|s'(?= )/.test(out)) {
-    if (STACKED_POSSESSIVES.test(out)) out = outerToOf(out);
-    out = out.replace(/\b([A-Z][a-z]*(?:ies|ves))'s\b/g, (m, w) => POSSESSIVE_SURNAMES.has(w) ? m : `${w}'`);
-  }
-  out = out.replace(/\b(?!(?:Over|Under|Arch|Sub|Super|Inter|Vice|Pan|Anti)-)([A-Z][a-z]+)-(League|Alliance|Confederacy|Union|Realm|Republic|Kingdom|Territory|Domain|Province|Colony|Commonwealth|Domains|Realms|Kingdoms|City-State)\b/g, "$1 $2");
-  out = out.replace(/\bthe (She|He|They) Who\b/g, "$1 Who");
-  return out && /^[a-z]/.test(out) && /^[A-Z]/.test(text) ? out.charAt(0).toUpperCase() + out.slice(1) : out;
-}
-var APART = ["Old", "Long", "High", "Far"];
-var toldApart = (text, word) => /(?:'s|s') /.test(text) ? text.replace(/^(.*(?:'s|s') )/, `$1${word} `) : /^[Tt]he /.test(text) ? `${text.slice(0, 4)}${word} ${text.slice(4)}` : `${word} ${text}`;
-var MENDED_FIELDS = ["text", "sign", "title", "official", "short", "name", "inText"];
-function mendBatch(batch) {
-  const list = batch.names;
-  if (!Array.isArray(list)) return batch;
-  let changed = false;
-  const textOf = (n) => {
-    var _a9;
-    return String((_a9 = n.text) != null ? _a9 : "").toLowerCase();
-  };
-  const drawn = new Set(list.map(textOf));
-  const given2 = /* @__PURE__ */ new Set();
-  const names = list.map((n) => {
-    var _a9;
-    const record = n;
-    let next;
-    const words = record.words;
-    for (const field of MENDED_FIELDS) {
-      const value = record[field];
-      if (typeof value !== "string") continue;
-      let fixed = grammarFix(Array.isArray(words) ? dropOwner(value, words, record.shape) : value);
-      const taken = (t) => given2.has(`${field} ${t.toLowerCase()}`) || field === "text" && drawn.has(t.toLowerCase()) && t.toLowerCase() !== value.toLowerCase();
-      if (fixed !== value && taken(fixed)) {
-        const plain = fixed;
-        fixed = (_a9 = APART.map((word) => toldApart(plain, word)).find((t) => !taken(t))) != null ? _a9 : fixed;
-      }
-      given2.add(`${field} ${fixed.toLowerCase()}`);
-      if (fixed !== value) (next != null ? next : next = { ...record })[field] = fixed;
-    }
-    if (next) changed = true;
-    return next != null ? next : n;
-  });
-  return changed ? { ...batch, names } : batch;
-}
-
-// src/data/fill.json
-var fill_default = {
-  _about: "Shared tables brief \xA75.2: every bracket label an engine produces, and where its fill comes from. Labels are matched ignoring case. `source` names a resolver in src/fill/; `slot` is the form it is said in (people.json \xA73.4). Labels not listed here and not under `stayBracketed` fail the label sweep test.",
-  oldNames: {
-    _about: "Shared tables brief \xA714.2: which historic people table fills an old personal name, by region code. Pairs of culture and weight. Northern Europe brief 5a \xA711.6: `cultures` goes first (the state's own culture; Celtic by its region, else the four nations evenly) and `regions` second; the default and the Danelaw shares are for the English keys and the rest.",
-    default: [["anglo-saxon", 1]],
-    cultures: {
-      welsh: [["welsh", 1]],
-      scottish: [["scottish", 1]],
-      irish: [["irish", 1]],
-      cornish: [["cornish", 1]],
-      norse: [["scandinavian", 1]],
-      scandinavian: [["scandinavian", 1]],
-      german: [["german", 1]],
-      celtic: [["welsh", 1], ["scottish", 1], ["irish", 1], ["cornish", 1]]
-    },
-    regions: {
-      NTH: [["anglo-saxon", 50], ["norse", 50]],
-      EMD: [["anglo-saxon", 50], ["norse", 50]],
-      EAN: [["anglo-saxon", 50], ["norse", 50]],
-      NSI: [["anglo-saxon", 30], ["norse", 70]],
-      WAL: [["welsh", 1]],
-      COR: [["cornish", 1]],
-      SBL: [["scottish", 1]],
-      SLO: [["scottish", 1]],
-      SHH: [["scottish", 1]]
-    }
-  },
-  sources: {
-    oldPerson: "a man's given name from the historic table of the people who coined old place names (Anglo-Saxon by default; Scandinavian, Welsh, Cornish or Scottish by region), whatever the state's culture or era (brief \xA714.2)",
-    person: "the people tables, the culture and period of the state, said in the form of the slot (brief \xA73.4)",
-    holy: "the people tables' `holy` list with `holyForms`",
-    surname: "the people tables' `surnames`; for cultures without, the family names module in that culture",
-    place: "settlement names: the state's culture and era, home, size any, one word or two only",
-    earlierPlace: "settlement names in the same culture's earlier period (`anglo-saxon` for `norman-british`), else as `place`",
-    deity: "the deities module, kind deity, same culture and era",
-    folk: "tribes and kin groups, the culture's tradition (lens mapping), short form",
-    realm: "realms and polities, short form",
-    river: "the river engine, as rivers and inland waters' river kind",
-    event: "the events and eras module, a treaty, battle or rebellion of the state's culture and era, bare and one or two words (brief 6a Part A \xA72)",
-    battle: "the events and eras module, battle kind, the state's culture and era, short form (review amendment, brief \xA712)",
-    ship: "ships and boats, the state's culture, technology matching the era (review amendment, brief \xA712)",
-    company: "the trade family of group names (guilds, companies and trade), the state's culture and setting (review amendment, brief \xA712)"
-  },
-  labels: {
-    "old personal name": { source: "oldPerson", slot: "givenMale", added: "a personal name inside a name from the British shapes source, or before -ing, -ington or -ingham (brief \xA714.2)" },
-    founder: { source: "person", slot: "founder" },
-    explorer: { source: "person", slot: "founder" },
-    commander: { source: "person", slot: "founder" },
-    conqueror: { source: "person", slot: "founder" },
-    official: { source: "person", slot: "official" },
-    patron: { source: "person", slot: "official" },
-    sponsor: { source: "person", slot: "official" },
-    benefactor: { source: "person", slot: "official", added: "a person who gave a street or monument its name: read like a patron" },
-    person: { source: "person", slot: "person" },
-    "personal name": { source: "person", slot: "person" },
-    hero: { source: "person", slot: "person", added: "a person honoured in a street, monument or book" },
-    owner: { source: "person", slot: "person", added: "the keeper of an inn, building or vehicle" },
-    master: { source: "person", slot: "person", added: "the head of a trade guild or company, in a possessive ([master]'s Caravan)" },
-    leader: { source: "person", slot: "person", added: "the head of a group or event" },
-    captain: { source: "person", slot: "person", added: "a martial order's captain" },
-    admiral: { source: "person", slot: "person", added: "a vessel named for its admiral" },
-    president: { source: "person", slot: "person", added: "a spacecraft named for a president" },
-    boss: { source: "person", slot: "person", added: "an underworld group's head" },
-    author: { source: "person", slot: "person", added: "a book's author" },
-    smith: { source: "person", slot: "person", added: "an arms-maker" },
-    lord: { source: "person", slot: "person", added: "a supernatural court's lord" },
-    sire: { source: "person", slot: "person", added: "a supernatural court's sire" },
-    alpha: { source: "person", slot: "person", added: "a pack's alpha" },
-    name: { source: "person", slot: "given", added: "the byname modules' bare name slot: a given name of the sex the byname is for (review of 15 November 2026)" },
-    father: { source: "person", slot: "givenMale", added: "the family names' patronymic slot" },
-    child: { source: "person", slot: "given", added: "the family names' child slot" },
-    "man's name": { source: "person", slot: "givenMale", added: "a vessel named for a man" },
-    "woman's name": { source: "person", slot: "givenFemale", added: "a vessel named for a woman" },
-    monarch: { source: "person", slot: "monarch" },
-    ruler: { source: "person", slot: "monarch" },
-    sultan: { source: "person", slot: "monarch" },
-    royal: { source: "person", slot: "monarch", added: "a royal in a street name" },
-    "royal woman": { source: "person", slot: "royalWoman" },
-    dynasty: { source: "person", slot: "dynasty" },
-    house: { source: "person", slot: "house" },
-    "holy person": { source: "holy", slot: "holy" },
-    prophet: { source: "holy", slot: "holy", added: "a mystic order's prophet" },
-    surname: { source: "surname" },
-    place: { source: "place" },
-    town: { source: "place" },
-    "homeland place name": { source: "place" },
-    "earlier or district name": { source: "earlierPlace" },
-    deity: { source: "deity" },
-    god: { source: "deity" },
-    "local deity": { source: "deity" },
-    "colonial deity": { source: "deity", added: "the explorers' own god in the colonial patterns" },
-    folk: { source: "folk" },
-    "folk group": { source: "folk" },
-    "tribal name": { source: "folk" },
-    people: { source: "folk" },
-    realm: { source: "realm" },
-    kingdom: { source: "realm", added: "a realm named in a place or object" },
-    river: { source: "river" },
-    battle: { source: "battle" },
-    event: { source: "event", added: "a festival or month named for an event ([event] Day), brief 6a Part A \xA72" },
-    ship: { source: "ship" },
-    company: { source: "company" }
-  },
-  stayBracketedFor: {
-    _about: "Brief 6a Part A \xA72: brackets that survive in `real` mode because the state has no source for them, listed by culture or module with the reason. The sweep test fails on any other.",
-    cultures: {
-      "nw-coast": "an Indigenous local culture with no people tables: native peoples' names stay bracketed (brief rule 4)",
-      arctic: "as nw-coast",
-      "na-woodlands": "as nw-coast",
-      sahul: "as nw-coast"
-    },
-    modules: {
-      deities: "invented gods only (brief 1.1 rule 4): the module has no people link, and a god's [place] is the user's own place"
-    }
-  },
-  stayBracketed: {
-    "native people": "native peoples and places stay bracketed in newly explored and settled lands (brief rule 4)",
-    "native place": "as above",
-    "earlier settlers": "the people who held a space site before the settlers came: bracketed like the native peoples",
-    "native tree": "as above: native flora",
-    "native plant": "as above: native flora",
-    "native bird": "as above: native fauna",
-    "native wild animal": "as above: native fauna",
-    "native fish or creature": "as above: native fauna",
-    "local settlement word": "a word of the native language in a settlement name: bracketed like the native places",
-    "local market word": "as above",
-    specific: "a recipe label (brief \xA72)",
-    generic: "a recipe label (brief \xA72)",
-    description: "a recipe label (brief \xA72)",
-    aspiration: "a recipe label (brief \xA72)",
-    "associated with": "a recipe label (brief \xA72)"
   }
 };
 
@@ -90805,6 +90565,267 @@ var people_default = {
   saints: { _about: "Brief \xA716: one list of real saints for each culture that names saints, written by scripts/make-saints.mjs (content: scripts/saints/data.mjs). A row is [name, weight, first era, '?' when not confirmed]. Which eras a culture names saints in is lens.json saintEras. Drafts.", universal: ["Mary", "Joseph", "Anne", "Hanna", "Mary Magdalene", "John the Baptist", "Michael", "Gabriel", "Raphael", "Peter", "Paul", "James", "Andrew", "Matthew", "Bartholomew", "Thomas", "Philip", "Simon", "Jude", "Matthias", "Mark", "Luke", "Stephen", "Lawrence", "Sebastian", "George", "Nicholas", "Martin", "Francis", "Anthony", "Benedict", "Dominic", "Christopher", "Catherine", "Margaret", "Agnes", "Cecilia", "Lucy", "Barbara", "Helena"], colonialUniversal: ["Mary", "John the Baptist", "Michael", "Gabriel", "Raphael", "Peter", "Paul", "James", "Andrew", "Matthew", "Bartholomew", "Thomas", "Philip", "Simon", "Jude", "Matthias"], claims: { "norman-british": ["George"], scottish: ["Andrew", "Margaret"], french: ["Martin"], spanish: ["James"], portuguese: ["Anthony"], italian: ["Francis", "Benedict", "Anthony", "Lucy"], slavic: ["Nicholas"], egyptian: ["Mark"], ethiopian: ["George"] }, mixes: { general: ["norman-british"], english: ["norman-british"], celtic: ["welsh", "scottish", "irish", "cornish"], iberian: ["spanish", "portuguese"], "greek-byzantine": ["byzantine"], germanic: ["anglo-saxon", "norman-british", "scandinavian", "german", "dutch"], mediterranean: ["byzantine", "italian"] }, lists: { welsh: [["David", 10, "MD"], ["Teilo", 10, "MD"], ["Dyfrig", 10, "MD"], ["Illtyd", 10, "MD"], ["Padarn", 10, "MD"], ["Beuno", 7, "MD"], ["Deiniol", 7, "MD"], ["Cadog", 7, "MD"], ["Winifred", 7, "MD"], ["Dwynwen", 7, "MD"], ["Melangell", 5, "MD"], ["Non", 5, "MD"], ["Cybi", 5, "MD"], ["Seiriol", 5, "MD"], ["Tydfil", 5, "MD"], ["Asaph", 5, "MD"], ["Dyfnog", 3, "MD"], ["Elian", 3, "MD"], ["Collen", 3, "MD"], ["Brynach", 3, "MD"], ["Cynog", 3, "MD"], ["Tysilio", 3, "MD"], ["Cadfan", 3, "MD"], ["Mary", 5, "MD"]], scottish: [["Columba", 10, "MD"], ["Kentigern", 10, "MD"], ["Ninian", 10, "MD"], ["Moluag", 10, "MD"], ["Adomnan", 10, "MD"], ["Margaret", 10, "MD"], ["Machar", 7, "MD"], ["Serf", 7, "MD"], ["Cuthbert", 7, "MD"], ["Drostan", 7, "MD"], ["Fillan", 5, "MD"], ["Maelrubha", 5, "MD"], ["Brendan", 5, "MD"], ["Donnan", 5, "MD"], ["Bride", 5, "MD"], ["Mungo", 5, "MD"], ["Ethernan", 3, "MD"], ["Kessog", 3, "MD"], ["Blane", 3, "MD"], ["Comgall", 3, "MD"], ["Magnus", 3, "MD"], ["Duthac", 3, "MD"], ["Baithene", 3, "MD"], ["Bega", 3, "MD"], ["Andrew", 10, "MD"]], irish: [["Patrick", 10, "MD"], ["Brigid", 10, "MD"], ["Columba", 10, "MD"], ["Brendan", 10, "MD"], ["Kevin", 10, "MD"], ["Declan", 7, "MD"], ["Finbar", 7, "MD"], ["Malachy", 7, "MD"], ["Laurence O'Toole", 7, "MD"], ["Comgall", 7, "MD"], ["Aidan", 5, "MD"], ["Senan", 5, "MD"], ["Enda", 5, "MD"], ["Ita", 5, "MD"], ["Dympna", 5, "MD"], ["Gobnait", 5, "MD"], ["Attracta", 3, "MD"], ["Fintan", 3, "MD"], ["Colman", 3, "MD"], ["Kieran", 3, "MD"], ["Molaise", 3, "MD"], ["Mochua", 3, "MD"], ["Canice", 3, "MD"], ["Fursey", 3, "MD"], ["Fiacre", 3, "MD"]], cornish: [["Piran", 10, "MD"], ["Petroc", 10, "MD"], ["Constantine", 10, "MD"], ["Mawgan", 10, "MD"], ["Ruan", 10, "MD"], ["Tudy", 7, "MD"], ["Budoc", 7, "MD"], ["Cadoc", 7, "MD"], ["Kea", 7, "MD"], ["Germoe", 7, "MD"], ["Gluvias", 5, "MD"], ["Neot", 5, "MD"], ["Samson", 5, "MD"], ["Winnoc", 5, "MD"], ["Cleer", 5, "MD"], ["Morwenna", 5, "MD"], ["Wenna", 3, "MD"], ["Newlina", 3, "MD"], ["Ia", 3, "MD"], ["Keyne", 3, "MD"], ["Breaca", 3, "MD"], ["Endelienta", 3, "MD"], ["Elwyn", 3, "MD"], ["Mabena", 3, "MD"], ["Meriadoc", 3, "MD"]], "anglo-saxon": [["Aidan", 10, "MD"], ["Bede", 10, "MD"], ["Cuthbert", 10, "MD"], ["Wilfrid", 10, "MD"], ["Oswald", 10, "MD"], ["Chad", 7, "MD"], ["Dunstan", 7, "MD"], ["Swithun", 7, "MD"], ["Aldhelm", 7, "MD"], ["Botolph", 7, "MD"], ["Guthlac", 5, "MD"], ["Edmund", 5, "MD"], ["Alphege", 5, "MD"], ["Cedd", 5, "MD"], ["Etheldreda", 5, "MD"], ["Hilda", 5, "MD"], ["Ebba", 3, "MD"], ["Frideswide", 3, "MD"], ["Ethelburga", 3, "MD"], ["Werburga", 3, "MD"], ["Mildred", 3, "MD"], ["Kenelm", 3, "MD"], ["Birinus", 3, "MD"], ["Edith", 3, "MD"]], "norman-british": [["Thomas Becket", 10, "MD"], ["Edmund", 10, "MD"], ["Dunstan", 10, "MD"], ["Cuthbert", 10, "MD"], ["Alban", 10, "MD"], ["Botolph", 7, "MD"], ["Swithun", 7, "MD"], ["Chad", 7, "MD"], ["Aidan", 7, "MD"], ["Hugh", 7, "MD"], ["Anselm", 5, "MD"], ["Wilfrid", 5, "MD"], ["Oswald", 5, "MD"], ["Edward", 5, "MD"], ["Etheldreda", 5, "MD"], ["Frideswide", 5, "MD"], ["Hilda", 3, "MD"], ["Mildred", 3, "MD"], ["Werburga", 3, "MD"], ["Bede", 3, "MD"], ["Columba", 3, "MD"], ["Margaret", 5, "MD"], ["Katherine", 3, "MD"], ["Agnes", 5, "MD"], ["Ursula", 3, "MD"], ["George", 10, "MD"], ["Cecilia", 5, "MD"], ["Helena", 5, "MD"], ["John the Baptist", 5, "MD"]], french: [["Martin", 10, "MD"], ["Denis", 10, "MD"], ["Hilaire", 10, "MD"], ["Genevieve", 10, "MD"], ["Radegonde", 10, "MD"], ["Louis", 7, "MD"], ["Remi", 7, "MD"], ["Germain", 7, "MD"], ["Bernard", 7, "MD"], ["Eloi", 7, "MD"], ["Medard", 5, "MD"], ["Aignan", 5, "MD"], ["Loup", 5, "MD"], ["Honorat", 5, "MD"], ["Cesaire", 5, "MD"], ["Yves", 5, "MD"], ["Maclou", 3, "MD"], ["Wandrille", 3, "MD"], ["Philibert", 3, "MD"], ["Leger", 3, "MD"], ["Odile", 3, "MD"], ["Foy", 3, "MD"], ["Quentin", 3, "MD"], ["Sernin", 3, "MD"], ["Joan", 3, "ST"], ["Therese", 3, "MO"], ["Bernadette", 3, "MO"], ["Francis", 5, "MD"], ["Vincent", 3, "MD"], ["Benedict", 5, "MD"], ["Dominic", 5, "MD"], ["Joseph", 5, "MD"], ["John the Baptist", 5, "MD"]], german: [["Boniface", 10, "MD"], ["Elisabeth", 10, "MD"], ["Hildegard", 10, "MD"], ["Ulrich", 10, "MD"], ["Willibald", 10, "MD"], ["Kilian", 7, "MD"], ["Gall", 7, "MD"], ["Otmar", 7, "MD"], ["Wolfgang", 7, "MD"], ["Bruno", 7, "MD"], ["Norbert", 5, "MD"], ["Konrad", 5, "MD"], ["Bernward", 5, "MD"], ["Adalbert", 5, "MD"], ["Ansgar", 5, "MD"], ["Lambert", 5, "MD"], ["Gertrud", 3, "MD"], ["Hedwig", 3, "MD"], ["Kunigunde", 3, "MD"], ["Walburga", 3, "MD"], ["Ottilie", 3, "MD"], ["Corbinian", 3, "MD"], ["Emmeram", 3, "MD"], ["Liborius", 3, "MD"], ["Sebaldus", 3, "MD"], ["Heribert", 3, "MD"], ["Albert", 3, "MD"], ["Edith Stein", 3, "MO"]], dutch: [["Willibrord", 10, "MD"], ["Servatius", 10, "MD"], ["Lebuin", 10, "MD"], ["Ludger", 10, "MD"], ["Bavo", 10, "MD"], ["Lambert", 7, "MD"], ["Gertrude", 7, "MD"], ["Amand", 7, "MD"], ["Remaclus", 7, "MD"], ["Odulf", 7, "MD"], ["Boniface", 5, "MD"], ["Plechelm", 5, "MD"], ["Wiro", 5, "MD"], ["Otger", 5, "MD"], ["Adalbert", 5, "MD"], ["Jeron", 5, "MD"], ["Werenfried", 3, "MD"], ["Engelmund", 3, "MD"], ["Radboud", 3, "MD"], ["Frederick", 3, "MD"], ["Wulfram", 3, "MD"], ["Hubert", 3, "MD"], ["Marchelm", 3, "MD"], ["Liduina", 3, "MD"], ["Titus", 3, "MO"], ["Ursula", 3, "MD"], ["Peter", 5, "MD"]], italian: [["Catherine of Siena", 10, "MD"], ["Clare", 10, "MD"], ["Ambrose", 10, "MD"], ["Januarius", 10, "MD"], ["Rosalia", 10, "EM"], ["Zeno", 7, "MD"], ["Petronius", 7, "MD"], ["Gaudentius", 7, "MD"], ["Frediano", 7, "MD"], ["Geminianus", 7, "MD"], ["Ubaldus", 5, "MD"], ["Agatha", 5, "MD"], ["Syrus", 5, "MD"], ["Prosdocimus", 5, "MD"], ["Romuald", 5, "MD"], ["John Gualbert", 5, "MD"], ["Ranieri", 3, "MD"], ["Bernardine", 3, "MD"], ["Apollinaris", 3, "MD"], ["Vigilius", 3, "MD"], ["Ansanus", 3, "MD"], ["Charles Borromeo", 3, "EM"], ["Philip Neri", 3, "EM"], ["Frances of Rome", 3, "MD"], ["Rita", 3, "MD"], ["John Bosco", 3, "MO"], ["Gianna", 3, "MO"], ["Pio", 3, "MO"], ["Francis", 10, "MD"], ["Benedict", 10, "MD"], ["Anthony", 10, "MD"], ["Bernard", 3, "MD"], ["Dominic", 5, "MD"], ["Bonaventure", 3, "MD"], ["Thomas Aquinas", 3, "MD"], ["Lucy", 10, "MD"], ["Joseph", 5, "MD"]], spanish: [["Isidore", 10, "MD"], ["Ildefonsus", 10, "MD"], ["Vincent", 10, "MD"], ["Eulalia", 10, "MD"], ["Leander", 10, "MD"], ["Fructuosus", 7, "MD"], ["Millan", 7, "MD"], ["Braulio", 7, "MD"], ["Eugene", 7, "MD"], ["Justa", 7, "MD"], ["Rufina", 5, "MD"], ["Emeterius", 5, "MD"], ["Celedonius", 5, "MD"], ["Casilda", 5, "MD"], ["Dominic of Silos", 5, "MD"], ["Orosia", 5, "MD"], ["Leocadia", 3, "MD"], ["Torquatus", 3, "MD"], ["Pelagius", 3, "MD"], ["Eulogius", 3, "MD"], ["Froilan", 3, "MD"], ["Atilanus", 3, "MD"], ["Julian", 3, "MD"], ["Teresa", 3, "EM"], ["Ignatius", 3, "EM"], ["Ferdinand", 3, "EM"], ["Peter of Alcantara", 3, "EM"], ["Thomas of Villanova", 3, "EM"], ["Josemaria", 3, "MO"], ["Dominic", 5, "MD"], ["Francis", 5, "MD"], ["Joseph", 5, "MD"], ["Anthony", 5, "MD"], ["John the Baptist", 5, "MD"], ["James", 10, "MD"], ["Mary", 5, "MD"]], portuguese: [["Vincent", 10, "MD"], ["Teotonius", 10, "MD"], ["Fructuosus", 10, "MD"], ["Martin", 5, "MD"], ["Rudesind", 10, "MD"], ["Mamede", 10, "MD"], ["Gerald", 7, "MD"], ["Victor", 7, "MD"], ["Iria", 7, "MD"], ["Quiteria", 7, "MD"], ["Senhorinha", 7, "MD"], ["Verissimus", 5, "MD"], ["Maxima", 5, "MD"], ["Julia", 5, "MD"], ["Peter of Rates", 5, "MD"], ["Ovidius", 5, "MD"], ["Torpes", 5, "MD"], ["Mantius", 3, "MD"], ["Sisenandus", 3, "MD"], ["Isabel", 3, "MD"], ["John of God", 3, "EM"], ["Nuno", 3, "MD"], ["Beatriz", 3, "MO"], ["John de Brito", 3, "ST"], ["Anthony", 10, "MD"], ["Francis", 5, "MD"], ["Teresa", 3, "EM"], ["Joseph", 5, "MD"], ["Mary", 5, "MD"]], slavic: [["Cyril", 10, "MD"], ["Methodius", 10, "MD"], ["Wenceslas", 10, "MD"], ["Vladimir", 10, "MD"], ["Stanislaus", 10, "MD"], ["Adalbert", 7, "MD"], ["Sava", 7, "MD"], ["Olga", 7, "MD"], ["Sergius", 7, "MD"], ["Boris", 7, "MD"], ["Gleb", 5, "MD"], ["Ludmila", 5, "MD"], ["Theodosius", 5, "MD"], ["Anthony of the Caves", 5, "MD"], ["Clement of Ohrid", 5, "MD"], ["Naum", 5, "MD"], ["John of Rila", 3, "MD"], ["Procopius", 3, "MD"], ["Gorazd", 3, "MD"], ["Simeon", 3, "MD"], ["Cyril of Turov", 3, "MD"], ["Alexander Nevsky", 3, "MD"], ["Stephen of Perm", 3, "MD"], ["Parascheva", 3, "MD"], ["Casimir", 3, "MD"], ["Hyacinth", 3, "MD"], ["Dmitry", 3, "ST"], ["Josaphat", 3, "EM"], ["Seraphim", 3, "ST"], ["Maximilian", 3, "MO"], ["Faustina", 3, "MO"], ["John of Kronstadt", 3, "MO"], ["Matrona", 3, "MO"], ["Jadwiga", 3, "MD"], ["Nicholas", 10, "MD"], ["Barbara", 5, "MD"]], scandinavian: [["Olaf", 10, "MD"], ["Knut", 10, "MD"], ["Erik", 10, "MD"], ["Magnus", 10, "MD"], ["Sunniva", 10, "MD"], ["Anskar", 7, "MD"], ["Birgitta", 7, "MD"], ["Henrik", 7, "MD"], ["Sigfrid", 7, "MD"], ["Thorlak", 7, "MD"], ["Hallvard", 5, "MD"], ["Eskil", 5, "MD"], ["Rimbert", 5, "MD"], ["Willibrord", 5, "MD"], ["Elin", 5, "MD"], ["Gudmund", 5, "MD"], ["Thorfinn", 3, "MD"], ["Botolph", 3, "MD"], ["Ragnhild", 3, "MD"], ["Kjeld", 3, "MD"], ["Katarina of Vadstena", 3, "MD"], ["Nicholas", 5, "MD"], ["Lucy", 5, "MD"]], byzantine: [["Basil", 10, "AN"], ["Gregory", 10, "MD"], ["Athanasius", 10, "MD"], ["Demetrius", 10, "AN"], ["Spyridon", 10, "AN"], ["Helena", 5, "AN"], ["John Chrysostom", 7, "AN"], ["Eleftherios", 7, "MD"], ["Paraskevi", 7, "MD"], ["Marina", 7, "MD"], ["Theodore", 7, "AN"], ["Panteleimon", 5, "MD"], ["Charalambos", 5, "MD"], ["Tryphon", 5, "MD"], ["Cosmas", 5, "AN"], ["Damian", 5, "AN"], ["Euphemia", 5, "AN"], ["Symeon Stylites", 3, "AN"], ["Euthymius", 3, "AN"], ["Polycarp", 3, "AN"], ["Eustathius", 3, "MD"], ["Sabbas", 3, "MD"], ["Romanos", 3, "MD"], ["Maximus", 3, "MD"], ["John of Damascus", 3, "MD"], ["Andrew of Crete", 3, "MD"], ["Phanourios", 3, "EM"], ["Gerasimus", 3, "EM"], ["Dionysios", 3, "EM"], ["Nektarios", 3, "MO"], ["Porphyrios", 3, "MO"], ["Paisios", 3, "MO"], ["Silouan", 3, "MO"], ["Ignatius", 3, "AN"], ["Thekla", 3, "AN"], ["Menas", 3, "AN"], ["Sergius", 3, "AN"], ["Mamas", 3, "AN"], ["Phocas", 3, "AN"], ["Babylas", 3, "AN"], ["Anthony", 5, "AN"], ["Nicholas", 5, "MD"], ["George", 5, "AN"], ["Catherine", 5, "MD"], ["Barbara", 5, "MD"], ["Photini", 3, "MD"]], ethiopian: [["Frumentius", 10, "MD"], ["Aregawi", 10, "MD"], ["Pantelewon", 10, "MD"], ["Garima", 10, "MD"], ["Aftse", 10, "MD"], ["Alef", 7, "MD"], ["Sehma", 7, "MD"], ["Guba", 7, "MD"], ["Liqanos", 7, "MD"], ["Yimata", 7, "MD"], ["Abreha", 5, "MD", "?"], ["Atsbeha", 5, "MD", "?"], ["Yared", 5, "MD"], ["Kaleb", 5, "MD"], ["Lalibela", 5, "MD"], ["Tekle Haymanot", 5, "MD"], ["Gebre Menfes Kidus", 3, "MD"], ["Ewostatewos", 3, "MD"], ["Iyasus Moa", 3, "MD"], ["Samuel of Waldebba", 3, "MD"], ["Zena Marqos", 3, "MD"], ["Kristos Samra", 3, "MD"], ["Walatta Petros", 3, "EM"], ["George", 10, "MD"], ["Hanna", 5, "MD"], ["Mary", 5, "MD"], ["Michael", 5, "MD"], ["Gabriel", 5, "MD"], ["John the Baptist", 5, "MD"], ["Peter", 5, "MD"], ["Paul", 5, "MD"]], egyptian: [["Pachomius", 10, "MD"], ["Shenouda", 10, "MD"], ["Antony", 10, "MD"], ["Macarius", 10, "MD"], ["Athanasius", 10, "MD"], ["Paul the Hermit", 7, "MD"], ["Cyril", 7, "MD"], ["Dioscorus", 7, "MD"], ["Menas", 7, "MD"], ["Peter of Alexandria", 7, "MD"], ["Demiana", 5, "MD"], ["Bishoy", 5, "MD"], ["John the Short", 5, "MD"], ["Moses the Black", 5, "MD"], ["Arsenius", 5, "MD"], ["Sisoes", 5, "MD"], ["Poemen", 3, "MD"], ["Barsum", 3, "MD"], ["Verena", 3, "MD"], ["Maurice", 3, "MD"], ["Abanoub", 3, "MD"], ["Mark", 10, "MD"], ["George", 5, "MD"], ["Mary", 5, "MD"], ["Michael", 5, "MD"]] }, colonialBase: [["Mary", 5, "EM"], ["John the Baptist", 5, "EM"], ["Michael", 5, "EM"], ["Gabriel", 5, "EM"], ["Peter", 5, "EM"], ["Paul", 5, "EM"], ["James", 5, "EM"], ["Andrew", 5, "EM"], ["Matthew", 5, "EM"], ["Bartholomew", 5, "EM"], ["Thomas", 5, "EM"], ["Philip", 5, "EM"], ["Sebastian", 7, "EM"], ["Lawrence", 7, "EM"], ["Louis", 7, "EM"], ["Anthony of Padua", 7, "EM"], ["Francis", 7, "EM"], ["Dominic", 7, "EM"], ["Augustine", 7, "EM"], ["Bernardino", 7, "EM"], ["Joseph", 4, "EM"], ["Anne", 4, "EM"], ["Catherine", 4, "EM"], ["Barbara", 4, "EM"], ["Nicholas", 4, "EM"], ["Martin", 4, "EM"], ["Christopher", 4, "EM"], ["Jerome", 4, "EM"], ["Clare", 4, "EM"], ["Lucy", 4, "EM"], ["Monica", 4, "EM"], ["Isidore the Farmer", 4, "EM"], ["Teresa", 4, "EM"], ["Ignatius", 4, "EM"], ["Francis Xavier", 4, "EM"]], colonialRegional: { aztec: [["Hippolytus", 10, "EM"], ["Philip of Jesus", 10, "EM"], ["Juan Diego", 10, "MO"]], maya: [["Ildefonsus", 10, "EM"], ["Peter of Betancur", 10, "MO"]], andean: [["Rose of Lima", 10, "EM"], ["Francis Solano", 10, "EM"], ["Toribius", 10, "EM"], ["Martin de Porres", 10, "ST"], ["Juan Macias", 10, "ST"]] }, notOtherCultures: ["Peter", "Paul", "Sebastian", "Lawrence", "Clement", "Cyprian", "Ambrose", "Jerome", "Benedict", "Gregory", "Cecilia", "Agnes", "Nicholas", "Basil", "Athanasius", "Demetrius", "George", "Spyridon", "Helena", "Catherine", "Barbara", "Photini", "Chrysostom", "Nektarios", "Porphyrios", "Paisios", "Silouan", "Charles Lwanga", "Kizito", "Joseph Mukasa", "Matthias Mulumba", "Noe Mawaggali", "Anatoli Kiriggwajjo", "Andrew Kaggwa", "Damien", "Marianne", "Elizabeth Seton", "Katharine Drexel", "Frances Cabrini", "John Neumann"], sources: [["Catherine of Siena", "MD", "venerated in her lifetime; canonised 1461", "https://britannica.com/biography/Saint-Catherine-of-Siena"], ["Rita", "MD", "called blessed locally after her death in 1457, before her beatification", "https://en.wikipedia.org/wiki/Rita_of_Cascia"], ["Isabel", "MD", "popular cult soon after 1336; beatified 1516", "https://www.mdpi.com/2077-1444/16/11/1454"], ["John of God", "EM", "died 1550; beatified 1630", "https://en.wikipedia.org/wiki/John_of_God"], ["Casimir", "MD", "cult soon after his death in 1484", "https://en.wikipedia.org/wiki/Saint_Casimir"], ["Alexander Nevsky", "MD", "local saint in Vladimir by 1381; canonised 1547", "https://www.britannica.com/biography/Saint-Alexander-Nevsky"], ["Frances of Rome", "MD", "venerated from her death in 1440", "https://en.wikipedia.org/wiki/Frances_of_Rome"], ["Albert", "MD", "venerated in Cologne soon after 1280; beatified 1622", "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/albert-great-st"], ["Hyacinth", "MD", "unofficial local cult before its approval in 1527", "https://www.academia.edu/36708332/"], ["Jadwiga", "MD", "venerated soon after her death in 1399", "https://encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/jadwiga-1374-1399"], ["Kristos Samra", "MD", "fifteenth century; life written about 1508", "https://en.wikipedia.org/wiki/Kristos_Samra"], ["Therese", "MO", "cause opened 1914; beatified 1923", "https://en.wikipedia.com/wiki/St_Therese"], ["Bernadette", "MO", "beatified 1925", "https://www.lourdes-france.com/en/centenary-of-the-beatification-of-bernadette-soubirous/"], ["John Bosco", "MO", "beatified 1929", "https://www.sdb.org/en/Salesian_Holiness/Saints/John_Bosco"], ["Nektarios", "MO", "died 1920; glorified 1961", "https://orthodoxwiki.org/Nectarios_of_Aegina"], ["John of Kronstadt", "MO", "glorified 1964 and 1990", "https://orthodoxwiki.org/John_of_Kronstadt"], ["Seraphim", "ST", "glorified 1903", "https://en.wikipedia.org/wiki/Seraphim_of_Sarov"], ["Peter of Betancur", "MO", "beatified 1980", "https://www.vatican.va/content/john-paul-ii/pt/homilies/1980/documents/hf_jp-ii_hom_19800622_proclamazione-beati.html"], ["Philip of Jesus", "EM", "beatified 1627", "https://en.wikipedia.org/wiki/Philip_of_Jesus"], ["Rose of Lima", "EM", "beatified 1668", "https://www.britannica.com/print/article/509805"], ["Francis Solano", "EM", "beatified 1675 (one source)", "https://www.catholic.com/encyclopedia/francis-solanus-saint"], ["Toribius", "EM", "beatified 1679", "https://en.wikipedia-on-ipfs.org/wiki/Turibius_of_Mogrovejo"], ["Martin de Porres", "ST", "beatified 1837", "https://en.wikipedia.org/wiki/Martin_de_Porres"], ["Juan Macias", "ST", "beatified 1837", "https://es.catholic.net/imprimir.php?id=31925"], ["Josaphat", "EM", "beatified 1643", "https://www.catholic.com/encyclopedia/josaphat-kuncevyc-saint"], ["Nuno", "MD", "cult from his death, recognised 1918", "https://www.vatican.va/news_services/liturgy/saints/2009/ns_lit_doc_20090426_nuno_en.html"], ["Joan", "ST", "beatified 1909", "https://www.vaticanstate.va/"], ["Liduina", "MD", "local cult soon after her death in 1433", "https://en.wikipedia.org/wiki/Lidwina"], ["Francis Xavier", "EM", "beatified 1619", "https://en.wikipedia.org/wiki/Francis_Xavier"], ["Ildefonsus (Maya regional)", "EM", "patron of the cathedral of M\xE9rida, built 1561 to 1598", "https://gcatholic.org/churches/northamerica/2714"], ["Hippolytus (Aztec regional)", "EM", "patron of colonial Mexico City", "https://mexicocity.cdmx.gob.mx/venues/san-hipolito-church"], ["The Nine Saints (Aregawi, Pantelewon, Garima, Aftse, Alef, Sehma, Guba, Liqanos, Yimata)", "MD", "arrived about 450 to 500; Ethiopian saints start in the medieval era by the owner's ruling. Some lists give another name for Sehma", "https://en.wikipedia.com/wiki/Nine_Saints"], ["Dmitry", "ST", "Dmitry of Rostov, glorified 1757", "https://www.oca.org/saints/lives/"], ["Catherine (Byzantine)", "MD", "earliest evidence of a cult in the eighth century", "https://www.britannica.com/biography/Saint-Catherine-of-Alexandria"], ["Barbara (Byzantine)", "MD", "cult from the seventh century", "https://www.newadvent.org/cathen/02284d.htm"], ["Dyfnog", "MD", "early Welsh saint with a holy well at Llanrhaeadr", "https://en.wikipedia.org/wiki/Saint_Dyfnog"], ["Mabena", "MD", "church dedication; named in a twelfth-century life", "https://en.wikipedia.org/wiki/Mabyn"], ["Elwyn", "MD", "chapel at Porthleven recorded by 1270", "https://en.wikipedia.org/wiki/Elwen"], ["Mantius", "MD", "venerated at \xC9vora; written record 1195", "https://en.wikipedia.org/wiki/Mantius_of_%C3%89vora"], ["Sisenandus", "MD", "deacon of Beja, died 851", "https://en.wikipedia.org/wiki/Sisenandus_of_Beja"], ["Torpes", "MD", "early martyr venerated at Sines", "https://wikipedia.com/wiki/Saint_Torpes"], ["Jeron", "MD", "pilgrimage to Noordwijk recognised 1429", "https://anastpaul.com/tag/st-jeroen-of-noordwijk/"], ["Engelmund", "MD", "patron of Velsen, died about 739", "https://en.wikipedia.org/wiki/Engelmund_of_Velsen"], ["Marchelm", "MD", "venerated at Deventer", "https://www.wikipedia.org/wiki/Lebuin"], ["Werenfried", "MD", "tomb at Elst drew pilgrims", "https://en.wikipedia.org/wiki/Werenfried_of_Elst"], ["Ragnhild", "MD", "cult at S\xF6dert\xE4lje known from the fifteenth century", "https://medieval.wiki.uib.no/Sancta_Ragnilde"], ["Zena Marqos", "MD", "disciple of Tekle Haymanot", "https://dacb.org/stories/ethiopia/zena-marqos/"], ["Iyasus Moa, Samuel of Waldebba", "MD", "thirteenth to fifteenth centuries", "https://dacb.org/stories/ethiopia/iyasus-moa/"], ["Abanoub, Barsum", "MD", "Coptic synaxarium saints", "https://copticchurch.net/synaxarium/saints/abanoub.html"], ["Ethernan", "MD", "cult on the Isle of May", "https://en.wikipedia.org/wiki/Ethernan"], ["George (Ethiopian)", "MD", "venerated in Ethiopia by about 1400", "https://www.vam.ac.uk/blog/medieval-and-renaissance/st-georges-day"], ["Basil", "AN", "cult before about 500", "encyclopedia.com/religion/.../basil-st"], ["Demetrius", "AN", "cult before about 500", "en.wikipedia.org/wiki/Hagios_Demetrios"], ["Spyridon", "AN", "cult before about 500", "ibcc.dighum.kcl.ac.uk/entries/b0104.html"], ["Helena", "AN", "cult before about 500", "worldhistory.org/Helena_of_Constantinople"], ["John Chrysostom", "AN", "cult before about 500", "oca.org/saints/id/lives/100327"], ["Cosmas, Damian", "AN", "cult before about 500", "britannica.com/biography/Saint-Cosmas"], ["Euphemia", "AN", "cult before about 500", "portal.sds.ox.ac.uk E07876"], ["Symeon Stylites", "AN", "cult before about 500", "portal.sds.ox.ac.uk E05721"], ["Euthymius", "AN", "cult before about 500", "portal.sds.ox.ac.uk E06470"], ["Polycarp", "AN", "cult before about 500", "portal.sds.ox.ac.uk E00087"], ["George", "AN", "cult before about 500", "portal.sds.ox.ac.uk E07916"], ["Theodore", "AN", "cult before about 500", "portal.sds.ox.ac.uk E01747"], ["Ignatius", "AN", "cult before about 500", "portal.sds.ox.ac.uk E02261"], ["Thekla", "AN", "cult before about 500", "chs.harvard.edu/chapter/introduction-38"], ["Menas", "AN", "cult before about 500", "en.wikipedia.com/wiki/Abu_Mena"], ["Sergius", "AN", "cult before about 500", "portal.sds.ox.ac.uk E02791"], ["Mamas", "AN", "cult before about 500", "portal.sds.ox.ac.uk E00719"], ["Phocas", "AN", "cult before about 500", "portal.sds.ox.ac.uk E01961"], ["Babylas", "AN", "cult before about 500", "portal.sds.ox.ac.uk E00095"], ["Anthony", "AN", "cult before about 500", "portal.sds.ox.ac.uk E00631"]] }
 };
 
+// src/grammarFix.ts
+var SMALL = /* @__PURE__ */ new Set(["of", "the", "and", "to", "from", "in", "at", "by", "on", "for"]);
+var POSSESSIVE_SURNAMES = /* @__PURE__ */ new Set(["Davies", "Alves", "Goncalves", "Gon\xE7alves", "Menzies", "Vries", "Reeves", "Graves", "Eaves", "Hodges", "Mathies", "Ives", "Moves"]);
+var OUTER = /^[A-Z][A-Za-z-]*(?:'s|s')$/;
+var ENDS_HEAD = /* @__PURE__ */ new Set([...SMALL, "near", "above", "below", "beyond", "behind", "under", "over", "off", "past", "upon", "with"]);
+function outerToOf(text) {
+  var _a10;
+  let words = (_a10 = text.match(/\[[^\]]*\]\S*|\S+/g)) != null ? _a10 : [];
+  for (let pass = 0; pass < 3; pass++) {
+    const i = words.findIndex((w, k) => possessiveWord(w) && k + 2 < words.length && possessiveWord(words[k + 1]) && OUTER.test(words[k + 1]) && !ENDS_HEAD.has(words[k + 2].toLowerCase()));
+    if (i < 0) break;
+    let from = i;
+    while (from > 0 && !SMALL.has(words[from - 1].toLowerCase()) && /^(?:\[|[A-Z])/.test(words[from - 1])) from--;
+    let end = i + 2;
+    while (end < words.length && !ENDS_HEAD.has(words[end].toLowerCase())) end++;
+    const outer = words[i + 1];
+    const owned = words.slice(i + 2, end);
+    words = [...words.slice(0, from), ...owned, "of", ...words.slice(from, i + 1), outer.endsWith("'s") ? outer.slice(0, -2) : outer.slice(0, -1), ...words.slice(end)];
+  }
+  return words.join(" ");
+}
+var SAID_TWICE = /* @__PURE__ */ new Set(["bora", "pago", "wagga", "walla", "chan", "chitty", "bang", "baden"]);
+var sayOnce = (text) => text.replace(/(?<![\p{L}\p{N}'’-])(\p{L}+) (\1)(?![\p{L}\p{N}'’])/giu, (m, first, second) => SAID_TWICE.has(first.toLowerCase()) ? m : /^\p{Lu}/u.test(first) ? first : second);
+var JOINERS2 = ["of", "and", "to", "from", "in", "at", "by", "on", "for", "near", "above", "below", "beyond", "behind", "under", "over", "off", "past", "upon", "with", "within"].flatMap((w) => [w, w[0].toUpperCase() + w.slice(1)]).join("|");
+var PLURAL_BEFORE_S = "\\b(?:[Mm]en|[Ww]omen|[Cc]hildren|[Pp]eople|[Ff]olk)|(?:[Ff]isher|[Cc]rafts|[Tt]rades|[Hh]erds|[Bb]oat|[Bb]ow|[Ss]word|[Ss]pear|[Hh]orse|[Cc]lans|[Tt]owns|[Kk]ins)(?:wo)?men";
+var SINGULAR = `(?:(?<!(?:${PLURAL_BEFORE_S}))'s|(?<=\\bJames)')`;
+var STACKED_POSSESSIVES = new RegExp(`${SINGULAR} (?:(?!(?:${JOINERS2})\\b)[^\\s,;:()]+ )*?(?!(?:${JOINERS2})\\b)[\\p{L}-]+${SINGULAR} (?!(?:${JOINERS2}|the)\\b)`, "u");
+var PLURAL = `(?:(?<!\\bJames)(?<=s)'(?![\\p{L}])|(?<=${PLURAL_BEFORE_S})'s)`;
+var _a2;
+var NAMES_IN_S = [...new Set((_a2 = JSON.stringify(people_default.cultures).match(/(?<=")\p{Lu}[\p{L}-]*s(?=")/gu)) != null ? _a2 : [])].join("|");
+var UNFINISHED_POSSESSIVE = new RegExp(`^(?!(?:The )?(?:(?:Old|Young) )?[\\p{L}-]+['\u2019]s$).*(?:${SINGULAR}|${PLURAL})(?=(?: \\([^()]*\\))?$)`, "u");
+var SPATIAL = "(?:Near|Under|Below|Above|Behind|Beyond|Beside|Within|Among)";
+var PHRASE_IN_NAME = new RegExp(`\\b(?:of|to|from|at|by|for|and)(?: the)? ${SPATIAL} (?:the|a) |\\b(?:Near|of) [\\p{L}-]+'s ${SPATIAL} the |[\\p{L}-]+'s ${SPATIAL} the [\\p{L}-]+ (?=\\p{Lu})`, "u");
+var PLURAL_THEN_SINGULAR = new RegExp(`(?<![^ ])(?!(?:${NAMES_IN_S})['\u2019] )[\\p{L}-]+${PLURAL} (?=(?:(?!(?:${JOINERS2}|the)\\b)[^\\s,;:()]+ )*?(?!(?:${JOINERS2}|the)\\b)[\\p{L}-]+${SINGULAR} )`, "u");
+var ownedPhrase = new RegExp(`^(.+?) (?:Near|of) ([\\p{L}-]+'s) (${SPATIAL} the [\\p{L}-]+)$`, "u");
+var phraseBeforeHead = new RegExp(`([\\p{L}-]+'s) (${SPATIAL} the [\\p{L}-]+) (\\p{Lu}.*)$`, "u");
+var joinedPhrase = new RegExp(`\\b(of|to|from|at|by|for|and)( the)? ${SPATIAL} (the|a) `, "gu");
+function mendPhrase(text) {
+  if (!PHRASE_IN_NAME.test(text)) return text;
+  return text.replace(ownedPhrase, (_, head, owner, phrase) => /(?:'s|s') /.test(head) ? `${head} ${phrase}` : `${owner} ${head} ${phrase}`).replace(phraseBeforeHead, "$1 $3 $2").replace(joinedPhrase, "$1 $3 ");
+}
+var SINGULAR_END = new RegExp(`${SINGULAR}$`);
+var possessiveWord = (token17) => SINGULAR_END.test(token17);
+var holdsPossessive = (word) => word.split(" ").slice(0, -1).some(possessiveWord);
+var joins = (token17) => new RegExp(`^(?:${JOINERS2}|the)$`, "i").test(token17) || /[,;:()*]$/.test(token17) || token17 === "-";
+function dropOwner(text, words, shape) {
+  var _a10, _b4;
+  const ownerSlot = typeof shape === "string" && /^\{[^{}]+\} \{[^{}]+\}$/.test(shape);
+  let out = text;
+  for (const entry of words) {
+    const drawn = (_a10 = entry.word) != null ? _a10 : entry.w;
+    if (typeof drawn !== "string") continue;
+    const word = drawn.replace(/^\[[^\]]+\]'s (?=\S+(?:'s|s') )/, "");
+    if (!holdsPossessive(word)) continue;
+    const at = out.toLowerCase().indexOf(word.toLowerCase());
+    if (at <= 0 || out[at - 1] !== " ") continue;
+    const tokens = (_b4 = out.slice(0, at - 1).match(/\[[^\]]*\]\S*|\S+/g)) != null ? _b4 : [];
+    let from = ownerSlot ? 0 : tokens.length;
+    while (from > 0 && !joins(tokens[from - 1])) from--;
+    let head = from;
+    while (head > 0 && /^(?:of|the)$/i.test(tokens[head - 1])) head--;
+    if (from < tokens.length && head < from && tokens.slice(0, head).some(possessiveWord)) {
+      while (head > 0 && (/^(?:of|the)$/i.test(tokens[head - 1]) || !joins(tokens[head - 1]))) head--;
+      from = head;
+    }
+    if (!tokens.slice(from).some(possessiveWord)) continue;
+    const kept = [...tokens.slice(0, from), out.slice(at)].join(" ");
+    out = /^\p{Lu}/u.test(out) ? kept.charAt(0).toUpperCase() + kept.slice(1) : kept;
+  }
+  return out;
+}
+var UNRECORDED = ["Hunter's Belt"].map((word) => ({ word }));
+function grammarFix(text) {
+  let out = dropOwner(sayOnce(text.replace(/\bHoly Holy Ghost\b/g, "Holy Cross")), UNRECORDED);
+  out = out.replace(/\bof (Lake|Sky|Coast|Forest|Mountain|Sea|River|Hearth|Market|Moon|Sun)$/, "of the $1");
+  if (/'s\b|s'(?= )/.test(out)) {
+    if (STACKED_POSSESSIVES.test(out)) out = outerToOf(out);
+    out = out.replace(/\b([A-Z][a-z]*(?:ies|ves))'s\b/g, (m, w) => POSSESSIVE_SURNAMES.has(w) ? m : `${w}'`);
+  }
+  for (let pass = 0; pass < 3 && PLURAL_THEN_SINGULAR.test(out); pass++) out = out.replace(PLURAL_THEN_SINGULAR, "");
+  out = mendPhrase(out);
+  if (UNFINISHED_POSSESSIVE.test(out)) out = out.replace(/(?:(?<=s)['’]|['’]s)(?=(?: \([^()]*\))?$)/, "");
+  out = out.replace(/\b(?!(?:Over|Under|Arch|Sub|Super|Inter|Vice|Pan|Anti)-)([A-Z][a-z]+)-(League|Alliance|Confederacy|Union|Realm|Republic|Kingdom|Territory|Domain|Province|Colony|Commonwealth|Domains|Realms|Kingdoms|City-State)\b/g, "$1 $2");
+  out = out.replace(/\bthe (She|He|They) Who\b/g, "$1 Who");
+  return out && /^[a-z]/.test(out) && /^[A-Z]/.test(text) ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+}
+var APART = ["Old", "Long", "High", "Far"];
+var beginsOwned = (text) => {
+  const at = /(?:'s|s') /.exec(text);
+  return !!at && !/^[Tt]he /.test(text) && !text.slice(0, at.index).split(" ").some((w) => new RegExp(`^(?:${JOINERS2})$`).test(w));
+};
+var toldApart = (text, word) => beginsOwned(text) ? `${word} ${text}` : /(?:'s|s') /.test(text) ? text.replace(/^(.*(?:'s|s') )/, `$1${word} `) : /^[Tt]he /.test(text) ? `${text.slice(0, 4)}${word} ${text.slice(4)}` : `${word} ${text}`;
+var MENDED_FIELDS = ["text", "sign", "title", "official", "short", "name", "inText"];
+function mendBatch(batch) {
+  const list = batch.names;
+  if (!Array.isArray(list)) return batch;
+  let changed = false;
+  const textOf = (n) => {
+    var _a10;
+    return String((_a10 = n.text) != null ? _a10 : "").toLowerCase();
+  };
+  const drawn = new Set(list.map(textOf));
+  const given2 = /* @__PURE__ */ new Set();
+  const names = list.map((n) => {
+    var _a10;
+    const record = n;
+    let next;
+    const words = record.words;
+    for (const field of MENDED_FIELDS) {
+      const value = record[field];
+      if (typeof value !== "string") continue;
+      let fixed = grammarFix(Array.isArray(words) ? dropOwner(value, words, record.shape) : value);
+      const taken = (t) => given2.has(`${field} ${t.toLowerCase()}`) || field === "text" && drawn.has(t.toLowerCase()) && t.toLowerCase() !== value.toLowerCase();
+      if (fixed !== value && taken(fixed)) {
+        const plain = fixed;
+        fixed = (_a10 = APART.map((word) => toldApart(plain, word)).find((t) => !taken(t))) != null ? _a10 : fixed;
+      }
+      given2.add(`${field} ${fixed.toLowerCase()}`);
+      if (fixed !== value) (next != null ? next : next = { ...record })[field] = fixed;
+    }
+    if (next) changed = true;
+    return next != null ? next : n;
+  });
+  return changed ? { ...batch, names } : batch;
+}
+
+// src/data/fill.json
+var fill_default = {
+  _about: "Shared tables brief \xA75.2: every bracket label an engine produces, and where its fill comes from. Labels are matched ignoring case. `source` names a resolver in src/fill/; `slot` is the form it is said in (people.json \xA73.4). Labels not listed here and not under `stayBracketed` fail the label sweep test.",
+  oldNames: {
+    _about: "Shared tables brief \xA714.2: which historic people table fills an old personal name, by region code. Pairs of culture and weight. Northern Europe brief 5a \xA711.6: `cultures` goes first (the state's own culture; Celtic by its region, else the four nations evenly) and `regions` second; the default and the Danelaw shares are for the English keys and the rest.",
+    default: [["anglo-saxon", 1]],
+    cultures: {
+      welsh: [["welsh", 1]],
+      scottish: [["scottish", 1]],
+      irish: [["irish", 1]],
+      cornish: [["cornish", 1]],
+      norse: [["scandinavian", 1]],
+      scandinavian: [["scandinavian", 1]],
+      german: [["german", 1]],
+      celtic: [["welsh", 1], ["scottish", 1], ["irish", 1], ["cornish", 1]]
+    },
+    regions: {
+      NTH: [["anglo-saxon", 50], ["norse", 50]],
+      EMD: [["anglo-saxon", 50], ["norse", 50]],
+      EAN: [["anglo-saxon", 50], ["norse", 50]],
+      NSI: [["anglo-saxon", 30], ["norse", 70]],
+      WAL: [["welsh", 1]],
+      COR: [["cornish", 1]],
+      SBL: [["scottish", 1]],
+      SLO: [["scottish", 1]],
+      SHH: [["scottish", 1]]
+    }
+  },
+  sources: {
+    oldPerson: "a man's given name from the historic table of the people who coined old place names (Anglo-Saxon by default; Scandinavian, Welsh, Cornish or Scottish by region), whatever the state's culture or era (brief \xA714.2)",
+    person: "the people tables, the culture and period of the state, said in the form of the slot (brief \xA73.4)",
+    holy: "the people tables' `holy` list with `holyForms`",
+    surname: "the people tables' `surnames`; for cultures without, the family names module in that culture",
+    place: "settlement names: the state's culture and era, home, size any, one word or two only",
+    earlierPlace: "settlement names in the same culture's earlier period (`anglo-saxon` for `norman-british`), else as `place`",
+    deity: "the deities module, kind deity, same culture and era",
+    folk: "tribes and kin groups, the culture's tradition (lens mapping), short form",
+    realm: "realms and polities, short form",
+    river: "the river engine, as rivers and inland waters' river kind",
+    event: "the events and eras module, a treaty, battle or rebellion of the state's culture and era, bare and one or two words (brief 6a Part A \xA72)",
+    battle: "the events and eras module, battle kind, the state's culture and era, short form (review amendment, brief \xA712)",
+    ship: "ships and boats, the state's culture, technology matching the era (review amendment, brief \xA712)",
+    company: "the trade family of group names (guilds, companies and trade), the state's culture and setting (review amendment, brief \xA712)"
+  },
+  labels: {
+    "old personal name": { source: "oldPerson", slot: "givenMale", added: "a personal name inside a name from the British shapes source, or before -ing, -ington or -ingham (brief \xA714.2)" },
+    founder: { source: "person", slot: "founder" },
+    explorer: { source: "person", slot: "founder" },
+    commander: { source: "person", slot: "founder" },
+    conqueror: { source: "person", slot: "founder" },
+    official: { source: "person", slot: "official" },
+    patron: { source: "person", slot: "official" },
+    sponsor: { source: "person", slot: "official" },
+    benefactor: { source: "person", slot: "official", added: "a person who gave a street or monument its name: read like a patron" },
+    person: { source: "person", slot: "person" },
+    "personal name": { source: "person", slot: "person" },
+    hero: { source: "person", slot: "person", added: "a person honoured in a street, monument or book" },
+    owner: { source: "person", slot: "person", added: "the keeper of an inn, building or vehicle" },
+    master: { source: "person", slot: "person", added: "the head of a trade guild or company, in a possessive ([master]'s Caravan)" },
+    leader: { source: "person", slot: "person", added: "the head of a group or event" },
+    captain: { source: "person", slot: "person", added: "a martial order's captain" },
+    admiral: { source: "person", slot: "person", added: "a vessel named for its admiral" },
+    president: { source: "person", slot: "person", added: "a spacecraft named for a president" },
+    boss: { source: "person", slot: "person", added: "an underworld group's head" },
+    author: { source: "person", slot: "person", added: "a book's author" },
+    smith: { source: "person", slot: "person", added: "an arms-maker" },
+    lord: { source: "person", slot: "person", added: "a supernatural court's lord" },
+    sire: { source: "person", slot: "person", added: "a supernatural court's sire" },
+    alpha: { source: "person", slot: "person", added: "a pack's alpha" },
+    name: { source: "person", slot: "given", added: "the byname modules' bare name slot: a given name of the sex the byname is for (review of 15 November 2026)" },
+    father: { source: "person", slot: "givenMale", added: "the family names' patronymic slot" },
+    child: { source: "person", slot: "given", added: "the family names' child slot" },
+    "man's name": { source: "person", slot: "givenMale", added: "a vessel named for a man" },
+    "woman's name": { source: "person", slot: "givenFemale", added: "a vessel named for a woman" },
+    monarch: { source: "person", slot: "monarch" },
+    ruler: { source: "person", slot: "monarch" },
+    sultan: { source: "person", slot: "monarch" },
+    royal: { source: "person", slot: "monarch", added: "a royal in a street name" },
+    "royal woman": { source: "person", slot: "royalWoman" },
+    dynasty: { source: "person", slot: "dynasty" },
+    house: { source: "person", slot: "house" },
+    "holy person": { source: "holy", slot: "holy" },
+    prophet: { source: "holy", slot: "holy", added: "a mystic order's prophet" },
+    surname: { source: "surname" },
+    place: { source: "place" },
+    town: { source: "place" },
+    "homeland place name": { source: "place" },
+    "earlier or district name": { source: "earlierPlace" },
+    deity: { source: "deity" },
+    god: { source: "deity" },
+    "local deity": { source: "deity" },
+    "colonial deity": { source: "deity", added: "the explorers' own god in the colonial patterns" },
+    folk: { source: "folk" },
+    "folk group": { source: "folk" },
+    "tribal name": { source: "folk" },
+    people: { source: "folk" },
+    realm: { source: "realm" },
+    kingdom: { source: "realm", added: "a realm named in a place or object" },
+    river: { source: "river" },
+    battle: { source: "battle" },
+    event: { source: "event", added: "a festival or month named for an event ([event] Day), brief 6a Part A \xA72" },
+    ship: { source: "ship" },
+    company: { source: "company" }
+  },
+  stayBracketedFor: {
+    _about: "Brief 6a Part A \xA72: brackets that survive in `real` mode because the state has no source for them, listed by culture or module with the reason. The sweep test fails on any other.",
+    cultures: {
+      "nw-coast": "an Indigenous local culture with no people tables: native peoples' names stay bracketed (brief rule 4)",
+      arctic: "as nw-coast",
+      "na-woodlands": "as nw-coast",
+      sahul: "as nw-coast"
+    },
+    modules: {
+      deities: "invented gods only (brief 1.1 rule 4): the module has no people link, and a god's [place] is the user's own place"
+    }
+  },
+  stayBracketed: {
+    "native people": "native peoples and places stay bracketed in newly explored and settled lands (brief rule 4)",
+    "native place": "as above",
+    "earlier settlers": "the people who held a space site before the settlers came: bracketed like the native peoples",
+    "native tree": "as above: native flora",
+    "native plant": "as above: native flora",
+    "native bird": "as above: native fauna",
+    "native wild animal": "as above: native fauna",
+    "native fish or creature": "as above: native fauna",
+    "local settlement word": "a word of the native language in a settlement name: bracketed like the native places",
+    "local market word": "as above",
+    specific: "a recipe label (brief \xA72)",
+    generic: "a recipe label (brief \xA72)",
+    description: "a recipe label (brief \xA72)",
+    aspiration: "a recipe label (brief \xA72)",
+    "associated with": "a recipe label (brief \xA72)"
+  }
+};
+
 // src/saints.ts
 var FROM = lens_default.saintEras.from;
 var ERAS = ["AN", "MD", "EM", "ST", "MO", "NF", "IS"];
@@ -90829,24 +90850,42 @@ var breaksSaints = (text, culture, era) => saintFault(text, culture, era) !== vo
 var STONES = /\b(?:Standing Stones?|Stone Circles?)\b/i;
 var STONE_CULTURES = new Set(lens_default.cultureSets.stoneCircles.cultures);
 var breaksStones = (text, culture) => STONES.test(text) && !STONE_CULTURES.has(culture != null ? culture : "general");
-var breaksSaintsOrStones = (text, culture, era) => breaksStones(text, culture) || breaksSaints(text, culture, era);
+var SACRED_WORDS = /(?<!\p{L})(?:sacred|maraes?|holy|hallowed|temples?|shrines?|oracles?|priests?|pilgrims?|pilgrimages?|blessed|spirits?|ancestors?|ancestral)(?!\p{L})/iu;
+var SENSITIVE = /* @__PURE__ */ new Set(["polynesian", "andean"]);
+var LOCAL = lens_default.mappings.cultures.vehicle.entries;
+function sensitiveParent(culture) {
+  var _a10;
+  const key2 = culture != null ? culture : "general";
+  return SENSITIVE.has(key2) ? key2 : (_a10 = LOCAL[key2]) == null ? void 0 : _a10.lens.find((l) => SENSITIVE.has(l));
+}
+var CHRISTIAN_DEDICATIONS = ["Holy Cross", "Holy Trinity", "Holy Spirit", "Holy Ghost"];
+var DEDICATION = new RegExp(`(?<!\\p{L})(?:${CHRISTIAN_DEDICATIONS.join("|")})(?!\\p{L})`, "gu");
+function breaksSacred(text, culture, era) {
+  const parent = sensitiveParent(culture);
+  if (!parent || !SACRED_WORDS.test(text)) return false;
+  let rest = text;
+  if (parent === "andean" && saintsAllowed(parent, era)) rest = rest.replace(DEDICATION, "");
+  if (parent === "andean") for (const [name] of saintPool(parent, era)) rest = rest.replace(new RegExp(`(?<!\\p{L})[Tt]he Blessed (?=${name}(?!\\p{L}))`, "gu"), "");
+  return SACRED_WORDS.test(rest);
+}
+var breaksSaintsOrStones = (text, culture, era) => breaksStones(text, culture) || breaksSaints(text, culture, era) || breaksSacred(text, culture, era);
 var namesSaint = (pattern) => /\{holy[}:]/.test(pattern);
 var saintShapeCultures = (pattern, c) => c && namesSaint(pattern) ? c.filter((k) => k !== "christian") : c;
 var listKeys = (culture) => {
-  var _a9;
-  return (_a9 = SAINT_DATA.mixes[culture]) != null ? _a9 : [culture];
+  var _a10;
+  return (_a10 = SAINT_DATA.mixes[culture]) != null ? _a10 : [culture];
 };
 var rowsOf = (key2) => {
-  var _a9;
-  return SAINT_DATA.colonialRegional[key2] ? [...SAINT_DATA.colonialBase, ...SAINT_DATA.colonialRegional[key2]] : (_a9 = SAINT_DATA.lists[key2]) != null ? _a9 : [];
+  var _a10;
+  return SAINT_DATA.colonialRegional[key2] ? [...SAINT_DATA.colonialBase, ...SAINT_DATA.colonialRegional[key2]] : (_a10 = SAINT_DATA.lists[key2]) != null ? _a10 : [];
 };
 var isUniversalSaint = (name, key2) => {
-  var _a9;
-  return SAINT_DATA.colonialRegional[key2] ? SAINT_DATA.colonialUniversal.includes(name) : SAINT_DATA.universal.includes(name) && !((_a9 = SAINT_DATA.claims[key2]) != null ? _a9 : []).includes(name);
+  var _a10;
+  return SAINT_DATA.colonialRegional[key2] ? SAINT_DATA.colonialUniversal.includes(name) : SAINT_DATA.universal.includes(name) && !((_a10 = SAINT_DATA.claims[key2]) != null ? _a10 : []).includes(name);
 };
 var pools = /* @__PURE__ */ new Map();
 function saintPool(culture, era) {
-  var _a9;
+  var _a10;
   const key2 = culture != null ? culture : "general";
   if (!saintsAllowed(key2, era)) return [];
   const at = eraAt(era);
@@ -90860,7 +90899,7 @@ function saintPool(culture, era) {
     const local = sum(false);
     const scale = universal > local ? local / universal : 1;
     const whole = universal * scale + local;
-    for (const r of rows) total.set(r[0], ((_a9 = total.get(r[0])) != null ? _a9 : 0) + r[1] * (isUniversalSaint(r[0], half) ? scale : 1) / whole);
+    for (const r of rows) total.set(r[0], ((_a10 = total.get(r[0])) != null ? _a10 : 0) + r[1] * (isUniversalSaint(r[0], half) ? scale : 1) / whole);
   }
   const pool3 = [...total];
   pools.set(`${key2}|${at}`, pool3);
@@ -90894,9 +90933,9 @@ var STAY_FOR = fill_default.stayBracketedFor;
 var BAND_ERA = { fantasy: "MD", modern: "MO", scifi: "IS" };
 var ERAS2 = ["AN", "MD", "EM", "ST", "MO", "NF", "IS"];
 function fillEra(era) {
-  var _a9;
+  var _a10;
   if (ERAS2.includes(era)) return era;
-  return (_a9 = BAND_ERA[era]) != null ? _a9 : "MD";
+  return (_a10 = BAND_ERA[era]) != null ? _a10 : "MD";
 }
 function fillPeriod(era) {
   return era === "AN" || era === "MD" || era === "EM" ? "historic" : "modern";
@@ -90926,8 +90965,8 @@ function repeatsGeneric(fill, rest) {
   if (REALM_FORM.test(fill) && REALM_FORM.test(rest.replace(/\[[^\]]*\]/g, " "))) return true;
   const words = fill.trim().split(/\s+/);
   const clean = (w) => {
-    var _a9;
-    return (_a9 = w == null ? void 0 : w.toLowerCase().replace(/[^a-z]/g, "")) != null ? _a9 : "";
+    var _a10;
+    return (_a10 = w == null ? void 0 : w.toLowerCase().replace(/[^a-z]/g, "")) != null ? _a10 : "";
   };
   const last = clean(words[words.length - 1]);
   const first = clean(words[0].toLowerCase() === "the" ? words[1] : words[0]);
@@ -90939,24 +90978,24 @@ function repeatsGeneric(fill, rest) {
 var NAME_TITLES = { Sir: "male", Lord: "male", Sire: "male", Master: "male", Dame: "female", Lady: "female", Madam: "female", Mistress: "female" };
 var BARE_TITLE = new RegExp(`^(${Object.keys(NAME_TITLES).join("|")})(?=['\u2019]s\\b|$)`);
 var breaksFill = (fill, ctx, era) => {
-  var _a9, _b4;
-  return ctx.culture !== "american" && breaksSaintsOrStones(fill, (_a9 = ctx.saintCulture) != null ? _a9 : ctx.culture, (_b4 = ctx.saintEra) != null ? _b4 : era);
+  var _a10, _b4;
+  return ctx.culture !== "american" && breaksSaintsOrStones(fill, (_a10 = ctx.saintCulture) != null ? _a10 : ctx.culture, (_b4 = ctx.saintEra) != null ? _b4 : era);
 };
 function fillSlots(name, ctx) {
-  var _a9;
-  const resolvers = (_a9 = ctx.resolvers) != null ? _a9 : REGISTERED;
+  var _a10;
+  const resolvers = (_a10 = ctx.resolvers) != null ? _a10 : REGISTERED;
   const era = fillEra(ctx.era);
   const period = fillPeriod(era);
   const used = /* @__PURE__ */ new Map();
   let any = false;
   let placeDone = 0;
   const filled = name.replace(/\[([^\]]+)\]/g, (whole, label, offset) => {
-    var _a10, _b4, _c4, _d3, _e3, _f, _g;
+    var _a11, _b4, _c4, _d3, _e3, _f, _g;
     let info = labelInfo(label);
     if (!info) return whole;
     const key2 = label.trim().toLowerCase();
     if (ctx.onlyLabels && !ctx.onlyLabels.has(key2)) return whole;
-    if (info.source === "person" && key2 === "personal name" && OLD_ENDING.test(name.slice(offset + whole.length))) info = (_a10 = labelInfo("old personal name")) != null ? _a10 : info;
+    if (info.source === "person" && key2 === "personal name" && OLD_ENDING.test(name.slice(offset + whole.length))) info = (_a11 = labelInfo("old personal name")) != null ? _a11 : info;
     const plain = (info.source === "holy" || info.source === "person" || info.source === "folk") && followsBareGeneric(name.slice(0, offset), name.slice(offset + whole.length));
     if (plain && info.source === "folk") info = { source: "person", slot: "founder" };
     let fill = (_b4 = ctx.series) == null ? void 0 : _b4.get(key2);
@@ -91012,10 +91051,10 @@ function fillSlots(name, ctx) {
 }
 function completeTitles(text, ctx, era, period, resolvers) {
   return text.replace(BARE_TITLE, (whole, title) => {
-    var _a9, _b4;
+    var _a10, _b4;
     const sex = NAME_TITLES[title];
     const base = { culture: ctx.culture, era, period, region: ctx.region, mode: ctx.mode, rng: ctx.rng, sex, avoid: /* @__PURE__ */ new Set() };
-    const surname2 = ctx.rng() < 0.3 ? (_a9 = resolvers.surname) == null ? void 0 : _a9.call(resolvers, { ...base, label: "surname", source: "surname" }) : void 0;
+    const surname2 = ctx.rng() < 0.3 ? (_a10 = resolvers.surname) == null ? void 0 : _a10.call(resolvers, { ...base, label: "surname", source: "surname" }) : void 0;
     const given2 = surname2 != null ? surname2 : (_b4 = resolvers.person) == null ? void 0 : _b4.call(resolvers, { ...base, label: "name", source: "person", slot: sex === "male" ? "givenMale" : "givenFemale" });
     return given2 ? `${title} ${given2}` : whole;
   });
@@ -91039,29 +91078,29 @@ var LENS_RETIRED_MODULES = LENS.retiredModules;
 var COVERAGE_MODULES = LENS_MODULES.filter((m) => !LENS_RETIRED_MODULES.includes(m));
 var CULTURE_BY_KEY = new Map(LENS.cultures.map((c) => [c.key, c]));
 function cultureMapping(name) {
-  var _a9;
+  var _a10;
   const raw = LENS.mappings.cultures[name];
   if (!raw) return {};
   if ("entries" in raw || "extends" in raw) {
     const m = raw;
-    return { ...m.extends ? cultureMapping(m.extends) : {}, ...(_a9 = m.entries) != null ? _a9 : {} };
+    return { ...m.extends ? cultureMapping(m.extends) : {}, ...(_a10 = m.entries) != null ? _a10 : {} };
   }
   return raw;
 }
 function tribalCultureWeights(tradition) {
-  var _a9;
-  return (_a9 = cultureMapping("tribal")[tradition]) == null ? void 0 : _a9.weights;
+  var _a10;
+  return (_a10 = cultureMapping("tribal")[tradition]) == null ? void 0 : _a10.weights;
 }
 var ERA_CODES = LENS.eras.map((e) => e.code);
 function lensErasFor(moduleKey, moduleEraKey, culture) {
-  var _a9;
+  var _a10;
   const mod = LENS.modules[moduleKey];
   if (!mod) return [];
   if (mod.eras === "none") return [];
   if (mod.eras === "codes") return ERA_CODES.includes(moduleEraKey) ? [moduleEraKey] : [];
   const table = LENS.mappings.eras[mod.eras];
   if (!table) return [];
-  if (mod.eras === "world") return (_a9 = table[`${culture != null ? culture : ""}:${moduleEraKey}`]) != null ? _a9 : [];
+  if (mod.eras === "world") return (_a10 = table[`${culture != null ? culture : ""}:${moduleEraKey}`]) != null ? _a10 : [];
   return table[moduleEraKey] ? [...table[moduleEraKey]] : [];
 }
 var STEAMPUNK_NAMES = LENS.mappings.styles.steampunkNames;
@@ -91074,11 +91113,11 @@ function lensCultureLabel(key2, own) {
 }
 var readsBritishRegionWords = (culture, era) => inCultureGroup("nordic", culture, era) || inCultureGroup("british", culture, era);
 function inCultureGroup(group, culture, era) {
-  var _a9;
+  var _a10;
   const g = LENS.cultureGroups[group];
   if (!g) return false;
   if (g.cultures.includes(culture)) return true;
-  const from = (_a9 = g.from) == null ? void 0 : _a9[culture];
+  const from = (_a10 = g.from) == null ? void 0 : _a10[culture];
   return !!from && ERA_CODES.indexOf(era) >= ERA_CODES.indexOf(from);
 }
 var LENS_CULTURE_GROUPS = LENS.cultureGroups;
@@ -91091,8 +91130,8 @@ function cultureSet(name) {
 }
 var SET_CACHE = /* @__PURE__ */ new Map();
 var cultureSetKeys = (name) => {
-  var _a9, _b4;
-  return [...(_b4 = (_a9 = LENS.cultureSets[name]) == null ? void 0 : _a9.cultures) != null ? _b4 : []];
+  var _a10, _b4;
+  return [...(_b4 = (_a10 = LENS.cultureSets[name]) == null ? void 0 : _a10.cultures) != null ? _b4 : []];
 };
 var LENS_CULTURE_SET_NAMES = Object.keys(LENS.cultureSets);
 var ENGINE_ALIAS = Object.fromEntries(
@@ -91100,10 +91139,10 @@ var ENGINE_ALIAS = Object.fromEntries(
 );
 var ENGINE_OWN = LENS.engineOwn;
 function engineCulture(key2, module2) {
-  var _a9;
+  var _a10;
   let k = key2;
   for (let guard = 0; ENGINE_ALIAS[k] !== void 0 && guard < 4; guard++) {
-    if (module2 && ((_a9 = ENGINE_OWN[k]) == null ? void 0 : _a9.includes(module2))) break;
+    if (module2 && ((_a10 = ENGINE_OWN[k]) == null ? void 0 : _a10.includes(module2))) break;
     k = ENGINE_ALIAS[k];
   }
   return k;
@@ -91112,8 +91151,8 @@ var CULTURE_REGIONS = Object.fromEntries(
   Object.entries(LENS.cultureRegions).filter(([k]) => k !== "$comment")
 );
 var regionsOfCulture = (key2) => {
-  var _a9, _b4;
-  return (_b4 = (_a9 = CULTURE_REGIONS[key2]) == null ? void 0 : _a9.regions) != null ? _b4 : [];
+  var _a10, _b4;
+  return (_b4 = (_a10 = CULTURE_REGIONS[key2]) == null ? void 0 : _a10.regions) != null ? _b4 : [];
 };
 var cultureRegionInfo = (key2) => CULTURE_REGIONS[key2];
 var cultureReadsRegion = (culture, region) => !!region && regionsOfCulture(culture).includes(region);
@@ -93113,7 +93152,7 @@ function signatureDrawer(module2, culture, frameFilter, capitalise2 = true) {
   const used = /* @__PURE__ */ new Map();
   let mended = 0;
   return (rng, ctx) => {
-    var _a9, _b4;
+    var _a10, _b4;
     for (let attempt2 = 0; attempt2 < 12; attempt2++) {
       const { content } = pickWeighted2(parts.map((p) => [p, p.weight]), rng);
       const frames = content.f.filter((f) => tagOk(f[2], ctx) && (!f[3] || !(ctx == null ? void 0 : ctx.kind) || f[3] === ctx.kind));
@@ -93124,9 +93163,9 @@ function signatureDrawer(module2, culture, frameFilter, capitalise2 = true) {
       let repair;
       const joined = (word, at) => at > 0 && frame[at - 1] === "}" ? word.includes(" ") ? ` ${word}` : word.charAt(0).toLowerCase() + word.slice(1) : word;
       const drawn = frame.replace(/\{(N[012]|A|R)\}/g, (_m, slot, at) => {
-        var _a10, _b5, _c4, _d3;
+        var _a11, _b5, _c4, _d3;
         if (slot === "R") {
-          const pairs = (_a10 = content.r) != null ? _a10 : [];
+          const pairs = (_a11 = content.r) != null ? _a11 : [];
           if (pairs.length === 0) {
             failed = true;
             return "";
@@ -93143,8 +93182,8 @@ function signatureDrawer(module2, culture, frameFilter, capitalise2 = true) {
         const tags = (_c4 = content.nt) == null ? void 0 : _c4[i];
         const ok = list.filter((w, j) => tagOk(tags == null ? void 0 : tags[j], ctx));
         const fresh = ok.filter((w) => {
-          var _a11;
-          return ((_a11 = used.get(w)) != null ? _a11 : 0) < NOUN_LIMIT2;
+          var _a12;
+          return ((_a12 = used.get(w)) != null ? _a12 : 0) < NOUN_LIMIT2;
         });
         const pool3 = fresh.length ? fresh : ok;
         if (pool3.length === 0) {
@@ -93171,10 +93210,10 @@ function signatureDrawer(module2, culture, frameFilter, capitalise2 = true) {
       if (repair) {
         const { fit, at } = repair;
         const said = (word) => drawn.replace("\0", joined(word, at));
-        const found = (_a9 = fit.find((word) => {
-          var _a10;
-          return !((_a10 = ctx == null ? void 0 : ctx.clash) == null ? void 0 : _a10.call(ctx, cased(said(word))));
-        })) != null ? _a9 : fit[0];
+        const found = (_a10 = fit.find((word) => {
+          var _a11;
+          return !((_a11 = ctx == null ? void 0 : ctx.clash) == null ? void 0 : _a11.call(ctx, cased(said(word))));
+        })) != null ? _a10 : fit[0];
         text = said(found);
         chosen[repair.chosen] = found;
       }
@@ -93186,18 +93225,18 @@ function signatureDrawer(module2, culture, frameFilter, capitalise2 = true) {
   };
 }
 function applySignature(names, module2, culture, seed, opts = {}) {
-  var _a9, _b4;
+  var _a10, _b4;
   const draw3 = signatureDrawer(module2, culture);
   if (!draw3 || names.length === 0) return names;
-  const extra = (_a9 = opts.allowed) != null ? _a9 : () => true;
+  const extra = (_a10 = opts.allowed) != null ? _a10 : () => true;
   const repeats = (text) => {
     const content = text.split(" ").filter((w) => !/^(of|the|and|for|in|at|by|on|to|from)$/i.test(w) && !w.startsWith("[")).map((w) => w.toLowerCase().replace(/'s?$/, "").replace(/s$/, ""));
     return new Set(content).size !== content.length;
   };
   const FORM = /(^|[^A-Za-z])(Kingdom|Empire|Province|Sultanate|Emirate|Caliphate|Khanate|Khaganate|Duchy|Dukedom|Principality|Realm|Domain|Federation|Republic|Confederation|County|Lordship|Imamate|Chiefdom|Colony|Protectorate|Union|League|Horde|Beylic|Satrapy|Governorate|Khedivate|Commonwealth|Viceroyalty|Captaincy|Marquisate|Banner)(?=$|[^A-Za-z])/g;
   const nested = (text) => {
-    var _a10, _b5;
-    return module2 === "realms" && ((_b5 = (_a10 = text.match(FORM)) == null ? void 0 : _a10.length) != null ? _b5 : 0) > 1;
+    var _a11, _b5;
+    return module2 === "realms" && ((_b5 = (_a11 = text.match(FORM)) == null ? void 0 : _a11.length) != null ? _b5 : 0) > 1;
   };
   const allowed = (text) => !nested(text) && !isRealGroup(text) && !containsRealGroup(text) && !(module2 === "realms" && repeats(text)) && extra(text);
   const set = (_b4 = opts.set) != null ? _b4 : (n, text) => ({ ...n, text });
@@ -93207,8 +93246,8 @@ function applySignature(names, module2, culture, seed, opts = {}) {
   let chosen;
   if (opts.quota) {
     const idx = names.map((_n, i) => i).filter((i) => {
-      var _a10;
-      return !((_a10 = opts.keep) == null ? void 0 : _a10.call(opts, names[i]));
+      var _a11;
+      return !((_a11 = opts.keep) == null ? void 0 : _a11.call(opts, names[i]));
     });
     for (let i = idx.length - 1; i > 0; i--) {
       const j = Math.floor(rng() * (i + 1));
@@ -93217,8 +93256,8 @@ function applySignature(names, module2, culture, seed, opts = {}) {
     chosen = new Set(idx.slice(0, Math.min(idx.length, Math.ceil(names.length * share2))));
   }
   return names.map((n, index) => {
-    var _a10, _b5, _c4, _d3, _e3, _f;
-    if ((_a10 = opts.keep) == null ? void 0 : _a10.call(opts, n)) return n;
+    var _a11, _b5, _c4, _d3, _e3, _f;
+    if ((_a11 = opts.keep) == null ? void 0 : _a11.call(opts, n)) return n;
     const nativeAll = !!((_b5 = opts.native) == null ? void 0 : _b5.all) && opts.native.forms.length > 0;
     if (!((_c4 = opts.force) == null ? void 0 : _c4.call(opts, n))) {
       if (chosen) {
@@ -93240,8 +93279,8 @@ function applySignature(names, module2, culture, seed, opts = {}) {
   });
 }
 var nativeForms = (module2, culture) => {
-  var _a9, _b4;
-  return culture ? (_b4 = (_a9 = NORTH5C.native[module2]) == null ? void 0 : _a9[culture]) != null ? _b4 : [] : [];
+  var _a10, _b4;
+  return culture ? (_b4 = (_a10 = NORTH5C.native[module2]) == null ? void 0 : _a10[culture]) != null ? _b4 : [] : [];
 };
 var NORTH_5C_CULTURES = [
   { key: "welsh", label: "Welsh", guide: "" },
@@ -93282,8 +93321,8 @@ var pickRecord = (weights, rng) => pick2(Object.entries(weights), rng);
 var pickPool = (pool3, rng) => pick2([...pool3.entries()], rng);
 var pickUniform2 = (items, rng) => items[Math.floor(rng() * items.length)];
 var add = (pool3, word, weight) => {
-  var _a9;
-  if (weight > 0) pool3.set(word, ((_a9 = pool3.get(word)) != null ? _a9 : 0) + weight);
+  var _a10;
+  if (weight > 0) pool3.set(word, ((_a10 = pool3.get(word)) != null ? _a10 : 0) + weight);
 };
 var lower = (s) => s.toLowerCase();
 var wordRe = (w) => new RegExp(`(^|[^A-Za-z])${w.replace(/[-']/g, "\\$&")}s?($|[^A-Za-z])`, "i");
@@ -93295,17 +93334,17 @@ function tribalTitleCase(text) {
   }).join(" ");
 }
 var share = (ctx, ...terrains) => terrains.reduce((n, t) => {
-  var _a9;
-  return n + ((_a9 = ctx.terrainWeights[t]) != null ? _a9 : 0);
+  var _a10;
+  return n + ((_a10 = ctx.terrainWeights[t]) != null ? _a10 : 0);
 }, 0);
 function effectiveTerrains(trad, biome, terrain) {
-  var _a9;
+  var _a10;
   const zero = Object.fromEntries(TERRAINS.map((t) => [t, 0]));
-  if (terrain && terrain !== "any" && ((_a9 = biome.terrainWeights[terrain]) != null ? _a9 : 0) > 0) return { ...zero, [terrain]: 100 };
+  if (terrain && terrain !== "any" && ((_a10 = biome.terrainWeights[terrain]) != null ? _a10 : 0) > 0) return { ...zero, [terrain]: 100 };
   const keys = Object.keys(biome.terrainWeights);
   const raw = Object.fromEntries(keys.map((t) => {
-    var _a10;
-    return [t, biome.terrainWeights[t] * ((_a10 = trad.terrainMultipliers[t]) != null ? _a10 : 1)];
+    var _a11;
+    return [t, biome.terrainWeights[t] * ((_a11 = trad.terrainMultipliers[t]) != null ? _a11 : 1)];
   }));
   const total = Object.values(raw).reduce((n, w) => n + w, 0) || 1;
   return { ...zero, ...Object.fromEntries(keys.map((t) => [t, raw[t] * 100 / total])) };
@@ -93330,15 +93369,15 @@ function filtered(ctx, word, weight) {
   return weight * suppression(ctx, word);
 }
 function landPool(ctx, kind, terrain) {
-  var _a9;
+  var _a10;
   const pool3 = /* @__PURE__ */ new Map();
   for (const [w, n] of terrainWords(ctx.biome, kind, terrain)) add(pool3, w, filtered(ctx, w, n));
-  if (ctx.mode === "homeland") for (const w of (_a9 = ctx.trad.flavour[kind]) != null ? _a9 : []) add(pool3, w, filtered(ctx, w, 3));
+  if (ctx.mode === "homeland") for (const w of (_a10 = ctx.trad.flavour[kind]) != null ? _a10 : []) add(pool3, w, filtered(ctx, w, 3));
   return pool3;
 }
 function featureWord(ctx, kind) {
-  var _a9;
-  const pinned = (_a9 = ctx.pin.get(kind === "any" ? "feature" : kind)) != null ? _a9 : ctx.pin.get("feature");
+  var _a10;
+  const pinned = (_a10 = ctx.pin.get(kind === "any" ? "feature" : kind)) != null ? _a10 : ctx.pin.get("feature");
   if (pinned) return pinned;
   const k = kind === "any" ? ctx.rng() < 0.5 ? "land" : "water" : kind;
   const terrains = Object.keys(ctx.terrainWeights).map((t) => [t, landPool(ctx, k, t).size > 0 ? ctx.terrainWeights[t] : 0]);
@@ -93353,7 +93392,7 @@ function withColour(ctx, word) {
   return `${pickUniform2(V.colours, ctx.rng)} ${word}`;
 }
 function animalPool(ctx, wild = false) {
-  var _a9, _b4;
+  var _a10, _b4;
   const pool3 = /* @__PURE__ */ new Map();
   const b = ctx.biome;
   const lists = wild ? [["wildAnimals", 1], ["birds", 1]] : [["wildAnimals", 1], ["birds", 1], ["creatures", 0.7], ["livestock", 0.5]];
@@ -93363,14 +93402,14 @@ function animalPool(ctx, wild = false) {
       add(pool3, word, filtered(ctx, word, 2 * factor * n));
     }
   }
-  if (ctx.mode === "homeland") for (const w of (_a9 = ctx.trad.flavour.animals) != null ? _a9 : []) add(pool3, w, filtered(ctx, w, 3));
+  if (ctx.mode === "homeland") for (const w of (_a10 = ctx.trad.flavour.animals) != null ? _a10 : []) add(pool3, w, filtered(ctx, w, 3));
   if (!wild && ctx.register === "legendary") {
     for (const [w, mults] of Object.entries(V.mythic)) add(pool3, w, filtered(ctx, w, 0.5 * ((_b4 = mults[ctx.trad.key]) != null ? _b4 : 1)));
   }
   return pool3;
 }
 function plantPool(ctx) {
-  var _a9;
+  var _a10;
   const pool3 = /* @__PURE__ */ new Map();
   for (const [list, factor] of [["trees", 1], ["plants", 1], ["crops", 0.5]]) {
     for (const [w, n] of biomeWords(ctx.biome, list)) {
@@ -93378,7 +93417,7 @@ function plantPool(ctx) {
       add(pool3, word, filtered(ctx, word, 2 * factor * n));
     }
   }
-  if (ctx.mode === "homeland") for (const w of (_a9 = ctx.trad.flavour.plants) != null ? _a9 : []) add(pool3, w, filtered(ctx, w, 3));
+  if (ctx.mode === "homeland") for (const w of (_a10 = ctx.trad.flavour.plants) != null ? _a10 : []) add(pool3, w, filtered(ctx, w, 3));
   return pool3;
 }
 function sacredPool(ctx) {
@@ -93393,13 +93432,13 @@ function sacredPool(ctx) {
   return pool3;
 }
 function lifewayPool(ctx) {
-  var _a9;
+  var _a10;
   const pool3 = /* @__PURE__ */ new Map();
   const canRide = mounts(ctx).length > 0;
   const fav = new Set(ctx.trad.favouredLifeways);
   const gate = (w) => w === "Riders" && !canRide ? 0 : 1;
   for (const [w, n] of biomeWords(ctx.biome, "lifeways")) add(pool3, w, filtered(ctx, w, n * (fav.has(w) ? 2 : 1) * gate(w)));
-  if (ctx.mode === "homeland") for (const w of (_a9 = ctx.trad.flavour.lifeways) != null ? _a9 : []) add(pool3, w, filtered(ctx, w, 10 * gate(w)));
+  if (ctx.mode === "homeland") for (const w of (_a10 = ctx.trad.flavour.lifeways) != null ? _a10 : []) add(pool3, w, filtered(ctx, w, 10 * gate(w)));
   return pool3;
 }
 var materials = (ctx) => {
@@ -93410,10 +93449,10 @@ var materials = (ctx) => {
 function warfarePool(ctx, objectsOnly = false) {
   const pool3 = /* @__PURE__ */ new Map();
   const restricted = (w) => {
-    var _a9, _b4;
+    var _a10, _b4;
     const allowed = V.warfareRestricted[w];
     if (!allowed) return 1;
-    const m = (_b4 = (_a9 = allowed[ctx.trad.key]) != null ? _a9 : allowed["*"]) != null ? _b4 : 0;
+    const m = (_b4 = (_a10 = allowed[ctx.trad.key]) != null ? _a10 : allowed["*"]) != null ? _b4 : 0;
     if (w === "War Canoe" && share(ctx, "coast", "rivers", "islands") < 20) return m * 0.2;
     return m;
   };
@@ -93422,10 +93461,10 @@ function warfarePool(ctx, objectsOnly = false) {
   return pool3;
 }
 function directionPool(ctx, { halves = false, colours = true } = {}) {
-  var _a9, _b4;
+  var _a10, _b4;
   const pool3 = /* @__PURE__ */ new Map();
   for (const o of ctx.trad.orientation) {
-    let words = (_b4 = (_a9 = o.words) != null ? _a9 : V.directions[o.system]) != null ? _b4 : [];
+    let words = (_b4 = (_a10 = o.words) != null ? _a10 : V.directions[o.system]) != null ? _b4 : [];
     if (!halves) words = words.filter((w) => !w.endsWith(" Half"));
     if (!colours && o.system === "colourDirection") continue;
     let m = o.mult;
@@ -93459,7 +93498,7 @@ function numberWord(ctx) {
   return pick2(V.numbers.map((n) => [n, preferred.has(n) ? 3 : 0.3]), ctx.rng);
 }
 function countedOk(ctx, noun) {
-  var _a9, _b4;
+  var _a10, _b4;
   const id = ctx.biome.id;
   switch (noun) {
     case "Islands":
@@ -93476,7 +93515,7 @@ function countedOk(ctx, noun) {
       return id === "steppe" || id === "desert" || id === "boreal" ? 1 : 0;
     case "Arrows": {
       const allowed = V.warfareRestricted.Arrow;
-      return (_b4 = (_a9 = allowed[ctx.trad.key]) != null ? _a9 : allowed["*"]) != null ? _b4 : 0;
+      return (_b4 = (_a10 = allowed[ctx.trad.key]) != null ? _a10 : allowed["*"]) != null ? _b4 : 0;
     }
     case "Fires":
       return ctx.trad.key === "northAmerican" ? 3 : 1;
@@ -93502,7 +93541,7 @@ function vesselWord(ctx) {
   return pickPool(pool3, rng);
 }
 function collectivePool(ctx, filter = {}) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
+  var _a10, _b4, _c4, _d3, _e3, _f;
   const pool3 = /* @__PURE__ */ new Map();
   const lineageSet = new Set(TRIBAL_DATA.lineageCollectives);
   const signature = new Set(ctx.trad.signatureCollectives);
@@ -93515,7 +93554,7 @@ function collectivePool(ctx, filter = {}) {
     if (filter.roleOnly && !row.role) continue;
     if (filter.personOnly && !row.person) continue;
     if (filter.only && !filter.only.includes(row.word)) continue;
-    let w = (_c4 = (_b4 = (_a9 = row.groupMult) == null ? void 0 : _a9[ctx.groupType]) != null ? _b4 : row.mult) != null ? _c4 : 1;
+    let w = (_c4 = (_b4 = (_a10 = row.groupMult) == null ? void 0 : _a10[ctx.groupType]) != null ? _b4 : row.mult) != null ? _c4 : 1;
     if (row.traditions && !row.traditions.includes(ctx.trad.key)) w *= ctx.trad.key === "general" ? 0.3 : 0;
     w *= (_e3 = (_d3 = row.traditionMult) == null ? void 0 : _d3[ctx.trad.key]) != null ? _e3 : 1;
     if (signature.has(row.word)) w *= 2;
@@ -93529,8 +93568,8 @@ function collectivePool(ctx, filter = {}) {
 var collective = (ctx, filter) => pickPool(collectivePool(ctx, filter), ctx.rng);
 function traditionThemeWeights(trad) {
   const raw = Object.fromEntries(Object.entries(TRIBAL_DATA.themes).map(([k, w]) => {
-    var _a9;
-    return [k, w * ((_a9 = trad.themes[k]) != null ? _a9 : 1)];
+    var _a10;
+    return [k, w * ((_a10 = trad.themes[k]) != null ? _a10 : 1)];
   }));
   const total = Object.values(raw).reduce((n, w) => n + w, 0);
   const pct = Object.fromEntries(Object.entries(raw).map(([k, w]) => [k, w * 100 / total]));
@@ -93544,27 +93583,27 @@ function traditionThemeWeights(trad) {
 }
 function traditionGroupTypeWeights(trad) {
   return Object.fromEntries(TRIBAL_DATA.groupTypes.map((g) => {
-    var _a9;
-    return [g.key, g.weight * ((_a9 = trad.groupTypes[g.key]) != null ? _a9 : 1)];
+    var _a10;
+    return [g.key, g.weight * ((_a10 = trad.groupTypes[g.key]) != null ? _a10 : 1)];
   }));
 }
 function themeWeights(ctx) {
-  var _a9;
+  var _a10;
   const base = traditionThemeWeights(ctx.trad);
   const matrix = TRIBAL_DATA.groupTypeThemes[ctx.groupType];
   const out = {};
   for (const [theme, w] of Object.entries(base)) {
-    let m = w * ((_a9 = matrix[theme]) != null ? _a9 : 0);
+    let m = w * ((_a10 = matrix[theme]) != null ? _a10 : 0);
     if (theme === "vessel" && share(ctx, "coast", "rivers", "islands") < 20) m *= 0.2;
     out[theme] = m;
   }
   return out;
 }
 function templateWeights(ctx) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const T = TRIBAL_DATA.templates;
   const ri = TRIBAL_REGISTERS.indexOf(ctx.register);
-  const fixed = (_a9 = ctx.opts.constraints) == null ? void 0 : _a9.templates;
+  const fixed = (_a10 = ctx.opts.constraints) == null ? void 0 : _a10.templates;
   const out = {};
   for (const [key2, weights] of Object.entries(T.weights)) {
     let w = fixed ? (_b4 = fixed[key2]) != null ? _b4 : 0 : weights[ri] * ((_c4 = ctx.trad.templates[key2]) != null ? _c4 : 1);
@@ -93577,16 +93616,16 @@ function templateWeights(ctx) {
   return out;
 }
 function animal(ctx, wild = false) {
-  var _a9;
-  return (_a9 = ctx.pin.get("animal")) != null ? _a9 : pickPool(animalPool(ctx, wild), ctx.rng);
+  var _a10;
+  return (_a10 = ctx.pin.get("animal")) != null ? _a10 : pickPool(animalPool(ctx, wild), ctx.rng);
 }
 function plant(ctx) {
-  var _a9;
-  return (_a9 = ctx.pin.get("plant")) != null ? _a9 : pickPool(plantPool(ctx), ctx.rng);
+  var _a10;
+  return (_a10 = ctx.pin.get("plant")) != null ? _a10 : pickPool(plantPool(ctx), ctx.rng);
 }
 function sacred(ctx) {
-  var _a9;
-  return (_a9 = ctx.pin.get("sacred")) != null ? _a9 : pickPool(sacredPool(ctx), ctx.rng);
+  var _a10;
+  return (_a10 = ctx.pin.get("sacred")) != null ? _a10 : pickPool(sacredPool(ctx), ctx.rng);
 }
 var LEADING_DIRECTION = /^(Upper|Lower|Outer|Inner|Far|Near|North|South|East|West|Northern|Southern|Eastern|Western|Central|Middle)\b/;
 function place(ctx, kind = "any", directionChance = 0.25) {
@@ -93615,13 +93654,13 @@ function themedWord(ctx, parts) {
   }
 }
 function templateA(ctx, parts) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h;
   const rng = ctx.rng;
   switch (ctx.theme) {
     case "relationship": {
       const pool3 = /* @__PURE__ */ new Map();
       for (const w of V.relationship) add(pool3, w, w === "Tributaries" && !["imposed", "later"].includes(ctx.perspective) ? 0 : 1);
-      return parts.keyword = (_a9 = pickPool(pool3, rng)) != null ? _a9 : "";
+      return parts.keyword = (_a10 = pickPool(pool3, rng)) != null ? _a10 : "";
     }
     case "qualities":
       parts.quality = pickPool(qualityPool(ctx), rng);
@@ -93699,9 +93738,9 @@ function templateF(ctx, parts) {
   return `${pickUniform2(V.colours, ctx.rng)} ${emblem2} ${c}`;
 }
 function templateG(ctx, parts) {
-  var _a9;
+  var _a10;
   let target;
-  if (ctx.theme === "ancestor") target = parts.ancestor = (_a9 = ctx.pin.get("ancestor")) != null ? _a9 : pickUniform2(V.ancestors, ctx.rng);
+  if (ctx.theme === "ancestor") target = parts.ancestor = (_a10 = ctx.pin.get("ancestor")) != null ? _a10 : pickUniform2(V.ancestors, ctx.rng);
   else target = ofTarget(ctx, parts);
   const c = collective(ctx, { lineageOnly: true });
   if (!target || !c) return void 0;
@@ -93720,9 +93759,9 @@ function templateI(ctx, parts) {
   return `${c} of the ${p}`;
 }
 function templateJ(ctx, parts) {
-  var _a9;
+  var _a10;
   const n = parts.number = numberWord(ctx);
-  if (((_a9 = ctx.opts.constraints) == null ? void 0 : _a9.jFirstFormOnly) || ctx.rng() < 0.5) {
+  if (((_a10 = ctx.opts.constraints) == null ? void 0 : _a10.jFirstFormOnly) || ctx.rng() < 0.5) {
     const noun2 = pick2(V.countedNouns.map((w) => [w, countedOk(ctx, w)]), ctx.rng);
     if (!noun2) return void 0;
     return `${n} ${noun2}`;
@@ -93769,8 +93808,8 @@ function templateK(ctx, parts) {
   return `Those Who ${phrase.verb} ${w}`;
 }
 function templateL(ctx, parts) {
-  var _a9;
-  const agent = parts.lifeway = (_a9 = ctx.pin.get("lifeway")) != null ? _a9 : pickPool(lifewayPool(ctx), ctx.rng);
+  var _a10;
+  const agent = parts.lifeway = (_a10 = ctx.pin.get("lifeway")) != null ? _a10 : pickPool(lifewayPool(ctx), ctx.rng);
   if (!agent) return void 0;
   if (!agent.includes(" ") && ctx.rng() < 0.6) {
     const f = featureWord(ctx, "any");
@@ -93792,9 +93831,9 @@ function templateM(ctx, parts) {
   return `${s.descriptor} ${c}`;
 }
 function templateN(ctx, parts) {
-  var _a9;
+  var _a10;
   const epithets = V.ancestors.filter((a2) => !a2.includes("'"));
-  const a = parts.ancestor = (_a9 = ctx.pin.get("ancestor")) != null ? _a9 : pickUniform2(epithets, ctx.rng);
+  const a = parts.ancestor = (_a10 = ctx.pin.get("ancestor")) != null ? _a10 : pickUniform2(epithets, ctx.rng);
   const c = collective(ctx, { personOnly: true });
   if (!a || !c || a.includes("'")) return void 0;
   parts.collective = c;
@@ -93817,14 +93856,14 @@ function templateO(ctx, parts) {
   return q ? `The ${q}` : void 0;
 }
 function templateP(ctx, parts) {
-  var _a9;
+  var _a10;
   let emblem2;
   if (ctx.theme === "lifeway") {
     const agent = parts.lifeway = pickPool(lifewayPool(ctx), ctx.rng);
     emblem2 = agent ? `${agent}'` : void 0;
   } else if (ctx.theme === "animals") emblem2 = parts.animal = animal(ctx);
   else emblem2 = parts.plant = plant(ctx);
-  const house = (_a9 = collective(ctx, { only: ["House", "Clan"] })) != null ? _a9 : ctx.groupType === "occupational" ? "Clan" : void 0;
+  const house = (_a10 = collective(ctx, { only: ["House", "Clan"] })) != null ? _a10 : ctx.groupType === "occupational" ? "Clan" : void 0;
   const p = place(ctx, "any", 0.5);
   if (!emblem2 || !house || !p) return void 0;
   parts.collective = house;
@@ -93925,10 +93964,10 @@ function safeguardSets(opts) {
   return sets;
 }
 function breaksColourRule(name, traditionKey) {
-  var _a9, _b4;
+  var _a10, _b4;
   const words = name.split(" ");
   const colours = /* @__PURE__ */ new Set([...V.colours, "Yellow"]);
-  const exceptions = new Set((_b4 = (_a9 = findTradition(traditionKey)) == null ? void 0 : _a9.special.colourCollectives) != null ? _b4 : []);
+  const exceptions = new Set((_b4 = (_a10 = findTradition(traditionKey)) == null ? void 0 : _a10.special.colourCollectives) != null ? _b4 : []);
   const persons = new Set(PERSON_COLLECTIVES);
   for (let i = 0; i < words.length - 1; i++) {
     if (colours.has(words[i]) && persons.has(words[i + 1]) && !exceptions.has(words[i + 1])) return true;
@@ -93937,11 +93976,11 @@ function breaksColourRule(name, traditionKey) {
 }
 var ENGLISH = /^[A-Za-z' -]+$/;
 function render(ctx, template, text, parts) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   let base = text;
   let tail = false;
   if (TRIBAL_DATA.templates.tail.includes(template) && // P already ends "of the [PLACE]".
-  template !== "P" && !((_a9 = ctx.opts.constraints) == null ? void 0 : _a9.noTail) && !/ (of|by|beyond|across|between) /i.test(base) && ctx.rng() < (ctx.register === "plain" ? 0.15 : 0.25)) {
+  template !== "P" && !((_a10 = ctx.opts.constraints) == null ? void 0 : _a10.noTail) && !/ (of|by|beyond|across|between) /i.test(base) && ctx.rng() < (ctx.register === "plain" ? 0.15 : 0.25)) {
     const f = place(ctx, "any", 0.25);
     if (f && !base.includes(f)) {
       parts.tailAt = base.length;
@@ -93972,10 +94011,10 @@ function historyPerspectiveKey(ctx) {
   return ctx.perspective === "neighbour" ? `neighbour.${ctx.tone}` : ctx.perspective === "imposed" ? "imposed" : ctx.perspective;
 }
 function directionGloss(ctx, d) {
-  var _a9;
+  var _a10;
   const colour = V.colourDirections[d];
   if (colour && ctx.trad.orientation.some((o) => o.system === "colourDirection")) return `in the ${colour}, whose colour is ${d.toLowerCase()}`;
-  return (_a9 = TRIBAL_DATA.history.directionGloss[d]) != null ? _a9 : "apart from their neighbours";
+  return (_a10 = TRIBAL_DATA.history.directionGloss[d]) != null ? _a10 : "apart from their neighbours";
 }
 function interpretationFor(ctx, template) {
   const special = ctx.trad.special;
@@ -93995,15 +94034,15 @@ function interpretationFor(ctx, template) {
 }
 function sentence(text, fills) {
   return text.replace(/\{(\w+)\}/g, (_, k) => {
-    var _a9;
-    return (_a9 = fills[k]) != null ? _a9 : k;
+    var _a10;
+    return (_a10 = fills[k]) != null ? _a10 : k;
   });
 }
 function history(ctx, template, parts) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const H = TRIBAL_DATA.history;
   const rng = ctx.rng;
-  const feature = (_b4 = (_a9 = parts.feature) != null ? _a9 : featureWord(ctx, "land")) != null ? _b4 : "hills";
+  const feature = (_b4 = (_a10 = parts.feature) != null ? _a10 : featureWord(ctx, "land")) != null ? _b4 : "hills";
   const lifeway = parts.lifeway ? lower(parts.lifeway) : void 0;
   const custom = ctx.theme === "lifeway" && lifeway ? `their work as ${lifeway}` : ctx.theme === "dress" && parts.dress ? `their ${H.dressGloss[parts.dress]}` : ctx.theme === "speech" ? "the way they spoke" : ctx.theme === "warfare" ? "their skill in war" : ctx.theme === "animals" && parts.animal ? `their ${lower(parts.animal)} emblem` : "their ways";
   const ancestor = (_c4 = parts.ancestor) != null ? _c4 : "a founding ancestor";
@@ -94041,12 +94080,12 @@ function history(ctx, template, parts) {
   };
 }
 function literalMeaning(ctx, parts) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h;
   const H = TRIBAL_DATA.history;
   switch (ctx.theme) {
     case "landscape":
     case "water":
-      return `The people associated with the ${(_a9 = parts.feature) != null ? _a9 : "land"}`;
+      return `The people associated with the ${(_a10 = parts.feature) != null ? _a10 : "land"}`;
     case "animals":
       return `The people of the ${lower((_b4 = parts.animal) != null ? _b4 : "animal")}`;
     case "plants":
@@ -94080,12 +94119,12 @@ function literalMeaning(ctx, parts) {
 }
 var HOSTILE_PERSPECTIVES = /* @__PURE__ */ new Set(["neighbour", "imposed"]);
 function attempt(ctx, fixed) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
   const rng = ctx.rng;
   const opts = ctx.opts;
   const perspectiveWeights = {};
   for (const [p, w] of Object.entries(TRIBAL_DATA.perspectives)) {
-    perspectiveWeights[p] = w * ((_b4 = (_a9 = TRIBAL_DATA.perspectiveByGroupType[ctx.groupType]) == null ? void 0 : _a9[p]) != null ? _b4 : 1) * ((_e3 = (_d3 = (_c4 = opts.constraints) == null ? void 0 : _c4.perspectiveMultipliers) == null ? void 0 : _d3[p]) != null ? _e3 : 1);
+    perspectiveWeights[p] = w * ((_b4 = (_a10 = TRIBAL_DATA.perspectiveByGroupType[ctx.groupType]) == null ? void 0 : _a10[p]) != null ? _b4 : 1) * ((_e3 = (_d3 = (_c4 = opts.constraints) == null ? void 0 : _c4.perspectiveMultipliers) == null ? void 0 : _d3[p]) != null ? _e3 : 1);
   }
   const wanted = (_f = fixed == null ? void 0 : fixed.perspective) != null ? _f : opts.perspective;
   ctx.perspective = wanted != null ? wanted : pickRecord(perspectiveWeights, rng);
@@ -94142,9 +94181,9 @@ function inTextOf(headword) {
   return headword.startsWith("The ") ? `the ${headword.slice(4)}` : headword.startsWith("Those ") ? headword : `the ${headword}`;
 }
 function groupTypeChoices(trad, options) {
-  var _a9;
+  var _a10;
   const weights = traditionGroupTypeWeights(trad);
-  const allowed = (_a9 = options.constraints) == null ? void 0 : _a9.groupTypes;
+  const allowed = (_a10 = options.constraints) == null ? void 0 : _a10.groupTypes;
   for (const key2 of Object.keys(weights)) {
     if (options.groupType && key2 !== options.groupType) weights[key2] = 0;
     if (allowed && !allowed.includes(key2)) weights[key2] = 0;
@@ -94152,8 +94191,8 @@ function groupTypeChoices(trad, options) {
   return weights;
 }
 function tribalName(options, rng) {
-  var _a9, _b4, _c4, _d3;
-  const trad = (_a9 = findTradition(options.tradition)) != null ? _a9 : TRIBAL_TRADITIONS[0];
+  var _a10, _b4, _c4, _d3;
+  const trad = (_a10 = findTradition(options.tradition)) != null ? _a10 : TRIBAL_TRADITIONS[0];
   const biomes = (_b4 = options.catalogue) != null ? _b4 : BUILT_IN_BIOMES;
   const chosen = (_c4 = options.biomeData) != null ? _c4 : biomes.find(options.biome);
   const mode = chosen ? "chosen" : "homeland";
@@ -94174,9 +94213,9 @@ function tribalName(options, rng) {
   return null;
 }
 function finish(ctx, a, requested, options) {
-  var _a9;
+  var _a10;
   const parts = a.parts;
-  const headwordOnly = (_a9 = options.constraints) == null ? void 0 : _a9.headwordOnly;
+  const headwordOnly = (_a10 = options.constraints) == null ? void 0 : _a10.headwordOnly;
   const echoesReal = safeguardSets(options).flag.has(norm(a.headword));
   const base = {
     name: a.headword,
@@ -94243,14 +94282,14 @@ function generateTribalNames(options) {
   return mendBatch(generateTribalNamesUnmended(options));
 }
 function generateTribalNamesUnmended(options) {
-  var _a9;
+  var _a10;
   const batch = generateTribalNamesCore(options);
   if (options.signature === false || options.constraints || options.biome && options.biome !== "homeland" || options.biomeData) return batch;
-  const tradition = (_a9 = findTradition(options.tradition)) == null ? void 0 : _a9.key;
+  const tradition = (_a10 = findTradition(options.tradition)) == null ? void 0 : _a10.key;
   if (!tradition || tradition === "germanic" || !contentKey(tradition)) return batch;
   return { ...batch, names: applySignature(batch.names.map((n) => ({ ...n, text: n.name })), "tribalNames", tradition, batch.seed, { quota: true, ctx: { fantastic: true }, allowed: OWN_STREAM.slice(8).concat(["arabian", "westAfrican", "steppe", "bantu"]).includes(tradition) ? (text) => {
-    var _a10;
-    return text.split(" ").length <= TRIBAL_DATA.lengthCaps[(_a10 = options.register) != null ? _a10 : "plain"];
+    var _a11;
+    return text.split(" ").length <= TRIBAL_DATA.lengthCaps[(_a11 = options.register) != null ? _a11 : "plain"];
   } : void 0 }).map((n) => n.text === n.name ? (({ text: _t, ...rest }) => rest)(n) : { ...(({ text: _t, ...rest }) => rest)(n), name: n.text, inText: inTextOf(n.text) }) };
 }
 var OWN_STREAM = ["english", "welsh", "scottish", "irish", "cornish", "norse", "scandinavian", "german", "turkic", "mongol", "arabic", "persian", "egyptian", "ethiopian"];
@@ -94283,18 +94322,18 @@ function generateTribalNamesCore(options) {
   return { names, seed, notices };
 }
 function tribalHistoryLabel(sectionLabel, tradition, biome, register, terrain = "any", custom = []) {
-  var _a9, _b4;
-  const t = (_a9 = findTradition(tradition)) != null ? _a9 : TRIBAL_TRADITIONS[0];
+  var _a10, _b4;
+  const t = (_a10 = findTradition(tradition)) != null ? _a10 : TRIBAL_TRADITIONS[0];
   const b = biomeCatalogue(custom).find(biome);
   const land = [...TERRAIN_CHOICES, ...(_b4 = b == null ? void 0 : b.customTerrains) != null ? _b4 : []].find((x) => x.id === terrain && x.id !== "any");
   return [sectionLabel, t.label, b ? biomeInline(b) : "homeland", ...land ? [land.label.toLowerCase()] : [], register].join(" \xB7 ");
 }
 function homelandSummary(tradition) {
-  var _a9;
-  const t = (_a9 = findTradition(tradition)) != null ? _a9 : TRIBAL_TRADITIONS[0];
+  var _a10;
+  const t = (_a10 = findTradition(tradition)) != null ? _a10 : TRIBAL_TRADITIONS[0];
   const parts = Object.entries(t.homeland).sort((a, b) => b[1] - a[1]).map(([id, w]) => {
-    var _a10, _b4;
-    return `${((_b4 = (_a10 = findBiome(id)) == null ? void 0 : _a10.label) != null ? _b4 : id).toLowerCase()} ${w}%`;
+    var _a11, _b4;
+    return `${((_b4 = (_a11 = findBiome(id)) == null ? void 0 : _a11.label) != null ? _b4 : id).toLowerCase()} ${w}%`;
   });
   return `Homeland: ${parts.join(", ")}`;
 }
@@ -94349,17 +94388,17 @@ var CULTURE_TRADITION = {
   sahul: "sahul"
 };
 var traditionOfCulture = (culture) => {
-  var _a9;
-  return (_a9 = CULTURE_TRADITION[culture]) != null ? _a9 : findTradition(culture) ? culture : "general";
+  var _a10;
+  return (_a10 = CULTURE_TRADITION[culture]) != null ? _a10 : findTradition(culture) ? culture : "general";
 };
 function traditionForCulture(culture) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const own = contentKey(culture);
   if (own && own !== "celtic" && findTradition(own)) return own;
   let best = "general";
   let bestWeight = 0;
   for (const t of TRIBAL_TRADITIONS) {
-    const w = (_c4 = (_b4 = (_a9 = tribalCultureWeights(t.key)) == null ? void 0 : _a9.find(([c]) => c === culture)) == null ? void 0 : _b4[1]) != null ? _c4 : 0;
+    const w = (_c4 = (_b4 = (_a10 = tribalCultureWeights(t.key)) == null ? void 0 : _a10.find(([c]) => c === culture)) == null ? void 0 : _b4[1]) != null ? _c4 : 0;
     if (w > bestWeight) {
       best = t.key;
       bestWeight = w;
@@ -94370,18 +94409,18 @@ function traditionForCulture(culture) {
 var FOLK_WORDS = (name) => name.replace(/^the\s+/i, "").split(/\s+/).length;
 var onePeople = (name) => singularBefore(name.replace(/\bPeoples\b/g, "People"));
 function singularBefore(name) {
-  var _a9;
+  var _a10;
   const m = name.match(/^(the\s+)?([A-Z][a-z]{2,}[b-df-hj-np-rt-vw-z])s(\s+[A-Z][\w'-]*)$/);
-  return m ? `${(_a9 = m[1]) != null ? _a9 : ""}${m[2]}${m[3]}` : name;
+  return m ? `${(_a10 = m[1]) != null ? _a10 : ""}${m[2]}${m[3]}` : name;
 }
 registerResolver("folk", (req) => {
-  var _a9;
+  var _a10;
   const tradition = traditionForCulture(req.culture);
   const biome = req.biome && findBiome(req.biome) ? req.biome : void 0;
   let shortest;
   try {
     for (let attempt2 = 0; attempt2 < 24; attempt2++) {
-      let name = (_a9 = generateTribalNamesUnmended({ tradition, ...biome ? { biome } : {}, count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a9.name;
+      let name = (_a10 = generateTribalNamesUnmended({ tradition, ...biome ? { biome } : {}, count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a10.name;
       if (name !== void 0 && ["english", "welsh", "scottish", "irish", "cornish", "norse", "scandinavian", "german"].includes(tradition)) name = name.replace(/^The /, "");
       if (name === void 0) return void 0;
       if (FOLK_WORDS(name) <= 2) return onePeople(name);
@@ -94440,12 +94479,12 @@ function autoTradition(region, rng) {
   return "germanic";
 }
 function tribalSlotFill(options, rng) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const organic = options.part === "organic";
   let tradition = options.tradition;
   if (tradition === "auto") tradition = organic ? autoTradition(options.region, rng) : "general";
   if (!findTradition(tradition)) tradition = "general";
-  const fields2 = (_a9 = options.fields) != null ? _a9 : {};
+  const fields2 = (_a10 = options.fields) != null ? _a10 : {};
   let constraints = tribalSlotConstraints(options.part);
   if (fields2.register && constraints.registers && fields2.register in constraints.registers) {
     constraints = { ...constraints, registers: { [fields2.register]: 100 } };
@@ -94506,14 +94545,14 @@ function ancientModel(region) {
   return model;
 }
 function ancientName(options, rng) {
-  var _a9, _b4;
+  var _a10, _b4;
   const model = ancientModel(options.region);
   const { minLetters, maxLetters, draws } = RIVER_DATA.ancient;
   for (let i = 0; i < draws; i++) {
     const seed = Math.floor(rng() * 4294967296) >>> 0;
     const name = model.generateDetailed({
       count: 1,
-      faithfulness: (_a9 = options.faithfulness) != null ? _a9 : 2,
+      faithfulness: (_a10 = options.faithfulness) != null ? _a10 : 2,
       strictness: (_b4 = options.strictness) != null ? _b4 : 3,
       seed
     }).names[0];
@@ -94533,8 +94572,8 @@ function ancientForm(name, region, rng) {
   return { text: name, form };
 }
 var colonialBiome = (options) => {
-  var _a9;
-  return options.setting === "british" ? void 0 : ((_a9 = options.catalogue) != null ? _a9 : BUILT_IN_BIOMES).find(options.biome);
+  var _a10;
+  return options.setting === "british" ? void 0 : ((_a10 = options.catalogue) != null ? _a10 : BUILT_IN_BIOMES).find(options.biome);
 };
 function descriptiveName(options, rng, bare7) {
   const british = options.setting === "british";
@@ -94569,10 +94608,10 @@ function patternName(options, rng) {
   const items = options.noNative ? all.filter((p) => !/\[(native|tribal name)/.test(p.pattern)) : all;
   const picked = pickWeighted3(Object.fromEntries(items.map((p) => [p.pattern, p.weight])), rng);
   const pattern = options.peoples === "tribal" ? picked.replace(/\[(tribal name|native people)\]/g, () => {
-    var _a9;
+    var _a10;
     const british = options.setting === "british";
     return tribalSlotFill(
-      british ? { tradition: "celtic", part: "river-british", biome: "britain" } : { tradition: (_a9 = options.peoplesTradition) != null ? _a9 : "general", part: "river-colonial", biome: options.biome },
+      british ? { tradition: "celtic", part: "river-british", biome: "britain" } : { tradition: (_a10 = options.peoplesTradition) != null ? _a10 : "general", part: "river-colonial", biome: options.biome },
       rng
     ).text;
   }) : picked;
@@ -94727,8 +94766,8 @@ var NAME_SLOTS = /* @__PURE__ */ new Set([
 ]);
 var NAME_WORDS = name_words_default;
 function hasBuiltInList(categoryId) {
-  var _a9, _b4;
-  return ((_b4 = (_a9 = NAME_WORDS.categories[categoryId]) == null ? void 0 : _a9.length) != null ? _b4 : 0) > 0;
+  var _a10, _b4;
+  return ((_b4 = (_a10 = NAME_WORDS.categories[categoryId]) == null ? void 0 : _a10.length) != null ? _b4 : 0) > 0;
 }
 var categoryLabels = new Map([
   ...PLACE_SHAPE_DATA.categories.map((c) => [c.id, c.label.toLowerCase()]),
@@ -94752,12 +94791,12 @@ function pluralise(word) {
   return [...parts, plural4].join(" ");
 }
 var placeholderLabelsOf = (categoryId) => {
-  var _a9, _b4, _c4;
-  return (_c4 = SPLIT_LABELS[categoryId]) != null ? _c4 : [((_b4 = (_a9 = RENDER_LABELS[categoryId]) != null ? _a9 : categoryLabels.get(categoryId)) != null ? _b4 : categoryId).toLowerCase()];
+  var _a10, _b4, _c4;
+  return (_c4 = SPLIT_LABELS[categoryId]) != null ? _c4 : [((_b4 = (_a10 = RENDER_LABELS[categoryId]) != null ? _a10 : categoryLabels.get(categoryId)) != null ? _b4 : categoryId).toLowerCase()];
 };
 var placeholderText = (categoryId) => {
-  var _a9, _b4;
-  return `[${(_b4 = (_a9 = RENDER_LABELS[categoryId]) != null ? _a9 : categoryLabels.get(categoryId)) != null ? _b4 : categoryId}]`;
+  var _a10, _b4;
+  return `[${(_b4 = (_a10 = RENDER_LABELS[categoryId]) != null ? _a10 : categoryLabels.get(categoryId)) != null ? _b4 : categoryId}]`;
 };
 function pickWeighted4(items, rng) {
   const total = items.reduce((n, [, w]) => n + w, 0);
@@ -94778,9 +94817,9 @@ function fillWord(fill) {
   return fill.traditional && fill.entry.traditional ? fill.entry.traditional : fill.entry.modern;
 }
 function fillEtymology(fill) {
-  var _a9;
+  var _a10;
   if (fill.kind === "placeholder") return void 0;
-  return fill.kind === "name" ? (_a9 = fill.native) != null ? _a9 : fill.text : fill.entry.modern;
+  return fill.kind === "name" ? (_a10 = fill.native) != null ? _a10 : fill.text : fill.entry.modern;
 }
 var VOWELS3 = /[aeiouy]/i;
 var isConsonant = (ch) => /[a-z]/i.test(ch) && !VOWELS3.test(ch);
@@ -94798,19 +94837,19 @@ function capitaliseSpaced(text) {
   }).join(" ");
 }
 function smoothJoin(specific, generic) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   let a = specific;
   let b = generic.toLowerCase();
   if (a.length > 0 && b.length > 0 && a.slice(-1).toLowerCase() === b.charAt(0)) b = b.slice(1);
   if (/e$/i.test(a) && VOWELS3.test(b.charAt(0))) a = a.slice(0, -1);
-  const tail = (_b4 = (_a9 = a.match(/[^aeiouy]*$/i)) == null ? void 0 : _a9[0]) != null ? _b4 : "";
+  const tail = (_b4 = (_a10 = a.match(/[^aeiouy]*$/i)) == null ? void 0 : _a10[0]) != null ? _b4 : "";
   const head = (_d3 = (_c4 = b.match(/^[^aeiouy]*/i)) == null ? void 0 : _c4[0]) != null ? _d3 : "";
   if (Array.from(tail + head).filter(isConsonant).length >= NAMES.maxJoinConsonants) return null;
   return (a + b).replace(/(.)\1{2,}/gi, "$1$1");
 }
 var fusedCase = (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
 var letterCount3 = (w) => Array.from(w.replace(/[^\p{L}]/gu, "")).length;
-var _a2;
+var _a3;
 var NameRenderer = class {
   constructor(recipe, slots, regionCode, options = {}) {
     this.recipe = recipe;
@@ -94819,7 +94858,7 @@ var NameRenderer = class {
     this.formatter = new PlaceShapeFormatter();
     this.notices = /* @__PURE__ */ new Set();
     /** Split-label choices (§5.2) never touch the fill stream. */
-    this.labelRng = (_a2 = this.options.labelRng) != null ? _a2 : mulberry32(SPLIT_SALT);
+    this.labelRng = (_a3 = this.options.labelRng) != null ? _a3 : mulberry32(SPLIT_SALT);
     /** True while a colonial shape renders: unmapped flora and fauna become native placeholders (§6). */
     this.colonial = false;
     this.region = regionCode;
@@ -94875,7 +94914,7 @@ var NameRenderer = class {
    * usual path (landform, ground and resource words come from the biome through landFill).
    */
   spaceFill(categoryId, rng) {
-    var _a9;
+    var _a10;
     const biome = this.options.biome;
     const scale = biome == null ? void 0 : biome.scale;
     if (!biome || !scale) return void 0;
@@ -94894,7 +94933,7 @@ var NameRenderer = class {
         return placeholder("[alien god]");
       case "position-or-direction": {
         if (rng() < 0.5) return word(spaceWord(pickUniform4(spaceDirections(scale), rng).toLowerCase()));
-        const positional = ((_a9 = NAME_WORDS.categories["position-or-direction"]) != null ? _a9 : []).filter((e) => SPACE_POSITIONAL.has(e.modern.toLowerCase()));
+        const positional = ((_a10 = NAME_WORDS.categories["position-or-direction"]) != null ? _a10 : []).filter((e) => SPACE_POSITIONAL.has(e.modern.toLowerCase()));
         return positional.length > 0 ? word(pickUniform4(positional, rng)) : void 0;
       }
       case "built-feature":
@@ -94950,8 +94989,8 @@ var NameRenderer = class {
    * draws a whole name from that pack, used as an open, named word.
    */
   biomePick(biome, categoryId, entries, rng, register) {
-    var _a9, _b4;
-    const draws = (_b4 = (_a9 = biome.packDraws) == null ? void 0 : _a9[SLOT_LISTS[categoryId]]) != null ? _b4 : [];
+    var _a10, _b4;
+    const draws = (_b4 = (_a10 = biome.packDraws) == null ? void 0 : _a10[SLOT_LISTS[categoryId]]) != null ? _b4 : [];
     const asWord = (entry) => ({ kind: "word", entry, traditional: register ? this.chooseRegister(entry, rng) : false });
     if (draws.length === 0) return asWord(pickWeighted4(entries, rng));
     const choice = pickWeighted4([...entries.map(([entry, w]) => [{ entry }, w]), ...draws.map((d) => [{ draw: d.draw }, d.weight])], rng);
@@ -94990,7 +95029,7 @@ var NameRenderer = class {
   }
   /** Stage 2: fill one slot. `whole` forces whole names for pack sources (§5.3). */
   fill(categoryId, rng, whole = false) {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const mapped = this.slots[categoryId];
     if (categoryId === RIVER_CATEGORY && (!mapped || mapped.kind === "built-in")) {
       const native = this.slots["native-place-name"];
@@ -95000,7 +95039,7 @@ var NameRenderer = class {
       }
       return this.riverWordFill(rng);
     }
-    if (!mapped && ((_a9 = this.options.biome) == null ? void 0 : _a9.space)) {
+    if (!mapped && ((_a10 = this.options.biome) == null ? void 0 : _a10.space)) {
       const space = this.spaceFill(categoryId, rng);
       if (space) return space;
     }
@@ -95048,10 +95087,10 @@ var NameRenderer = class {
    * and a word fill elsewhere.
    */
   itemFill(source, slot, categoryId, rng, whole, entryFill) {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const all = source.items;
     if (all.length === 0) return this.placeholder(categoryId);
-    const ratio = (_a9 = slot.gender) != null ? _a9 : DEFAULT_GENDER[categoryId];
+    const ratio = (_a10 = slot.gender) != null ? _a10 : DEFAULT_GENDER[categoryId];
     const gender = ratio ? rng() * (ratio.male + ratio.female) < ratio.male ? "male" : "female" : void 0;
     let items = gender ? all.filter((i) => !i.gender || i.gender === gender) : all;
     if (items.length === 0) {
@@ -95087,13 +95126,13 @@ var NameRenderer = class {
   }
   /** The generic's word (§3.1): variant replaces the plain word in its regions; recipe overrides last. */
   genericWord(genericId, plural4, rng) {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     if (LOCAL_GENERICS.has(genericId)) return this.localGeneric(genericId, rng);
     const colonial = NAME_WORDS.colonialGenerics[genericId];
     if (colonial) {
       const word2 = pickUniform4(colonial, rng);
       const chosen = plural4 ? pluralise(word2) : word2;
-      return (_a9 = this.recipe.generics[chosen.toLowerCase()]) != null ? _a9 : chosen;
+      return (_a10 = this.recipe.generics[chosen.toLowerCase()]) != null ? _a10 : chosen;
     }
     const rewrite = PLACE_SHAPE_WORD_DATA.rewrites.find((r) => r.generic === genericId);
     let word;
@@ -95112,8 +95151,8 @@ var NameRenderer = class {
   localGeneric(genericId, rng) {
     const slot = this.slots[genericId];
     const wordsOf = (s) => {
-      var _a9;
-      return s.entries ? s.entries.map((entry) => ({ weight: 1, entry })) : ((_a9 = s.items) != null ? _a9 : []).filter((i) => i.entry);
+      var _a10;
+      return s.entries ? s.entries.map((entry) => ({ weight: 1, entry })) : ((_a10 = s.items) != null ? _a10 : []).filter((i) => i.entry);
     };
     const sources2 = (slot == null ? void 0 : slot.kind) === "sources" ? slot.sources.filter((s) => wordsOf(s).length > 0) : [];
     if (sources2.length === 0) return placeholderText(genericId);
@@ -95140,7 +95179,7 @@ var NameRenderer = class {
    * fused (stacked generics only fuse onto an already fused name).
    */
   join(fill, categoryId, genericId, rng) {
-    var _a9;
+    var _a10;
     let plural4 = false;
     let forceFuse = false;
     let neverFuse = false;
@@ -95171,7 +95210,7 @@ var NameRenderer = class {
     const spaced = { text: capitaliseSpaced(`${fillWord(fill)} ${generic}`), fused: false };
     if (LOCAL_GENERICS.has(genericId) && fill.kind !== "placeholder" && !generic.startsWith("[")) {
       const specific2 = fill.kind === "word" ? this.combiningForm(fill, rng) : fillWord(fill);
-      return { text: fusedCase((_a9 = smoothJoin(specific2, generic)) != null ? _a9 : `${specific2}${generic.toLowerCase()}`), fused: true };
+      return { text: fusedCase((_a10 = smoothJoin(specific2, generic)) != null ? _a10 : `${specific2}${generic.toLowerCase()}`), fused: true };
     }
     if (fill.kind === "word" && fill.entry.fuses === "town-only" && generic.toLowerCase() !== "town") return spaced;
     if (neverFuse && !forceFuse) return spaced;
@@ -95190,10 +95229,10 @@ var NameRenderer = class {
   }
   /** §4.4: a name or placeholder with a generic-first order stays generic first. */
   genericFirst(fill, genericId, linked, rng) {
-    var _a9;
+    var _a10;
     const generic = this.genericWord(genericId, false, rng);
     const variantPrefix = NAME_WORDS.prefixVariantForms[genericId];
-    const prefix = (_a9 = NAME_WORDS.prefixForms[genericId]) != null ? _a9 : variantPrefix && generic.toLowerCase() === variantPrefix.variant ? variantPrefix.prefix : void 0;
+    const prefix = (_a10 = NAME_WORDS.prefixForms[genericId]) != null ? _a10 : variantPrefix && generic.toLowerCase() === variantPrefix.variant ? variantPrefix.prefix : void 0;
     const name = fillWord(fill);
     if (prefix) return `${prefix} ${titleWord(name)}`;
     return capitaliseSpaced(`${generic} of ${name}`);
@@ -95215,10 +95254,10 @@ var NameRenderer = class {
     let { typeId, form } = shape.affix;
     if (ignored(form)) {
       const options = PLACE_SHAPE_DATA.affixes.map((a) => {
-        var _a9;
+        var _a10;
         return [
           { id: a.id, forms: a.forms.filter((f) => !ignored(f)) },
-          (_a9 = PLACE_SHAPE_REGION_DATA.affixBaseline[a.id]) != null ? _a9 : 0
+          (_a10 = PLACE_SHAPE_REGION_DATA.affixBaseline[a.id]) != null ? _a10 : 0
         ];
       }).filter(([a, w]) => a.forms.length > 0 && w > 0);
       if (options.length === 0) return void 0;
@@ -95335,12 +95374,12 @@ var NameRenderer = class {
   }
   /** Stage 3: one shape → one name. */
   render(shape, rng) {
-    var _a9;
+    var _a10;
     const rewrite = PLACE_SHAPE_WORD_DATA.rewrites.find((r) => r.generic === shape.genericId);
     const effective = rewrite ? {
       ...shape,
       categoryId: rewrite.category,
-      structure: (_a9 = rewrite.structure) != null ? _a9 : shape.structure === "folk-connective" || shape.structure === "associative-connective" ? "two-part-compound" : shape.structure
+      structure: (_a10 = rewrite.structure) != null ? _a10 : shape.structure === "folk-connective" || shape.structure === "associative-connective" ? "two-part-compound" : shape.structure
     } : shape;
     const { categoryId, genericId } = effective;
     let text;
@@ -95423,9 +95462,9 @@ function generatePlaceNames(options) {
   }
 }
 function* generatePlaceNamesSteps(options) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const { recipe } = options;
-  const settlement = (_a9 = options.settlement) != null ? _a9 : recipe.shape.settlement ? { size: recipe.shape.settlement } : void 0;
+  const settlement = (_a10 = options.settlement) != null ? _a10 : recipe.shape.settlement ? { size: recipe.shape.settlement } : void 0;
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   const organic = recipe.shape.part === "organic";
   const region = organic ? resolveRegionSetting(recipe.shape.region) : void 0;
@@ -95587,7 +95626,7 @@ function readTribalFields(v, problems, id) {
   return out;
 }
 function readRecipe(fm, catalogue = BUILT_IN_BIOMES) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const problems = [];
   const recipe = {};
   const setting = str(fm.setting);
@@ -95612,7 +95651,7 @@ function readRecipe(fm, catalogue = BUILT_IN_BIOMES) {
     } else if (biome && (biome === "unknown" || catalogue.find(biome))) shape.biome = biome;
     else if (biome) problems.push(`Unknown biome \u201C${biome}\u201D.`);
     const terrain = str(fm.shape.terrain);
-    if (terrain && (TERRAIN_CHOICES.some((t) => t.id === terrain) || ((_a9 = shape.biome) == null ? void 0 : _a9.startsWith("[[")) || ((_c4 = (_b4 = catalogue.find(shape.biome)) == null ? void 0 : _b4.customTerrains) == null ? void 0 : _c4.some((t) => t.id === terrain)))) shape.terrain = terrain;
+    if (terrain && (TERRAIN_CHOICES.some((t) => t.id === terrain) || ((_a10 = shape.biome) == null ? void 0 : _a10.startsWith("[[")) || ((_c4 = (_b4 = catalogue.find(shape.biome)) == null ? void 0 : _b4.customTerrains) == null ? void 0 : _c4.some((t) => t.id === terrain)))) shape.terrain = terrain;
     else if (terrain) problems.push(`Unknown terrain \u201C${terrain}\u201D.`);
     const aliens = bool(fm.shape.aliens);
     if (aliens !== void 0) shape.aliens = aliens;
@@ -95658,9 +95697,9 @@ function readRecipe(fm, catalogue = BUILT_IN_BIOMES) {
   return { recipe, problems };
 }
 function mergeRecipe(derived, template) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   return {
-    setting: (_a9 = derived.setting) != null ? _a9 : template.setting,
+    setting: (_a10 = derived.setting) != null ? _a10 : template.setting,
     template: derived.template,
     templateOf: derived.templateOf,
     shape: { ...template.shape, ...derived.shape },
@@ -95675,9 +95714,9 @@ function mergeRecipe(derived, template) {
   };
 }
 function withDefaults(r) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   return {
-    setting: (_a9 = r.setting) != null ? _a9 : RECIPE_DEFAULTS.setting,
+    setting: (_a10 = r.setting) != null ? _a10 : RECIPE_DEFAULTS.setting,
     template: (_b4 = r.template) != null ? _b4 : false,
     ...r.templateOf ? { templateOf: r.templateOf } : {},
     shape: { ...RECIPE_DEFAULTS.shape, ...r.shape },
@@ -95700,8 +95739,8 @@ function applyRecipeTemplate(derived, template, name) {
   return { recipe: mergeRecipe(derived, template) };
 }
 function recipeToFrontmatter(r) {
-  var _a9;
-  const out = { type: "recipe", setting: (_a9 = r.setting) != null ? _a9 : "" };
+  var _a10;
+  const out = { type: "recipe", setting: (_a10 = r.setting) != null ? _a10 : "" };
   if (r.template) out.template = true;
   if (r.templateOf) out["template-of"] = `[[${r.templateOf}]]`;
   if (r.shape && Object.keys(r.shape).length > 0) {
@@ -95771,8 +95810,8 @@ function colonialPlaceNamesRecipe(part, tradition, context2, biome, terrain, ali
 // src/biomeMenus.ts
 var same3 = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 var biomeFile = (b) => {
-  var _a9, _b4;
-  return (_b4 = (_a9 = b.custom) == null ? void 0 : _a9.path.replace(/^.*\//, "")) != null ? _b4 : "";
+  var _a10, _b4;
+  return (_b4 = (_a10 = b.custom) == null ? void 0 : _a10.path.replace(/^.*\//, "")) != null ? _b4 : "";
 };
 var YOUR_BIOMES = "Your biomes";
 function biomeClashes(biomes) {
@@ -95791,8 +95830,8 @@ function biomeMark(b, clashes2) {
   return { suffix: `${own ? "" : " (your version)"}${clash}`, tip: own ? `Your biome: ${file}` : `Your version: ${file}`, own };
 }
 var biomeLinkTitle = (b, fallback) => {
-  var _a9, _b4;
-  return ((_a9 = b == null ? void 0 : b.custom) == null ? void 0 : _a9.overrides) ? `Your version: ${biomeFile(b)}` : (_b4 = b == null ? void 0 : b.guide) != null ? _b4 : fallback;
+  var _a10, _b4;
+  return ((_a10 = b == null ? void 0 : b.custom) == null ? void 0 : _a10.overrides) ? `Your version: ${biomeFile(b)}` : (_b4 = b == null ? void 0 : b.guide) != null ? _b4 : fallback;
 };
 function biomeMenuItems(biomes, text, clashes2 = biomeClashes(biomes)) {
   let headed = false;
@@ -95822,8 +95861,8 @@ function startFromItems(custom) {
   return [
     ...[BRITAIN, ...BIOMES, ...SPACE_BIOMES].map((b) => ({ id: b.id, label: b.label })),
     ...custom.map((b) => {
-      var _a9;
-      return { id: b.custom.path, label: ((_a9 = b.custom) == null ? void 0 : _a9.overrides) ? `${b.label} (your version)` : b.label };
+      var _a10;
+      return { id: b.custom.path, label: ((_a10 = b.custom) == null ? void 0 : _a10.overrides) ? `${b.label} (your version)` : b.label };
     })
   ];
 }
@@ -95851,13 +95890,13 @@ var PERSPECTIVE_PHRASES = {
   imposed: "imposed on them by outsiders"
 };
 var perspectivePhrase = (id) => {
-  var _a9, _b4, _c4;
-  return (_c4 = (_b4 = (_a9 = PERSPECTIVE_PHRASES[id != null ? id : "any"]) != null ? _a9 : TRIBAL_DATA.perspectiveLabels[id]) != null ? _b4 : id) != null ? _c4 : "";
+  var _a10, _b4, _c4;
+  return (_c4 = (_b4 = (_a10 = PERSPECTIVE_PHRASES[id != null ? id : "any"]) != null ? _a10 : TRIBAL_DATA.perspectiveLabels[id]) != null ? _b4 : id) != null ? _c4 : "";
 };
 function tribalSentence(state, limits) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
   const out = [];
-  const extra = (_a9 = limits.extraTraditions) != null ? _a9 : [];
+  const extra = (_a10 = limits.extraTraditions) != null ? _a10 : [];
   const tradition = findTradition(state.tradition);
   out.push({
     field: "tradition",
@@ -95893,8 +95932,8 @@ function tribalSentence(state, limits) {
   out.push(" environment ");
   const terrains = biome ? availableTerrains(biome) : TERRAIN_CHOICES.filter((t) => t.id !== "any");
   const terrainText = (id) => {
-    var _a10, _b5, _c5;
-    return (_c5 = TERRAIN_PHRASES[id]) != null ? _c5 : `in ${(_b5 = (_a10 = [...terrains, ...TERRAIN_CHOICES].find((t) => t.id === id)) == null ? void 0 : _a10.label.toLowerCase()) != null ? _b5 : "any terrain"}`;
+    var _a11, _b5, _c5;
+    return (_c5 = TERRAIN_PHRASES[id]) != null ? _c5 : `in ${(_b5 = (_a11 = [...terrains, ...TERRAIN_CHOICES].find((t) => t.id === id)) == null ? void 0 : _a11.label.toLowerCase()) != null ? _b5 : "any terrain"}`;
   };
   out.push({
     field: "terrain",
@@ -95971,17 +96010,17 @@ function peoplePeriod(era) {
   return era === "AN" || era === "MD" || era === "EM" || era === "fantasy" ? "historic" : "modern";
 }
 function peopleTable(culture, period) {
-  var _a9;
-  return (_a9 = CULTURES[culture]) == null ? void 0 : _a9[period];
+  var _a10;
+  return (_a10 = CULTURES[culture]) == null ? void 0 : _a10[period];
 }
 function peopleCultureFor(culture, region, rng, period = "historic") {
-  var _a9, _b4;
+  var _a10, _b4;
   const rule = RESOLVE[culture];
   if (rule === void 0) return CULTURES[culture] ? culture : void 0;
   if (typeof rule === "string") return peopleCultureFor(rule, region, rng, period);
   if (rule.as) return peopleCultureFor(rule.as, region, rng, period);
   if (rule.even) {
-    const picked = region ? (_a9 = rule.regions) == null ? void 0 : _a9[region] : void 0;
+    const picked = region ? (_a10 = rule.regions) == null ? void 0 : _a10[region] : void 0;
     if (picked) return picked;
     return rule.even[Math.min(rule.even.length - 1, Math.floor(rng() * rule.even.length))];
   }
@@ -95990,12 +96029,12 @@ function peopleCultureFor(culture, region, rng, period = "historic") {
   return peopleCultureFor(next, region, rng, period);
 }
 function peopleSourceFor(culture, region, era, rng) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const period = peoplePeriod(era);
   const base = peopleCultureFor(culture, region, rng, period);
   if (!base) return void 0;
   let own = base;
-  if ((era === "NF" || era === "IS") && rng() < people_default.nearFuture.otherShare) own = (_a9 = otherCulture(own, rng)) != null ? _a9 : own;
+  if ((era === "NF" || era === "IS") && rng() < people_default.nearFuture.otherShare) own = (_a10 = otherCulture(own, rng)) != null ? _a10 : own;
   let table = (_c4 = peopleTable(own, period)) != null ? _c4 : peopleTable((_b4 = peopleCultureFor(own, void 0, rng, period)) != null ? _b4 : own, period);
   if (!table) return void 0;
   const extra = own === base ? extraFor(culture) : void 0;
@@ -96008,10 +96047,10 @@ function extraFor(culture) {
   return rule && typeof rule === "object" && rule.extra ? EXTRAS[rule.extra] : void 0;
 }
 var withExtra = (table, extra) => {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   return {
     ...table,
-    male: [...table.male, ...(_a9 = extra.male) != null ? _a9 : []],
+    male: [...table.male, ...(_a10 = extra.male) != null ? _a10 : []],
     female: [...table.female, ...(_b4 = extra.female) != null ? _b4 : []],
     surnames: table.surnames ? [...table.surnames, ...(_c4 = extra.surnames) != null ? _c4 : []] : table.surnames
   };
@@ -105858,13 +105897,13 @@ var OWN_TEMPLATE = {
   "norman-british/modern": "Victorian, England"
 };
 var templateNames = (template, list) => {
-  var _a9, _b4, _c4, _d3;
-  return (_d3 = (_c4 = (_b4 = (_a9 = TEMPLATES.find((t) => t.name === template)) == null ? void 0 : _a9.sections) == null ? void 0 : _b4.find((s) => s.name.toLowerCase() === list)) == null ? void 0 : _c4.items) != null ? _d3 : [];
+  var _a10, _b4, _c4, _d3;
+  return (_d3 = (_c4 = (_b4 = (_a10 = TEMPLATES.find((t) => t.name === template)) == null ? void 0 : _a10.sections) == null ? void 0 : _b4.find((s) => s.name.toLowerCase() === list)) == null ? void 0 : _c4.items) != null ? _d3 : [];
 };
 function trainingNames(culture, period, list) {
-  var _a9;
+  var _a10;
   const table = peopleTable(culture, period);
-  const entries = (_a9 = table == null ? void 0 : table[list]) != null ? _a9 : [];
+  const entries = (_a10 = table == null ? void 0 : table[list]) != null ? _a10 : [];
   const own = OWN_TEMPLATE[`${culture}/${period}`];
   const names = [...own ? templateNames(own, list) : [], ...entries.map((e) => e[0])];
   const seen = /* @__PURE__ */ new Set();
@@ -105872,13 +105911,13 @@ function trainingNames(culture, period, list) {
 }
 var MODELS = /* @__PURE__ */ new Map();
 function generatedModel(culture, period, list) {
-  var _a9;
+  var _a10;
   const key2 = `${culture}/${period}/${list}`;
   if (!MODELS.has(key2)) {
     const names = trainingNames(culture, period, list);
     MODELS.set(key2, names.length >= BREAKDOWN_MIN_NAMES ? MarkovModel.build(names) : null);
   }
-  return (_a9 = MODELS.get(key2)) != null ? _a9 : void 0;
+  return (_a10 = MODELS.get(key2)) != null ? _a10 : void 0;
 }
 function generatedName(culture, period, list, rng, avoid = /* @__PURE__ */ new Set()) {
   const model = generatedModel(culture, period, list);
@@ -105920,18 +105959,18 @@ function draw(list, era, rng, avoid, capFamous = false) {
 var CAPPED = /* @__PURE__ */ new Set(["turkic", "mongol", "arabic", "persian", "egyptian", "ethiopian", "bantu", "west-african", "steppe", "arabic-persian", "indian", "chinese", "japanese", "korean", "aztec", "maya", "andean", "polynesian", "american"]);
 var ROYAL = /king|queen|prince|emperor|empress|pharaoh|khan|sultan|shah|caliph|tsar|inca|sovereign|chief$/i;
 function officialTitle(culture, female, rng) {
-  var _a9, _b4;
-  const map = (_a9 = people_default.officialTitles.bynamesCulture[culture]) != null ? _a9 : "general";
+  var _a10, _b4;
+  const map = (_a10 = people_default.officialTitles.bynamesCulture[culture]) != null ? _a10 : "general";
   const ranks = ((_b4 = bynames_default.ranks[map]) != null ? _b4 : []).filter((r) => !r.s);
   const options = ranks.map((r) => {
-    var _a10, _b5, _c4;
-    return { word: (_b5 = r.w) != null ? _b5 : female ? (_a10 = r.f) != null ? _a10 : r.m : r.m, x: (_c4 = r.x) != null ? _c4 : 1 };
+    var _a11, _b5, _c4;
+    return { word: (_b5 = r.w) != null ? _b5 : female ? (_a11 = r.f) != null ? _a11 : r.m : r.m, x: (_c4 = r.x) != null ? _c4 : 1 };
   }).filter((r) => !!r.word && !ROYAL.test(r.word));
   if (options.length === 0) return void 0;
   return pickWeighted5(options.map((o) => o.word), options.map((o) => o.x), rng);
 }
-var _a3;
-var blockedNames = new Set(((_a3 = people_default.blocked) != null ? _a3 : []).map((n) => n.toLowerCase()));
+var _a4;
+var blockedNames = new Set(((_a4 = people_default.blocked) != null ? _a4 : []).map((n) => n.toLowerCase()));
 function isBlockedName(text) {
   const lower3 = ` ${text.toLowerCase().replace(/[^a-z' -]+/g, " ")} `;
   for (const b of blockedNames) if (lower3.includes(` ${b} `)) return true;
@@ -105954,11 +105993,11 @@ function surname(c, sex) {
 }
 var regnal = (c, sex) => draw(sex === "male" ? c.table.regnalMale : c.table.regnalFemale, c.req.era, c.req.rng, c.req.avoid, CAPPED.has(c.culture));
 function person(c, slot, known, plain = false) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const spec = SLOTS[slot];
   if (!spec) return void 0;
   const rng = c.req.rng;
-  const all = (_c4 = (_b4 = (_a9 = c.table.surnames ? spec.withSurnames : spec.withoutSurnames) != null ? _a9 : spec.forms) != null ? _b4 : spec.withSurnames) != null ? _c4 : spec.withoutSurnames;
+  const all = (_c4 = (_b4 = (_a10 = c.table.surnames ? spec.withSurnames : spec.withoutSurnames) != null ? _a10 : spec.forms) != null ? _b4 : spec.withSurnames) != null ? _c4 : spec.withoutSurnames;
   if (!all) return void 0;
   const untitled = plain ? all.filter((f) => !/\{(t|r)\}/.test(f[0])) : all;
   const forms = untitled.length > 0 ? untitled : all;
@@ -105967,7 +106006,7 @@ function person(c, slot, known, plain = false) {
   const sex = known != null ? known : rolled;
   const form = pickForm(forms, rng);
   return form.replace(/\{(g|gm|gf|s|t|r|rm|rf)\}/g, (_w, token17) => {
-    var _a10, _b5;
+    var _a11, _b5;
     switch (token17) {
       case "g":
         return given(c, sex);
@@ -105978,7 +106017,7 @@ function person(c, slot, known, plain = false) {
       case "s":
         return surname(c, sex);
       case "t":
-        return (_a10 = officialTitle(c.culture, sex === "female", rng)) != null ? _a10 : given(c, sex);
+        return (_a11 = officialTitle(c.culture, sex === "female", rng)) != null ? _a11 : given(c, sex);
       case "r": {
         let ruler = pickForm(c.table.rulerForms.male, rng);
         const name = regnal(c, "male");
@@ -105994,14 +106033,14 @@ function person(c, slot, known, plain = false) {
 }
 var NOT_THEIRS = new Set(SAINT_DATA.notOtherCultures);
 var holyPeople = (culture, table) => {
-  var _a9;
-  return SAINT_DATA.lists[culture] || SAINT_DATA.mixes[culture] ? [] : ((_a9 = table == null ? void 0 : table.holy) != null ? _a9 : []).filter((e) => !NOT_THEIRS.has(e[0]));
+  var _a10;
+  return SAINT_DATA.lists[culture] || SAINT_DATA.mixes[culture] ? [] : ((_a10 = table == null ? void 0 : table.holy) != null ? _a10 : []).filter((e) => !NOT_THEIRS.has(e[0]));
 };
 var HOLY_TITLES = group_names_default.lists.holyTitle.map((e) => e.w);
 var SAINT_STYLE = /^(?:Saint|Blessed|the Blessed|the Venerable|Bishop|Abbot|Abba|Father|Brother) \{n\}$/;
 function holy(c, plain = false) {
-  var _a9, _b4, _c4;
-  const saints = saintPool((_a9 = c.req.saintCulture) != null ? _a9 : c.req.culture, (_b4 = c.req.saintEra) != null ? _b4 : c.req.era);
+  var _a10, _b4, _c4;
+  const saints = saintPool((_a10 = c.req.saintCulture) != null ? _a10 : c.req.culture, (_b4 = c.req.saintEra) != null ? _b4 : c.req.era);
   const roll = c.req.rng();
   if (saints.length > 0) {
     const free = saints.filter(([n]) => !c.req.avoid.has(n) && !c.req.avoid.has(`Saint ${n}`));
@@ -106057,23 +106096,23 @@ var surnameResolver = (req) => {
 var OLD_NAMES = fill_default.oldNames;
 var featureWords;
 function featureWordSet() {
-  var _a9, _b4;
+  var _a10, _b4;
   if (featureWords) return featureWords;
   featureWords = /* @__PURE__ */ new Set();
   const add2 = (w) => {
     if (typeof w === "string") featureWords.add(w.trim());
   };
   for (const pool3 of Object.values(NORTH.vocab.pools)) {
-    for (const e of (_a9 = pool3.entries) != null ? _a9 : []) add2(e.w);
+    for (const e of (_a10 = pool3.entries) != null ? _a10 : []) add2(e.w);
     for (const list of Object.values((_b4 = pool3.cultureExtra) != null ? _b4 : {})) for (const e of list) add2(e.w);
   }
   for (const tag of [...Object.keys(NORTH.wilds.regionTags), ...Object.keys(NORTH.waters.regionTags)]) add2(tag.charAt(0).toUpperCase() + tag.slice(1));
   return featureWords;
 }
 var oldPersonResolver = (req) => {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const byCulture = OLD_NAMES.cultures[req.culture];
-  const weights = (_c4 = (_b4 = (_a9 = req.culture === "celtic" && req.region ? OLD_NAMES.regions[req.region] : void 0) != null ? _a9 : byCulture) != null ? _b4 : req.region ? OLD_NAMES.regions[req.region] : void 0) != null ? _c4 : OLD_NAMES.default;
+  const weights = (_c4 = (_b4 = (_a10 = req.culture === "celtic" && req.region ? OLD_NAMES.regions[req.region] : void 0) != null ? _a10 : byCulture) != null ? _b4 : req.region ? OLD_NAMES.regions[req.region] : void 0) != null ? _c4 : OLD_NAMES.default;
   const culture = pickWeighted5(weights.map((w) => w[0]), weights.map((w) => w[1]), req.rng);
   const c = context({ ...req, culture, era: "MD", period: "historic", region: void 0 });
   if (!c) return void 0;
@@ -106100,14 +106139,14 @@ function fillPeopleBatch(batch, mode, where2) {
   return {
     ...batch,
     names: batch.names.map((n) => {
-      var _a9, _b4;
-      return { ...n, text: fillSlots(n.text, { culture: (_a9 = where2.culture) != null ? _a9 : "general", era: (_b4 = where2.era) != null ? _b4 : "MD", region: where2.region, biome: where2.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where2.personAsFounder, onlyLabels: where2.onlyLabels, settlementPlaces: where2.settlementPlaces, saintCulture: where2.saintCulture, saintEra: where2.saintEra }) };
+      var _a10, _b4;
+      return { ...n, text: fillSlots(n.text, { culture: (_a10 = where2.culture) != null ? _a10 : "general", era: (_b4 = where2.era) != null ? _b4 : "MD", region: where2.region, biome: where2.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where2.personAsFounder, onlyLabels: where2.onlyLabels, settlementPlaces: where2.settlementPlaces, saintCulture: where2.saintCulture, saintEra: where2.saintEra }) };
     })
   };
 }
 function fillText(text, mode, where2, rng, series) {
-  var _a9, _b4;
-  return fillSlots(text, { culture: (_a9 = where2.culture) != null ? _a9 : "general", era: (_b4 = where2.era) != null ? _b4 : "MD", region: where2.region, mode, rng, series });
+  var _a10, _b4;
+  return fillSlots(text, { culture: (_a10 = where2.culture) != null ? _a10 : "general", era: (_b4 = where2.era) != null ? _b4 : "MD", region: where2.region, mode, rng, series });
 }
 
 // src/deities/hook.ts
@@ -107727,8 +107766,8 @@ var WORLD_PLACE_NAMES = {
   maxDepth: 4
 };
 function findCulture(id) {
-  var _a9;
-  return (_a9 = WORLD_CULTURES.find((c) => c.id === id)) != null ? _a9 : WORLD_CULTURES[0];
+  var _a10;
+  return (_a10 = WORLD_CULTURES.find((c) => c.id === id)) != null ? _a10 : WORLD_CULTURES[0];
 }
 function cultureUsesBiomes(cultureId) {
   return WORLD_DATA.biomeSwaps.some((s) => s.culture === cultureId);
@@ -107743,8 +107782,8 @@ function biomeListEntry(word) {
   return `${biomeTitleCase(lowered)}|${biomeTitleCase(pluralOf(lowered))}`;
 }
 function findEra(culture, eraId) {
-  var _a9;
-  return (_a9 = culture.eras.find((e) => e.id === eraId)) != null ? _a9 : culture.eras[0];
+  var _a10;
+  return (_a10 = culture.eras.find((e) => e.id === eraId)) != null ? _a10 : culture.eras[0];
 }
 var pickUniform5 = (items, rng) => items[Math.floor(rng() * items.length)];
 function pickWeighted6(entries, rng) {
@@ -107808,11 +107847,11 @@ var WorldRenderer = class {
     this.notices = /* @__PURE__ */ new Set();
     /** Land brief §7.3: the swaps for this batch, built once. */
     this.swaps = /* @__PURE__ */ new Map();
-    var _a9, _b4, _c4, _d3, _e3;
+    var _a10, _b4, _c4, _d3, _e3;
     this.culture = findCulture(options.culture);
     this.era = findEra(this.culture, options.era);
     this.interstellar = this.era.id === INTERSTELLAR_ERA;
-    this.allLists = { ...this.culture.lists, ...(_a9 = this.era.lists) != null ? _a9 : {} };
+    this.allLists = { ...this.culture.lists, ...(_a10 = this.era.lists) != null ? _a10 : {} };
     this.lists = { ...this.allLists };
     this.templates = this.era.templates;
     const settlement = options.settlement;
@@ -107848,12 +107887,12 @@ var WorldRenderer = class {
   }
   /** Whether a finished name uses saint wording its culture and era may not (brief §16). */
   breaksRules(text) {
-    return breaksStones(text, this.culture.id) || this.culture.id !== MISSION_NAMES && SAINT_WORDING.test(text) && (!this.saints || saintFault(text, this.culture.id, this.saintEra) !== void 0);
+    return breaksSacred(text, this.culture.id, this.saintEra) || breaksStones(text, this.culture.id) || this.culture.id !== MISSION_NAMES && SAINT_WORDING.test(text) && (!this.saints || saintFault(text, this.culture.id, this.saintEra) !== void 0);
   }
   /** Stellar brief §12.3: a scale for one name (drawn before its template), and that scale's biome. */
   drawSpace(rng) {
-    var _a9, _b4, _c4;
-    const chosen = ((_a9 = this.options.biome) == null ? void 0 : _a9.space) ? this.options.biome : void 0;
+    var _a10, _b4, _c4;
+    const chosen = ((_a10 = this.options.biome) == null ? void 0 : _a10.space) ? this.options.biome : void 0;
     const scale = (_b4 = chosen == null ? void 0 : chosen.scale) != null ? _b4 : drawScale(void 0, rng);
     const biome = chosen != null ? chosen : spaceBiomeFor(scale);
     const wanted = this.options.terrain;
@@ -107862,7 +107901,7 @@ var WorldRenderer = class {
   }
   /** Stellar brief §12.5: one space slot, resolved from the name's scale and biome. */
   spaceSlot(token17, rng) {
-    var _a9;
+    var _a10;
     const key2 = `@${token17.key}`;
     const state = this.space;
     if (!this.interstellar || !state) {
@@ -107875,7 +107914,7 @@ var WorldRenderer = class {
     let fusable = true;
     switch (token17.key) {
       case "land": {
-        const terrain = (_a9 = state.terrain) != null ? _a9 : pickWeighted6(
+        const terrain = (_a10 = state.terrain) != null ? _a10 : pickWeighted6(
           Object.entries(terrainWeights(biome, "any")).filter(([t, w]) => w > 0 && shortWords(biome, "land", t).length > 0),
           rng
         );
@@ -107889,8 +107928,8 @@ var WorldRenderer = class {
           scale
         );
         word = pickWeighted6(entries.map((e) => {
-          var _a10;
-          return [e.w, (_a10 = e.x) != null ? _a10 : 1];
+          var _a11;
+          return [e.w, (_a11 = e.x) != null ? _a11 : 1];
         }), rng);
         break;
       }
@@ -107926,11 +107965,11 @@ var WorldRenderer = class {
     return { text, etym: `[${this.label(key2)}: ${shown}]${token17.form === "pos" ? possessiveTail(word) : ""}`, fusable: fusable && !/\s/.test(text) && token17.form !== "pos" };
   }
   buildSwaps() {
-    var _a9, _b4;
+    var _a10, _b4;
     const terrain = this.options.terrain && this.options.terrain !== "any" ? this.options.terrain : void 0;
     const chosen = this.options.biome;
     if (!chosen && !terrain) return;
-    const biome = (_b4 = chosen != null ? chosen : ((_a9 = this.options.catalogue) != null ? _a9 : BUILT_IN_BIOMES).find(this.culture.homelandBiome)) != null ? _b4 : BRITAIN;
+    const biome = (_b4 = chosen != null ? chosen : ((_a10 = this.options.catalogue) != null ? _a10 : BUILT_IN_BIOMES).find(this.culture.homelandBiome)) != null ? _b4 : BRITAIN;
     for (const swap of WORLD_DATA.biomeSwaps) {
       if (swap.culture !== this.culture.id || swap.era && swap.era !== this.era.id) continue;
       if (!chosen && !LAND_LISTS.has(swap.list)) continue;
@@ -107944,7 +107983,7 @@ var WorldRenderer = class {
   }
   /** One entry from a swapped list: a kept entry, or a word from the biome. */
   swapEntry(key2, rng) {
-    var _a9;
+    var _a10;
     const s = this.swaps.get(key2);
     if (!s) return void 0;
     const pick5 = pickWeighted6([...s.kept.map((e) => [e, 1]), [null, s.slotWeight]], rng);
@@ -107953,7 +107992,7 @@ var WorldRenderer = class {
     const source = sources2.length === 1 ? sources2[0][0] : pickWeighted6(sources2, rng);
     if (source === "shortLand" || source === "shortWater") {
       const kind = source === "shortLand" ? "land" : "water";
-      const fixed = (_a9 = s.swap.replacedBy.terrain) != null ? _a9 : this.options.terrain && this.options.terrain !== "any" ? this.options.terrain : void 0;
+      const fixed = (_a10 = s.swap.replacedBy.terrain) != null ? _a10 : this.options.terrain && this.options.terrain !== "any" ? this.options.terrain : void 0;
       const terrain = fixed != null ? fixed : pickWeighted6(
         Object.entries(terrainWeights(s.biome, "any")).filter(([t, w]) => w > 0 && shortWords(s.biome, kind, t).length > 0),
         rng
@@ -107970,17 +108009,17 @@ var WorldRenderer = class {
   }
   /** One name: a template by weight, rendered. */
   name(rng) {
-    var _a9;
+    var _a10;
     this.space = this.interstellar ? this.drawSpace(rng) : void 0;
-    const scale = (_a9 = this.space) == null ? void 0 : _a9.scale;
+    const scale = (_a10 = this.space) == null ? void 0 : _a10.scale;
     const template = pickWeighted6(this.templates, rng);
     const piece = this.render(template, rng, 0);
     const text = piece.text.charAt(0).toUpperCase() + piece.text.slice(1);
     return { text, etymology: piece.etym, template, ...scale ? { scale } : {} };
   }
   label(key2) {
-    var _a9, _b4, _c4;
-    return ((_c4 = (_b4 = (_a9 = this.markov[key2]) == null ? void 0 : _a9.label) != null ? _b4 : WORLD_DATA.labels[key2]) != null ? _c4 : key2).toLowerCase();
+    var _a10, _b4, _c4;
+    return ((_c4 = (_b4 = (_a10 = this.markov[key2]) == null ? void 0 : _a10.label) != null ? _b4 : WORLD_DATA.labels[key2]) != null ? _c4 : key2).toLowerCase();
   }
   /** A new proper name from a Markov corpus, never one of the corpus's own names. */
   markovName(key2, rng) {
@@ -108001,14 +108040,14 @@ var WorldRenderer = class {
     return this.drawMarkov(source, rng, []);
   }
   drawMarkov(source, rng, avoid) {
-    var _a9, _b4;
+    var _a10, _b4;
     const real = new Set(source.corpus.map((n) => n.toLowerCase()));
     const model = modelFor(source);
     for (let i = 0; i < WORLD_PLACE_NAMES.markovDraws; i++) {
       const seed = Math.floor(rng() * 4294967296) >>> 0;
       const raw = model.generateDetailed({
         count: 1,
-        faithfulness: (_a9 = this.options.faithfulness) != null ? _a9 : 2,
+        faithfulness: (_a10 = this.options.faithfulness) != null ? _a10 : 2,
         strictness: (_b4 = this.options.strictness) != null ? _b4 : 3,
         seed
       }).names[0];
@@ -108023,7 +108062,7 @@ var WorldRenderer = class {
   }
   /** A list word, expanding any template held in the entry. */
   slot(token17, rng, depth) {
-    var _a9, _b4;
+    var _a10, _b4;
     if (token17.space) return this.spaceSlot(token17, rng);
     if (token17.markov) {
       const name = this.markovName(token17.key, rng);
@@ -108036,7 +108075,7 @@ var WorldRenderer = class {
       this.notices.add(`No word list "${token17.key}" for ${this.culture.label}.`);
       return { text: `[${token17.key}]`, etym: `[${token17.key}]`, fusable: false };
     }
-    const entry = parseEntry((_a9 = saint != null ? saint : this.swapEntry(token17.key, rng)) != null ? _a9 : pickUniform5(list, rng));
+    const entry = parseEntry((_a10 = saint != null ? saint : this.swapEntry(token17.key, rng)) != null ? _a10 : pickUniform5(list, rng));
     if (entry.word.includes("{") && depth < WORLD_PLACE_NAMES.maxDepth) {
       const inner = this.render(entry.word, rng, depth + 1);
       const single = /^\{[^}]+\}$/.test(entry.word);
@@ -108184,13 +108223,13 @@ for (const [list, entries] of Object.entries(GROUP_DATA.lists)) {
   }
 }
 function wordTones(list, word) {
-  var _a9, _b4, _c4;
-  return (_c4 = (_b4 = (_a9 = WORD_TONES.get(list)) == null ? void 0 : _a9.get(word)) != null ? _b4 : GROUP_DATA.listTones[list]) != null ? _c4 : [];
+  var _a10, _b4, _c4;
+  return (_c4 = (_b4 = (_a10 = WORD_TONES.get(list)) == null ? void 0 : _a10.get(word)) != null ? _b4 : GROUP_DATA.listTones[list]) != null ? _c4 : [];
 }
 var SHAPE_TONES = /* @__PURE__ */ new Map();
 function shapeTones(shape) {
-  var _a9;
-  const key2 = `${shape.p}|${((_a9 = shape.t) != null ? _a9 : []).join(",")}`;
+  var _a10;
+  const key2 = `${shape.p}|${((_a10 = shape.t) != null ? _a10 : []).join(",")}`;
   const cached = SHAPE_TONES.get(key2);
   if (cached) return cached;
   const result = computeShapeTones(shape);
@@ -108198,8 +108237,8 @@ function shapeTones(shape) {
   return result;
 }
 function computeShapeTones(shape) {
-  var _a9, _b4;
-  const out = new Set((_a9 = shape.t) != null ? _a9 : []);
+  var _a10, _b4;
+  const out = new Set((_a10 = shape.t) != null ? _a10 : []);
   for (const m of shape.p.matchAll(/\{([^}]+)\}/g)) {
     for (const name of m[1].split(":")[0].split("/")) for (const t of (_b4 = GROUP_DATA.listTones[name]) != null ? _b4 : []) out.add(t);
   }
@@ -108314,15 +108353,15 @@ var pickWeighted7 = (items, rng) => {
 };
 var pickOne = (items, rng) => items[Math.floor(rng() * items.length)];
 function listTag(name) {
-  var _a9, _b4;
-  const entries = (_a9 = GROUP_DATA.lists[name]) != null ? _a9 : [];
+  var _a10, _b4;
+  const entries = (_a10 = GROUP_DATA.lists[name]) != null ? _a10 : [];
   const first = (_b4 = entries[0]) == null ? void 0 : _b4.s;
   if (!first || entries.some((e) => !e.s || e.s.join() !== first.join())) return void 0;
   return first;
 }
 function pool(ctx, name, type, filter) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s;
-  const key2 = `${name}|${type.key}|${(_a9 = filter == null ? void 0 : filter.join(",")) != null ? _a9 : ""}|${ctx.tone}|${ctx.scale}`;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s;
+  const key2 = `${name}|${type.key}|${(_a10 = filter == null ? void 0 : filter.join(",")) != null ? _a10 : ""}|${ctx.tone}|${ctx.scale}`;
   const cached = ctx.pools.get(key2);
   if (cached) return cached;
   const S = ctx.setting;
@@ -108331,8 +108370,8 @@ function pool(ctx, name, type, filter) {
   const sources2 = S === "SF" && (name === "coastWord" || name === "seaWord") ? [name, "spaceLand"] : [name];
   const toneList = /* @__PURE__ */ new Map();
   const add2 = (word, w) => {
-    var _a10;
-    return weights.set(word, ((_a10 = weights.get(word)) != null ? _a10 : 0) + w);
+    var _a11;
+    return weights.set(word, ((_a11 = weights.get(word)) != null ? _a11 : 0) + w);
   };
   for (const scaled of ctx.scale === "any" ? [false] : [true, false]) {
     for (const src of sources2) {
@@ -108428,7 +108467,7 @@ function townPool(key2, catalogue = BUILT_IN_BIOMES) {
 }
 var isGeneral = (t) => !t || t.key === "general";
 function renderPattern(ctx, pattern, type, shape, hooks2) {
-  var _a9, _b4;
+  var _a10, _b4;
   let out = "";
   const re = /\{([^}]+)\}/g;
   let last = 0;
@@ -108441,7 +108480,7 @@ function renderPattern(ctx, pattern, type, shape, hooks2) {
     out += pattern.slice(last, m.index);
     last = re.lastIndex;
     const [rawName, mod] = m[1].split(":");
-    const fixed = (_a9 = hooks2 == null ? void 0 : hooks2.byIndex) == null ? void 0 : _a9.get(index);
+    const fixed = (_a10 = hooks2 == null ? void 0 : hooks2.byIndex) == null ? void 0 : _a10.get(index);
     const alternatives = rawName.split("/");
     let name;
     let piece;
@@ -108465,19 +108504,19 @@ function renderPattern(ctx, pattern, type, shape, hooks2) {
   return out;
 }
 function token(ctx, name, type, shape) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
   const rng = ctx.rng;
   const S = ctx.setting;
   const placeholders = ctx.mode === "placeholders";
   const word = (list) => {
-    var _a10;
-    const w = pick3(ctx, list, type, (_a10 = shape == null ? void 0 : shape.filter) == null ? void 0 : _a10[list]);
+    var _a11;
+    const w = pick3(ctx, list, type, (_a11 = shape == null ? void 0 : shape.filter) == null ? void 0 : _a11[list]);
     return w === void 0 ? void 0 : { text: w, plural: PLURAL_LISTS.has(list) };
   };
   switch (name) {
     case "person":
       if (placeholders) return { text: `[${type.person}]`, plural: false };
-      return { text: (_a9 = inventedPerson(ctx, type)) != null ? _a9 : "", plural: false };
+      return { text: (_a10 = inventedPerson(ctx, type)) != null ? _a10 : "", plural: false };
     case "holy": {
       if ((_b4 = ctx.context) == null ? void 0 : _b4.holy) {
         const other = () => holyText(ctx, type, placeholders);
@@ -108579,8 +108618,8 @@ function spacePrefixed(ctx, type, word) {
 }
 function drawGroupStar(ctx, type) {
   const proper = () => {
-    var _a9;
-    return (_a9 = pick3(ctx, "star", type)) != null ? _a9 : "Vega";
+    var _a10;
+    return (_a10 = pick3(ctx, "star", type)) != null ? _a10 : "Vega";
   };
   const person3 = () => {
     if (ctx.mode === "placeholders") return `[${type.person}]`;
@@ -108593,22 +108632,22 @@ function holyText(ctx, type, placeholders) {
   return ownHoly(ctx, type);
 }
 function ownHoly(ctx, type) {
-  var _a9;
-  return (_a9 = groupSaint(ctx.setting, ctx.rng, ctx.saintCulture, ctx.saintEra)) != null ? _a9 : `the ${pick3(ctx, "holyTitle", type)}`;
+  var _a10;
+  return (_a10 = groupSaint(ctx.setting, ctx.rng, ctx.saintCulture, ctx.saintEra)) != null ? _a10 : `the ${pick3(ctx, "holyTitle", type)}`;
 }
 function inventedPerson(ctx, type) {
-  var _a9, _b4;
-  const surnames = GROUP_DATA.people.surnameTraditions.includes((_b4 = (_a9 = ctx.people) == null ? void 0 : _a9.key) != null ? _b4 : "general");
+  var _a10, _b4;
+  const surnames = GROUP_DATA.people.surnameTraditions.includes((_b4 = (_a10 = ctx.people) == null ? void 0 : _a10.key) != null ? _b4 : "general");
   const shapes = surnames ? GROUP_DATA.people.person : GROUP_DATA.people.personOther;
   const pattern = pickWeighted7(shapes.map((s) => [s.p, s.w]), ctx.rng);
   return renderPattern(ctx, pattern, type);
 }
 function inventedTown(ctx, type) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const rng = ctx.rng;
   if (ctx.setting === "SF") {
     const pattern = pickWeighted7(GROUP_DATA.people.sfTown.map((s) => [s.p, s.w]), rng);
-    return (_a9 = renderPattern(ctx, pattern, type)) != null ? _a9 : "Vega";
+    return (_a10 = renderPattern(ctx, pattern, type)) != null ? _a10 : "Vega";
   }
   const key2 = (_c4 = (_b4 = ctx.people) == null ? void 0 : _b4.key) != null ? _c4 : "general";
   let source;
@@ -108656,9 +108695,9 @@ function groupTown(setting, source, rng, catalogue, alone = false) {
   return inventedTown(ctx, type);
 }
 function groupCommRegion(setting, rng) {
-  var _a9;
+  var _a10;
   const { ctx, type } = sharedCtx(setting, rng);
-  return (_a9 = token(ctx, "commRegion", type)) == null ? void 0 : _a9.text;
+  return (_a10 = token(ctx, "commRegion", type)) == null ? void 0 : _a10.text;
 }
 function groupListWords(name, setting, scale = "any") {
   const { ctx, type } = sharedCtx(setting, Math.random, scale);
@@ -108667,8 +108706,8 @@ function groupListWords(name, setting, scale = "any") {
 function groupStar(setting, scale, rng, opts) {
   const { ctx, type } = sharedCtx(setting, rng, scale);
   const proper = () => {
-    var _a9;
-    return (_a9 = pickWeighted7(pool(ctx, "star", type), rng)) != null ? _a9 : "Vega";
+    var _a10;
+    return (_a10 = pickWeighted7(pool(ctx, "star", type), rng)) != null ? _a10 : "Vega";
   };
   return drawStarOfKind(drawStarKind(scale, rng), rng, proper, opts);
 }
@@ -108716,10 +108755,10 @@ function initialsToken(ctx, type) {
   return void 0;
 }
 function shapeWeight(ctx, shape) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
+  var _a10, _b4, _c4, _d3, _e3, _f;
   if (shape.s && !shape.s.includes(ctx.setting)) return 0;
   if (shape.deity && !deityShapeAllowed(ctx, shape)) return 0;
-  if (ctx.mode === "invented" && /\{(surname|house)\}/.test(shape.p) && !GROUP_DATA.people.surnameTraditions.includes((_b4 = (_a9 = ctx.people) == null ? void 0 : _a9.key) != null ? _b4 : "general")) {
+  if (ctx.mode === "invented" && /\{(surname|house)\}/.test(shape.p) && !GROUP_DATA.people.surnameTraditions.includes((_b4 = (_a10 = ctx.people) == null ? void 0 : _a10.key) != null ? _b4 : "general")) {
     return 0;
   }
   const trad = ctx.vocab ? (_d3 = (_c4 = GROUP_DATA.traditions.shapeMultipliers[ctx.vocab.key]) == null ? void 0 : _c4[shape.p]) != null ? _d3 : 1 : 1;
@@ -108728,11 +108767,11 @@ function shapeWeight(ctx, shape) {
   return shape.w * ((_f = (_e3 = shape.sx) == null ? void 0 : _e3[ctx.setting]) != null ? _f : 1) * trad * tone * commodity;
 }
 function deityShapeAllowed(ctx, shape) {
-  var _a9, _b4;
+  var _a10, _b4, _c4;
   const hooks2 = deityHooks();
   if (!hooks2) return false;
-  const tradition = (_b4 = (_a9 = ctx.people) == null ? void 0 : _a9.key) != null ? _b4 : "general";
-  if (hooks2.sensitiveTraditions.includes(tradition)) return false;
+  const tradition = (_b4 = (_a10 = ctx.people) == null ? void 0 : _a10.key) != null ? _b4 : "general";
+  if (hooks2.sensitiveTraditions.includes((_c4 = sensitiveParent(tradition)) != null ? _c4 : tradition)) return false;
   if (ctx.context && !ctx.context.deity) return false;
   const fantastic = ctx.setting === "FH" || ctx.setting === "MF";
   if (shape.p.startsWith("{holyMembers}") && hooks2.christianTraditions.includes(tradition) && !fantastic) return false;
@@ -108741,14 +108780,14 @@ function deityShapeAllowed(ctx, shape) {
 function deepTokens(pattern) {
   return [...pattern.matchAll(/\{([^}]+)\}/g)].flatMap(
     (m) => m[1].split(":")[0].split("/").flatMap((name) => {
-      var _a9;
-      return [name, ...((_a9 = GROUP_DATA.patterns[name]) != null ? _a9 : []).flatMap((p) => deepTokens(p.p))];
+      var _a10;
+      return [name, ...((_a10 = GROUP_DATA.patterns[name]) != null ? _a10 : []).flatMap((p) => deepTokens(p.p))];
     })
   );
 }
 function commodityFactor(ctx, shape) {
-  var _a9;
-  const cache = (_a9 = ctx.commodityFactors) != null ? _a9 : ctx.commodityFactors = /* @__PURE__ */ new Map();
+  var _a10;
+  const cache = (_a10 = ctx.commodityFactors) != null ? _a10 : ctx.commodityFactors = /* @__PURE__ */ new Map();
   const found = cache.get(shape.p);
   if (found !== void 0) return found;
   const lists = new Set(deepTokens(shape.p).filter((t) => GOODS_LISTS.includes(t)));
@@ -108768,19 +108807,19 @@ function byForm(ctx, shapes) {
   return matching.length > 0 ? matching : live5;
 }
 function plainShapes(ctx, type) {
-  var _a9, _b4;
-  const extra = ctx.vocab ? (_b4 = (_a9 = GROUP_DATA.traditions.extraShapes[ctx.vocab.key]) == null ? void 0 : _a9[type.key]) != null ? _b4 : [] : [];
+  var _a10, _b4;
+  const extra = ctx.vocab ? (_b4 = (_a10 = GROUP_DATA.traditions.extraShapes[ctx.vocab.key]) == null ? void 0 : _a10[type.key]) != null ? _b4 : [] : [];
   return [...type.shapes, ...extra];
 }
 function frontShapes(type) {
-  var _a9, _b4, _c4;
-  const front = GROUP_DATA.fronts[(_a9 = type.front) != null ? _a9 : ""];
+  var _a10, _b4, _c4;
+  const front = GROUP_DATA.fronts[(_a10 = type.front) != null ? _a10 : ""];
   if (!front) return [];
   return [...front.shapes, ...(_c4 = (_b4 = front.typeShapes) == null ? void 0 : _b4[type.key]) != null ? _c4 : []];
 }
 function companySource(ctx, type) {
-  var _a9, _b4;
-  const share2 = pickWeighted7(((_a9 = type.borrow) != null ? _a9 : []).map((b) => [b, b.share]), ctx.rng);
+  var _a10, _b4;
+  const share2 = pickWeighted7(((_a10 = type.borrow) != null ? _a10 : []).map((b) => [b, b.share]), ctx.rng);
   if (!share2 || share2.own) return { shapes: type.shapes, listType: type };
   const family = (key2) => GROUP_FAMILIES.flatMap((f) => f.types).find((t) => t.key === key2);
   const source = family(share2.types[0]);
@@ -108789,8 +108828,8 @@ function companySource(ctx, type) {
   return { shapes, listType: source };
 }
 function drawName(ctx, type, front) {
-  var _a9;
-  return (_a9 = drawDetailed(ctx, type, front)) == null ? void 0 : _a9.name;
+  var _a10;
+  return (_a10 = drawDetailed(ctx, type, front)) == null ? void 0 : _a10.name;
 }
 function drawDetailed(ctx, type, front) {
   let shapes;
@@ -108905,7 +108944,7 @@ function* counterValues(ctx, name, first) {
   }
 }
 function generateSeries(ctx, type, frontChoice, count, toneChoice) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const placeholders = ctx.mode === "placeholders";
   const varies = (d) => !(placeholders && PLACEHOLDER_TOKENS.has(d.name));
   const hideFirst = frontChoice === "hide" && canFront(type);
@@ -108917,7 +108956,7 @@ function generateSeries(ctx, type, frontChoice, count, toneChoice) {
     first = d;
   }
   if (!first) return { names: [], seriesTone: toneChoice };
-  const seriesTone = toneChoice !== "any" ? toneChoice : (_a9 = shapeTones(first.shape)[0]) != null ? _a9 : "any";
+  const seriesTone = toneChoice !== "any" ? toneChoice : (_a10 = shapeTones(first.shape)[0]) != null ? _a10 : "any";
   ctx.tone = seriesTone;
   const names = [];
   const seen = /* @__PURE__ */ new Set();
@@ -108999,9 +109038,9 @@ function generateGroupNames(options) {
   return mendBatch(generateGroupNamesUnmended(options));
 }
 function generateGroupNamesUnmended(options) {
-  var _a9;
+  var _a10;
   const batch = generateGroupNamesInner(options);
-  const culture = (_a9 = options.culture) != null ? _a9 : options.tradition && GROUP_OWN_TRADITIONS.includes(options.tradition) ? options.tradition : void 0;
+  const culture = (_a10 = options.culture) != null ? _a10 : options.tradition && GROUP_OWN_TRADITIONS.includes(options.tradition) ? options.tradition : void 0;
   if (!culture || culture === "general" || !contentKey(culture)) return batch;
   const asKey = culture === "norman-british" || culture === "anglo-saxon" ? "english" : culture;
   const seen = new Set(batch.names.map((n) => n.text.toLowerCase()));
@@ -109016,26 +109055,26 @@ function generateGroupNamesUnmended(options) {
   };
 }
 function generateGroupNamesInner(options) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const batch = generateGroupNamesCore(options);
   if (options.signature === false || fillModeOf(options.people) || options.series || options.context || options.type) return batch;
-  const culture = (_a9 = options.culture) != null ? _a9 : options.tradition && GROUP_OWN_TRADITIONS.includes(options.tradition) ? options.tradition : void 0;
+  const culture = (_a10 = options.culture) != null ? _a10 : options.tradition && GROUP_OWN_TRADITIONS.includes(options.tradition) ? options.tradition : void 0;
   const family = findFamily(options.family);
   if (!culture || !family || !contentKey(culture)) return batch;
   const guards = (_b4 = options.safeguards) != null ? _b4 : { block: GROUP_DATA.safeguards.block, flag: GROUP_DATA.safeguards.flag, flagListBlocks: GROUP_DATA.safeguards.flagListBlocks };
   const block = new Set([...guards.block, ...guards.flagListBlocks ? guards.flag : []].map(norm2));
   const ok = (text) => {
-    var _a10;
-    return !breaksSaintsOrStones(text, culture, (_a10 = options.genre) != null ? _a10 : "fantasy") && !block.has(norm2(text)) && !breaksGroupColourRule(text) && (options.people !== "invented" || noBracket(text));
+    var _a11;
+    return !breaksSaintsOrStones(text, culture, (_a11 = options.genre) != null ? _a11 : "fantasy") && !block.has(norm2(text)) && !breaksGroupColourRule(text) && (options.people !== "invented" || noBracket(text));
   };
   const genre = (_c4 = options.genre) != null ? _c4 : "fantasy";
   const ctx = { eras: GENRE_ERAS[genre], fantastic: family.section === "supernaturalCourts" || !!options.fantastic && genre !== "scifi" };
   return { ...batch, names: applySignature(batch.names, family.section, culture, batch.seed, { allowed: ok, ctx }) };
 }
 function generateGroupNamesCore(options) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l;
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateGroupNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true, saintCulture: (_a9 = options.culture) != null ? _a9 : options.tradition });
+  if (fillMode) return fillPeopleBatch(generateGroupNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true, saintCulture: (_a10 = options.culture) != null ? _a10 : options.tradition });
   const family = findFamily(options.family);
   if (!family) throw new Error(`Unknown family \u201C${options.family}\u201D.`);
   if (options.series && !options.type) throw new Error("Series needs a type.");
@@ -109080,8 +109119,8 @@ function generateGroupNamesCore(options) {
   }
   const front = (_k = options.front) != null ? _k : "say";
   const typeWeight = (t) => {
-    var _a10, _b5;
-    return t.weight * (vocab ? (_b5 = (_a10 = GROUP_DATA.traditions.typeMultipliers[vocab.key]) == null ? void 0 : _a10[t.key]) != null ? _b5 : 1 : 1);
+    var _a11, _b5;
+    return t.weight * (vocab ? (_b5 = (_a11 = GROUP_DATA.traditions.typeMultipliers[vocab.key]) == null ? void 0 : _a11[t.key]) != null ? _b5 : 1 : 1);
   };
   let candidates = available.filter((t) => front !== "hide" || canFront(t));
   if (candidates.length === 0) candidates = available;
@@ -109119,10 +109158,10 @@ function groupHistoryLabel(family, genre, fantastic, tradition, tone = "any", se
   ].join(" \xB7 ");
 }
 registerResolver("company", (req) => {
-  var _a9;
+  var _a10;
   try {
     const tradition = traditionForCulture(req.culture);
-    return (_a9 = generateGroupNamesUnmended({ family: "trade", tradition, genre: fillGenre(req.era), form: "everyday", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a9.text;
+    return (_a10 = generateGroupNamesUnmended({ family: "trade", tradition, genre: fillGenre(req.era), form: "everyday", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a10.text;
   } catch (e) {
     return void 0;
   }
@@ -109177,25 +109216,25 @@ var FEATURES2 = [
   ...PLACE_SHAPE_DATA.groups.map((g) => ({ id: g.id, label: g.label }))
 ];
 function featurePhrase(feature) {
-  var _a9;
-  const f = (_a9 = FEATURES2.find((x) => x.id === feature)) != null ? _a9 : FEATURES2[0];
+  var _a10;
+  const f = (_a10 = FEATURES2.find((x) => x.id === feature)) != null ? _a10 : FEATURES2[0];
   return f.label.charAt(0).toLowerCase() + f.label.slice(1);
 }
 function featuresForBiome(biome) {
   if (!(biome == null ? void 0 : biome.space)) return FEATURES2;
   const rules = COLONIAL_DATA.space;
   const live5 = COLONIAL_DATA.groups.filter((g) => {
-    var _a9;
-    return g.space ? !g.scale || g.scale === biome.scale : ((_a9 = rules.groups[g.id]) != null ? _a9 : 0) > 0 && (!rules.groupScales[g.id] || rules.groupScales[g.id].includes(biome.scale));
+    var _a10;
+    return g.space ? !g.scale || g.scale === biome.scale : ((_a10 = rules.groups[g.id]) != null ? _a10 : 0) > 0 && (!rules.groupScales[g.id] || rules.groupScales[g.id].includes(biome.scale));
   }).map((g) => {
-    var _a9;
-    return { id: g.id, label: (_a9 = g.label) != null ? _a9 : g.id };
+    var _a10;
+    return { id: g.id, label: (_a10 = g.label) != null ? _a10 : g.id };
   });
   return [FEATURES2[0], FEATURES2[1], FEATURES2[2], ...live5];
 }
 function featurePhraseFor(feature, biome) {
-  var _a9;
-  const f = (_a9 = featuresForBiome(biome).find((x) => x.id === feature)) != null ? _a9 : FEATURES2[0];
+  var _a10;
+  const f = (_a10 = featuresForBiome(biome).find((x) => x.id === feature)) != null ? _a10 : FEATURES2[0];
   return f.label.charAt(0).toLowerCase() + f.label.slice(1);
 }
 var UNKNOWN_COUNTRY = "unknown country";
@@ -109205,48 +109244,48 @@ var ALIEN_CHOICES = [
   { id: "on", label: "alien life" }
 ];
 function biomePhrase(biome, part = "new-land", custom = []) {
-  var _a9;
+  var _a10;
   if (biome == null ? void 0 : biome.startsWith("[[")) {
     const name = biome.slice(2, -2);
     const pack = custom.find((b) => {
-      var _a10;
-      return b.label === name || ((_a10 = b.custom) == null ? void 0 : _a10.path) === name;
+      var _a11;
+      return b.label === name || ((_a11 = b.custom) == null ? void 0 : _a11.path) === name;
     });
-    return (_a9 = pack == null ? void 0 : pack.phrase) != null ? _a9 : name;
+    return (_a10 = pack == null ? void 0 : pack.phrase) != null ? _a10 : name;
   }
   const found = biomeCatalogue(custom).find(biome);
   if (found) return found.phrase;
   return part === "organic" ? BRITAIN.phrase : UNKNOWN_COUNTRY;
 }
 function terrainPhrase(terrain, custom = []) {
-  var _a9, _b4;
+  var _a10, _b4;
   const all = [...TERRAIN_CHOICES, ...custom.flatMap((b) => {
-    var _a10;
-    return (_a10 = b.customTerrains) != null ? _a10 : [];
+    var _a11;
+    return (_a11 = b.customTerrains) != null ? _a11 : [];
   }), ...SPACE_BIOMES.flatMap((b) => {
-    var _a10;
-    return (_a10 = b.customTerrains) != null ? _a10 : [];
+    var _a11;
+    return (_a11 = b.customTerrains) != null ? _a11 : [];
   })];
-  return (_b4 = (_a9 = all.find((t) => t.id === (terrain || "any"))) == null ? void 0 : _a9.phrase) != null ? _b4 : "any part";
+  return (_b4 = (_a10 = all.find((t) => t.id === (terrain || "any"))) == null ? void 0 : _a10.phrase) != null ? _b4 : "any part";
 }
 var NO_THE_REGIONS = /* @__PURE__ */ new Set(["Cornwall", "East Anglia", "Wales"]);
 var kebab = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 function regionPhrase(region) {
-  var _a9;
+  var _a10;
   const r = PLACE_SHAPE_REGIONS.find((x) => x.code === (region != null ? region : "").toUpperCase() || kebab(x.label) === kebab(region != null ? region : ""));
   if (!r) {
     const north = LENS_REGIONS.find((x) => x.code === (region != null ? region : "").toUpperCase() && x.phrase);
-    return (_a9 = north == null ? void 0 : north.phrase) != null ? _a9 : "all of Britain";
+    return (_a10 = north == null ? void 0 : north.phrase) != null ? _a10 : "all of Britain";
   }
   return NO_THE_REGIONS.has(r.label) ? r.label : `the ${r.label}`;
 }
 function wizardSentenceText(part, settings, custom = []) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const biome = biomeCatalogue(custom).find(settings.biome);
   const space = !!(biome == null ? void 0 : biome.space) && part !== "organic";
   const land = space && (!settings.terrain || settings.terrain === "any") ? `all of ${biomePhrase(settings.biome, part, custom)}` : `${terrainPhrase(settings.terrain, custom)} of ${biomePhrase(settings.biome, part, custom)}`;
   if (part === "organic") {
-    const f = (_a9 = FEATURES2.find((x) => x.id === settings.feature)) != null ? _a9 : FEATURES2[0];
+    const f = (_a10 = FEATURES2.find((x) => x.id === settings.feature)) != null ? _a10 : FEATURES2[0];
     return `${f.label} from ${regionPhrase(settings.region)}, set in ${land}`;
   }
   const colonialPart = part === "new-land" ? "2" : "2a";
@@ -111374,8 +111413,8 @@ var ALL = "all";
 var CELTIC_ANY = "celtic:any";
 var LENS_VIEW_MODULES = Object.keys(LENS2.modules).filter((m) => LENS2.modules[m].sentence.family !== "none");
 var sentence2 = (moduleKey) => {
-  var _a9;
-  const entry = (_a9 = LENS2.modules[moduleKey]) == null ? void 0 : _a9.sentence;
+  var _a10;
+  const entry = (_a10 = LENS2.modules[moduleKey]) == null ? void 0 : _a10.sentence;
   if (!entry || entry.family === "none") throw new Error(`lens: \u201C${moduleKey}\u201D has no lens sentence`);
   return entry;
 };
@@ -111385,8 +111424,8 @@ var offer = (moduleKey) => {
   return found;
 };
 var eraLabel = (code) => {
-  var _a9, _b4;
-  return (_b4 = (_a9 = LENS_ERAS.find((e) => e.code === code)) == null ? void 0 : _a9.label) != null ? _b4 : code;
+  var _a10, _b4;
+  return (_b4 = (_a10 = LENS_ERAS.find((e) => e.code === code)) == null ? void 0 : _a10.label) != null ? _b4 : code;
 };
 var REALM_ERA_LABELS = { ancient: "ancient", medieval: "medieval", earlyModern: "early modern", modern: "modern", nearFuture: "near future", interstellar: "interstellar" };
 var REALM_ERA_GENRE = { ancient: "fantasy", medieval: "fantasy", earlyModern: "fantasy", modern: "modern", nearFuture: "scifi", interstellar: "scifi" };
@@ -111408,11 +111447,11 @@ function viewOf(entry, state) {
   return Object.keys(LENS2.views).find((v) => LENS2.views[v].regions.includes(region));
 }
 var viewsOffered = (moduleKey) => {
-  var _a9;
-  return (_a9 = offer(moduleKey).views) != null ? _a9 : [];
+  var _a10;
+  return (_a10 = offer(moduleKey).views) != null ? _a10 : [];
 };
 function cultureChoices(moduleKey, entry, current, where2) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const roster = new Map(rosterCultures(entry.roster).map((c) => [c.key, c.label]));
   const views = /* @__PURE__ */ new Set([...viewsOffered(moduleKey), ...LENS2.views[current] ? [current] : []]);
   const out = [];
@@ -111424,7 +111463,7 @@ function cultureChoices(moduleKey, entry, current, where2) {
       let label;
       if (e.key && e.view && roster.has(e.key)) {
         id = e.key;
-        label = (_a9 = e.label) != null ? _a9 : roster.get(e.key);
+        label = (_a10 = e.label) != null ? _a10 : roster.get(e.key);
       } else if (e.view) {
         if (!views.has(e.view)) continue;
         id = e.view;
@@ -111462,10 +111501,10 @@ var regionChoices = (codes, withAll, all = "Britain") => [
   })
 ];
 function regionSegment(moduleKey, entry, state, culture, opts) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
+  var _a10, _b4, _c4, _d3, _e3, _f;
   if (!regionShown(entry, state)) return void 0;
   const stored = get(state, entry.fields.region);
-  const title = (_a9 = opts.regionTitle) != null ? _a9 : REGION_TITLE;
+  const title = (_a10 = opts.regionTitle) != null ? _a10 : REGION_TITLE;
   const info = ((_b4 = entry.region) == null ? void 0 : _b4.group) === "regions" ? cultureRegionInfo(culture) : void 0;
   if (info) {
     const all = (_c4 = info.all) != null ? _c4 : "Britain";
@@ -111513,15 +111552,15 @@ function eraOffered(moduleKey, id) {
   return runsOf(moduleKey).some((r) => codes.every((c) => r.includes(c)));
 }
 function eraModel(moduleKey, entry, state) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const f = entry.fields;
   if (entry.ownEras) {
     const o = offer(moduleKey);
-    const eras = ((_a9 = o.eraRuns) != null ? _a9 : []).map((r) => r[0]);
+    const eras = ((_a10 = o.eraRuns) != null ? _a10 : []).map((r) => r[0]);
     const current = String((_b4 = get(state, f.era)) != null ? _b4 : eras[0]);
     const choices2 = eras.map((e) => {
-      var _a10;
-      return { id: e, label: (_a10 = REALM_ERA_LABELS[e]) != null ? _a10 : e };
+      var _a11;
+      return { id: e, label: (_a11 = REALM_ERA_LABELS[e]) != null ? _a11 : e };
     });
     if (!eras.includes(current)) choices2.push({ id: current, label: (_c4 = REALM_ERA_LABELS[current]) != null ? _c4 : current });
     return { choices: choices2, current };
@@ -111542,25 +111581,25 @@ function eraModel(moduleKey, entry, state) {
   return { choices, current: band.key };
 }
 function worldRow(entry, state) {
-  var _a9, _b4;
+  var _a10, _b4;
   const f = entry.fields;
   if (entry.family === "B") {
-    const band = (_a9 = bandOfGenre(get(state, f.genre))) != null ? _a9 : LENS2.bands[0];
+    const band = (_a10 = bandOfGenre(get(state, f.genre))) != null ? _a10 : LENS2.bands[0];
     return LENS2.worlds.rows.find((r) => r.key === LENS2.worlds.bandRows[band.key]);
   }
   const era = String(get(state, f.era));
   return (_b4 = LENS2.worlds.rows.find((r) => r.eras.includes(era))) != null ? _b4 : LENS2.worlds.rows[0];
 }
 function offeredWorlds(moduleKey, entry, state) {
-  var _a9, _b4;
+  var _a10, _b4;
   const f = entry.fields;
   const o = offer(moduleKey);
-  const key2 = entry.family === "B" ? ((_a9 = bandOfGenre(get(state, f.genre))) != null ? _a9 : LENS2.bands[0]).key : String(get(state, f.era));
+  const key2 = entry.family === "B" ? ((_a10 = bandOfGenre(get(state, f.genre))) != null ? _a10 : LENS2.bands[0]).key : String(get(state, f.era));
   return (_b4 = o.worlds[key2]) != null ? _b4 : ["plain"];
 }
 var isFutureGenre = (entry, state) => entry.family === "B" && get(state, entry.fields.genre) === "scifi";
 function worldSegment(moduleKey, entry, state) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const f = entry.fields;
   if (!f.fantastic) return void 0;
   const row = worldRow(entry, state);
@@ -111568,7 +111607,7 @@ function worldSegment(moduleKey, entry, state) {
   const future = isFutureGenre(entry, state);
   const current = future ? "plain" : stored;
   let ids = future ? ["plain"] : offeredWorlds(moduleKey, entry, state);
-  ids = (_c4 = (_b4 = (_a9 = RULES[moduleKey]) == null ? void 0 : _a9.worlds) == null ? void 0 : _b4.call(_a9, state, [...ids])) != null ? _c4 : ids;
+  ids = (_c4 = (_b4 = (_a10 = RULES[moduleKey]) == null ? void 0 : _a10.worlds) == null ? void 0 : _b4.call(_a10, state, [...ids])) != null ? _c4 : ids;
   if (!ids.includes(current)) ids = [...ids, current].sort((a, b) => a === "plain" ? -1 : b === "plain" ? 1 : 0);
   const choices = ids.map((id) => ({ id, label: row[id].label }));
   return {
@@ -111581,14 +111620,14 @@ function worldSegment(moduleKey, entry, state) {
   };
 }
 function lensClause(moduleKey, state, opts = {}) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const entry = sentence2(moduleKey);
   const s = state;
   const f = entry.fields;
   const out = {};
   let culture = "";
   if (f.culture) {
-    culture = (_a9 = viewOf(entry, s)) != null ? _a9 : String(get(s, f.culture));
+    culture = (_a10 = viewOf(entry, s)) != null ? _a10 : String(get(s, f.culture));
     const choices = cultureChoices(moduleKey, entry, culture, f.where ? String((_b4 = get(s, f.where)) != null ? _b4 : "") || void 0 : void 0);
     out.culture = { field: "culture", text: choices.find((c) => c.id === culture).label, title: (_c4 = opts.cultureTitle) != null ? _c4 : CULTURE_TITLE, choices, current: culture };
   }
@@ -111608,7 +111647,7 @@ function put(state, key2, value) {
   if (state[key2] !== value) state[key2] = value;
 }
 function applyLensChoice(moduleKey, state, field, id) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
+  var _a10, _b4, _c4, _d3, _e3, _f;
   const entry = sentence2(moduleKey);
   const f = entry.fields;
   const previous = state;
@@ -111625,7 +111664,7 @@ function applyLensChoice(moduleKey, state, field, id) {
       const view = LENS2.views[id];
       const realKey = !!f.culture && !!entry.roster && rosterCultures(entry.roster).some((c) => c.key === id);
       if (before === id) break;
-      if (realKey && LENS2.views[id] && !(((_a9 = entry.region) == null ? void 0 : _a9.group) === "regions" && cultureRegionInfo(id))) {
+      if (realKey && LENS2.views[id] && !(((_a10 = entry.region) == null ? void 0 : _a10.group) === "regions" && cultureRegionInfo(id))) {
         put(next, f.culture, id);
       } else if (realKey && ((_b4 = entry.region) == null ? void 0 : _b4.group) === "regions" && cultureRegionInfo(id)) {
         put(next, f.culture, id);
@@ -111748,7 +111787,7 @@ registerLensRules("supernaturalCourts", {
   after: (_previous, next, field) => field === "era" && next.genre === "modern" && next.fantastic !== true ? { ...next, fantastic: true } : next
 });
 function cultureMenu(state) {
-  var _a9, _b4;
+  var _a10, _b4;
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   for (const block of LENS_MENU) {
@@ -111756,7 +111795,7 @@ function cultureMenu(state) {
     for (const e of block.entries) {
       const key2 = e.key;
       if (!key2 || !CULTURE_TRADITION[key2] || seen.has(key2)) continue;
-      const label = (_b4 = e.label) != null ? _b4 : (_a9 = LENS_CULTURES.find((c) => c.key === key2)) == null ? void 0 : _a9.label;
+      const label = (_b4 = e.label) != null ? _b4 : (_a10 = LENS_CULTURES.find((c) => c.key === key2)) == null ? void 0 : _a10.label;
       if (!label) continue;
       seen.add(key2);
       out.push({ id: key2, label, ...first && block.heading ? { group: block.heading, heading: block.heading } : {} });
@@ -111778,9 +111817,9 @@ function highlightedFor(menu, key2) {
   return readers.length === 1 ? readers[0].id : void 0;
 }
 function groupSentence(state, family) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const out = [];
-  const tradition = (_a9 = TRIBAL_TRADITIONS.find((t) => t.key === state.tradition)) != null ? _a9 : TRIBAL_TRADITIONS[0];
+  const tradition = (_a10 = TRIBAL_TRADITIONS.find((t) => t.key === state.tradition)) != null ? _a10 : TRIBAL_TRADITIONS[0];
   const menu = cultureMenu(state);
   const picked = state.culture ? menu.find((c) => c.id === state.culture) : void 0;
   out.push({
@@ -111933,7 +111972,7 @@ function chooseGroup(state, field, id, family) {
   return next;
 }
 function groupPresetState(preset) {
-  var _a9, _b4;
+  var _a10, _b4;
   return {
     tradition: preset.tradition,
     type: preset.groupType === "any" ? void 0 : preset.groupType,
@@ -111944,13 +111983,13 @@ function groupPresetState(preset) {
     people: preset.people,
     tone: preset.tone,
     series: preset.groupType !== "any" && preset.series,
-    commodity: (_a9 = preset.commodity) != null ? _a9 : "any",
+    commodity: (_a10 = preset.commodity) != null ? _a10 : "any",
     scale: (_b4 = preset.scale) != null ? _b4 : "any"
   };
 }
 function effectiveScale(state) {
-  var _a9;
-  return state.genre === "scifi" ? (_a9 = state.scale) != null ? _a9 : "any" : "any";
+  var _a10;
+  return state.genre === "scifi" ? (_a10 = state.scale) != null ? _a10 : "any" : "any";
 }
 
 // src/groups/safeguardPacks.ts
@@ -111981,9 +112020,9 @@ Names to take off the flag list. Built-in block-list names can't be allowed.
 var BYNAMES_DATA = bynames_default;
 var BYNAME_SELF = selfPatterns(bynames_default);
 var BYNAME_CULTURES = BYNAMES_DATA.cultures.map((c) => {
-  var _a9, _b4;
+  var _a10, _b4;
   const world = WORLD_CULTURES.find((w) => w.id === c.key);
-  return { key: c.key, label: c.label, guide: (_b4 = (_a9 = c.guide) != null ? _a9 : world == null ? void 0 : world.guide) != null ? _b4 : "" };
+  return { key: c.key, label: c.label, guide: (_b4 = (_a10 = c.guide) != null ? _a10 : world == null ? void 0 : world.guide) != null ? _b4 : "" };
 });
 var BYNAME_CULTURES_5C = addNorth5c(BYNAME_CULTURES, (c) => c);
 var BYNAME_MODULE_LABELS = {
@@ -112006,8 +112045,8 @@ function availableKinds(module2, requested, setting) {
   }
   const shapes = module2 === "epithets" ? BYNAMES_DATA.epithets.shapes : BYNAMES_DATA.titles.shapes;
   return kinds.filter((k) => shapes.some((s) => s.kind === k.key && (!s.s || s.s.includes(setting)))).map((kind) => {
-    var _a9;
-    return { kind, weight: (_a9 = kind.w) != null ? _a9 : 1 };
+    var _a10;
+    return { kind, weight: (_a10 = kind.w) != null ? _a10 : 1 };
   });
 }
 function showsLanguage(module2, culture) {
@@ -112031,7 +112070,7 @@ function entryForm(e, sex, native) {
   return e.w !== void 0 ? { text: e.w, native: false } : void 0;
 }
 function drawEntries(ctx, entries, opts = {}) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const live5 = [];
   for (const e of entries) {
     if (e.s && !e.s.includes(ctx.setting)) continue;
@@ -112039,7 +112078,7 @@ function drawEntries(ctx, entries, opts = {}) {
     const form = entryForm(e, ctx.sex, opts.englishOnly ? false : ctx.native || !!opts.nativeOnly);
     if (!form) continue;
     if (opts.nativeOnly && !form.native) continue;
-    const w = ((_a9 = e.x) != null ? _a9 : 1) * ((_c4 = (_b4 = e.cx) == null ? void 0 : _b4[ctx.culture]) != null ? _c4 : 1) * toneFactor((_d3 = e.t) != null ? _d3 : [], ctx.tone);
+    const w = ((_a10 = e.x) != null ? _a10 : 1) * ((_c4 = (_b4 = e.cx) == null ? void 0 : _b4[ctx.culture]) != null ? _c4 : 1) * toneFactor((_d3 = e.t) != null ? _d3 : [], ctx.tone);
     if (w > 0) live5.push([{ ...form, entry: e }, w]);
   }
   const pick5 = pickWeighted7(live5, ctx.rng);
@@ -112047,8 +112086,8 @@ function drawEntries(ctx, entries, opts = {}) {
   return pick5;
 }
 function ranksFor(ctx) {
-  var _a9;
-  const all = (_a9 = BYNAMES_DATA.ranks[ctx.culture]) != null ? _a9 : [];
+  var _a10;
+  const all = (_a10 = BYNAMES_DATA.ranks[ctx.culture]) != null ? _a10 : [];
   if (ctx.culture !== "celtic" || !ctx.nation || ctx.nation === "irish") return all;
   return all.map(({ n: _n, nm: _nm, nf: _nf, ...rest }) => rest);
 }
@@ -112069,26 +112108,26 @@ function cultureAnimals(culture) {
   return worldAnimals(culture);
 }
 function worldAnimals(culture) {
-  var _a9, _b4;
+  var _a10, _b4;
   const world = WORLD_CULTURES.find((c) => c.id === culture);
   if (!world) return [];
-  const raw = (_b4 = (_a9 = world.lists.animal) != null ? _a9 : world.lists.beast) != null ? _b4 : [];
+  const raw = (_b4 = (_a10 = world.lists.animal) != null ? _a10 : world.lists.beast) != null ? _b4 : [];
   return raw.flatMap((w) => {
-    var _a10;
+    var _a11;
     const ref = w.match(/^\{(\w+)\}$/);
-    return ref ? ((_a10 = world.lists[ref[1]]) != null ? _a10 : []).filter((x) => !x.includes("{")) : [w];
+    return ref ? ((_a11 = world.lists[ref[1]]) != null ? _a11 : []).filter((x) => !x.includes("{")) : [w];
   }).map(stripPlural);
 }
 function cultureLand(culture) {
-  var _a9;
+  var _a10;
   const world = WORLD_CULTURES.find((c) => c.id === culture);
-  return ((_a9 = world == null ? void 0 : world.lists.land) != null ? _a9 : []).filter((w) => !w.includes("{")).map(stripPlural);
+  return ((_a10 = world == null ? void 0 : world.lists.land) != null ? _a10 : []).filter((w) => !w.includes("{")).map(stripPlural);
 }
 var HOLY_NAMES = new Map(
   BYNAMES_DATA.safeguards.noGods.flatMap((key2) => {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const world = WORLD_CULTURES.find((c) => c.id === key2);
-    const saints = world ? ((_a9 = SAINT_DATA.lists[key2]) != null ? _a9 : []).map((r) => r[0]) : [];
+    const saints = world ? ((_a10 = SAINT_DATA.lists[key2]) != null ? _a10 : []).map((r) => r[0]) : [];
     const words = [...(_b4 = world == null ? void 0 : world.lists.god) != null ? _b4 : [], ...(_c4 = world == null ? void 0 : world.lists.saint) != null ? _c4 : [], ...saints].map(stripPlural).filter((w) => !w.includes("{"));
     return words.length > 0 ? [[key2, new RegExp(`(^|[^\\p{L}])(${words.join("|")})($|[^\\p{L}])`, "u")]] : [];
   })
@@ -112157,17 +112196,17 @@ function renderTokens(ctx, pattern) {
 var joinClosed = (a, b) => a + b.toLowerCase();
 var closeUp = (w) => w.includes("+") ? w.split("+").reduce((x, y) => joinClosed(x, y)) : w;
 function listWord(ctx, name, opts = {}) {
-  var _a9;
+  var _a10;
   let entries = BYNAMES_DATA.lists[name];
   if (!entries) throw new Error(`Bynames: no list \u201C${name}\u201D.`);
   if (name === "officeWord" && ctx.officeWords) {
     const only = entries.filter((e) => [e.w, e.m, e.f, e.n].some((w) => !!w && ctx.officeWords.includes(w)));
     if (only.length > 0) entries = only;
   }
-  return (_a9 = drawEntries(ctx, entries, opts)) == null ? void 0 : _a9.text;
+  return (_a10 = drawEntries(ctx, entries, opts)) == null ? void 0 : _a10.text;
 }
 function token2(ctx, raw) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const [name, mod] = raw.split(":");
   if (name.includes("+")) {
     const [a, b] = name.split("+");
@@ -112200,7 +112239,7 @@ function token2(ctx, raw) {
     }
     case "god": {
       if (BYNAMES_DATA.safeguards.noGods.includes(ctx.culture)) return void 0;
-      const gods = (_b4 = (_a9 = WORLD_CULTURES.find((c) => c.id === ctx.culture)) == null ? void 0 : _a9.lists.god) != null ? _b4 : [];
+      const gods = (_b4 = (_a10 = WORLD_CULTURES.find((c) => c.id === ctx.culture)) == null ? void 0 : _a10.lists.god) != null ? _b4 : [];
       return gods.length > 0 ? stripPlural(gods[Math.floor(rng() * gods.length)]) : void 0;
     }
     case "number":
@@ -112249,15 +112288,15 @@ function token2(ctx, raw) {
   return word === void 0 ? void 0 : closeUp(word);
 }
 function placeLand(ctx) {
-  var _a9;
+  var _a10;
   const rng = ctx.rng;
   const extras = (name) => BYNAMES_DATA.lists[name].map((e) => {
-    var _a10, _b4, _c4;
-    return [{ word: e.w, gn: false }, ((_a10 = e.x) != null ? _a10 : 1) * ((_c4 = (_b4 = e.cx) == null ? void 0 : _b4[ctx.culture]) != null ? _c4 : 1)];
+    var _a11, _b4, _c4;
+    return [{ word: e.w, gn: false }, ((_a11 = e.x) != null ? _a11 : 1) * ((_c4 = (_b4 = e.cx) == null ? void 0 : _b4[ctx.culture]) != null ? _c4 : 1)];
   });
   if (ctx.setting === "SF") {
     const pool4 = [...groupListWords("spaceLand", "SF").map(([w, n]) => [{ word: w, gn: false }, n]), ...extras("epPlaceSpaceExtra")];
-    return (_a9 = pickWeighted7(pool4, rng)) == null ? void 0 : _a9.word;
+    return (_a10 = pickWeighted7(pool4, rng)) == null ? void 0 : _a10.word;
   }
   const pool3 = [
     ...groupListWords("land", ctx.setting).map(([w, n]) => [{ word: w, gn: true }, n]),
@@ -112299,8 +112338,8 @@ var tonesOf = (shapeTones2, drawn) => {
 };
 function pickShape(ctx, shapes, kind) {
   const live5 = shapes.filter((s) => s.kind === kind && (!s.s || s.s.includes(ctx.setting)) && (!s.gate || lightOrGrim(ctx.tone)) && (!ctx.shapeFilter || ctx.shapeFilter(s.p))).map((s) => {
-    var _a9;
-    return [s, s.w * toneFactor((_a9 = s.t) != null ? _a9 : [], ctx.tone)];
+    var _a10;
+    return [s, s.w * toneFactor((_a10 = s.t) != null ? _a10 : [], ctx.tone)];
   });
   return pickWeighted7(live5, ctx.rng);
 }
@@ -112337,7 +112376,7 @@ function oneTitle(ctx, kind, forceShape) {
   return { text, shape, rank: shape.p === "{rank}" || shape.p === "{rank} of {town}", after: ctx.rankAfter };
 }
 function buildTitle(ctx, kind, length) {
-  var _a9, _b4;
+  var _a10, _b4;
   const name = ctx.source === "none" ? void 0 : personName(ctx, "self");
   if (length === "single") {
     const title = oneTitle(ctx, kind);
@@ -112354,7 +112393,7 @@ function buildTitle(ctx, kind, length) {
   const parts = [first.text];
   const used = new Set(contentWords(first.text));
   let offices = 0;
-  const shapeTones2 = new Set((_a9 = first.shape.t) != null ? _a9 : []);
+  const shapeTones2 = new Set((_a10 = first.shape.t) != null ? _a10 : []);
   for (let tries = 0; parts.length < size && tries < 40; tries++) {
     const kindPick = offices > 0 ? "style" : pickWeighted7([["style", 20], ["office", 40]], ctx.rng);
     const next = oneTitle(ctx, kindPick);
@@ -112379,17 +112418,17 @@ function buildTitle(ctx, kind, length) {
 }
 var SON_OF = /^(son|daughter|grandson|father|mother) of /;
 function buildFamily(ctx, kind) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const system = BYNAMES_DATA.family.cultures[ctx.culture];
-  const forms = ((_a9 = system == null ? void 0 : system.forms[kind]) != null ? _a9 : []).filter((f) => (f.l === "both" || f.l === (ctx.native ? "n" : "e")) && (!f.g || f.g === (ctx.sex === "male" ? "m" : "f"))).flatMap((f) => {
+  const forms = ((_a10 = system == null ? void 0 : system.forms[kind]) != null ? _a10 : []).filter((f) => (f.l === "both" || f.l === (ctx.native ? "n" : "e")) && (!f.g || f.g === (ctx.sex === "male" ? "m" : "f"))).flatMap((f) => {
     const p = ctx.culture === "celtic" ? nationForm(ctx.nation, f.p) : f.p;
     return p === void 0 ? [] : [p === f.p ? f : { ...f, p }];
   });
   const kindTones = (_c4 = (_b4 = BYNAMES_DATA.family.kinds.find((k) => k.key === kind)) == null ? void 0 : _b4.t) != null ? _c4 : [];
   const form = pickWeighted7(
     forms.map((f) => {
-      var _a10;
-      return [f, f.w * toneFactor([...kindTones, ...(_a10 = f.t) != null ? _a10 : []], ctx.tone)];
+      var _a11;
+      return [f, f.w * toneFactor([...kindTones, ...(_a11 = f.t) != null ? _a11 : []], ctx.tone)];
     }),
     ctx.rng
   );
@@ -112419,19 +112458,19 @@ function generateBynames(options) {
   return mendBatch(generateBynamesUnmended(options));
 }
 function generateBynamesUnmended(options) {
-  var _a9;
+  var _a10;
   const inner = generateBynamesInner(options);
   const tidy = (text) => withArticles(text.replace(/(\S) The /g, "$1 the "));
   const batch = { ...inner, names: inner.names.map((n) => tidy(n.text) !== n.text ? { ...n, text: tidy(n.text) } : n) };
-  if (options.module !== "titles" || !contentKey(options.culture) || ["indian", "chinese", "japanese", "korean"].includes((_a9 = options.culture) != null ? _a9 : "")) return batch;
+  if (options.module !== "titles" || !contentKey(options.culture) || ["indian", "chinese", "japanese", "korean"].includes((_a10 = options.culture) != null ? _a10 : "")) return batch;
   return { ...batch, names: batch.names.map((n) => ({ ...n, text: sexedRanks(n.text, n.gender) })) };
 }
 function generateBynamesInner(options) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const batch = generateBynamesCore(options);
   if (options.signature === false || fillModeOf(options.people) || options.shapeFilter || options.officeWords || options.context || options.kind || options.length === "full" || options.source === "pack") return batch;
   const requested = BYNAME_CULTURES_5C.some((c) => c.key === options.culture) ? options.culture : "general";
-  const language = showsLanguage(options.module, requested) ? (_a9 = options.language) != null ? _a9 : "english" : "english";
+  const language = showsLanguage(options.module, requested) ? (_a10 = options.language) != null ? _a10 : "english" : "english";
   const forms = language === "english" ? [] : nativeForms(options.module, requested);
   const native = forms.length === 0 ? void 0 : { forms, share: language === "native" ? 1 : 0.5 };
   const guards = (_b4 = options.safeguards) != null ? _b4 : { block: BYNAMES_DATA.safeguards.block, flag: BYNAMES_DATA.safeguards.flag, flagListBlocks: BYNAMES_DATA.safeguards.flagListBlocks };
@@ -112440,15 +112479,15 @@ function generateBynamesInner(options) {
     patterns: BYNAMES_DATA.safeguards.blockPatterns.map((p) => new RegExp(p, "i"))
   };
   const ok = (text) => {
-    var _a10;
-    return !breaksSaintsOrStones(text, requested, (_a10 = options.genre) != null ? _a10 : "fantasy") && acceptable2(guard, { text, part: text, kind: "", shape: "", tones: [] }, 8) && (options.people !== "invented" || noBracket(text));
+    var _a11;
+    return !breaksSaintsOrStones(text, requested, (_a11 = options.genre) != null ? _a11 : "fantasy") && acceptable2(guard, { text, part: text, kind: "", shape: "", tones: [] }, 8) && (options.people !== "invented" || noBracket(text));
   };
   const genre = (_c4 = options.genre) != null ? _c4 : "fantasy";
   const ctx = { eras: GENRE_ERAS[genre], fantastic: !!options.fantastic && genre !== "scifi", ...options.module === "familyNames" ? { unfit: (word) => breaksSaintsOrStones(word, requested, genre) } : {} };
   return { ...batch, names: applySignature(batch.names, options.module, requested, batch.seed, { allowed: ok, native, ctx }) };
 }
 function generateBynamesCore(options) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h;
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateBynamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.genre, settlementPlaces: true });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
@@ -112456,7 +112495,7 @@ function generateBynamesCore(options) {
   const module2 = options.module;
   const requested = BYNAME_CULTURES_5C.some((c) => c.key === options.culture) ? options.culture : "general";
   const culture = engineCulture(requested);
-  const genre = (_a9 = options.genre) != null ? _a9 : "fantasy";
+  const genre = (_a10 = options.genre) != null ? _a10 : "fantasy";
   const setting = groupSetting(genre, genre === "scifi" ? false : !!options.fantastic);
   const tone = (_b4 = options.tone) != null ? _b4 : "any";
   const language = showsLanguage(module2, requested) && culture !== "general" ? (_c4 = options.language) != null ? _c4 : "english" : "english";
@@ -112491,10 +112530,10 @@ function generateBynamesCore(options) {
   const names = [];
   let packFailed = false;
   const oneName2 = () => {
-    var _a10;
+    var _a11;
     const sex = gender === "men" ? "male" : gender === "women" ? "female" : rng() < 0.5 ? "male" : "female";
     const native = language === "native" || language === "mixed" && rng() < 0.5;
-    let kind = (_a10 = chosen == null ? void 0 : chosen.kind.key) != null ? _a10 : length === "full" ? "rank" : pickWeighted7(kindChoices, rng);
+    let kind = (_a11 = chosen == null ? void 0 : chosen.kind.key) != null ? _a11 : length === "full" ? "rank" : pickWeighted7(kindChoices, rng);
     for (let round = 0; round < 2 && kind; round++) {
       for (let i = 0; i < 20; i++) {
         const ctx = newCtx(base, sex, native);
@@ -112523,8 +112562,8 @@ function generateBynamesCore(options) {
   return { names, seed, notices };
 }
 function bynameHistoryLabel(module2, genre, fantastic, culture, tone = "any", language = "english") {
-  var _a9, _b4;
-  const label = lensCultureLabel(culture, (_b4 = (_a9 = BYNAME_CULTURES_5C.find((c) => c.key === culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4;
+  const label = lensCultureLabel(culture, (_b4 = (_a10 = BYNAME_CULTURES_5C.find((c) => c.key === culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   return [
     BYNAME_MODULE_LABELS[module2],
     SETTING_PHRASES[groupSetting(genre, fantastic)],
@@ -112572,9 +112611,9 @@ var sectionText = (state, headings) => {
   return hasGenderSections(headings) ? "its section for the gender" : `its ${headings[0]} section`;
 };
 function bynameSentence(state, module2, packs = []) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const out = [];
-  const culture = (_a9 = BYNAME_CULTURES_5C.find((c) => c.key === state.culture)) != null ? _a9 : BYNAME_CULTURES_5C[0];
+  const culture = (_a10 = BYNAME_CULTURES_5C.find((c) => c.key === state.culture)) != null ? _a10 : BYNAME_CULTURES_5C[0];
   const lens = lensClause(module2, state, { cultureTitle: "Naming culture: which customs the names follow" });
   out.push(asSegment(lens.culture, "culture"));
   out.push("-themed ");
@@ -120074,8 +120113,8 @@ var creatures_default = {
 // src/creatures.ts
 var CULTURES2 = creatures_default.cultures;
 function creaturesFor(culture, habitat) {
-  var _a9;
-  return ((_a9 = CULTURES2[culture]) != null ? _a9 : CULTURES2.general).filter((c) => !habitat || c.habitats.includes(habitat));
+  var _a10;
+  return ((_a10 = CULTURES2[culture]) != null ? _a10 : CULTURES2.general).filter((c) => !habitat || c.habitats.includes(habitat));
 }
 var CREATURE_CULTURES = Object.keys(CULTURES2);
 
@@ -120085,8 +120124,8 @@ var VESSEL_DATA = vessels_default;
 var VESSEL_SELF = selfPatterns(vessels_default);
 var VESSEL_BASE_CULTURES = VESSEL_DATA.cultures;
 var VESSEL_CULTURES = addNorth5c(VESSEL_BASE_CULTURES, (c) => {
-  var _a9;
-  return { ...(_a9 = VESSEL_BASE_CULTURES.find((b) => b.key === engineCulture(c.key, "vessels"))) != null ? _a9 : VESSEL_BASE_CULTURES.find((b) => b.key === "general"), key: c.key, label: c.label };
+  var _a10;
+  return { ...(_a10 = VESSEL_BASE_CULTURES.find((b) => b.key === engineCulture(c.key, "vessels"))) != null ? _a10 : VESSEL_BASE_CULTURES.find((b) => b.key === "general"), key: c.key, label: c.label };
 }).filter((c) => c.key !== "polynesian");
 var AIR_LAND = vehicles_air_land_default;
 var VESSEL_MODULE_LABELS = { ...VESSEL_DATA.modules, ...AIR_LAND.modules };
@@ -120113,9 +120152,9 @@ function spanLevels(culture) {
   return out;
 }
 function moduleSpanLevels(module2, culture) {
-  var _a9;
+  var _a10;
   if (!isAirLand(module2)) return spanLevels(culture);
-  const row = (_a9 = AIR_LAND.spans[culture.key]) != null ? _a9 : AIR_LAND.spans[engineCulture(culture.key, "vessels")];
+  const row = (_a10 = AIR_LAND.spans[culture.key]) != null ? _a10 : AIR_LAND.spans[engineCulture(culture.key, "vessels")];
   const span = row ? module2 === "aircraft" ? row.airSpan : row.landSpan : "";
   if (!span) return [];
   const [lo, hi] = range(span);
@@ -120143,12 +120182,12 @@ function inSpan(culture, level, module2) {
 }
 var technologyList = (module2) => isAirLand(module2) ? AIR_LAND.technology[module2] : VESSEL_DATA.technology[module2];
 function techLabel(module2, code) {
-  var _a9, _b4;
-  return (_b4 = (_a9 = technologyList(module2).find((t) => t.code === code)) == null ? void 0 : _a9.label) != null ? _b4 : code;
+  var _a10, _b4;
+  return (_b4 = (_a10 = technologyList(module2).find((t) => t.code === code)) == null ? void 0 : _a10.label) != null ? _b4 : code;
 }
 function techChoices(module2, setting) {
-  var _a9;
-  if (isAirLand(module2)) return (_a9 = AIR_LAND.settings[module2][setting]) != null ? _a9 : [];
+  var _a10;
+  if (isAirLand(module2)) return (_a10 = AIR_LAND.settings[module2][setting]) != null ? _a10 : [];
   const all = VESSEL_DATA.technology[module2].map((t) => t.code);
   return module2 === "spacecraft" && setting !== "SF" ? ["S1"] : all;
 }
@@ -120173,8 +120212,8 @@ function functionAvailableAt(fn, culture, level) {
   return level.charAt(0) === fn.min.charAt(0) && levelNumber(level) >= levelNumber(fn.min);
 }
 function availableFunctions(module2, cultureKey, technology, setting, naming = "craft") {
-  var _a9;
-  const culture = (_a9 = findVesselCulture(cultureKey)) != null ? _a9 : VESSEL_CULTURES[0];
+  var _a10;
+  const culture = (_a10 = findVesselCulture(cultureKey)) != null ? _a10 : VESSEL_CULTURES[0];
   const levels = technology === "any" ? anyLevels(module2, culture, setting) : [technology];
   return moduleFunctions(module2).filter((f) => !(naming === "types" && f.noTypes) && levels.some((l) => functionAvailableAt(f, culture, l)));
 }
@@ -120196,43 +120235,43 @@ var CULTURE_ONLY = /* @__PURE__ */ new Set(["poetic", "menaceExtra"]);
 var UNTONED = /* @__PURE__ */ new Set(["surname"]);
 var ANIMALS = /* @__PURE__ */ new Map();
 function flavourAnimals(culture) {
-  var _a9, _b4;
+  var _a10, _b4;
   let found = ANIMALS.get(culture.key);
   if (found) return found;
   const f = culture.flavour;
   if (!f) found = [];
   else if (Array.isArray(f)) found = f;
   else if ("world" in f) found = worldAnimals(f.world);
-  else found = [...(_b4 = (_a9 = findTradition(f.tribal)) == null ? void 0 : _a9.flavour.animals) != null ? _b4 : []];
+  else found = [...(_b4 = (_a10 = findTradition(f.tribal)) == null ? void 0 : _a10.flavour.animals) != null ? _b4 : []];
   ANIMALS.set(culture.key, found);
   return found;
 }
 function landWords(culture) {
-  var _a9, _b4;
+  var _a10, _b4;
   const f = culture.flavour;
   if (f && !Array.isArray(f) && "tribal" in f) {
     const t = findTradition(f.tribal);
-    return [...(_a9 = t == null ? void 0 : t.flavour.land) != null ? _a9 : [], ...(_b4 = t == null ? void 0 : t.flavour.water) != null ? _b4 : []];
+    return [...(_a10 = t == null ? void 0 : t.flavour.land) != null ? _a10 : [], ...(_b4 = t == null ? void 0 : t.flavour.water) != null ? _b4 : []];
   }
   if (f && !Array.isArray(f) && "world" in f) return cultureLand(f.world);
   return [];
 }
 function godWords(culture) {
-  var _a9;
+  var _a10;
   const gods = culture.gods;
   if (!gods) return [];
   if (gods.list) return gods.list;
   const world = WORLD_CULTURES.find((c) => c.id === gods.world);
-  return ((_a9 = world == null ? void 0 : world.lists.god) != null ? _a9 : []).map((w) => ({ w: stripPlural(w) }));
+  return ((_a10 = world == null ? void 0 : world.lists.god) != null ? _a10 : []).map((w) => ({ w: stripPlural(w) }));
 }
 function holyType(ctx) {
-  var _a9;
+  var _a10;
   const c = ctx.culture;
-  if ((_a9 = c.gods) == null ? void 0 : _a9.k) return tagOk2(ctx, c.gods.k) ? "gods" : c.holy;
+  if ((_a10 = c.gods) == null ? void 0 : _a10.k) return tagOk2(ctx, c.gods.k) ? "gods" : c.holy;
   return c.holy;
 }
 function pool2(ctx, name) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k;
   const key2 = `${name}|${ctx.customs}|${ctx.level}|${ctx.boost}|${ctx.tone}${isAirLand(ctx.module) ? `|${ctx.fn}` : ""}`;
   const cached = ctx.pools.get(key2);
   if (cached) return cached;
@@ -120243,14 +120282,14 @@ function pool2(ctx, name) {
     else weights.set(word, { w, t });
   };
   const addEntries = (list, entries, mult = 1) => {
-    var _a10, _b5, _c5, _d4;
+    var _a11, _b5, _c5, _d4;
     for (const e of entries != null ? entries : []) {
       if (!tagOk2(ctx, e.k)) continue;
       if (e.only && !e.only.includes(ctx.culture.key)) continue;
-      add2(e.w, ((_a10 = e.x) != null ? _a10 : 1) * mult, (_d4 = (_c5 = (_b5 = e.t) != null ? _b5 : VESSEL_DATA.listTones[list]) != null ? _c5 : AIR_LAND.listTones[list]) != null ? _d4 : []);
+      add2(e.w, ((_a11 = e.x) != null ? _a11 : 1) * mult, (_d4 = (_c5 = (_b5 = e.t) != null ? _b5 : VESSEL_DATA.listTones[list]) != null ? _c5 : AIR_LAND.listTones[list]) != null ? _d4 : []);
     }
   };
-  const own = (_a9 = ctx.culture.lists) != null ? _a9 : {};
+  const own = (_a10 = ctx.culture.lists) != null ? _a10 : {};
   const space = ctx.module === "spacecraft";
   const airLand = isAirLand(ctx.module);
   if (name === "techAdj" || name === "techNoun") {
@@ -120350,8 +120389,8 @@ function town(ctx) {
   return void 0;
 }
 var personLabel = (ctx) => {
-  var _a9;
-  return (_a9 = VESSEL_DATA.personLabels[ctx.fn]) != null ? _a9 : "owner";
+  var _a10;
+  return (_a10 = VESSEL_DATA.personLabels[ctx.fn]) != null ? _a10 : "owner";
 };
 function inventedPerson2(ctx) {
   return groupPerson(ctx.setting, !!ctx.culture.surnames, ctx.rng, flavourAnimals(ctx.culture));
@@ -120370,7 +120409,7 @@ var withMod = (text, mod) => mod === "poss" ? groupPossessive(text, false) : mod
 var LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 var BIRD_CACHE = /* @__PURE__ */ new WeakMap();
 function birdWords(culture, catalogue) {
-  var _a9, _b4;
+  var _a10, _b4;
   let cache = BIRD_CACHE.get(catalogue);
   if (!cache) {
     cache = { set: new Set(catalogue.all.slice(1, 13).flatMap((b) => b.birds.map(([w]) => w.toLowerCase()))), byCulture: /* @__PURE__ */ new Map() };
@@ -120380,13 +120419,13 @@ function birdWords(culture, catalogue) {
   if (!found) {
     const set = cache.set;
     const own = [...cultureAnimals(culture.key), ...flavourAnimals(culture)].filter((w) => set.has(w.toLowerCase()));
-    found = [...new Set(own.length > 0 ? own : ((_b4 = (_a9 = catalogue.find("temperate")) == null ? void 0 : _a9.birds) != null ? _b4 : []).map(([w]) => w))];
+    found = [...new Set(own.length > 0 ? own : ((_b4 = (_a10 = catalogue.find("temperate")) == null ? void 0 : _a10.birds) != null ? _b4 : []).map(([w]) => w))];
     cache.byCulture.set(culture.key, found);
   }
   return found;
 }
 function baseToken(ctx, name) {
-  var _a9;
+  var _a10;
   const rng = ctx.rng;
   const placeholders = ctx.mode === "placeholders";
   switch (name) {
@@ -120406,7 +120445,7 @@ function baseToken(ctx, name) {
     case "scientist":
       return placeholders ? "[scientist]" : inventedPerson2(ctx);
     case "holy":
-      return placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, (_a9 = ctx.asked) != null ? _a9 : ctx.culture.key, ctx.saintEra);
+      return placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, (_a10 = ctx.asked) != null ? _a10 : ctx.culture.key, ctx.saintEra);
     case "n":
       return String(1 + Math.floor(rng() * 99));
     case "ordinal": {
@@ -120475,12 +120514,12 @@ function renderTokens2(ctx, pattern, hooks2) {
   let index = -1;
   let nameUsed = false;
   const out = pattern.replace(/\{([^}]+)\}/g, (_m, raw, at) => {
-    var _a9, _b4;
+    var _a10, _b4;
     if (failed) return "";
     index++;
     const [name, mod] = raw.split(":");
     let piece;
-    const fixed = (_a9 = hooks2 == null ? void 0 : hooks2.byIndex) == null ? void 0 : _a9.get(index);
+    const fixed = (_a10 = hooks2 == null ? void 0 : hooks2.byIndex) == null ? void 0 : _a10.get(index);
     if (fixed) piece = fixed.text;
     else if ((hooks2 == null ? void 0 : hooks2.byName) && !nameUsed && hooks2.byName.name === name) {
       piece = hooks2.byName.text;
@@ -120566,30 +120605,30 @@ function blocked(ctx, guard, name, prefix) {
   return false;
 }
 function acceptable3(ctx, guard, name) {
-  var _a9;
+  var _a10;
   const counted3 = countedWords(name);
   if (counted3.length === 0 || counted3.length > 8) return false;
   if (repeatsContent(counted3)) return false;
   if (blocked(ctx, guard, name)) return false;
-  if (breaksVesselWords(name, ctx.module) || breaksSaintsOrStones(name, (_a9 = ctx.asked) != null ? _a9 : ctx.culture.key, ctx.saintEra)) return false;
+  if (breaksVesselWords(name, ctx.module) || breaksSaintsOrStones(name, (_a10 = ctx.asked) != null ? _a10 : ctx.culture.key, ctx.saintEra)) return false;
   if (ctx.module === "spacecraft" && hasSpaceBlock(name)) return false;
   return true;
 }
 var SENSITIVE_TOKENS = new RegExp(`\\{(${VESSEL_DATA.safeguards.sensitiveLists.join("|")})[}:]`);
 function vesselShapeTones(p, own = []) {
-  var _a9;
+  var _a10;
   const out = new Set(own);
-  for (const m of p.matchAll(/\{([^}:+]+)/g)) for (const t of (_a9 = VESSEL_DATA.listTones[m[1]]) != null ? _a9 : []) out.add(t);
+  for (const m of p.matchAll(/\{([^}:+]+)/g)) for (const t of (_a10 = VESSEL_DATA.listTones[m[1]]) != null ? _a10 : []) out.add(t);
   return GROUP_TONES.filter((t) => out.has(t));
 }
 function roleWeights(ctx) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o;
   const c = ctx.culture;
   const airLand = isAirLand(ctx.module);
   const base = airLand ? { ...AIR_LAND.roleWeights[ctx.module][ctx.fn] } : { ...VESSEL_DATA.roleWeights[ctx.module][ctx.fn] };
   if (airLand) {
     const rules = AIR_LAND.roleRules[ctx.module];
-    for (const [role, levels] of Object.entries((_a9 = rules.zeroOutside) != null ? _a9 : {})) if (!levels.includes(ctx.level)) delete base[role];
+    for (const [role, levels] of Object.entries((_a10 = rules.zeroOutside) != null ? _a10 : {})) if (!levels.includes(ctx.level)) delete base[role];
     for (const role of (_c4 = (_b4 = rules.zeroAt) == null ? void 0 : _b4[ctx.level]) != null ? _c4 : []) delete base[role];
     for (const [role, m] of Object.entries((_e3 = (_d3 = rules.multAt) == null ? void 0 : _d3[ctx.level]) != null ? _e3 : {})) if (base[role] !== void 0) base[role] *= m;
     for (const [role, fns] of Object.entries((_f = rules.zeroInFn) != null ? _f : {})) if ((_g = fns[ctx.fn]) == null ? void 0 : _g.includes(ctx.level)) delete base[role];
@@ -120611,10 +120650,10 @@ function roleWeights(ctx) {
   return out;
 }
 function roleShapes(ctx, role, only) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m;
   const c = ctx.culture;
   const holy2 = holyType(ctx);
-  const shapes = [...VESSEL_DATA.shapes.filter((s) => s.role === role), ...((_a9 = c.shapes) != null ? _a9 : []).filter((s) => s.role === role)];
+  const shapes = [...VESSEL_DATA.shapes.filter((s) => s.role === role), ...((_a10 = c.shapes) != null ? _a10 : []).filter((s) => s.role === role)];
   const airLand = isAirLand(ctx.module);
   if (airLand) {
     for (const sh of AIR_LAND.shapes) if (sh.role === role && ((_b4 = sh.mod) == null ? void 0 : _b4.includes(ctx.module))) shapes.push(sh);
@@ -120674,14 +120713,14 @@ function stylePlans(ctx) {
 function availableStyles(module2, setting, technology) {
   if (isAirLand(module2)) {
     return VESSEL_DATA.styles.filter((st) => {
-      var _a9;
-      const rule = (_a9 = AIR_LAND.styles[st.key]) == null ? void 0 : _a9[module2];
+      var _a10;
+      const rule = (_a10 = AIR_LAND.styles[st.key]) == null ? void 0 : _a10[module2];
       if (!rule || !st.settings.includes(setting)) return false;
       if (rule === true) return true;
       return (Array.isArray(rule) ? rule : [rule]).includes(technology != null ? technology : "");
     }).map((st) => {
-      var _a9;
-      return ((_a9 = AIR_LAND.styleLabels[module2]) == null ? void 0 : _a9[st.key]) ? { ...st, label: AIR_LAND.styleLabels[module2][st.key] } : st;
+      var _a10;
+      return ((_a10 = AIR_LAND.styleLabels[module2]) == null ? void 0 : _a10[st.key]) ? { ...st, label: AIR_LAND.styleLabels[module2][st.key] } : st;
     });
   }
   return VESSEL_DATA.styles.filter((st) => st.modules.includes(module2) && st.settings.includes(setting));
@@ -120693,8 +120732,8 @@ function realPrefix(ctx) {
     (r) => (r.asked ? !!ctx.asked && r.asked.includes(ctx.asked) : (!r.cultures || r.cultures.includes(ctx.culture.key)) && !(own && r.cultures)) && r.fn.includes(ctx.fn) && inRange(r.k, ctx.level)
   );
   return pickWeighted7(rows.map((r) => {
-    var _a9;
-    return [r.p, (_a9 = r.x) != null ? _a9 : 1];
+    var _a10;
+    return [r.p, (_a10 = r.x) != null ? _a10 : 1];
   }), ctx.rng);
 }
 var PLACEHOLDER_TOKENS2 = /* @__PURE__ */ new Set(["town", "surname", "womanName", "person", "president", "scientist", "holy", "manName", "realm"]);
@@ -120737,8 +120776,8 @@ function makeCode(ctx, rng, classLetter) {
   }
   const row = AIR_LAND.codes.landVehicles.rows.find(
     (r) => {
-      var _a9;
-      return r.fn.includes(ctx.fn) && inRange(r.k, level) && (!r.cultures || r.cultures.includes(ctx.culture.key)) && !((_a9 = r.notCultures) == null ? void 0 : _a9.includes(ctx.culture.key));
+      var _a10;
+      return r.fn.includes(ctx.fn) && inRange(r.k, level) && (!r.cultures || r.cultures.includes(ctx.culture.key)) && !((_a10 = r.notCultures) == null ? void 0 : _a10.includes(ctx.culture.key));
     }
   );
   if (!row) return void 0;
@@ -120746,9 +120785,9 @@ function makeCode(ctx, rng, classLetter) {
   return code ? { before: code } : void 0;
 }
 function typeFamilyPool(ctx) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const T = AIR_LAND.types;
-  const rules = (_a9 = T.levelRules[ctx.module]) != null ? _a9 : {};
+  const rules = (_a10 = T.levelRules[ctx.module]) != null ? _a10 : {};
   let w = { ...(_b4 = T.weights[ctx.module][ctx.fn]) != null ? _b4 : {} };
   const replace = rules[`${ctx.level}:${ctx.fn}`];
   if (replace == null ? void 0 : replace.replace) w = { ...replace.replace };
@@ -120759,36 +120798,36 @@ function typeFamilyPool(ctx) {
   }
   const lean = (_e3 = T.leanings[ctx.culture.key]) != null ? _e3 : {};
   return Object.entries(w).map(([f, n]) => {
-    var _a10;
-    return [f, n * ((_a10 = lean[f]) != null ? _a10 : 1)];
+    var _a11;
+    return [f, n * ((_a11 = lean[f]) != null ? _a11 : 1)];
   }).filter(([, n]) => n > 0);
 }
 function typeShapes(ctx, family) {
-  var _a9, _b4;
+  var _a10, _b4;
   const T = AIR_LAND.types;
   if (family === "designation") {
     const lean = T.designationLean[ctx.culture.key];
-    const all = Object.entries((_a9 = T.designation[ctx.module]) != null ? _a9 : {}).map(([key2, v]) => typeof v === "string" ? { key: key2, p: v, w: 1, t: ["plain"] } : { key: key2, p: v.p, w: 1, t: ["plain"], k: v.k, fn: v.fn }).filter((sh) => tagOk2(ctx, sh.k) && (!sh.fn || sh.fn.includes(ctx.fn)));
+    const all = Object.entries((_a10 = T.designation[ctx.module]) != null ? _a10 : {}).map(([key2, v]) => typeof v === "string" ? { key: key2, p: v, w: 1, t: ["plain"] } : { key: key2, p: v.p, w: 1, t: ["plain"], k: v.k, fn: v.fn }).filter((sh) => tagOk2(ctx, sh.k) && (!sh.fn || sh.fn.includes(ctx.fn)));
     const leaned = lean ? all.filter((sh) => lean.includes(sh.key)) : [];
     return leaned.length > 0 ? leaned : all;
   }
   return ((_b4 = T.families[family]) != null ? _b4 : []).map((v) => {
-    var _a10, _b5;
-    return typeof v === "string" ? { p: v, w: 1, t: [] } : { p: v.p, w: (_a10 = v.w) != null ? _a10 : 1, t: (_b5 = v.t) != null ? _b5 : [] };
+    var _a11, _b5;
+    return typeof v === "string" ? { p: v, w: 1, t: [] } : { p: v.p, w: (_a11 = v.w) != null ? _a11 : 1, t: (_b5 = v.t) != null ? _b5 : [] };
   });
 }
 function generateVesselNames(options) {
   return mendBatch(generateVesselNamesUnmended(options));
 }
 function generateVesselNamesUnmended(options) {
-  var _a9;
+  var _a10;
   const batch = generateVesselNamesCore(options);
   if (options.signature === false || fillModeOf(options.people) || options.series || options.context || options.module === "spacecraft" || options.function || options.naming === "types" || options.style && options.style !== "none" || options.shape) return batch;
-  const guards = (_a9 = options.safeguards) != null ? _a9 : { block: VESSEL_DATA.safeguards.block, flag: VESSEL_DATA.safeguards.flag, flagListBlocks: VESSEL_DATA.safeguards.flagListBlocks };
+  const guards = (_a10 = options.safeguards) != null ? _a10 : { block: VESSEL_DATA.safeguards.block, flag: VESSEL_DATA.safeguards.flag, flagListBlocks: VESSEL_DATA.safeguards.flagListBlocks };
   const block = new Set([...guards.block, ...guards.flagListBlocks ? guards.flag : []].map(normForBlock));
   const ok = (text) => {
-    var _a10;
-    return !breaksSaintsOrStones(text, options.culture, (_a10 = options.genre) != null ? _a10 : "fantasy") && !block.has(normForBlock(text)) && !breaksVesselWords(text, options.module) && (options.people !== "invented" || noBracket(text));
+    var _a11;
+    return !breaksSaintsOrStones(text, options.culture, (_a11 = options.genre) != null ? _a11 : "fantasy") && !block.has(normForBlock(text)) && !breaksVesselWords(text, options.module) && (options.people !== "invented" || noBracket(text));
   };
   return {
     ...batch,
@@ -120804,8 +120843,8 @@ function generateVesselNamesUnmended(options) {
   };
 }
 function generateVesselNamesCore(options) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
-  if (options.culture && options.culture !== "general" && options.culture !== "norman-british" && ((_a9 = findVesselCulture(options.culture)) == null ? void 0 : _a9.key) === "general" && options.prefixes && options.module !== "ships") options = { ...options, prefixes: false };
+  var _a10, _b4, _c4, _d3, _e3, _f;
+  if (options.culture && options.culture !== "general" && options.culture !== "norman-british" && ((_a10 = findVesselCulture(options.culture)) == null ? void 0 : _a10.key) === "general" && options.prefixes && options.module !== "ships") options = { ...options, prefixes: false };
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateVesselNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.genre, series: options.series, settlementPlaces: true });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
@@ -120847,13 +120886,13 @@ function generateVesselNamesCore(options) {
   };
   const styleShare = !style ? 0 : style.key === "oceanic" && culture.sensitive ? 1 : culture.key === "general" ? VESSEL_DATA.styleShare.general : VESSEL_DATA.styleShare.default;
   const newCtx4 = (level, fn) => {
-    var _a10, _b5;
+    var _a11, _b5;
     return {
       rng,
       module: module2,
       setting,
       culture,
-      mode: (_a10 = options.people) != null ? _a10 : "placeholders",
+      mode: (_a11 = options.people) != null ? _a11 : "placeholders",
       tone,
       level,
       customs: customsLevel(culture, level, module2),
@@ -120980,7 +121019,7 @@ function generateVesselNamesCore(options) {
     return void 0;
   }
   function typeFamilyBatch() {
-    var _a10, _b5, _c5;
+    var _a11, _b5, _c5;
     const level = pickOne2(levelPool, rng);
     const fn = chosenFn != null ? chosenFn : pickWeighted7(fnChoices(level).map((f) => [f, f.w]), rng);
     if (!fn) return;
@@ -120999,7 +121038,7 @@ function generateVesselNamesCore(options) {
       const R = AIR_LAND.types.rankInitial;
       if (family === "rank") {
         const initials = /* @__PURE__ */ new Map();
-        for (const [e] of pool2(ctx, "rank")) initials.set(e.w.charAt(0), ((_a10 = initials.get(e.w.charAt(0))) != null ? _a10 : 0) + 1);
+        for (const [e] of pool2(ctx, "rank")) initials.set(e.w.charAt(0), ((_a11 = initials.get(e.w.charAt(0))) != null ? _a11 : 0) + 1);
         const enough = [...initials].filter(([, n]) => n >= count);
         const choices = enough.length > 0 ? enough : [...initials].sort((a, b) => b[1] - a[1]).slice(0, 1);
         letter = culture.key === R.culture && fn.key === R.fn && rng() < R.share && initials.has(R.letter) ? R.letter : pickWeighted7(choices, rng);
@@ -121056,7 +121095,7 @@ function generateVesselNamesCore(options) {
     return "KA";
   }
   function drawRuleClass() {
-    var _a10;
+    var _a11;
     if (!isAirLand(module2) || !chosenFn) return false;
     const fn = chosenFn.key;
     const level = pickOne2(levelPool, rng);
@@ -121065,7 +121104,7 @@ function generateVesselNamesCore(options) {
     if (!kind && module2 === "aircraft" && fn === "airliner" && culture.key === "american" && level === "A4" && rng() < 0.5) kind = "clipper";
     if (!kind && (module2 === "aircraft" && (fn === "airliner" || fn === "bomber") || module2 === "landVehicles" && fn === "war" && (level === "L3" || level === "L4")) && rng() < 0.4) kind = "letter";
     if (!kind) return false;
-    const placeholders = ((_a10 = options.people) != null ? _a10 : "placeholders") === "placeholders";
+    const placeholders = ((_a11 = options.people) != null ? _a11 : "placeholders") === "placeholders";
     const info = { anchor: kind, value: null, counter: null };
     const used = /* @__PURE__ */ new Set();
     const varies = (record) => record.some((d) => !(placeholders && PLACEHOLDER_TOKENS2.has(d.name)));
@@ -121126,10 +121165,10 @@ function generateVesselNamesCore(options) {
     return true;
   }
   function drawClass() {
-    var _a10, _b5, _c5, _d4;
+    var _a11, _b5, _c5, _d4;
     const level = pickOne2(levelPool, rng);
     const fn = chosenFn.key;
-    const placeholders = ((_a10 = options.people) != null ? _a10 : "placeholders") === "placeholders";
+    const placeholders = ((_a11 = options.people) != null ? _a11 : "placeholders") === "placeholders";
     const isPlaceholder = (d) => placeholders && PLACEHOLDER_TOKENS2.has(d.name);
     let first;
     for (let i = 0; i < 40 && !first; i++) {
@@ -121193,9 +121232,9 @@ function generateVesselNamesCore(options) {
   }
 }
 registerResolver("ship", (req) => {
-  var _a9;
+  var _a10;
   try {
-    return (_a9 = generateVesselNamesUnmended({ module: "ships", culture: req.culture, genre: fillGenre(req.era), people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a9.text;
+    return (_a10 = generateVesselNamesUnmended({ module: "ships", culture: req.culture, genre: fillGenre(req.era), people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a10.text;
   } catch (e) {
     return void 0;
   }
@@ -121209,28 +121248,29 @@ var REALM_NAMED_FOR = REALM_DATA.namedFor;
 var REALM_CULTURES = BYNAME_CULTURES_5C;
 var DYNASTY_CULTURES = REALM_DATA.dynastyCultures;
 var eraCode = (era) => {
-  var _a9, _b4;
-  return (_b4 = (_a9 = REALM_ERAS.find((e) => e.key === era)) == null ? void 0 : _a9.code) != null ? _b4 : "MD";
+  var _a10, _b4;
+  return (_b4 = (_a10 = REALM_ERAS.find((e) => e.key === era)) == null ? void 0 : _a10.code) != null ? _b4 : "MD";
 };
 function namedForOffered(key2, era) {
   const n = REALM_NAMED_FOR.find((x) => x.key === key2);
   return !!n && (!n.eras || n.eras.includes(eraCode(era)));
 }
 function homelandBiome(culture) {
-  var _a9, _b4, _c4;
-  return (_c4 = (_b4 = (_a9 = WORLD_CULTURES.find((c) => c.id === culture)) == null ? void 0 : _a9.homelandBiome) != null ? _b4 : REALM_DATA.homeland[culture]) != null ? _c4 : "temperate";
+  var _a10, _b4, _c4;
+  return (_c4 = (_b4 = (_a10 = WORLD_CULTURES.find((c) => c.id === culture)) == null ? void 0 : _a10.homelandBiome) != null ? _b4 : REALM_DATA.homeland[culture]) != null ? _c4 : "temperate";
 }
 var COLONIAL_CULTURES = /* @__PURE__ */ new Set(["norman-british", "english", "french", "dutch", "spanish", "portuguese", "italian", "german", "scandinavian", "indian", "chinese", "japanese", "korean", "aztec", "maya", "andean", "polynesian", "american", "west-african", "general", "iberian"]);
+var NOT_YET_COLONIAL = /* @__PURE__ */ new Set(["AN", "MD"]);
 var FORM_CACHE = /* @__PURE__ */ new Map();
 function cultureForms(culture, era) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
+  var _a10, _b4, _c4, _d3, _e3, _f;
   const key2 = `${culture}|${era}`;
   const cached = FORM_CACHE.get(key2);
   if (cached) return cached;
   const c = REALM_DATA.cultures[culture];
   const out = [];
   for (const f of REALM_DATA.forms) {
-    let w = f.era[era] * ((_a9 = c == null ? void 0 : c.mult[f.w]) != null ? _a9 : 1) * ((_d3 = (_c4 = (_b4 = c == null ? void 0 : c.eraMult) == null ? void 0 : _b4[era]) == null ? void 0 : _c4[f.w]) != null ? _d3 : 1);
+    let w = f.era[era] * ((_a10 = c == null ? void 0 : c.mult[f.w]) != null ? _a10 : 1) * ((_d3 = (_c4 = (_b4 = c == null ? void 0 : c.eraMult) == null ? void 0 : _b4[era]) == null ? void 0 : _c4[f.w]) != null ? _d3 : 1);
     if (f.w === "Colonial Authority" && !COLONIAL_CULTURES.has(culture)) w = 0;
     out.push([{ w: f.w, pl: f.pl, g: f.g, t: (_e3 = f.t) != null ? _e3 : [], compound: !!f.compound, peoplesOnly: !!f.peoplesOnly, culture: false }, w]);
   }
@@ -121242,21 +121282,21 @@ function cultureForms(culture, era) {
   return live5;
 }
 function characterMult(character, form) {
-  var _a9, _b4;
+  var _a10, _b4;
   const m = REALM_DATA.characterMult[character];
   if (!m) return 1;
-  return (_b4 = (_a9 = m.forms[form.w]) != null ? _a9 : m.groups[form.g]) != null ? _b4 : 1;
+  return (_b4 = (_a10 = m.forms[form.w]) != null ? _a10 : m.groups[form.g]) != null ? _b4 : 1;
 }
 var ALL_FORMS = [.../* @__PURE__ */ new Set([...REALM_DATA.forms.map((f) => f.w), ...Object.values(REALM_DATA.cultures).flatMap((c) => {
-  var _a9;
-  return ((_a9 = c.forms) != null ? _a9 : []).map((f) => f.w);
+  var _a10;
+  return ((_a10 = c.forms) != null ? _a10 : []).map((f) => f.w);
 })])];
 var COMPOUND_FORMS = REALM_DATA.forms.filter((f) => f.compound).map((f) => f.w);
 var formGroup = (w) => {
-  var _a9, _b4, _c4;
-  return (_c4 = (_a9 = REALM_DATA.forms.find((f) => f.w === w)) == null ? void 0 : _a9.g) != null ? _c4 : (_b4 = Object.values(REALM_DATA.cultures).flatMap((c) => {
-    var _a10;
-    return (_a10 = c.forms) != null ? _a10 : [];
+  var _a10, _b4, _c4;
+  return (_c4 = (_a10 = REALM_DATA.forms.find((f) => f.w === w)) == null ? void 0 : _a10.g) != null ? _c4 : (_b4 = Object.values(REALM_DATA.cultures).flatMap((c) => {
+    var _a11;
+    return (_a11 = c.forms) != null ? _a11 : [];
   }).find((f) => f.w === w)) == null ? void 0 : _b4.g;
 };
 function compatibleModifiers(form, era) {
@@ -121293,14 +121333,14 @@ function identityLists(biome, terrain) {
   if (cached) return cached;
   const lists = /* @__PURE__ */ new Map();
   for (const [name, entries] of Object.entries(REALM_DATA.lists)) lists.set(name, entries.map((e) => {
-    var _a9;
-    return [e, (_a9 = e.x) != null ? _a9 : 1];
+    var _a10;
+    return [e, (_a10 = e.x) != null ? _a10 : 1];
   }));
   if (biome.space && biome.scale) {
     const chosenTerrains = terrain && terrain !== "any" ? [terrain] : availableTerrains(biome).map((t) => t.id);
     const phrases = [...new Set(chosenTerrains.flatMap((t) => {
-      var _a9;
-      return ((_a9 = biome.land[t]) != null ? _a9 : []).map(([w]) => w);
+      var _a10;
+      return ((_a10 = biome.land[t]) != null ? _a10 : []).map(([w]) => w);
     }))];
     lists.set("landPl", phrases.map((w) => [{ w }, 1]));
     lists.set("waterPl", []);
@@ -121333,8 +121373,8 @@ function identityLists(biome, terrain) {
   return lists;
 }
 var wordToneOf = (list, e) => {
-  var _a9, _b4, _c4;
-  return (_c4 = (_b4 = (_a9 = REALM_DATA.wordTones[list]) == null ? void 0 : _a9[e.w]) != null ? _b4 : e.t) != null ? _c4 : [];
+  var _a10, _b4, _c4;
+  return (_c4 = (_b4 = (_a10 = REALM_DATA.wordTones[list]) == null ? void 0 : _a10[e.w]) != null ? _b4 : e.t) != null ? _c4 : [];
 };
 function listPool(ctx, name) {
   const key2 = `${name}|${ctx.character}`;
@@ -121345,9 +121385,9 @@ function listPool(ctx, name) {
   return result;
 }
 function buildListPool(ctx, name) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const out = [];
-  for (const [e, w] of (_a9 = ctx.lists.get(name)) != null ? _a9 : []) {
+  for (const [e, w] of (_a10 = ctx.lists.get(name)) != null ? _a10 : []) {
     if (e.eras && !e.eras.includes(ctx.era)) continue;
     if (e.biome && e.biome !== ctx.biome.id) continue;
     if (e.character && e.character !== ctx.character) continue;
@@ -121378,32 +121418,32 @@ function listWord3(ctx, name, keep) {
   return e.w;
 }
 function gnWord(ctx, name, keep, setting = ctx.setting) {
-  var _a9;
-  const pool3 = groupListWords(name, setting, (_a9 = ctx.scale) != null ? _a9 : "any").filter(([w2]) => !keep || keep(w2)).map(([w2, n]) => [w2, n * toneFactor(wordTones(name, w2), ctx.tone)]).filter(([, n]) => n > 0);
+  var _a10;
+  const pool3 = groupListWords(name, setting, (_a10 = ctx.scale) != null ? _a10 : "any").filter(([w2]) => !keep || keep(w2)).map(([w2, n]) => [w2, n * toneFactor(wordTones(name, w2), ctx.tone)]).filter(([, n]) => n > 0);
   const w = pickWeighted7(pool3, ctx.rng);
   if (w !== void 0) for (const t of wordTones(name, w)) ctx.drawn.add(t);
   return w;
 }
 function drawForm(ctx, keep) {
   const pool3 = cultureForms(ctx.culture, ctx.era).filter(([f2]) => keep(f2)).map(([f2, w]) => {
-    var _a9, _b4;
-    return [f2, w * characterMult(ctx.character, f2) * toneFactor(f2.t, ctx.tone) * (ctx.scale ? (_b4 = (_a9 = REALM_DATA.spaceForms[f2.w]) == null ? void 0 : _a9[ctx.scale]) != null ? _b4 : 1 : 1)];
+    var _a10, _b4;
+    return [f2, w * characterMult(ctx.character, f2) * toneFactor(f2.t, ctx.tone) * (ctx.scale ? (_b4 = (_a10 = REALM_DATA.spaceForms[f2.w]) == null ? void 0 : _a10[ctx.scale]) != null ? _b4 : 1 : 1)];
   }).filter(([, w]) => w > 0);
   const f = pickWeighted7(pool3, ctx.rng);
   if (f) for (const t of f.t) ctx.drawn.add(t);
   return f;
 }
 function drawModifier(ctx) {
-  var _a9, _b4;
-  const form = (_a9 = ctx.form) == null ? void 0 : _a9.w;
+  var _a10, _b4;
+  const form = (_a10 = ctx.form) == null ? void 0 : _a10.w;
   if (!form) return void 0;
   const plain = compatibleModifiers(form, ctx.era);
   const ideology = ideologyFor(form, ctx.era);
   const fromIdeology = ideology && (plain.length === 0 || ctx.rng() < REALM_DATA.ideology.share);
   const entries = fromIdeology ? REALM_DATA.ideology.words : plain;
   const pool3 = entries.map((e2) => {
-    var _a10, _b5;
-    return [e2, ((_a10 = e2.x) != null ? _a10 : 1) * toneFactor((_b5 = e2.t) != null ? _b5 : [], ctx.tone)];
+    var _a11, _b5;
+    return [e2, ((_a11 = e2.x) != null ? _a11 : 1) * toneFactor((_b5 = e2.t) != null ? _b5 : [], ctx.tone)];
   }).filter(([, w]) => w > 0);
   const e = pickWeighted7(pool3, ctx.rng);
   if (!e) return void 0;
@@ -121423,12 +121463,12 @@ function place2(ctx) {
   return void 0;
 }
 function token4(ctx, name, shape, kind) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const rng = ctx.rng;
   switch (name) {
     case "form":
     case "federalForm":
-      return (_a9 = ctx.form) == null ? void 0 : _a9.w;
+      return (_a10 = ctx.form) == null ? void 0 : _a10.w;
     case "modifier":
       return ctx.modifier = drawModifier(ctx);
     case "collNoun":
@@ -121445,8 +121485,8 @@ function token4(ctx, name, shape, kind) {
     }
     case "landIdentity": {
       const live5 = REALM_DATA.landIdentity.filter((s) => [...s.p.matchAll(/\{(\w+)\}/g)].every((m) => {
-        var _a10, _b5;
-        return ((_b5 = (_a10 = ctx.lists.get(m[1])) == null ? void 0 : _a10.length) != null ? _b5 : 1) > 0;
+        var _a11, _b5;
+        return ((_b5 = (_a11 = ctx.lists.get(m[1])) == null ? void 0 : _a11.length) != null ? _b5 : 1) > 0;
       }));
       const p = pickWeighted7(live5.map((s) => [s.p, s.w]), rng);
       return renderTokens3(ctx, p, shape, kind);
@@ -121522,9 +121562,9 @@ function breaksRealmWords(text) {
 var COLOUR_BEFORE_PEOPLE = new RegExp(`\\b(${groupListWords("colour", "FL").map(([w]) => w).join("|")}) (Peoples|Folk|Kin)\\b`);
 var TRIBAL_POOLS = /* @__PURE__ */ new Map();
 function tribalPool(tradition, biome, terrain, custom) {
-  var _a9, _b4;
+  var _a10, _b4;
   const data = custom != null ? custom : biome.custom ? biome : void 0;
-  const key2 = `${tradition}|${data ? (_b4 = (_a9 = data.custom) == null ? void 0 : _a9.path) != null ? _b4 : biome.id : biome.id}|${terrain}`;
+  const key2 = `${tradition}|${data ? (_b4 = (_a10 = data.custom) == null ? void 0 : _a10.path) != null ? _b4 : biome.id : biome.id}|${terrain}`;
   let found = TRIBAL_POOLS.get(key2);
   if (!found) {
     found = generateTribalNames({ tradition, ...data ? { biomeData: data } : { biome: biome.id }, terrain, count: 120, seed: 1789 }).names.map((n) => n.name).filter((n) => !n.includes("["));
@@ -121536,15 +121576,15 @@ function generateRealmNames(options) {
   return mendBatch(generateRealmNamesUnmended(options));
 }
 function generateRealmNamesUnmended(options) {
-  var _a9, _b4;
+  var _a10, _b4;
   const batch = generateRealmNamesCore(options);
   if (options.signature === false || fillModeOf(options.people) || options.character || options.namedFor && options.namedFor !== "anything") return batch;
   const requested = REALM_CULTURES.some((c) => c.key === options.culture) ? options.culture : "general";
-  const guards = (_a9 = options.safeguards) != null ? _a9 : { block: REALM_DATA.safeguards.block, flag: REALM_DATA.safeguards.flag, flagListBlocks: REALM_DATA.safeguards.flagListBlocks };
+  const guards = (_a10 = options.safeguards) != null ? _a10 : { block: REALM_DATA.safeguards.block, flag: REALM_DATA.safeguards.flag, flagListBlocks: REALM_DATA.safeguards.flagListBlocks };
   const block = new Set([...guards.block, ...guards.flagListBlocks ? guards.flag : []].map(normForBlock));
   const ok = (text) => {
-    var _a10;
-    return !breaksSaintsOrStones(text, requested, eraCode((_a10 = options.era) != null ? _a10 : "medieval")) && !block.has(normForBlock(text)) && !breaksRealmWords(text) && !breaksGroupColourRule(text) && (options.people !== "invented" || noBracket(text));
+    var _a11;
+    return !breaksSaintsOrStones(text, requested, eraCode((_a11 = options.era) != null ? _a11 : "medieval")) && !block.has(normForBlock(text)) && !breaksRealmWords(text) && !breaksGroupColourRule(text) && (options.people !== "invented" || noBracket(text));
   };
   return {
     ...batch,
@@ -121557,9 +121597,9 @@ function generateRealmNamesUnmended(options) {
   };
 }
 function generateRealmNamesCore(options) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateRealmNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: (_a9 = options.era) != null ? _a9 : options.genre, saintEra: eraCode((_b4 = options.era) != null ? _b4 : "medieval"), settlementPlaces: true });
+  if (fillMode) return fillPeopleBatch(generateRealmNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: (_a10 = options.era) != null ? _a10 : options.genre, saintEra: eraCode((_b4 = options.era) != null ? _b4 : "medieval"), settlementPlaces: true });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   const rng = mulberry32(seed);
   const notices = [];
@@ -121587,32 +121627,35 @@ function generateRealmNamesCore(options) {
   const chosen = options.character ? REALM_CHARACTERS.find((c) => c.key === options.character) : void 0;
   if (options.character && !chosen) notices.push(`\u201C${options.character}\u201D isn't a realm character; using any.`);
   const characters = REALM_CHARACTERS.map((c) => {
-    var _a10, _b5;
-    return [c.key, c.w * ((_b5 = (_a10 = c.eraMult) == null ? void 0 : _a10[era]) != null ? _b5 : 1)];
+    var _a11, _b5;
+    return [c.key, c.w * ((_b5 = (_a11 = c.eraMult) == null ? void 0 : _a11[era]) != null ? _b5 : 1)];
   }).filter(([, w]) => w > 0);
   const guards = (_p = options.safeguards) != null ? _p : { block: REALM_DATA.safeguards.block, flag: REALM_DATA.safeguards.flag, flagListBlocks: REALM_DATA.safeguards.flagListBlocks };
   const pools2 = /* @__PURE__ */ new Map();
   const block = new Set([...guards.block, ...guards.flagListBlocks ? guards.flag : []].map(normForBlock));
   const tribal = () => {
-    var _a10, _b5;
-    const peopleBiome = landBiome2.space ? (_a10 = biomes.find(homelandBiome(culture))) != null ? _a10 : biomes.find("temperate") : biome;
+    var _a11, _b5;
+    const peopleBiome = landBiome2.space ? (_a11 = biomes.find(homelandBiome(culture))) != null ? _a11 : biomes.find("temperate") : biome;
     const pool3 = tribalPool((_b5 = REALM_DATA.tribal[culture]) != null ? _b5 : "general", peopleBiome, landBiome2.space ? "any" : terrain, landBiome2.space ? void 0 : options.biomeData);
     return pool3.length > 0 ? pickOne3(pool3, rng) : void 0;
   };
   const namedForWeights = (character) => Object.entries(REALM_DATA.namedForWeights[character]).filter(([k]) => namedForOffered(k, REALM_ERAS.find((e) => e.code === era).key)).map(([k, w]) => {
-    var _a10, _b5;
-    return [k, w * (k === "people" ? (_b5 = (_a10 = REALM_DATA.cultures[culture]) == null ? void 0 : _a10.peoplesMult) != null ? _b5 : 1 : 1)];
+    var _a11, _b5;
+    return [k, w * (k === "people" ? (_b5 = (_a11 = REALM_DATA.cultures[culture]) == null ? void 0 : _a11.peoplesMult) != null ? _b5 : 1 : 1)];
   }).filter(([, w]) => w > 0);
   const chooseShape = (character, nf) => {
-    var _a10, _b5, _c5;
-    const weigh = (shapes, extra = []) => shapes.filter((s2) => (!s2.eras || s2.eras.includes(era)) && (!s2.ceremonialOnly || length === "ceremonial") && !/Colonial/.test(s2.p)).map((s2) => {
-      var _a11;
-      return [s2, s2.w * toneFactor([...extra, ...(_a11 = s2.t) != null ? _a11 : []], tone)];
+    var _a11, _b5, _c5;
+    const weigh = (shapes, extra = []) => shapes.filter((s2) => {
+      var _a12;
+      return (!s2.eras || s2.eras.includes(era)) && (!s2.ceremonialOnly || length === "ceremonial") && (!/Colonial/.test(s2.p) || COLONIAL_CULTURES.has((_a12 = options.culture) != null ? _a12 : "general") && !NOT_YET_COLONIAL.has(era));
+    }).map((s2) => {
+      var _a12;
+      return [s2, s2.w * toneFactor([...extra, ...(_a12 = s2.t) != null ? _a12 : []], tone)];
     }).filter(([, w]) => w > 0);
     const own = REALM_DATA.characterShapes[character];
     if (namedFor === "anything" && own && rng() < own.share) {
       const s2 = pickWeighted7(weigh(own.shapes, own.t), rng);
-      if (s2) return { shape: s2, kind: "character", nf: "character", t: [...(_a10 = own.t) != null ? _a10 : [], ...(_b5 = s2.t) != null ? _b5 : []] };
+      if (s2) return { shape: s2, kind: "character", nf: "character", t: [...(_a11 = own.t) != null ? _a11 : [], ...(_b5 = s2.t) != null ? _b5 : []] };
     }
     const resolved = nf === "anything" ? pickWeighted7(namedForWeights(character), rng) : nf;
     if (!resolved || resolved === "anything") return void 0;
@@ -121621,9 +121664,9 @@ function generateRealmNamesCore(options) {
     return s ? { shape: s, kind, nf: resolved, t: (_c5 = s.t) != null ? _c5 : [] } : void 0;
   };
   const oneName2 = () => {
-    var _a10;
+    var _a11;
     for (let round = 0; round < 2; round++) {
-      const character = (_a10 = chosen == null ? void 0 : chosen.key) != null ? _a10 : pickWeighted7(characters, rng);
+      const character = (_a11 = chosen == null ? void 0 : chosen.key) != null ? _a11 : pickWeighted7(characters, rng);
       if (!character) return void 0;
       for (let i = 0; i < 20; i++) {
         const choice = chooseShape(character, namedFor);
@@ -121635,7 +121678,7 @@ function generateRealmNamesCore(options) {
     return void 0;
   };
   function build(character, choice) {
-    var _a10, _b5, _c5, _d4;
+    var _a11, _b5, _c5, _d4;
     const { shape, kind } = choice;
     const ctx = { saintCulture: REALM_CULTURES.some((c) => c.key === options.culture) ? options.culture : "general", rng, setting, era, culture, character, tone, mode, biome: landBiome2, lists, pools: pools2, tribal, drawn: /* @__PURE__ */ new Set(), values: /* @__PURE__ */ new Map(), scale, catalogue: biomes };
     if (/\{(form|federalForm)\}/.test(shape.p)) {
@@ -121670,10 +121713,10 @@ function generateRealmNamesCore(options) {
     let official = realmCapitals(raw);
     let honorific;
     if (ceremonial && !shape.honorific) {
-      const group = (_c5 = (_b5 = (_a10 = ctx.form) == null ? void 0 : _a10.g) != null ? _b5 : shape.g) != null ? _c5 : "federal";
+      const group = (_c5 = (_b5 = (_a11 = ctx.form) == null ? void 0 : _a11.g) != null ? _b5 : shape.g) != null ? _c5 : "federal";
       const pool3 = REALM_DATA.honorifics[group].map((e) => {
-        var _a11, _b6;
-        return [e, ((_a11 = e.x) != null ? _a11 : 1) * toneFactor((_b6 = e.t) != null ? _b6 : [], tone)];
+        var _a12, _b6;
+        return [e, ((_a12 = e.x) != null ? _a12 : 1) * toneFactor((_b6 = e.t) != null ? _b6 : [], tone)];
       }).filter(([, w]) => w > 0);
       const h = pickWeighted7(pool3, rng);
       if (!h) return void 0;
@@ -121722,16 +121765,16 @@ function generateRealmNamesCore(options) {
   return { names, seed, notices };
 }
 registerRealmSource(({ culture, era, genre, seed, catalogue }) => {
-  var _a9;
-  return (_a9 = generateRealmNamesUnmended({ culture, era, genre, namedFor: "anything", output: "short", people: "invented", count: 1, seed, catalogue }).names[0]) == null ? void 0 : _a9.short;
+  var _a10;
+  return (_a10 = generateRealmNamesUnmended({ culture, era, genre, namedFor: "anything", output: "short", people: "invented", count: 1, seed, catalogue }).names[0]) == null ? void 0 : _a10.short;
 });
 function renderShort(ctx, template, plain) {
   if (template === "same") return plain;
   const keepThe = template.startsWith("the ");
   const out = template.replace(/\{([^}]+)\}/g, (_m, raw) => {
-    var _a9;
+    var _a10;
     const [name, mod] = raw.split(":");
-    const v = (_a9 = ctx.values.get(name)) != null ? _a9 : "";
+    const v = (_a10 = ctx.values.get(name)) != null ? _a10 : "";
     if (mod === "poss") return groupPossessive(v, false);
     if (mod === "pl") return v.startsWith("[") ? v : groupPlural(v);
     return v;
@@ -121739,8 +121782,8 @@ function renderShort(ctx, template, plain) {
   return keepThe ? out : out.replace(/^the /i, "");
 }
 function realmHistoryLabel(genre, fantastic, culture, era, character, tone = "any") {
-  var _a9, _b4, _c4, _d3;
-  const label = lensCultureLabel(culture, (_b4 = (_a9 = REALM_CULTURES.find((c) => c.key === culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4, _c4, _d3;
+  const label = lensCultureLabel(culture, (_b4 = (_a10 = REALM_CULTURES.find((c) => c.key === culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   return [
     "realms and polities",
     SETTING_PHRASES[groupSetting(genre, genre === "scifi" ? false : fantastic)],
@@ -121752,9 +121795,9 @@ function realmHistoryLabel(genre, fantastic, culture, era, character, tone = "an
   ].join(" \xB7 ");
 }
 registerResolver("realm", (req) => {
-  var _a9;
+  var _a10;
   try {
-    return (_a9 = generateRealmNamesUnmended({ culture: req.culture, era: req.era, genre: fillGenre(req.era), namedFor: "anything", output: "short", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a9.short;
+    return (_a10 = generateRealmNamesUnmended({ culture: req.culture, era: req.era, genre: fillGenre(req.era), namedFor: "anything", output: "short", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a10.short;
   } catch (e) {
     return void 0;
   }
@@ -128367,8 +128410,8 @@ var SETTLEMENT_VOCAB = {
   pools: { ...BASE_VOCAB.pools, ...NORTH.vocab.pools, ...NORTH5B.vocab.pools }
 };
 var VOCAB_ERAS = SETTLEMENT_VOCAB.eras;
-var _a4;
-var MONEY_ONLY_CULTURES = (_a4 = SETTLEMENT_VOCAB.moneyOnly) != null ? _a4 : [];
+var _a5;
+var MONEY_ONLY_CULTURES = (_a5 = SETTLEMENT_VOCAB.moneyOnly) != null ? _a5 : [];
 var VOCAB_CULTURES = SETTLEMENT_VOCAB.cultures.filter((c) => !MONEY_ONLY_CULTURES.includes(c));
 var VOCAB_ALL_CULTURES = SETTLEMENT_VOCAB.cultures;
 var VOCAB_CULTURE_GROUPS = Object.keys(SETTLEMENT_VOCAB.cultureGroups);
@@ -128393,15 +128436,15 @@ function entryAllowed(e, where2) {
   return cultureAllowed(e.c, where2.culture, where2.era);
 }
 var regionX = (e, where2) => {
-  var _a9, _b4;
+  var _a10, _b4;
   const region = regionFor(where2);
-  return region ? (_b4 = (_a9 = e.rx) == null ? void 0 : _a9[region]) != null ? _b4 : 1 : 1;
+  return region ? (_b4 = (_a10 = e.rx) == null ? void 0 : _a10[region]) != null ? _b4 : 1 : 1;
 };
 var themeX = (e, where2) => {
-  var _a9;
-  return ((_a9 = e.th) != null ? _a9 : []).reduce((n, t) => {
-    var _a10, _b4;
-    return n * ((_b4 = (_a10 = where2.themes) == null ? void 0 : _a10[t]) != null ? _b4 : 1);
+  var _a10;
+  return ((_a10 = e.th) != null ? _a10 : []).reduce((n, t) => {
+    var _a11, _b4;
+    return n * ((_b4 = (_a11 = where2.themes) == null ? void 0 : _a11[t]) != null ? _b4 : 1);
   }, 1);
 };
 var BUILT_IN_VOCAB = { pools: SETTLEMENT_VOCAB.pools };
@@ -128435,7 +128478,7 @@ function mythicEntries(name, where2) {
   return out;
 }
 function poolEntries(vocab, name, where2) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
   const pool3 = vocab.pools[name];
   if (!pool3) throw new Error(`Settlement vocabulary: no pool \u201C${name}\u201D.`);
   const out = [];
@@ -128451,9 +128494,9 @@ function poolEntries(vocab, name, where2) {
   const kind = FILL_KIND[name];
   const halvesOf = MIX_HALVES[where2.culture];
   const ownWords2 = OWN_FILL_CULTURES.includes(where2.culture) && FILL_POOLS.includes(name) && !pool3.entries.some((e) => e.h === true) ? halvesOf ? halvesOf.flatMap((h) => {
-    var _a10, _b5;
-    return (_b5 = (_a10 = TIER6B_FILLS[h]) == null ? void 0 : _a10[kind]) != null ? _b5 : [];
-  }) : (_b4 = (_a9 = TIER6B_FILLS[where2.culture]) == null ? void 0 : _a9[kind]) != null ? _b4 : [] : [];
+    var _a11, _b5;
+    return (_b5 = (_a11 = TIER6B_FILLS[h]) == null ? void 0 : _a11[kind]) != null ? _b5 : [];
+  }) : (_b4 = (_a10 = TIER6B_FILLS[where2.culture]) == null ? void 0 : _a10[kind]) != null ? _b4 : [] : [];
   if (ownWords2.length > 0) {
     const fits = (raw) => {
       const { biomes } = splitFill(raw);
@@ -128643,24 +128686,24 @@ var ROUTE_KINDS = ROUTE_DATA.kinds;
 var ROUTE_ANY = ROUTE_DATA.any;
 var BRITISH_CULTURES = [...LENS_CULTURE_GROUPS.british.cultures];
 var findRouteCulture = (key2) => {
-  var _a9;
-  return (_a9 = ROUTE_CULTURES.find((c) => c.key === key2)) != null ? _a9 : NORTH_CULTURES.find((c) => c.key === key2);
+  var _a10;
+  return (_a10 = ROUTE_CULTURES.find((c) => c.key === key2)) != null ? _a10 : NORTH_CULTURES.find((c) => c.key === key2);
 };
 var readsRegions = (culture) => BRITISH_CULTURES.includes(culture) || REGION_CULTURES.includes(culture);
 var regionOf = (culture, region) => region && region !== "all" && (BRITISH_CULTURES.includes(culture) || cultureReadsRegion(culture, region)) ? region : void 0;
 var findRouteKind = (key2) => ROUTE_KINDS.find((k) => k.key === key2);
 var routeEraLabel = (code) => {
-  var _a9, _b4;
-  return (_b4 = (_a9 = ROUTE_ERAS.find((e) => e.code === code)) == null ? void 0 : _a9.label) != null ? _b4 : code;
+  var _a10, _b4;
+  return (_b4 = (_a10 = ROUTE_ERAS.find((e) => e.code === code)) == null ? void 0 : _a10.label) != null ? _b4 : code;
 };
 function routeSetting(era, fantastic) {
-  var _a9;
-  const e = (_a9 = ROUTE_ERAS.find((x) => x.code === era)) != null ? _a9 : ROUTE_ERAS[1];
+  var _a10;
+  const e = (_a10 = ROUTE_ERAS.find((x) => x.code === era)) != null ? _a10 : ROUTE_ERAS[1];
   return e.settings[fantastic ? 1 : 0];
 }
 function kindEraWeight(kind, era, fantastic, scale) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g;
-  const row = (era === "NF" || era === "IS") && scale ? (_a9 = ROUTE_DATA.scaleKinds[era]) == null ? void 0 : _a9[scale] : void 0;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g;
+  const row = (era === "NF" || era === "IS") && scale ? (_a10 = ROUTE_DATA.scaleKinds[era]) == null ? void 0 : _a10[scale] : void 0;
   if (row) return (_d3 = (_c4 = fantastic && scale === "Pl" ? (_b4 = kind.fantasticEra) == null ? void 0 : _b4[era] : void 0) != null ? _c4 : row[kind.key]) != null ? _d3 : 0;
   return (_g = (_f = fantastic ? (_e3 = kind.fantasticEra) == null ? void 0 : _e3[era] : void 0) != null ? _f : kind.era[era]) != null ? _g : 0;
 }
@@ -128697,40 +128740,40 @@ var GN_LISTS2 = {
 var SF_LISTS = /* @__PURE__ */ new Set(["star", "greek", "spaceLand", "sfBody", "orbitAdj", "spaceDirection", "spaceHazard"]);
 var GOD_CULTURES = cultureSet("routesGods");
 function regionMult(ctx, tag, eras) {
-  var _a9, _b4;
+  var _a10, _b4;
   if (!tag || !ctx.region) return 1;
   if (eras && !eras.includes(ctx.era)) return 1;
-  return (_b4 = (_a9 = ROUTE_DATA.regions[tag]) == null ? void 0 : _a9[ctx.region]) != null ? _b4 : 1;
+  return (_b4 = (_a10 = ROUTE_DATA.regions[tag]) == null ? void 0 : _a10[ctx.region]) != null ? _b4 : 1;
 }
 function vocabPool(ctx, pool3, token17) {
   return freshNouns(ctx.rng, pool3, vocabPoolAll(ctx, pool3, token17));
 }
 function vocabPoolAll(ctx, pool3, token17) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const shape = ctx.shape;
-  const only = (_a9 = shape == null ? void 0 : shape.only) == null ? void 0 : _a9[token17];
+  const only = (_a10 = shape == null ? void 0 : shape.only) == null ? void 0 : _a10[token17];
   const cw = (_c4 = (_b4 = shape == null ? void 0 : shape.cw) == null ? void 0 : _b4[ctx.culture.key]) == null ? void 0 : _c4[token17];
   return poolEntries(ctx.vocab, pool3, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, region: ctx.region, scale: ctx.scale }).filter(([e]) => (!only || only.includes(e.w)) && !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t))).map(([e, w]) => {
-    var _a10, _b5;
-    let n = w * toneFactor((_a10 = e.t) != null ? _a10 : [], ctx.tone) * regionMult(ctx, e.rt) * ((_b5 = cw == null ? void 0 : cw[e.w]) != null ? _b5 : 1);
+    var _a11, _b5;
+    let n = w * toneFactor((_a11 = e.t) != null ? _a11 : [], ctx.tone) * regionMult(ctx, e.rt) * ((_b5 = cw == null ? void 0 : cw[e.w]) != null ? _b5 : 1);
     if ((shape == null ? void 0 : shape.rw) && shape.rw.token === token17 && shape.rw.word === e.w) n *= regionMult(ctx, shape.rw.r);
     return [e, n];
   }).filter(([, n]) => n > 0);
 }
 function vocabWord(ctx, pool3, token17, keep) {
-  var _a9;
+  var _a10;
   const items = boostPool(ctx.context, pool3, vocabPool(ctx, pool3, token17)).filter(([e2]) => !keep || keep(e2.w));
   const e = pickWeighted7(items, ctx.rng);
   if (!e) return void 0;
   noteNoun(ctx.rng, pool3, e.w);
-  for (const t of (_a9 = e.t) != null ? _a9 : []) ctx.drawn.add(t);
+  for (const t of (_a10 = e.t) != null ? _a10 : []) ctx.drawn.add(t);
   ctx.words.push({ pool: pool3, word: e.w });
   return e.w;
 }
 function gnWord2(ctx, token17) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   if (token17 === "star") {
-    let star = groupStarIn((_a9 = ctx.scale) != null ? _a9 : "any", ctx.mode, ctx.rng);
+    let star = groupStarIn((_a10 = ctx.scale) != null ? _a10 : "any", ctx.mode, ctx.rng);
     for (let i = 0; i < 5 && ctx.stars.includes(star); i++) star = groupStarIn((_b4 = ctx.scale) != null ? _b4 : "any", ctx.mode, ctx.rng);
     ctx.stars.push(star);
     if (ctx.shape && /\{star\} (Run|Road)$/.test(ctx.shape.p)) star = dropStarWord(star);
@@ -128757,18 +128800,18 @@ function routePlace(cultureKey, setting, rng, catalogue) {
   return void 0;
 }
 var personNames = (culture) => {
-  var _a9, _b4;
-  return ((_b4 = (_a9 = WORLD_CULTURES.find((c) => c.id === engineCulture(culture))) == null ? void 0 : _a9.lists.name) != null ? _b4 : []).filter((w) => !w.includes("{")).map(stripPlural);
+  var _a10, _b4;
+  return ((_b4 = (_a10 = WORLD_CULTURES.find((c) => c.id === engineCulture(culture))) == null ? void 0 : _a10.lists.name) != null ? _b4 : []).filter((w) => !w.includes("{")).map(stripPlural);
 };
 var godNames = (culture) => {
-  var _a9, _b4;
-  return GOD_CULTURES.has(engineCulture(culture)) ? ((_b4 = (_a9 = WORLD_CULTURES.find((c) => c.id === engineCulture(culture))) == null ? void 0 : _a9.lists.god) != null ? _b4 : []).filter((w) => !w.includes("{")).map(stripPlural) : [];
+  var _a10, _b4;
+  return GOD_CULTURES.has(engineCulture(culture)) ? ((_b4 = (_a10 = WORLD_CULTURES.find((c) => c.id === engineCulture(culture))) == null ? void 0 : _a10.lists.god) != null ? _b4 : []).filter((w) => !w.includes("{")).map(stripPlural) : [];
 };
 function routeFigure(cultureKey, setting, rng) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const culture = findRouteCulture(cultureKey);
   if (culture == null ? void 0 : culture.figure) return pickOne4(culture.figure, rng);
-  const ranks = (_a9 = BYNAMES_DATA.ranks[engineCulture(cultureKey)]) != null ? _a9 : BYNAMES_DATA.ranks.general;
+  const ranks = (_a10 = BYNAMES_DATA.ranks[engineCulture(cultureKey)]) != null ? _a10 : BYNAMES_DATA.ranks.general;
   const items = [];
   for (const r of ranks) {
     if (r.s && !r.s.includes(setting)) continue;
@@ -128780,8 +128823,8 @@ function routeFigure(cultureKey, setting, rng) {
 var figure = (ctx) => routeFigure(ctx.culture.key, ctx.setting, ctx.rng);
 var FOLK = /* @__PURE__ */ new WeakMap();
 function routeFolk(cultureKey, rng, catalogue = BUILT_IN_BIOMES) {
-  var _a9, _b4, _c4;
-  const tradition = (_c4 = (_b4 = (_a9 = findRouteCulture(cultureKey)) == null ? void 0 : _a9.folk) != null ? _b4 : REALM_DATA.tribal[engineCulture(cultureKey)]) != null ? _c4 : "general";
+  var _a10, _b4, _c4;
+  const tradition = (_c4 = (_b4 = (_a10 = findRouteCulture(cultureKey)) == null ? void 0 : _a10.folk) != null ? _b4 : REALM_DATA.tribal[engineCulture(cultureKey)]) != null ? _c4 : "general";
   let pools2 = FOLK.get(catalogue);
   if (!pools2) FOLK.set(catalogue, pools2 = /* @__PURE__ */ new Map());
   let pool3 = pools2.get(tradition);
@@ -128793,8 +128836,8 @@ function routeFolk(cultureKey, rng, catalogue = BUILT_IN_BIOMES) {
 }
 var KINGDOMS = /* @__PURE__ */ new WeakMap();
 function routeKingdom(cultureKey, routeEra, rng, catalogue = BUILT_IN_BIOMES) {
-  var _a9, _b4;
-  const era = (_b4 = (_a9 = REALM_ERAS.find((e) => e.code === routeEra)) == null ? void 0 : _a9.key) != null ? _b4 : "medieval";
+  var _a10, _b4;
+  const era = (_b4 = (_a10 = REALM_ERAS.find((e) => e.code === routeEra)) == null ? void 0 : _a10.key) != null ? _b4 : "medieval";
   const key2 = `${engineCulture(cultureKey)}|${era}`;
   let pools2 = KINGDOMS.get(catalogue);
   if (!pools2) KINGDOMS.set(catalogue, pools2 = /* @__PURE__ */ new Map());
@@ -128811,7 +128854,7 @@ function roadNumber(ctx, which) {
   return String(range2[0] + Math.floor(ctx.rng() * (range2[1] - range2[0] + 1)));
 }
 function token5(ctx, name) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
+  var _a10, _b4, _c4, _d3, _e3, _f;
   const rng = ctx.rng;
   const placeholders = ctx.mode === "placeholders";
   switch (name) {
@@ -128843,7 +128886,7 @@ function token5(ctx, name) {
       return gods.length > 0 ? pickOne4(gods, rng) : void 0;
     }
     case "sacredPlace": {
-      const w = (_a9 = deityHooks()) == null ? void 0 : _a9.sacredPlace({ culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, tone: ctx.tone, rng, vocab: ctx.vocab });
+      const w = (_a10 = deityHooks()) == null ? void 0 : _a10.sacredPlace({ culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, tone: ctx.tone, rng, vocab: ctx.vocab });
       if (w) ctx.words.push({ pool: "sacredPlace", word: w });
       return w;
     }
@@ -128878,12 +128921,12 @@ function renderPattern3(ctx, pattern, hooks2) {
   let index = -1;
   let nameUsed = false;
   const out = pattern.replace(/\{([^}]+)\}/g, (_m, raw) => {
-    var _a9, _b4;
+    var _a10, _b4;
     if (failed) return "";
     index++;
     const [name, mod] = raw.split(":");
     let piece;
-    const fixed = (_a9 = hooks2 == null ? void 0 : hooks2.byIndex) == null ? void 0 : _a9.get(index);
+    const fixed = (_a10 = hooks2 == null ? void 0 : hooks2.byIndex) == null ? void 0 : _a10.get(index);
     if (fixed) piece = fixed.text;
     else if ((hooks2 == null ? void 0 : hooks2.byName) && !nameUsed && hooks2.byName.name === name) {
       piece = hooks2.byName.text;
@@ -128937,14 +128980,14 @@ function shapesFor(kind, culture) {
   return [...ROUTE_DATA.shapes[kind], ...shapesOf(ROUTE_DATA.cultureShapes.filter((s) => s.kind === kind), culture)];
 }
 function shapeWeight2(ctx, kind, s, anyEra = false) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const c = ctx.culture;
   if (!anyEra && s.e && !s.e.includes(ctx.era)) return 0;
   if (s.sc && ctx.scale && !s.sc.includes(ctx.scale)) return 0;
   if (s.ftl && (ctx.ftl === "none" || ctx.ftl !== "any" && ctx.ftl !== s.ftl)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
   if (s.h !== void 0 && s.h !== ctx.fantastic) return 0;
-  if (s.p.includes("{sacredPlace}") && (c.sensitive || !((_a9 = deityHooks()) == null ? void 0 : _a9.cultureOffered(c.key)))) return 0;
+  if (s.p.includes("{sacredPlace}") && (c.sensitive || !((_a10 = deityHooks()) == null ? void 0 : _a10.cultureOffered(c.key)))) return 0;
   if (c.sensitive && (s.h || LIGHT_OR_GRIM(s.t) || s.p === "fixed" && kind === "pilgrim")) return 0;
   if (ctx.mode === "invented" && PERSON_TOKENS.test(s.p) && personNames(c.key).length === 0) return 0;
   if (s.p.includes("{god}") && godNames(c.key).length === 0) return 0;
@@ -128969,8 +129012,8 @@ function borrowedPlans(ctx) {
   );
 }
 function renderPlan2(ctx, plan, hooks2 = {}) {
-  var _a9, _b4, _c4, _d3;
-  ctx.drawn = new Set((_a9 = plan.shape.t) != null ? _a9 : []);
+  var _a10, _b4, _c4, _d3;
+  ctx.drawn = new Set((_a10 = plan.shape.t) != null ? _a10 : []);
   ctx.words = [];
   ctx.stars = [];
   ctx.shape = plan.shape;
@@ -129008,8 +129051,8 @@ var PLACEHOLDER_TOKENS3 = /* @__PURE__ */ new Set(["destination", "town", "folk"
 var NEVER_ANCHORS3 = /* @__PURE__ */ new Set(["person", "founder", "patron", "holy", "n"]);
 var kindOf3 = (name) => NEVER_ANCHORS3.has(name) ? "never" : name === "destination" ? "owner" : seriesTokenKind(name);
 function compassValues(ctx, token17) {
-  var _a9;
-  if (token17 === "spaceDirection") return SPACE_DATA.directions.compass[(_a9 = ctx.scale) != null ? _a9 : "Pl"];
+  var _a10;
+  if (token17 === "spaceDirection") return SPACE_DATA.directions.compass[(_a10 = ctx.scale) != null ? _a10 : "Pl"];
   const live5 = poolEntries(ctx.vocab, token17, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic }).map(([e]) => e.w);
   return [...COMPASS[token17].filter((w) => live5.includes(w)), ...live5.filter((w) => !COMPASS[token17].includes(w))];
 }
@@ -129017,14 +129060,14 @@ function generateRouteNames(options) {
   return mendBatch(generateRouteNamesUnmended(options));
 }
 function generateRouteNamesUnmended(options) {
-  var _a9;
+  var _a10;
   if (options.culture === "celtic" && options.region) options = { ...options, ...readCelticView("celtic", options.region) };
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateRouteNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   let rng = mulberry32(seed);
   const notices = [];
-  const culture = (_a9 = findRouteCulture(options.culture)) != null ? _a9 : findRouteCulture("norman-british");
+  const culture = (_a10 = findRouteCulture(options.culture)) != null ? _a10 : findRouteCulture("norman-british");
   if (readsRegions(culture.key) && options.region && options.region !== "all") rng = mulberry32(regionSeed(seed, options.region, "routeNames"));
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era : "MD";
   const fantastic = !!options.fantastic;
@@ -129041,20 +129084,20 @@ function generateRouteNamesUnmended(options) {
   const anyOwn = legacyWeightOf(culture.key) !== void 0 && offered.some((k) => ownIn(k.key));
   const legacyKindFactor = (kind) => anyOwn && !ownIn(kind) ? legacyWeightOf(culture.key) : 1;
   const kindWeightsFor = (scale) => offered.map((k) => {
-    var _a10, _b4;
-    return [k, kindEraWeight(k, era, fantastic, scale) * ((_b4 = (_a10 = culture.kindMult) == null ? void 0 : _a10[k.key]) != null ? _b4 : 1) * legacyKindFactor(k.key)];
+    var _a11, _b4;
+    return [k, kindEraWeight(k, era, fantastic, scale) * ((_b4 = (_a11 = culture.kindMult) == null ? void 0 : _a11[k.key]) != null ? _b4 : 1) * legacyKindFactor(k.key)];
   }).filter(([, w]) => w > 0);
   const block = routeBlockSet(options.safeguards);
   const count = Math.max(0, Math.floor(options.count));
   const newCtx4 = (scale) => {
-    var _a10, _b4, _c4, _d3;
+    var _a11, _b4, _c4, _d3;
     return {
       rng,
       culture,
       era,
       setting,
       fantastic,
-      mode: (_a10 = options.people) != null ? _a10 : "placeholders",
+      mode: (_a11 = options.people) != null ? _a11 : "placeholders",
       tone: (_b4 = options.tone) != null ? _b4 : "any",
       vocab: (_c4 = options.vocab) != null ? _c4 : BUILT_IN_VOCAB,
       catalogue: (_d3 = options.catalogue) != null ? _d3 : BUILT_IN_BIOMES,
@@ -129069,9 +129112,9 @@ function generateRouteNamesUnmended(options) {
     };
   };
   const choosePlan3 = (ctx, kind) => {
-    var _a10;
+    var _a11;
     const share2 = ROUTE_DATA.spaceBorrow.share;
-    if (kind === "space" && !options.shape && rng() < (typeof share2 === "number" ? share2 : share2[(_a10 = ctx.scale) != null ? _a10 : "Pl"])) {
+    if (kind === "space" && !options.shape && rng() < (typeof share2 === "number" ? share2 : share2[(_a11 = ctx.scale) != null ? _a11 : "Pl"])) {
       const plan = pickWeighted7(borrowedPlans(ctx), rng);
       if (plan) return plan;
     }
@@ -129089,8 +129132,8 @@ function generateRouteNamesUnmended(options) {
     ...series ? { series } : {}
   });
   const drawKind2 = (scale) => {
-    var _a10, _b4;
-    return (_b4 = chosen == null ? void 0 : chosen.key) != null ? _b4 : (_a10 = pickWeighted7(kindWeightsFor(scale), rng)) == null ? void 0 : _a10.key;
+    var _a11, _b4;
+    return (_b4 = chosen == null ? void 0 : chosen.key) != null ? _b4 : (_a11 = pickWeighted7(kindWeightsFor(scale), rng)) == null ? void 0 : _a11.key;
   };
   const oneBuilt = (kindFor) => {
     const scale = drawNameScale();
@@ -129125,8 +129168,8 @@ function generateRouteNamesUnmended(options) {
   if (names.length < count) notices.push(`Only ${names.length} names could be generated.`);
   return { names, seed, notices };
   function drawNetwork() {
-    var _a10, _b4, _c4, _d3, _e3;
-    const placeholders = ((_a10 = options.people) != null ? _a10 : "placeholders") === "placeholders";
+    var _a11, _b4, _c4, _d3, _e3;
+    const placeholders = ((_a11 = options.people) != null ? _a11 : "placeholders") === "placeholders";
     const isPlaceholder = (d) => placeholders && PLACEHOLDER_TOKENS3.has(d.name);
     const canVary = (d) => DIRECTION_TOKENS.has(d.name) || kindOf3(d.name) !== "never" && d.name !== "fixed" && !isPlaceholder(d);
     let first;
@@ -129253,8 +129296,8 @@ function buildCultures() {
   return out;
 }
 var MONEY_CULTURES = addNorth5c(buildCultures(), (c) => {
-  var _a9;
-  return { key: c.key, label: c.label, group: (_a9 = TIER6A_GROUPS[c.key]) != null ? _a9 : "British Isles and northern Europe" };
+  var _a10;
+  return { key: c.key, label: c.label, group: (_a10 = TIER6A_GROUPS[c.key]) != null ? _a10 : "British Isles and northern Europe" };
 }).filter((c) => !MONEY_DATA.notOffered.includes(c.key));
 var findMoneyCulture = (key2) => MONEY_CULTURES.find((c) => c.key === key2);
 var DEFAULT_CULTURE = "norman-british";
@@ -129262,12 +129305,12 @@ var ALL_SHAPES = MONEY_DATA.shapes;
 var defaultMoneySafeguards = () => ({ block: MONEY_DATA.safeguards.block, flag: MONEY_DATA.safeguards.flag, flagListBlocks: MONEY_DATA.safeguards.flagListBlocks });
 var findMoneyKind = (key2) => MONEY_KINDS.find((k) => k.key === key2);
 function moneyKindWeight(kind, requested, era) {
-  var _a9, _b4;
+  var _a10, _b4;
   const culture = engineCulture(requested, "money");
   const info = findMoneyKind(kind);
   let w = info.era[era];
   if (kind === "paper" && era === "MD" && !MONEY_DATA.paperMiddleAges.includes(culture)) return 0;
-  const mult = (_a9 = MONEY_DATA.cultureMult[culture]) == null ? void 0 : _a9[kind];
+  const mult = (_a10 = MONEY_DATA.cultureMult[culture]) == null ? void 0 : _a10[kind];
   if (typeof mult === "number") w *= mult;
   else if (mult) w *= (_b4 = mult[era]) != null ? _b4 : 1;
   return w;
@@ -129276,7 +129319,7 @@ var moneyKindsOffered = (culture, era) => MONEY_KINDS.filter((k) => moneyKindWei
 var nicknameToneFactor = (tone) => tone === "any" ? 1 : tone === "light" ? toneFactor(["light"], tone) : tone === "grand" ? MONEY_DATA.nicknameTone.grand : MONEY_DATA.nicknameTone.other;
 var LOAN_CULTURES = /* @__PURE__ */ new Map();
 function moneyHasLoans(requested, vocab = BUILT_IN_VOCAB) {
-  var _a9;
+  var _a10;
   const culture = engineCulture(requested, "money");
   let set = LOAN_CULTURES.get(vocab);
   if (!set) {
@@ -129284,7 +129327,7 @@ function moneyHasLoans(requested, vocab = BUILT_IN_VOCAB) {
     for (const [name, pool3] of Object.entries(vocab.pools)) {
       if (!name.startsWith("moneyFixed:")) continue;
       for (const e of pool3.entries) if (e.loan) {
-        for (const c of (_a9 = e.c) != null ? _a9 : []) if (!c.startsWith("!")) set.add(c);
+        for (const c of (_a10 = e.c) != null ? _a10 : []) if (!c.startsWith("!")) set.add(c);
       }
     }
     LOAN_CULTURES.set(vocab, set);
@@ -129315,21 +129358,21 @@ function cachedPool(ctx, pool3) {
   return items;
 }
 var builtInWords = (pool3) => {
-  var _a9, _b4;
-  return new Set(((_b4 = (_a9 = BUILT_IN_VOCAB.pools[pool3]) == null ? void 0 : _a9.entries) != null ? _b4 : []).map((e) => e.w));
+  var _a10, _b4;
+  return new Set(((_b4 = (_a10 = BUILT_IN_VOCAB.pools[pool3]) == null ? void 0 : _a10.entries) != null ? _b4 : []).map((e) => e.w));
 };
 function drawable(ctx, pool3, keep) {
-  var _a9, _b4, _c4;
-  const only = (_b4 = (_a9 = ctx.shape) == null ? void 0 : _a9.only) == null ? void 0 : _b4[pool3];
+  var _a10, _b4, _c4;
+  const only = (_b4 = (_a10 = ctx.shape) == null ? void 0 : _a10.only) == null ? void 0 : _b4[pool3];
   const own = only && ((_c4 = ctx.shape) == null ? void 0 : _c4.rest) ? builtInWords(pool3) : void 0;
   return cachedPool(ctx, pool3).filter(([e]) => (!only || only.includes(e.w) || own && !own.has(e.w)) && (!keep || keep(e))).map(([e, w]) => {
-    var _a10;
-    return [e, ctx.kind === "nickname" ? w : w * toneFactor((_a10 = e.t) != null ? _a10 : [], ctx.tone)];
+    var _a11;
+    return [e, ctx.kind === "nickname" ? w : w * toneFactor((_a11 = e.t) != null ? _a11 : [], ctx.tone)];
   }).filter(([, w]) => w > 0);
 }
 function note(ctx, pool3, e) {
-  var _a9;
-  for (const t of (_a9 = e.t) != null ? _a9 : []) ctx.drawn.add(t);
+  var _a10;
+  for (const t of (_a10 = e.t) != null ? _a10 : []) ctx.drawn.add(t);
   ctx.log.push({ pool: pool3, word: e.w });
 }
 function fromPool(ctx, pool3, opts = {}) {
@@ -129360,8 +129403,8 @@ function pluralName(name, pl) {
 }
 var COMPANIES = /* @__PURE__ */ new WeakMap();
 function companyPool(ctx, type) {
-  var _a9;
-  const tradition = (_a9 = REALM_DATA.tribal[ctx.culture.key]) != null ? _a9 : "general";
+  var _a10;
+  const tradition = (_a10 = REALM_DATA.tribal[ctx.culture.key]) != null ? _a10 : "general";
   const key2 = `${ctx.setting}|${tradition}|${ctx.tone}|${type}`;
   let pools2 = COMPANIES.get(ctx.catalogue);
   if (!pools2) COMPANIES.set(ctx.catalogue, pools2 = /* @__PURE__ */ new Map());
@@ -129415,8 +129458,8 @@ function town2(ctx) {
   return found;
 }
 function metalPool(ctx) {
-  var _a9, _b4;
-  const sf = (_a9 = ctx.shape) == null ? void 0 : _a9.p.includes("{sfMetal}");
+  var _a10, _b4;
+  const sf = (_a10 = ctx.shape) == null ? void 0 : _a10.p.includes("{sfMetal}");
   const keep = (e2) => {
     if (sf) return MONEY_DATA.lists.sfMetal.includes(e2.w);
     if (ctx.exactMetal === "low") return !!e2.v && e2.v.includes("l");
@@ -129435,8 +129478,8 @@ function metalPool(ctx) {
   return e;
 }
 function emblem(ctx) {
-  var _a9, _b4, _c4;
-  if (ctx.kind === "nickname" && ctx.batchEmblems.length > 0 && ((_a9 = ctx.shape) == null ? void 0 : _a9.p.includes("{emblem"))) {
+  var _a10, _b4, _c4;
+  if (ctx.kind === "nickname" && ctx.batchEmblems.length > 0 && ((_a10 = ctx.shape) == null ? void 0 : _a10.p.includes("{emblem"))) {
     const w2 = pickOne5(ctx.batchEmblems, ctx.rng);
     ctx.emblems.push(w2);
     ctx.log.push({ pool: "coinEmblem", word: w2 });
@@ -129474,23 +129517,23 @@ function coinWord(ctx) {
   return e == null ? void 0 : e.w;
 }
 function fraction(ctx) {
-  var _a9;
+  var _a10;
   const coins = cachedPool(ctx, "coinWord");
   const e = pickWeighted7(
     drawable(ctx, "coinFraction", (f) => (!ctx.lowerOnly || f.ts === 1) && (!ctx.want || coins.some(([c]) => {
-      var _a10;
-      return tiersReaching(c.v, (_a10 = f.ts) != null ? _a10 : 0, ctx.want).length > 0;
+      var _a11;
+      return tiersReaching(c.v, (_a11 = f.ts) != null ? _a11 : 0, ctx.want).length > 0;
     }))),
     ctx.rng
   );
   if (!e) return void 0;
   note(ctx, "coinFraction", e);
-  ctx.shift = (_a9 = e.ts) != null ? _a9 : 0;
+  ctx.shift = (_a10 = e.ts) != null ? _a10 : 0;
   return HYPHEN_FRACTIONS.has(e.w) ? `${e.w}-` : `${e.w} `;
 }
 function godName(ctx) {
-  var _a9, _b4, _c4;
-  const list = (_c4 = (_b4 = (_a9 = findVesselCulture(ctx.culture.key)) == null ? void 0 : _a9.gods) == null ? void 0 : _b4.list) != null ? _c4 : [];
+  var _a10, _b4, _c4;
+  const list = (_c4 = (_b4 = (_a10 = findVesselCulture(ctx.culture.key)) == null ? void 0 : _a10.gods) == null ? void 0 : _b4.list) != null ? _c4 : [];
   return list.length > 0 ? pickOne5(list, ctx.rng).w : void 0;
 }
 function fixedWord(ctx) {
@@ -129509,7 +129552,7 @@ function fixedWord(ctx) {
   return e.w;
 }
 function token6(ctx, name, mod) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g;
   const rng = ctx.rng;
   const placeholders = ctx.mode === "placeholders";
   switch (name) {
@@ -129520,7 +129563,7 @@ function token6(ctx, name, mod) {
     case "metal": {
       const e = metalPool(ctx);
       if (!e) return void 0;
-      return mod === "pl" ? (_a9 = MONEY_DATA.lists.metalPlurals[e.w]) != null ? _a9 : pluralName(e.w) : e.w;
+      return mod === "pl" ? (_a10 = MONEY_DATA.lists.metalPlurals[e.w]) != null ? _a10 : pluralName(e.w) : e.w;
     }
     case "sfMetal": {
       const e = metalPool(ctx);
@@ -129629,14 +129672,14 @@ function cultureFactor(ctx, s) {
   return cultureAllowed(s.c, ctx.culture.key, ctx.era) ? 1 : 0;
 }
 function shapeWeight3(ctx, s) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
+  var _a10, _b4, _c4, _d3, _e3, _f;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   const cf = cultureFactor(ctx, s);
   if (cf === 0) return 0;
   if (s.h !== void 0 && s.h !== ctx.fantastic) return 0;
   const c = ctx.culture;
   if (c.moneyOnly && s.p.includes("{realm")) return 0;
-  if (s.p.includes("{figure") && c.moneyOnly && ((_a9 = c.figure) != null ? _a9 : []).length === 0) return 0;
+  if (s.p.includes("{figure") && c.moneyOnly && ((_a10 = c.figure) != null ? _a10 : []).length === 0) return 0;
   if (s.p.includes("{god")) {
     if (((_d3 = (_c4 = (_b4 = findVesselCulture(c.key)) == null ? void 0 : _b4.gods) == null ? void 0 : _c4.list) != null ? _d3 : []).length === 0) return 0;
   }
@@ -129659,11 +129702,11 @@ var findMoneyLadder = (key2) => key2 ? LADDER_BY_KEY.get(key2) : void 0;
 var SERIES_KINDS = [void 0, "coin", "early", "goods"];
 var kindHasSeries = (kind) => SERIES_KINDS.includes(kind);
 function moneyLaddersFor(requested, era, kind) {
-  var _a9, _b4;
+  var _a10, _b4;
   const culture = engineCulture(requested, "money");
   if (!kindHasSeries(kind)) return [];
   const serve = kind != null ? kind : "any";
-  return ((_b4 = (_a9 = MONEY_DATA.ladderCells[culture]) == null ? void 0 : _a9[era]) != null ? _b4 : []).map((k) => LADDER_BY_KEY.get(k)).filter((l) => l.serves.includes(serve));
+  return ((_b4 = (_a10 = MONEY_DATA.ladderCells[culture]) == null ? void 0 : _a10[era]) != null ? _b4 : []).map((k) => LADDER_BY_KEY.get(k)).filter((l) => l.serves.includes(serve));
 }
 var moneyHasLadder = (culture, era, kind) => moneyLaddersFor(culture, era, kind).length > 0;
 var ladderKind = (l) => l.serves.includes("goods") ? "goods" : l.serves.includes("early") ? "early" : "coin";
@@ -129686,9 +129729,9 @@ function drawTheme(S) {
   const saints = saintsAllowed(S.base.saintCulture, S.era);
   const names = cachedPool(ctx, "moneyFixed:coin").some(([e]) => !e.fx);
   const options = MONEY_DATA.series.themes.filter((t) => {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     if (t.key === "holy") return saints;
-    if (t.key === "gods") return S.era === "AN" && ((_c4 = (_b4 = (_a9 = findVesselCulture(S.culture.key)) == null ? void 0 : _a9.gods) == null ? void 0 : _b4.list) != null ? _c4 : []).length > 0 && THEME_SHAPES.gods.some((p) => ALL_SHAPES.some((s) => s.p === p && shapeWeight3(ctx, s) > 0));
+    if (t.key === "gods") return S.era === "AN" && ((_c4 = (_b4 = (_a10 = findVesselCulture(S.culture.key)) == null ? void 0 : _a10.gods) == null ? void 0 : _b4.list) != null ? _c4 : []).length > 0 && THEME_SHAPES.gods.some((p) => ALL_SHAPES.some((s) => s.p === p && shapeWeight3(ctx, s) > 0));
     if (t.key === "rulers") return !S.culture.moneyOnly || ((_d3 = S.culture.figure) != null ? _d3 : []).length > 0;
     if (t.key === "names") return names;
     return true;
@@ -129696,7 +129739,7 @@ function drawTheme(S) {
   return pickWeighted7(options.map((t) => [t.key, t.w]), S.rng);
 }
 function generatedStep(S, kind, tier, lay, exactMetal) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   for (let attempt2 = 0; attempt2 < 40; attempt2++) {
     const extra = { want: tier, exactMetal, used: lay.used, town: lay.town, batchEmblems: S.base.batchEmblems };
     const animal2 = animalEmblem(S.culture.key);
@@ -129712,7 +129755,7 @@ function generatedStep(S, kind, tier, lay, exactMetal) {
     }
     const ctx = S.newCtx(kind, extra);
     const theme = relaxed ? kind === "coin" ? "beasts" : void 0 : lay.theme;
-    const wanted = kind === "coin" && theme && theme !== "names" ? (_a9 = THEME_SHAPES[theme]) != null ? _a9 : [] : void 0;
+    const wanted = kind === "coin" && theme && theme !== "names" ? (_a10 = THEME_SHAPES[theme]) != null ? _a10 : [] : void 0;
     const pool3 = ALL_SHAPES.filter((x) => x.kind === kind && (wanted ? wanted.includes(x.p) : theme === "names" ? x.p === "{fixed}" && !x.fx : true));
     const shapes = pool3.map((x) => [x, stepShapeWeight(ctx, x, exactMetal)]).filter(([, w]) => w > 0);
     if (kind === "coin" && lay.theme !== "names" && !lay.fractionUsed && ((_b4 = lay.prev) == null ? void 0 : _b4.coinWord) && lay.prev.tier && shiftTier(lay.prev.tier, 1) === tier && !exactMetal) {
@@ -129790,7 +129833,7 @@ function coinageExtras(S, room) {
   return out;
 }
 function coinage(S, ladder, notices) {
-  var _a9, _b4;
+  var _a10, _b4;
   const names = [];
   let room = S.count;
   const any = S.chosen === void 0;
@@ -129805,7 +129848,7 @@ function coinage(S, ladder, notices) {
       room--;
     }
   }
-  const kind = ladder ? ladderKind(ladder) : (_a9 = S.chosen) != null ? _a9 : "coin";
+  const kind = ladder ? ladderKind(ladder) : (_a10 = S.chosen) != null ? _a10 : "coin";
   const lay = { used: /* @__PURE__ */ new Set(), fractionUsed: false };
   const ctx0 = S.newCtx(kind);
   if (kind === "coin") {
@@ -129813,9 +129856,9 @@ function coinage(S, ladder, notices) {
     if (lay.theme === "place") lay.town = town2(ctx0);
   }
   const steps = ladder ? ladder.steps.slice(0, Math.max(0, room)) : (() => {
-    var _a10, _b5;
+    var _a11, _b5;
     const n = Math.min(pickWeighted7(MONEY_DATA.series.steps.map(([k, w]) => [k, w]), S.rng), Math.max(0, room));
-    return (_b5 = (_a10 = MONEY_DATA.series.tiers[String(n)]) == null ? void 0 : _a10.map((tier) => ({ tier }))) != null ? _b5 : [];
+    return (_b5 = (_a11 = MONEY_DATA.series.tiers[String(n)]) == null ? void 0 : _a11.map((tier) => ({ tier }))) != null ? _b5 : [];
   })();
   const share2 = (_b4 = S.options.realShare) != null ? _b4 : ladder ? MONEY_DATA.series.realShareValues : MONEY_DATA.series.realShare;
   const coins = [];
@@ -129862,7 +129905,7 @@ function ladderRealStep(S, ladder, step, kind, lay) {
   return { text, name: text, kind, shape: "ladder", tones: [], words, tier: step.tier, real: true, ...loan ? { loan: true } : {}, ...pl ? { pl } : {} };
 }
 function decimalName(S, ladder, step) {
-  var _a9;
+  var _a10;
   const index = ladder.steps.indexOf(step);
   if (index === 1 || (S.era === "NF" || S.era === "IS")) return void 0;
   const ctx = S.newCtx("coin");
@@ -129871,7 +129914,7 @@ function decimalName(S, ladder, step) {
   for (const pool3 of pools2) {
     for (const [e2] of cachedPool(ctx, pool3)) {
       if (e2.fx || e2.w.includes("{")) continue;
-      if (index === 0 ? pool3 === "moneyFixed:currency" || ((_a9 = e2.v) != null ? _a9 : []).includes("m") : e2.w === "Hundredth") entries.push(e2);
+      if (index === 0 ? pool3 === "moneyFixed:currency" || ((_a10 = e2.v) != null ? _a10 : []).includes("m") : e2.w === "Hundredth") entries.push(e2);
     }
   }
   if (entries.length === 0) return void 0;
@@ -129896,12 +129939,12 @@ function generateMoneyNames(options) {
   return mendBatch(generateMoneyNamesUnmended(options));
 }
 function generateMoneyNamesUnmended(options) {
-  var _a9;
+  var _a10;
   const batch = generateMoneyNamesCore(options);
   if (options.signature === false || fillModeOf(options.people) || options.kind || options.series && options.series !== "separate" || options.words === "loanwords" || options.shape || options.ladder) return batch;
   const requested = options.culture && findMoneyCulture(options.culture) ? options.culture : "norman-british";
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era : "MD";
-  const guards = (_a9 = options.safeguards) != null ? _a9 : defaultMoneySafeguards();
+  const guards = (_a10 = options.safeguards) != null ? _a10 : defaultMoneySafeguards();
   const block = new Set([...guards.block, ...guards.flagListBlocks ? guards.flag : []].map((w) => w.toLowerCase()));
   const ok = (text) => !breaksSaintsOrStones(text, requested, era) && !block.has(text.toLowerCase()) && !breaksMoneyWords(text) && withinCap(text, MONEY_DATA.cap) && (options.people !== "invented" || noBracket(text));
   return {
@@ -129910,13 +129953,13 @@ function generateMoneyNamesUnmended(options) {
   };
 }
 function generateMoneyNamesCore(options) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h;
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateMoneyNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, series: !!options.series });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   const rng = mulberry32(seed);
   const notices = [];
-  const culture = (_b4 = findMoneyCulture(engineCulture((_a9 = options.culture) != null ? _a9 : "", "money"))) != null ? _b4 : findMoneyCulture(DEFAULT_CULTURE);
+  const culture = (_b4 = findMoneyCulture(engineCulture((_a10 = options.culture) != null ? _a10 : "", "money"))) != null ? _b4 : findMoneyCulture(DEFAULT_CULTURE);
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era : "MD";
   const fantastic = !!options.fantastic;
   const count = Math.max(0, Math.floor(options.count));
@@ -129948,8 +129991,8 @@ function generateMoneyNamesCore(options) {
   const newCtx4 = (kind, extra = {}) => ({ ...base, kind, want: kind === "currency" ? void 0 : activeWant, shift: 0, drawn: /* @__PURE__ */ new Set(), log: [], emblems: [], ...extra });
   const planCache = /* @__PURE__ */ new Map();
   const plansFor3 = (kind) => {
-    var _a10;
-    const key2 = `${kind}|${(_a10 = options.shape) != null ? _a10 : ""}`;
+    var _a11;
+    const key2 = `${kind}|${(_a11 = options.shape) != null ? _a11 : ""}`;
     let p = planCache.get(key2);
     if (!p) planCache.set(key2, p = plans(newCtx4(kind), kind, options.shape));
     return p;
@@ -129966,7 +130009,7 @@ function generateMoneyNamesCore(options) {
     return true;
   };
   const build = (kind) => {
-    var _a10, _b5;
+    var _a11, _b5;
     for (let i = 0; i < 30; i++) {
       const ctx = newCtx4(kind, { batchEmblems: base.batchEmblems });
       const s = pickWeighted7(plansFor3(kind), rng);
@@ -129977,7 +130020,7 @@ function generateMoneyNamesCore(options) {
       const text = moneyCapitals(raw);
       if (!acceptable7(text, kind)) continue;
       for (const e of ctx.emblems) if (kind === "coin" && !base.batchEmblems.includes(e)) base.batchEmblems.push(e);
-      const tones = /* @__PURE__ */ new Set([...(_a10 = s.t) != null ? _a10 : [], ...ctx.drawn]);
+      const tones = /* @__PURE__ */ new Set([...(_a11 = s.t) != null ? _a11 : [], ...ctx.drawn]);
       const tier = (_b5 = ctx.tier) != null ? _b5 : s.tier;
       return {
         text,
@@ -130041,9 +130084,9 @@ var SMALL8 = /* @__PURE__ */ new Set(["of", "the", "and", "for", "in", "at", "by
 var silentE = (w) => /[^aeiouy]e$/i.test(w);
 var startsWithVowel = (s) => /^[aeiouy]/i.test(s);
 function syllables(word) {
-  var _a9;
+  var _a10;
   const s = silentE(word) ? word.slice(0, -1) : word;
-  return ((_a9 = s.toLowerCase().match(/[aeiouy]+/g)) != null ? _a9 : []).length;
+  return ((_a10 = s.toLowerCase().match(/[aeiouy]+/g)) != null ? _a10 : []).length;
 }
 var endsVC = (w) => /(?:^|[^aeiouy])[aeiou][bcdfgjklmnpqrstvz]$/i.test(w);
 function attach(stem, suffix) {
@@ -130060,7 +130103,7 @@ var endsWithForm = (text) => {
   return FORM_WORDS.some((f) => t === f || t.endsWith(` ${f}`));
 };
 function normaliseName(raw) {
-  var _a9;
+  var _a10;
   const shown = raw.trim().replace(/\s+/g, " ");
   let s = shown.replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
   let the = false;
@@ -130081,7 +130124,7 @@ function normaliseName(raw) {
   s = s.replace(/-(?:on|upon|by|under|in|le|next-the)-.+$/i, "");
   s = capitalWords(s);
   const words = s.split(" ");
-  const head = (_a9 = words[words.length - 1]) != null ? _a9 : "";
+  const head = (_a10 = words[words.length - 1]) != null ? _a10 : "";
   return { shown, bare: s, the, lead: words.length > 1 ? `${words.slice(0, -1).join(" ")} ` : "", head };
 }
 var displayName = (p) => p.the ? `the ${p.bare}` : p.bare;
@@ -130125,8 +130168,8 @@ function clipStem(head, id) {
   return stem;
 }
 function weightsFor(head, culture, era, tone) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h;
-  const base = { ...(_a9 = PEOPLES_DATA.weights[culture]) != null ? _a9 : PEOPLES_DATA.weights.general };
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h;
+  const base = { ...(_a10 = PEOPLES_DATA.weights[culture]) != null ? _a10 : PEOPLES_DATA.weights.general };
   if (isFuture(era)) for (const [f, w] of Object.entries(PEOPLES_DATA.eraBoost.add)) base[f] = ((_b4 = base[f]) != null ? _b4 : 0) + w;
   const { id, ending } = endingOf(head);
   const row = endingRow(id);
@@ -130196,11 +130239,11 @@ function icWord(head, id) {
 var erWord = (head, id) => suffixed(head, id, "er");
 var stemFor = (head, id) => id === "mark" ? head.slice(0, -4) : head;
 var sunForms = (parts, choice) => {
-  var _a9;
+  var _a10;
   const key2 = lower2(parts.bare);
   const row = PEOPLES_DATA.sun.find((s) => s.names.includes(key2));
   if (!row) return void 0;
-  const i = Math.min((_a9 = choice.pick) != null ? _a9 : 0, row.person.length - 1);
+  const i = Math.min((_a10 = choice.pick) != null ? _a10 : 0, row.person.length - 1);
   return { family: "sun", person: row.person[i], adjective: row.adjective, people: row.people[i], language: row.language };
 };
 function genericRow(parts, era) {
@@ -130218,13 +130261,13 @@ function genericRow(parts, era) {
 }
 var womanOf = (person3) => person3.replace(/man$/, "woman");
 function genericForms(parts, era, choice) {
-  var _a9, _b4;
+  var _a10, _b4;
   const found = genericRow(parts, era);
   if (!found) return void 0;
   const { row, qualifier } = found;
   const q = qualifier ? `${qualifier} ` : "";
   const person3 = /man$/.test(row.person) ? `${q}${row.person}, ${q}${womanOf(row.person)}` : `${q}${row.person}`;
-  const peopleWord = row.people[Math.min((_a9 = choice.pick) != null ? _a9 : 0, row.people.length - 1)];
+  const peopleWord = row.people[Math.min((_a10 = choice.pick) != null ? _a10 : 0, row.people.length - 1)];
   const speech = displaySpeech(parts, (_b4 = choice.speech) != null ? _b4 : 0);
   return { family: "generic", person: person3, adjective: parts.bare, people: `the ${q}${peopleWord}`, language: speech, phrase: true };
 }
@@ -130250,7 +130293,7 @@ function needsFallback(parts) {
   return PEOPLES_DATA.landWords.includes(lower2(parts.head));
 }
 function familyForms(parts, family, culture, choice) {
-  var _a9, _b4;
+  var _a10, _b4;
   const { head, lead } = parts;
   const { id } = endingOf(head);
   const E = (w) => lead + w;
@@ -130266,7 +130309,7 @@ function familyForms(parts, family, culture, choice) {
   switch (family) {
     case "er": {
       const word = erWord(head, id);
-      const adj = (_a9 = choice.adjective) != null ? _a9 : "place";
+      const adj = (_a10 = choice.adjective) != null ? _a10 : "place";
       const adjective = adj === "place" ? place4 : adj === "ic" ? E(icW) : E(ishW);
       return { family, person: E(word), adjective, people: `the ${E(plural(word))}`, language: adj === "place" ? E(ishW) : adjective, ic };
     }
@@ -130333,8 +130376,8 @@ function drawLanguage(base, ic, era, tone, detail, rng, ok) {
   const L = ic && base.ic ? base.ic : base.language;
   const harbour = () => PEOPLES_DATA.harbourWords[Math.floor(rng() * PEOPLES_DATA.harbourWords.length)];
   const shapes = PEOPLES_DATA.languageShapes.filter((s) => eraFrom(era, s.from) && (s.from !== "NF" || isFuture(era))).map((s) => {
-    var _a9;
-    return [s, s.w * toneFactor((_a9 = s.t) != null ? _a9 : [], tone)];
+    var _a10;
+    return [s, s.w * toneFactor((_a10 = s.t) != null ? _a10 : [], tone)];
   }).filter(([, w]) => w > 0);
   let current = L;
   for (let i = 0; i < 20; i++) {
@@ -130364,7 +130407,7 @@ function drawLanguage(base, ic, era, tone, detail, rng, ok) {
   return { current };
 }
 function formatPeopleRow(row, giving) {
-  var _a9, _b4;
+  var _a10, _b4;
   const parts = [];
   if (giving !== "languages") {
     if (row.person) parts.push(`${row.person} (person)`);
@@ -130372,23 +130415,23 @@ function formatPeopleRow(row, giving) {
     parts.push(`${row.people} (people)`);
   }
   if (giving !== "peoples") {
-    const more = ((_a9 = row.earlier) == null ? void 0 : _a9.length) ? `; earlier ${row.earlier.join(", ")}` : ((_b4 = row.dialects) == null ? void 0 : _b4.length) ? `; dialects ${row.dialects.join(", ")}` : "";
+    const more = ((_a10 = row.earlier) == null ? void 0 : _a10.length) ? `; earlier ${row.earlier.join(", ")}` : ((_b4 = row.dialects) == null ? void 0 : _b4.length) ? `; dialects ${row.dialects.join(", ")}` : "";
     parts.push(`${row.language} (language${more})`);
   }
   return `${row.name}: ${parts.join(", ")}`;
 }
 function makePeopleDrawer(options) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const culture = engineCulture(PEOPLE_CULTURES2.some((c) => c.key === options.culture) ? options.culture : "general");
   const era = asEra(options.era);
-  const tone = (_a9 = options.tone) != null ? _a9 : "any";
+  const tone = (_a10 = options.tone) != null ? _a10 : "any";
   const giving = (_b4 = options.giving) != null ? _b4 : "both";
   const detail = giving === "peoples" ? "one" : (_c4 = options.detail) != null ? _c4 : "one";
   const rng = options.rng;
   const ok = makeFormCheck((_d3 = options.safeguards) != null ? _d3 : defaultPeopleSafeguards());
   const formsOk = (f) => ok(f.person) && ok(f.adjective) && ok(f.people) && ok(f.language);
   const draw3 = (raw) => {
-    var _a10, _b5;
+    var _a11, _b5;
     const parts = normaliseName(raw);
     const colonists = isFuture(era) && rng() < PEOPLES_DATA.colonistShare;
     let forms;
@@ -130397,7 +130440,7 @@ function makePeopleDrawer(options) {
     else {
       const generic = genericRow(parts, era);
       if (generic) {
-        const speech = (_a10 = pickWeighted7(PEOPLES_DATA.genericLanguage.map((l, i) => [i, l.w]), rng)) != null ? _a10 : 0;
+        const speech = (_a11 = pickWeighted7(PEOPLES_DATA.genericLanguage.map((l, i) => [i, l.w]), rng)) != null ? _a11 : 0;
         forms = genericForms(parts, era, { pick: Math.floor(rng() * generic.row.people.length), speech });
       } else if (!needsFallback(parts)) {
         const weights = weightsFor(parts.head, culture, era, tone);
@@ -130444,7 +130487,7 @@ function makePeopleDrawer(options) {
 }
 var peopleStreamSeed = (seed) => seed + 2654435769 >>> 0;
 function generatePeopleRows(options) {
-  var _a9;
+  var _a10;
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   const draw3 = makePeopleDrawer({ ...options, rng: mulberry32(peopleStreamSeed(seed)) });
   const rows = options.names.map(draw3);
@@ -130452,7 +130495,7 @@ function generatePeopleRows(options) {
   const tongueOf = signatureDrawer("peoplesTongues", options.culture, (f) => f.startsWith("the ") && f.includes("{N1}"), false);
   if (!peopleOf || !tongueOf) return { rows, seed, notices: [] };
   const rng = mulberry32((seed ^ 1549556828 ^ cultureSalt(options.culture)) >>> 0);
-  const giving = (_a9 = options.giving) != null ? _a9 : "both";
+  const giving = (_a10 = options.giving) != null ? _a10 : "both";
   return {
     rows: rows.map((row) => {
       if (rng() >= signatureShareFor(options.culture, "peoplesTongues")) return row;
@@ -130480,10 +130523,10 @@ function parseTypedNames(text) {
   return out;
 }
 function peoplesHistoryLabel(era, culture, source, giving, detail, tone, withPeoples = false) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   return [
     "peoples and tongues",
-    (_b4 = (_a9 = ROUTE_ERAS.find((e) => e.code === era)) == null ? void 0 : _a9.label) != null ? _b4 : era,
+    (_b4 = (_a10 = ROUTE_ERAS.find((e) => e.code === era)) == null ? void 0 : _a10.label) != null ? _b4 : era,
     lensCultureLabel(culture, (_d3 = (_c4 = PEOPLE_CULTURES2.find((c) => c.key === culture)) == null ? void 0 : _c4.label) != null ? _d3 : "General"),
     source,
     ...giving === "peoples" ? ["peoples"] : giving === "languages" ? ["languages"] : [],
@@ -130517,7 +130560,7 @@ var fantasticWords = (era) => ["realistic", era === "ST" ? "steampunk" : "fantas
 var showsRegion = (state) => BRITISH_CULTURES.includes(state.culture);
 var showsRouteRegion = (state) => showsRegion(state) || readsRegions(state.culture);
 function routeSentence(state) {
-  var _a9, _b4;
+  var _a10, _b4;
   const out = [];
   const lens = lensClause("routeNames", state, { cultureTitle: "Naming culture: whose customs the routes follow", regionTitle: "Weights the routes towards a region's customs" });
   out.push(asSegment(lens.culture, "culture"));
@@ -130545,10 +130588,10 @@ function routeSentence(state) {
   const time = eraWorldSegments(lens, "era", "fantastic");
   out.push(...time);
   if (time.length > 0) out.push(", ");
-  if (showsFtl(state.era, state.kind, (_a9 = state.scale) != null ? _a9 : "any")) {
+  if (showsFtl(state.era, state.kind, (_a10 = state.scale) != null ? _a10 : "any")) {
     const ftl = (_b4 = ROUTE_FTL.find((f) => {
-      var _a10;
-      return f.id === ((_a10 = state.ftl) != null ? _a10 : "any");
+      var _a11;
+      return f.id === ((_a11 = state.ftl) != null ? _a11 : "any");
     })) != null ? _b4 : ROUTE_FTL[0];
     out.push({
       field: "ftl",
@@ -130596,7 +130639,7 @@ function routeSentenceText(segments) {
   return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
 }
 function chooseRoute(state, field, id) {
-  var _a9;
+  var _a10;
   let next = { ...state };
   switch (field) {
     case "culture":
@@ -130633,12 +130676,12 @@ function chooseRoute(state, field, id) {
   if (next.scale && next.scale !== "any") next.scale = validScale(next.scale, next.era === "NF" || next.era === "IS" ? next.era : void 0);
   if (next.kind && !kindsOffered(next.era, next.fantastic).some((k) => k.key === next.kind)) next.kind = void 0;
   if (!showsRouteRegion(next)) next.region = void 0;
-  if (next.ftl && next.ftl !== "any" && !showsFtl(next.era, next.kind, (_a9 = next.scale) != null ? _a9 : "any")) next.ftl = "any";
+  if (next.ftl && next.ftl !== "any" && !showsFtl(next.era, next.kind, (_a10 = next.scale) != null ? _a10 : "any")) next.ftl = "any";
   return next;
 }
 function routeHistoryLabel(state) {
-  var _a9, _b4, _c4;
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4, _c4;
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const kind = findRouteKind(state.kind);
   return [
     "route names",
@@ -131124,14 +131167,14 @@ var DEITY_BASE = deity_names_default;
 var DEITY_DATA = {
   ...DEITY_BASE,
   styles: (() => {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const out = { ...DEITY_BASE.styles };
     for (const key2 of Object.keys(ENGINE_ALIAS)) {
       const legacy = engineCulture(key2);
       if (!(key2 in out) && legacy in out) out[key2] = out[legacy];
     }
     for (const [key2, row] of Object.entries(NORTH.deities.styles)) {
-      const base = (_a9 = out[key2]) != null ? _a9 : {};
+      const base = (_a10 = out[key2]) != null ? _a10 : {};
       out[key2] = { ...base, ...row, extra: [...(_b4 = base.extra) != null ? _b4 : [], ...(_c4 = row.extra) != null ? _c4 : []] };
     }
     return out;
@@ -131154,34 +131197,34 @@ function vocabPool2(ctx, pool3, keep) {
 }
 function vocabPoolAll2(ctx, pool3, keep) {
   return poolEntries(ctx.vocab, pool3, { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic }).filter(([e]) => !keep || keep(e)).map(([e, w]) => {
-    var _a9;
-    return [e, w * toneFactor((_a9 = e.t) != null ? _a9 : [], ctx.tone)];
+    var _a10;
+    return [e, w * toneFactor((_a10 = e.t) != null ? _a10 : [], ctx.tone)];
   }).filter(([, w]) => w > 0);
 }
 function fromPool2(ctx, pool3, keep, x) {
-  var _a9;
+  var _a10;
   const items = vocabPool2(ctx, pool3, keep).map(([e2, w]) => {
-    var _a10;
-    return [e2, w * ((_a10 = x == null ? void 0 : x(e2)) != null ? _a10 : 1)];
+    var _a11;
+    return [e2, w * ((_a11 = x == null ? void 0 : x(e2)) != null ? _a11 : 1)];
   });
   const e = pickWeighted7(items, ctx.rng);
   if (!e) return void 0;
   noteNoun(ctx.rng, pool3, e.w);
-  for (const t of (_a9 = e.t) != null ? _a9 : []) ctx.drawn.add(t);
+  for (const t of (_a10 = e.t) != null ? _a10 : []) ctx.drawn.add(t);
   ctx.words.push({ pool: pool3, word: e.w });
   return e.w;
 }
 var gendered = (ctx, pool3) => fromPool2(ctx, pool3, (e) => {
-  var _a9;
-  return ((_a9 = e.g) != null ? _a9 : "n") === ctx.gender;
+  var _a10;
+  return ((_a10 = e.g) != null ? _a10 : "n") === ctx.gender;
 });
 function archetypes(ctx, domain, pantheon) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const out = [];
   for (const a of domain.archetypes) {
     if (a.c && !a.c.includes(ctx.culture)) continue;
     if (a.pantheon && !pantheon) continue;
-    const text = (_a9 = a.all) != null ? _a9 : a[ctx.gender];
+    const text = (_a10 = a.all) != null ? _a10 : a[ctx.gender];
     if (!text) continue;
     if (ctx.tone === "light" && DEITY_DATA.lists.livingTricksters.includes(text)) continue;
     out.push([text, (_c4 = (_b4 = ctx.style.archetypeX) == null ? void 0 : _b4[text]) != null ? _c4 : 1]);
@@ -131190,23 +131233,23 @@ function archetypes(ctx, domain, pantheon) {
 }
 function domainWord(ctx) {
   const items = ctx.domain.words.filter((w2) => !w2.c || w2.c.includes(ctx.culture)).map((w2) => {
-    var _a9;
-    return [w2, (_a9 = w2.x) != null ? _a9 : 1];
+    var _a10;
+    return [w2, (_a10 = w2.x) != null ? _a10 : 1];
   });
   const w = pickWeighted7(items, ctx.rng);
   if (w) ctx.words.push({ pool: "domainWord", word: w.w });
   return w;
 }
 function deityRef(ctx) {
-  var _a9;
-  let title = (_a9 = ctx.deityRef) != null ? _a9 : deityTitleIn(ctx, ["archetype", "A", "B", "C", "D"]);
+  var _a10;
+  let title = (_a10 = ctx.deityRef) != null ? _a10 : deityTitleIn(ctx, ["archetype", "A", "B", "C", "D"]);
   if (!title) return void 0;
   if (collectiveTitle(title)) return ctx.deityRef ? void 0 : titlePerson(ctx.culture, ctx.era, title);
   if (/^(He|She|They) Who /.test(title)) return title;
   return `the ${title.replace(/^the /, "")}`;
 }
 function token7(ctx, name) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const rng = ctx.rng;
   const L = DEITY_DATA.lists;
   switch (name) {
@@ -131217,7 +131260,7 @@ function token7(ctx, name) {
     case "pronoun":
       return L.pronoun[ctx.gender];
     case "domainWord":
-      return (_a9 = domainWord(ctx)) == null ? void 0 : _a9.w;
+      return (_a10 = domainWord(ctx)) == null ? void 0 : _a10.w;
     case "domainSg":
       return (_b4 = domainWord(ctx)) == null ? void 0 : _b4.sg;
     case "archetype": {
@@ -131230,8 +131273,8 @@ function token7(ctx, name) {
       return fromPool2(ctx, "cultureDivineAnimal");
     case "colour": {
       const items = groupListWords("colour", ctx.setting).filter(([w2]) => {
-        var _a10;
-        return !(((_a10 = ctx.shape) == null ? void 0 : _a10.p.includes("Eternal")) && L.steppeNoColour.includes(w2));
+        var _a11;
+        return !(((_a11 = ctx.shape) == null ? void 0 : _a11.p.includes("Eternal")) && L.steppeNoColour.includes(w2));
       });
       const w = pickWeighted7(items.map(([w2, n]) => [w2, n * toneFactor(wordTones("colour", w2), ctx.tone)]), rng);
       if (w) ctx.words.push({ pool: "colour", word: w });
@@ -131269,8 +131312,8 @@ function token7(ctx, name) {
       return fromPool2(ctx, `deityFixed:${ctx.shape.kind}`);
     case "sacredLand":
       return fromPool2(ctx, name, void 0, (e) => {
-        var _a10;
-        return ctx.christian ? (_a10 = DEITY_DATA.christian.placeX[e.w]) != null ? _a10 : 1 : 1;
+        var _a11;
+        return ctx.christian ? (_a11 = DEITY_DATA.christian.placeX[e.w]) != null ? _a11 : 1 : 1;
       });
   }
   return fromPool2(ctx, name);
@@ -131287,7 +131330,7 @@ function renderPattern5(ctx, pattern) {
   let failed = false;
   const colours = [];
   const out = pattern.replace(/\{([^}]+)\}/g, (_m, raw) => {
-    var _a9;
+    var _a10;
     if (failed) return "";
     const [name, mod] = raw.split(":");
     let piece = token7(ctx, name);
@@ -131297,7 +131340,7 @@ function renderPattern5(ctx, pattern) {
       return "";
     }
     if (name === "colour") colours.push(piece);
-    if (mod === "poss" && (SIX_D_TOWNS.has(ctx.culture) || name === "place" && ((_a9 = ctx.shape) == null ? void 0 : _a9.kind) === "place" && !!sacredPlaceSources(ctx.culture)) && /['’]s\b|s'/.test(piece)) {
+    if (mod === "poss" && (SIX_D_TOWNS.has(ctx.culture) || name === "place" && ((_a10 = ctx.shape) == null ? void 0 : _a10.kind) === "place" && !!sacredPlaceSources(ctx.culture)) && /['’]s\b|s'/.test(piece)) {
       failed = true;
       return "";
     }
@@ -131322,14 +131365,14 @@ function deityTitleBlocked(text, guards) {
 }
 var deityWordBlocked = (word, guards) => deityTitleBlocked(word, guards);
 function styleFor(culture, era) {
-  var _a9, _b4, _c4;
-  const base = (_a9 = DEITY_DATA.styles[culture]) != null ? _a9 : {};
+  var _a10, _b4, _c4;
+  const base = (_a10 = DEITY_DATA.styles[culture]) != null ? _a10 : {};
   const ancient = era === "AN" ? DEITY_DATA.styles[`${culture}:AN`] : void 0;
   if (!ancient) return base;
   return { ...base, formX: { ...(_b4 = base.formX) != null ? _b4 : {}, ...(_c4 = ancient.formX) != null ? _c4 : {} } };
 }
 function shapeWeight4(ctx, s) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), ctx.culture, ctx.era)) return 0;
   if (s.h !== void 0 && s.h !== ctx.fantastic) return 0;
@@ -131337,7 +131380,7 @@ function shapeWeight4(ctx, s) {
   if (namesSaint(s.p) && !saintsAllowed(ctx.culture, ctx.era)) return 0;
   if (s.domain && s.domain !== ctx.domain.key) return 0;
   if (s.gender && s.gender !== ctx.gender) return 0;
-  const form = (_a9 = s.form) != null ? _a9 : "";
+  const form = (_a10 = s.form) != null ? _a10 : "";
   if (ctx.christian && s.kind !== "place" && !DEITY_DATA.christian.genericForms.includes(form) && form !== "culture" && !/^P\d$/.test(form) && form !== "triple") return 0;
   if (form === "F" && ctx.style.fVariant && s.variant !== ctx.style.fVariant) return 0;
   if (s.p === "{archetype}" && archetypes(ctx, ctx.domain, false).length === 0) return 0;
@@ -131347,18 +131390,18 @@ function shapeWeight4(ctx, s) {
 }
 var honourPattern = (ctx, s) => ctx.style.eastHonour && s.form === "A" ? "the {eastHonour} {figure} of {domainWord}" : ctx.style.tripleThree && s.form === "triple" ? "the Three {figure:pl} of the {sacredLand}" : s.p;
 function shapesFor2(ctx, kind, forms, only) {
-  var _a9;
-  const live5 = [...DEITY_DATA.shapes, ...(_a9 = ctx.style.extra) != null ? _a9 : []].filter((s) => {
-    var _a10;
-    return s.kind === kind && (!forms || forms.includes((_a10 = s.form) != null ? _a10 : "")) && (!only || s.p === only);
+  var _a10;
+  const live5 = [...DEITY_DATA.shapes, ...(_a10 = ctx.style.extra) != null ? _a10 : []].filter((s) => {
+    var _a11;
+    return s.kind === kind && (!forms || forms.includes((_a11 = s.form) != null ? _a11 : "")) && (!only || s.p === only);
   }).map((s) => [s, shapeWeight4({ ...ctx, shape: s }, s)]).filter(([, w]) => w > 0);
   return balanceSignature(live5, (s) => isOwnSig(s, ctx.culture), void 0, ctx.culture, "deityNames");
 }
 function deityTitleIn(ctx, forms) {
-  var _a9;
+  var _a10;
   for (let i = 0; i < 20; i++) {
     const sub = { ...ctx, gender: pickOne6(GENDERS, ctx.rng), deityRef: void 0 };
-    sub.domain = (_a9 = pickWeighted7(domainWeights(sub), ctx.rng)) != null ? _a9 : sub.domain;
+    sub.domain = (_a10 = pickWeighted7(domainWeights(sub), ctx.rng)) != null ? _a10 : sub.domain;
     const s = pickWeighted7(shapesFor2(sub, "deity", forms), ctx.rng);
     if (!s) return void 0;
     sub.shape = s;
@@ -131378,8 +131421,8 @@ function titleOk(text, ctx) {
 }
 function domainWeights(ctx) {
   return domainsOffered(ctx.era, ctx.fantastic).map((d) => {
-    var _a9, _b4;
-    return [d, (_b4 = (_a9 = ctx.style.domainX) == null ? void 0 : _a9[d.key]) != null ? _b4 : 1];
+    var _a10, _b4;
+    return [d, (_b4 = (_a10 = ctx.style.domainX) == null ? void 0 : _a10[d.key]) != null ? _b4 : 1];
   });
 }
 function deityCulture(key2) {
@@ -131412,12 +131455,12 @@ function generateDeityNamesUnmended(options) {
     names: applySignature(batch.names, "deityNames", requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic }, keep: (n) => n.kind !== "deity" && !mustChange(n), force: mustChange, set: (n, text) => ({ ...n, text: deityCapitals(text), title: deityCapitals(text), shape: "signature" }) })
   };
   return { ...signed, names: signed.names.map((n, i) => {
-    var _a9;
-    return /\[(place|holy person)\]/.test(n.text) ? { ...n, text: deityCapitals(placed(n.text, i)), title: deityCapitals(placed((_a9 = n.title) != null ? _a9 : n.text, i)) } : n;
+    var _a10;
+    return /\[(place|holy person)\]/.test(n.text) ? { ...n, text: deityCapitals(placed(n.text, i)), title: deityCapitals(placed((_a10 = n.title) != null ? _a10 : n.text, i)) } : n;
   }) };
 }
 function generateDeityNamesCore(options) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   const rng = mulberry32(seed);
   const notices = [];
@@ -131430,7 +131473,7 @@ function generateDeityNamesCore(options) {
   const chosenDomain = options.domain && options.domain !== "any" ? offered.find((d) => d.key === options.domain) : void 0;
   if (options.domain && options.domain !== "any" && !chosenDomain) notices.push(`The domain \u201C${options.domain}\u201D isn't offered here.`);
   const style = styleFor(culture, era);
-  const names = (_a9 = options.names) != null ? _a9 : "titles";
+  const names = (_a10 = options.names) != null ? _a10 : "titles";
   const base = {
     rng,
     culture,
@@ -131450,12 +131493,12 @@ function generateDeityNamesCore(options) {
   };
   const allows = (k) => !options.kinds || options.kinds.includes(k);
   const kindWeights = DEITY_KINDS.filter((k) => allows(k.key)).map((k) => {
-    var _a10, _b5;
-    return [k.key, k.w * ((_b5 = (_a10 = style.kindX) == null ? void 0 : _a10[k.key]) != null ? _b5 : 1)];
+    var _a11, _b5;
+    return [k.key, k.w * ((_b5 = (_a11 = style.kindX) == null ? void 0 : _a11[k.key]) != null ? _b5 : 1)];
   });
   const genderFixed = options.gender && options.gender !== "any" ? GENDER_OF[options.gender] : void 0;
   const build = (kind, extra = {}) => {
-    var _a10, _b5, _c5;
+    var _a11, _b5, _c5;
     for (let i = 0; i < 20; i++) {
       const ctx = { ...base, drawn: /* @__PURE__ */ new Set(), words: [], gender: genderFixed != null ? genderFixed : pickOne6(GENDERS, rng), ...extra };
       if (!extra.domain) ctx.domain = chosenDomain != null ? chosenDomain : pickWeighted7(domainWeights(ctx), rng);
@@ -131469,7 +131512,7 @@ function generateDeityNamesCore(options) {
       if (CORE_DEPTH.has(ctx.culture) && !takesFrames(options) && !options.shape && !options.forms && options.signature !== false && isLegacyName(title, s.p)) continue;
       let text = title;
       if (kind === "deity" && names !== "titles") {
-        const name = names === "placeholder" ? "[deity]" : (_a10 = options.drawName) == null ? void 0 : _a10.call(options, ctx.gender, rng);
+        const name = names === "placeholder" ? "[deity]" : (_a11 = options.drawName) == null ? void 0 : _a11.call(options, ctx.gender, rng);
         if (!name) continue;
         text = `${name}, ${title}`;
       }
@@ -131499,20 +131542,20 @@ function generateDeityNamesCore(options) {
     return true;
   };
   const drawKind2 = () => {
-    var _a10;
-    return (_a10 = options.kind) != null ? _a10 : pickWeighted7(kindWeights, rng);
+    var _a11;
+    return (_a11 = options.kind) != null ? _a11 : pickWeighted7(kindWeights, rng);
   };
   if (options.series) pantheon();
   else for (let attempt2 = 0; attempt2 < count * 50 && out.length < count; attempt2++) add2(build(drawKind2()));
   if (out.length < count) notices.push(`Only ${out.length} names could be generated.`);
   return { names: out, seed, notices };
   function pantheon() {
-    var _a10;
+    var _a11;
     const domainsLeft = () => offered.filter((d) => !out.some((n) => n.kind === "deity" && n.domain === d.key));
     let turn = 0;
     if (!options.kind || options.kind === "pantheon") for (let t = 0; t < 20 && out.length === 0; t++) add2(build("pantheon"));
     for (let idle = 0; idle < 80 && out.length < count; ) {
-      let kind = (_a10 = options.kind) != null ? _a10 : rng() < 25 / 85 && allows("place") ? "place" : "deity";
+      let kind = (_a11 = options.kind) != null ? _a11 : rng() < 25 / 85 && allows("place") ? "place" : "deity";
       if (kind === "pantheon" && options.kind !== "pantheon") kind = "deity";
       if (kind === "place" && !options.kind && !out.some((n2) => n2.kind === "deity")) kind = "deity";
       const extra = {};
@@ -131550,22 +131593,22 @@ function generateDeityNamesCore(options) {
   }
 }
 function deityTitle(o) {
-  var _a9;
+  var _a10;
   if (o.culture && DEITY_DATA.unoffered.includes(o.culture)) return void 0;
   const b = generateDeityNamesUnmended({ ...o, kind: "deity", forms: ["archetype", "A", "B", "D"], count: 1, seed: Math.floor(o.rng() * 4294967295) });
-  return (_a9 = b.names[0]) == null ? void 0 : _a9.title;
+  return (_a10 = b.names[0]) == null ? void 0 : _a10.title;
 }
 function sacredPlace(o) {
-  var _a9;
+  var _a10;
   if (o.culture && DEITY_DATA.unoffered.includes(o.culture)) return void 0;
   const b = generateDeityNamesUnmended({ ...o, kind: "place", forms: ["L1", "L2"], count: 1, seed: Math.floor(o.rng() * 4294967295) });
-  return (_a9 = b.names[0]) == null ? void 0 : _a9.title.replace(/^the /, "");
+  return (_a10 = b.names[0]) == null ? void 0 : _a10.title.replace(/^the /, "");
 }
 function deityTitleForTradition(tradition, setting, rng, tone) {
-  var _a9;
-  if (DEITY_DATA.sensitiveTraditions.includes(tradition)) return void 0;
+  var _a10, _b4;
+  if (DEITY_DATA.sensitiveTraditions.includes((_a10 = sensitiveParent(tradition)) != null ? _a10 : tradition)) return void 0;
   const era = setting === "SF" ? "IS" : setting === "MR" || setting === "MF" ? "MO" : "MD";
-  return deityTitle({ culture: (_a9 = DEITY_DATA.traditionCulture[tradition]) != null ? _a9 : "general", era, fantastic: setting === "FH" || setting === "MF", tone, rng });
+  return deityTitle({ culture: (_b4 = DEITY_DATA.traditionCulture[tradition]) != null ? _b4 : "general", era, fantastic: setting === "FH" || setting === "MF", tone, rng });
 }
 setDeityHooks({
   deityTitle,
@@ -131577,14 +131620,14 @@ setDeityHooks({
   christianTraditions: DEITY_DATA.christianTraditions
 });
 registerResolver("deity", (req) => {
-  var _a9, _b4;
+  var _a10, _b4;
   if (SIX_D_TOWNS.has(req.culture)) {
     const person3 = fillSlots("[name]", { culture: req.culture, era: req.era, region: req.region, mode: req.mode, rng: req.rng });
     return /\[/.test(person3) ? void 0 : person3;
   }
   try {
     const seed = drawSeed(req.rng);
-    const first = (_a9 = generateDeityNamesUnmended({ signature: false, culture: req.culture, era: req.era, kind: "deity", count: 1, seed }).names[0]) == null ? void 0 : _a9.text;
+    const first = (_a10 = generateDeityNamesUnmended({ signature: false, culture: req.culture, era: req.era, kind: "deity", count: 1, seed }).names[0]) == null ? void 0 : _a10.text;
     if (!first || !collectiveTitle(first)) return first;
     const person3 = fillSlots("[name]", { culture: req.culture, era: req.era, region: req.region, mode: req.mode, rng: mulberry32(hashText(first)) });
     if (/\[/.test(person3)) return void 0;
@@ -131595,8 +131638,8 @@ registerResolver("deity", (req) => {
   }
 });
 var SHARED_DEITY_NAMES = new Set(deity_shared_default.names);
-var _a5;
-var BATCH_ONLY_NAMES = new Set((_a5 = deity_shared_default.batchNames) != null ? _a5 : []);
+var _a6;
+var BATCH_ONLY_NAMES = new Set((_a6 = deity_shared_default.batchNames) != null ? _a6 : []);
 var CORE_DEPTH = new Set(lens_default.distinctness.general.filter((c) => c !== "norman-british"));
 var ONE_ENTRY_SHAPES = /* @__PURE__ */ new Set(["{archetype}", "{fixed}"]);
 var isLegacyName = (text, shape = "") => ONE_ENTRY_SHAPES.has(shape) || SHARED_DEITY_NAMES.has(text) || BATCH_ONLY_NAMES.has(text);
@@ -131608,8 +131651,8 @@ var hashOf = (text) => {
 };
 function mayGive(culture, text) {
   const keys = DEITY_CULTURES.map((c) => {
-    var _a9, _b4;
-    return (_b4 = (_a9 = c.key) != null ? _a9 : c.id) != null ? _b4 : "";
+    var _a10, _b4;
+    return (_b4 = (_a10 = c.key) != null ? _a10 : c.id) != null ? _b4 : "";
   }).filter((k) => k && !NEW_IN_6D.has(k)).sort();
   const h = hashOf(text);
   const a = h % keys.length;
@@ -135663,8 +135706,8 @@ var findThingCulture = (key2) => THING_CULTURES.find((c) => c.key === key2);
 var findThingKind = (key2) => THING_KINDS2.find((k) => k.key === key2);
 var thingModuleInfo = (module2) => THINGS_DATA.modules.find((m) => m.key === module2);
 var thingModuleOfSection = (section) => {
-  var _a9;
-  return (_a9 = THINGS_DATA.modules.find((m) => m.section === section)) == null ? void 0 : _a9.key;
+  var _a10;
+  return (_a10 = THINGS_DATA.modules.find((m) => m.section === section)) == null ? void 0 : _a10.key;
 };
 var ERA_ORDER3 = ROUTE_ERAS.map((e) => e.code);
 function eraSpan(spec) {
@@ -135677,9 +135720,9 @@ function eraSpan(spec) {
 }
 var inEras = (spec, era) => eraSpan(spec).includes(era);
 function thingKindWeight(kind, requested, era, fantastic) {
-  var _a9, _b4;
+  var _a10, _b4;
   const culture = engineCulture(requested);
-  let w = (_a9 = kind.era[ERA_ORDER3.indexOf(era)]) != null ? _a9 : 0;
+  let w = (_a10 = kind.era[ERA_ORDER3.indexOf(era)]) != null ? _a10 : 0;
   const christian = isChristianCulture(culture, era);
   for (const r of THINGS_DATA.kindMult) {
     if (r.c && !r.c.includes(culture)) continue;
@@ -135711,7 +135754,7 @@ var pickOne7 = (items, rng) => items[Math.floor(rng() * items.length)];
 var PERSON_TOKENS2 = ["hero", "ruler", "author", "smith"];
 var POOL_CACHE2 = /* @__PURE__ */ new WeakMap();
 function poolWords(ctx, pool3, kind) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const key2 = `${pool3}|${ctx.culture}|${ctx.era}|${ctx.fantastic}`;
   let cache = POOL_CACHE2.get(ctx.vocab);
   if (!cache) {
@@ -135723,33 +135766,33 @@ function poolWords(ctx, pool3, kind) {
     const source = ctx.vocab.pools[pool3];
     const where2 = { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic };
     all = [];
-    for (const e of (_a9 = source == null ? void 0 : source.entries) != null ? _a9 : []) if (entryAllowed(e, where2)) all.push([e, (_b4 = e.x) != null ? _b4 : 1]);
+    for (const e of (_a10 = source == null ? void 0 : source.entries) != null ? _a10 : []) if (entryAllowed(e, where2)) all.push([e, (_b4 = e.x) != null ? _b4 : 1]);
     for (const e of (_d3 = (_c4 = source == null ? void 0 : source.cultureExtra) == null ? void 0 : _c4[ctx.culture]) != null ? _d3 : []) if (entryAllowed(e, where2)) all.push([e, ((_e3 = e.x) != null ? _e3 : 1) * 3]);
     cache.set(key2, all);
   }
   return kind ? all.filter(([e]) => !e.k || e.k.includes(kind)) : all.filter(([e]) => !e.k || e.k.length > 0);
 }
 function drawPool(ctx, pool3, opts = {}) {
-  var _a9;
+  var _a10;
   const used = ctx.picked.get(pool3);
   const items = poolWords(ctx, pool3, opts.kind).filter(([e2]) => (!opts.keep || opts.keep(e2)) && !(used == null ? void 0 : used.has(e2.w))).map(([e2, w]) => {
-    var _a10;
-    return [e2, w * toneFactor((_a10 = e2.t) != null ? _a10 : [], ctx.tone)];
+    var _a11;
+    return [e2, w * toneFactor((_a11 = e2.t) != null ? _a11 : [], ctx.tone)];
   }).filter(([, w]) => w > 0);
   const e = pickWeighted7(items, ctx.rng);
   if (!e) return void 0;
-  for (const t of (_a9 = e.t) != null ? _a9 : []) ctx.drawn.add(t);
+  for (const t of (_a10 = e.t) != null ? _a10 : []) ctx.drawn.add(t);
   ctx.log.push({ pool: pool3, word: e.w });
   if (!used) ctx.picked.set(pool3, /* @__PURE__ */ new Set([e.w]));
   else used.add(e.w);
   return e;
 }
 function drawList(ctx, name, extra = []) {
-  var _a9, _b4;
+  var _a10, _b4;
   const used = ctx.picked.get(name);
-  const items = [...(_a9 = THINGS_DATA.lists[name]) != null ? _a9 : [], ...extra].filter((e2) => (!e2.c || e2.c.some((c) => c === ctx.culture || c === "christian" && ctx.christian)) && !(used == null ? void 0 : used.has(e2.w))).map((e2) => {
-    var _a10, _b5;
-    return [e2, ((_a10 = e2.x) != null ? _a10 : 1) * toneFactor((_b5 = e2.t) != null ? _b5 : [], ctx.tone)];
+  const items = [...(_a10 = THINGS_DATA.lists[name]) != null ? _a10 : [], ...extra].filter((e2) => (!e2.c || e2.c.some((c) => c === ctx.culture || c === "christian" && ctx.christian)) && !(used == null ? void 0 : used.has(e2.w))).map((e2) => {
+    var _a11, _b5;
+    return [e2, ((_a11 = e2.x) != null ? _a11 : 1) * toneFactor((_b5 = e2.t) != null ? _b5 : [], ctx.tone)];
   }).filter(([, w]) => w > 0);
   const e = pickWeighted7(items, ctx.rng);
   if (!e) return void 0;
@@ -135784,9 +135827,9 @@ function housePool(ctx) {
   return pool3;
 }
 function beastItems(ctx) {
-  var _a9, _b4;
+  var _a10, _b4;
   const merged2 = /* @__PURE__ */ new Map();
-  for (const w of cultureAnimals(ctx.culture)) if (!w.includes("{")) merged2.set(biomeTitleCase(w), ((_a9 = merged2.get(biomeTitleCase(w))) != null ? _a9 : 0) + 3);
+  for (const w of cultureAnimals(ctx.culture)) if (!w.includes("{")) merged2.set(biomeTitleCase(w), ((_a10 = merged2.get(biomeTitleCase(w))) != null ? _a10 : 0) + 3);
   for (const w of worldAnimals(ctx.culture)) if (!w.includes("{")) merged2.set(biomeTitleCase(w), ((_b4 = merged2.get(biomeTitleCase(w))) != null ? _b4 : 0) + 1);
   if (ctx.fantastic) {
     for (const c of creaturesFor(ctx.culture)) if (!merged2.has(biomeTitleCase(c.name))) merged2.set(biomeTitleCase(c.name), 1);
@@ -135795,13 +135838,13 @@ function beastItems(ctx) {
 }
 var PLACEHOLDER = { hero: "[hero]", ruler: "[ruler]", author: "[author]", smith: "[smith]" };
 function personToken(ctx, role) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   if (ctx.owner === "none") return void 0;
   const have = ctx.values.get(`person:${role}`);
   if (have !== void 0) return have;
   let name;
   if (ctx.owner === "pack") {
-    name = (_b4 = (_a9 = ctx.draw) == null ? void 0 : _a9.call(ctx, ctx.rng)) != null ? _b4 : void 0;
+    name = (_b4 = (_a10 = ctx.draw) == null ? void 0 : _a10.call(ctx, ctx.rng)) != null ? _b4 : void 0;
     if (!name) {
       ctx.notices.add(ctx.packName ? `The pack \u201C${ctx.packName}\u201D gave no names; placeholders used.` : "The owner pack gave no names; placeholders used.");
       name = PLACEHOLDER[role];
@@ -135821,7 +135864,7 @@ function shared(ctx, key2, make) {
 }
 var fantasticTargets = (ctx) => poolWords(ctx, "deedTarget", ctx.kind).filter(([e]) => e.h === true);
 function token8(ctx, name, mod) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const placeholders = ctx.mode === "placeholders";
   switch (name) {
     case "hero":
@@ -135884,7 +135927,7 @@ function token8(ctx, name, mod) {
     case "object": {
       const e = drawPool(ctx, "thingObject", { kind: ctx.kind });
       if (!e) return void 0;
-      (_a9 = ctx.object) != null ? _a9 : ctx.object = e.w;
+      (_a10 = ctx.object) != null ? _a10 : ctx.object = e.w;
       return e.w;
     }
     case "thingGiven": {
@@ -135930,19 +135973,19 @@ function renderPattern6(ctx, pattern) {
   return failed ? void 0 : out;
 }
 var PLANS = [];
-var _a6, _b, _c, _d, _e;
+var _a7, _b, _c, _d, _e;
 for (const shape of THINGS_DATA.shapes) {
   const kindsOfModule2 = THINGS_DATA.kinds.filter((k) => k.module === shape.m).map((k) => k.key);
   const patterns = shape.p.map((raw) => typeof raw === "string" ? { p: raw } : raw);
   const kindsOf = (pat) => {
-    var _a9;
-    return (_a9 = pat.k) != null ? _a9 : shape.k === "*" ? kindsOfModule2 : shape.k;
+    var _a10;
+    return (_a10 = pat.k) != null ? _a10 : shape.k === "*" ? kindsOfModule2 : shape.k;
   };
   for (const pat of patterns) {
     const k = kindsOf(pat);
     const patternsFor = {};
     for (const kind of k) patternsFor[kind] = patterns.filter((q) => kindsOf(q).includes(kind)).length;
-    PLANS.push({ shape, p: pat.p, k, e: (_a6 = pat.e) != null ? _a6 : shape.e, fam: (_b = pat.fam) != null ? _b : shape.fam, ch: (_d = (_c = pat.ch) != null ? _c : shape.ch) != null ? _d : false, tones: (_e = shape.t) != null ? _e : [], patternsFor });
+    PLANS.push({ shape, p: pat.p, k, e: (_a7 = pat.e) != null ? _a7 : shape.e, fam: (_b = pat.fam) != null ? _b : shape.fam, ch: (_d = (_c = pat.ch) != null ? _c : shape.ch) != null ? _d : false, tones: (_e = shape.t) != null ? _e : [], patternsFor });
   }
 }
 var TOKEN_RE = /\{([^}:]+)(?::[^}]*)?\}/g;
@@ -135976,7 +136019,7 @@ function viable(ctx, plan) {
   return true;
 }
 function planWeight(ctx, plan) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
+  var _a10, _b4, _c4, _d3, _e3, _f;
   const s = plan.shape;
   if (s.m !== ctx.module || !plan.k.includes(ctx.kind)) return 0;
   if (!inEras(plan.e, ctx.era)) return 0;
@@ -135985,7 +136028,7 @@ function planWeight(ctx, plan) {
   if (s.nch && ctx.christian) return 0;
   let mult = 1;
   if (s.c) {
-    if (s.c.includes(ctx.culture)) mult *= (_b4 = (_a9 = s.cx) == null ? void 0 : _a9[ctx.culture]) != null ? _b4 : 1;
+    if (s.c.includes(ctx.culture)) mult *= (_b4 = (_a10 = s.cx) == null ? void 0 : _a10[ctx.culture]) != null ? _b4 : 1;
     else if (s.others !== void 0) mult *= s.others;
     else return 0;
   }
@@ -136051,13 +136094,13 @@ function generateThingNamesUnmended(options) {
   };
 }
 function generateThingNamesCore(options) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j;
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateThingNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   const rng = mulberry32(seed);
   const module2 = options.module;
-  const culture = (_c4 = (_b4 = findThingCulture(engineCulture((_a9 = options.culture) != null ? _a9 : ""))) == null ? void 0 : _b4.key) != null ? _c4 : "norman-british";
+  const culture = (_c4 = (_b4 = findThingCulture(engineCulture((_a10 = options.culture) != null ? _a10 : ""))) == null ? void 0 : _b4.key) != null ? _c4 : "norman-british";
   const era = ERA_ORDER3.includes(options.era) ? options.era : "MD";
   const fantastic = !!options.fantastic;
   const count = Math.max(0, Math.floor(options.count));
@@ -136152,7 +136195,7 @@ function ownerSectionRequest(state, headings) {
 }
 var sectionText2 = (state, headings) => state.section === "whole" ? "the whole pack" : `its ${ownerSectionRequest(state, headings).section} section`;
 function thingSentence(module2, state, packs = []) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const out = [];
   const info = thingModuleInfo(module2);
   const lens = lensClause(thingModuleInfo(module2).section, state, { cultureTitle: "Naming culture: whose habits of naming things the names follow" });
@@ -136191,7 +136234,7 @@ function thingSentence(module2, state, packs = []) {
     current: state.owner
   });
   if (state.owner === "pack") {
-    const pack = (_a9 = packs.find((p) => p.name === state.pack)) != null ? _a9 : packs[0];
+    const pack = (_a10 = packs.find((p) => p.name === state.pack)) != null ? _a10 : packs[0];
     out.push(" ");
     out.push({
       field: "pack",
@@ -136240,14 +136283,14 @@ function normaliseThings(module2, state) {
   return next;
 }
 function chooseThings(module2, state, field, id, packs = []) {
-  var _a9, _b4;
+  var _a10, _b4;
   let next = { ...state };
   switch (field) {
     case "culture":
       next = chooseLens(thingModuleInfo(module2).section, next, "culture", id != null ? id : DEFAULT_THING_STATE.culture);
       break;
     case "kind":
-      next.kind = ((_a9 = findThingKind(id)) == null ? void 0 : _a9.module) === module2 ? id : void 0;
+      next.kind = ((_a10 = findThingKind(id)) == null ? void 0 : _a10.module) === module2 ? id : void 0;
       break;
     case "era":
       next = chooseLens(thingModuleInfo(module2).section, next, "era", id, DEFAULT_THING_STATE.era);
@@ -136279,12 +136322,12 @@ function chooseThings(module2, state, field, id, packs = []) {
   return normaliseThings(module2, next);
 }
 function thingHistoryLabel(module2, state) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const info = thingModuleInfo(module2);
   return [
     info.label,
     routeEraLabel(state.era),
-    lensCultureLabel(state.culture, (_b4 = (_a9 = findThingCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General"),
+    lensCultureLabel(state.culture, (_b4 = (_a10 = findThingCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General"),
     ...state.kind ? [(_d3 = (_c4 = findThingKind(state.kind)) == null ? void 0 : _c4.plural) != null ? _d3 : state.kind] : [],
     ...state.fantastic ? [fantasticWords(state.era)[1]] : [],
     ...state.tone !== "any" ? [state.tone] : [],
@@ -136311,7 +136354,7 @@ var GIVING_TEXT = { both: "peoples and languages", peoples: "peoples", languages
 var DETAIL_TEXT = { one: "one language name each", older: "with older forms", dialects: "with dialects" };
 var sectionText3 = (state, headings) => state.section === "whole" ? "the whole pack" : `its ${ownerSectionRequest(state, headings).section} section`;
 function peopleSentence(state, packs = []) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const out = [];
   const lens = lensClause("peoplesTongues", state, { cultureTitle: "The culture the names come from. It decides which endings English would use: -er and -ish for English places, -ian and -an for Latin ones, -i for Arabic and Indian ones, -ese for East Asian ones." });
   out.push(asSegment(lens.culture, "culture"));
@@ -136325,7 +136368,7 @@ function peopleSentence(state, packs = []) {
     current: state.source
   });
   if (state.source === "pack") {
-    const pack = (_a9 = packs.find((p) => p.name === state.pack)) != null ? _a9 : packs[0];
+    const pack = (_a10 = packs.find((p) => p.name === state.pack)) != null ? _a10 : packs[0];
     out.push(" ");
     out.push({
       field: "pack",
@@ -136386,7 +136429,7 @@ function normalisePeoples(state) {
   return next;
 }
 function choosePeoples(state, field, id, packs = []) {
-  var _a9;
+  var _a10;
   let next = { ...state };
   switch (field) {
     case "culture":
@@ -136394,7 +136437,7 @@ function choosePeoples(state, field, id, packs = []) {
       break;
     case "source":
       next.source = id === "pack" || id === "realms" || id === "places" ? id : "typed";
-      if (next.source === "pack" && !next.pack) next.pack = (_a9 = packs[0]) == null ? void 0 : _a9.name;
+      if (next.source === "pack" && !next.pack) next.pack = (_a10 = packs[0]) == null ? void 0 : _a10.name;
       break;
     case "pack":
       next.pack = id;
@@ -136419,8 +136462,8 @@ function choosePeoples(state, field, id, packs = []) {
   return normalisePeoples(next);
 }
 function peopleSourceLabel(state) {
-  var _a9;
-  return state.source === "pack" ? `names from ${(_a9 = state.pack) != null ? _a9 : "a pack"}` : SOURCE_TEXT2[state.source];
+  var _a10;
+  return state.source === "pack" ? `names from ${(_a10 = state.pack) != null ? _a10 : "a pack"}` : SOURCE_TEXT2[state.source];
 }
 function peopleHistory(state) {
   return peoplesHistoryLabel(state.era, state.culture, peopleSourceLabel(state), state.giving, state.detail, state.tone);
@@ -136444,7 +136487,7 @@ var OUTPUT_TEXT = { official: "official names", short: "short names", both: "off
 var PEOPLE_TEXT4 = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
 var showsLand = (state) => state.namedFor === "anything" || state.namedFor === "land";
 function realmSentence(state, limits) {
-  var _a9, _b4;
+  var _a10, _b4;
   const out = [];
   const lens = lensClause("realms", state, { cultureTitle: "Which customs and forms of government" });
   out.push(asSegment(lens.culture, "culture"));
@@ -136459,7 +136502,7 @@ function realmSentence(state, limits) {
   });
   out.push(...eraWorldSegments(lens, "era", "fantastic"));
   out.push(", named for ");
-  const nf = (_a9 = REALM_NAMED_FOR.find((n) => n.key === state.namedFor)) != null ? _a9 : REALM_NAMED_FOR[0];
+  const nf = (_a10 = REALM_NAMED_FOR.find((n) => n.key === state.namedFor)) != null ? _a10 : REALM_NAMED_FOR[0];
   out.push({
     field: "namedFor",
     text: nf.label,
@@ -136491,8 +136534,8 @@ function realmSentence(state, limits) {
     out.push(" ");
     const terrains = biome ? availableTerrains(biome) : TERRAIN_CHOICES.filter((t) => t.id !== "any");
     const terrainText = (id) => {
-      var _a10, _b5;
-      return `of ${id === "any" ? "any terrain" : (_b5 = (_a10 = [...terrains, ...TERRAIN_CHOICES].find((t) => t.id === id)) == null ? void 0 : _a10.label.toLowerCase()) != null ? _b5 : id}`;
+      var _a11, _b5;
+      return `of ${id === "any" ? "any terrain" : (_b5 = (_a11 = [...terrains, ...TERRAIN_CHOICES].find((t) => t.id === id)) == null ? void 0 : _a11.label.toLowerCase()) != null ? _b5 : id}`;
     };
     out.push({
       field: "terrain",
@@ -136662,17 +136705,17 @@ function vesselSetting(state) {
 }
 var showsPrefixes = (state) => prefixSetting(vesselSetting(state));
 var showsCodes = (state, module2) => {
-  var _a9;
-  return isAirLand(module2) && showsPrefixes(state) && ((_a9 = state.naming) != null ? _a9 : "craft") === "craft";
+  var _a10;
+  return isAirLand(module2) && showsPrefixes(state) && ((_a10 = state.naming) != null ? _a10 : "craft") === "craft";
 };
 var airLandFunction = (f, technology) => {
-  var _a9;
-  return technology === "AF" && f.afMenu ? { menu: f.afMenu, plural: (_a9 = f.afPlural) != null ? _a9 : f.plural } : { menu: f.menu, plural: f.plural };
+  var _a10;
+  return technology === "AF" && f.afMenu ? { menu: f.afMenu, plural: (_a10 = f.afPlural) != null ? _a10 : f.plural } : { menu: f.menu, plural: f.plural };
 };
 function vesselSentence(state, module2) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const out = [];
-  const culture = (_a9 = VESSEL_CULTURES.find((c) => c.key === state.culture)) != null ? _a9 : VESSEL_CULTURES[0];
+  const culture = (_a10 = VESSEL_CULTURES.find((c) => c.key === state.culture)) != null ? _a10 : VESSEL_CULTURES[0];
   const setting = vesselSetting(state);
   const lens = lensClause(module2, state, { cultureTitle: "Naming culture: what its people name vessels after" });
   out.push(asSegment(lens.culture, "culture"));
@@ -136769,7 +136812,7 @@ function vesselSentenceText(segments) {
   return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
 }
 function chooseVessel(state, field, id, module2) {
-  var _a9, _b4;
+  var _a10, _b4;
   let next = { ...state };
   switch (field) {
     case "culture":
@@ -136814,15 +136857,15 @@ function chooseVessel(state, field, id, module2) {
   }
   const setting = vesselSetting(next);
   if (!techChoices(module2, setting).includes(next.technology) && next.technology !== "any") next.technology = "any";
-  if (next.function && !availableFunctions(module2, next.culture, next.technology, setting, (_a9 = next.naming) != null ? _a9 : "craft").some((f) => f.key === next.function)) next.function = void 0;
+  if (next.function && !availableFunctions(module2, next.culture, next.technology, setting, (_a10 = next.naming) != null ? _a10 : "craft").some((f) => f.key === next.function)) next.function = void 0;
   if (!next.function && ((_b4 = next.naming) != null ? _b4 : "craft") !== "types") next.series = false;
   if (next.style !== "none" && !availableStyles(module2, setting, next.technology).some((s) => s.key === next.style)) next.style = "none";
   return next;
 }
 function vesselHistory(module2, state, label) {
-  var _a9, _b4;
+  var _a10, _b4;
   const setting = vesselSetting(state);
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = VESSEL_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = VESSEL_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const style = availableStyles(module2, setting, state.technology).find((s) => s.key === state.style);
   const airLand = isAirLand(module2);
   const types = airLand && state.naming === "types";
@@ -150717,7 +150760,7 @@ function cultureLabel(options) {
   return !options.culture || options.culture === "britain" ? "British" : findCulture(options.culture).label;
 }
 function generateAt(options, size) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const { count, seed, faithfulness, strictness } = options;
   const settlement = { size };
   if (options.setting === "native" && options.culture && options.culture !== "britain") {
@@ -150725,7 +150768,7 @@ function generateAt(options, size) {
       culture: options.culture,
       era: options.era,
       region: options.region,
-      biome: (_b4 = options.customBiome) != null ? _b4 : ((_a9 = options.catalogue) != null ? _a9 : BUILT_IN_BIOMES).find(options.biome),
+      biome: (_b4 = options.customBiome) != null ? _b4 : ((_a10 = options.catalogue) != null ? _a10 : BUILT_IN_BIOMES).find(options.biome),
       catalogue: options.catalogue,
       terrain: options.terrain,
       count,
@@ -150751,18 +150794,18 @@ function generateAt(options, size) {
   return generatePlaceNames({ recipe, biome: options.customBiome, slots: (_c4 = options.slots) != null ? _c4 : {}, catalogue: options.catalogue, count, seed, faithfulness, strictness, settlement });
 }
 function biomeKeyFor(o) {
-  var _a9, _b4, _c4;
-  const id = (_b4 = o.biome) != null ? _b4 : (_a9 = o.customBiome) == null ? void 0 : _a9.id;
+  var _a10, _b4, _c4;
+  const id = (_b4 = o.biome) != null ? _b4 : (_a10 = o.customBiome) == null ? void 0 : _a10.id;
   if (id) return id;
   if (o.setting !== "native") return "temperate";
   if (!o.culture || o.culture === "britain") return "britain";
   return (_c4 = WILDS_DATA.homeland[o.culture]) != null ? _c4 : "temperate";
 }
 function wildsRequest(o) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const link = WILDS_DATA.settlementLink;
   if (o.setting !== "native") {
-    const mapped = (_b4 = link.colonialToCulture[(_a9 = o.tradition) != null ? _a9 : "general"]) != null ? _b4 : link.colonialToCulture.general;
+    const mapped = (_b4 = link.colonialToCulture[(_a10 = o.tradition) != null ? _a10 : "general"]) != null ? _b4 : link.colonialToCulture.general;
     return { culture: mapped.culture, era: mapped.era, where: "new" };
   }
   if (!o.culture || o.culture === "britain") return { culture: "norman-british", era: "MD", where: "home", region: o.region };
@@ -150779,10 +150822,10 @@ function generateWithWilds(options, size, seed) {
   const share2 = WILDS_DATA.settlementLink.purposeBuiltShare;
   const queues = /* @__PURE__ */ new Map();
   const wildNext = (module2) => {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     let queue = queues.get(module2);
     if (!queue) {
-      const chosen = (_c4 = options.biome) != null ? _c4 : (_b4 = (_a9 = options.customBiome) == null ? void 0 : _a9.custom) == null ? void 0 : _b4.overrides;
+      const chosen = (_c4 = options.biome) != null ? _c4 : (_b4 = (_a10 = options.customBiome) == null ? void 0 : _a10.custom) == null ? void 0 : _b4.overrides;
       const biome = chosen && wildsBiomes(module2, options.catalogue).some((b) => b.id === chosen) ? chosen : void 0;
       const request = {
         module: module2,
@@ -150859,10 +150902,10 @@ function generateSettlementNames(options) {
   throw failure;
 }
 function fillSettlementNames(result, options, plan) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   if (plan.length === 0) return result;
   const link = WILDS_DATA.settlementLink;
-  const mapped = options.setting === "native" ? void 0 : (_b4 = link.colonialToCulture[(_a9 = options.tradition) != null ? _a9 : "general"]) != null ? _b4 : link.colonialToCulture.general;
+  const mapped = options.setting === "native" ? void 0 : (_b4 = link.colonialToCulture[(_a10 = options.tradition) != null ? _a10 : "general"]) != null ? _b4 : link.colonialToCulture.general;
   const where2 = { culture: (_c4 = mapped == null ? void 0 : mapped.culture) != null ? _c4 : "norman-british", era: (_d3 = mapped == null ? void 0 : mapped.era) != null ? _d3 : "MD", region: options.setting === "native" ? options.region : void 0 };
   let out = result;
   for (const step of plan) out = fillPeopleBatch(out, step.mode, { ...where2, onlyLabels: step.labels });
@@ -150875,8 +150918,8 @@ var isPlaceClass = (value) => typeof value === "string" && PLACE_CLASSES.include
 var CLASS_TEXT = { all: "all", natural: "natural", managed: "managed", constructed: "constructed" };
 var CLASS_TITLE = 'Class: natural features, land that people manage, or things people build. Narrows "any kind" to one class';
 var classesOffered = (module2) => {
-  var _a9, _b4;
-  return ((_b4 = (_a9 = lens_offers_default.modules[module2]) == null ? void 0 : _a9.classes) != null ? _b4 : []).filter(isPlaceClass);
+  var _a10, _b4;
+  return ((_b4 = (_a10 = lens_offers_default.modules[module2]) == null ? void 0 : _a10.classes) != null ? _b4 : []).filter(isPlaceClass);
 };
 var showsClassLink = (module2) => classesOffered(module2).length >= 2;
 function classSegment(module2, current) {
@@ -150898,15 +150941,15 @@ var isSpaceModule = (module2) => module2 === SPACE_MODULE;
 var scaleEraOf = (era) => era === "NF" || era === "IS" ? era : void 0;
 var scalesAtEra = (era) => scalesFor(scaleEraOf(era)).filter((s) => s !== "any");
 function groupScale(id) {
-  var _a9;
-  return (_a9 = COLONIAL_DATA.groups.find((g) => g.id === id)) == null ? void 0 : _a9.scale;
+  var _a10;
+  return (_a10 = COLONIAL_DATA.groups.find((g) => g.id === id)) == null ? void 0 : _a10.scale;
 }
 function kindScales(sources2) {
-  var _a9, _b4;
+  var _a10, _b4;
   if (!sources2) return [];
   if (sources2.delegate) return [...SCALES];
   const found = /* @__PURE__ */ new Set();
-  for (const id of (_b4 = (_a9 = sources2.colonial) == null ? void 0 : _a9.groups) != null ? _b4 : []) {
+  for (const id of (_b4 = (_a10 = sources2.colonial) == null ? void 0 : _a10.groups) != null ? _b4 : []) {
     const scale = groupScale(id);
     if (scale) found.add(scale);
   }
@@ -150917,8 +150960,8 @@ function kindScalesAt(sources2, era) {
   return kindScales(sources2).filter((s) => offered.includes(s));
 }
 function groupsAtScale(sources2, scale) {
-  var _a9, _b4;
-  return ((_b4 = (_a9 = sources2 == null ? void 0 : sources2.colonial) == null ? void 0 : _a9.groups) != null ? _b4 : []).filter((id) => groupScale(id) === scale);
+  var _a10, _b4;
+  return ((_b4 = (_a10 = sources2 == null ? void 0 : sources2.colonial) == null ? void 0 : _a10.groups) != null ? _b4 : []).filter((id) => groupScale(id) === scale);
 }
 var scaleOf = (choice, era) => validScale(choice, scaleEraOf(era));
 function scaleForDraw(sources2, era, choice, rng) {
@@ -150962,12 +151005,12 @@ function sourceFor(kind, ctx) {
   return kind.colonial && hasColonialTradition(ctx.culture) ? "colonial" : void 0;
 }
 var shareOf = (where2, kind, culture) => {
-  var _a9, _b4, _c4;
-  return ((_b4 = (_a9 = kind == null ? void 0 : kind.share) == null ? void 0 : _a9[where2]) != null ? _b4 : SOURCE_SHARES[where2].share) * (where2 === "home" && !(culture && OWN_SETTLEMENT_ONLY.has(culture)) ? (_c4 = legacyWeightOf(culture)) != null ? _c4 : 1 : 1);
+  var _a10, _b4, _c4;
+  return ((_b4 = (_a10 = kind == null ? void 0 : kind.share) == null ? void 0 : _a10[where2]) != null ? _b4 : SOURCE_SHARES[where2].share) * (where2 === "home" && !(culture && OWN_SETTLEMENT_ONLY.has(culture)) ? (_c4 = legacyWeightOf(culture)) != null ? _c4 : 1 : 1);
 };
 function drawFromSource(kind, source, ctx) {
-  var _a9, _b4, _c4, _d3;
-  const slots = (_a9 = ctx.slots) != null ? _a9 : {};
+  var _a10, _b4, _c4, _d3;
+  const slots = (_a10 = ctx.slots) != null ? _a10 : {};
   try {
     if (source === "native") {
       const recipe2 = britishPlaceNamesRecipe(ctx.region);
@@ -151001,7 +151044,7 @@ var NEW_WORLD_CULTURES = ["welsh", "cornish", "scottish", "irish", "scandinavian
 var TIER6A_NEW_WORLD = ["french", "dutch", "italian", "spanish", "portuguese", "greek", "byzantine"];
 var OWN_SETTLEMENT_CULTURES = ["welsh", "scottish", "irish", "cornish", "scandinavian", "german", "norse"];
 function settlementDelegateOptions(delegate, ctx, size, seed) {
-  var _a9, _b4;
+  var _a10, _b4;
   const base = { size, count: 1, seed, wilds: false };
   if (ctx.where !== "home") {
     const found = colonialTraditionOf(ctx.culture, ctx.rng);
@@ -151016,7 +151059,7 @@ function settlementDelegateOptions(delegate, ctx, size, seed) {
     };
   }
   const own = !ctx.legacySettlement && OWN_SETTLEMENT_CULTURES.includes(ctx.culture) ? WORLD_CULTURES.find((c) => c.id === ctx.culture) : void 0;
-  if (own) return { ...base, setting: "native", culture: own.id, era: (_a9 = own.eras.find((e) => e.id !== INTERSTELLAR_ERA)) == null ? void 0 : _a9.id, region: ctx.region };
+  if (own) return { ...base, setting: "native", culture: own.id, era: (_a10 = own.eras.find((e) => e.id !== INTERSTELLAR_ERA)) == null ? void 0 : _a10.id, region: ctx.region };
   if (SOURCE_SHARES.home.cultures.includes(ctx.culture) || ctx.culture === "general") return { ...base, setting: "native", culture: "britain", region: SOURCE_SHARES.home.cultures.includes(ctx.culture) ? ctx.region : void 0 };
   const world = WORLD_CULTURES.find((c) => c.id === ctx.culture);
   if (!world || ctx.legacySettlement && NEW_WORLD_CULTURES.includes(world.id)) return void 0;
@@ -151029,11 +151072,11 @@ function riverSettingFor(ctx) {
   return ctx.where === "new" ? "new-land" : "established";
 }
 function drawFromDelegate(delegate, ctx) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   if (delegate.engine === "rivers") {
     const setting = riverSettingFor(ctx);
     const result = generateRiverNames({ setting, region: setting === "british" ? ctx.region : void 0, count: 1, seed: seedFrom(ctx.rng), sourced: true, ...ctx.where === "home" ? { noNative: true } : {} });
-    return (_a9 = result.names[0]) == null ? void 0 : _a9.text;
+    return (_a10 = result.names[0]) == null ? void 0 : _a10.text;
   }
   const size = (_b4 = delegate.sizes[Math.floor(ctx.rng() * delegate.sizes.length)]) != null ? _b4 : "any";
   let name;
@@ -151051,9 +151094,9 @@ function drawFromDelegate(delegate, ctx) {
   return name;
 }
 function drawKind(kind, ctx, own) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   if (ctx.series) return own();
-  if (kind.delegate) return (_a9 = drawFromDelegate(kind.delegate, ctx)) != null ? _a9 : own();
+  if (kind.delegate) return (_a10 = drawFromDelegate(kind.delegate, ctx)) != null ? _a10 : own();
   const source = sourceFor(kind, ctx);
   if (!source) return own();
   if (ctx.rng() < shareOf(ctx.where, kind, ctx.culture)) return (_b4 = drawFromSource(kind, source, ctx)) != null ? _b4 : own();
@@ -151082,12 +151125,12 @@ var LENS_CULTURES2 = lens_default.cultures;
 var FOLDED = /* @__PURE__ */ new Set(["norse", "celtic"]);
 var OWN_SETTLEMENT_ONLY = /* @__PURE__ */ new Set(["roman", "slavic", "egyptian", "bantu", "ethiopian", "west-african", "arabic-persian", "turkic", "mongol", "arabic", "persian", "french", "dutch", "italian", "spanish", "portuguese", "greek", "byzantine", "indian", "chinese", "japanese", "korean", "aztec", "maya", "andean", "polynesian", "american", "iberian", "greek-byzantine"]);
 function placeCultures(culture) {
-  var _a9;
+  var _a10;
   if (MIX_HALVES[culture]) return [...WORLD_CULTURES.some((c) => c.id === culture) ? [culture] : [], ...MIX_HALVES[culture]];
   if (OWN_SETTLEMENT_ONLY.has(culture) && WORLD_CULTURES.some((c) => c.id === culture)) return [culture];
   if (culture === "german") return ["german", "general"];
   const keysOf = (c) => [c.key, ...c.keys, ...c.key === "scandinavian" ? ["norse"] : []];
-  const own = (_a9 = LENS_CULTURES2.find((c) => !FOLDED.has(c.key) && (c.key === culture || c.keys.includes(culture) || c.key === "scandinavian" && culture === "norse"))) != null ? _a9 : LENS_CULTURES2.find((c) => c.key === culture);
+  const own = (_a10 = LENS_CULTURES2.find((c) => !FOLDED.has(c.key) && (c.key === culture || c.keys.includes(culture) || c.key === "scandinavian" && culture === "norse"))) != null ? _a10 : LENS_CULTURES2.find((c) => c.key === culture);
   const mates = (own == null ? void 0 : own.family) ? LENS_CULTURES2.filter((c) => c !== own && !FOLDED.has(c.key) && c.family === own.family) : [];
   const legacy = ["welsh", "scottish", "irish", "cornish"].includes(culture) ? "celtic" : culture === "scandinavian" ? "norse" : void 0;
   return [.../* @__PURE__ */ new Set([culture, ...legacy ? [legacy] : [], ...own ? keysOf(own) : [], ...mates.flatMap(keysOf), "general"])];
@@ -151137,22 +151180,22 @@ function germanPlace(req) {
   return void 0;
 }
 registerResolver("place", (req) => {
-  var _a9;
-  return (_a9 = req.culture === "german" ? germanPlace(req) : void 0) != null ? _a9 : placeFill((r) => fillPlace(req.culture, req.region, r != null ? r : req.rng, !!req.placeBefore, req.era, req.rest), req);
+  var _a10;
+  return (_a10 = req.culture === "german" ? germanPlace(req) : void 0) != null ? _a10 : placeFill((r) => fillPlace(req.culture, req.region, r != null ? r : req.rng, !!req.placeBefore, req.era, req.rest), req);
 });
 registerResolver("earlierPlace", (req) => {
-  var _a9;
-  return (_a9 = req.culture === "german" ? germanPlace(req) : void 0) != null ? _a9 : placeFill(() => {
-    var _a10, _b4;
-    return (_b4 = fillPlace((_a10 = EARLIER[req.culture]) != null ? _a10 : req.culture, req.region, req.rng, !!req.placeBefore)) != null ? _b4 : fillPlace(req.culture, req.region, req.rng, !!req.placeBefore);
+  var _a10;
+  return (_a10 = req.culture === "german" ? germanPlace(req) : void 0) != null ? _a10 : placeFill(() => {
+    var _a11, _b4;
+    return (_b4 = fillPlace((_a11 = EARLIER[req.culture]) != null ? _a11 : req.culture, req.region, req.rng, !!req.placeBefore)) != null ? _b4 : fillPlace(req.culture, req.region, req.rng, !!req.placeBefore);
   }, req);
 });
 registerResolver("river", (req) => settled(drawFromDelegate({ engine: "rivers" }, { where: "home", culture: req.culture, region: req.region, rng: req.rng }), req));
 
 // src/places/colonialCultures.ts
 var COLONIAL_CULTURES2 = lens_default.menu.flatMap((block) => block.entries).filter((e) => e.scope === "colonial" && e.key).map((e) => {
-  var _a9;
-  return { key: e.key, label: (_a9 = e.label) != null ? _a9 : e.key, group: "colonial" };
+  var _a10;
+  return { key: e.key, label: (_a10 = e.label) != null ? _a10 : e.key, group: "colonial" };
 });
 var findColonialCulture = (key2) => COLONIAL_CULTURES2.find((c) => c.key === key2);
 
@@ -151184,12 +151227,12 @@ var WILDS_DATA = {
   }
 };
 var PLACES = places_default;
-var _a7, _b2, _c2;
+var _a8, _b2, _c2;
 var PLACES_DATA = {
   ...WILDS_DATA,
   modules: PLACES.modules,
   shapes: PLACES.shapes,
-  cultureShapes: [...(_a7 = PLACES.cultureShapes) != null ? _a7 : [], ...NORTH_WILDS_SHAPES.filter((s) => PLACE_MODULES.includes(s.module))],
+  cultureShapes: [...(_a8 = PLACES.cultureShapes) != null ? _a8 : [], ...NORTH_WILDS_SHAPES.filter((s) => PLACE_MODULES.includes(s.module))],
   regionTags: mergeRegionColumns({ ...WILDS_DATA.regionTags, ...PLACES.regionTags }, NORTH.wilds.regionColumns, void 0),
   biomeTags: { ...WILDS_DATA.biomeTags, ...PLACES.biomeTags },
   eraMult: { ...WILDS_DATA.eraMult, ...PLACES.eraMult },
@@ -151200,8 +151243,8 @@ var PLACES_DATA = {
 var wildsDataOf = (module2) => isPlaceModule(module2) ? PLACES_DATA : WILDS_DATA;
 var WILDS_CULTURES = NORTH_CULTURES;
 var findWildsCulture = (key2) => {
-  var _a9;
-  return (_a9 = WILDS_CULTURES.find((c) => c.key === key2)) != null ? _a9 : findColonialCulture(key2);
+  var _a10;
+  return (_a10 = WILDS_CULTURES.find((c) => c.key === key2)) != null ? _a10 : findColonialCulture(key2);
 };
 var isBritishCulture = (culture) => BRITISH_CULTURES.includes(culture);
 var wildsModuleData = (module2) => wildsDataOf(module2).modules[module2];
@@ -151210,8 +151253,8 @@ var findWildsKind = (module2, key2) => wildsKinds(module2).find((k) => k.key ===
 var wildsAny = (module2) => wildsDataOf(module2).modules[module2].any;
 var wildsEras = (module2) => wildsDataOf(module2).modules[module2].eras;
 var wildsEraLabel = (code) => {
-  var _a9, _b4;
-  return (_b4 = (_a9 = ROUTE_ERAS.find((e) => e.code === code)) == null ? void 0 : _a9.label) != null ? _b4 : code;
+  var _a10, _b4;
+  return (_b4 = (_a10 = ROUTE_ERAS.find((e) => e.code === code)) == null ? void 0 : _a10.label) != null ? _b4 : code;
 };
 var wildsDefaultCulture = (module2) => module2 === "desertNames" || module2 === "starsSpace" ? "general" : "norman-british";
 var wildsDefaultEra = (module2) => module2 === "starsSpace" ? "IS" : "MD";
@@ -151221,13 +151264,13 @@ var wildsReadsRegion = (module2, culture, where2) => !!wildsDataOf(module2).modu
 var wildsBiomes = (module2, catalogue = BUILT_IN_BIOMES) => biomesRootedIn(catalogue, wildsDataOf(module2).modules[module2].biomes);
 var PARENT_KIND = { mountainNames: "range", forestNames: "forest", desertNames: "desert", moorNames: "moor", wetlandNames: "marsh", grasslandNames: "plain" };
 var parentKindOf = (module2) => {
-  var _a9;
-  return isPlaceModule(module2) ? (_a9 = PLACES_DATA.modules[module2].parentKind) != null ? _a9 : PLACES_DATA.modules[module2].kinds[0].key : PARENT_KIND[module2];
+  var _a10;
+  return isPlaceModule(module2) ? (_a10 = PLACES_DATA.modules[module2].parentKind) != null ? _a10 : PLACES_DATA.modules[module2].kinds[0].key : PARENT_KIND[module2];
 };
 function wildsKindLive(module2, kind, era) {
-  var _a9, _b4;
+  var _a10, _b4;
   const data = wildsDataOf(module2);
-  const shapes = [...(_a9 = data.shapes[module2][kind]) != null ? _a9 : [], ...data.cultureShapes.filter((s) => s.module === module2 && s.kind === kind)];
+  const shapes = [...(_a10 = data.shapes[module2][kind]) != null ? _a10 : [], ...data.cultureShapes.filter((s) => s.module === module2 && s.kind === kind)];
   if (kind === "settlement") return true;
   const sources2 = (_b4 = findWildsKind(module2, kind)) == null ? void 0 : _b4.sources;
   if (sources2 && isSpaceModule(module2)) return kindScalesAt(sources2, era).length > 0;
@@ -151298,19 +151341,19 @@ function clashes(stem, generics) {
 }
 var wildsHooks = {};
 function wildsModulesForTerrain(terrain, biome) {
-  var _a9, _b4;
+  var _a10, _b4;
   const row = WILDS_DATA.settlementLink.terrainToModule.find((t) => t.terrain === terrain);
   if (!row) return void 0;
-  const split = biome ? (_a9 = row.split) == null ? void 0 : _a9[biome] : void 0;
+  const split = biome ? (_a10 = row.split) == null ? void 0 : _a10[biome] : void 0;
   if (split) return Object.entries(split).map(([m, w]) => [m, w]);
   return [[biome && ((_b4 = row.byBiome) == null ? void 0 : _b4[biome]) || row.module, 1]];
 }
 var SIZE_LETTER = { any: "any", hamlet: "h", village: "v", town: "t", city: "c", great: "g" };
 function nativeSettlementRequest(module2, culture, era, where2, region, chosenBiome, mode, catalogue = BUILT_IN_BIOMES, rng) {
-  var _a9, _b4;
+  var _a10, _b4;
   const link = WILDS_DATA.settlementLink;
   if (mode === "placeholders" || era === "NF" || era === "IS") return void 0;
-  if ((_a9 = ROUTE_CULTURES.find((c) => c.key === culture)) == null ? void 0 : _a9.sensitive) return void 0;
+  if ((_a10 = ROUTE_CULTURES.find((c) => c.key === culture)) == null ? void 0 : _a10.sensitive) return void 0;
   if (isPlaceModule(module2)) return void 0;
   const land = link.nativeLand[module2];
   const biome = chosenBiome != null ? chosenBiome : land.biomeIfUnset;
@@ -151325,8 +151368,8 @@ function nativeSettlementRequest(module2, culture, era, where2, region, chosenBi
   if (!worldCulture) return void 0;
   const eras = worldCulture.eras.filter((e) => e.id !== INTERSTELLAR_ERA);
   const match = (_b4 = eras.find((e) => {
-    var _a10;
-    return ((_a10 = link.worldEraToRoute[culture]) == null ? void 0 : _a10[e.id]) === era;
+    var _a11;
+    return ((_a11 = link.worldEraToRoute[culture]) == null ? void 0 : _a11[e.id]) === era;
   })) != null ? _b4 : eras[0];
   return { ...base, setting: "native", culture: engineCulture(culture), era: match == null ? void 0 : match.id, biome: void 0, customBiome: biome ? catalogue.find(biome) : void 0 };
 }
@@ -151346,58 +151389,58 @@ function balanceByRegion(ctx, plans5) {
   return ctx.region ? balanceRegion(plans5, (plan) => regionWeighted(wildsDataOf(ctx.module).regionTags, plan.shape.rt, ctx.region)) : plans5;
 }
 function regionMult2(ctx, tag) {
-  var _a9;
+  var _a10;
   if (!tag) return 1;
   const row = wildsDataOf(ctx.module).regionTags[tag];
   if (!row) return 1;
   const only = NORTH.wilds.regionTagFor[tag];
   if (only ? !only.includes(ctx.culture.key) : !readsBritishRegionWords(ctx.culture.key, ctx.era)) return 0;
   if (!ctx.homeBritish && !ctx.homeRegional) return 1;
-  if (ctx.region) return (_a9 = row[ctx.region]) != null ? _a9 : 1;
+  if (ctx.region) return (_a10 = row[ctx.region]) != null ? _a10 : 1;
   if (!ctx.homeBritish) {
     const own = regionsOfCulture(ctx.culture.key);
     return own.length > 0 ? own.reduce((n, code) => {
-      var _a10;
-      return n + ((_a10 = row[code]) != null ? _a10 : 1);
+      var _a11;
+      return n + ((_a11 = row[code]) != null ? _a11 : 1);
     }, 0) / own.length : 1;
   }
   let mean = MEAN_CACHE.get(tag);
   if (mean === void 0) {
     mean = WILDS_DATA.regions.reduce((n, code) => {
-      var _a10;
-      return n + ((_a10 = row[code]) != null ? _a10 : 1);
+      var _a11;
+      return n + ((_a11 = row[code]) != null ? _a11 : 1);
     }, 0) / WILDS_DATA.regions.length;
     MEAN_CACHE.set(tag, mean);
   }
   return mean;
 }
 function biomeMult(ctx, tag) {
-  var _a9, _b4;
+  var _a10, _b4;
   if (!tag || !ctx.biomeTags) return 1;
-  return (_b4 = (_a9 = wildsDataOf(ctx.module).biomeTags[tag]) == null ? void 0 : _a9[ctx.biome.id]) != null ? _b4 : 1;
+  return (_b4 = (_a10 = wildsDataOf(ctx.module).biomeTags[tag]) == null ? void 0 : _a10[ctx.biome.id]) != null ? _b4 : 1;
 }
 function vocabPool3(ctx, pool3) {
   return freshNouns(ctx.rng, pool3, vocabPoolAll3(ctx, pool3));
 }
 function vocabPoolAll3(ctx, pool3) {
   return poolEntries(ctx.vocab, pool3, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, biome: MODULE_BIOME[ctx.module] }).filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM2(e.t))).map(([e, w]) => {
-    var _a9;
-    return [e, w * toneFactor((_a9 = e.t) != null ? _a9 : [], ctx.tone) * regionMult2(ctx, e.rt) * biomeMult(ctx, e.bt)];
+    var _a10;
+    return [e, w * toneFactor((_a10 = e.t) != null ? _a10 : [], ctx.tone) * regionMult2(ctx, e.rt) * biomeMult(ctx, e.bt)];
   }).filter(([, n]) => n > 0);
 }
 function drawEntry(ctx, pool3) {
-  var _a9;
+  var _a10;
   const e = pickWeighted7(vocabPool3(ctx, pool3), ctx.rng);
   if (!e) return void 0;
   noteNoun(ctx.rng, pool3, e.w);
-  for (const t of (_a9 = e.t) != null ? _a9 : []) ctx.drawn.add(t);
+  for (const t of (_a10 = e.t) != null ? _a10 : []) ctx.drawn.add(t);
   ctx.words.push({ pool: pool3, word: e.w });
   return e;
 }
 function resolveWildsBiome(module2, culture, where2, chosen, catalogue = BUILT_IN_BIOMES) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const data = wildsDataOf(module2).modules[module2];
-  if (showsWildsRegion(module2, culture, where2)) return { biome: (_a9 = catalogue.find("britain")) != null ? _a9 : BRITAIN, tags: false, homeBritish: true };
+  if (showsWildsRegion(module2, culture, where2)) return { biome: (_a10 = catalogue.find("britain")) != null ? _a10 : BRITAIN, tags: false, homeBritish: true };
   const offered = wildsBiomes(module2, catalogue);
   const pick5 = (id) => id ? offered.find((b) => biomeMatches(b, id)) : void 0;
   const biome = (_c4 = (_b4 = pick5(chosen)) != null ? _b4 : pick5(WILDS_DATA.homeland[culture])) != null ? _c4 : pick5(data.defaultBiome);
@@ -151415,8 +151458,8 @@ function godName2(ctx) {
   return people2.length > 0 ? people2[hashText(first) % people2.length] : void 0;
 }
 var godAvailable = (ctx) => {
-  var _a9;
-  return !ctx.culture.sensitive && !SIX_D_TOWNS.has(ctx.culture.key) && (godNames(ctx.culture.key).length > 0 || !!((_a9 = deityHooks()) == null ? void 0 : _a9.cultureOffered(ctx.culture.key)));
+  var _a10;
+  return !ctx.culture.sensitive && !SIX_D_TOWNS.has(ctx.culture.key) && (godNames(ctx.culture.key).length > 0 || !!((_a10 = deityHooks()) == null ? void 0 : _a10.cultureOffered(ctx.culture.key)));
 };
 function riverName2(ctx) {
   if (ctx.mode === "placeholders") return "[river]";
@@ -151521,8 +151564,8 @@ function token9(ctx, name) {
   return drawEntry(ctx, name);
 }
 var plural2 = (e) => {
-  var _a9;
-  return (_a9 = e.pl) != null ? _a9 : biomeTitleCase(pluralOf(e.w.toLowerCase()));
+  var _a10;
+  return (_a10 = e.pl) != null ? _a10 : biomeTitleCase(pluralOf(e.w.toLowerCase()));
 };
 function renderPattern7(ctx, pattern, nested = false) {
   if (!nested) {
@@ -151551,8 +151594,8 @@ function renderPattern7(ctx, pattern, nested = false) {
 }
 var stripThe = (s) => s.replace(/^the /, "");
 function blockSet(module2, guards) {
-  var _a9;
-  const phrases = [...wildsDataOf(module2).safeguards[module2], ...(_a9 = guards == null ? void 0 : guards.block) != null ? _a9 : [], ...(guards == null ? void 0 : guards.flagListBlocks) ? guards.flag : []];
+  var _a10;
+  const phrases = [...wildsDataOf(module2).safeguards[module2], ...(_a10 = guards == null ? void 0 : guards.block) != null ? _a10 : [], ...(guards == null ? void 0 : guards.flagListBlocks) ? guards.flag : []];
   const set = /* @__PURE__ */ new Set();
   for (const p of phrases) {
     const n = routeNorm(p);
@@ -151571,13 +151614,13 @@ var hasWildsBanned = (text) => text.toLowerCase().split(/[^\p{L}']+/u).some((w) 
 var wildsWordBlocked = (word, guards) => breaksRouteWords(word) || hasWildsBanned(word) || WILDS_MODULES.some((m) => wildsBlocked(m, word, guards));
 var tokensOf = (p) => [...p.matchAll(/\{([^}:]+)/g)].map((m) => m[1]);
 function tokensLive(ctx, p) {
-  var _a9;
+  var _a10;
   for (const t of tokensOf(p)) {
     if (t.startsWith("@")) continue;
     if (SOURCES.has(t)) {
       if (t === "god" && ctx.mode === "invented" && !godAvailable(ctx)) return false;
       if (t === "god" && ctx.mode === "placeholders" && ctx.culture.sensitive) return false;
-      if (t === "god" && ctx.mode === "placeholders" && godNames(ctx.culture.key).length === 0 && !((_a9 = deityHooks()) == null ? void 0 : _a9.cultureOffered(ctx.culture.key))) return false;
+      if (t === "god" && ctx.mode === "placeholders" && godNames(ctx.culture.key).length === 0 && !((_a10 = deityHooks()) == null ? void 0 : _a10.cultureOffered(ctx.culture.key))) return false;
       if (t === "person" && ctx.mode === "invented" && personNames(ctx.culture.key).length === 0) return false;
       if (t === "holy" && !saintsAllowed(ctx.culture.key, ctx.era)) return false;
       if (t === "beast" || t === "tree" || t === "stock") {
@@ -151592,7 +151635,7 @@ function tokensLive(ctx, p) {
   return true;
 }
 function shapeWeight5(ctx, s, hardOnly = false) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k;
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
@@ -151601,7 +151644,7 @@ function shapeWeight5(ctx, s, hardOnly = false) {
   if (!tokensLive(ctx, s.p)) return 0;
   if (hardOnly) return s.w;
   const D2 = wildsDataOf(ctx.module);
-  const cm = (_a9 = D2.cultureMult[c.key]) != null ? _a9 : {};
+  const cm = (_a10 = D2.cultureMult[c.key]) != null ? _a10 : {};
   const family = ((_b4 = cm[s.f]) != null ? _b4 : 1) * (s.of ? (_c4 = cm.of) != null ? _c4 : 1 : 1);
   const where2 = ((_e3 = (_d3 = D2.where[s.f]) == null ? void 0 : _d3[ctx.where]) != null ? _e3 : 1) * (s.f === "twn" && ctx.stems.thin ? 0.5 : 1);
   const era = (_g = (_f = D2.eraMult[s.f]) == null ? void 0 : _f[ctx.era]) != null ? _g : 1;
@@ -151639,10 +151682,10 @@ function featureRef(ctx, kind) {
   return void 0;
 }
 function kindShapes(ctx, kind) {
-  var _a9;
+  var _a10;
   const module2 = ctx.module;
   const D2 = wildsDataOf(module2);
-  const own = [...(_a9 = D2.shapes[module2][kind]) != null ? _a9 : [], ...shapesOf(D2.cultureShapes.filter((s) => s.module === module2 && s.kind === kind), ctx.culture.key)];
+  const own = [...(_a10 = D2.shapes[module2][kind]) != null ? _a10 : [], ...shapesOf(D2.cultureShapes.filter((s) => s.module === module2 && s.kind === kind), ctx.culture.key)];
   if (kind !== "settlement") return own;
   const dual = [];
   for (const [k, shapes] of Object.entries(D2.shapes[module2])) {
@@ -151655,7 +151698,7 @@ function generateWildsNames(options) {
   return mendBatch(generateWildsNamesUnmended(options));
 }
 function generateWildsNamesUnmended(options) {
-  var _a9, _b4;
+  var _a10, _b4;
   if (options.culture === "celtic" && options.region && options.region !== "all") options = { ...options, ...readCelticView("celtic", options.region) };
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateWildsNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: placePersonsAsFounders(options.module, options.era) });
@@ -151665,7 +151708,7 @@ function generateWildsNamesUnmended(options) {
   const module2 = options.module;
   const D2 = wildsDataOf(module2);
   const data = D2.modules[module2];
-  const culture = (_a9 = findWildsCulture(options.culture)) != null ? _a9 : findWildsCulture(wildsDefaultCulture(module2));
+  const culture = (_a10 = findWildsCulture(options.culture)) != null ? _a10 : findWildsCulture(wildsDefaultCulture(module2));
   const era = data.eras.includes(options.era) ? options.era : data.eras.includes("MD") ? "MD" : data.eras[data.eras.length - 1];
   const spaceModule = isSpaceModule(module2);
   const spaceOrPlace = isPlaceModule(module2);
@@ -151685,7 +151728,7 @@ function generateWildsNamesUnmended(options) {
   const pool3 = source ? wildsStemPool(source, homeBritish ? region : void 0, options.catalogue) : [];
   const stems = { pool: pool3, extras: biomeStems(resolved.biome), thin: !!source && pool3.length < 20, route: !source };
   const newCtx4 = () => {
-    var _a10, _b5, _c4;
+    var _a11, _b5, _c4;
     return {
       rng,
       module: module2,
@@ -151700,7 +151743,7 @@ function generateWildsNamesUnmended(options) {
       biome: resolved.biome,
       biomeTags: resolved.tags,
       mode,
-      tone: (_a10 = options.tone) != null ? _a10 : "any",
+      tone: (_a11 = options.tone) != null ? _a11 : "any",
       vocab: (_b5 = options.vocab) != null ? _b5 : BUILT_IN_VOCAB,
       catalogue: (_c4 = options.catalogue) != null ? _c4 : BUILT_IN_BIOMES,
       drawn: /* @__PURE__ */ new Set(),
@@ -151713,8 +151756,8 @@ function generateWildsNamesUnmended(options) {
     };
   };
   const sizeOk = (s) => {
-    var _a10;
-    return !options.settlementSize || options.settlementSize === "any" || ((_a10 = s.sz) != null ? _a10 : "").includes(options.settlementSize);
+    var _a11;
+    return !options.settlementSize || options.settlementSize === "any" || ((_a11 = s.sz) != null ? _a11 : "").includes(options.settlementSize);
   };
   let planCache;
   const plans5 = () => {
@@ -151730,7 +151773,7 @@ function generateWildsNamesUnmended(options) {
   const chosenKind = forcedKind ? findWildsKind(module2, forcedKind) : void 0;
   if (forcedKind && !chosenKind) notices.push(`Kind \u201C${forcedKind}\u201D isn't offered here.`);
   const kindWeights = () => {
-    var _a10, _b5, _c4;
+    var _a11, _b5, _c4;
     const base = [];
     for (const k of data.kinds) {
       if (!plans5().has(k.key) && !(k.sources && (spaceOrPlace || sourceReaches(k.sources)))) continue;
@@ -151743,7 +151786,7 @@ function generateWildsNamesUnmended(options) {
       }
       let w = k.weight;
       const id = `${module2}.${k.key}`;
-      if (homeBritish) w *= (_a10 = D2.kindMult.britishHome[id]) != null ? _a10 : 1;
+      if (homeBritish) w *= (_a11 = D2.kindMult.britishHome[id]) != null ? _a11 : 1;
       else {
         const tag = D2.kindMult.biome[id];
         if (tag) w *= (_c4 = (_b5 = D2.biomeTags[tag]) == null ? void 0 : _b5[resolved.biome.id]) != null ? _c4 : 1;
@@ -151751,15 +151794,15 @@ function generateWildsNamesUnmended(options) {
       if (w > 0) base.push([k.key, w]);
     }
     return weighLegacyKinds(base, (kind) => {
-      var _a11;
-      return ((_a11 = plans5().get(kind)) != null ? _a11 : []).some(([p]) => isOwnSig(p.shape, newCtx4().culture.key));
+      var _a12;
+      return ((_a12 = plans5().get(kind)) != null ? _a12 : []).some(([p]) => isOwnSig(p.shape, newCtx4().culture.key));
     }, newCtx4().culture.key);
   };
   const fallbackPlans = () => {
     const ctx = newCtx4();
     return Object.entries(D2.shapes[module2]).filter(([kind]) => {
-      var _a10;
-      return kindInClass((_a10 = findWildsKind(module2, kind)) != null ? _a10 : {}, options.kindClass);
+      var _a11;
+      return kindInClass((_a11 = findWildsKind(module2, kind)) != null ? _a11 : {}, options.kindClass);
     }).flatMap(
       ([kind, shapes]) => shapes.filter((s) => !s.rt && !s.bt && kind !== "settlement").map((s) => [{ kind, shape: s }, shapeWeight5(ctx, s, true)]).filter(([, w]) => w > 0)
     );
@@ -151786,11 +151829,11 @@ function generateWildsNamesUnmended(options) {
   const nativeRequest = options.purposeBuiltOnly ? void 0 : nativeSettlementRequest(module2, culture.key, era, where2, region, homeBritish ? void 0 : options.biome, mode, options.catalogue, rng);
   let nativeQueue;
   const nextNative = () => {
-    var _a10;
+    var _a11;
     if (!nativeRequest) return void 0;
     if (!nativeQueue) {
       const request = { ...nativeRequest, count, seed: Math.floor(rng() * 4294967296) >>> 0 };
-      (_a10 = wildsHooks.onNativeCall) == null ? void 0 : _a10.call(wildsHooks, request);
+      (_a11 = wildsHooks.onNativeCall) == null ? void 0 : _a11.call(wildsHooks, request);
       try {
         nativeQueue = generateSettlementNames(request).names.map((n) => n.text);
       } catch (e) {
@@ -151805,7 +151848,7 @@ function generateWildsNamesUnmended(options) {
   };
   let first = true;
   const drawFromList = (list, parent) => {
-    var _a10;
+    var _a11;
     for (let i = 0; i < 20; i++) {
       const ctx = newCtx4();
       ctx.anchor = anchor;
@@ -151817,7 +151860,7 @@ function generateWildsNamesUnmended(options) {
       if (!raw) continue;
       const text = routeCapitals(raw);
       if (!acceptable7(text)) continue;
-      const tones = /* @__PURE__ */ new Set([...(_a10 = plan.shape.t) != null ? _a10 : [], ...ctx.drawn]);
+      const tones = /* @__PURE__ */ new Set([...(_a11 = plan.shape.t) != null ? _a11 : [], ...ctx.drawn]);
       return {
         text,
         kind: plan.kind,
@@ -151840,14 +151883,14 @@ function generateWildsNamesUnmended(options) {
     return list;
   };
   const oneName2 = () => {
-    var _a10;
+    var _a11;
     const parent = !!options.series && first && !chosenKind;
     for (let round = 0; round < 2; round++) {
       let kindKey;
       if (chosenKind) kindKey = chosenKind.key;
       else if (parent) kindKey = parentKindOf(module2);
       else kindKey = pickWeighted7(kindWeights(), rng);
-      let sourced = kindKey ? (_a10 = findWildsKind(module2, kindKey)) == null ? void 0 : _a10.sources : void 0;
+      let sourced = kindKey ? (_a11 = findWildsKind(module2, kindKey)) == null ? void 0 : _a11.sources : void 0;
       if (sourced && !isPlaceModule(module2) && (options.series || !sourceReaches(sourced))) sourced = void 0;
       const scale = spaceModule ? scaleForDraw(sourced, era, options.scale, rng) : void 0;
       if (spaceModule && sourced && !scale) sourced = { ...sourced, colonial: void 0, delegate: void 0 };
@@ -152013,7 +152056,7 @@ function wildsSentenceText(segments) {
   return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
 }
 function chooseWilds(state, field, id, module2, catalogue = BUILT_IN_BIOMES) {
-  var _a9, _b4;
+  var _a10, _b4;
   let next = { ...state };
   switch (field) {
     case "culture":
@@ -152022,7 +152065,7 @@ function chooseWilds(state, field, id, module2, catalogue = BUILT_IN_BIOMES) {
     case "kindClass":
       if (isPlaceClass(id)) next.kindClass = id;
       else delete next.kindClass;
-      if (next.kind && !kindInClass((_a9 = findWildsKind(module2, next.kind)) != null ? _a9 : {}, next.kindClass)) next.kind = void 0;
+      if (next.kind && !kindInClass((_a10 = findWildsKind(module2, next.kind)) != null ? _a10 : {}, next.kindClass)) next.kind = void 0;
       break;
     case "kind":
       next.kind = id;
@@ -152068,8 +152111,8 @@ function chooseWilds(state, field, id, module2, catalogue = BUILT_IN_BIOMES) {
   return next;
 }
 function wildsHistoryLabel(module2, state, moduleLabel2, catalogue = BUILT_IN_BIOMES) {
-  var _a9, _b4;
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = findWildsCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4;
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = findWildsCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const kind = findWildsKind(module2, state.kind);
   const regionShown2 = showsWildsRegion(module2, state.culture, state.where);
   const regionRead = wildsReadsRegion(module2, state.culture, state.where);
@@ -152981,8 +153024,8 @@ var WATERS_DATA = {
 };
 var WATERS_CULTURES = NORTH_CULTURES;
 var findWatersCulture = (key2) => {
-  var _a9;
-  return (_a9 = WATERS_CULTURES.find((c) => c.key === key2)) != null ? _a9 : findColonialCulture(key2);
+  var _a10;
+  return (_a10 = WATERS_CULTURES.find((c) => c.key === key2)) != null ? _a10 : findColonialCulture(key2);
 };
 var HYPER_ANY = WATERS_DATA.hyper.any;
 var HYPER_KINDS = WATERS_DATA.hyper.kinds;
@@ -153006,8 +153049,8 @@ var waterAny = (module2) => WATERS_DATA.modules[module2].any;
 var findHyperKind = (key2) => HYPER_KINDS.find((k) => k.key === key2);
 var hyperKindsAt = (scale) => !scale || scale === "any" ? HYPER_KINDS : HYPER_KINDS.filter((k) => k.scales.includes(scale));
 var watersEraLabel = (code) => {
-  var _a9, _b4;
-  return (_b4 = (_a9 = ROUTE_ERAS.find((e) => e.code === code)) == null ? void 0 : _a9.label) != null ? _b4 : code;
+  var _a10, _b4;
+  return (_b4 = (_a10 = ROUTE_ERAS.find((e) => e.code === code)) == null ? void 0 : _a10.label) != null ? _b4 : code;
 };
 var showsWatersRegion = (culture, where2) => isBritishCulture2(culture) && where2 === "home";
 var watersReadsRegion = (culture, where2) => readsRegions(culture) && where2 === "home";
@@ -153026,51 +153069,51 @@ function balanceByRegion2(ctx, plans5) {
   return ctx.region ? balanceRegion(plans5, (plan) => regionWeighted(WATERS_DATA.regionTags, plan.shape.rt, ctx.region)) : plans5;
 }
 function regionMult3(ctx, tag) {
-  var _a9;
+  var _a10;
   if (!tag) return 1;
   const row = WATERS_DATA.regionTags[tag];
   if (!row) return 1;
   const only = NORTH.waters.regionTagFor[tag];
   if (only ? !only.includes(ctx.culture.key) : !readsBritishRegionWords(ctx.culture.key, ctx.era)) return 0;
   if (!ctx.homeBritish && !ctx.homeRegional) return 1;
-  if (ctx.region) return (_a9 = row[ctx.region]) != null ? _a9 : 1;
+  if (ctx.region) return (_a10 = row[ctx.region]) != null ? _a10 : 1;
   if (!ctx.homeBritish) {
     const own = regionsOfCulture(ctx.culture.key);
     return own.length > 0 ? own.reduce((n, code) => {
-      var _a10;
-      return n + ((_a10 = row[code]) != null ? _a10 : 1);
+      var _a11;
+      return n + ((_a11 = row[code]) != null ? _a11 : 1);
     }, 0) / own.length : 1;
   }
   let mean = MEAN_CACHE2.get(tag);
   if (mean === void 0) {
     mean = WATERS_DATA.regions.reduce((n, code) => {
-      var _a10;
-      return n + ((_a10 = row[code]) != null ? _a10 : 1);
+      var _a11;
+      return n + ((_a11 = row[code]) != null ? _a11 : 1);
     }, 0) / WATERS_DATA.regions.length;
     MEAN_CACHE2.set(tag, mean);
   }
   return mean;
 }
 function biomeMult2(ctx, tag) {
-  var _a9, _b4;
+  var _a10, _b4;
   if (!tag || ctx.homeBritish || !ctx.biome) return 1;
-  return (_b4 = (_a9 = WATERS_DATA.biomeTags[tag]) == null ? void 0 : _a9[ctx.biome]) != null ? _b4 : 1;
+  return (_b4 = (_a10 = WATERS_DATA.biomeTags[tag]) == null ? void 0 : _a10[ctx.biome]) != null ? _b4 : 1;
 }
 function vocabPool4(ctx, pool3) {
   return freshNouns(ctx.rng, pool3, vocabPoolAll4(ctx, pool3));
 }
 function vocabPoolAll4(ctx, pool3) {
   return poolEntries(ctx.vocab, pool3, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, biome: MODULE_BIOME[ctx.module] }).filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM3(e.t))).map(([e, w]) => {
-    var _a9;
-    return [e, w * toneFactor((_a9 = e.t) != null ? _a9 : [], ctx.tone) * regionMult3(ctx, e.rt) * biomeMult2(ctx, e.bt)];
+    var _a10;
+    return [e, w * toneFactor((_a10 = e.t) != null ? _a10 : [], ctx.tone) * regionMult3(ctx, e.rt) * biomeMult2(ctx, e.bt)];
   }).filter(([, n]) => n > 0);
 }
 function drawEntry2(ctx, pool3) {
-  var _a9;
+  var _a10;
   const e = pickWeighted7(vocabPool4(ctx, pool3), ctx.rng);
   if (!e) return void 0;
   noteNoun(ctx.rng, pool3, e.w);
-  for (const t of (_a9 = e.t) != null ? _a9 : []) ctx.drawn.add(t);
+  for (const t of (_a10 = e.t) != null ? _a10 : []) ctx.drawn.add(t);
   ctx.words.push({ pool: pool3, word: e.w });
   return e;
 }
@@ -153086,8 +153129,8 @@ function godName3(ctx) {
   return people2.length > 0 ? people2[hashText(first) % people2.length] : void 0;
 }
 var godAvailable2 = (ctx) => {
-  var _a9;
-  return !ctx.culture.sensitive && !SIX_D_TOWNS.has(ctx.culture.key) && (godNames(ctx.culture.key).length > 0 || !!((_a9 = deityHooks()) == null ? void 0 : _a9.cultureOffered(ctx.culture.key)));
+  var _a10;
+  return !ctx.culture.sensitive && !SIX_D_TOWNS.has(ctx.culture.key) && (godNames(ctx.culture.key).length > 0 || !!((_a10 = deityHooks()) == null ? void 0 : _a10.cultureOffered(ctx.culture.key)));
 };
 function riverName3(ctx) {
   if (ctx.mode === "placeholders") return "[river]";
@@ -153099,7 +153142,7 @@ var VESSEL_CULTURE = { polynesian: "hawaiian" };
 var SHIP_TECH = { AN: "T2", MD: "T3", EM: "T4", ST: "T5", MO: "T7", NF: "T7", IS: "T7" };
 var SHIP_POOLS = /* @__PURE__ */ new WeakMap();
 function shipName(ctx) {
-  var _a9;
+  var _a10;
   if (ctx.mode === "placeholders") return "[ship]";
   const key2 = `${ctx.culture.key}|${ctx.era}|${ctx.fantastic}`;
   let pools2 = SHIP_POOLS.get(ctx.catalogue);
@@ -153110,7 +153153,7 @@ function shipName(ctx) {
     pool3 = generateVesselNames({
       signature: false,
       module: "ships",
-      culture: (_a9 = VESSEL_CULTURE[ctx.culture.key]) != null ? _a9 : engineCulture(ctx.culture.key),
+      culture: (_a10 = VESSEL_CULTURE[ctx.culture.key]) != null ? _a10 : engineCulture(ctx.culture.key),
       function: "explore",
       technology: SHIP_TECH[ctx.era],
       genre,
@@ -153126,20 +153169,20 @@ function shipName(ctx) {
   return pool3.length > 0 ? pickOne9(pool3, ctx.rng) : void 0;
 }
 function starName(ctx) {
-  var _a9, _b4;
-  const scale = (_a9 = ctx.scale) != null ? _a9 : "Nb";
+  var _a10, _b4;
+  const scale = (_a10 = ctx.scale) != null ? _a10 : "Nb";
   const row = (_b4 = SPACE_DATA.stars.kindWeights[scale]) != null ? _b4 : SPACE_DATA.stars.kindWeights.any;
   const kinds = ["proper", "possessive"].map((k) => {
-    var _a10;
-    return [k, (_a10 = row[k]) != null ? _a10 : 0];
+    var _a11;
+    return [k, (_a11 = row[k]) != null ? _a11 : 0];
   }).filter(([, w]) => w > 0);
   const draw3 = () => {
-    var _a10;
-    const kind = (_a10 = pickWeighted7(kinds, ctx.rng)) != null ? _a10 : "proper";
+    var _a11;
+    const kind = (_a11 = pickWeighted7(kinds, ctx.rng)) != null ? _a11 : "proper";
     const proper = () => {
-      var _a11;
+      var _a12;
       const words = groupListWords("star", "SF", scale).map(([w, n]) => [w, n * toneFactor(wordTones("star", w), ctx.tone)]).filter(([, n]) => n > 0);
-      return (_a11 = pickWeighted7(words, ctx.rng)) != null ? _a11 : "Vega";
+      return (_a12 = pickWeighted7(words, ctx.rng)) != null ? _a12 : "Vega";
     };
     return dropStarWord(drawStarOfKind(kind, ctx.rng, proper, { person: () => groupPerson("SF", false, ctx.rng) }));
   };
@@ -153158,8 +153201,8 @@ function anchored2(ctx, free) {
   return free();
 }
 function listWord6(ctx, list) {
-  var _a9;
-  const items = groupListWords(list, ctx.setting, (_a9 = ctx.scale) != null ? _a9 : "any").filter(([w2]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM3(wordTones(list, w2)))).map(([w2, n]) => [w2, n * toneFactor(wordTones(list, w2), ctx.tone)]).filter(([, n]) => n > 0);
+  var _a10;
+  const items = groupListWords(list, ctx.setting, (_a10 = ctx.scale) != null ? _a10 : "any").filter(([w2]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM3(wordTones(list, w2)))).map(([w2, n]) => [w2, n * toneFactor(wordTones(list, w2), ctx.tone)]).filter(([, n]) => n > 0);
   const w = pickWeighted7(items, ctx.rng);
   if (w === void 0) return void 0;
   for (const t of wordTones(list, w)) ctx.drawn.add(t);
@@ -153216,8 +153259,8 @@ function token10(ctx, name) {
 }
 var SOURCES2 = /* @__PURE__ */ new Set(["town", "star", "spaceDirection", "number", "folk", "person", "kingdom", "holy", "god", "river", "ship", "ordinal"]);
 var plural3 = (e) => {
-  var _a9;
-  return (_a9 = e.pl) != null ? _a9 : biomeTitleCase(pluralOf(e.w.toLowerCase()));
+  var _a10;
+  return (_a10 = e.pl) != null ? _a10 : biomeTitleCase(pluralOf(e.w.toLowerCase()));
 };
 function renderPattern8(ctx, pattern) {
   ctx.anchorDecided = false;
@@ -153241,8 +153284,8 @@ function renderPattern8(ctx, pattern) {
 }
 var stripThe2 = (s) => s.replace(/^the /, "");
 function blockSet2(hyper, guards) {
-  var _a9;
-  const phrases = [...hyper ? WATERS_DATA.safeguards.hyper : WATERS_DATA.safeguards.earthly, ...(_a9 = guards == null ? void 0 : guards.block) != null ? _a9 : [], ...(guards == null ? void 0 : guards.flagListBlocks) ? guards.flag : []];
+  var _a10;
+  const phrases = [...hyper ? WATERS_DATA.safeguards.hyper : WATERS_DATA.safeguards.earthly, ...(_a10 = guards == null ? void 0 : guards.block) != null ? _a10 : [], ...(guards == null ? void 0 : guards.flagListBlocks) ? guards.flag : []];
   const set = /* @__PURE__ */ new Set();
   for (const p of phrases) {
     const n = routeNorm(p);
@@ -153259,12 +153302,12 @@ function watersBlocked(text, hyper, guards) {
 var watersWordBlocked = (word, guards) => watersBlocked(word, false, guards) || breaksRouteWords(word);
 var tokensOf2 = (p) => [...p.matchAll(/\{([^}:]+)/g)].map((m) => m[1]);
 function tokensLive2(ctx, p) {
-  var _a9;
+  var _a10;
   for (const t of tokensOf2(p)) {
     if (SOURCES2.has(t)) {
       if (t === "god" && ctx.mode === "invented" && !godAvailable2(ctx)) return false;
       if (t === "god" && ctx.mode === "placeholders" && ctx.culture.sensitive) return false;
-      if (t === "god" && ctx.mode === "placeholders" && godNames(ctx.culture.key).length === 0 && !((_a9 = deityHooks()) == null ? void 0 : _a9.cultureOffered(ctx.culture.key))) return false;
+      if (t === "god" && ctx.mode === "placeholders" && godNames(ctx.culture.key).length === 0 && !((_a10 = deityHooks()) == null ? void 0 : _a10.cultureOffered(ctx.culture.key))) return false;
       if (t === "person" && ctx.mode === "invented" && personNames(ctx.culture.key).length === 0) return false;
       if (t === "holy" && !saintsAllowed(ctx.culture.key, ctx.era)) return false;
       continue;
@@ -153274,13 +153317,13 @@ function tokensLive2(ctx, p) {
   return true;
 }
 function earthlyWeight(ctx, s, hardOnly = false) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l;
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
   if (s.h !== void 0 && s.h !== ctx.fantastic) return 0;
   const british = isBritishCulture2(c.key);
-  if (((_a9 = s.c) == null ? void 0 : _a9.includes("british")) && s.rt && british && ctx.where !== "home") return 0;
+  if (((_a10 = s.c) == null ? void 0 : _a10.includes("british")) && s.rt && british && ctx.where !== "home") return 0;
   if (s.nb && ctx.homeBritish) return 0;
   if (c.sensitive && (s.h || LIGHT_OR_GRIM3(s.t))) return 0;
   if (!tokensLive2(ctx, s.p)) return 0;
@@ -153293,13 +153336,13 @@ function earthlyWeight(ctx, s, hardOnly = false) {
   return s.w * family * where2 * era * extra * regionMult3(ctx, s.rt) * biomeMult2(ctx, s.bt) * toneFactor((_l = s.t) != null ? _l : [], ctx.tone);
 }
 function hyperWeight(ctx, s, register, medium) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
+  var _a10, _b4, _c4, _d3, _e3, _f;
   const c = ctx.culture;
   if (s.sc && ctx.scale && !s.sc.includes(ctx.scale)) return 0;
   if (s.m && medium !== "both" && s.m !== medium) return 0;
   if (c.sensitive && LIGHT_OR_GRIM3(s.t)) return 0;
   if (!tokensLive2(ctx, s.p)) return 0;
-  const cm = (_a9 = WATERS_DATA.cultureMult[c.key]) != null ? _a9 : {};
+  const cm = (_a10 = WATERS_DATA.cultureMult[c.key]) != null ? _a10 : {};
   let family = 1;
   if (s.p.includes("{person")) family *= (_b4 = cm.per) != null ? _b4 : 1;
   if (s.p.includes("{god")) family *= (_c4 = cm.god) != null ? _c4 : 1;
@@ -153313,7 +153356,7 @@ function generateWatersNames(options) {
   return mendBatch(generateWatersNamesUnmended(options));
 }
 function generateWatersNamesUnmended(options) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   if (options.culture === "celtic" && options.region && options.region !== "all") options = { ...options, ...readCelticView("celtic", options.region) };
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateWatersNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: !!options.era && ["ST", "MO", "NF", "IS"].includes(options.era) });
@@ -153322,7 +153365,7 @@ function generateWatersNamesUnmended(options) {
   const notices = [];
   const module2 = options.module;
   const hyper = module2 === "hyperspaceCharts";
-  const culture = (_a9 = findWatersCulture(options.culture)) != null ? _a9 : findWatersCulture(hyper ? "general" : "norman-british");
+  const culture = (_a10 = findWatersCulture(options.culture)) != null ? _a10 : findWatersCulture(hyper ? "general" : "norman-british");
   const earthlyModule = hyper ? void 0 : module2;
   const eras = earthlyModule ? waterEras(earthlyModule) : ["IS"];
   const era = eras.includes(options.era) ? options.era : hyper ? "IS" : "MD";
@@ -153334,8 +153377,8 @@ function generateWatersNamesUnmended(options) {
   if (region) rng = mulberry32(regionSeed(seed, region, module2));
   const biomes = (_b4 = options.catalogue) != null ? _b4 : BUILT_IN_BIOMES;
   const chosenBiome = !homeBritish && !hyper && options.biome ? biomesRootedIn(biomes).find((b) => {
-    var _a10;
-    return b.id === options.biome || ((_a10 = b.custom) == null ? void 0 : _a10.path) === options.biome;
+    var _a11;
+    return b.id === options.biome || ((_a11 = b.custom) == null ? void 0 : _a11.path) === options.biome;
   }) : void 0;
   const biome = chosenBiome ? biomeRoot(biomes, chosenBiome) : void 0;
   const medium = options.medium === "wind" || options.medium === "both" ? options.medium : "sea";
@@ -153345,7 +153388,7 @@ function generateWatersNamesUnmended(options) {
   const block = blockSet2(hyper, options.safeguards);
   const chosenScale = hyper && HYPER_SCALES.includes(options.scale) ? options.scale : void 0;
   const newCtx4 = (scale) => {
-    var _a10, _b5, _c5;
+    var _a11, _b5, _c5;
     return {
       rng,
       module: module2,
@@ -153360,7 +153403,7 @@ function generateWatersNamesUnmended(options) {
       region,
       biome,
       mode,
-      tone: (_a10 = options.tone) != null ? _a10 : "any",
+      tone: (_a11 = options.tone) != null ? _a11 : "any",
       vocab: (_b5 = options.vocab) != null ? _b5 : BUILT_IN_VOCAB,
       catalogue: (_c5 = options.catalogue) != null ? _c5 : BUILT_IN_BIOMES,
       scale,
@@ -153373,7 +153416,7 @@ function generateWatersNamesUnmended(options) {
   };
   const planCache = /* @__PURE__ */ new Map();
   const plansAt = (scale) => {
-    var _a10, _b5;
+    var _a11, _b5;
     const key2 = scale != null ? scale : "-";
     let plans5 = planCache.get(key2);
     if (plans5) return plans5;
@@ -153381,7 +153424,7 @@ function generateWatersNamesUnmended(options) {
     const ctx = newCtx4(scale);
     if (earthlyModule) {
       for (const kind of waterKinds(earthlyModule)) {
-        const shapes = [...(_a10 = WATERS_DATA.shapes[earthlyModule][kind.key]) != null ? _a10 : [], ...shapesOf(WATERS_DATA.cultureShapes.filter((s) => s.module === earthlyModule && s.kind === kind.key), culture.key)];
+        const shapes = [...(_a11 = WATERS_DATA.shapes[earthlyModule][kind.key]) != null ? _a11 : [], ...shapesOf(WATERS_DATA.cultureShapes.filter((s) => s.module === earthlyModule && s.kind === kind.key), culture.key)];
         const live5 = shapes.filter((s) => !options.shape || s.p === options.shape).map((s) => [{ kind: kind.key, shape: s }, earthlyWeight(ctx, s)]).filter(([, w]) => w > 0);
         if (live5.length > 0) plans5.set(kind.key, ctx.where === "home" ? balanceByRegion2(ctx, balanceSignature(live5, (plan) => isOwnSig(plan.shape, culture.key), (plan) => !!plan.shape.rt, culture.key)) : live5);
       }
@@ -153417,16 +153460,16 @@ function generateWatersNamesUnmended(options) {
       base.push([k.key, w]);
     }
     return weighLegacyKinds(base, (kind) => {
-      var _a10;
-      return ((_a10 = plans5.get(kind)) != null ? _a10 : []).some(([p]) => isOwnSig(p.shape, culture.key));
+      var _a11;
+      return ((_a11 = plans5.get(kind)) != null ? _a11 : []).some(([p]) => isOwnSig(p.shape, culture.key));
     }, culture.key);
   };
   const fallbackPlans = () => {
     if (!earthlyModule) return [];
     const ctx = newCtx4();
     return Object.entries(WATERS_DATA.shapes[earthlyModule]).filter(([kind]) => {
-      var _a10;
-      return kindInClass((_a10 = findWaterKind(earthlyModule, kind)) != null ? _a10 : {}, options.kindClass);
+      var _a11;
+      return kindInClass((_a11 = findWaterKind(earthlyModule, kind)) != null ? _a11 : {}, options.kindClass);
     }).flatMap(
       ([kind, shapes]) => shapes.filter((s) => !s.rt && !s.bt).map((s) => [{ kind, shape: s }, earthlyWeight(ctx, s, true)]).filter(([, w]) => w > 0)
     );
@@ -153460,7 +153503,7 @@ function generateWatersNamesUnmended(options) {
     return true;
   };
   const drawOwn = (list, scale, anchors2) => {
-    var _a10;
+    var _a11;
     if (!list || list.length === 0) return void 0;
     for (let i = 0; i < 20; i++) {
       const ctx = newCtx4(scale);
@@ -153475,13 +153518,13 @@ function generateWatersNamesUnmended(options) {
       if (!raw) continue;
       const text = routeCapitals(raw);
       if (!acceptable7(text)) continue;
-      const tones = /* @__PURE__ */ new Set([...(_a10 = plan.shape.t) != null ? _a10 : [], ...ctx.drawn]);
+      const tones = /* @__PURE__ */ new Set([...(_a11 = plan.shape.t) != null ? _a11 : [], ...ctx.drawn]);
       return { text, kind: plan.kind, shape: plan.shape.p, era, tones: GROUP_TONES.filter((t) => tones.has(t)), ...scale ? { scale } : {}, words: ctx.words, ...anchors2 ? { anchored: ctx.anchored } : {} };
     }
     return void 0;
   };
   const oneName2 = () => {
-    var _a10, _b5;
+    var _a11, _b5;
     let scale;
     if (hyper) {
       if (chosenScale) scale = chosenScale;
@@ -153502,7 +153545,7 @@ function generateWatersNamesUnmended(options) {
         kindKey = pickWeighted7(weights, rng);
         fixed = kindKey === "fixed";
       }
-      const sourced = !fixed && earthlyModule && kindKey && !(options.series && watersHasSeries(module2)) ? (_a10 = findWaterKind(earthlyModule, kindKey)) == null ? void 0 : _a10.sources : void 0;
+      const sourced = !fixed && earthlyModule && kindKey && !(options.series && watersHasSeries(module2)) ? (_a11 = findWaterKind(earthlyModule, kindKey)) == null ? void 0 : _a11.sources : void 0;
       if (sourced && kindKey && sourceReaches(sourced)) {
         let own;
         const text = drawKind(sourced, { where: where2, culture: culture.key, region, people: mode, series: false, oldNames: options.oldNames, rng }, () => {
@@ -153610,19 +153653,19 @@ var watersBiomeText = (biome, catalogue = BUILT_IN_BIOMES) => {
 };
 var hyperScales = () => ["any", ...HYPER_SCALES];
 function watersSentence(state, module2, catalogue = BUILT_IN_BIOMES) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const out = [];
   const hyper = module2 === "hyperspaceCharts";
   const lens = hyper ? void 0 : lensClause(module2, state, { cultureTitle: `Naming culture: whose customs the ${NOUN[module2]} follow` });
-  const culture = (_a9 = findWatersCulture(state.culture)) != null ? _a9 : WATERS_CULTURES[0];
+  const culture = (_a10 = findWatersCulture(state.culture)) != null ? _a10 : WATERS_CULTURES[0];
   out.push(
     lens ? asSegment(lens.culture, "culture") : {
       field: "culture",
       text: culture.label,
       title: `Naming culture: whose customs the ${NOUN[module2]} follow`,
       choices: WATERS_CULTURES.map((c, i) => {
-        var _a10;
-        return { id: c.key, label: c.label, ...c.group && c.group !== ((_a10 = WATERS_CULTURES[i - 1]) == null ? void 0 : _a10.group) ? { group: c.group } : {} };
+        var _a11;
+        return { id: c.key, label: c.label, ...c.group && c.group !== ((_a11 = WATERS_CULTURES[i - 1]) == null ? void 0 : _a11.group) ? { group: c.group } : {} };
       }),
       current: culture.key
     }
@@ -153732,7 +153775,7 @@ function watersSentenceText(segments) {
   return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
 }
 function chooseWaters(state, field, id, module2) {
-  var _a9;
+  var _a10;
   let next = { ...state };
   const hyper = module2 === "hyperspaceCharts";
   const regionShown2 = showsWatersRegion(state.culture, state.where);
@@ -153743,7 +153786,7 @@ function chooseWaters(state, field, id, module2) {
     case "kindClass":
       if (!hyper && isPlaceClass(id)) next.kindClass = id;
       else delete next.kindClass;
-      if (next.kind && !hyper && !kindInClass((_a9 = findWaterKind(module2, next.kind)) != null ? _a9 : {}, next.kindClass)) next.kind = void 0;
+      if (next.kind && !hyper && !kindInClass((_a10 = findWaterKind(module2, next.kind)) != null ? _a10 : {}, next.kindClass)) next.kind = void 0;
       break;
     case "kind":
       next.kind = id;
@@ -153795,8 +153838,8 @@ function chooseWaters(state, field, id, module2) {
   return next;
 }
 function watersHistoryLabel(module2, state, moduleLabel2, catalogue = BUILT_IN_BIOMES) {
-  var _a9, _b4, _c4;
-  const own = (_b4 = (_a9 = findWatersCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+  var _a10, _b4, _c4;
+  const own = (_b4 = (_a10 = findWatersCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
   const culture = module2 === "hyperspaceCharts" ? own : lensCultureLabel(state.culture, own);
   if (module2 === "hyperspaceCharts") {
     const kind2 = findHyperKind(state.kind);
@@ -153837,8 +153880,8 @@ function slotCategories(part) {
   const code = part === "new-land" ? "2" : "2a";
   const out = [
     ...COLONIAL_DATA.inheritedCategories.filter((c) => c.parts.includes(code) && c.id !== "empty-slot").map((c) => {
-      var _a9;
-      return { id: c.id, label: (_a9 = part1.get(c.id)) != null ? _a9 : c.id };
+      var _a10;
+      return { id: c.id, label: (_a10 = part1.get(c.id)) != null ? _a10 : c.id };
     }),
     ...COLONIAL_DATA.categories.filter((c) => c.parts.includes(code)).map((c) => ({ id: c.id, label: c.label }))
   ];
@@ -153929,12 +153972,12 @@ var SLOT_PHRASES = {
 };
 var LOCAL_WORDS = /* @__PURE__ */ new Set(["local-settlement-word", "local-market-word"]);
 function categoriesUsed(shapes) {
-  var _a9;
+  var _a10;
   const used = /* @__PURE__ */ new Set();
   for (const shape of shapes) {
     used.add(shape.categoryId);
     if (shape.secondCategoryId) used.add(shape.secondCategoryId);
-    if ((_a9 = shape.affix) == null ? void 0 : _a9.form.slotCategory) used.add(shape.affix.form.slotCategory);
+    if ((_a10 = shape.affix) == null ? void 0 : _a10.form.slotCategory) used.add(shape.affix.form.slotCategory);
     if (LOCAL_WORDS.has(shape.genericId)) used.add(shape.genericId);
   }
   return used;
@@ -153949,8 +153992,8 @@ function slotInventory(part) {
     for (const id of categoriesUsed(shapes)) used.add(id);
   }
   const out = slotCategories(part).filter((c) => used.has(c.id) && !slotChoices(part, c.id) && !hasBuiltInList(c.id)).map((c) => {
-    var _a9;
-    return { id: c.id, label: c.label, phrase: (_a9 = SLOT_PHRASES[c.id]) != null ? _a9 : `${c.label.toLowerCase()}s` };
+    var _a10;
+    return { id: c.id, label: c.label, phrase: (_a10 = SLOT_PHRASES[c.id]) != null ? _a10 : `${c.label.toLowerCase()}s` };
   });
   inventoryCache.set(part, out);
   return out;
@@ -155206,21 +155249,21 @@ function mwItems(ctx) {
   const pool3 = `monumentWord:${ctx.kind}`;
   if (!ctx.vocab.pools[pool3]) return [];
   return vocabPool5(ctx, pool3).filter(([e]) => {
-    var _a9;
-    return !((_a9 = ctx.shape) == null ? void 0 : _a9.mw) || ctx.shape.mw.includes(e.w);
+    var _a10;
+    return !((_a10 = ctx.shape) == null ? void 0 : _a10.mw) || ctx.shape.mw.includes(e.w);
   });
 }
 var wordRe11 = (w) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}])`, "iu");
 var hasHonouree = (res, text) => res.some((re) => re.test(text));
 function honouree(ctx, name) {
-  var _a9;
+  var _a10;
   if (ctx.mode === "placeholders") return `[${name}]`;
   const culture = ctx.culture.key;
   const names = personNames(culture);
   for (let i = 0; i < 10; i++) {
     let v;
     if (name === "monarch") {
-      const rank = (_a9 = routeFigure(culture, ctx.setting, ctx.rng)) == null ? void 0 : _a9.replace(/^the /i, "");
+      const rank = (_a10 = routeFigure(culture, ctx.setting, ctx.rng)) == null ? void 0 : _a10.replace(/^the /i, "");
       if (!rank || names.length === 0) return void 0;
       v = `${rank} ${pickOne10(names, ctx.rng)}`;
     } else if (STREET_DATA.surnameCultures.includes(culture)) v = gnWord5(ctx, "surname");
@@ -155289,7 +155332,7 @@ function monumentWordBlocked(word, guards) {
   return monumentBlockSet(guards).has(bare3(word)) || breaksMonumentWords(word);
 }
 function shapeWeight6(ctx, s) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const c = ctx.culture;
   if (!shapeAllowed(ctx, s)) return 0;
   if (s.kinds && !s.kinds.includes(ctx.kind)) return 0;
@@ -155302,7 +155345,7 @@ function shapeWeight6(ctx, s) {
     const hooks2 = deityHooks();
     if (!hooks2 || c.sensitive || !hooks2.cultureOffered(c.key)) return 0;
     if (ctx.context && !ctx.context.deity) return 0;
-    if (hooks2.isChristianCulture(c.key, ctx.era)) return ctx.fantastic ? DEITY_CHRISTIAN_WEIGHT * toneFactor((_a9 = s.t) != null ? _a9 : [], ctx.tone) : 0;
+    if (hooks2.isChristianCulture(c.key, ctx.era)) return ctx.fantastic ? DEITY_CHRISTIAN_WEIGHT * toneFactor((_a10 = s.t) != null ? _a10 : [], ctx.tone) : 0;
   }
   let w = s.w;
   if (s.p === "{fixed}") w = ctx.vocab.pools[`monumentFixed:${ctx.kind}`] ? vocabPool5(ctx, `monumentFixed:${ctx.kind}`).reduce((n, [, x]) => n + x, 0) : 0;
@@ -155318,10 +155361,10 @@ function live(ctx, shapes, source, only) {
   return out;
 }
 function plans2(ctx, only) {
-  var _a9, _b4;
+  var _a10, _b4;
   const d = MONUMENT_DATA;
   const k = ctx.kind;
-  const culture = [...(_a9 = d.cultureShapes[ctx.culture.key]) != null ? _a9 : [], ...mapShapes(NORTH5B.monuments.cultureShapes, ctx.culture.key)].filter((s) => s.kind === k);
+  const culture = [...(_a10 = d.cultureShapes[ctx.culture.key]) != null ? _a10 : [], ...mapShapes(NORTH5B.monuments.cultureShapes, ctx.culture.key)].filter((s) => s.kind === k);
   const all = [...live(ctx, d.shared, "shared", only), ...live(ctx, (_b4 = d.kindShapes[k]) != null ? _b4 : [], "kind", only), ...live(ctx, culture, "culture", only), ...live(ctx, d.eraShapes, "era", only)];
   const regional = (p) => !!p.shape.rg && !!ctx.region;
   const signed = balanceSignature(all, (p) => isOwnSig(p.shape, ctx.culture.key), regional, ctx.culture.key, "monumentNames");
@@ -155334,7 +155377,7 @@ function choosePlan(ctx, only) {
   return pickWeighted7(rest, ctx.rng);
 }
 var newCtx2 = (s, kind, extra = {}) => {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   return {
     rng: s.rng,
     culture: s.culture,
@@ -155343,7 +155386,7 @@ var newCtx2 = (s, kind, extra = {}) => {
     settingKey: s.settingKey,
     fantastic: s.fantastic,
     mode: s.mode,
-    tone: (_a9 = s.options.tone) != null ? _a9 : "any",
+    tone: (_a10 = s.options.tone) != null ? _a10 : "any",
     vocab: (_b4 = s.options.vocab) != null ? _b4 : BUILT_IN_VOCAB,
     catalogue: (_c4 = s.options.catalogue) != null ? _c4 : BUILT_IN_BIOMES,
     region: s.region,
@@ -155359,14 +155402,14 @@ var newCtx2 = (s, kind, extra = {}) => {
   };
 };
 function kindWeight(s, kind) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
   const d = MONUMENT_DATA;
   const k = MONUMENT_KINDS.find((x) => x.key === kind);
   const key2 = s.culture.key;
   const cultures = d.kindCultures[kind];
   if (cultures && !cultureAllowed(cultures, key2, s.era)) return 0;
   if (s.culture.sensitive && d.sensitive.noKinds.includes(kind)) return 0;
-  if ((_b4 = (_a9 = d.sensitive.noKindEras[key2]) == null ? void 0 : _a9[kind]) == null ? void 0 : _b4.includes(s.era)) return 0;
+  if ((_b4 = (_a10 = d.sensitive.noKindEras[key2]) == null ? void 0 : _a10[kind]) == null ? void 0 : _b4.includes(s.era)) return 0;
   const w = k.era[s.era] * ((_c4 = d.settingX[s.settingKey][kind]) != null ? _c4 : 1) * (s.region ? (_e3 = (_d3 = d.regionX[kind]) == null ? void 0 : _d3[s.region]) != null ? _e3 : 1 : 1) * ((_i = (_h = (_g = (_f = s.options.context) == null ? void 0 : _f.effects) == null ? void 0 : _g.monumentKindX) == null ? void 0 : _h[kind]) != null ? _i : 1);
   if (!(w > 0 && plans2(newCtx2(s, kind)).length + (isFuture3(s.era) ? live(newCtx2(s, kind), d.scifi.shapes, "scifi").length : 0) > 0)) return 0;
   const legacy = legacyWeightOf(key2);
@@ -155375,8 +155418,8 @@ function kindWeight(s, kind) {
   return MONUMENT_KINDS.some((k2) => ownIn(k2.key)) && !ownIn(kind) ? w * legacy : w;
 }
 function setup(options, seed = 0) {
-  var _a9, _b4, _c4;
-  const culture = (_a9 = findRouteCulture(options.culture)) != null ? _a9 : findRouteCulture("norman-british");
+  var _a10, _b4, _c4;
+  const culture = (_a10 = findRouteCulture(options.culture)) != null ? _a10 : findRouteCulture("norman-british");
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era : "MD";
   const fantastic = !!options.fantastic;
   const settingKey = INN_SETTINGS.some((s) => s.key === options.setting) ? options.setting : "anywhere";
@@ -155401,9 +155444,9 @@ function siteOf(shape, text, values) {
   if (shape.s) {
     let missing = false;
     site = shape.s.replace(/\{([^}]+)\}/g, (_m, name) => {
-      var _a9;
+      var _a10;
       if (values[name] === void 0) missing = true;
-      return (_a9 = values[name]) != null ? _a9 : "";
+      return (_a10 = values[name]) != null ? _a10 : "";
     });
     if (missing) site = void 0;
   }
@@ -155413,7 +155456,7 @@ function generateMonumentNames(options) {
   return mendBatch(generateMonumentNamesUnmended(options));
 }
 function generateMonumentNamesUnmended(options) {
-  var _a9;
+  var _a10;
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateMonumentNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
@@ -155421,7 +155464,7 @@ function generateMonumentNamesUnmended(options) {
   const { rng, culture, era } = s;
   const notices = [];
   const count = Math.max(0, Math.floor(options.count));
-  const allowed = (_a9 = options.kinds) != null ? _a9 : MONUMENT_KINDS.map((k) => k.key);
+  const allowed = (_a10 = options.kinds) != null ? _a10 : MONUMENT_KINDS.map((k) => k.key);
   const weights = MONUMENT_KINDS.filter((k) => allowed.includes(k.key)).map((k) => [k.key, kindWeight(s, k.key)]).filter(([, w]) => w > 0);
   const chosen = options.kind;
   if (chosen && !monumentKindsOffered(era).some((k) => k.key === chosen)) notices.push(`Kind \u201C${chosen}\u201D isn't offered in the ${ROUTE_ERAS.find((e) => e.code === era).label} era.`);
@@ -155447,7 +155490,7 @@ function generateMonumentNamesUnmended(options) {
     return true;
   };
   const build = (kind) => {
-    var _a10;
+    var _a11;
     for (let i = 0; i < 20; i++) {
       const ctx = newCtx2(s, kind, base);
       const plan = choosePlan(ctx, options.shape);
@@ -155458,7 +155501,7 @@ function generateMonumentNamesUnmended(options) {
       const text = innCapitals(raw);
       if (!acceptable7(text)) continue;
       const site = siteOf(plan.shape, text, ctx.values);
-      const tones = /* @__PURE__ */ new Set([...(_a10 = plan.shape.t) != null ? _a10 : [], ...ctx.drawn]);
+      const tones = /* @__PURE__ */ new Set([...(_a11 = plan.shape.t) != null ? _a11 : [], ...ctx.drawn]);
       return {
         text,
         kind,
@@ -155526,8 +155569,8 @@ var STREET_ANY = STREET_DATA.any;
 var SIZE_ORDER = ["village", "town", "city", "great"];
 var isFuture4 = (era) => era === "NF" || era === "IS";
 function sizeLabel2(size, era) {
-  var _a9;
-  const s = (_a9 = STREET_SIZES.find((x) => x.key === size)) != null ? _a9 : STREET_SIZES[1];
+  var _a10;
+  const s = (_a10 = STREET_SIZES.find((x) => x.key === size)) != null ? _a10 : STREET_SIZES[1];
   return isFuture4(era) ? s.sf : s.label;
 }
 var kindsForSize = (size) => STREET_KINDS.filter((k) => k.size[size] > 0);
@@ -155546,16 +155589,16 @@ var SF_LISTS2 = /* @__PURE__ */ new Set(["star", "greek", "stationDirection"]);
 var where = (ctx, region = ctx.region) => ({ culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, region });
 function vocabPool6(ctx, pool3, region = ctx.region) {
   return boostPool(ctx.options.context, pool3, poolEntries(ctx.vocab, pool3, where(ctx, region))).filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM4(e.t))).map(([e, w]) => {
-    var _a9;
-    return [e, w * toneFactor((_a9 = e.t) != null ? _a9 : [], ctx.tone)];
+    var _a10;
+    return [e, w * toneFactor((_a10 = e.t) != null ? _a10 : [], ctx.tone)];
   }).filter(([, w]) => w > 0);
 }
 function fromPool4(ctx, pool3, items) {
-  var _a9;
+  var _a10;
   const e = pickWeighted7(freshNouns(ctx.rng, pool3, items), ctx.rng);
   if (!e) return void 0;
   noteNoun(ctx.rng, pool3, e.w);
-  for (const t of (_a9 = e.t) != null ? _a9 : []) ctx.drawn.add(t);
+  for (const t of (_a10 = e.t) != null ? _a10 : []) ctx.drawn.add(t);
   ctx.words.push({ pool: pool3, word: e.w });
   return e.w;
 }
@@ -155575,7 +155618,7 @@ function gnWord6(ctx, list, keep) {
   return w;
 }
 function componentPools(ctx) {
-  var _a9, _b4;
+  var _a10, _b4;
   const d = STREET_DATA;
   let weights = { ...d.components };
   if (ctx.era === "ST" && ctx.fantastic) weights = { ...weights, ...d.steampunkComponents };
@@ -155583,10 +155626,10 @@ function componentPools(ctx) {
     weights = Object.fromEntries(Object.entries(weights).filter(([p]) => d.scifiComponents.keep.includes(p)));
     weights.compSciFi = d.scifiComponents.compSciFi;
   }
-  const x = (_b4 = (_a9 = ctx.options.context) == null ? void 0 : _a9.effects) == null ? void 0 : _b4.componentX;
+  const x = (_b4 = (_a10 = ctx.options.context) == null ? void 0 : _a10.effects) == null ? void 0 : _b4.componentX;
   return Object.entries(weights).map(([p, w]) => {
-    var _a10;
-    return [p, w * ((_a10 = x == null ? void 0 : x[p]) != null ? _a10 : 1)];
+    var _a11;
+    return [p, w * ((_a11 = x == null ? void 0 : x[p]) != null ? _a11 : 1)];
   }).filter(([p]) => vocabPool6(ctx, p).length > 0);
 }
 function component(ctx) {
@@ -155596,9 +155639,9 @@ function component(ctx) {
   return w;
 }
 function streetGoods(ctx) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const items = vocabPool6(ctx, "streetGoods");
-  for (const e of (_c4 = (_b4 = (_a9 = ctx.vocab.pools.routeGoods) == null ? void 0 : _a9.cultureExtra) == null ? void 0 : _b4[ctx.culture.key]) != null ? _c4 : []) {
+  for (const e of (_c4 = (_b4 = (_a10 = ctx.vocab.pools.routeGoods) == null ? void 0 : _a10.cultureExtra) == null ? void 0 : _b4[ctx.culture.key]) != null ? _c4 : []) {
     const found = items.find(([x]) => x.w === e.w);
     if (found) found[1] *= 2;
     else items.push([e, 2]);
@@ -155608,11 +155651,11 @@ function streetGoods(ctx) {
   return w;
 }
 function dialectWord(ctx, keep) {
-  var _a9;
-  const region = (_a9 = ctx.dialectRegion) != null ? _a9 : ctx.region;
+  var _a10;
+  const region = (_a10 = ctx.dialectRegion) != null ? _a10 : ctx.region;
   const items = vocabPool6(ctx, "alleyDialect", region).filter(([e]) => !keep || keep(e.w)).map(([e, w]) => {
-    var _a10, _b4;
-    return [e, region ? w : w * ((_b4 = (_a10 = e.r) == null ? void 0 : _a10.length) != null ? _b4 : 1)];
+    var _a11, _b4;
+    return [e, region ? w : w * ((_b4 = (_a11 = e.r) == null ? void 0 : _a11.length) != null ? _b4 : 1)];
   });
   return fromPool4(ctx, "alleyDialect", items);
 }
@@ -155722,7 +155765,7 @@ function monumentSite(ctx, worthyOnly) {
 }
 var directionKey = (w) => w.replace(/ern$/, "");
 function token12(ctx, name, alt, pattern) {
-  var _a9, _b4;
+  var _a10, _b4;
   const rng = ctx.rng;
   const placeholders = ctx.mode === "placeholders";
   switch (name) {
@@ -155805,7 +155848,7 @@ function token12(ctx, name, alt, pattern) {
     }
     case "sw": {
       const w = vocabWord2(ctx, "streetWord");
-      const region = (_a9 = ctx.dialectRegion) != null ? _a9 : ctx.region;
+      const region = (_a10 = ctx.dialectRegion) != null ? _a10 : ctx.region;
       const d = STREET_DATA.dialect;
       if (w === "Lane" && ctx.dialect && pattern === "{component} {sw}" && region && d.laneRegions.includes(region) && rng() < d.laneShare) {
         const lane = dialectWord(ctx, (x) => d.laneWords.includes(x));
@@ -155859,7 +155902,7 @@ function streetWordBlocked(word, guards) {
   return streetBlockSet(guards).has(routeNorm(word)) || breaksStreetWords(word);
 }
 function shapeWeight7(ctx, s) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h;
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
@@ -155870,7 +155913,7 @@ function shapeWeight7(ctx, s) {
   if (s.p.includes("{god") && godNames(c.key).length === 0) return 0;
   if (namesSaint(s.p) && !saintsAllowed(c.key, ctx.era)) return 0;
   if (s.p === "{districtFixed}" && !vocabPool6(ctx, "districtFixed").some(([e]) => !e.fn || e.fn.includes("any") || !!ctx.fn && e.fn.includes(ctx.fn))) return 0;
-  const pool3 = (_a9 = s.p.match(/^\{(\w+)\}$/)) == null ? void 0 : _a9[1];
+  const pool3 = (_a10 = s.p.match(/^\{(\w+)\}$/)) == null ? void 0 : _a10[1];
   if (pool3 && ctx.vocab.pools[pool3] && vocabPool6(ctx, pool3).length === 0) return 0;
   let w = s.w * ((_c4 = (_b4 = s.cx) == null ? void 0 : _b4[c.key]) != null ? _c4 : 1) * toneFactor((_d3 = s.t) != null ? _d3 : [], ctx.tone);
   for (const g of (_e3 = s.g) != null ? _e3 : []) w *= (_g = (_f = STREET_DATA.sizeEffects[g]) == null ? void 0 : _f[ctx.size]) != null ? _g : 1;
@@ -155889,7 +155932,7 @@ function streetShapes(ctx, only) {
   return live2(ctx, [...d.streets, ...d.cultureStreets.filter((s) => s.culture === ctx.culture.key), ...shapesOf(NORTH5B.streets.cultureStreets, ctx.culture.key), ...only ? d.scifiStreets.shapes : []], only);
 }
 function districtShapes(ctx, only) {
-  var _a9;
+  var _a10;
   const d = STREET_DATA;
   if (!only && !ctx.options.function && ctx.size !== "village" && ctx.rng() < d.monuments.districtShare) {
     const monument = live2(ctx, d.monumentDistricts);
@@ -155900,7 +155943,7 @@ function districtShapes(ctx, only) {
   return live2(
     ctx,
     [
-      ...(_a9 = d.districts[fn]) != null ? _a9 : [],
+      ...(_a10 = d.districts[fn]) != null ? _a10 : [],
       ...d.cultureDistricts.filter((s) => s.culture === ctx.culture.key && (s.fn === fn || s.fn === "any")),
       ...shapesOf(NORTH5B.streets.cultureDistricts, ctx.culture.key),
       ...d.steampunkDistricts,
@@ -155912,19 +155955,19 @@ function districtShapes(ctx, only) {
 }
 function functionWeights(size, era) {
   return functionsForSize(size).map((f) => {
-    var _a9, _b4;
-    return [f.key, f.w * ((_b4 = (_a9 = f.eraX) == null ? void 0 : _a9[era]) != null ? _b4 : 1)];
+    var _a10, _b4;
+    return [f.key, f.w * ((_b4 = (_a10 = f.eraX) == null ? void 0 : _a10[era]) != null ? _b4 : 1)];
   });
 }
 function generateStreetNames(options) {
   return mendBatch(generateStreetNamesUnmended(options));
 }
 function generateStreetNamesUnmended(options) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h;
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateStreetNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
-  const rng = mulberry32(regionOf((_a9 = options.culture) != null ? _a9 : "", options.region) ? regionSeed(seed, options.region, "streetNames") : seed);
+  const rng = mulberry32(regionOf((_a10 = options.culture) != null ? _a10 : "", options.region) ? regionSeed(seed, options.region, "streetNames") : seed);
   const notices = [];
   const culture = (_b4 = findRouteCulture(options.culture)) != null ? _b4 : findRouteCulture("norman-british");
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era : "MD";
@@ -155955,13 +155998,13 @@ function generateStreetNamesUnmended(options) {
   let dialectRegion = region;
   if (series && !region && dialectSetting !== "plain") {
     const regions = [...new Set(((_h = options.vocab) != null ? _h : BUILT_IN_VOCAB).pools.alleyDialect.entries.flatMap((e) => {
-      var _a10;
-      return (_a10 = e.r) != null ? _a10 : [];
+      var _a11;
+      return (_a11 = e.r) != null ? _a11 : [];
     }))];
     dialectRegion = regions.length > 0 ? pickOne11(regions, rng) : void 0;
   }
   const newCtx4 = (fn) => {
-    var _a10, _b5;
+    var _a11, _b5;
     return {
       rng,
       culture,
@@ -155970,7 +156013,7 @@ function generateStreetNamesUnmended(options) {
       fantastic,
       mode,
       tone,
-      vocab: (_a10 = options.vocab) != null ? _a10 : BUILT_IN_VOCAB,
+      vocab: (_a11 = options.vocab) != null ? _a11 : BUILT_IN_VOCAB,
       catalogue: (_b5 = options.catalogue) != null ? _b5 : BUILT_IN_BIOMES,
       region,
       size,
@@ -155987,10 +156030,10 @@ function generateStreetNamesUnmended(options) {
   };
   const patternOf = (s) => mode === "invented" && s.p.includes("{royal}") ? "{streetFigure} {sw}" : s.p;
   const render3 = (ctx, s) => {
-    var _a10;
+    var _a11;
     const out = renderPattern10(ctx, patternOf(s));
     if (!out) return void 0;
-    const tones = /* @__PURE__ */ new Set([...(_a10 = s.t) != null ? _a10 : [], ...ctx.drawn]);
+    const tones = /* @__PURE__ */ new Set([...(_a11 = s.t) != null ? _a11 : [], ...ctx.drawn]);
     return { ...out, shape: s, tones: GROUP_TONES.filter((t) => tones.has(t)), words: ctx.words, uses: ctx.uses, isRoute: ctx.isRoute };
   };
   const acceptable7 = (b) => {
@@ -156070,7 +156113,7 @@ function generateStreetNamesUnmended(options) {
       return true;
     };
     const first = (k) => {
-      var _a10, _b5;
+      var _a11, _b5;
       const s = STREET_DATA.series;
       const future = isFuture4(era);
       if (k === "streets") {
@@ -156078,7 +156121,7 @@ function generateStreetNamesUnmended(options) {
         return draw3(k, () => void 0, fresh, shape);
       }
       if (k === "squares") {
-        const p2 = future ? s.mainMarket.scifi : (_a10 = s.mainMarket[culture.key]) != null ? _a10 : s.mainMarket.default;
+        const p2 = future ? s.mainMarket.scifi : (_a11 = s.mainMarket[culture.key]) != null ? _a11 : s.mainMarket.default;
         return draw3(k, () => void 0, fresh, { p: p2, w: 1 });
       }
       if (chosenFn || size === "village") return void 0;
@@ -156110,8 +156153,8 @@ function generateStreetNamesUnmended(options) {
 }
 var NEIGHBOUR_POOLS = { jw: "junctionWord", sw: "streetWord", dw: "districtWord" };
 function monumentNeighbours(site, districtWorthy, o) {
-  var _a9, _b4, _c4, _d3;
-  const culture = (_a9 = findRouteCulture(o.culture)) != null ? _a9 : findRouteCulture("norman-british");
+  var _a10, _b4, _c4, _d3;
+  const culture = (_a10 = findRouteCulture(o.culture)) != null ? _a10 : findRouteCulture("norman-british");
   const era = ROUTE_ERAS.some((e) => e.code === o.era) ? o.era : "MD";
   const fantastic = !!o.fantastic;
   const rng = o.rng;
@@ -156124,9 +156167,9 @@ function monumentNeighbours(site, districtWorthy, o) {
   const christian = cultureAllowed(["christian"], culture.key, era);
   const eligible = STREET_DATA.monumentNeighbours.filter((s) => (!s.e || s.e.includes(era)) && (!s.worthy || districtWorthy) && !(s.village === false && o.village));
   const word = (pool3) => {
-    var _a10;
+    var _a11;
     const items = poolEntries(vocab, pool3, { culture: culture.key, era, fantastic, region, themes }).filter(([e]) => !(culture.sensitive && LIGHT_OR_GRIM4(e.t)));
-    return (_a10 = pickWeighted7(items, rng)) == null ? void 0 : _a10.w;
+    return (_a11 = pickWeighted7(items, rng)) == null ? void 0 : _a11.w;
   };
   const acceptable7 = (text, kind) => {
     const counted3 = countedWords2(text);
@@ -156175,16 +156218,16 @@ var CASTE3 = cultureSet("caste");
 var SF_LISTS3 = /* @__PURE__ */ new Set(["star", "greek"]);
 function vocabPool5(ctx, pool3) {
   return boostPool(ctx.context, pool3, poolEntries(ctx.vocab, pool3, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, region: ctx.region, themes: ctx.themes })).filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM5(e.t))).map(([e, w]) => {
-    var _a9;
-    return [e, w * toneFactor((_a9 = e.t) != null ? _a9 : [], ctx.tone)];
+    var _a10;
+    return [e, w * toneFactor((_a10 = e.t) != null ? _a10 : [], ctx.tone)];
   }).filter(([, w]) => w > 0);
 }
 function fromPool3(ctx, pool3, items, use = false) {
-  var _a9;
+  var _a10;
   const e = pickWeighted7(freshNouns(ctx.rng, pool3, items), ctx.rng);
   if (!e) return void 0;
   noteNoun(ctx.rng, pool3, e.w);
-  for (const t of (_a9 = e.t) != null ? _a9 : []) ctx.drawn.add(t);
+  for (const t of (_a10 = e.t) != null ? _a10 : []) ctx.drawn.add(t);
   ctx.words.push({ pool: pool3, word: e.w });
   if (use) ctx.uses.push(`q:${e.w}`);
   return e.w;
@@ -156216,8 +156259,8 @@ function creature2(ctx) {
 }
 var ownerNames = (ctx) => [...personNames(ctx.culture.key), ...STREET_DATA.surnameCultures.includes(ctx.culture.key) ? groupListWords("surname", ctx.setting).map(([w]) => w) : []];
 function town3(ctx) {
-  var _a9;
-  const t = ctx.turn ? ctx.turn.next(ctx.rng) : (_a9 = ctx.town) != null ? _a9 : ctx.mode === "placeholders" ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue);
+  var _a10;
+  const t = ctx.turn ? ctx.turn.next(ctx.rng) : (_a10 = ctx.town) != null ? _a10 : ctx.mode === "placeholders" ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue);
   if (t) ctx.uses.push(`town:${t}`);
   return t;
 }
@@ -156229,7 +156272,7 @@ function founder(ctx) {
   return names.length > 0 ? pickOne10(names, ctx.rng) : void 0;
 }
 function commonToken(r, ctx, name) {
-  var _a9, _b4;
+  var _a10, _b4;
   const rng = ctx.rng;
   const placeholders = ctx.mode === "placeholders";
   switch (name) {
@@ -156252,7 +156295,7 @@ function commonToken(r, ctx, name) {
       return ctx.context ? contextSaint(ctx.context, other, rng) : other();
     }
     case "deity": {
-      const t = ctx.context ? (_a9 = ctx.context.deity) != null ? _a9 : void 0 : (_b4 = deityHooks()) == null ? void 0 : _b4.deityTitle({ culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, tone: ctx.tone, rng, vocab: ctx.vocab });
+      const t = ctx.context ? (_a10 = ctx.context.deity) != null ? _a10 : void 0 : (_b4 = deityHooks()) == null ? void 0 : _b4.deityTitle({ culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, tone: ctx.tone, rng, vocab: ctx.vocab });
       if (t) ctx.words.push({ pool: "deity", word: t });
       return t == null ? void 0 : t.replace(/^the /, "");
     }
@@ -156388,8 +156431,8 @@ var defaultBuildingSafeguards = () => ({
   flagListBlocks: BUILDING_DATA.safeguards.flagListBlocks
 });
 var bwItems = (ctx) => vocabPool5(ctx, `buildingWord:${ctx.kind}`).filter(([e]) => {
-  var _a9;
-  return !((_a9 = ctx.shape) == null ? void 0 : _a9.bw) || ctx.shape.bw.includes(e.w);
+  var _a10;
+  return !((_a10 = ctx.shape) == null ? void 0 : _a10.bw) || ctx.shape.bw.includes(e.w);
 });
 function token13(ctx, name) {
   switch (name) {
@@ -156421,7 +156464,7 @@ function buildingWordBlocked(word, guards) {
   return buildingBlockSet(guards).has(bare4(word)) || breaksBuildingWords(word);
 }
 function shapeWeight8(ctx, s) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const c = ctx.culture;
   if (!shapeAllowed(ctx, s)) return 0;
   if (s.kinds && !s.kinds.includes(ctx.kind)) return 0;
@@ -156430,7 +156473,7 @@ function shapeWeight8(ctx, s) {
     const hooks2 = deityHooks();
     if (!hooks2 || c.sensitive || !hooks2.cultureOffered(c.key)) return 0;
     if (ctx.context && !ctx.context.deity) return 0;
-    if (hooks2.isChristianCulture(c.key, ctx.era)) return ctx.fantastic && s.p.startsWith("Temple") ? DEITY_CHRISTIAN_WEIGHT2 * toneFactor((_a9 = s.t) != null ? _a9 : [], ctx.tone) : 0;
+    if (hooks2.isChristianCulture(c.key, ctx.era)) return ctx.fantastic && s.p.startsWith("Temple") ? DEITY_CHRISTIAN_WEIGHT2 * toneFactor((_a10 = s.t) != null ? _a10 : [], ctx.tone) : 0;
   }
   let w = s.w;
   if (s.p === "{fixed}") w = vocabPool5(ctx, `buildingFixed:${ctx.kind}`).reduce((n, [, x]) => n + x, 0);
@@ -156448,10 +156491,10 @@ function live3(ctx, shapes, source, only) {
   return out;
 }
 function plans3(ctx, only) {
-  var _a9;
+  var _a10;
   const d = BUILDING_DATA;
   const k = ctx.kind;
-  const culture = [...(_a9 = d.cultureShapes[ctx.culture.key]) != null ? _a9 : [], ...mapShapes(NORTH5B.buildings.cultureShapes, ctx.culture.key)].filter((s) => s.kind === k);
+  const culture = [...(_a10 = d.cultureShapes[ctx.culture.key]) != null ? _a10 : [], ...mapShapes(NORTH5B.buildings.cultureShapes, ctx.culture.key)].filter((s) => s.kind === k);
   if (k === "faith" && d.sensitive.noFaith.includes(ctx.culture.key)) return [];
   const faithOnly = d.sensitive.faithOnly[ctx.culture.key];
   if (k === "faith" && faithOnly) return live3(ctx, culture.filter((s) => faithOnly.includes(s.p)), "culture", only);
@@ -156472,7 +156515,7 @@ function choosePlan2(ctx, only) {
   return pickWeighted7(rest, ctx.rng);
 }
 var newCtx3 = (s, kind, extra = {}) => {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   return {
     rng: s.rng,
     culture: s.culture,
@@ -156481,7 +156524,7 @@ var newCtx3 = (s, kind, extra = {}) => {
     settingKey: s.settingKey,
     fantastic: s.fantastic,
     mode: s.mode,
-    tone: (_a9 = s.options.tone) != null ? _a9 : "any",
+    tone: (_a10 = s.options.tone) != null ? _a10 : "any",
     vocab: (_b4 = s.options.vocab) != null ? _b4 : BUILT_IN_VOCAB,
     catalogue: (_c4 = s.options.catalogue) != null ? _c4 : BUILT_IN_BIOMES,
     region: s.region,
@@ -156495,9 +156538,9 @@ var newCtx3 = (s, kind, extra = {}) => {
   };
 };
 function kindWeight2(s, kind) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const k = BUILDING_KINDS.find((x) => x.key === kind);
-  const w = k.era[s.era] * ((_a9 = BUILDING_DATA.settingX[s.settingKey][kind]) != null ? _a9 : 1) * ((_e3 = (_d3 = (_c4 = (_b4 = s.options.context) == null ? void 0 : _b4.effects) == null ? void 0 : _c4.buildingKindX) == null ? void 0 : _d3[kind]) != null ? _e3 : 1);
+  const w = k.era[s.era] * ((_a10 = BUILDING_DATA.settingX[s.settingKey][kind]) != null ? _a10 : 1) * ((_e3 = (_d3 = (_c4 = (_b4 = s.options.context) == null ? void 0 : _b4.effects) == null ? void 0 : _c4.buildingKindX) == null ? void 0 : _d3[kind]) != null ? _e3 : 1);
   if (!(w > 0 && plans3(newCtx3(s, kind)).length + (isFuture5(s.era) ? 1 : 0) > 0)) return 0;
   const legacy = legacyWeightOf(s.culture.key);
   if (legacy === void 0) return w;
@@ -156505,8 +156548,8 @@ function kindWeight2(s, kind) {
   return BUILDING_KINDS.some((k2) => ownIn(k2.key)) && !ownIn(kind) ? w * legacy : w;
 }
 function setup2(options, seed = 0) {
-  var _a9, _b4, _c4;
-  const culture = (_a9 = findRouteCulture(options.culture)) != null ? _a9 : findRouteCulture("norman-british");
+  var _a10, _b4, _c4;
+  const culture = (_a10 = findRouteCulture(options.culture)) != null ? _a10 : findRouteCulture("norman-british");
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era : "MD";
   const fantastic = !!options.fantastic;
   const settingKey = INN_SETTINGS.some((s) => s.key === options.setting) ? options.setting : "anywhere";
@@ -156529,7 +156572,7 @@ function generateBuildingNames(options) {
   return mendBatch(generateBuildingNamesUnmended(options));
 }
 function generateBuildingNamesUnmended(options) {
-  var _a9;
+  var _a10;
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateBuildingNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
@@ -156537,7 +156580,7 @@ function generateBuildingNamesUnmended(options) {
   const { rng, culture, era } = s;
   const notices = [];
   const count = Math.max(0, Math.floor(options.count));
-  const allowed = (_a9 = options.kinds) != null ? _a9 : BUILDING_KINDS.map((k) => k.key);
+  const allowed = (_a10 = options.kinds) != null ? _a10 : BUILDING_KINDS.map((k) => k.key);
   const weights = BUILDING_KINDS.filter((k) => allowed.includes(k.key)).map((k) => [k.key, kindWeight2(s, k.key)]).filter(([, w]) => w > 0);
   const chosen = options.kind;
   if (chosen && !buildingKindsOffered(era).some((k) => k.key === chosen)) notices.push(`Kind \u201C${chosen}\u201D isn't offered in the ${ROUTE_ERAS.find((e) => e.code === era).label} era.`);
@@ -156558,11 +156601,11 @@ function generateBuildingNamesUnmended(options) {
     if (breaksBuildingWords(text)) return false;
     if (isFuture5(era) && hasSpaceBlock(text)) return false;
     if (hasChristianBuilding(text) && !cultureAllowed(["christian"], culture.key, era)) return false;
-    if (breaksSaintsOrStones(text, culture.key, era)) return false;
+    if (breaksSaintsOrStones(culture.key === "andean" ? text.replace(/^Sun Temple of /, "") : text, culture.key, era)) return false;
     return true;
   };
   const build = (kind) => {
-    var _a10;
+    var _a11;
     for (let i = 0; i < 20; i++) {
       const ctx = newCtx3(s, kind, base);
       const plan = choosePlan2(ctx, options.shape);
@@ -156572,7 +156615,7 @@ function generateBuildingNamesUnmended(options) {
       if (!raw) continue;
       const text = innCapitals(raw);
       if (!acceptable7(text)) continue;
-      const tones = /* @__PURE__ */ new Set([...(_a10 = plan.shape.t) != null ? _a10 : [], ...ctx.drawn]);
+      const tones = /* @__PURE__ */ new Set([...(_a11 = plan.shape.t) != null ? _a11 : [], ...ctx.drawn]);
       return {
         text,
         kind,
@@ -156639,8 +156682,8 @@ var ownWords = (words) => words.map((w) => [{ w, t: [] }, 1]);
 var themed = (ctx, pool3) => vocabItems(ctx, pool3).filter(([, w]) => w > 1);
 function vocabItems(ctx, pool3, mult = 1) {
   return boostPool(ctx.options.context, pool3, poolEntries(ctx.vocab, pool3, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, region: ctx.region, themes: ctx.themes })).filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM6(e.t))).map(([e, w]) => {
-    var _a9;
-    return [{ w: e.w, t: (_a9 = e.t) != null ? _a9 : [] }, w * mult];
+    var _a10;
+    return [{ w: e.w, t: (_a10 = e.t) != null ? _a10 : [] }, w * mult];
   });
 }
 function gnItems(ctx, list) {
@@ -156720,14 +156763,14 @@ function route2(ctx) {
 var INN_LANDMARK_KINDS = ["defence", "crossing", "water"];
 var INN_ROAD_LANDMARK_KINDS = ["crossing"];
 function landmark2(ctx, kinds, monumentShare, monumentKinds) {
-  var _a9;
+  var _a10;
   const o = ctx.options;
   let w;
   if (o.context) {
     w = contextLandmark(o.context, ctx.rng);
   } else {
     if (ctx.rng() < monumentShare) {
-      w = (_a9 = monumentName({
+      w = (_a10 = monumentName({
         culture: ctx.culture.key,
         era: ctx.era,
         fantastic: ctx.fantastic,
@@ -156739,7 +156782,7 @@ function landmark2(ctx, kinds, monumentShare, monumentKinds) {
         honourees: o.honourees,
         vocab: o.vocab,
         catalogue: o.catalogue
-      })) == null ? void 0 : _a9.text.replace(/^the /, "");
+      })) == null ? void 0 : _a10.text.replace(/^the /, "");
     }
     w != null ? w : w = buildingName({
       culture: ctx.culture.key,
@@ -156850,7 +156893,7 @@ function token14(ctx, name) {
   return draw2(ctx, name, merged(ctx, [vocabItems(ctx, name)]));
 }
 function pairTokens(ctx) {
-  var _a9;
+  var _a10;
   const l = INN_DATA.lists;
   const kinds = Object.entries(l.abWeights);
   const one = (k, keep) => k === "creature" ? creature3(ctx, keep) : k === "item" ? item(ctx, keep) : person2(ctx, keep);
@@ -156858,7 +156901,7 @@ function pairTokens(ctx) {
   const a = one(ka);
   if (!a) return void 0;
   if (ka === "creature") {
-    const mate = (_a9 = l.pairs.find(([x]) => x === a)) == null ? void 0 : _a9[1];
+    const mate = (_a10 = l.pairs.find(([x]) => x === a)) == null ? void 0 : _a10[1];
     if (mate && ctx.rng() < l.mateShare) {
       ctx.uses.push(`creature:${mate}`);
       return [a, mate];
@@ -156927,7 +156970,7 @@ function innWordBlocked(word, guards) {
   return innBlockForms(word).some((f) => block.has(f)) || breaksInnWords(word);
 }
 function shapeWeight9(ctx, s) {
-  var _a9;
+  var _a10;
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
@@ -156938,15 +156981,15 @@ function shapeWeight9(ctx, s) {
   if (s.p.includes("{god") && godNames(c.key).length === 0) return 0;
   if (namesSaint(s.p) && !saintsAllowed(c.key, ctx.era)) return 0;
   if (s.p.includes("{trade") && cultureSet("caste").has(c.key)) return 0;
-  return s.w * toneFactor((_a9 = s.t) != null ? _a9 : [], ctx.tone);
+  return s.w * toneFactor((_a10 = s.t) != null ? _a10 : [], ctx.tone);
 }
 var live4 = (ctx, shapes, only) => shapes.filter((s) => !only || s.p === only).map((s) => [s, shapeWeight9(ctx, s)]).filter(([, w]) => w > 0);
 function englishPlans(ctx, settingKey, only) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const setting = INN_SETTINGS.find((s) => s.key === settingKey);
   const out = [];
   for (const a of INN_DATA.signs) {
-    let w = a.key === "roadside" ? setting.roadside * ((_c4 = (_b4 = (_a9 = ctx.options.context) == null ? void 0 : _a9.effects) == null ? void 0 : _b4.roadsideX) != null ? _c4 : 1) : a.w;
+    let w = a.key === "roadside" ? setting.roadside * ((_c4 = (_b4 = (_a10 = ctx.options.context) == null ? void 0 : _a10.effects) == null ? void 0 : _b4.roadsideX) != null ? _c4 : 1) : a.w;
     if (a.from && eraIndex(ctx.era) < eraIndex(a.from)) w = 0;
     if (a.key === "arms") {
       w *= (_d3 = setting.armsX) != null ? _d3 : 1;
@@ -156961,10 +157004,10 @@ function englishPlans(ctx, settingKey, only) {
   return out;
 }
 function culturePlans(ctx, only) {
-  var _a9;
-  const own = ((_a9 = INN_DATA.cultureShapes[ctx.culture.key]) != null ? _a9 : []).filter((s) => {
-    var _a10;
-    return ((_a10 = s.kinds) != null ? _a10 : INN_DATA.cultureKinds).includes(ctx.kind);
+  var _a10;
+  const own = ((_a10 = INN_DATA.cultureShapes[ctx.culture.key]) != null ? _a10 : []).filter((s) => {
+    var _a11;
+    return ((_a11 = s.kinds) != null ? _a11 : INN_DATA.cultureKinds).includes(ctx.kind);
   });
   const plans5 = live4(ctx, own, only).map(([s, w]) => [{ tradition: "culture", anchor: "culture", shape: s }, w]);
   const base = plans5.length > 0 ? plans5 : live4(ctx, INN_DATA.fallback, only).map(([s, w]) => [{ tradition: "culture", anchor: "fallback", shape: s }, w]);
@@ -156972,8 +157015,8 @@ function culturePlans(ctx, only) {
 }
 function northPlans(ctx, only) {
   const own = mapShapes(NORTH5B.inns.cultureShapes, ctx.culture.key).filter((s) => {
-    var _a9;
-    return ((_a9 = s.kinds) != null ? _a9 : INN_DATA.cultureKinds).includes(ctx.kind);
+    var _a10;
+    return ((_a10 = s.kinds) != null ? _a10 : INN_DATA.cultureKinds).includes(ctx.kind);
   });
   return live4(ctx, own, only).map(([s, w]) => [{ tradition: "culture", anchor: "culture", shape: s }, w]);
 }
@@ -156985,11 +157028,11 @@ function generateInnNames(options) {
   return mendBatch(generateInnNamesUnmended(options));
 }
 function generateInnNamesUnmended(options) {
-  var _a9, _b4, _c4, _d3, _e3;
+  var _a10, _b4, _c4, _d3, _e3;
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateInnNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
-  const rng = mulberry32(regionOf((_a9 = options.culture) != null ? _a9 : "", options.region) ? regionSeed(seed, options.region, "innNames") : seed);
+  const rng = mulberry32(regionOf((_a10 = options.culture) != null ? _a10 : "", options.region) ? regionSeed(seed, options.region, "innNames") : seed);
   const notices = [];
   const culture = (_b4 = findRouteCulture(options.culture)) != null ? _b4 : findRouteCulture("norman-british");
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era : "MD";
@@ -157006,13 +157049,13 @@ function generateInnNamesUnmended(options) {
   const chosen = options.kind ? (_e3 = offered.find((k) => k.key === options.kind)) == null ? void 0 : _e3.key : void 0;
   if (options.kind && !chosen) notices.push(`Kind \u201C${options.kind}\u201D isn't offered in the ${ROUTE_ERAS.find((e) => e.code === era).label} era.`);
   const kindWeights = offered.map((k) => {
-    var _a10;
-    return [k.key, k.era[era] * ((_a10 = settingInfo.kindX[k.key]) != null ? _a10 : 1)];
+    var _a11;
+    return [k.key, k.era[era] * ((_a11 = settingInfo.kindX[k.key]) != null ? _a11 : 1)];
   }).filter(([, w]) => w > 0);
   const themes = { ...settingInfo.themes, ...fantastic ? INN_DATA.fantasticThemes : {} };
   const block = innBlockSet(options.safeguards);
   const newCtx4 = (kind) => {
-    var _a10, _b5, _c5;
+    var _a11, _b5, _c5;
     return {
       rng,
       culture,
@@ -157020,7 +157063,7 @@ function generateInnNamesUnmended(options) {
       setting,
       fantastic,
       mode,
-      tone: (_a10 = options.tone) != null ? _a10 : "any",
+      tone: (_a11 = options.tone) != null ? _a11 : "any",
       vocab: (_b5 = options.vocab) != null ? _b5 : BUILT_IN_VOCAB,
       catalogue: (_c5 = options.catalogue) != null ? _c5 : BUILT_IN_BIOMES,
       region,
@@ -157034,7 +157077,7 @@ function generateInnNamesUnmended(options) {
     };
   };
   const choosePlan3 = (ctx, anchor) => {
-    var _a10;
+    var _a11;
     if (anchor) return pickWeighted7(englishPlans(ctx, settingKey, options.shape).filter(([p]) => p.anchor === anchor), rng);
     const own = northPlans(ctx, options.shape);
     if (own.length > 0) {
@@ -157049,7 +157092,7 @@ function generateInnNamesUnmended(options) {
       const plan = pickWeighted7(englishPlans(ctx, settingKey, options.shape), rng);
       if (plan) return plan;
     }
-    return (_a10 = pickWeighted7(culturePlans(ctx, options.shape), rng)) != null ? _a10 : pickWeighted7(era2, rng);
+    return (_a11 = pickWeighted7(culturePlans(ctx, options.shape), rng)) != null ? _a11 : pickWeighted7(era2, rng);
   };
   const withHouse = (ctx, sign) => {
     const share2 = form === "signs" ? 0 : form === "house" ? 1 : INN_DATA.formShare.either;
@@ -157059,7 +157102,7 @@ function generateInnNamesUnmended(options) {
     return hw ? { text: `${sign} ${hw}`, house: true } : void 0;
   };
   const build = (kind, anchor) => {
-    var _a10;
+    var _a11;
     for (let i = 0; i < 20; i++) {
       const ctx = newCtx4(kind);
       const plan = choosePlan3(ctx, anchor);
@@ -157076,7 +157119,7 @@ function generateInnNamesUnmended(options) {
         house = h.house;
       }
       if (!acceptable7(text, ctx.isRoute)) continue;
-      const tones = /* @__PURE__ */ new Set([...(_a10 = plan.shape.t) != null ? _a10 : [], ...ctx.drawn]);
+      const tones = /* @__PURE__ */ new Set([...(_a11 = plan.shape.t) != null ? _a11 : [], ...ctx.drawn]);
       return {
         text,
         sign,
@@ -157126,7 +157169,7 @@ function generateInnNamesUnmended(options) {
   if (names.length < count) notices.push(`Only ${names.length} names could be generated.`);
   return { names, seed, notices };
   function drawTown() {
-    var _a10;
+    var _a11;
     const used = /* @__PURE__ */ new Set();
     const once = /* @__PURE__ */ new Set(["arms", "owner", "roadside", "location"]);
     const anchorsUsed = /* @__PURE__ */ new Set();
@@ -157149,7 +157192,7 @@ function generateInnNamesUnmended(options) {
         taken.add(names.findIndex((n) => n.anchor === anchor));
         continue;
       }
-      const kind = (_a10 = anchor === "roadside" ? offered.some((k) => k.key === "inn") ? "inn" : chosen : chosen) != null ? _a10 : drawKind2();
+      const kind = (_a11 = anchor === "roadside" ? offered.some((k) => k.key === "inn") ? "inn" : chosen : chosen) != null ? _a11 : drawKind2();
       for (let i = 0; i < 20; i++) {
         const n = build(chosen != null ? chosen : kind, anchor);
         if (!n || !fresh(n) || seen.has(n.text.toLowerCase())) continue;
@@ -157346,18 +157389,18 @@ var LIGHT_OR_GRIM7 = (t) => !!t && (t.includes("light") || t.includes("grim"));
 var CASTE4 = cultureSet("caste");
 var SF_LISTS4 = /* @__PURE__ */ new Set(["star", "spaceLand"]);
 function vocabPool7(ctx, pool3) {
-  var _a9, _b4;
-  const only = (_b4 = (_a9 = ctx.shape) == null ? void 0 : _a9.only) == null ? void 0 : _b4[pool3];
+  var _a10, _b4;
+  const only = (_b4 = (_a10 = ctx.shape) == null ? void 0 : _a10.only) == null ? void 0 : _b4[pool3];
   return poolEntries(ctx.vocab, pool3, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic }).filter(([e]) => (!only || only.includes(e.w)) && !(ctx.culture.sensitive && LIGHT_OR_GRIM7(e.t))).map(([e, w]) => {
-    var _a10;
-    return [e, w * toneFactor((_a10 = e.t) != null ? _a10 : [], ctx.tone)];
+    var _a11;
+    return [e, w * toneFactor((_a11 = e.t) != null ? _a11 : [], ctx.tone)];
   }).filter(([, w]) => w > 0);
 }
 function fromPool5(ctx, pool3) {
-  var _a9;
+  var _a10;
   const e = pickWeighted7(vocabPool7(ctx, pool3), ctx.rng);
   if (!e) return void 0;
-  for (const t of (_a9 = e.t) != null ? _a9 : []) ctx.drawn.add(t);
+  for (const t of (_a10 = e.t) != null ? _a10 : []) ctx.drawn.add(t);
   ctx.words.push({ pool: pool3, word: e.w });
   return e.w;
 }
@@ -157375,31 +157418,31 @@ function gnWord7(ctx, list) {
   return w;
 }
 function place3(ctx) {
-  var _a9, _b4;
-  const p = ctx.turn ? ctx.turn.next(ctx.rng) : ctx.carryPlace && ((_a9 = ctx.shape) == null ? void 0 : _a9.kind) === "treaty" && ctx.rng() < EVENT_DATA.series.carryPlace ? ctx.carryPlace : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue);
+  var _a10, _b4;
+  const p = ctx.turn ? ctx.turn.next(ctx.rng) : ctx.carryPlace && ((_a10 = ctx.shape) == null ? void 0 : _a10.kind) === "treaty" && ctx.rng() < EVENT_DATA.series.carryPlace ? ctx.carryPlace : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue);
   if (p) (_b4 = ctx.place) != null ? _b4 : ctx.place = p;
   return p;
 }
 function people(ctx) {
-  var _a9, _b4;
+  var _a10, _b4;
   const fresh = () => ctx.mode === "placeholders" ? "[people]" : routeFolk(ctx.culture.key, ctx.rng, ctx.catalogue);
-  const r = (_a9 = ctx.recurring) != null ? _a9 : EVENT_DATA.series.recurring;
+  const r = (_a10 = ctx.recurring) != null ? _a10 : EVENT_DATA.series.recurring;
   const p = ctx.seriesPeople && (r === Infinity || ctx.rng() < r / (r + 1)) ? ctx.seriesPeople : fresh();
   if (p) (_b4 = ctx.people) != null ? _b4 : ctx.people = p;
   return p;
 }
 function realm(ctx) {
-  var _a9;
+  var _a10;
   const fresh = () => ctx.mode === "placeholders" ? "[realm]" : routeKingdom(ctx.culture.key, ctx.era, ctx.rng, ctx.catalogue);
   const r = EVENT_DATA.series.recurring;
   const p = ctx.seriesRealm && !ctx.realm && ctx.rng() < r / (r + 1) ? ctx.seriesRealm : fresh();
-  if (p) (_a9 = ctx.realm) != null ? _a9 : ctx.realm = p;
+  if (p) (_a10 = ctx.realm) != null ? _a10 : ctx.realm = p;
   return p;
 }
 function epithet(ctx) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const items = [];
-  for (const e of (_a9 = BYNAMES_DATA.lists.epCharacter) != null ? _a9 : []) {
+  for (const e of (_a10 = BYNAMES_DATA.lists.epCharacter) != null ? _a10 : []) {
     if (e.s && !e.s.includes(ctx.setting)) continue;
     const form = entryForm(e, "male", false);
     if (form) items.push([form.text, ((_b4 = e.x) != null ? _b4 : 1) * toneFactor((_c4 = e.t) != null ? _c4 : [], ctx.tone)]);
@@ -157407,7 +157450,7 @@ function epithet(ctx) {
   return pickWeighted7(items.filter(([, w]) => w > 0), ctx.rng);
 }
 function token15(ctx, name) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const rng = ctx.rng;
   const placeholders = ctx.mode === "placeholders";
   switch (name) {
@@ -157436,7 +157479,7 @@ function token15(ctx, name) {
     case "goods":
       return fromPool5(ctx, "streetGoods");
     case "realmForm":
-      return pickOne13((_c4 = (_b4 = (_a9 = ctx.shape) == null ? void 0 : _a9.only) == null ? void 0 : _b4.realmForm) != null ? _c4 : ["Kingdom"], rng);
+      return pickOne13((_c4 = (_b4 = (_a10 = ctx.shape) == null ? void 0 : _a10.only) == null ? void 0 : _b4.realmForm) != null ? _c4 : ["Kingdom"], rng);
     case "crisisFeeling":
       return pickOne13(EVENT_DATA.lists.crisisFeeling, rng);
     case "year": {
@@ -157498,7 +157541,7 @@ var PEOPLE_SHAPES = [
 ];
 var GREAT = /(^|\s)(Great|World)(\s|$)/;
 function shapeWeight10(ctx, s) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
@@ -157512,7 +157555,7 @@ function shapeWeight10(ctx, s) {
   if (s.p === "{fixed}") {
     if (vocabPool7({ ...ctx, shape: s }, `eventFixed:${s.kind}`).length === 0) return 0;
   } else {
-    const single = (_a9 = s.p.match(/^(?:the )?\{(\w+)\}$/)) == null ? void 0 : _a9[1];
+    const single = (_a10 = s.p.match(/^(?:the )?\{(\w+)\}$/)) == null ? void 0 : _a10[1];
     if (single && ctx.vocab.pools[single] && vocabPool7({ ...ctx, shape: s }, single).length === 0) return 0;
   }
   const r = EVENT_DATA.scaleRules;
@@ -157544,13 +157587,13 @@ function generateEventNamesUnmended(options) {
   };
 }
 function generateEventNamesCore(options) {
-  var _a9, _b4, _c4, _d3, _e3, _f;
+  var _a10, _b4, _c4, _d3, _e3, _f;
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateEventNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, series: options.series });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   const rng = mulberry32(seed);
   const notices = [];
-  const culture = (_b4 = findRouteCulture(engineCulture((_a9 = options.culture) != null ? _a9 : ""))) != null ? _b4 : findRouteCulture("norman-british");
+  const culture = (_b4 = findRouteCulture(engineCulture((_a10 = options.culture) != null ? _a10 : ""))) != null ? _b4 : findRouteCulture("norman-british");
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era : "MD";
   const fantastic = !!options.fantastic;
   const scale = EVENT_SCALES.some((s) => s.key === options.scale) ? options.scale : "realm";
@@ -157587,7 +157630,7 @@ function generateEventNamesCore(options) {
     return true;
   };
   const build = (kind, extra = {}, only) => {
-    var _a10;
+    var _a11;
     for (let i = 0; i < 20; i++) {
       const ctx = newCtx4(extra);
       const s = pickWeighted7(plans4(ctx, kind, only != null ? only : options.shape), rng);
@@ -157598,7 +157641,7 @@ function generateEventNamesCore(options) {
       if (scale === "local" && s.p === "{place} War" && rng() < EVENT_DATA.scaleRules.local.riotShare) raw = raw.replace(/ War$/, " Riot");
       const text = eventCapitals(raw);
       if (!acceptable7(text, s)) continue;
-      const tones = /* @__PURE__ */ new Set([...(_a10 = s.t) != null ? _a10 : [], ...ctx.drawn]);
+      const tones = /* @__PURE__ */ new Set([...(_a11 = s.t) != null ? _a11 : [], ...ctx.drawn]);
       return {
         text,
         kind,
@@ -157706,20 +157749,20 @@ function generateEventNamesCore(options) {
   }
 }
 registerResolver("battle", (req) => {
-  var _a9;
+  var _a10;
   try {
-    return (_a9 = generateEventNamesUnmended({ culture: req.culture, era: req.era, kind: "battle", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a9.text;
+    return (_a10 = generateEventNamesUnmended({ culture: req.culture, era: req.era, kind: "battle", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a10.text;
   } catch (e) {
     return void 0;
   }
 });
 registerResolver("event", (req) => {
-  var _a9;
+  var _a10;
   const kinds = ["treaty", "battle", "rebellion"];
   for (let attempt2 = 0; attempt2 < 12; attempt2++) {
     try {
       const kind = kinds[Math.floor(req.rng() * kinds.length)];
-      const text = (_a9 = generateEventNamesUnmended({ culture: attempt2 < 6 ? req.culture : "general", era: req.era, kind, people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a9.text;
+      const text = (_a10 = generateEventNamesUnmended({ culture: attempt2 < 6 ? req.culture : "general", era: req.era, kind, people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]) == null ? void 0 : _a10.text;
       const bare7 = text == null ? void 0 : text.replace(/^the /i, "").replace(/^(Battle|Treaty) of /i, "");
       if (bare7 && !bare7.includes("[") && bare7.split(/\s+/).length <= 2) return bare7;
     } catch (e) {
@@ -157862,8 +157905,8 @@ function chooseMoney(state, field, id) {
 }
 var VALUE_LABEL = { high: "high", middle: "middle", low: "low" };
 function moneyHistoryLabel(state) {
-  var _a9, _b4;
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = findMoneyCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4;
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = findMoneyCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const kind = findMoneyKind(state.kind);
   return [
     "money and coins",
@@ -165245,7 +165288,10 @@ var timeKindDefaultOf = (module2) => module2 === "calendar" ? "month" : "constel
 var kindsOfModule = (module2) => TIME_KINDS.filter((k) => k.module === module2);
 var TIME_CULTURES = NORTH_CULTURES;
 var findTimeCulture = (key2) => TIME_CULTURES.find((c) => c.key === key2);
-var isSensitive = (culture) => TIME_SKY.sensitive.includes(engineCulture(culture, "time"));
+var isSensitive = (culture) => {
+  var _a10;
+  return TIME_SKY.sensitive.includes((_a10 = sensitiveParent(culture)) != null ? _a10 : engineCulture(culture, "time"));
+};
 var ERA_ORDER4 = ROUTE_ERAS.map((e) => e.code);
 function eraSpan2(spec) {
   if (!spec || spec === "all") return ERA_ORDER4;
@@ -165266,9 +165312,9 @@ function parseCell(cell) {
 var ERA_COLUMN = { AN: 0, MD: 1, EM: 2, ST: 3, MO: 4 };
 var landKind = (biome) => ({ space: isSpaceBiome(biome), scale: biome == null ? void 0 : biome.scale });
 function monthSystems(culture, era, land = { space: false }) {
-  var _a9;
+  var _a10;
   if (isFutureEra(era)) return parseCell(land.space && land.scale === "Pl" ? TIME_SKY.cells.monthsPlanetary : TIME_SKY.cells.monthsFuture);
-  return parseCell((_a9 = TIME_SKY.cells.months[engineCulture(culture, "time")]) == null ? void 0 : _a9[ERA_COLUMN[era]]);
+  return parseCell((_a10 = TIME_SKY.cells.months[engineCulture(culture, "time")]) == null ? void 0 : _a10[ERA_COLUMN[era]]);
 }
 function weekSystems(requested, era) {
   const culture = engineCulture(requested, "time");
@@ -165282,9 +165328,9 @@ function festivalCycles(requested, era, land = { space: false }) {
   return parseCell(TIME_SKY.cells.festivals[culture]);
 }
 function signSystems(requested, era) {
-  var _a9;
+  var _a10;
   const culture = engineCulture(requested, "time");
-  return parseCell((_a9 = TIME_SKY.cells.signs[culture]) == null ? void 0 : _a9[era === "AN" ? 0 : 1]);
+  return parseCell((_a10 = TIME_SKY.cells.signs[culture]) == null ? void 0 : _a10[era === "AN" ? 0 : 1]);
 }
 function kindsOffered2(module2, requested, era, land = { space: false }) {
   const culture = engineCulture(requested, "time");
@@ -165310,12 +165356,12 @@ function seriesOffered(kind, requested, era, land = { space: false }) {
   }
 }
 var seasonPhrase = (season) => {
-  var _a9, _b4;
-  return (_b4 = (_a9 = TIME_SKY.seasons[season]) == null ? void 0 : _a9.phrase) != null ? _b4 : season;
+  var _a10, _b4;
+  return (_b4 = (_a10 = TIME_SKY.seasons[season]) == null ? void 0 : _a10.phrase) != null ? _b4 : season;
 };
 var seasonNoun = (season) => {
-  var _a9, _b4;
-  return (_b4 = (_a9 = TIME_SKY.seasons[season]) == null ? void 0 : _a9.noun) != null ? _b4 : season;
+  var _a10, _b4;
+  return (_b4 = (_a10 = TIME_SKY.seasons[season]) == null ? void 0 : _a10.noun) != null ? _b4 : season;
 };
 var SEASON_KEYS2 = Object.keys(TIME_SKY.seasons);
 function parseCycle(text) {
@@ -165325,11 +165371,11 @@ function parseCycle(text) {
   });
 }
 var homelandOf = (culture) => {
-  var _a9;
-  return (_a9 = TIME_SKY.homeland[engineCulture(culture, "time")]) != null ? _a9 : homelandBiome(engineCulture(culture, "time"));
+  var _a10;
+  return (_a10 = TIME_SKY.homeland[engineCulture(culture, "time")]) != null ? _a10 : homelandBiome(engineCulture(culture, "time"));
 };
 function seasonCycle(biome, requested, atHome) {
-  var _a9;
+  var _a10;
   const culture = engineCulture(requested, "time");
   if (isSpaceBiome(biome)) return null;
   if (atHome && TIME_SKY.homelandCycles[culture]) return parseCycle(TIME_SKY.homelandCycles[culture]);
@@ -165338,7 +165384,7 @@ function seasonCycle(biome, requested, atHome) {
   if (biome.seasonCycle && biome.seasonCycle.length > 0) return biome.seasonCycle.filter(([k]) => SEASON_KEYS2.includes(k));
   if (TIME_SKY.seasonCycles[biome.id]) return parseCycle(TIME_SKY.seasonCycles[biome.id]);
   if (biome.custom) {
-    const own = ((_a9 = biome.seasons) != null ? _a9 : []).map(([w]) => w.toLowerCase()).filter((w) => SEASON_KEYS2.includes(w));
+    const own = ((_a10 = biome.seasons) != null ? _a10 : []).map(([w]) => w.toLowerCase()).filter((w) => SEASON_KEYS2.includes(w));
     if (own.length > 0) return own.map((k) => [k, 1]);
     if (TIME_SKY.seasonCycles[biome.custom.base]) return parseCycle(TIME_SKY.seasonCycles[biome.custom.base]);
   }
@@ -165370,9 +165416,9 @@ function layoutRing(n, cycle) {
   return slots;
 }
 function ownYearStart(culture, era, ring) {
-  var _a9;
+  var _a10;
   const spec = TIME_SKY.newYear[culture];
-  const text = typeof spec === "string" ? spec : (_a9 = spec == null ? void 0 : spec[era]) != null ? _a9 : spec == null ? void 0 : spec["*"];
+  const text = typeof spec === "string" ? spec : (_a10 = spec == null ? void 0 : spec[era]) != null ? _a10 : spec == null ? void 0 : spec["*"];
   if (!text || ring.length === 0 || ring[0].season === null) return 0;
   const [season, offset] = text.split(/\s+/);
   const first = ring.findIndex((s) => s.season === season);
@@ -165380,13 +165426,13 @@ function ownYearStart(culture, era, ring) {
   return (first + Number(offset)) % ring.length;
 }
 var cultureRows = (culture, kind) => {
-  var _a9, _b4;
-  return (_b4 = (_a9 = TIME_SKY.cultureNames[culture]) == null ? void 0 : _a9[kind]) != null ? _b4 : [];
+  var _a10, _b4;
+  return (_b4 = (_a10 = TIME_SKY.cultureNames[culture]) == null ? void 0 : _a10[kind]) != null ? _b4 : [];
 };
 function ownPosition(row, culture, era, months) {
-  var _a9, _b4;
+  var _a10, _b4;
   if (typeof row.p !== "number") return void 0;
-  const shift = row.jan ? (_b4 = (_a9 = TIME_SKY.janShift[culture]) == null ? void 0 : _a9[era]) != null ? _b4 : 0 : 0;
+  const shift = row.jan ? (_b4 = (_a10 = TIME_SKY.janShift[culture]) == null ? void 0 : _a10[era]) != null ? _b4 : 0 : 0;
   return ((row.p - shift - 1) % months + months) % months + 1;
 }
 
@@ -165484,13 +165530,13 @@ function vesselCultureFor(culture) {
   return culture === "polynesian" ? "hawaiian" : culture;
 }
 function groupTraditionFor(culture) {
-  var _a9;
+  var _a10;
   if (culture === "polynesian" || culture === "andean") return culture;
-  return (_a9 = REALM_DATA.tribal[culture]) != null ? _a9 : "general";
+  return (_a10 = REALM_DATA.tribal[culture]) != null ? _a10 : "general";
 }
 function realmEraFor(era) {
-  var _a9;
-  return ((_a9 = REALM_ERAS.find((e) => e.code === era)) != null ? _a9 : REALM_ERAS.find((e) => e.code === "MO")).key;
+  var _a10;
+  return ((_a10 = REALM_ERAS.find((e) => e.code === era)) != null ? _a10 : REALM_ERAS.find((e) => e.code === "MO")).key;
 }
 function groupGenreFor(era) {
   const setting = routeSetting(era, false);
@@ -165504,8 +165550,8 @@ function defaultBlocked(name) {
 }
 var settlementPools = /* @__PURE__ */ new WeakMap();
 function settlementTownPool(culture, size, region, catalogue = BUILT_IN_BIOMES) {
-  var _a9;
-  const source = ((_a9 = findRouteCulture(culture)) == null ? void 0 : _a9.sensitive) ? void 0 : townSource(culture);
+  var _a10;
+  const source = ((_a10 = findRouteCulture(culture)) == null ? void 0 : _a10.sensitive) ? void 0 : townSource(culture);
   if (!source) return [];
   const code = source === "britain" && PLACE_SHAPE_REGIONS.some((r) => r.code === region) ? region : void 0;
   const key2 = `${source}|${size}|${code != null ? code : ""}`;
@@ -165535,8 +165581,8 @@ function twoWords(vocab, pool3, o, rng, extra = []) {
   return out;
 }
 function buildContext(o, rng) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h;
-  const vocab = (_a9 = o.vocab) != null ? _a9 : BUILT_IN_VOCAB;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h;
+  const vocab = (_a10 = o.vocab) != null ? _a10 : BUILT_IN_VOCAB;
   const setting = routeSetting(o.era, o.fantastic);
   const blocked2 = (_b4 = o.blocked) != null ? _b4 : defaultBlocked;
   const taken = [];
@@ -165544,7 +165590,7 @@ function buildContext(o, rng) {
   const pool3 = isFuture7(o.era) ? [] : settlementTownPool(o.culture, (_c4 = o.size) != null ? _c4 : "town", o.region, o.catalogue);
   const holyWords = holyNamesIn(o.culture);
   const place4 = () => {
-    var _a10;
+    var _a11;
     for (let i = 0; i < 200; i++) {
       const t2 = isFuture7(o.era) ? groupTown("SF", void 0, rng, o.catalogue) : pool3.length > 0 ? ((n) => holyWords && holyWords.test(n) ? void 0 : n)(pool3[Math.floor(rng() * pool3.length)]) : routePlace(o.culture, setting, rng, o.catalogue);
       if (t2 && !t2.includes("[") && !blocked2(t2) && (o.culture === "american" || !breaksSaintsOrStones(t2, o.culture, o.era)) && !taken.some((x) => x.toLowerCase() === t2.toLowerCase())) {
@@ -165556,7 +165602,7 @@ function buildContext(o, rng) {
         return out;
       }
     }
-    const t = `${(_a10 = taken[0]) != null ? _a10 : "Newtown"} ${taken.length + 1}`;
+    const t = `${(_a11 = taken[0]) != null ? _a11 : "Newtown"} ${taken.length + 1}`;
     taken.push(t);
     return t;
   };
@@ -165620,10 +165666,10 @@ var positionText = (key2, era) => {
   return isFuture8(era) ? p.sf : p.text;
 };
 function sectionCount(key2, size, detail, position = "inland") {
-  var _a9;
+  var _a10;
   const base = KIT_DATA.sizes[key2][size];
   if (base === 0) return 0;
-  const extra = key2 === "roads" ? (_a9 = KIT_POSITIONS.find((p) => p.key === position).roadsExtra) != null ? _a9 : 0 : 0;
+  const extra = key2 === "roads" ? (_a10 = KIT_POSITIONS.find((p) => p.key === position).roadsExtra) != null ? _a10 : 0 : 0;
   return Math.ceil(base * KIT_DATA.detail[detail]) + extra;
 }
 function sectionsFor(contents, position, era) {
@@ -165633,10 +165679,10 @@ function sectionsFor(contents, position, era) {
   return all.filter((k) => k !== "neighbours").filter((k) => !(contents === "places" && (k === "groups" || k === "ships" || k === "history")) && !(k === "ships" && !water));
 }
 function positionInfo(position, era, size) {
-  var _a9;
+  var _a10;
   const p = KIT_POSITIONS.find((x) => x.key === position);
   if (isFuture8(era) && p.sfStation) return { ...p.sfStation, roadsExtra: 0 };
-  return { setting: size === "village" && p.villageSetting ? p.villageSetting : p.setting, ships: p.ships, effects: p.effects, roadsExtra: (_a9 = p.roadsExtra) != null ? _a9 : 0 };
+  return { setting: size === "village" && p.villageSetting ? p.villageSetting : p.setting, ships: p.ships, effects: p.effects, roadsExtra: (_a10 = p.roadsExtra) != null ? _a10 : 0 };
 }
 function shipsModule(position, era) {
   if (position === "inland") return void 0;
@@ -165651,8 +165697,8 @@ var LANDMARK_KINDS = ["defence", "crossing", "water"];
 var THROUGH_KINDS = ["road", "drove", "trade"];
 var subSeed = (seed, step, rerolls = 0) => step * KIT_DATA.seedStep + seed + rerolls * KIT_DATA.rerollStep >>> 0;
 function resolveKitOptions(o) {
-  var _a9, _b4, _c4, _d3;
-  const culture = (_b4 = (_a9 = findRouteCulture(o.culture)) == null ? void 0 : _a9.key) != null ? _b4 : "norman-british";
+  var _a10, _b4, _c4, _d3;
+  const culture = (_b4 = (_a10 = findRouteCulture(o.culture)) == null ? void 0 : _a10.key) != null ? _b4 : "norman-british";
   const era = ROUTE_ERAS.some((e) => e.code === o.era) ? o.era : "MD";
   return {
     culture,
@@ -165676,7 +165722,7 @@ function kitSummary(o, realm2) {
   return `${/^[aeiou]/i.test(size) ? "an" : "a"} ${size}${where2 ? ` ${where2}` : ""}${the ? `, in ${the}` : ""}`;
 }
 function generateKit(options) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m;
   const fillMode = fillModeOf(options.people);
   if (fillMode) {
     const kit = generateKit({ ...options, people: "placeholders" });
@@ -165693,13 +165739,13 @@ function generateKit(options) {
     };
   }
   const o = resolveKitOptions(options);
-  const rerolls = { ...(_a9 = options.rerolls) != null ? _a9 : {} };
+  const rerolls = { ...(_a10 = options.rerolls) != null ? _a10 : {} };
   const notices = [];
   const g = (_b4 = options.safeguards) != null ? _b4 : {};
   const pos = positionInfo(o.position, o.era, o.size);
   const seedFor = (key2) => {
-    var _a10;
-    return subSeed(o.seed, STEPS[key2], key2 === "ruler" ? 0 : (_a10 = rerolls[key2]) != null ? _a10 : 0);
+    var _a11;
+    return subSeed(o.seed, STEPS[key2], key2 === "ruler" ? 0 : (_a11 = rerolls[key2]) != null ? _a11 : 0);
   };
   const context2 = {
     ...buildContext(
@@ -165810,8 +165856,8 @@ function generateKit(options) {
   }
   const monumentEntries = (_j = (_i = sections.get("monuments")) == null ? void 0 : _i.entries) != null ? _j : [];
   context2.monuments = monumentEntries.map((e) => {
-    var _a10;
-    return { text: e.text, ...(_a10 = monumentInfo.get(e.text)) != null ? _a10 : { site: e.text.replace(/^the /, ""), districtWorthy: false } };
+    var _a11;
+    return { text: e.text, ...(_a11 = monumentInfo.get(e.text)) != null ? _a11 : { site: e.text.replace(/^the /, ""), districtWorthy: false } };
   });
   context2.landmarks = [...landmarksOf((_l = (_k = sections.get("buildings")) == null ? void 0 : _k.entries) != null ? _l : []), ...monumentLandmarksOf(monumentEntries)];
   const street = (kind) => (seed, count) => generateStreetNames({ ...common, kind, size: o.size, series: true, count, seed, safeguards: g.street, routeSafeguards: g.route, landmarkSafeguards: g.building });
@@ -165953,9 +165999,9 @@ function rerollTargets(key2) {
   return [key2];
 }
 function rerollKit(kit, key2, options = {}) {
-  var _a9;
+  var _a10;
   const rerolls = { ...kit.rerolls };
-  for (const k of rerollTargets(key2)) rerolls[k] = ((_a9 = rerolls[k]) != null ? _a9 : 0) + 1;
+  for (const k of rerollTargets(key2)) rerolls[k] = ((_a10 = rerolls[k]) != null ? _a10 : 0) + 1;
   const redo = rerollTargets(key2);
   const keep = { sections: kit.sections.filter((s) => s.key !== "neighbours" && !redo.includes(s.key)), ruler: kit.ruler, throughRoute: kit.context.throughRoute, landmarks: kit.context.landmarks, monuments: kit.context.monuments };
   const next = generateKit({ ...kit.options, ...options, rerolls, keep });
@@ -165996,11 +166042,11 @@ function fields(content) {
   return { values, body: content.slice(fm[0].length) };
 }
 function isModulePresetContent(content) {
-  var _a9;
-  return ((_a9 = fields(content)) == null ? void 0 : _a9.values.type) === "module-preset";
+  var _a10;
+  return ((_a10 = fields(content)) == null ? void 0 : _a10.values.type) === "module-preset";
 }
 function parseModulePreset(content, fileName) {
-  var _a9, _b4;
+  var _a10, _b4;
   const parsed = fields(content);
   const problems = [];
   if (!parsed || parsed.values.type !== "module-preset") return { problems: ["This note isn't a module preset."] };
@@ -166027,7 +166073,7 @@ function parseModulePreset(content, fileName) {
   if (values.module === EXPLORATION_PRESET_MODULE) return parseColonialPlacePreset("2", values, body, fileName);
   if (values.module === EXPANSION_PRESET_MODULE) return parseColonialPlacePreset("2a", values, body, fileName);
   if (values.module !== TRIBAL_PRESET_MODULE) {
-    problems.push(`Unknown module \u201C${(_a9 = values.module) != null ? _a9 : ""}\u201D.`);
+    problems.push(`Unknown module \u201C${(_a10 = values.module) != null ? _a10 : ""}\u201D.`);
     return { problems };
   }
   const d = TRIBAL_PRESET_DEFAULTS;
@@ -166102,9 +166148,9 @@ function modulePresetContent(preset) {
 }
 var GROUP_PRESET_MODULE = "group-names";
 function parseGroupPreset(values, body, fileName) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const problems = [];
-  const family = findFamily((_a9 = values.family) != null ? _a9 : "");
+  const family = findFamily((_a10 = values.family) != null ? _a10 : "");
   if (!family) {
     problems.push(`Unknown family \u201C${(_b4 = values.family) != null ? _b4 : ""}\u201D.`);
     return { problems };
@@ -166160,7 +166206,7 @@ function parseGroupPreset(values, body, fileName) {
   };
 }
 function groupPresetContent(preset) {
-  var _a9;
+  var _a10;
   return [
     "---",
     "type: module-preset",
@@ -166177,7 +166223,7 @@ function groupPresetContent(preset) {
     `people: ${preset.people}`,
     `tone: ${preset.tone}`,
     `series: ${preset.series}`,
-    ...preset.family === "trade" ? [`commodity: ${(_a9 = preset.commodity) != null ? _a9 : "any"}`] : [],
+    ...preset.family === "trade" ? [`commodity: ${(_a10 = preset.commodity) != null ? _a10 : "any"}`] : [],
     ...preset.scale && preset.scale !== "any" ? [`scale: ${preset.scale}`] : [],
     "---",
     "",
@@ -166187,11 +166233,11 @@ function groupPresetContent(preset) {
 }
 var BYNAME_PRESET_MODULE = "bynames";
 function parseBynamePreset(values, body, fileName) {
-  var _a9, _b4;
+  var _a10, _b4;
   const problems = [];
   const module2 = values.bynameModule;
   if (!["epithets", "titles", "familyNames"].includes(module2)) {
-    problems.push(`Unknown bynameModule \u201C${(_a9 = values.bynameModule) != null ? _a9 : ""}\u201D.`);
+    problems.push(`Unknown bynameModule \u201C${(_a10 = values.bynameModule) != null ? _a10 : ""}\u201D.`);
     return { problems };
   }
   const pick5 = (key2, fallback, ok) => {
@@ -166254,7 +166300,7 @@ function bynamePresetContent(preset) {
 }
 var REALM_PRESET_MODULE = "realms";
 function parseRealmPreset(values, body, fileName) {
-  var _a9;
+  var _a10;
   const problems = [];
   const pick5 = (key2, fallback, ok) => {
     const v = values[key2];
@@ -166278,7 +166324,7 @@ function parseRealmPreset(values, body, fileName) {
   return {
     realm: {
       packName: values.packName || fileName,
-      setting: (_a9 = values.setting) != null ? _a9 : "",
+      setting: (_a10 = values.setting) != null ? _a10 : "",
       description: body.trim(),
       culture: pick5("culture", "general", (v) => REALM_CULTURES.some((c) => c.key === v)),
       character: pick5("character", "any", (v) => v === "any" || REALM_CHARACTERS.some((c) => c.key === v)),
@@ -166327,7 +166373,7 @@ function realmPresetContent(preset) {
 }
 var ROUTE_PRESET_MODULE = "route-names";
 function parseRoutePreset(values, body, fileName) {
-  var _a9;
+  var _a10;
   const problems = [];
   const pick5 = (key2, fallback, ok) => {
     const v = values[key2];
@@ -166352,7 +166398,7 @@ function parseRoutePreset(values, body, fileName) {
   return {
     route: {
       packName: values.packName || fileName,
-      setting: (_a9 = values.setting) != null ? _a9 : "",
+      setting: (_a10 = values.setting) != null ? _a10 : "",
       description: body.trim(),
       culture: pick5("culture", "norman-british", (v) => !!findRouteCulture(v)),
       region: pick5("region", "all", (v) => v === "all" || PLACE_SHAPE_REGIONS.some((r) => r.code === v)),
@@ -166393,7 +166439,7 @@ function routePresetContent(preset) {
 }
 var STREET_PRESET_MODULE = "street-names";
 function parseStreetPreset(values, body, fileName) {
-  var _a9;
+  var _a10;
   const problems = [];
   const pick5 = (key2, fallback, ok) => {
     const v = values[key2];
@@ -166417,7 +166463,7 @@ function parseStreetPreset(values, body, fileName) {
   return {
     street: {
       packName: values.packName || fileName,
-      setting: (_a9 = values.setting) != null ? _a9 : "",
+      setting: (_a10 = values.setting) != null ? _a10 : "",
       description: body.trim(),
       culture: pick5("culture", "norman-british", (v) => !!findRouteCulture(v)),
       region: pick5("region", "all", (v) => v === "all" || PLACE_SHAPE_REGIONS.some((r) => r.code === v)),
@@ -166762,7 +166808,7 @@ function eventPresetContent(preset) {
 var MONEY_PRESET_MODULE = "money-names";
 var MONEY_SERIES = ["separate", "coinage", "values"];
 function parseMoneyPreset(values, body, fileName) {
-  var _a9;
+  var _a10;
   const problems = [];
   const pick5 = (key2, fallback, ok) => {
     const v = values[key2];
@@ -166792,7 +166838,7 @@ function parseMoneyPreset(values, body, fileName) {
   };
   const state = normaliseMoney({ ...draft, kind: draft.moneyKind === "any" ? void 0 : draft.moneyKind });
   if (draft.moneyKind !== "any" && state.kind === void 0) problems.push(`Kind \u201C${draft.moneyKind}\u201D isn't offered here.`);
-  kind = (_a9 = state.kind) != null ? _a9 : "any";
+  kind = (_a10 = state.kind) != null ? _a10 : "any";
   return { money: { ...draft, moneyKind: kind, words: state.words, series: state.series }, problems };
 }
 function moneyPresetContent(preset) {
@@ -166880,11 +166926,11 @@ function deityPresetContent(preset) {
 }
 var VESSEL_PRESET_MODULE = "vessels";
 function parseVesselPreset(values, body, fileName) {
-  var _a9, _b4;
+  var _a10, _b4;
   const problems = [];
   const module2 = values.vesselModule;
   if (module2 !== "ships" && module2 !== "spacecraft" && module2 !== "aircraft" && module2 !== "landVehicles") {
-    problems.push(`Unknown vesselModule \u201C${(_a9 = values.vesselModule) != null ? _a9 : ""}\u201D.`);
+    problems.push(`Unknown vesselModule \u201C${(_a10 = values.vesselModule) != null ? _a10 : ""}\u201D.`);
     return { problems };
   }
   const pick5 = (key2, fallback, ok) => {
@@ -166976,11 +167022,11 @@ function classValue(values, problems) {
   return void 0;
 }
 function parseWatersPreset(values, body, fileName) {
-  var _a9, _b4;
+  var _a10, _b4;
   const problems = [];
   const module2 = values.watersModule;
   if (module2 !== "seasLakes" && module2 !== "coastsIslands" && module2 !== "seaCharts" && module2 !== "hyperspaceCharts") {
-    problems.push(`Unknown watersModule \u201C${(_a9 = values.watersModule) != null ? _a9 : ""}\u201D.`);
+    problems.push(`Unknown watersModule \u201C${(_a10 = values.watersModule) != null ? _a10 : ""}\u201D.`);
     return { problems };
   }
   const hyper = module2 === "hyperspaceCharts";
@@ -167068,7 +167114,7 @@ var WILDS_PRESET_MODULES = {
 };
 var wildsPresetKey = (module2) => Object.entries(WILDS_PRESET_MODULES).find(([, m]) => m === module2)[0];
 function parseWildsPreset(values, body, fileName) {
-  var _a9;
+  var _a10;
   const problems = [];
   const module2 = WILDS_PRESET_MODULES[values.module];
   const pick5 = (key2, fallback, ok) => {
@@ -167097,7 +167143,7 @@ function parseWildsPreset(values, body, fileName) {
   return {
     wilds: {
       packName: values.packName || fileName,
-      setting: (_a9 = values.setting) != null ? _a9 : "",
+      setting: (_a10 = values.setting) != null ? _a10 : "",
       description: body.trim(),
       wildsModule: module2,
       culture: pick5("culture", wildsDefaultCulture(module2), (v) => !!findWildsCulture(v)),
@@ -167177,12 +167223,12 @@ function parseTimePreset(values, body, fileName) {
   const culture = pick5("culture", "norman-british", (v) => !!findTimeCulture(v));
   const fallbackKind = timeModule === "calendar" ? "month" : "constellation";
   const kind = pick5("kind", fallbackKind, (v) => {
-    var _a9;
-    return ((_a9 = findTimeKind(v)) == null ? void 0 : _a9.module) === timeModule;
+    var _a10;
+    return ((_a10 = findTimeKind(v)) == null ? void 0 : _a10.module) === timeModule;
   });
   const fantasticRaw = values.fantastic;
   if (fantasticRaw && fantasticRaw !== "true" && fantasticRaw !== "false") problems.push(`Unknown fantastic \u201C${fantasticRaw}\u201D.`);
-  const sensitive = TIME_SKY.sensitive.includes(culture);
+  const sensitive = isSensitive(culture);
   let tone = pick5("tone", "any", (v) => v === "any" || GROUP_TONES.includes(v));
   if (sensitive && (tone === "light" || tone === "grim")) tone = "any";
   const seriesRaw = pick5("series", "off", (v) => v === "on" || v === "off");
@@ -167232,7 +167278,7 @@ function timePresetContent(preset) {
 var THING_PRESET_MODULES = ["arms-names", "treasure-names", "book-names"];
 var THING_MODULE_OF = { "arms-names": "arms", "treasure-names": "treasure", "book-names": "book" };
 function parseThingPreset(values, body, fileName) {
-  var _a9;
+  var _a10;
   const problems = [];
   const thingModule = THING_MODULE_OF[values.module];
   const pick5 = (key2, fallback, ok) => {
@@ -167248,15 +167294,15 @@ function parseThingPreset(values, body, fileName) {
   if (fantasticRaw && fantasticRaw !== "true" && fantasticRaw !== "false") problems.push(`Unknown fantastic \u201C${fantasticRaw}\u201D.`);
   const fantastic = fantasticRaw === "true";
   let kind = pick5("kind", "any", (v) => {
-    var _a10;
-    return v === "any" || ((_a10 = findThingKind(v)) == null ? void 0 : _a10.module) === thingModule;
+    var _a11;
+    return v === "any" || ((_a11 = findThingKind(v)) == null ? void 0 : _a11.module) === thingModule;
   });
   if (kind !== "any" && !thingKindsOffered(thingModule, culture, era, fantastic).some((k) => k.key === kind)) {
     problems.push(`Kind \u201C${kind}\u201D isn't offered here.`);
     kind = "any";
   }
   const describeRaw = pick5("describe", "off", (v) => v === "on" || v === "off");
-  const owner = ((_a9 = values.owner) != null ? _a9 : "").replace(/^\[\[(.+)\]\]$/, "$1") || "anyone";
+  const owner = ((_a10 = values.owner) != null ? _a10 : "").replace(/^\[\[(.+)\]\]$/, "$1") || "anyone";
   return {
     thing: {
       packName: values.packName || fileName,
@@ -167300,7 +167346,7 @@ function thingPresetContent(preset) {
 }
 var PEOPLE_PRESET_MODULE = "peoples-tongues";
 function parsePeoplePreset(values, body, fileName) {
-  var _a9, _b4;
+  var _a10, _b4;
   const problems = [];
   const pick5 = (key2, fallback, ok) => {
     const v = values[key2];
@@ -167310,7 +167356,7 @@ function parsePeoplePreset(values, body, fileName) {
     return fallback;
   };
   const culture = pick5("culture", "norman-british", (v) => PEOPLE_CULTURES2.some((c) => c.key === v));
-  const rawSource = ((_a9 = values.source) != null ? _a9 : "").trim();
+  const rawSource = ((_a10 = values.source) != null ? _a10 : "").trim();
   const link = rawSource.match(/^\[\[(.+)\]\]$/);
   let peopleSource = "typed";
   let pack;
@@ -167344,9 +167390,9 @@ function parsePeoplePreset(values, body, fileName) {
   };
 }
 function peoplePresetContent(preset) {
-  var _a9;
+  var _a10;
   const quote2 = (v) => /^[\s"'[-]|[:#]|\s$/.test(v) ? `"${v.replace(/"/g, "'")}"` : v;
-  const source = preset.peopleSource === "pack" ? `"[[${(_a9 = preset.pack) != null ? _a9 : ""}]]"` : preset.peopleSource;
+  const source = preset.peopleSource === "pack" ? `"[[${(_a10 = preset.pack) != null ? _a10 : ""}]]"` : preset.peopleSource;
   return [
     "---",
     "type: module-preset",
@@ -167372,8 +167418,8 @@ var EXPANSION_PRESET_MODULE = "expansion-place-names";
 var quotePlace = (v) => /^\[\[|[:#]/.test(v) ? `"${v}"` : v;
 var slotPartOfColonial = (part) => part === "2" ? "new-land" : "established";
 function readPlaceBase(values, body, fileName, part, problems) {
-  var _a9;
-  const biomeRaw = (_a9 = values.biome) != null ? _a9 : "";
+  var _a10;
+  const biomeRaw = (_a10 = values.biome) != null ? _a10 : "";
   let biome = "";
   if (biomeRaw) {
     if (findBiome(biomeRaw) || /^\[\[.+\]\]$/.test(biomeRaw)) biome = biomeRaw;
@@ -167633,8 +167679,8 @@ function chooseMonument(state, field, id) {
   return next;
 }
 function monumentHistoryLabel(state) {
-  var _a9, _b4;
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4;
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const kind = MONUMENT_KINDS.find((k) => k.key === state.kind);
   return [
     MONUMENT_NAMES_HISTORY_NAME,
@@ -167657,8 +167703,8 @@ var BANNED14 = [...TIME_SKY.safeguards.banned, ...TIME_SKY.safeguards.bannedFrom
 var bare6 = (text) => routeNorm(text).replace(/^the /, "");
 var breaksTimeWords = (text) => hasBannedWord(text) || BANNED14.some((re) => re.test(text)) || breaksDeityWords(text);
 function timeBlockSet(guards = defaultTimeSafeguards(), kind) {
-  var _a9;
-  return new Set([...guards.block, ...guards.flagListBlocks ? guards.flag : [], ...kind ? (_a9 = TIME_SKY.safeguards.kindBlock[kind]) != null ? _a9 : [] : []].map(bare6));
+  var _a10;
+  return new Set([...guards.block, ...guards.flagListBlocks ? guards.flag : [], ...kind ? (_a10 = TIME_SKY.safeguards.kindBlock[kind]) != null ? _a10 : [] : []].map(bare6));
 }
 var timeWordBlocked = (word, guards) => timeBlockSet(guards).has(bare6(word)) || breaksTimeWords(word);
 var pickOne14 = (items, rng) => items[Math.floor(rng() * items.length)];
@@ -167668,7 +167714,7 @@ var NO_LIGHT_GRIM = ["light", "grim"];
 var blockedTone = (ctx, tones) => ctx.sensitive && (tones != null ? tones : []).some((t) => NO_LIGHT_GRIM.includes(t));
 var POOL_CACHE3 = /* @__PURE__ */ new WeakMap();
 function poolWords2(ctx, pool3, season) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const seasons = ctx.cycle ? ctx.cycle.map(([s]) => s) : [];
   const key2 = `${pool3}|${ctx.culture}|${ctx.era}|${ctx.fantastic}|${season != null ? season : "*"}|${seasons.join()}|${ctx.tone}|${ctx.sensitive}`;
   let cache = POOL_CACHE3.get(ctx.vocab);
@@ -167682,7 +167728,7 @@ function poolWords2(ctx, pool3, season) {
   const source = ctx.vocab.pools[pool3];
   const out = [];
   if (source) {
-    const all = [...source.entries.map((e) => [e, 1]), ...((_b4 = (_a9 = source.cultureExtra) == null ? void 0 : _a9[ctx.culture]) != null ? _b4 : []).map((e) => [e, 3])];
+    const all = [...source.entries.map((e) => [e, 1]), ...((_b4 = (_a10 = source.cultureExtra) == null ? void 0 : _a10[ctx.culture]) != null ? _b4 : []).map((e) => [e, 3])];
     for (const [e, mult] of all) {
       if (!entryAllowed(e, where2) || blockedTone(ctx, e.t)) continue;
       if (e.s) {
@@ -167697,21 +167743,21 @@ function poolWords2(ctx, pool3, season) {
   return out;
 }
 function drawWord(ctx, cls, pool3, opts = {}) {
-  var _a9;
+  var _a10;
   const items = poolWords2(ctx, pool3, opts.season === void 0 ? ctx.season : opts.season).filter(([e2]) => (!opts.keep || opts.keep(e2)) && !(ctx.distinct && ctx.used.has(`${cls}:${e2.w}`)));
   const e = pickWeighted7(items, ctx.rng);
   if (!e) return void 0;
-  for (const t of (_a9 = e.t) != null ? _a9 : []) ctx.drawn.add(t);
+  for (const t of (_a10 = e.t) != null ? _a10 : []) ctx.drawn.add(t);
   ctx.log.push({ pool: pool3, word: e.w });
   if (ctx.distinct) ctx.used.add(`${cls}:${e.w}`);
   return e;
 }
 function drawFrom(ctx, cls, pool3, items, tones) {
-  var _a9;
+  var _a10;
   const ok = items.filter(([w2, n]) => n > 0 && !(ctx.distinct && ctx.used.has(`${cls}:${w2}`)) && !blockedTone(ctx, tones == null ? void 0 : tones(w2)));
   const w = pickWeighted7(ok, ctx.rng);
   if (w === void 0) return void 0;
-  for (const t of (_a9 = tones == null ? void 0 : tones(w)) != null ? _a9 : []) ctx.drawn.add(t);
+  for (const t of (_a10 = tones == null ? void 0 : tones(w)) != null ? _a10 : []) ctx.drawn.add(t);
   ctx.log.push({ pool: pool3, word: w });
   if (ctx.distinct) ctx.used.add(`${cls}:${w}`);
   return w;
@@ -167723,8 +167769,8 @@ function gnWord8(ctx, list, setting = ctx.setting) {
 }
 var BIOME_LISTS = { wildAnimal: "wildAnimals", bird: "birds", creature: "creatures", tree: "trees", plant: "plants", crop: "crops", livestock: "livestock" };
 function landBiome(ctx) {
-  var _a9;
-  return (_a9 = ctx.biome) != null ? _a9 : BRITAIN;
+  var _a10;
+  return (_a10 = ctx.biome) != null ? _a10 : BRITAIN;
 }
 function biomeItems(ctx, token17) {
   const biome = landBiome(ctx);
@@ -167764,17 +167810,17 @@ function godTitle(ctx) {
   return void 0;
 }
 function town4(ctx) {
-  var _a9;
+  var _a10;
   if (ctx.mode === "placeholders") return "[place]";
-  return groupTown(ctx.setting, ctx.setting === "SF" ? void 0 : ((_a9 = findTimeCulture(ctx.culture)) == null ? void 0 : _a9.sensitive) ? void 0 : townSource(ctx.culture), ctx.rng, ctx.catalogue).replace(/^The /, "");
+  return groupTown(ctx.setting, ctx.setting === "SF" ? void 0 : ((_a10 = findTimeCulture(ctx.culture)) == null ? void 0 : _a10.sensitive) ? void 0 : townSource(ctx.culture), ctx.rng, ctx.catalogue).replace(/^The /, "");
 }
 var ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh", "Twelfth", "Thirteenth"];
 var ordinalWord = (n) => {
-  var _a9;
-  return (_a9 = ORDINALS[n - 1]) != null ? _a9 : ordinalText(n);
+  var _a10;
+  return (_a10 = ORDINALS[n - 1]) != null ? _a10 : ordinalText(n);
 };
 function token16(ctx, name, mod) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v;
   const placeholders = ctx.mode === "placeholders";
   const pl = (w) => mod === "pl" ? pluralName(w) : w;
   switch (name) {
@@ -167783,7 +167829,7 @@ function token16(ctx, name, mod) {
       return e == null ? void 0 : e.w;
     }
     case "workWord":
-      return (_a9 = drawWord(ctx, "season", "workWord")) == null ? void 0 : _a9.w;
+      return (_a10 = drawWord(ctx, "season", "workWord")) == null ? void 0 : _a10.w;
     case "season": {
       const s = (_b4 = ctx.season) != null ? _b4 : ctx.cycle ? pickOne14(ctx.cycle, ctx.rng)[0] : void 0;
       return s ? seasonNoun(s) : void 0;
@@ -167891,8 +167937,8 @@ function token16(ctx, name, mod) {
     }
     case "daySign": {
       const w = drawFrom(ctx, "daySign", "daySign", plainList(TIME_SKY.lists.daySign), (x) => {
-        var _a10;
-        return (_a10 = TIME_SKY.lists.daySignTone[x]) != null ? _a10 : [];
+        var _a11;
+        return (_a11 = TIME_SKY.lists.daySignTone[x]) != null ? _a11 : [];
       });
       return w;
     }
@@ -167936,11 +167982,11 @@ function renderPattern14(ctx, pattern) {
 }
 var timeCapitals = (text) => routeCapitals(text).replace(/^The /, "the ");
 var PLANS2 = {};
-var _a8, _b3, _c3, _d2, _e2;
+var _a9, _b3, _c3, _d2, _e2;
 for (const shape of TIME_SKY.shapes) {
   const patterns = Array.isArray(shape.p) ? shape.p : [shape.p];
   for (const raw of patterns) {
-    const [p, tones] = typeof raw === "string" ? [raw, (_a8 = shape.t) != null ? _a8 : []] : [raw[0], (_c3 = (_b3 = raw[1]) != null ? _b3 : shape.t) != null ? _c3 : []];
+    const [p, tones] = typeof raw === "string" ? [raw, (_a9 = shape.t) != null ? _a9 : []] : [raw[0], (_c3 = (_b3 = raw[1]) != null ? _b3 : shape.t) != null ? _c3 : []];
     ((_e2 = PLANS2[_d2 = shape.k]) != null ? _e2 : PLANS2[_d2] = []).push({ shape, p, tones, w: shape.w / patterns.length });
   }
 }
@@ -167996,14 +168042,14 @@ function viable2(ctx, p) {
   return true;
 }
 function planWeight2(ctx, plan) {
-  var _a9, _b4;
+  var _a10, _b4;
   const s = plan.shape;
   if (s.e && !inEras2(s.e, ctx.era)) return 0;
   if (s.h !== void 0 && s.h !== ctx.fantastic) return 0;
   if (s.sp && !ctx.land.space) return 0;
   if (s.sys && (!ctx.system || !s.sys.includes(ctx.system))) return 0;
   if (s.ns && ctx.sensitive) return 0;
-  if (namesSaint(plan.p) ? !saintsAllowed((_a9 = ctx.requested) != null ? _a9 : ctx.culture, ctx.era) : s.ch && !isChristianCulture(ctx.culture, ctx.era)) return 0;
+  if (namesSaint(plan.p) ? !saintsAllowed((_a10 = ctx.requested) != null ? _a10 : ctx.culture, ctx.era) : s.ch && !isChristianCulture(ctx.culture, ctx.era)) return 0;
   if (blockedTone(ctx, plan.tones)) return 0;
   let mult = 1;
   if (s.c) {
@@ -168016,16 +168062,16 @@ function planWeight2(ctx, plan) {
   return plan.w * mult * toneFactor(plan.tones, ctx.tone);
 }
 function plansFor2(ctx, kind, filter) {
-  var _a9;
-  return ((_a9 = PLANS2[kind]) != null ? _a9 : []).filter((p) => !p.shape.cn && !p.p.startsWith("@") && (!filter || filter(p))).map((p) => [p, planWeight2(ctx, p)]).filter(([, w]) => w > 0);
+  var _a10;
+  return ((_a10 = PLANS2[kind]) != null ? _a10 : []).filter((p) => !p.shape.cn && !p.p.startsWith("@") && (!filter || filter(p))).map((p) => [p, planWeight2(ctx, p)]).filter(([, w]) => w > 0);
 }
 var RULES3 = { block: timeBlockSet() };
 function acceptable6(ctx, text, kind, culture = false) {
-  var _a9, _b4;
+  var _a10, _b4;
   const counted3 = countedWords2(text);
   if (counted3.length === 0 || counted3.length > TIME_SKY.cap) return false;
   if (repeatsContent(counted3)) return false;
-  if (RULES3.block.has(bare6(text)) || ((_a9 = TIME_SKY.safeguards.kindBlock[kind]) == null ? void 0 : _a9.some((b) => bare6(b) === bare6(text)))) return false;
+  if (RULES3.block.has(bare6(text)) || ((_a10 = TIME_SKY.safeguards.kindBlock[kind]) == null ? void 0 : _a10.some((b) => bare6(b) === bare6(text)))) return false;
   if (breaksTimeWords(text) || breaksSaintsOrStones(text, (_b4 = ctx.requested) != null ? _b4 : ctx.culture, ctx.era)) return false;
   if (!culture && hasRealDivineName(text)) return false;
   if (isFutureEra(ctx.era) && hasSpaceBlock(text)) return false;
@@ -168062,10 +168108,10 @@ function monthOfSeason(ctx, position, season) {
 }
 var positionWord = (pos) => cap2(TIME_SKY.lists.position[pos === "first" ? 0 : pos === "middle" ? 1 : 2].toLowerCase());
 function seasonalForms(ctx, systems) {
-  var _a9, _b4;
+  var _a10, _b4;
   const allowed = TIME_SKY.seasonalMonths[ctx.culture];
   if (!allowed || !allowed.some((s) => systems.includes(s)) || !ctx.cycle) return [];
-  const months = (_b4 = (_a9 = TIME_SKY.years[systems[0]]) == null ? void 0 : _a9.months) != null ? _b4 : 12;
+  const months = (_b4 = (_a10 = TIME_SKY.years[systems[0]]) == null ? void 0 : _a10.months) != null ? _b4 : 12;
   const ring = layoutRing(months, ctx.cycle);
   return [...new Set(ring.map((slot) => monthOfSeason(ctx, positionWord(slot.pos), seasonPhrase(slot.season))))];
 }
@@ -168107,12 +168153,12 @@ function kindSystems(ctx, kind) {
 }
 var SKY_CULTURE_NAMES = /* @__PURE__ */ new Set(["constellation", "sign", "light"]);
 function separateName(ctx, kind, only) {
-  var _a9, _b4;
+  var _a10, _b4;
   const systems = kindSystems(ctx, kind);
   const sys = kind === "day" || kind === "month" ? drawSystem(ctx, kind === "day" ? weekSystems(ctx.culture, ctx.era) : monthSystems(ctx.culture, ctx.era, ctx.land)) : void 0;
   const c = { ...ctx, kind, system: sys, season: null, position: void 0, ownPos: void 0, distinct: false, fixed: {} };
   if (SKY_CULTURE_NAMES.has(kind)) {
-    const cnPlan = ((_a9 = PLANS2[kind]) != null ? _a9 : []).find((p) => p.shape.cn);
+    const cnPlan = ((_a10 = PLANS2[kind]) != null ? _a10 : []).find((p) => p.shape.cn);
     const others = plansFor2(c, kind, only ? (p) => p.p === only : void 0).reduce((n, [, w]) => n + w, 0);
     const cnW = !only && cnPlan ? kind === "sign" ? 30 : cnPlan.w : 0;
     if (cnW > 0 && skyNamesFor(c, kind).length > 0 && c.rng() * (cnW + others) < cnW) {
@@ -168182,16 +168228,16 @@ function monthCandidates(S, system, line, kind = "month") {
   const rows = rowsFor(ctx, "month", [system]);
   const months = TIME_SKY.years[system].months;
   const out = rows.filter((r) => {
-    var _a9;
+    var _a10;
     if (line.type === "leap") return r.p === "leap";
     if (line.type === "extra") return r.p === "extra";
     if (r.p === "leap" || r.p === "extra") return false;
     if (typeof r.p === "number") return ownPosition(r, ctx.culture, ctx.era, months) === line.own;
-    return !!r.s && r.s === ((_a9 = line.slot) == null ? void 0 : _a9.season);
+    return !!r.s && r.s === ((_a10 = line.slot) == null ? void 0 : _a10.season);
   });
   const names = out.filter((r) => !r.n.includes("{ordinal}") || !!line.after).map((r) => {
-    var _a9;
-    return { text: r.n.replace("{ordinal}", ordinalWord((_a9 = line.after) != null ? _a9 : 1)), row: r };
+    var _a10;
+    return { text: r.n.replace("{ordinal}", ordinalWord((_a10 = line.after) != null ? _a10 : 1)), row: r };
   });
   if (line.type === "month" && kind === "month") {
     for (const text of seasonalForms(ctx, [system])) {
@@ -168201,14 +168247,14 @@ function monthCandidates(S, system, line, kind = "month") {
   }
   const seenText = /* @__PURE__ */ new Set();
   return names.filter((n) => !seenText.has(n.text) && acceptable6(ctx, n.text, "month", true)).map((n) => {
-    var _a9;
+    var _a10;
     seenText.add(n.text);
-    return { text: n.text, kind: "month", shape: "culture names", tones: [], words: [], real: true, ...typeof ((_a9 = n.row) == null ? void 0 : _a9.p) === "number" ? { position: line.own } : {} };
+    return { text: n.text, kind: "month", shape: "culture names", tones: [], words: [], real: true, ...typeof ((_a10 = n.row) == null ? void 0 : _a10.p) === "number" ? { position: line.own } : {} };
   });
 }
 var NUMBER_START = /^(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|one|two|three|four|five|six|seven|eight|nine|ten|\d)/i;
 function monthTheme(S, lines2) {
-  var _a9;
+  var _a10;
   const ctx = S.ctx;
   const mult = TIME_SKY.themes.monthMult;
   const options = TIME_SKY.themes.month.filter(([t]) => {
@@ -168221,10 +168267,10 @@ function monthTheme(S, lines2) {
     if (t === "seasons" || t === "work" || t === "positions") return !ctx.land.space && !!ctx.cycle;
     return true;
   }).map(([t, w]) => {
-    var _a10, _b4;
-    return [t, w * ((_b4 = (_a10 = mult[t]) == null ? void 0 : _a10[ctx.culture]) != null ? _b4 : 1)];
+    var _a11, _b4;
+    return [t, w * ((_b4 = (_a11 = mult[t]) == null ? void 0 : _a11[ctx.culture]) != null ? _b4 : 1)];
   });
-  return (_a9 = pickWeighted7(options, ctx.rng)) != null ? _a9 : "ordinal";
+  return (_a10 = pickWeighted7(options, ctx.rng)) != null ? _a10 : "ordinal";
 }
 var THEME_PATTERNS = {
   seasons: ["{seasonWord} Month", "Month of {seasonWord}", "{seasonWord}"],
@@ -168236,10 +168282,10 @@ var THEME_PATTERNS = {
   festivals: ["Month of the {festival}"]
 };
 function themedLine(S, kind, line, patterns, extraFilter) {
-  var _a9;
+  var _a10;
   for (let attempt2 = 0; attempt2 < 60; attempt2++) {
     const relaxed = attempt2 >= 20;
-    const ctx = { ...S.ctx, kind, season: line.season, position: line.position, ownPos: line.ownPos, previous: line.previous, system: (_a9 = line.system) != null ? _a9 : S.ctx.system, distinct: !relaxed, drawn: /* @__PURE__ */ new Set(), log: [], fixed: {} };
+    const ctx = { ...S.ctx, kind, season: line.season, position: line.position, ownPos: line.ownPos, previous: line.previous, system: (_a10 = line.system) != null ? _a10 : S.ctx.system, distinct: !relaxed, drawn: /* @__PURE__ */ new Set(), log: [], fixed: {} };
     const filter = (p) => !p.shape.pairs && (relaxed || !patterns || patterns.includes(p.p)) && (!extraFilter || extraFilter(p));
     const n = buildName(ctx, kind, filter);
     if (!n) continue;
@@ -168251,7 +168297,7 @@ function themedLine(S, kind, line, patterns, extraFilter) {
   return void 0;
 }
 function monthSeries(S, systemKey, forMoons) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i;
   const ctx = S.ctx;
   const sys = TIME_SKY.years[systemKey];
   const months = forMoons ? 12 : sys.months;
@@ -168268,7 +168314,7 @@ function monthSeries(S, systemKey, forMoons) {
   if (forMoons) {
     const lunar = !["julian-12", "egyptian-civil", "ethiopian-13", "persian-solar", "aztec-18", "maya-haab", "fixed-13", "icelandic-12", "darian-24"].includes(systemKey);
     if (leap && (!lunar || sys.leap || !lunar)) {
-      if ((_a9 = sys.leap) == null ? void 0 : _a9.after) after = pickOne14(sys.leap.after, ctx.rng);
+      if ((_a10 = sys.leap) == null ? void 0 : _a10.after) after = pickOne14(sys.leap.after, ctx.rng);
       else if ((_b4 = sys.leap) == null ? void 0 : _b4.uniform) after = 1 + Math.floor(ctx.rng() * months);
       else after = months;
     }
@@ -168288,8 +168334,8 @@ function monthSeries(S, systemKey, forMoons) {
   applyReal(
     S,
     lines2.map((line) => ({ candidates: () => monthCandidates(S, systemKey, line), set: (n) => {
-      var _a10;
-      return line.name = { ...n, ...((_a10 = line.slot) == null ? void 0 : _a10.season) ? { season: line.slot.season } : {} };
+      var _a11;
+      return line.name = { ...n, ...((_a11 = line.slot) == null ? void 0 : _a11.season) ? { season: line.slot.season } : {} };
     } }))
   );
   const theme = monthTheme(S, lines2);
@@ -168315,9 +168361,9 @@ function monthSeries(S, systemKey, forMoons) {
       const texts = [timeCapitals(a), timeCapitals(b)];
       if (texts.every((t) => acceptable6(ctx, t, "month") && !S.seen.has(t.toLowerCase()))) {
         texts.forEach((t, k) => {
-          var _a10, _b5;
+          var _a11, _b5;
           S.seen.add(t.toLowerCase());
-          lines2[i + k].name = { text: t, kind: "month", shape: k === 0 ? aztec ? "Little {pairFeast}" : "Before {turning}" : aztec ? "Great {pairFeast}" : "After {turning}", tones: [], words: [], season: (_b5 = (_a10 = lines2[i + k].slot) == null ? void 0 : _a10.season) != null ? _b5 : void 0 };
+          lines2[i + k].name = { text: t, kind: "month", shape: k === 0 ? aztec ? "Little {pairFeast}" : "Before {turning}" : aztec ? "Great {pairFeast}" : "After {turning}", tones: [], words: [], season: (_b5 = (_a11 = lines2[i + k].slot) == null ? void 0 : _a11.season) != null ? _b5 : void 0 };
         });
       }
     }
@@ -168334,16 +168380,16 @@ function monthSeries(S, systemKey, forMoons) {
     if (line.name || line.type === "month") continue;
     const prev = i > 0 ? (_i = lines2[i - 1].name) == null ? void 0 : _i.text : void 0;
     const real = lines2.filter((l) => {
-      var _a10;
-      return (_a10 = l.name) == null ? void 0 : _a10.real;
+      var _a11;
+      return (_a11 = l.name) == null ? void 0 : _a11.real;
     }).length;
     line.name = nameSpecial(S, line, systemKey, prev, real < Math.floor(lines2.length / 2));
   }
   S.ctx.fixed = {};
   return lines2.map((line) => {
-    var _a10, _b5;
+    var _a11, _b5;
     const n = line.name;
-    const season = (_b5 = (_a10 = line.slot) == null ? void 0 : _a10.season) != null ? _b5 : void 0;
+    const season = (_b5 = (_a11 = line.slot) == null ? void 0 : _a11.season) != null ? _b5 : void 0;
     const tag = line.type === "leap" ? "leap month" : line.type === "extra" ? line.days ? `extra days, ${line.days}` : "extra days" : season ? seasonPhrase(season) : void 0;
     return { ...n, ...season ? { season } : {}, ...line.type === "leap" ? { leap: true } : {}, ...line.type === "extra" ? { extra: true } : {}, ...tag ? { tag } : {} };
   });
@@ -168352,7 +168398,7 @@ function themePlanFilter(_kind, _theme, _ctx) {
   return void 0;
 }
 function nameSpecial(S, line, systemKey, previous, allowReal) {
-  var _a9, _b4;
+  var _a10, _b4;
   const ctx = S.ctx;
   const fixed = (text2, shape) => {
     S.seen.add(text2.toLowerCase());
@@ -168383,7 +168429,7 @@ function nameSpecial(S, line, systemKey, previous, allowReal) {
       continue;
     }
     if (!choice) break;
-    const c = { ...ctx, season: (_b4 = (_a9 = line.slot) == null ? void 0 : _a9.season) != null ? _b4 : null, previous, distinct: false, drawn: /* @__PURE__ */ new Set(), log: [], fixed: {} };
+    const c = { ...ctx, season: (_b4 = (_a10 = line.slot) == null ? void 0 : _a10.season) != null ? _b4 : null, previous, distinct: false, drawn: /* @__PURE__ */ new Set(), log: [], fixed: {} };
     const raw = renderPattern14(c, choice);
     if (!raw) continue;
     const text2 = timeCapitals(raw);
@@ -168396,9 +168442,9 @@ function nameSpecial(S, line, systemKey, previous, allowReal) {
   return fixed(S.seen.has(text.toLowerCase()) ? `${text} Again` : text, text);
 }
 function moonSeries(S, lines2, _ring) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g;
   const ctx = S.ctx;
-  const theme = (_a9 = pickWeighted7(TIME_SKY.themes.moon.map(([t, w]) => [t, ctx.cycle ? w : t === "mixed" ? w : 0]), ctx.rng)) != null ? _a9 : "mixed";
+  const theme = (_a10 = pickWeighted7(TIME_SKY.themes.moon.map(([t, w]) => [t, ctx.cycle ? w : t === "mixed" ? w : 0]), ctx.rng)) != null ? _a10 : "mixed";
   const patterns = {
     seasons: ["{seasonWord} Moon", "Moon of {seasonWord}"],
     nature: ["{wildAnimal} Moon", "{bird} Moon", "{tree} Moon", "{crop} Moon"],
@@ -168424,9 +168470,9 @@ function moonSeries(S, lines2, _ring) {
 var PLANET_SLOT = { Sun: 4, Moon: 7, Mars: 3, Mercury: 6, Jupiter: 2, Venus: 5, Saturn: 1 };
 var ELEMENT_OF = { Mars: "Fire", Mercury: "Water", Jupiter: "Wood", Venus: "Metal", Saturn: "Earth" };
 var kinPossessive = (name) => {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const text = name.replace(/^the /, "");
-  const last = (_a9 = text.split(" ").pop()) != null ? _a9 : "";
+  const last = (_a10 = text.split(" ").pop()) != null ? _a10 : "";
   return ((_c4 = (_b4 = BUILT_IN_VOCAB.pools.skyKin) == null ? void 0 : _b4.entries) != null ? _c4 : []).some((e) => e.w === last) ? groupPossessive(text, false) : text;
 };
 function dayRows(S, system, n) {
@@ -168435,7 +168481,7 @@ function dayRows(S, system, n) {
   return out;
 }
 function daySeries(S, systemKey) {
-  var _a9, _b4;
+  var _a10, _b4;
   const ctx = S.ctx;
   const sys = TIME_SKY.weeks[systemKey];
   const n = sys.days;
@@ -168477,7 +168523,7 @@ function daySeries(S, systemKey) {
     if (t === "towns" || t === "goods") return true;
     return true;
   });
-  theme = (_a9 = pickWeighted7(themeOpts, ctx.rng)) != null ? _a9 : "ordinal";
+  theme = (_a10 = pickWeighted7(themeOpts, ctx.rng)) != null ? _a10 : "ordinal";
   let skyNames;
   const planetsFor = (slotList) => {
     skyNames != null ? skyNames : skyNames = S.sky = lightSeries(neutralCtx(S), S, true).map((x) => x.text);
@@ -168577,12 +168623,12 @@ function daySeries(S, systemKey) {
   return lines2.map((l, i) => ({ ...l, slot: i + 1 }));
 }
 function festivalSlots(S, cycleKey) {
-  var _a9, _b4;
+  var _a10, _b4;
   const ctx = S.ctx;
   const cyc = TIME_SKY.festivals[cycleKey];
   let ringSize = 12;
   if (cyc.count === "months") {
-    const sys = (_a9 = drawSystem(ctx, monthSystems(ctx.culture, ctx.era, ctx.land))) != null ? _a9 : "julian-12";
+    const sys = (_a10 = drawSystem(ctx, monthSystems(ctx.culture, ctx.era, ctx.land))) != null ? _a10 : "julian-12";
     ringSize = TIME_SKY.years[sys].months;
     ctx.system = sys;
   }
@@ -168627,19 +168673,19 @@ var FESTIVAL_THEME_PATTERNS = {
   work: ["Feast of {workWord}", "{crop} Festival", "Blessing of {festBlessing}", "Running of the {livestock:pl}"]
 };
 function festivalSeries(S, cycleKey) {
-  var _a9;
+  var _a10;
   const ctx = S.ctx;
   const { slots } = festivalSlots(S, cycleKey);
   const space = ctx.land.space;
   const christian = isChristianCulture(ctx.culture, ctx.era) && inEras2("MD+", ctx.era);
   const themes = TIME_SKY.themes.festival.filter(([t]) => {
-    var _a10;
+    var _a11;
     if (t === "seasons" || t === "work") return !space && !!ctx.cycle;
-    if (t === "gods") return christian ? ctx.mode === "invented" && saintsAllowed((_a10 = ctx.requested) != null ? _a10 : ctx.culture, ctx.era) : !ctx.sensitive && ctx.mode === "invented";
+    if (t === "gods") return christian ? ctx.mode === "invented" && saintsAllowed((_a11 = ctx.requested) != null ? _a11 : ctx.culture, ctx.era) : !ctx.sensitive && ctx.mode === "invented";
     if (t === "commemorations") return inEras2("ST+", ctx.era);
     return true;
   });
-  const theme = (_a9 = pickWeighted7(themes, ctx.rng)) != null ? _a9 : "seasons";
+  const theme = (_a10 = pickWeighted7(themes, ctx.rng)) != null ? _a10 : "seasons";
   const rows = rowsFor(ctx, "festival", [cycleKey]);
   const used = /* @__PURE__ */ new Set();
   const names = slots.map(() => void 0);
@@ -168698,14 +168744,14 @@ function generateTimeSkyNames(options) {
   return mendBatch(generateTimeSkyNamesUnmended(options));
 }
 function generateTimeSkyNamesUnmended(options) {
-  var _a9;
+  var _a10;
   const batch = generateTimeSkyNamesCore(options);
   const kind = options.kind;
   const module2 = kind === "month" || kind === "festival" || kind === "moon" ? "calendarNames" : kind === "constellation" || kind === "light" ? "skyNames" : void 0;
   if (!module2 || options.signature === false || fillModeOf(options.people) || options.series || options.shape || options.neutral || options.words === "loanwords") return batch;
   const requested = options.culture && findTimeCulture(options.culture) ? options.culture : "norman-british";
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era : "MD";
-  const guards = (_a9 = options.safeguards) != null ? _a9 : defaultTimeSafeguards();
+  const guards = (_a10 = options.safeguards) != null ? _a10 : defaultTimeSafeguards();
   const block = timeBlockSet(guards, kind);
   const ok = (text) => !breaksSaintsOrStones(text, requested, era) && !block.has(bare6(text)) && !breaksTimeWords(text) && withinCap(text, TIME_SKY.cap) && (options.people !== "invented" || !text.includes("["));
   return {
@@ -168714,13 +168760,13 @@ function generateTimeSkyNamesUnmended(options) {
   };
 }
 function generateTimeSkyNamesCore(options) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m;
   const fillMode = fillModeOf(options.people);
   if (fillMode) return fillPeopleBatch(generateTimeSkyNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, series: options.series });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   const rng = mulberry32(seed);
   const notices = [];
-  const culture = (_c4 = (_b4 = findTimeCulture(engineCulture((_a9 = options.culture) != null ? _a9 : "", "time"))) == null ? void 0 : _b4.key) != null ? _c4 : "norman-british";
+  const culture = (_c4 = (_b4 = findTimeCulture(engineCulture((_a10 = options.culture) != null ? _a10 : "", "time"))) == null ? void 0 : _b4.key) != null ? _c4 : "norman-british";
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era : "MD";
   const sensitive = isSensitive(culture);
   const fantastic = !sensitive && !!options.fantastic;
@@ -168821,14 +168867,14 @@ function runSeries(S, kind, seed) {
   return { names: [], seed, notices: [...notices, "No series could be made for this culture and era."] };
 }
 function signSystemNames(system, culture) {
-  var _a9;
+  var _a10;
   const names = TIME_SKY.signNames;
   switch (system) {
     case "zodiac-12":
       return names["zodiac-12"];
     case "animals-12": {
       const t = names["animals-12"];
-      return (_a9 = t[culture]) != null ? _a9 : t["*"];
+      return (_a10 = t[culture]) != null ? _a10 : t["*"];
     }
     case "mansions-28":
       return names["mansions-28"][culture];
@@ -168840,22 +168886,22 @@ function signSystemNames(system, culture) {
 var bareSystem = (system) => system === "animals-12" || system === "day-signs-20";
 var signText = (system, name) => bareSystem(system) || /^the /i.test(name) ? name : `the ${name}`;
 function skyNamesFor(ctx, kind) {
-  var _a9, _b4;
+  var _a10, _b4;
   switch (kind) {
     case "constellation":
-      return (_a9 = TIME_SKY.constellations[ctx.culture]) != null ? _a9 : [];
+      return (_a10 = TIME_SKY.constellations[ctx.culture]) != null ? _a10 : [];
     case "sign":
       return signSystems(ctx.culture, ctx.era).flatMap(([sys]) => {
-        var _a10;
-        return ((_a10 = signSystemNames(sys, ctx.culture)) != null ? _a10 : []).map((n) => signText(sys, n));
+        var _a11;
+        return ((_a11 = signSystemNames(sys, ctx.culture)) != null ? _a11 : []).map((n) => signText(sys, n));
       });
     case "light": {
       const l = TIME_SKY.lights[ctx.culture];
       if (!l) return [];
       const all = [...Object.values((_b4 = l.planets) != null ? _b4 : {}).flat(), l.milky, l.comet, l.nova].filter((x) => !!x);
       return all.map((n) => {
-        var _a10;
-        return ((_a10 = l.bare) == null ? void 0 : _a10.includes(n)) || /^the /i.test(n) ? n : `the ${n}`;
+        var _a11;
+        return ((_a11 = l.bare) == null ? void 0 : _a11.includes(n)) || /^the /i.test(n) ? n : `the ${n}`;
       });
     }
   }
@@ -168870,20 +168916,20 @@ function skyCultureName(ctx, kind) {
   return void 0;
 }
 function neutralLightName(ctx) {
-  var _a9;
+  var _a10;
   if (ctx.depth > 1) return void 0;
   const c = { ...ctx, kind: "light", depth: ctx.depth + 1, distinct: false, season: null, drawn: /* @__PURE__ */ new Set(), log: [], fixed: {} };
   const names = skyNamesFor(c, "light");
   const others = plansFor2(c, "light", (p) => !p.shape.god).reduce((n, [, w]) => n + w, 0);
   if (names.length > 0 && c.rng() * (20 + others) < 20) return pickOne14(names, c.rng);
-  return (_a9 = buildName(c, "light", (p) => !p.shape.god && !p.shape.cn)) == null ? void 0 : _a9.text;
+  return (_a10 = buildName(c, "light", (p) => !p.shape.god && !p.shape.cn)) == null ? void 0 : _a10.text;
 }
 function neutralCtx(S) {
   return { ...S.ctx, kind: "light", rng: mulberry32(S.seed), season: null, distinct: false, used: /* @__PURE__ */ new Set(), drawn: /* @__PURE__ */ new Set(), log: [], fixed: {}, system: "classical-7" };
 }
 var LIGHT_SLOT_ORDER = TIME_SKY.skies["classical-7"].order;
 function lightSeries(base, S, neutral) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const ctx = { ...base, kind: "light", distinct: true, used: /* @__PURE__ */ new Set(), season: null };
   const gods = !neutral && !ctx.sensitive && ctx.mode === "invented";
   const theme = pickWeighted7(TIME_SKY.themes.light.map(([t, w]) => [t, t === "gods" && !gods ? 0 : w]), ctx.rng);
@@ -168894,9 +168940,9 @@ function lightSeries(base, S, neutral) {
   let real = 0;
   for (const i of shuffle([0, 1, 2, 3, 4, 5, 6], ctx.rng)) {
     if (real >= cap3) break;
-    const options = [].concat((_b4 = (_a9 = culture == null ? void 0 : culture.planets) == null ? void 0 : _a9[String(i + 1)]) != null ? _b4 : []).map((n) => {
-      var _a10;
-      return ((_a10 = culture == null ? void 0 : culture.bare) == null ? void 0 : _a10.includes(n)) || /^the /i.test(n) ? n : `the ${n}`;
+    const options = [].concat((_b4 = (_a10 = culture == null ? void 0 : culture.planets) == null ? void 0 : _a10[String(i + 1)]) != null ? _b4 : []).map((n) => {
+      var _a11;
+      return ((_a11 = culture == null ? void 0 : culture.bare) == null ? void 0 : _a11.includes(n)) || /^the /i.test(n) ? n : `the ${n}`;
     }).filter((t) => acceptable6(ctx, t, "light", true) && !seen.has(t.toLowerCase()));
     if (options.length === 0 || ctx.rng() >= S.realShare) continue;
     const text = pickOne14(options, ctx.rng);
@@ -169062,8 +169108,8 @@ var DEFAULT_SKY_STATE = { ...DEFAULT_CALENDAR_STATE, kind: "constellation" };
 var PEOPLE_TEXT10 = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
 var WORDS_TEXT = { translated: "in translated names", loanwords: "with familiar loanwords" };
 function timeHasLoans(culture) {
-  var _a9, _b4;
-  return ((_b4 = (_a9 = TIME_SKY.cultureNames[engineCulture(culture, "time")]) == null ? void 0 : _a9.festival) != null ? _b4 : []).some((r) => !!r.loan);
+  var _a10, _b4;
+  return ((_b4 = (_a10 = TIME_SKY.cultureNames[engineCulture(culture, "time")]) == null ? void 0 : _a10.festival) != null ? _b4 : []).some((r) => !!r.loan);
 }
 var biomeOf = (state, limits) => state.biome ? limits.findBiome(state.biome) : void 0;
 var timeLandOf = (state, limits) => landKind(biomeOf(state, limits));
@@ -169072,21 +169118,21 @@ function showsTimeStart(state, limits) {
 }
 var showsTimeWords = (state) => state.kind === "festival" && timeHasLoans(state.culture);
 function startSeasons(state, limits) {
-  var _a9;
+  var _a10;
   const biome = biomeOf(state, limits);
   const atHome = !state.biome || state.biome === homelandOf(state.culture);
-  return ((_a9 = seasonCycle(biome, state.culture, atHome)) != null ? _a9 : []).map(([s]) => s);
+  return ((_a10 = seasonCycle(biome, state.culture, atHome)) != null ? _a10 : []).map(([s]) => s);
 }
 for (const key2 of ["calendarNames", "skyNames"]) registerLensRules(key2, { worlds: (state, ids) => isSensitive(String(state.culture)) ? ["plain"] : ids });
 function timeSentence(module2, state, limits) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const out = [];
   const lens = lensClause(module2 === "sky" ? "skyNames" : "calendarNames", state, { cultureTitle: "Naming culture: whose calendar and sky, and whose customs, the names follow" });
   out.push(asSegment(lens.culture, "culture"));
   out.push(" ");
   const land = timeLandOf(state, limits);
   const offered = kindsOffered2(module2, state.culture, state.era, land);
-  const kind = (_a9 = offered.find((k) => k.key === state.kind)) != null ? _a9 : offered[0];
+  const kind = (_a10 = offered.find((k) => k.key === state.kind)) != null ? _a10 : offered[0];
   out.push({
     field: "kind",
     text: kind.plural,
@@ -169184,14 +169230,14 @@ function normaliseTime(module2, state, limits) {
   return next;
 }
 function chooseTime(module2, state, field, id, limits) {
-  var _a9, _b4;
+  var _a10, _b4;
   let next = { ...state };
   switch (field) {
     case "culture":
       next = chooseLens(module2 === "sky" ? "skyNames" : "calendarNames", next, "culture", id != null ? id : DEFAULT_CALENDAR_STATE.culture);
       break;
     case "kind":
-      next.kind = (_b4 = (_a9 = findTimeKind(id)) == null ? void 0 : _a9.key) != null ? _b4 : next.kind;
+      next.kind = (_b4 = (_a10 = findTimeKind(id)) == null ? void 0 : _a10.key) != null ? _b4 : next.kind;
       break;
     case "era":
       next = chooseLens(module2 === "sky" ? "skyNames" : "calendarNames", next, "era", id, DEFAULT_CALENDAR_STATE.era);
@@ -169222,8 +169268,8 @@ function chooseTime(module2, state, field, id, limits) {
 }
 var timeBiomeResetNotice = (before, after) => before.biome && !after.biome && isFutureEra(before.era) !== isFutureEra(after.era) ? "The space biome was reset to their homeland." : "";
 function timeHistoryLabel(module2, state, limits) {
-  var _a9, _b4, _c4;
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = findTimeCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4, _c4;
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = findTimeCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const kind = findTimeKind(state.kind);
   const biome = biomeOf(state, limits);
   return [
@@ -169259,7 +169305,7 @@ var DEITIES_MODULE_KINDS = ["deity", "pantheon"];
 var lensKey = (state) => state.kind === "place" ? "sacredPlaces" : "deityNames";
 var showsPersonLinks = (state) => state.kind !== "place";
 function deitySentence(state, packs = []) {
-  var _a9, _b4;
+  var _a10, _b4;
   const out = [];
   const lens = lensClause(lensKey(state), state, { cultureTitle: "Naming culture: whose customs shape the faith (never its real gods)" });
   out.push(asSegment(lens.culture, "culture"));
@@ -169318,7 +169364,7 @@ function deitySentence(state, packs = []) {
       out.push(" ");
       out.push({
         field: "pack",
-        text: (_b4 = (_a9 = state.pack) != null ? _a9 : packs[0]) != null ? _b4 : "a pack",
+        text: (_b4 = (_a10 = state.pack) != null ? _a10 : packs[0]) != null ? _b4 : "a pack",
         title: "The name pack the names come from (its section for the gender)",
         choices: packs.map((p) => ({ id: p, label: p })),
         current: state.pack
@@ -169381,8 +169427,8 @@ function chooseDeity(state, field, id) {
 }
 var effectiveDeityState = (state) => showsPersonLinks(state) ? state : { ...state, gender: "any", names: "titles" };
 function deityHistoryLabel(state) {
-  var _a9, _b4;
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = DEITY_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4;
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = DEITY_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const kind = DEITY_KINDS.find((k) => k.key === state.kind);
   const domain = DEITY_DOMAINS.find((d) => d.key === state.domain);
   const s = effectiveDeityState(state);
@@ -169424,8 +169470,8 @@ function chooseSacredPlace(state, field, id) {
   return { culture: next.culture, ...next.domain ? { domain: next.domain } : {}, era: next.era, fantastic: next.fantastic, tone: next.tone };
 }
 function sacredPlaceHistoryLabel(state) {
-  var _a9, _b4;
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = DEITY_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4;
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = DEITY_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const domain = DEITY_DOMAINS.find((d) => d.key === state.domain);
   return [
     "sacred places",
@@ -169540,8 +169586,8 @@ function chooseEvent(state, field, id) {
   return next;
 }
 function eventHistoryLabel(state) {
-  var _a9, _b4;
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4;
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const kind = EVENT_KINDS.find((k) => k.key === state.kind);
   return [
     "events and eras",
@@ -169573,7 +169619,7 @@ function kitMarkdown(kit) {
 }
 var SETTLEMENT_NOTE_TYPE = "settlement";
 function kitNoteContent(kit) {
-  var _a9;
+  var _a10;
   const o = kit.options;
   return [
     "---",
@@ -169581,7 +169627,7 @@ function kitNoteContent(kit) {
     `culture: ${o.culture}`,
     `era: ${o.era}`,
     `fantastic: ${o.fantastic}`,
-    `region: ${(_a9 = o.region) != null ? _a9 : "all"}`,
+    `region: ${(_a10 = o.region) != null ? _a10 : "all"}`,
     `size: ${o.size}`,
     `position: ${o.position}`,
     `tone: ${o.tone}`,
@@ -169596,7 +169642,7 @@ function kitNoteContent(kit) {
   ].join("\n");
 }
 function parseKitNote(content) {
-  var _a9;
+  var _a10;
   const fm = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!fm) return { problems: ["This note has no frontmatter."] };
   const values = {};
@@ -169614,7 +169660,7 @@ function parseKitNote(content) {
     return fallback;
   };
   const seed = Number(values.seed);
-  if (!Number.isInteger(seed) || seed < 0) problems.push(`Unknown seed \u201C${(_a9 = values.seed) != null ? _a9 : ""}\u201D.`);
+  if (!Number.isInteger(seed) || seed < 0) problems.push(`Unknown seed \u201C${(_a10 = values.seed) != null ? _a10 : ""}\u201D.`);
   const fantastic = values.fantastic === "true";
   if (values.fantastic && values.fantastic !== "true" && values.fantastic !== "false") problems.push(`Unknown fantastic \u201C${values.fantastic}\u201D.`);
   return {
@@ -169795,8 +169841,8 @@ function chooseKit(state, field, id) {
   return next;
 }
 function kitHistoryLabel(town5, state) {
-  var _a9, _b4;
-  return ["settlement kit", town5, sizeLabel2(state.size, state.era), routeEraLabel(state.era), lensCultureLabel(state.culture, (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General")].join(" \xB7 ");
+  var _a10, _b4;
+  return ["settlement kit", town5, sizeLabel2(state.size, state.era), routeEraLabel(state.era), lensCultureLabel(state.culture, (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General")].join(" \xB7 ");
 }
 
 // src/buildings/sentence.ts
@@ -169909,8 +169955,8 @@ function chooseBuilding(state, field, id) {
   return next;
 }
 function buildingHistoryLabel(state) {
-  var _a9, _b4;
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4;
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const kind = BUILDING_KINDS.find((k) => k.key === state.kind);
   return [
     "buildings and landmarks",
@@ -170051,8 +170097,8 @@ function chooseInn(state, field, id) {
 }
 var innFormFor = (state) => showsForm(state) ? state.form : "either";
 function innHistoryLabel(state) {
-  var _a9, _b4;
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4;
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const kind = INN_KINDS.find((k) => k.key === state.kind);
   return [
     "inns and taverns",
@@ -170215,8 +170261,8 @@ function chooseStreet(state, field, id) {
   return next;
 }
 function streetHistoryLabel(state) {
-  var _a9, _b4;
-  const culture = lensCultureLabel(state.culture, (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General");
+  var _a10, _b4;
+  const culture = lensCultureLabel(state.culture, (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General");
   const kind = STREET_KINDS.find((k) => k.key === state.kind);
   return [
     "streets and districts",
@@ -170334,20 +170380,20 @@ function builtinTemplates(type) {
   return BUILTIN_TEMPLATES.filter((t) => t.type === type);
 }
 function templateText(t) {
-  var _a9;
+  var _a10;
   if (t.sections) return t.sections.map((s) => `## ${s.name}
 ${s.items.join("\n")}`).join("\n\n");
-  return ((_a9 = t.items) != null ? _a9 : []).join("\n");
+  return ((_a10 = t.items) != null ? _a10 : []).join("\n");
 }
 function templateNameCount(t) {
-  var _a9, _b4;
-  return t.sections ? t.sections.reduce((n, s) => n + s.items.length, 0) : (_b4 = (_a9 = t.items) == null ? void 0 : _a9.length) != null ? _b4 : 0;
+  var _a10, _b4;
+  return t.sections ? t.sections.reduce((n, s) => n + s.items.length, 0) : (_b4 = (_a10 = t.items) == null ? void 0 : _a10.length) != null ? _b4 : 0;
 }
 function templatePartTexts(t) {
-  var _a9;
-  return (_a9 = t.parts) == null ? void 0 : _a9.map((part, i) => {
-    var _a10;
-    const sections = (_a10 = t.partSections) == null ? void 0 : _a10[i];
+  var _a10;
+  return (_a10 = t.parts) == null ? void 0 : _a10.map((part, i) => {
+    var _a11;
+    const sections = (_a11 = t.partSections) == null ? void 0 : _a11[i];
     return sections ? sections.map((s) => `## ${s.name}
 ${s.items.join("\n")}`).join("\n\n") : part.join("\n");
   });
@@ -170355,9 +170401,9 @@ ${s.items.join("\n")}`).join("\n\n") : part.join("\n");
 var EXAMPLE_PACK_PREFIX = "nameforge-example:/";
 var builtin = (name) => BUILTIN_TEMPLATES.find((t) => t.name === name);
 function examplePacks() {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const victorian = builtin("Victorian, England");
-  const sectioned = (_a9 = parseNameSections(templateText(victorian))) != null ? _a9 : void 0;
+  const sectioned = (_a10 = parseNameSections(templateText(victorian))) != null ? _a10 : void 0;
   const names = ((_b4 = victorian.sections) != null ? _b4 : []).flatMap((s) => s.items);
   const orc = builtin("Orc");
   return [
@@ -170371,8 +170417,8 @@ function examplePacks() {
       })
     },
     ...BUILTIN_TEMPLATES.filter((t) => t.name !== victorian.name && t.name !== orc.name && t.type !== "people-compound" && !t.fromTable).map((t) => {
-      var _a10, _b5;
-      const sectioned2 = t.sections ? (_a10 = parseNameSections(templateText(t))) != null ? _a10 : void 0 : void 0;
+      var _a11, _b5;
+      const sectioned2 = t.sections ? (_a11 = parseNameSections(templateText(t))) != null ? _a11 : void 0 : void 0;
       const names2 = t.sections ? t.sections.flatMap((s) => s.items) : (_b5 = t.items) != null ? _b5 : [];
       return {
         path: `${EXAMPLE_PACK_PREFIX}${t.name}`,
@@ -170400,12 +170446,12 @@ var LandButton = class {
   }
   /** Shows or hides the button and updates its tooltip and active state. */
   refresh() {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const state = this.options.state();
     this.el.toggle(!!state);
     if (!state) return;
     const biome = biomeCatalogue(this.custom).find(state.biome);
-    const terrain = [...TERRAIN_CHOICES, ...(_a9 = biome == null ? void 0 : biome.customTerrains) != null ? _a9 : []].find((t) => t.id === state.terrain);
+    const terrain = [...TERRAIN_CHOICES, ...(_a10 = biome == null ? void 0 : biome.customTerrains) != null ? _a10 : []].find((t) => t.id === state.terrain);
     const biomeLabel = (_b4 = biome == null ? void 0 : biome.label) != null ? _b4 : this.options.defaultLabel();
     const parts = [biomeLabel, ...this.options.terrain() ? [(_c4 = terrain == null ? void 0 : terrain.label) != null ? _c4 : "Any terrain"] : []];
     this.el.setAttribute("title", `Land: ${parts.join(" \xB7 ")}`);
@@ -170435,9 +170481,9 @@ var LandButton = class {
     menu.addSeparator();
     const { builtIn, yours } = landButtonBiomeItems(catalogue, defaultLabel === BRITAIN.label);
     const add2 = (entry) => menu.addItem((item2) => {
-      var _a9;
+      var _a10;
       item2.setTitle(entry.label).setChecked(biomeMatches(entry.biome, state.biome)).onClick(() => setBiome(entry.id));
-      if (entry.tip) (_a9 = item2.dom) == null ? void 0 : _a9.setAttribute("aria-label", entry.tip);
+      if (entry.tip) (_a10 = item2.dom) == null ? void 0 : _a10.setAttribute("aria-label", entry.tip);
     });
     builtIn.forEach(add2);
     if (yours.length > 0) {
@@ -170459,10 +170505,10 @@ var LandButton = class {
   }
 };
 function landHistorySuffix(state, custom = [], withBiome = true) {
-  var _a9;
+  var _a10;
   if (!state) return "";
   const biome = biomeCatalogue(custom).find(state.biome);
-  const terrain = [...TERRAIN_CHOICES, ...(_a9 = biome == null ? void 0 : biome.customTerrains) != null ? _a9 : []].find((t) => t.id === state.terrain && t.id !== "any");
+  const terrain = [...TERRAIN_CHOICES, ...(_a10 = biome == null ? void 0 : biome.customTerrains) != null ? _a10 : []].find((t) => t.id === state.terrain && t.id !== "any");
   return `${withBiome && biome ? ` \xB7 ${biomeInline(biome)}` : ""}${terrain ? ` \xB7 ${terrain.label.toLowerCase()}` : ""}`;
 }
 
@@ -170538,9 +170584,9 @@ function nameProblem(raw) {
   return void 0;
 }
 function packNameOfNote(text) {
-  var _a9, _b4;
+  var _a10, _b4;
   const fm = text.match(/^---\s*\n([\s\S]*?)\n---\s*/);
-  const line = (_b4 = (_a9 = fm == null ? void 0 : fm[1].match(/^packName:[ \t]*(.*)$/m)) == null ? void 0 : _a9[1]) == null ? void 0 : _b4.trim().replace(/^["']|["']$/g, "");
+  const line = (_b4 = (_a10 = fm == null ? void 0 : fm[1].match(/^packName:[ \t]*(.*)$/m)) == null ? void 0 : _a10[1]) == null ? void 0 : _b4.trim().replace(/^["']|["']$/g, "");
   return line || void 0;
 }
 function nameClash(name, notes, editingPath) {
@@ -170558,14 +170604,14 @@ function phraseProblem(phrase, biomes, opts = {}) {
   if (!wanted) return void 0;
   const other = biomes.find(
     (b) => {
-      var _a9;
-      return !(opts.editingPath && ((_a9 = b.custom) == null ? void 0 : _a9.path) === opts.editingPath) && !(opts.replaces && b.id === opts.replaces.id) && (normaliseName2(b.label) === wanted || normaliseName2(b.phrase) === wanted);
+      var _a10;
+      return !(opts.editingPath && ((_a10 = b.custom) == null ? void 0 : _a10.path) === opts.editingPath) && !(opts.replaces && b.id === opts.replaces.id) && (normaliseName2(b.label) === wanted || normaliseName2(b.phrase) === wanted);
     }
   );
   return other ? phraseClashMessage(phrase.trim(), other.label) : void 0;
 }
 function folderNameProblems(notes, biomes) {
-  var _a9;
+  var _a10;
   const out = [];
   const file = (n) => `${n.basename}.md`;
   for (const n of notes) {
@@ -170576,7 +170622,7 @@ function folderNameProblems(notes, biomes) {
   const byName = /* @__PURE__ */ new Map();
   for (const n of notes) {
     for (const key2 of /* @__PURE__ */ new Set([normaliseName2(n.basename), ...n.packName ? [normaliseName2(n.packName)] : []])) {
-      byName.set(key2, [...(_a9 = byName.get(key2)) != null ? _a9 : [], n]);
+      byName.set(key2, [...(_a10 = byName.get(key2)) != null ? _a10 : [], n]);
     }
   }
   for (const [key2, group] of byName) {
@@ -170604,10 +170650,10 @@ function folderNameProblems(notes, biomes) {
 
 // src/folderNames.ts
 async function folderNoteNames(app, folder) {
-  var _a9;
+  var _a10;
   const dir = app.vault.getFolderByPath((0, import_obsidian9.normalizePath)(folder || "/"));
   const out = [];
-  for (const file of ((_a9 = dir == null ? void 0 : dir.children) != null ? _a9 : []).filter((c) => c instanceof import_obsidian9.TFile && c.extension === "md")) {
+  for (const file of ((_a10 = dir == null ? void 0 : dir.children) != null ? _a10 : []).filter((c) => c instanceof import_obsidian9.TFile && c.extension === "md")) {
     let packName;
     try {
       packName = packNameOfNote(await app.vault.cachedRead(file));
@@ -170693,16 +170739,16 @@ var FUSES_COLUMN = {
 };
 function wordTable(entries) {
   const rows = entries.map((e) => {
-    var _a9, _b4, _c4;
-    const forms = [...e.forms, ...(_a9 = e.traditionalForms) != null ? _a9 : []].map((f) => `${f}-`).join(", ");
+    var _a10, _b4, _c4;
+    const forms = [...e.forms, ...(_a10 = e.traditionalForms) != null ? _a10 : []].map((f) => `${f}-`).join(", ");
     return `| ${e.modern} | ${(_b4 = e.traditional) != null ? _b4 : "\u2014"} | ${(_c4 = e.plural) != null ? _c4 : "\u2014"} | ${forms || "\u2014"} | ${FUSES_COLUMN[e.fuses]} |`;
   });
   return ["| Modern | Traditional | Plural | Combining forms | Fuses |", "|---|---|---|---|---|", ...rows].join("\n");
 }
 function starterWordListBody(list) {
   const sections = list.categories.map((id) => {
-    var _a9, _b4;
-    return `## ${(_a9 = LABELS2.get(id)) != null ? _a9 : id}
+    var _a10, _b4;
+    return `## ${(_a10 = LABELS2.get(id)) != null ? _a10 : id}
 
 ${wordTable((_b4 = NAME_WORDS.categories[id]) != null ? _b4 : [])}`;
   });
@@ -170742,8 +170788,8 @@ function parseBiomePackContent(content, fallbackName = "Biome") {
   const fm = content.match(/^---\s*\n([\s\S]*?)\n---\s*/);
   const frontmatter = fm ? fm[1] : "";
   const field = (key2) => {
-    var _a9, _b4;
-    return (_b4 = (_a9 = frontmatter.match(new RegExp(`^${key2}:\\s*(.*)$`, "m"))) == null ? void 0 : _a9[1].trim().replace(/^['"]|['"]$/g, "")) != null ? _b4 : "";
+    var _a10, _b4;
+    return (_b4 = (_a10 = frontmatter.match(new RegExp(`^${key2}:\\s*(.*)$`, "m"))) == null ? void 0 : _a10[1].trim().replace(/^['"]|['"]$/g, "")) != null ? _b4 : "";
   };
   const body = fm ? content.slice(fm[0].length) : content;
   const guideLines = [];
@@ -170751,11 +170797,11 @@ function parseBiomePackContent(content, fallbackName = "Biome") {
   let current = null;
   let tableLines = [];
   const flushTable = () => {
-    var _a9;
+    var _a10;
     if (current && tableLines.length > 0) {
       const rows = parseWordList(tableLines.join("\n")).unsectioned;
       current.entries = [
-        ...(_a9 = current.entries) != null ? _a9 : [],
+        ...(_a10 = current.entries) != null ? _a10 : [],
         ...rows.map((r) => ({
           modern: r.modern,
           ...r.traditional ? { traditional: r.traditional } : {},
@@ -170815,11 +170861,11 @@ function terrainHeading(heading) {
   return m ? { terrain: m[1].trim(), part: m[2].toLowerCase() } : null;
 }
 function terrainId(token17, custom) {
-  var _a9;
+  var _a10;
   const t = norm5(token17);
   const builtIn = TERRAIN_CHOICES.find((x) => x.id !== "any" && (norm5(x.id) === t || norm5(x.label) === t));
   if (builtIn) return builtIn.id;
-  return (_a9 = custom.find((x) => norm5(x.label) === t || x.id === kebab2(token17))) == null ? void 0 : _a9.id;
+  return (_a10 = custom.find((x) => norm5(x.label) === t || x.id === kebab2(token17))) == null ? void 0 : _a10.id;
 }
 var key = (words) => words.map(([w, n]) => `${norm5(w)}|${n}`).sort().join("\n");
 var entryKey = (entries) => entries.map((e) => `${norm5(e.modern)}|1|${fusesKey(fusesOf(e))}`).sort().join("\n");
@@ -170828,7 +170874,7 @@ function fusesKey(f) {
 }
 var recordKey = (r) => Object.entries(r).map(([k, v]) => `${k}|${v}`).sort().join("\n");
 function applyBiomePack(base, pack, path) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y;
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y;
   const problems = [];
   const b = {
     ...base,
@@ -170841,7 +170887,7 @@ function applyBiomePack(base, pack, path) {
   };
   if (path) {
     b.id = `pack:${path}`;
-    b.custom = { path, base: (_b4 = (_a9 = base.custom) == null ? void 0 : _a9.path) != null ? _b4 : base.id };
+    b.custom = { path, base: (_b4 = (_a10 = base.custom) == null ? void 0 : _a10.path) != null ? _b4 : base.id };
     b.label = pack.packName;
     b.phrase = (_c4 = pack.phrase) != null ? _c4 : /^the\b/i.test(pack.packName) ? pack.packName : `the ${pack.packName.toLowerCase()}`;
     b.guide = pack.guide || `Based on ${base.label}.`;
@@ -170866,8 +170912,8 @@ function applyBiomePack(base, pack, path) {
     }
     if (recordKey(weights) !== recordKey(Object.fromEntries(Object.entries(base.terrainWeights).filter(([, w]) => w > 0)))) {
       b.terrainWeights = Object.fromEntries(TERRAIN_CHOICES.filter((t) => t.id !== "any").map((t) => {
-        var _a10;
-        return [t.id, (_a10 = weights[t.id]) != null ? _a10 : 0];
+        var _a11;
+        return [t.id, (_a11 = weights[t.id]) != null ? _a11 : 0];
       }));
       for (const t of custom) b.terrainWeights[t.id] = weights[t.id];
       if (custom.length > 0) b.customTerrains = custom;
@@ -170899,8 +170945,8 @@ function applyBiomePack(base, pack, path) {
     }
     if (h === "shape groups" || h === "shape generics") {
       const record = Object.fromEntries(section.words.map(([w, n]) => {
-        var _a10;
-        return [h === "shape groups" ? (_a10 = groupIds.get(norm5(w))) != null ? _a10 : w : w, n];
+        var _a11;
+        return [h === "shape groups" ? (_a11 = groupIds.get(norm5(w))) != null ? _a11 : w : w, n];
       }));
       const target = h === "shape groups" ? "groups" : "generics";
       if (recordKey(record) !== recordKey(base.shapeMultipliers[target])) b.shapeMultipliers[target] = record;
@@ -170925,8 +170971,8 @@ function applyBiomePack(base, pack, path) {
       if (base.terrainTags && section.entries) {
         const listKey = kind === "land" ? "shortLand" : "shortWater";
         const baseTagged = ((_k = (_j = base.entries) == null ? void 0 : _j[listKey]) != null ? _k : []).filter((e) => {
-          var _a10;
-          return (_a10 = base.terrainTags[e.modern]) == null ? void 0 : _a10.includes(tid);
+          var _a11;
+          return (_a11 = base.terrainTags[e.modern]) == null ? void 0 : _a11.includes(tid);
         });
         if (entryKey(section.entries) !== entryKey(baseTagged)) {
           b.terrainTags = { ...b.terrainTags };
@@ -170949,8 +170995,8 @@ function applyBiomePack(base, pack, path) {
       const custom = customTerrains.find((t) => t.id === tid);
       if (!custom) continue;
       const record = Object.fromEntries(section.words.map(([w, n]) => {
-        var _a10;
-        return [th.part === "shape groups" ? (_a10 = groupIds.get(norm5(w))) != null ? _a10 : w : w, n];
+        var _a11;
+        return [th.part === "shape groups" ? (_a11 = groupIds.get(norm5(w))) != null ? _a11 : w : w, n];
       }));
       custom.shapeMultipliers = { ...custom.shapeMultipliers, [th.part === "shape groups" ? "groups" : "generics"]: record };
     }
@@ -170974,19 +171020,19 @@ function lines(words, alwaysWeights = false) {
   return out.join("\n");
 }
 var terrainName = (id, custom) => {
-  var _a9, _b4, _c4, _d3;
-  return (_d3 = (_c4 = (_a9 = TERRAIN_CHOICES.find((t) => t.id === id)) == null ? void 0 : _a9.label) != null ? _c4 : (_b4 = custom.find((t) => t.id === id)) == null ? void 0 : _b4.label) != null ? _d3 : id;
+  var _a10, _b4, _c4, _d3;
+  return (_d3 = (_c4 = (_a10 = TERRAIN_CHOICES.find((t) => t.id === id)) == null ? void 0 : _a10.label) != null ? _c4 : (_b4 = custom.find((t) => t.id === id)) == null ? void 0 : _b4.label) != null ? _d3 : id;
 };
 function biomeSections(b) {
-  var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j;
-  const custom = (_a9 = b.customTerrains) != null ? _a9 : [];
+  var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j;
+  const custom = (_a10 = b.customTerrains) != null ? _a10 : [];
   const out = [];
   const terrains = [...TERRAIN_CHOICES.filter((t) => t.id !== "any").map((t) => t.id), ...custom.map((t) => t.id)];
   out.push({
     heading: "Terrain weights",
     body: lines(terrains.filter((t) => {
-      var _a10;
-      return ((_a10 = b.terrainWeights[t]) != null ? _a10 : 0) > 0;
+      var _a11;
+      return ((_a11 = b.terrainWeights[t]) != null ? _a11 : 0) > 0;
     }).map((t) => [terrainName(t, custom), b.terrainWeights[t]]), true)
   });
   for (const t of terrains) {
@@ -170997,8 +171043,8 @@ function biomeSections(b) {
     for (const kind of ["land", "water"]) {
       if (b.terrainTags) {
         const entries = ((_f = (_e3 = b.entries) == null ? void 0 : _e3[kind === "land" ? "shortLand" : "shortWater"]) != null ? _f : []).filter((e) => {
-          var _a10;
-          return (_a10 = b.terrainTags[e.modern]) == null ? void 0 : _a10.includes(t);
+          var _a11;
+          return (_a11 = b.terrainTags[e.modern]) == null ? void 0 : _a11.includes(t);
         });
         if (entries.length) out.push({ heading: `${name}: short ${kind}`, body: wordTable(entries) });
       } else if ((_g = b.short[kind][t]) == null ? void 0 : _g.length) out.push({ heading: `${name}: short ${kind}`, body: lines(b.short[kind][t]) });
@@ -171032,10 +171078,10 @@ ${sections.join("\n\n")}
 `;
 }
 function diffAgainstBase(content, base) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const pack = parseBiomePackContent(content);
   const baseText = new Map(parseBiomePackContent(biomeToText(base)).sections.map((s) => [norm5(s.heading), s]));
-  const fm = (_b4 = (_a9 = content.match(/^---\s*\n[\s\S]*?\n---\s*/)) == null ? void 0 : _a9[0]) != null ? _b4 : "";
+  const fm = (_b4 = (_a10 = content.match(/^---\s*\n[\s\S]*?\n---\s*/)) == null ? void 0 : _a10[0]) != null ? _b4 : "";
   const kept = [];
   const bodyLines = content.slice(fm.length).split(/\r?\n/);
   const written = /* @__PURE__ */ new Map();
@@ -171093,11 +171139,11 @@ function resolveBiomePacks(files) {
   const done = /* @__PURE__ */ new Map();
   const temperate = BIOMES.find((b) => b.id === "temperate");
   const resolve = (path, seen) => {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const cached = done.get(path);
     if (cached) return cached;
     const pack = parsed.get(path);
-    const link = (_a9 = pack.basedOn.match(/^\[\[([^\]|]+)/)) == null ? void 0 : _a9[1];
+    const link = (_a10 = pack.basedOn.match(/^\[\[([^\]|]+)/)) == null ? void 0 : _a10[1];
     const replaces = overrideOf.get(path);
     let base;
     if (link) {
@@ -171136,8 +171182,8 @@ var seedFrom2 = (rng) => Math.floor(rng() * 4294967296) >>> 0;
 var pick4 = (items, rng) => items.length > 0 ? items[Math.floor(rng() * items.length)] : null;
 function placePackDraw(parsed, settings, notice = () => {
 }) {
-  var _a9, _b4;
-  const faithfulness = (_a9 = settings.faithfulness) != null ? _a9 : 2;
+  var _a10, _b4;
+  const faithfulness = (_a10 = settings.faithfulness) != null ? _a10 : 2;
   const strictness = (_b4 = settings.strictness) != null ? _b4 : 3;
   const models = /* @__PURE__ */ new Map();
   const model = (key2, names) => {
@@ -171145,15 +171191,15 @@ function placePackDraw(parsed, settings, notice = () => {
     return models.get(key2);
   };
   const keyOf = (r) => {
-    var _a10, _b5;
-    return `${(_a10 = r.section) != null ? _a10 : ""}|${(_b5 = r.gender) != null ? _b5 : ""}`;
+    var _a11, _b5;
+    return `${(_a11 = r.section) != null ? _a11 : ""}|${(_b5 = r.gender) != null ? _b5 : ""}`;
   };
   if (parsed.placeGenerator === "compound") {
     const data = compoundPartData(parsed);
     const options = { ...compoundSettings(parsed), breakdownModel: "place", faithfulness, strictness };
     return (request, mode, rng) => {
-      var _a10, _b5, _c4;
-      const parts = compoundPartsFor(data, (_a10 = request.section) != null ? _a10 : request.gender);
+      var _a11, _b5, _c4;
+      const parts = compoundPartsFor(data, (_a11 = request.section) != null ? _a11 : request.gender);
       if (mode === "stem") {
         const first = (_b5 = parts[0]) != null ? _b5 : [];
         if (first.length === 0) return null;
@@ -171174,21 +171220,21 @@ function placePackDraw(parsed, settings, notice = () => {
   if (parsed.placeGenerator === "list") {
     const generator = new ListGenerator();
     return (request, _mode, rng) => {
-      var _a10;
+      var _a11;
       const { names } = namesFor2(request);
       generator.train(names);
-      return (_a10 = generator.generateMultiple(1, mulberry32(seedFrom2(rng)))[0]) != null ? _a10 : null;
+      return (_a11 = generator.generateMultiple(1, mulberry32(seedFrom2(rng)))[0]) != null ? _a11 : null;
     };
   }
   return (request, mode, rng) => {
-    var _a10;
+    var _a11;
     const { names, label } = namesFor2(request);
     if (names.length === 0) return null;
     const m = model(keyOf(request), names);
     if (mode === "stem") return m.sampleStem(rng, faithfulness, strictness);
     const loosened = label ? breakdownSettingsFor(names.length, strictness) : { allowSourceCopies: false, strictness };
     if (label && loosened.allowSourceCopies) notice(`${parsed.packName}: ${smallListNotice(label, names.length)}`);
-    return (_a10 = m.generateDetailed({ count: 1, faithfulness, ...loosened, seed: seedFrom2(rng) }).names[0]) != null ? _a10 : null;
+    return (_a11 = m.generateDetailed({ count: 1, faithfulness, ...loosened, seed: seedFrom2(rng) }).names[0]) != null ? _a11 : null;
   };
 }
 
@@ -171208,9 +171254,9 @@ function needsItems(section) {
 async function resolveWordListItems(section, listName, resolvePack) {
   const notices = [];
   const items = section.entries.map((e) => {
-    var _a9;
+    var _a10;
     return {
-      weight: (_a9 = e.weight) != null ? _a9 : 1,
+      weight: (_a10 = e.weight) != null ? _a10 : 1,
       ...e.gender ? { gender: e.gender } : {},
       entry: toNameWordEntry(e)
     };
@@ -171249,8 +171295,8 @@ function resolveRecipeTakeover(input) {
   }
   const prepared = prepareTakeoverTarget(target.corpus, takeoverScorer(input.faithfulness), target.endings);
   return { adapt: (native, rng) => {
-    var _a9, _b4;
-    return (_b4 = (_a9 = adoptName({ native, target: prepared, rng })) == null ? void 0 : _a9.adopted) != null ? _b4 : null;
+    var _a10, _b4;
+    return (_b4 = (_a10 = adoptName({ native, target: prepared, rng })) == null ? void 0 : _a10.adopted) != null ? _b4 : null;
   } };
 }
 
@@ -171322,7 +171368,7 @@ var RecipeHost = class {
    * ineligible pack adds a notice and generation goes ahead as if none were set.
    */
   resolveTakeover(recipe, recipePath) {
-    var _a9;
+    var _a10;
     if (!recipe.takeover || recipe.shape.part === "organic" || !this.targets) return void 0;
     const file = this.resolveLink(recipe.takeover, recipePath);
     const resolved = resolveRecipeTakeover({
@@ -171330,7 +171376,7 @@ var RecipeHost = class {
       entry: file ? this.index.find((e) => e.path === file.path) : void 0,
       index: this.index,
       ...this.targets,
-      faithfulness: (_a9 = this.settings.faithfulness) != null ? _a9 : 2
+      faithfulness: (_a10 = this.settings.faithfulness) != null ? _a10 : 2
     });
     if ("notice" in resolved) {
       this.notices.add(resolved.notice);
@@ -171350,7 +171396,7 @@ var RecipeHost = class {
   }
   /** Resolves every slot setting to engine-ready sources (§6.2). */
   async resolveSlots(recipe, recipePath) {
-    var _a9;
+    var _a10;
     const out = {};
     for (const [categoryId, slot] of Object.entries(recipe.slots)) {
       if (slot.kind === "tribal") {
@@ -171386,7 +171432,7 @@ var RecipeHost = class {
           if (draw3) sources2.push({ weight: ref.weight, draw: draw3 });
         }
       }
-      out[categoryId] = sources2.length > 0 ? { kind: "sources", sources: sources2, mode: slot.mode, gender: slot.gender, section: slot.section } : ((_a9 = NAME_WORDS.categories[categoryId]) == null ? void 0 : _a9.length) ? { kind: "built-in" } : { kind: "placeholder" };
+      out[categoryId] = sources2.length > 0 ? { kind: "sources", sources: sources2, mode: slot.mode, gender: slot.gender, section: slot.section } : ((_a10 = NAME_WORDS.categories[categoryId]) == null ? void 0 : _a10.length) ? { kind: "built-in" } : { kind: "placeholder" };
     }
     if (recipe.native && recipe.shape.part !== "organic") {
       for (const categoryId of NATIVE_PACK_CATEGORIES) {
@@ -171399,7 +171445,7 @@ var RecipeHost = class {
   }
   /** §9.2: the matching section, the whole list if it has none, else the built-in list with a notice. */
   async wordListSource(target, from, categoryId) {
-    var _a9;
+    var _a10;
     const file = this.resolveLink(target, from);
     const content = file ? await this.read(file) : null;
     if (!file || content === null || !isWordListContent(content)) {
@@ -171416,7 +171462,7 @@ var RecipeHost = class {
         this.notices.add(`Template \u201C${list.templateOf}\u201D for word list \u201C${target}\u201D is missing.`);
       }
     }
-    const label = (_a9 = categoryLabels2.get(categoryId)) != null ? _a9 : categoryId;
+    const label = (_a10 = categoryLabels2.get(categoryId)) != null ? _a10 : categoryId;
     const section = wordListSection(list.list, label);
     if (section === null) {
       this.notices.add(`\u201C${target}\u201D has no \u201C${label}\u201D section; using the built-in list.`);
@@ -171445,14 +171491,14 @@ var RecipeHost = class {
   }
   /** Land brief §9.5: a biome with its `//` pack lines resolved to draws (whole names). */
   async withPackDraws(biome, from) {
-    var _a9;
+    var _a10;
     if (!biome.packLines) return biome;
     const packDraws = {};
     for (const [list, lines2] of Object.entries(biome.packLines)) {
       for (const line of lines2 != null ? lines2 : []) {
         const draw3 = await this.packSource(line.pack, from);
         if (!draw3) continue;
-        ((_a9 = packDraws[list]) != null ? _a9 : packDraws[list] = []).push({ weight: line.weight, draw: (rng) => draw3({}, "whole", rng) });
+        ((_a10 = packDraws[list]) != null ? _a10 : packDraws[list] = []).push({ weight: line.weight, draw: (rng) => draw3({}, "whole", rng) });
       }
     }
     return { ...biome, packDraws };
@@ -171464,7 +171510,7 @@ var RecipeHost = class {
     return { draw: draw3, notices: [...this.notices] };
   }
   async packSource(target, from) {
-    var _a9, _b4;
+    var _a10, _b4;
     const file = this.resolveLink(target, from);
     const content = file ? await this.read(file) : null;
     if (!file || content === null) {
@@ -171482,7 +171528,7 @@ var RecipeHost = class {
       }
       parsed = applied.parsed;
     }
-    const faithfulness = (_a9 = this.settings.faithfulness) != null ? _a9 : 2;
+    const faithfulness = (_a10 = this.settings.faithfulness) != null ? _a10 : 2;
     const strictness = (_b4 = this.settings.strictness) != null ? _b4 : 3;
     const seedFrom3 = (rng) => Math.floor(rng() * 4294967296) >>> 0;
     const pick5 = (items, rng) => items.length > 0 ? items[Math.floor(rng() * items.length)] : null;
@@ -171502,17 +171548,17 @@ var RecipeHost = class {
     };
     const listLabels = /* @__PURE__ */ new Map();
     const markovName = (names, key2, rng) => {
-      var _a10;
+      var _a11;
       if (names.length === 0) return null;
       const model = cached(key2, () => MarkovModel.build(names));
       const label = listLabels.get(key2);
       const loosened = label ? breakdownSettingsFor(names.length, strictness) : { allowSourceCopies: false, strictness };
       if (label && loosened.allowSourceCopies) this.notices.add(`${parsed.packName}: ${smallListNotice(label, names.length)}`);
-      return (_a10 = model.generateDetailed({ count: 1, faithfulness, ...loosened, seed: seedFrom3(rng) }).names[0]) != null ? _a10 : pick5(names, rng);
+      return (_a11 = model.generateDetailed({ count: 1, faithfulness, ...loosened, seed: seedFrom3(rng) }).names[0]) != null ? _a11 : pick5(names, rng);
     };
     const requestKey = (r) => {
-      var _a10, _b5;
-      return `${(_a10 = r.section) != null ? _a10 : ""}|${(_b5 = r.gender) != null ? _b5 : ""}`;
+      var _a11, _b5;
+      return `${(_a11 = r.section) != null ? _a11 : ""}|${(_b5 = r.gender) != null ? _b5 : ""}`;
     };
     switch (parsed.packType) {
       case "listPack":
@@ -171525,8 +171571,8 @@ var RecipeHost = class {
         const data = compoundPartData(parsed);
         const settings = compoundSettings(parsed);
         return (request, mode, rng) => {
-          var _a10, _b5, _c4;
-          const parts = compoundPartsFor(data, (_a10 = request.section) != null ? _a10 : request.gender);
+          var _a11, _b5, _c4;
+          const parts = compoundPartsFor(data, (_a11 = request.section) != null ? _a11 : request.gender);
           if (mode === "stem") {
             const first = (_b5 = parts[0]) != null ? _b5 : [];
             return partIsBreakdown(settings.generator, parsed.compoundPartGenerators, 0) ? markovName(first, `part1|${requestKey(request)}`, rng) : pick5(first, rng);
@@ -171595,7 +171641,7 @@ function colonialPresetState(p) {
   };
 }
 function britishPresetOf(state, meta) {
-  var _a9;
+  var _a10;
   return {
     ...meta,
     setting: "",
@@ -171603,7 +171649,7 @@ function britishPresetOf(state, meta) {
     placeNames: state.sources.names,
     placeSlots: slotsForPreset(state.sources, "organic"),
     placeCulture: "britain",
-    region: (_a9 = state.region) != null ? _a9 : "all",
+    region: (_a10 = state.region) != null ? _a10 : "all",
     era: ""
   };
 }
@@ -171611,7 +171657,7 @@ function worldPresetOf(state, eraId, meta) {
   return { ...meta, setting: "", terrain: state.land.terrain || "any", placeNames: "placeholders", placeSlots: {}, placeCulture: state.culture, region: "all", era: eraId };
 }
 function colonialPresetOf(part, state, contextId, meta) {
-  var _a9;
+  var _a10;
   return {
     ...meta,
     setting: "",
@@ -171619,7 +171665,7 @@ function colonialPresetOf(part, state, contextId, meta) {
     placeNames: state.sources.names,
     placeSlots: slotsForPreset(state.sources, slotPartOf(part)),
     colonialPart: part,
-    tradition: (_a9 = state.tradition) != null ? _a9 : "general",
+    tradition: (_a10 = state.tradition) != null ? _a10 : "general",
     context: contextId,
     aliens: state.aliens
   };
@@ -171678,7 +171724,7 @@ function generateLabelledNames(lists, options) {
   const pools2 = viable3.map(() => void 0);
   const cursors = viable3.map(() => 0);
   const pool3 = (i) => {
-    var _a9, _b4;
+    var _a10, _b4;
     if (pools2[i]) return pools2[i];
     const list = viable3[i];
     if (options.generator === "list") {
@@ -171686,7 +171732,7 @@ function generateLabelledNames(lists, options) {
       generator.train(list.names);
       pools2[i] = generator.generateMultiple(count, mulberry32(subSeeds[i]));
     } else {
-      const loosened = breakdownSettingsFor(list.names.length, (_a9 = options.strictness) != null ? _a9 : 3);
+      const loosened = breakdownSettingsFor(list.names.length, (_a10 = options.strictness) != null ? _a10 : 3);
       if (loosened.allowSourceCopies) small2.push({ tag: list.tag, count: list.names.length });
       const model = options.generator === "place" ? PlaceNameModel.build(list.names) : MarkovModel.build(list.names);
       pools2[i] = model.generateDetailed({
@@ -171766,17 +171812,17 @@ function waitForTask() {
 var SEED_MASK = 4294967296;
 var subSeed2 = (rng) => Math.floor(rng() * SEED_MASK) >>> 0;
 function nativeDrawer(entry, index, settings) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const { parsed } = entry;
-  const faithfulness = (_a9 = settings.faithfulness) != null ? _a9 : 2;
+  const faithfulness = (_a10 = settings.faithfulness) != null ? _a10 : 2;
   const strictness = (_b4 = settings.strictness) != null ? _b4 : 3;
   switch (parsed.packType) {
     case "listPack": {
       const generator = new ListGenerator();
       generator.train(extractNamesFromMarkdown(parsed.names.join("\n")));
       return (rng) => {
-        var _a10;
-        return (_a10 = generator.generateMultiple(1, mulberry32(subSeed2(rng)))[0]) != null ? _a10 : null;
+        var _a11;
+        return (_a11 = generator.generateMultiple(1, mulberry32(subSeed2(rng)))[0]) != null ? _a11 : null;
       };
     }
     case "placePack": {
@@ -171786,21 +171832,21 @@ function nativeDrawer(entry, index, settings) {
       }
       const model = PlaceNameModel.build(extractNamesFromMarkdown(parsed.names.join("\n")));
       return (rng) => {
-        var _a10;
-        return (_a10 = model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed2(rng) }).names[0]) != null ? _a10 : null;
+        var _a11;
+        return (_a11 = model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed2(rng) }).names[0]) != null ? _a11 : null;
       };
     }
     case "compoundPack": {
       const parts = (_c4 = parsed.parts) != null ? _c4 : [];
       return (rng) => {
-        var _a10;
-        return (_a10 = generateCompoundNamesDetailed(parts, {
+        var _a11;
+        return (_a11 = generateCompoundNamesDetailed(parts, {
           count: 1,
           ...compoundSettings(parsed),
           faithfulness,
           strictness,
           seed: subSeed2(rng)
-        }).names[0]) != null ? _a10 : null;
+        }).names[0]) != null ? _a11 : null;
       };
     }
     case "mixPack": {
@@ -171810,8 +171856,8 @@ function nativeDrawer(entry, index, settings) {
       if (corpus.length === 0) return "the mix pack has no names";
       const model = MarkovModel.build(corpus);
       return (rng) => {
-        var _a10;
-        return (_a10 = model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed2(rng) }).names[0]) != null ? _a10 : null;
+        var _a11;
+        return (_a11 = model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed2(rng) }).names[0]) != null ? _a11 : null;
       };
     }
     default: {
@@ -171819,15 +171865,15 @@ function nativeDrawer(entry, index, settings) {
       if (names.length === 0) return "the pack has no names";
       const model = MarkovModel.build(names);
       return (rng) => {
-        var _a10;
-        return (_a10 = model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed2(rng) }).names[0]) != null ? _a10 : null;
+        var _a11;
+        return (_a11 = model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed2(rng) }).names[0]) != null ? _a11 : null;
       };
     }
   }
 }
 var packLabel = (entry) => {
-  var _a9;
-  return entry.parsed.packName || ((_a9 = entry.path.split("/").pop()) == null ? void 0 : _a9.replace(/\.md$/i, "")) || entry.path;
+  var _a10;
+  return entry.parsed.packName || ((_a10 = entry.path.split("/").pop()) == null ? void 0 : _a10.replace(/\.md$/i, "")) || entry.path;
 };
 var TakeoverView = class {
   constructor(host) {
@@ -171844,8 +171890,8 @@ var TakeoverView = class {
     const usable = index.filter((entry) => !entry.parsed.template);
     const byLabel = (a, b) => a.label.localeCompare(b.label);
     this.nativePacks = usable.map((entry) => {
-      var _a9;
-      return { path: entry.path, label: packLabel(entry), reason: (_a9 = entry.templateError) == null ? void 0 : _a9.replace(/\.$/, "") };
+      var _a10;
+      return { path: entry.path, label: packLabel(entry), reason: (_a10 = entry.templateError) == null ? void 0 : _a10.replace(/\.$/, "") };
     }).sort(byLabel);
     this.takeoverPacks = usable.map((entry) => ({ path: entry.path, label: packLabel(entry), reason: this.host.targetReason(entry, index) })).sort(byLabel);
     if (this.nativePath && !this.nativePacks.some((p) => p.path === this.nativePath && !p.reason)) this.nativePath = void 0;
@@ -171860,8 +171906,8 @@ var TakeoverView = class {
     this.showSamePackNotice();
   }
   takeoverLabel() {
-    var _a9, _b4;
-    return (_b4 = (_a9 = this.takeoverPacks.find((p) => p.path === this.takeoverPath)) == null ? void 0 : _a9.label) != null ? _b4 : "choose a takeover pack";
+    var _a10, _b4;
+    return (_b4 = (_a10 = this.takeoverPacks.find((p) => p.path === this.takeoverPath)) == null ? void 0 : _a10.label) != null ? _b4 : "choose a takeover pack";
   }
   selectNative(path) {
     this.nativePath = path;
@@ -171869,15 +171915,15 @@ var TakeoverView = class {
     this.showSamePackNotice();
   }
   nativeLabel() {
-    var _a9, _b4;
-    return (_b4 = (_a9 = this.nativePacks.find((p) => p.path === this.nativePath)) == null ? void 0 : _a9.label) != null ? _b4 : "choose a native pack";
+    var _a10, _b4;
+    return (_b4 = (_a10 = this.nativePacks.find((p) => p.path === this.nativePath)) == null ? void 0 : _a10.label) != null ? _b4 : "choose a native pack";
   }
   showSamePackNotice() {
-    var _a9;
-    this.host.setStatus((_a9 = samePackNotice(this.nativePath, this.takeoverPath)) != null ? _a9 : "");
+    var _a10;
+    this.host.setStatus((_a10 = samePackNotice(this.nativePath, this.takeoverPath)) != null ? _a10 : "");
   }
   async run(batchSize) {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     if (!this.nativePath) {
       new import_obsidian11.Notice("nameForge: choose a native pack to generate names from.");
       return;
@@ -171908,7 +171954,7 @@ var TakeoverView = class {
     }
     this.host.setStatus("");
     renderLoading(this.resultsEl, `Taking over 0 of ${batchSize}\u2026`);
-    const loadingText = (_a9 = this.resultsEl) == null ? void 0 : _a9.querySelector(".nameforge-modal__loading-text");
+    const loadingText = (_a10 = this.resultsEl) == null ? void 0 : _a10.querySelector(".nameforge-modal__loading-text");
     await waitForPaint();
     const prepared = prepareTakeoverTarget(target.corpus, takeoverScorer((_b4 = this.host.settings().faithfulness) != null ? _b4 : 2), target.endings);
     const steps = takeOverSteps({
@@ -172097,7 +172143,7 @@ function resolveSeed3(seed) {
   return seed !== void 0 && Number.isFinite(seed) ? Math.floor(seed) >>> 0 : Math.random() * 4294967295 >>> 0;
 }
 function generateNamesFromSource(namesText, packType, count = 6, settings = {}, seed, breakdown, placeGenerator) {
-  var _a9, _b4, _c4, _d3;
+  var _a10, _b4, _c4, _d3;
   const names = extractNamesFromMarkdown(namesText);
   const resolvedSeed = resolveSeed3(seed);
   if (names.length === 0) {
@@ -172112,7 +172158,7 @@ function generateNamesFromSource(namesText, packType, count = 6, settings = {}, 
     const model2 = PlaceNameModel.build(names);
     const result2 = model2.generateDetailed({
       count,
-      faithfulness: (_a9 = settings.faithfulness) != null ? _a9 : 2,
+      faithfulness: (_a10 = settings.faithfulness) != null ? _a10 : 2,
       strictness: (_b4 = settings.strictness) != null ? _b4 : 3,
       ...breakdown,
       seed: resolvedSeed
@@ -172220,7 +172266,7 @@ The pack separator is used to divide a part into titles such as male, female or 
     this.render();
   }
   render() {
-    var _a9;
+    var _a10;
     const sentence3 = this.sentenceEl;
     sentence3.empty();
     sentence3.appendText("Names have ");
@@ -172260,12 +172306,12 @@ The pack separator is used to divide a part into titles such as male, female or 
         this.render();
       });
     });
-    (_a9 = this.wrappers[2]) == null ? void 0 : _a9.toggle(this.count === 3);
+    (_a10 = this.wrappers[2]) == null ? void 0 : _a10.toggle(this.count === 3);
   }
 };
 function resultName(el) {
-  var _a9, _b4;
-  return (_b4 = (_a9 = el.getAttribute("data-name")) != null ? _a9 : el.textContent) != null ? _b4 : "";
+  var _a10, _b4;
+  return (_b4 = (_a10 = el.getAttribute("data-name")) != null ? _a10 : el.textContent) != null ? _b4 : "";
 }
 function parseSeedInput(value) {
   if (!value || !value.trim()) return void 0;
@@ -172433,8 +172479,8 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
       targetNames: (entry, index) => this.ageingTargetNames(entry, index),
       targetReason: (entry, index) => this.targetPackReason(entry, index),
       lockedSeed: () => {
-        var _a9;
-        return this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+        var _a10;
+        return this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
       },
       setCurrentSeed: (seed) => {
         this.currentSeed = seed;
@@ -172537,20 +172583,20 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
       root.addClass("nameforge-modal--panel");
     }
     const triggerOf = (evt) => {
-      var _a9, _b4;
-      return (_b4 = (_a9 = evt.target) == null ? void 0 : _a9.closest) == null ? void 0 : _b4.call(_a9, ".nameforge-modal__pack-dropdown-trigger");
+      var _a10, _b4;
+      return (_b4 = (_a10 = evt.target) == null ? void 0 : _a10.closest) == null ? void 0 : _b4.call(_a10, ".nameforge-modal__pack-dropdown-trigger");
     };
     root.addEventListener("mouseover", (evt) => {
-      var _a9;
-      return (_a9 = triggerOf(evt)) == null ? void 0 : _a9.addClass("is-hovered");
+      var _a10;
+      return (_a10 = triggerOf(evt)) == null ? void 0 : _a10.addClass("is-hovered");
     });
     root.addEventListener("mouseout", (evt) => {
-      var _a9;
-      return (_a9 = triggerOf(evt)) == null ? void 0 : _a9.removeClass("is-hovered");
+      var _a10;
+      return (_a10 = triggerOf(evt)) == null ? void 0 : _a10.removeClass("is-hovered");
     });
     root.addEventListener("click", (evt) => {
-      var _a9, _b4;
-      if (!((_b4 = (_a9 = evt.target) == null ? void 0 : _a9.closest) == null ? void 0 : _b4.call(_a9, ".nameforge-modal__pack-dropdown-menu"))) return;
+      var _a10, _b4;
+      if (!((_b4 = (_a10 = evt.target) == null ? void 0 : _a10.closest) == null ? void 0 : _b4.call(_a10, ".nameforge-modal__pack-dropdown-menu"))) return;
       root.querySelectorAll(".nameforge-modal__pack-dropdown-trigger.is-hovered").forEach((el) => el.removeClass("is-hovered"));
     });
     const optionsList = root.createDiv({ cls: "nameforge-modal__options-list" });
@@ -172723,12 +172769,12 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
    * included) and may be negative: the results pane shrinks when the menu is taller than the
    * controls it replaces and grows when it's shorter, so the modal itself keeps its size. */
   setSectionMenuOpen(open) {
-    var _a9, _b4, _c4, _d3, _e3;
+    var _a10, _b4, _c4, _d3, _e3;
     const menu = this.sectionMenuEl;
     if (!menu) return;
     this.isSectionMenuOpen = open;
     const optionsList = menu.parentElement;
-    const before = (_a9 = optionsList == null ? void 0 : optionsList.offsetHeight) != null ? _a9 : 0;
+    const before = (_a10 = optionsList == null ? void 0 : optionsList.offsetHeight) != null ? _a10 : 0;
     if (open) {
       this.closePackDropdown();
       this.setRegionMenuOpen(false);
@@ -172743,11 +172789,11 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
   /** The section switcher, opened by clicking the binder icon — a port of titleForge's
    * renderSectionPicker. Rebuilt on each open so the active item's highlight is current. */
   renderSectionMenu() {
-    var _a9;
+    var _a10;
     const menu = this.sectionMenuEl;
     if (!menu) return;
     menu.empty();
-    const current = (_a9 = sectionGroup(this.activeSection)) != null ? _a9 : this.activeSection;
+    const current = (_a10 = sectionGroup(this.activeSection)) != null ? _a10 : this.activeSection;
     for (const entry of SWITCHER_ORDER) {
       const group = entry in SECTION_GROUPS ? entry : void 0;
       const label = group ? GROUP_LABELS[group] : SECTION_LABELS[entry];
@@ -172770,9 +172816,9 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
   /** Swaps only the box beside the section trigger — the pack dropdown on "markov", the region
    * dropdown on the shape sections, the placeholder box otherwise. Everything else is left as it is. */
   switchSection(section) {
-    var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
+    var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
     if (section === "nameAgeing" && this.activeSection === "markov") {
-      const selected = (_b4 = (_a9 = this.resultsEl) == null ? void 0 : _a9.querySelectorAll("li.is-selected")) != null ? _b4 : [];
+      const selected = (_b4 = (_a10 = this.resultsEl) == null ? void 0 : _a10.querySelectorAll("li.is-selected")) != null ? _b4 : [];
       if (selected.length === 1 && this.ageingSourceInput) {
         this.ageingSourceInput.value = resultName(selected[0]);
       }
@@ -172840,7 +172886,7 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
    * below; the results box gives up its height so the modal keeps its size (showSecondBox).
    */
   buildSecondBox(container) {
-    var _a9;
+    var _a10;
     const row = this.secondBoxRowEl = container.createDiv({ cls: "nameforge-modal__second-box" });
     const dropdown = this.secondBoxDropdownEl = row.createDiv({ cls: "nameforge-modal__pack-dropdown" });
     const trigger = this.secondBoxTriggerEl = dropdown.createEl("button", {
@@ -172865,20 +172911,20 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
     });
     this.updateSecondBoxLabel();
     row.hide();
-    (_a9 = this.secondBoxObserver) == null ? void 0 : _a9.disconnect();
+    (_a10 = this.secondBoxObserver) == null ? void 0 : _a10.disconnect();
     this.secondBoxObserver = new ResizeObserver(() => this.alignSecondBox());
     if (this.regionDropdownEl) this.secondBoxObserver.observe(this.regionDropdownEl);
     this.secondBoxObserver.observe(row);
   }
   /** The second box's label and tooltip for the active module. */
   updateSecondBoxLabel() {
-    var _a9, _b4;
+    var _a10, _b4;
     const label = this.secondBoxLabelEl;
     const trigger = this.secondBoxTriggerEl;
     if (!label || !trigger) return;
     const regionCode = this.activeSection === "placeShapes" ? this.selectedRegion : this.riverRegion;
     const region = PLACE_SHAPE_REGIONS.find((r) => r.code === regionCode);
-    label.textContent = (_a9 = region == null ? void 0 : region.label) != null ? _a9 : "All Britain";
+    label.textContent = (_a10 = region == null ? void 0 : region.label) != null ? _a10 : "All Britain";
     trigger.setAttribute("title", `Region: ${(_b4 = region == null ? void 0 : region.counties) != null ? _b4 : "no regional weighting"}`);
   }
   /**
@@ -172933,13 +172979,13 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
   }
   /** A module's land choice (session only). */
   land(key2) {
-    var _a9;
-    return (_a9 = this.landStates[key2]) != null ? _a9 : DEFAULT_LAND;
+    var _a10;
+    return (_a10 = this.landStates[key2]) != null ? _a10 : DEFAULT_LAND;
   }
   /** The module's default biome as the Land menu shows it. */
   landDefaultLabel() {
-    var _a9;
-    const key2 = (_a9 = this.landKey()) != null ? _a9 : "";
+    var _a10;
+    const key2 = (_a10 = this.landKey()) != null ? _a10 : "";
     if (key2 === "britain") return BRITAIN.label;
     if (key2 === "tribal" || key2.startsWith("world:")) return "Homeland";
     return "Unknown country";
@@ -172961,9 +173007,9 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
    * cached by the files' modification times.
    */
   async loadCustomBiomes() {
-    var _a9;
+    var _a10;
     const folder = this.app.vault.getFolderByPath((0, import_obsidian12.normalizePath)(this.getFolderPath() || DEFAULT_NAMES_FOLDER));
-    const files = ((_a9 = folder == null ? void 0 : folder.children) != null ? _a9 : []).filter((c) => c instanceof import_obsidian12.TFile && c.extension === "md");
+    const files = ((_a10 = folder == null ? void 0 : folder.children) != null ? _a10 : []).filter((c) => c instanceof import_obsidian12.TFile && c.extension === "md");
     const stamp = files.map((f) => `${f.path}:${f.stat.mtime}`).join("|");
     if (stamp === this.biomeStamp) return this.customBiomes;
     const sources2 = [];
@@ -173023,8 +173069,8 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
   }
   /** Wizard retirement brief §5.1: every biome list and lookup, over the packs as last loaded (rebuilt only when they are). */
   catalogue() {
-    var _a9;
-    if (((_a9 = this.catalogueCache) == null ? void 0 : _a9.biomes) !== this.customBiomes) this.catalogueCache = { biomes: this.customBiomes, catalogue: this.customBiomes.length === 0 ? BUILT_IN_BIOMES : biomeCatalogue(this.customBiomes) };
+    var _a10;
+    if (((_a10 = this.catalogueCache) == null ? void 0 : _a10.biomes) !== this.customBiomes) this.catalogueCache = { biomes: this.customBiomes, catalogue: this.customBiomes.length === 0 ? BUILT_IN_BIOMES : biomeCatalogue(this.customBiomes) };
     return this.catalogueCache.catalogue;
   }
   /**
@@ -173060,12 +173106,12 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
    * box gives up exactly the height the row adds (measured), via --nf-second-box-height.
    */
   showSecondBox(show) {
-    var _a9, _b4, _c4, _d3, _e3;
+    var _a10, _b4, _c4, _d3, _e3;
     const row = this.secondBoxRowEl;
     if (!row) return;
     const optionsList = row.parentElement;
     const wasShown = row.isShown();
-    const before = (_a9 = optionsList == null ? void 0 : optionsList.offsetHeight) != null ? _a9 : 0;
+    const before = (_a10 = optionsList == null ? void 0 : optionsList.offsetHeight) != null ? _a10 : 0;
     row.toggle(show);
     if (show && !wasShown) {
       const added = Math.max(0, ((_b4 = optionsList == null ? void 0 : optionsList.offsetHeight) != null ? _b4 : 0) - before);
@@ -173076,14 +173122,14 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
     if (show) this.alignSecondBox();
   }
   setRegionMenuOpen(open) {
-    var _a9, _b4;
+    var _a10, _b4;
     this.isRegionMenuOpen = open;
     if (open) {
       this.setSecondBoxMenuOpen(false);
       this.closePackDropdown();
       this.renderRegionMenu();
     }
-    (_a9 = this.regionMenuEl) == null ? void 0 : _a9.toggle(open);
+    (_a10 = this.regionMenuEl) == null ? void 0 : _a10.toggle(open);
     (_b4 = this.regionTriggerEl) == null ? void 0 : _b4.setAttribute("aria-expanded", String(open));
   }
   /** Part 1 sections: All Britain, then the regions, with historic counties as tooltips.
@@ -173113,10 +173159,10 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
         });
         item2.createSpan({ cls: "nameforge-modal__pack-dropdown-label", text: setting.label });
         item2.addEventListener("click", () => {
-          var _a9;
+          var _a10;
           this.riverSetting = setting.id;
           this.showSecondBox(setting.id === "british");
-          (_a9 = this.landButton) == null ? void 0 : _a9.refresh();
+          (_a10 = this.landButton) == null ? void 0 : _a10.refresh();
           this.updateRegionLabel();
           this.setRegionMenuOpen(false);
         });
@@ -173125,10 +173171,10 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
     }
   }
   updateRegionLabel() {
-    var _a9, _b4;
+    var _a10, _b4;
     if (sectionGroup(this.activeSection)) {
       if (this.regionLabelEl) this.regionLabelEl.textContent = moduleLabel(this.activeSection);
-      (_a9 = this.regionTriggerEl) == null ? void 0 : _a9.setAttribute("title", "Module");
+      (_a10 = this.regionTriggerEl) == null ? void 0 : _a10.setAttribute("title", "Module");
       this.renderContextRow();
       return;
     }
@@ -173180,10 +173226,10 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
    * corners to match. Runs at mount too, so the first open is right before any section switch.
    * Decided from the section, not from layout: the pill may not be attached yet. */
   syncGeneratePill() {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     const ageing = this.activeSection === "nameAgeing";
     const quantity = !ageing && this.activeSection !== "settlementKit";
-    (_a9 = this.quantityToggleEl) == null ? void 0 : _a9.toggle(quantity);
+    (_a10 = this.quantityToggleEl) == null ? void 0 : _a10.toggle(quantity);
     (_b4 = this.ageingControlsEl) == null ? void 0 : _b4.toggle(ageing);
     (_c4 = this.ageingQuantityEl) == null ? void 0 : _c4.toggle(ageing);
     (_d3 = this.generatePillEl) == null ? void 0 : _d3.toggleClass("has-quantity", quantity || ageing);
@@ -173192,7 +173238,7 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
   /** The sentence sits 12px above the generate pill when nothing comes between them (ageing's
    * controls do). */
   syncPillSpacing() {
-    var _a9;
+    var _a10;
     const row = this.contextRowEl;
     const notAgeing = this.activeSection !== "nameAgeing";
     const rowJoined = !!row && row.hasClass("is-sentence") && notAgeing;
@@ -173200,7 +173246,7 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
     const listJoined = !rowJoined && !!listEl && notAgeing && this.activeSection === "markov" && listEl.isShown();
     row == null ? void 0 : row.toggleClass("is-before-pill", rowJoined);
     listEl == null ? void 0 : listEl.toggleClass("is-before-pill", listJoined);
-    (_a9 = this.generatePillEl) == null ? void 0 : _a9.toggleClass("is-after-sentence", rowJoined || listJoined);
+    (_a10 = this.generatePillEl) == null ? void 0 : _a10.toggleClass("is-after-sentence", rowJoined || listJoined);
   }
   /** A sentence link that opens a menu of choices; choosing re-renders the sentence. */
   sentenceLink(sentence3, text, title, choices, current, choose) {
@@ -173215,19 +173261,19 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
           if (c.heading) {
             menu.addSeparator();
             menu.addItem((item2) => {
-              var _a9;
+              var _a10;
               item2.setTitle(c.heading).setDisabled(true);
-              if (c.headingTip) (_a9 = item2.dom) == null ? void 0 : _a9.setAttribute("aria-label", c.headingTip);
+              if (c.headingTip) (_a10 = item2.dom) == null ? void 0 : _a10.setAttribute("aria-label", c.headingTip);
             });
           }
           menu.addItem((item2) => {
-            var _a9;
+            var _a10;
             item2.setTitle(c.label).setChecked(c.id === current).onClick(() => {
               choose(c.id);
               this.updateRegionLabel();
               this.renderContextRow();
             });
-            if (c.tip) (_a9 = item2.dom) == null ? void 0 : _a9.setAttribute("aria-label", c.tip);
+            if (c.tip) (_a10 = item2.dom) == null ? void 0 : _a10.setAttribute("aria-label", c.tip);
           });
         }
         menu.showAtMouseEvent(event);
@@ -173239,7 +173285,7 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
    * "‹all› of ‹a sector›" or "‹the belts› of ‹a star system›". No earthly biomes and no Homeland.
    */
   spaceClause(sentence3, key2) {
-    var _a9;
+    var _a10;
     const land = this.land(key2);
     const biome = this.catalogue().find(land.biome);
     const space = (biome == null ? void 0 : biome.space) ? biome : void 0;
@@ -173248,7 +173294,7 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
       this.sentenceLink(
         sentence3,
         "all of space",
-        (_a9 = allOfSpace.title) != null ? _a9 : "",
+        (_a10 = allOfSpace.title) != null ? _a10 : "",
         () => [allOfSpace, ...this.catalogue().space.map((b) => ({ id: b.id, label: `all of ${b.phrase}`, title: b.guide }))],
         void 0,
         (id) => this.landStates[key2] = { biome: id, terrain: "any" }
@@ -173318,14 +173364,14 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
    * "‹British river› names from ‹all of Britain›", "‹Chinese› place names from the ‹Imperial› era, set in…".
    */
   renderNativeSentence(row) {
-    var _a9;
+    var _a10;
     const sentence3 = row.createDiv({ cls: "nameforge-modal__tribal-sentence" });
     const cultures = [
       { id: PLACE_BRITAIN, label: "British" },
       { id: PLACE_BRITISH_RIVERS, label: "British river" },
       ...WORLD_CULTURES.map((c) => ({ id: c.id, label: c.label, title: c.guide }))
     ];
-    const culture = (_a9 = cultures.find((c) => c.id === this.worldCulture)) != null ? _a9 : cultures[0];
+    const culture = (_a10 = cultures.find((c) => c.id === this.worldCulture)) != null ? _a10 : cultures[0];
     this.sentenceLink(sentence3, culture.label, "Culture", () => cultures, this.worldCulture, (id) => {
       this.worldCulture = id != null ? id : PLACE_BRITAIN;
       this.refreshRiverOptions();
@@ -173373,11 +173419,11 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
   }
   /** The name packs and word lists in the names folder, for the slot menus (read fresh whenever a menu opens). */
   async loadSlotFolderOptions() {
-    var _a9;
+    var _a10;
     const packs = (await this.loadBynamePacks()).map((p) => p.name);
     const lists = [];
     const folder = this.app.vault.getFolderByPath((0, import_obsidian12.normalizePath)(this.getFolderPath() || DEFAULT_NAMES_FOLDER));
-    for (const child of (_a9 = folder == null ? void 0 : folder.children) != null ? _a9 : []) {
+    for (const child of (_a10 = folder == null ? void 0 : folder.children) != null ? _a10 : []) {
       if (!(child instanceof import_obsidian12.TFile) || child.extension !== "md") continue;
       try {
         if (isWordListContent(await this.app.vault.cachedRead(child))) lists.push(child.basename);
@@ -173410,7 +173456,7 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
    * `words` is " place names" for place names and nothing for settlement names.
    */
   nativeClauses(sentence3, o) {
-    var _a9;
+    var _a10;
     if (o.britain) {
       sentence3.appendText(`${o.words} from `);
       this.regionLink(sentence3, o.region, o.setRegion);
@@ -173426,7 +173472,7 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
       this.sentenceLink(
         sentence3,
         era.label,
-        (_a9 = era.guide) != null ? _a9 : "Era",
+        (_a10 = era.guide) != null ? _a10 : "Era",
         () => world.eras.map((e) => ({ id: e.id, label: e.label, title: e.guide })),
         era.id,
         (id) => {
@@ -173464,11 +173510,11 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
   }
   /** Exploration's and expansion's clauses, shared with settlement names (urban brief §3). */
   colonialClauses(sentence3, part, o) {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     const phrase = part === "2" ? explorersPhrase : incomersPhrase;
     const tradition = COLONIAL_TRADITIONS.find((t) => {
-      var _a10;
-      return t.id === ((_a10 = o.tradition) != null ? _a10 : "general");
+      var _a11;
+      return t.id === ((_a11 = o.tradition) != null ? _a11 : "general");
     });
     this.sentenceLink(
       sentence3,
@@ -173479,7 +173525,7 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
       (id) => o.setTradition(id === "general" ? void 0 : id)
     );
     sentence3.appendText(part === "2" ? " in " : " who are ");
-    const spaceBiome = (_a9 = this.catalogue().find(this.land(o.landKey).biome)) == null ? void 0 : _a9.space;
+    const spaceBiome = (_a10 = this.catalogue().find(this.land(o.landKey).biome)) == null ? void 0 : _a10.space;
     const contexts = contextPhrasesFor(part, !!spaceBiome).filter(([id]) => colonialContexts(part).some((c) => c.id === id));
     const context2 = (_b4 = contexts.find(([id]) => id === o.context)) != null ? _b4 : contexts[0];
     this.sentenceLink(
@@ -173509,10 +173555,10 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
    * unsettled lands› across ‹any part› of ‹unknown country›". After the colon, the source module's own clauses.
    */
   renderSettlementSentence(row) {
-    var _a9, _b4;
+    var _a10, _b4;
     const s = this.settlementState;
     const sentence3 = row.createDiv({ cls: "nameforge-modal__tribal-sentence" });
-    const size = (_a9 = sizeChoices().find((c) => c.id === s.size)) != null ? _a9 : sizeChoices()[0];
+    const size = (_a10 = sizeChoices().find((c) => c.id === s.size)) != null ? _a10 : sizeChoices()[0];
     this.sentenceLink(
       sentence3,
       size.label,
@@ -173569,9 +173615,9 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
    * History: "settlement names · ‹size› · ‹the source module's label without its base name›".
    */
   async runSettlementNames() {
-    var _a9;
+    var _a10;
     const s = this.settlementState;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const catalogue = await this.readyCatalogue();
     let options;
     let tail;
@@ -173626,9 +173672,9 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
     const aliens = !!colonialPart && !!(found == null ? void 0 : found.space) && s.aliens[colonialPart];
     const recipe = settlementPresetRecipe({ size: s.size, part: colonialPart, region: s.region, tradition, context: context2, biome, terrain: land.terrain, aliens, sources: s.slots[s.setting] });
     const nameParts = colonialPart ? (() => {
-      var _a9;
+      var _a10;
       const t = COLONIAL_TRADITIONS.find((x) => x.id === (tradition != null ? tradition : "general"));
-      return [settingLabel(s.setting), traditionLabel(colonialPart, t.id, t.label), (_a9 = colonialContexts(colonialPart).find((c) => c.id === context2)) == null ? void 0 : _a9.label.toLowerCase()];
+      return [settingLabel(s.setting), traditionLabel(colonialPart, t.id, t.label), (_a10 = colonialContexts(colonialPart).find((c) => c.id === context2)) == null ? void 0 : _a10.label.toLowerCase()];
     })() : ["British", regionPhrase(s.region), found ? biomeInline(found) : void 0];
     const name = [sizeLabel(s.size), ...nameParts].filter(Boolean).join(" \xB7 ");
     const description = settlementSentenceText({ size: s.size, setting: s.setting, region: s.region, tradition, context: context2, biome, terrain: land.terrain, aliens }, custom);
@@ -173647,16 +173693,16 @@ ${text}
   }
   /** Urban brief §8: loading a settlement names preset opens settlement names with its setting, size and choices. */
   async openSettlementPreset(shape, recipeSlots, from) {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const s = this.settlementState;
-    s.size = (_b4 = (_a9 = SETTLEMENT_SIZES.find((x) => x.key === shape.settlement)) == null ? void 0 : _a9.key) != null ? _b4 : "any";
+    s.size = (_b4 = (_a10 = SETTLEMENT_SIZES.find((x) => x.key === shape.settlement)) == null ? void 0 : _a10.key) != null ? _b4 : "any";
     let biome = shape.biome && shape.biome !== "unknown" ? shape.biome : void 0;
     if (biome == null ? void 0 : biome.startsWith("[[")) {
       const name = biome.slice(2, -2);
       const target = this.app.metadataCache.getFirstLinkpathDest(name, from);
       const found = (await this.loadCustomBiomes()).find((b) => {
-        var _a10;
-        return ((_a10 = b.custom) == null ? void 0 : _a10.path) === (target == null ? void 0 : target.path) || b.label === name;
+        var _a11;
+        return ((_a11 = b.custom) == null ? void 0 : _a11.path) === (target == null ? void 0 : target.path) || b.label === name;
       });
       biome = (_c4 = found == null ? void 0 : found.custom) == null ? void 0 : _c4.path;
     }
@@ -173739,8 +173785,8 @@ ${text}
   }
   /** Runs the tribal engine for a sentence state and shows the results as the module does. */
   async runTribal(state, label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const catalogue = await this.readyCatalogue();
     const chosen = catalogue.find(state.biome);
     const guards = await this.loadSafeguards();
@@ -173772,16 +173818,16 @@ ${n.origin}${also}${echo}` };
   }
   /** A preset's values as a sentence state; a biome pack link is looked up among the user's packs. */
   async presetState(preset, from) {
-    var _a9;
+    var _a10;
     let biome = preset.biome === "homeland" ? void 0 : preset.biome;
     if (biome == null ? void 0 : biome.startsWith("[[")) {
       const name = biome.slice(2, -2);
       const target = this.app.metadataCache.getFirstLinkpathDest(name, from);
       const found = (await this.loadCustomBiomes()).find((b) => {
-        var _a10;
-        return ((_a10 = b.custom) == null ? void 0 : _a10.path) === (target == null ? void 0 : target.path) || b.label === name;
+        var _a11;
+        return ((_a11 = b.custom) == null ? void 0 : _a11.path) === (target == null ? void 0 : target.path) || b.label === name;
       });
-      biome = (_a9 = found == null ? void 0 : found.custom) == null ? void 0 : _a9.path;
+      biome = (_a10 = found == null ? void 0 : found.custom) == null ? void 0 : _a10.path;
     }
     return {
       tradition: preset.tradition,
@@ -173795,9 +173841,9 @@ ${n.origin}${also}${echo}` };
   }
   /** Presets brief §9: "Open in tribes and kin groups" applies the preset's choices for this session. */
   async openPresetInModule() {
-    var _a9;
+    var _a10;
     if (this.currentPackType === "recipePack" && this.settlementPreset) {
-      await this.openSettlementPreset(this.settlementPreset, this.settlementPresetSlots, (_a9 = this.currentRecipePath) != null ? _a9 : "");
+      await this.openSettlementPreset(this.settlementPreset, this.settlementPresetSlots, (_a10 = this.currentRecipePath) != null ? _a10 : "");
       return;
     }
     const file = this.currentPresetPath ? this.app.vault.getFileByPath(this.currentPresetPath) : null;
@@ -173961,8 +174007,8 @@ ${n.origin}${also}${echo}` };
   }
   /** GN §14: the finished strings only; history "realms and polities · {setting} · {culture} · {era}…". */
   async runRealms(state = this.realmState, label, problems = []) {
-    var _a9, _b4, _c4;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10, _b4, _c4;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadRealmSafeguards();
     const custom = await this.loadCustomBiomes();
     const catalogue = await this.readyCatalogue();
@@ -174003,10 +174049,10 @@ ${n.origin}${also}${echo}` };
   }
   /** §12.4: every realm safeguard pack in the names folder, merged with the built-in lists. */
   async loadRealmSafeguards() {
-    var _a9;
+    var _a10;
     const folder = this.app.vault.getFolderByPath((0, import_obsidian12.normalizePath)(this.getFolderPath() || DEFAULT_NAMES_FOLDER));
     const packs = [];
-    for (const child of (_a9 = folder == null ? void 0 : folder.children) != null ? _a9 : []) {
+    for (const child of (_a10 = folder == null ? void 0 : folder.children) != null ? _a10 : []) {
       if (!(child instanceof import_obsidian12.TFile) || child.extension !== "md") continue;
       const content = await this.app.vault.cachedRead(child);
       if (isRealmSafeguardPackContent(content)) packs.push(parseSafeguardPack(content));
@@ -174018,14 +174064,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §13: "{culture} · {character or module} · {era}", described by the sentence. */
   openSaveRealmPreset() {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.realmState;
-    const culture = (_b4 = (_a9 = REALM_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = REALM_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const character = REALM_CHARACTERS.find((c) => c.key === state.character);
     const name = [culture, character ? character.menu : SECTION_LABELS.realms].join(" \xB7 ");
     const description = realmSentenceText(realmSentence(state, this.realmLimits(this.customBiomes)));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b5;
+      var _a11, _b5;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -174035,7 +174081,7 @@ ${n.origin}${also}${echo}` };
         setting: "",
         description: text,
         culture: state.culture,
-        character: (_a10 = state.character) != null ? _a10 : "any",
+        character: (_a11 = state.character) != null ? _a11 : "any",
         era: state.era,
         genre: state.genre,
         fantastic: state.fantastic,
@@ -174111,7 +174157,7 @@ ${n.origin}${also}${echo}` };
   }
   /** §2.3: the pack's draw through the word-list `//` path, by the `##` section; undefined when the pack can't be drawn. */
   async peopleDraw(state) {
-    var _a9, _b4;
+    var _a10, _b4;
     const packs = await this.loadBynamePacks();
     const name = state.pack && packs.some((p) => p.name === state.pack) ? state.pack : void 0;
     if (!name) return { notices: [state.pack ? `Pack \u201C${state.pack}\u201D wasn't found; using the typed names.` : "No name packs found; using the typed names."] };
@@ -174119,12 +174165,12 @@ ${n.origin}${also}${echo}` };
     const folder = this.getFolderPath() || DEFAULT_NAMES_FOLDER;
     const { draw: draw3, notices } = await host.packDraw(name, (0, import_obsidian12.normalizePath)(`${folder}/${name}.md`));
     if (!draw3) return { notices };
-    const headings = (_b4 = (_a9 = packs.find((p) => p.name === name)) == null ? void 0 : _a9.headings) != null ? _b4 : [];
+    const headings = (_b4 = (_a10 = packs.find((p) => p.name === name)) == null ? void 0 : _a10.headings) != null ? _b4 : [];
     return { draw: (rng) => draw3(ownerSectionRequest(state, headings), "whole", rng), notices };
   }
   /** §2.3: the names a source gives (the typed names, a pack's, new realms' or new place names). */
   async peopleSourceNames(state, seed, notices) {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const count = this.generationCount;
     let source = state.source;
     if (source === "pack") {
@@ -174136,7 +174182,7 @@ ${n.origin}${also}${echo}` };
         const seen = /* @__PURE__ */ new Set();
         const names = [];
         for (let i = 0; i < count * 20 && names.length < count; i++) {
-          const name = (_a9 = pack.draw(rng)) == null ? void 0 : _a9.trim();
+          const name = (_a10 = pack.draw(rng)) == null ? void 0 : _a10.trim();
           if (!name || seen.has(name.toLowerCase())) continue;
           seen.add(name.toLowerCase());
           names.push(name);
@@ -174168,9 +174214,9 @@ ${n.origin}${also}${echo}` };
   }
   /** §2.3, §9: one row per name; history "peoples and tongues · {era} · {culture} · {source}…". */
   async runPeoples(state = this.peopleState, label, problems = []) {
-    var _a9;
+    var _a10;
     if (this.peopleBoxEl) state = { ...state, names: this.peopleBoxEl.value };
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const seed = seedOverride != null ? seedOverride : Math.random() * 4294967295 >>> 0;
     const notices = [];
     const names = await this.peopleSourceNames(state, seed, notices);
@@ -174190,12 +174236,12 @@ ${n.origin}${also}${echo}` };
   }
   /** §13: "{culture} · Peoples", described by the sentence. */
   openSavePeoplePreset() {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.peopleBoxEl ? { ...this.peopleState, names: this.peopleBoxEl.value } : this.peopleState;
-    const name = `${(_b4 = (_a9 = PEOPLE_CULTURES2.find((c) => c.key === state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General"} \xB7 Peoples`;
+    const name = `${(_b4 = (_a10 = PEOPLE_CULTURES2.find((c) => c.key === state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General"} \xB7 Peoples`;
     const description = peopleSentenceText(peopleSentence(state, this.bynamePacks));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10;
+      var _a11;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -174207,7 +174253,7 @@ ${n.origin}${also}${echo}` };
         culture: state.culture,
         peopleSource: state.source,
         pack: state.source === "pack" ? state.pack : void 0,
-        section: state.source === "pack" ? (_a10 = state.section) != null ? _a10 : "" : "",
+        section: state.source === "pack" ? (_a11 = state.section) != null ? _a11 : "" : "",
         names: parseTypedNames(state.names),
         era: state.era,
         giving: state.giving,
@@ -174240,7 +174286,7 @@ ${n.origin}${also}${echo}` };
   }
   // ── Route names (Route names brief) ──────────────────────────────────────
   routePresetState(p) {
-    var _a9, _b4;
+    var _a10, _b4;
     return chooseRoute(
       {
         culture: p.culture,
@@ -174251,7 +174297,7 @@ ${n.origin}${also}${echo}` };
         tone: p.tone,
         people: p.people,
         series: p.series,
-        scale: (_a9 = p.scale) != null ? _a9 : "any",
+        scale: (_a10 = p.scale) != null ? _a10 : "any",
         ftl: (_b4 = p.ftl) != null ? _b4 : "any"
       },
       "culture",
@@ -174273,8 +174319,8 @@ ${n.origin}${also}${echo}` };
   }
   /** GN §14: the finished strings only; history "route names · {era} · {culture}…". */
   async runRoutes(state = this.routeState, label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadSettlementSafeguards();
     const vocab = await this.loadSettlementVocabulary(guards.safeguards);
     const result = generateRouteNames({
@@ -174304,9 +174350,9 @@ ${n.origin}${also}${echo}` };
   }
   /** The names folder's markdown notes. */
   namesFolderNotes() {
-    var _a9;
+    var _a10;
     const folder = this.app.vault.getFolderByPath((0, import_obsidian12.normalizePath)(this.getFolderPath() || DEFAULT_NAMES_FOLDER));
-    return ((_a9 = folder == null ? void 0 : folder.children) != null ? _a9 : []).filter((c) => c instanceof import_obsidian12.TFile && c.extension === "md");
+    return ((_a10 = folder == null ? void 0 : folder.children) != null ? _a10 : []).filter((c) => c instanceof import_obsidian12.TFile && c.extension === "md");
   }
   /** §12.6: every settlement safeguard pack in the names folder, merged with the built-in lists. */
   async loadSettlementSafeguards(g = ROUTE_DATA.safeguards) {
@@ -174355,8 +174401,8 @@ ${n.origin}${also}${echo}` };
   }
   /** GN §14: the finished strings only; history "inns and taverns · {era} · {culture}…". */
   async runInns(state = this.innState, label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const monumentGuards = await this.loadMonumentGuards();
     const guards = await this.loadSettlementSafeguards(INN_DATA.safeguards);
     const routeGuards = await this.loadSettlementSafeguards();
@@ -174392,14 +174438,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §13: "{culture} · {kind or inns and taverns}", described by the sentence. */
   openSaveInnPreset() {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.innState;
-    const culture = (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const kind = INN_KINDS.find((k) => k.key === state.kind);
     const name = [culture, kind ? kind.menu : SECTION_LABELS.innNames].join(" \xB7 ");
     const description = innSentenceText(innSentence(state));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b5;
+      var _a11, _b5;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -174409,7 +174455,7 @@ ${n.origin}${also}${echo}` };
         setting: "",
         description: text,
         culture: state.culture,
-        region: (_a10 = state.region) != null ? _a10 : "all",
+        region: (_a11 = state.region) != null ? _a11 : "all",
         innKind: (_b5 = state.kind) != null ? _b5 : "any",
         era: state.era,
         fantastic: state.fantastic,
@@ -174488,9 +174534,9 @@ ${n.origin}${also}${echo}` };
       }
       const choices = segment2.field === "pack" ? async () => (await this.loadBynamePacks()).map((p) => ({ id: p.name, label: p.name })) : () => segment2.choices;
       this.sentenceLink(sentence3, segment2.text, segment2.title, choices, segment2.current, (id) => {
-        var _a9;
+        var _a10;
         const next = chooseDeity(this.deityState, segment2.field, id);
-        if (segment2.field === "names" && next.names === "pack" && !next.pack) next.pack = (_a9 = this.bynamePacks[0]) == null ? void 0 : _a9.name;
+        if (segment2.field === "names" && next.names === "pack" && !next.pack) next.pack = (_a10 = this.bynamePacks[0]) == null ? void 0 : _a10.name;
         this.deityState = next;
         if (segment2.field === "names" && next.names === "pack") void this.loadBynamePacks().then(() => this.renderContextRow());
       });
@@ -174498,10 +174544,10 @@ ${n.origin}${also}${echo}` };
   }
   /** §7.1: names from a pack through BT's draw, the section by gender (the first section for neither). */
   async deityDraw(state) {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     if (state.names !== "pack") return { notices: [] };
     const packs = await this.loadBynamePacks();
-    const name = (_b4 = state.pack) != null ? _b4 : (_a9 = packs[0]) == null ? void 0 : _a9.name;
+    const name = (_b4 = state.pack) != null ? _b4 : (_a10 = packs[0]) == null ? void 0 : _a10.name;
     if (!name) return { notices: ["No name packs found; placeholders used."] };
     const host = new RecipeHost(this.app, this.plugin.settings, await this.scanFolderPacks(), void 0, this.catalogue());
     const folder = this.getFolderPath() || DEFAULT_NAMES_FOLDER;
@@ -174515,8 +174561,8 @@ ${n.origin}${also}${echo}` };
   }
   /** GN §14: the finished strings only; history "deities · {era} · {culture}…" (sacred places pass their own). */
   async runDeities(state = this.deityState, label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const s = effectiveDeityState(state);
     const guards = await this.loadSettlementSafeguards(DEITY_DATA.safeguards);
     const vocab = await this.loadSettlementVocabulary(guards.safeguards, deityWordBlocked);
@@ -174551,14 +174597,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §12: "{culture} · {kind or Deities}" or "{culture} · Sacred places", described by the sentence. */
   openSaveDeityPreset(places = false) {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = places ? sacredPlaceAsDeityState(this.sacredPlaceState) : this.deityState;
-    const culture = (_b4 = (_a9 = DEITY_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = DEITY_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const kind = DEITY_KINDS.find((k) => k.key === state.kind);
     const name = [culture, places ? "Sacred places" : kind ? kind.menu : "Deities"].join(" \xB7 ");
     const description = deitySentenceText(places ? sacredPlaceSentence(this.sacredPlaceState) : deitySentence(state, this.bynamePacks.map((p) => p.name)));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b5;
+      var _a11, _b5;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -174568,7 +174614,7 @@ ${n.origin}${also}${echo}` };
         setting: "",
         description: text,
         culture: state.culture,
-        deityKind: (_a10 = state.kind) != null ? _a10 : "any",
+        deityKind: (_a11 = state.kind) != null ? _a11 : "any",
         domain: (_b5 = state.domain) != null ? _b5 : "any",
         gender: state.gender,
         era: state.era,
@@ -174625,8 +174671,8 @@ ${n.origin}${also}${echo}` };
   }
   /** GN §14: the finished strings only; history "events and eras · {era} · {culture}…". */
   async runEvents(state = this.eventState, label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadSettlementSafeguards(EVENT_DATA.safeguards);
     const vocab = await this.loadSettlementVocabulary(guards.safeguards, eventWordBlocked);
     const result = generateEventNames({
@@ -174654,14 +174700,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §12: "{culture} · {kind or events and eras}", described by the sentence. */
   openSaveEventPreset() {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.eventState;
-    const culture = (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const kind = EVENT_KINDS.find((k) => k.key === state.kind);
     const name = [culture, kind ? kind.menu : SECTION_LABELS.eventNames].join(" \xB7 ");
     const description = eventSentenceText(eventSentence(state));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10;
+      var _a11;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -174671,7 +174717,7 @@ ${n.origin}${also}${echo}` };
         setting: "",
         description: text,
         culture: state.culture,
-        eventKind: (_a10 = state.kind) != null ? _a10 : "any",
+        eventKind: (_a11 = state.kind) != null ? _a11 : "any",
         era: state.era,
         fantastic: state.fantastic,
         scale: state.scale,
@@ -174725,8 +174771,8 @@ ${n.origin}${also}${echo}` };
   }
   /** GN §14: the finished strings only; history "money and coins · {era} · {culture}…". A valued coinage's source line is a notice, not a name. */
   async runMoney(state = this.moneyState, label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadSettlementSafeguards(MONEY_DATA.safeguards);
     const vocab = await this.loadSettlementVocabulary(guards.safeguards, moneyWordBlocked);
     const result = generateMoneyNames({
@@ -174755,14 +174801,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §14: "{culture} · {kind or Money}", described by the sentence. */
   openSaveMoneyPreset() {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.moneyState;
-    const culture = (_b4 = (_a9 = findMoneyCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = findMoneyCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const kind = findMoneyKind(state.kind);
     const name = [culture, kind ? kind.menu : "Money"].join(" \xB7 ");
     const description = moneySentenceText(moneySentence(state));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10;
+      var _a11;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -174772,7 +174818,7 @@ ${n.origin}${also}${echo}` };
         setting: "",
         description: text,
         culture: state.culture,
-        moneyKind: (_a10 = state.kind) != null ? _a10 : "any",
+        moneyKind: (_a11 = state.kind) != null ? _a11 : "any",
         era: state.era,
         fantastic: state.fantastic,
         value: state.value,
@@ -174855,8 +174901,8 @@ ${n.origin}${also}${echo}` };
   }
   /** GN §14: the finished names; the season and leap tags are display only, and the system line a notice. History "calendars and festivals · …" / "sky lore · …". */
   async runTime(module2, state = this.timeStateOf(module2), label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadSettlementSafeguards(TIME_SKY.safeguards);
     const vocab = await this.loadSettlementVocabulary(guards.safeguards, timeWordBlocked);
     const custom = await this.loadCustomBiomes();
@@ -174891,14 +174937,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §14: "{culture} · {kind menu}", described by the sentence. */
   openSaveTimePreset(module2) {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     const state = this.timeStateOf(module2);
     const limits = this.timeLimits(this.customBiomes);
-    const culture = (_b4 = (_a9 = findTimeCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = findTimeCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const name = [culture, (_d3 = (_c4 = findTimeKind(state.kind)) == null ? void 0 : _c4.menu) != null ? _d3 : state.kind].join(" \xB7 ");
     const description = timeSentenceText(timeSentence(module2, state, limits));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10;
+      var _a11;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -174912,7 +174958,7 @@ ${n.origin}${also}${echo}` };
         kind: state.kind,
         era: state.era,
         fantastic: state.fantastic,
-        biome: (_a10 = state.biome) != null ? _a10 : "homeland",
+        biome: (_a11 = state.biome) != null ? _a11 : "homeland",
         start: state.start,
         words: state.words,
         tone: state.tone,
@@ -174939,8 +174985,8 @@ ${n.origin}${also}${echo}` };
   }
   // ── Named things (Named things brief) ────────────────────────────────────
   thingState(module2) {
-    var _a9, _b4;
-    return (_b4 = (_a9 = this.thingStates)[module2]) != null ? _b4 : _a9[module2] = { ...DEFAULT_THING_STATE };
+    var _a10, _b4;
+    return (_b4 = (_a10 = this.thingStates)[module2]) != null ? _b4 : _a10[module2] = { ...DEFAULT_THING_STATE };
   }
   thingPresetState(p) {
     const pack = p.owner !== "anyone" && p.owner !== "none";
@@ -174979,7 +175025,7 @@ ${n.origin}${also}${echo}` };
   }
   /** §2.3: the owner pack's draw through the word-list `//` path, by the `##` section; a missing pack runs with placeholders and a notice. */
   async thingDraw(state) {
-    var _a9, _b4;
+    var _a10, _b4;
     if (state.owner !== "pack") return { notices: [] };
     const packs = await this.loadBynamePacks();
     const name = state.pack && packs.some((p) => p.name === state.pack) ? state.pack : void 0;
@@ -174988,13 +175034,13 @@ ${n.origin}${also}${echo}` };
     const folder = this.getFolderPath() || DEFAULT_NAMES_FOLDER;
     const { draw: draw3, notices } = await host.packDraw(name, (0, import_obsidian12.normalizePath)(`${folder}/${name}.md`));
     if (!draw3) return { notices, packName: name };
-    const headings = (_b4 = (_a9 = packs.find((p) => p.name === name)) == null ? void 0 : _a9.headings) != null ? _b4 : [];
+    const headings = (_b4 = (_a10 = packs.find((p) => p.name === name)) == null ? void 0 : _a10.headings) != null ? _b4 : [];
     return { draw: (rng) => draw3(ownerSectionRequest(state, headings), "whole", rng), notices, packName: name };
   }
   /** GN §14: the finished strings (the description is part of the name); history "{module} · {era} · {culture}…". */
   async runThings(module2, state = this.thingState(module2), label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadSettlementSafeguards(THINGS_DATA.safeguards);
     const vocab = await this.loadSettlementVocabulary(guards.safeguards, thingWordBlocked);
     const pack = await this.thingDraw(state);
@@ -175027,13 +175073,13 @@ ${n.origin}${also}${echo}` };
   }
   /** §14: "{culture} · {kind menu}", or "{culture} · {module label}" when kind is Any. */
   openSaveThingPreset(module2) {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     const state = this.thingState(module2);
     const info = THINGS_DATA.modules.find((m) => m.key === module2);
-    const name = [(_b4 = (_a9 = findThingCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General", (_d3 = (_c4 = findThingKind(state.kind)) == null ? void 0 : _c4.menu) != null ? _d3 : info.label].join(" \xB7 ");
+    const name = [(_b4 = (_a10 = findThingCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General", (_d3 = (_c4 = findThingKind(state.kind)) == null ? void 0 : _c4.menu) != null ? _d3 : info.label].join(" \xB7 ");
     const description = thingSentenceText(thingSentence(module2, state, this.bynamePacks));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b5, _c5;
+      var _a11, _b5, _c5;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -175044,7 +175090,7 @@ ${n.origin}${also}${echo}` };
         description: text,
         thingModule: module2,
         culture: state.culture,
-        kind: (_a10 = state.kind) != null ? _a10 : "any",
+        kind: (_a11 = state.kind) != null ? _a11 : "any",
         era: state.era,
         fantastic: state.fantastic,
         tone: state.tone,
@@ -175123,8 +175169,8 @@ ${n.origin}${also}${echo}` };
   }
   /** §6: a new kit; history "settlement kit · {name} · {size} · {era} · {culture}" with the whole block. */
   async runKit(state = this.kitState, label, problems = [], seed) {
-    var _a9;
-    const seedOverride = seed != null ? seed : this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = seed != null ? seed : this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const inputs = await this.kitInputs();
     const kit = generateKit({ catalogue: await this.readyCatalogue(), ...state, seed: seedOverride, safeguards: inputs.safeguards, honourees: inputs.honourees, vocab: inputs.vocab.vocab });
     this.currentSeed = kit.options.seed;
@@ -175145,8 +175191,8 @@ ${n.origin}${also}${echo}` };
   }
   /** §9.3: the settlements folder: the setting, or the names folder plus /Settlements. */
   settlementsFolder() {
-    var _a9;
-    const set = (_a9 = this.plugin.settings.settlementsFolder) == null ? void 0 : _a9.trim();
+    var _a10;
+    const set = (_a10 = this.plugin.settings.settlementsFolder) == null ? void 0 : _a10.trim();
     return (0, import_obsidian12.normalizePath)(set || `${this.getFolderPath() || DEFAULT_NAMES_FOLDER}/Settlements`);
   }
   /** §9.3: "{town}.md" (or "{town} 2.md" …) with frontmatter and the block; never overwrites; opens it. */
@@ -175240,13 +175286,13 @@ ${n.origin}${also}${echo}` };
   }
   /** §11: "{culture} · settlement kit", described by the sentence. */
   openSaveKitPreset() {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.kitState;
-    const culture = (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const name = [culture, SECTION_LABELS.settlementKit].join(" \xB7 ");
     const description = kitSentenceText(kitSentence(state));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10;
+      var _a11;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -175256,7 +175302,7 @@ ${n.origin}${also}${echo}` };
         setting: "",
         description: text,
         culture: state.culture,
-        region: (_a10 = state.region) != null ? _a10 : "all",
+        region: (_a11 = state.region) != null ? _a11 : "all",
         era: state.era,
         fantastic: state.fantastic,
         size: state.size,
@@ -175313,8 +175359,8 @@ ${n.origin}${also}${echo}` };
   }
   /** GN §14: the finished strings only; history "buildings and landmarks · {era} · {culture}…". */
   async runBuildings(state = this.buildingState, label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadSettlementSafeguards(BUILDING_DATA.safeguards);
     const vocab = await this.loadSettlementVocabulary(guards.safeguards, buildingWordBlocked);
     const result = generateBuildingNames({
@@ -175343,14 +175389,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §13: "{culture} · {kind or buildings and landmarks}", described by the sentence. */
   openSaveBuildingPreset() {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.buildingState;
-    const culture = (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const kind = BUILDING_KINDS.find((k) => k.key === state.kind);
     const name = [culture, kind ? kind.menu : SECTION_LABELS.buildingNames].join(" \xB7 ");
     const description = buildingSentenceText(buildingSentence(state));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b5;
+      var _a11, _b5;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -175360,7 +175406,7 @@ ${n.origin}${also}${echo}` };
         setting: "",
         description: text,
         culture: state.culture,
-        region: (_a10 = state.region) != null ? _a10 : "all",
+        region: (_a11 = state.region) != null ? _a11 : "all",
         buildingKind: (_b5 = state.kind) != null ? _b5 : "any",
         era: state.era,
         fantastic: state.fantastic,
@@ -175428,8 +175474,8 @@ ${n.origin}${also}${echo}` };
   /** GN §14: the finished strings only; history "monuments and statues · {era} · {culture}…". With what's named
    * after them on, each name is followed by a colon and its two nearby names. */
   async runMonuments(state = this.monumentState, label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadMonumentGuards();
     const streetGuards = await this.loadSettlementSafeguards(STREET_DATA.safeguards);
     const innGuards = await this.loadSettlementSafeguards(INN_DATA.safeguards);
@@ -175467,14 +175513,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §14.5: "{culture} · {kind or monuments and statues}", described by the sentence. */
   openSaveMonumentPreset() {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.monumentState;
-    const culture = (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const kind = MONUMENT_KINDS.find((k) => k.key === state.kind);
     const name = [culture, kind ? kind.menu : SECTION_LABELS.monumentNames].join(" \xB7 ");
     const description = monumentSentenceText(monumentSentence(state));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b5;
+      var _a11, _b5;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -175484,7 +175530,7 @@ ${n.origin}${also}${echo}` };
         setting: "",
         description: text,
         culture: state.culture,
-        region: (_a10 = state.region) != null ? _a10 : "all",
+        region: (_a11 = state.region) != null ? _a11 : "all",
         monumentKind: (_b5 = state.kind) != null ? _b5 : "any",
         era: state.era,
         fantastic: state.fantastic,
@@ -175543,8 +175589,8 @@ ${n.origin}${also}${echo}` };
   }
   /** GN §14: the finished strings only; history "streets and districts · {era} · {culture}…". */
   async runStreets(state = this.streetState, label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const monumentGuards = await this.loadMonumentGuards();
     const guards = await this.loadSettlementSafeguards(STREET_DATA.safeguards);
     const routeGuards = await this.loadSettlementSafeguards();
@@ -175581,14 +175627,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §14: "{culture} · {kind or streets and districts}", described by the sentence. */
   openSaveStreetPreset() {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.streetState;
-    const culture = (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const kind = STREET_KINDS.find((k) => k.key === state.kind);
     const name = [culture, kind ? kind.menu : SECTION_LABELS.streetNames].join(" \xB7 ");
     const description = streetSentenceText(streetSentence(state));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b5, _c4;
+      var _a11, _b5, _c4;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -175598,7 +175644,7 @@ ${n.origin}${also}${echo}` };
         setting: "",
         description: text,
         culture: state.culture,
-        region: (_a10 = state.region) != null ? _a10 : "all",
+        region: (_a11 = state.region) != null ? _a11 : "all",
         streetKind: (_b5 = state.kind) != null ? _b5 : "any",
         function: (_c4 = state.function) != null ? _c4 : "any",
         era: state.era,
@@ -175628,14 +175674,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §13: "{culture} · {kind or route names}", described by the sentence. */
   openSaveRoutePreset() {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.routeState;
-    const culture = (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const kind = findRouteKind(state.kind);
     const name = [culture, kind ? kind.menu : SECTION_LABELS.routeNames].join(" \xB7 ");
     const description = routeSentenceText(routeSentence(state));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b5;
+      var _a11, _b5;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -175645,7 +175691,7 @@ ${n.origin}${also}${echo}` };
         setting: "",
         description: text,
         culture: state.culture,
-        region: (_a10 = state.region) != null ? _a10 : "all",
+        region: (_a11 = state.region) != null ? _a11 : "all",
         routeKind: (_b5 = state.kind) != null ? _b5 : "any",
         era: state.era,
         fantastic: state.fantastic,
@@ -175675,8 +175721,8 @@ ${n.origin}${also}${echo}` };
   // ── Seas and coasts (Seas and coasts brief) ───────────────────────────────
   /** §2: a waters module's choices, session only. */
   watersState(module2) {
-    var _a9, _b4;
-    return (_b4 = (_a9 = this.watersStates)[module2]) != null ? _b4 : _a9[module2] = defaultWatersState(module2);
+    var _a10, _b4;
+    return (_b4 = (_a10 = this.watersStates)[module2]) != null ? _b4 : _a10[module2] = defaultWatersState(module2);
   }
   watersPresetState(p) {
     return chooseWaters(
@@ -175717,8 +175763,8 @@ ${n.origin}${also}${echo}` };
   }
   /** GN §14: the finished strings only; history "{module} · {era or scale} · {culture}…". */
   async runWaters(module2, state = this.watersState(module2), label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadSettlementSafeguards({ block: module2 === "hyperspaceCharts" ? WATERS_DATA.safeguards.hyper : WATERS_DATA.safeguards.earthly, flag: [], flagListBlocks: false });
     const vocab = await this.loadSettlementVocabulary(guards.safeguards, watersWordBlocked);
     const result = generateWatersNames({
@@ -175753,13 +175799,13 @@ ${n.origin}${also}${echo}` };
   }
   /** §15: "{culture} · {module}", described by the sentence. */
   openSaveWatersPreset(module2) {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.watersState(module2);
-    const culture = (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const name = [culture, SECTION_LABELS[module2]].join(" \xB7 ");
     const description = watersSentenceText(watersSentence(state, module2, this.catalogue()));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b5, _c4, _d3;
+      var _a11, _b5, _c4, _d3;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -175770,7 +175816,7 @@ ${n.origin}${also}${echo}` };
         description: text,
         watersModule: module2,
         culture: state.culture,
-        waterKind: (_a10 = state.kind) != null ? _a10 : "any",
+        waterKind: (_a11 = state.kind) != null ? _a11 : "any",
         ...state.kindClass ? { waterClass: state.kindClass } : {},
         era: state.era,
         where: state.where,
@@ -175785,8 +175831,8 @@ ${n.origin}${also}${echo}` };
         register: state.register
       });
       return this.writePreset(presetName, content, (existing) => {
-        var _a11;
-        return ((_a11 = parseModulePreset(existing, presetName).waters) == null ? void 0 : _a11.watersModule) === module2;
+        var _a12;
+        return ((_a12 = parseModulePreset(existing, presetName).waters) == null ? void 0 : _a12.watersModule) === module2;
       });
     }).open();
   }
@@ -175807,8 +175853,8 @@ ${n.origin}${also}${echo}` };
   // ── Wild lands (Wild lands brief) ─────────────────────────────────────────
   /** §2.4: a terrain module's choices, session only. */
   wildsState(module2) {
-    var _a9, _b4;
-    return (_b4 = (_a9 = this.wildsStates)[module2]) != null ? _b4 : _a9[module2] = defaultWildsState(module2);
+    var _a10, _b4;
+    return (_b4 = (_a10 = this.wildsStates)[module2]) != null ? _b4 : _a10[module2] = defaultWildsState(module2);
   }
   /** §2: the module's sentence. */
   renderWildsSentence(row, module2) {
@@ -175847,13 +175893,13 @@ ${n.origin}${also}${echo}` };
   }
   /** §14: "{culture} · {module}", described by the sentence. */
   openSaveWildsPreset(module2) {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.wildsState(module2);
-    const culture = (_b4 = (_a9 = findRouteCulture(state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = findRouteCulture(state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const name = [culture, SECTION_LABELS[module2]].join(" \xB7 ");
     const description = wildsSentenceText(wildsSentence(state, module2, this.catalogue()));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b5, _c4;
+      var _a11, _b5, _c4;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -175864,7 +175910,7 @@ ${n.origin}${also}${echo}` };
         description: text,
         wildsModule: module2,
         culture: state.culture,
-        wildsKind: (_a10 = state.kind) != null ? _a10 : "any",
+        wildsKind: (_a11 = state.kind) != null ? _a11 : "any",
         ...state.kindClass ? { wildsClass: state.kindClass } : {},
         era: state.era,
         where: state.where,
@@ -175877,8 +175923,8 @@ ${n.origin}${also}${echo}` };
         series: state.series
       });
       return this.writePreset(presetName, content, (existing) => {
-        var _a11;
-        return ((_a11 = parseModulePreset(existing, presetName).wilds) == null ? void 0 : _a11.wildsModule) === module2;
+        var _a12;
+        return ((_a12 = parseModulePreset(existing, presetName).wilds) == null ? void 0 : _a12.wildsModule) === module2;
       });
     }).open();
   }
@@ -175898,8 +175944,8 @@ ${n.origin}${also}${echo}` };
   }
   /** The finished strings only; history "{module} · {era} · {culture}…". */
   async runWilds(module2, state = this.wildsState(module2), label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadSettlementSafeguards({ block: wildsDataOf(module2).safeguards[module2], flag: [], flagListBlocks: false });
     const vocab = await this.loadSettlementVocabulary(guards.safeguards, wildsWordBlocked);
     const result = generateWildsNames({
@@ -175933,8 +175979,8 @@ ${n.origin}${also}${echo}` };
   // ── Ships and spacecraft (Ships brief) ────────────────────────────────────
   /** §2.4: a vessel module's choices, session only. */
   vesselState(module2) {
-    var _a9, _b4;
-    return (_b4 = (_a9 = this.vesselStates)[module2]) != null ? _b4 : _a9[module2] = defaultVesselState(module2);
+    var _a10, _b4;
+    return (_b4 = (_a10 = this.vesselStates)[module2]) != null ? _b4 : _a10[module2] = defaultVesselState(module2);
   }
   vesselPresetState(p) {
     return {
@@ -175966,8 +176012,8 @@ ${n.origin}${also}${echo}` };
   }
   /** GN §14: the finished strings only; history "{module} · {setting} · {culture} · {technology}…". */
   async runVessels(module2, state = this.vesselState(module2), label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadVesselSafeguards(module2);
     const result = generateVesselNames({
       catalogue: await this.readyCatalogue(),
@@ -175998,10 +176044,10 @@ ${n.origin}${also}${echo}` };
   }
   /** §14.5: every vessel safeguard pack in the names folder, merged with the built-in lists. */
   async loadVesselSafeguards(module2) {
-    var _a9;
+    var _a10;
     const folder = this.app.vault.getFolderByPath((0, import_obsidian12.normalizePath)(this.getFolderPath() || DEFAULT_NAMES_FOLDER));
     const packs = [];
-    for (const child of (_a9 = folder == null ? void 0 : folder.children) != null ? _a9 : []) {
+    for (const child of (_a10 = folder == null ? void 0 : folder.children) != null ? _a10 : []) {
       if (!(child instanceof import_obsidian12.TFile) || child.extension !== "md") continue;
       const content = await this.app.vault.cachedRead(child);
       if (isVesselSafeguardPackContent(content)) packs.push(parseSafeguardPack(content));
@@ -176013,14 +176059,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §15: "{culture} · {function or module}", described by the sentence. */
   openSaveVesselPreset(module2) {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.vesselState(module2);
-    const culture = (_b4 = (_a9 = VESSEL_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = VESSEL_CULTURES.find((c) => c.key === state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const fn = moduleFunctions(module2).find((f) => f.key === state.function);
     const name = [culture, fn ? fn.menu : SECTION_LABELS[module2]].join(" \xB7 ");
     const description = vesselSentenceText(vesselSentence(state, module2));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10;
+      var _a11;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -176031,7 +176077,7 @@ ${n.origin}${also}${echo}` };
         description: text,
         vesselModule: module2,
         culture: state.culture,
-        function: (_a10 = state.function) != null ? _a10 : "any",
+        function: (_a11 = state.function) != null ? _a11 : "any",
         technology: state.technology,
         genre: state.genre,
         fantastic: state.fantastic,
@@ -176043,8 +176089,8 @@ ${n.origin}${also}${echo}` };
         ...state.naming ? { naming: state.naming } : {}
       });
       return this.writePreset(presetName, content, (existing) => {
-        var _a11;
-        return ((_a11 = parseModulePreset(existing, presetName).vessel) == null ? void 0 : _a11.vesselModule) === module2;
+        var _a12;
+        return ((_a12 = parseModulePreset(existing, presetName).vessel) == null ? void 0 : _a12.vesselModule) === module2;
       });
     }).open();
   }
@@ -176065,17 +176111,17 @@ ${n.origin}${also}${echo}` };
   // ── Bynames and titles (Bynames brief) ────────────────────────────────────
   /** §2.5: a bynames module's choices, session only. */
   bynameState(module2) {
-    var _a9, _b4;
-    return (_b4 = (_a9 = this.bynameStates)[module2]) != null ? _b4 : _a9[module2] = { ...DEFAULT_BYNAME_STATE };
+    var _a10, _b4;
+    return (_b4 = (_a10 = this.bynameStates)[module2]) != null ? _b4 : _a10[module2] = { ...DEFAULT_BYNAME_STATE };
   }
   /** §2.2: the vault's people packs (not place packs, word lists or recipes) and their `##` headings. */
   async loadBynamePacks() {
     const index = await this.scanFolderPacks();
     const packs = index.filter((e) => !e.parsed.template && ["breakdownPack", "listPack", "compoundPack", "mixPack"].includes(e.parsed.packType)).map((e) => {
-      var _a9, _b4;
+      var _a10, _b4;
       return {
         name: e.path.split("/").pop().replace(/\.md$/i, ""),
-        headings: e.parsed.packType === "compoundPack" ? compoundTitles(compoundPartData(e.parsed)) : ((_b4 = (_a9 = e.parsed.sectioned) == null ? void 0 : _a9.sections) != null ? _b4 : []).map((s) => s.name)
+        headings: e.parsed.packType === "compoundPack" ? compoundTitles(compoundPartData(e.parsed)) : ((_b4 = (_a10 = e.parsed.sectioned) == null ? void 0 : _a10.sections) != null ? _b4 : []).map((s) => s.name)
       };
     }).sort((a, b) => a.name.localeCompare(b.name));
     this.bynamePacks = packs;
@@ -176096,9 +176142,9 @@ ${n.origin}${also}${echo}` };
       }
       const choices = segment2.field === "pack" ? async () => (await this.loadBynamePacks()).map((p) => ({ id: p.name, label: p.name })) : () => segment2.choices;
       this.sentenceLink(sentence3, segment2.text, segment2.title, choices, segment2.current, (id) => {
-        var _a9;
+        var _a10;
         const next = chooseByname(this.bynameState(module2), segment2.field, id, module2);
-        if (segment2.field === "source" && next.source === "pack" && !next.pack) next.pack = (_a9 = this.bynamePacks[0]) == null ? void 0 : _a9.name;
+        if (segment2.field === "source" && next.source === "pack" && !next.pack) next.pack = (_a10 = this.bynamePacks[0]) == null ? void 0 : _a10.name;
         this.bynameStates[module2] = next;
         if (segment2.field === "source" && next.source === "pack") void this.loadBynamePacks().then(() => this.renderContextRow());
       });
@@ -176106,10 +176152,10 @@ ${n.origin}${also}${echo}` };
   }
   /** §2.4: the pack's draw through the word-list `//` path, with the section by role and sex. */
   async bynameDraw(state) {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     if (state.source !== "pack") return { notices: [] };
     const packs = await this.loadBynamePacks();
-    const name = (_b4 = state.pack) != null ? _b4 : (_a9 = packs[0]) == null ? void 0 : _a9.name;
+    const name = (_b4 = state.pack) != null ? _b4 : (_a10 = packs[0]) == null ? void 0 : _a10.name;
     if (!name) return { notices: ["No name packs found; placeholders used."] };
     const host = new RecipeHost(this.app, this.plugin.settings, await this.scanFolderPacks(), void 0, this.catalogue());
     const folder = this.getFolderPath() || DEFAULT_NAMES_FOLDER;
@@ -176124,8 +176170,8 @@ ${n.origin}${also}${echo}` };
   }
   /** §13: the finished strings only; history "{module} · {setting} · {culture}…". */
   async runBynames(module2, state = this.bynameState(module2), label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadBynameSafeguards();
     const pack = await this.bynameDraw(state);
     const result = generateBynames({
@@ -176159,10 +176205,10 @@ ${n.origin}${also}${echo}` };
   }
   /** §11.7: every byname safeguard pack in the names folder, merged with the built-in lists. */
   async loadBynameSafeguards() {
-    var _a9;
+    var _a10;
     const folder = this.app.vault.getFolderByPath((0, import_obsidian12.normalizePath)(this.getFolderPath() || DEFAULT_NAMES_FOLDER));
     const packs = [];
-    for (const child of (_a9 = folder == null ? void 0 : folder.children) != null ? _a9 : []) {
+    for (const child of (_a10 = folder == null ? void 0 : folder.children) != null ? _a10 : []) {
       if (!(child instanceof import_obsidian12.TFile) || child.extension !== "md") continue;
       const content = await this.app.vault.cachedRead(child);
       if (isBynameSafeguardPackContent(content)) packs.push(parseSafeguardPack(content));
@@ -176174,14 +176220,14 @@ ${n.origin}${also}${echo}` };
   }
   /** §12: "{culture} · {kind or module}", described by the sentence. */
   openSaveBynamePreset(module2) {
-    var _a9, _b4;
+    var _a10, _b4;
     const state = this.bynameState(module2);
-    const culture = (_b4 = (_a9 = BYNAME_CULTURES_5C.find((c) => c.key === state.culture)) == null ? void 0 : _a9.label) != null ? _b4 : "General";
+    const culture = (_b4 = (_a10 = BYNAME_CULTURES_5C.find((c) => c.key === state.culture)) == null ? void 0 : _a10.label) != null ? _b4 : "General";
     const kind = moduleKinds(module2).find((k) => k.key === state.kind);
     const name = [culture, kind ? kind.menu : SECTION_LABELS[module2]].join(" \xB7 ");
     const description = bynameSentenceText(bynameSentence(state, module2, this.bynamePacks));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b5;
+      var _a11, _b5;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -176192,7 +176238,7 @@ ${n.origin}${also}${echo}` };
         description: text,
         bynameModule: module2,
         culture: state.culture,
-        kind: (_a10 = state.kind) != null ? _a10 : "any",
+        kind: (_a11 = state.kind) != null ? _a11 : "any",
         genre: state.genre,
         fantastic: state.fantastic,
         tone: state.tone,
@@ -176205,8 +176251,8 @@ ${n.origin}${also}${echo}` };
         section: (_b5 = state.section) != null ? _b5 : "gender"
       });
       return this.writePreset(presetName, content, (existing) => {
-        var _a11;
-        return ((_a11 = parseModulePreset(existing, presetName).byname) == null ? void 0 : _a11.bynameModule) === module2;
+        var _a12;
+        return ((_a12 = parseModulePreset(existing, presetName).byname) == null ? void 0 : _a12.bynameModule) === module2;
       });
     }).open();
   }
@@ -176241,15 +176287,15 @@ ${n.origin}${also}${echo}` };
   }
   /** Presets brief §8.1: the Save as preset button, for the modules that have presets. */
   refreshSavePreset() {
-    var _a9;
+    var _a10;
     const section = this.activeSection;
-    (_a9 = this.savePresetButton) == null ? void 0 : _a9.toggle(
+    (_a10 = this.savePresetButton) == null ? void 0 : _a10.toggle(
       section === "tribalNames" || !!familyForSection(section) || BYNAME_SECTIONS.includes(section) || VESSEL_SECTIONS.includes(section) || WATERS_SECTIONS.includes(section) || WILDS_LIKE_SECTIONS.includes(section) || section === "realms" || section === "peoplesTongues" || section === "routeNames" || section === "streetNames" || section === "innNames" || section === "buildingNames" || section === "monumentNames" || section === "settlementNames" && this.settlementPresetable() || section === "settlementKit" || section === "eventNames" || section === "moneyNames" || section === "calendarNames" || section === "skyNames" || THING_SECTIONS.includes(section) || section === "deityNames" || section === "sacredPlaces" || !!COLONIAL_SECTION_PART[section] || section === "placeShapes" && !this.placeIsRivers()
     );
   }
   /** Presets brief §8.2: the dialogue, prefilled from the module's choices and sentence. */
   async openSavePreset() {
-    var _a9;
+    var _a10;
     if (this.activeSection === "settlementNames") {
       await this.openSaveSettlementPreset();
       return;
@@ -176333,12 +176379,12 @@ ${n.origin}${also}${echo}` };
     }
     const custom = await this.loadCustomBiomes();
     const state = this.tribalState();
-    const tradition = (_a9 = findTradition(state.tradition)) != null ? _a9 : TRIBAL_TRADITIONS[0];
+    const tradition = (_a10 = findTradition(state.tradition)) != null ? _a10 : TRIBAL_TRADITIONS[0];
     const biome = this.catalogue().find(state.biome);
     const name = `${tradition.label} \xB7 ${biome ? biomeInline(biome) : "homeland"}`;
     const description = tribalSentenceText(tribalSentence(state, this.tribalLimits(custom)));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10, _b4;
+      var _a11, _b4;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -176351,7 +176397,7 @@ ${n.origin}${also}${echo}` };
         biome: biome ? biome.custom ? `[[${biome.label}]]` : biome.id : "homeland",
         terrain: state.terrain || "any",
         register: state.register,
-        groupType: (_a10 = state.groupType) != null ? _a10 : "any",
+        groupType: (_a11 = state.groupType) != null ? _a11 : "any",
         perspective: (_b4 = state.perspective) != null ? _b4 : "any",
         hostile: !!state.hostile
       });
@@ -176363,7 +176409,7 @@ ${n.origin}${also}${echo}` };
    * expansion save as module presets, with the closing choice and each slot's source.
    */
   async openSavePlacePreset() {
-    var _a9;
+    var _a10;
     const custom = await this.loadCustomBiomes();
     const colonialPart = COLONIAL_SECTION_PART[this.activeSection];
     if (!colonialPart && !(this.activeSection === "placeShapes" && !this.placeIsRivers())) return;
@@ -176377,13 +176423,13 @@ ${n.origin}${also}${echo}` };
       const found = this.catalogue().find(state.land.biome);
       const part = colonialPart === "2" ? "new-land" : "established";
       const t = COLONIAL_TRADITIONS.find((x) => {
-        var _a10;
-        return x.id === ((_a10 = state.tradition) != null ? _a10 : "general");
+        var _a11;
+        return x.id === ((_a11 = state.tradition) != null ? _a11 : "general");
       });
       const sentence3 = slotSentence(slotPartOf(colonialPart), state.sources);
       name = `${traditionLabel(colonialPart, t.id, t.label)} \xB7 ${SECTION_LABELS[this.activeSection]}`;
       description = `${wizardSentenceText(part, { tradition: t.id, context: state.context, biome: found == null ? void 0 : found.id, terrain: state.land.terrain, aliens: state.aliens }, custom)}.${sentence3 ? ` ${slotSegmentsText(sentence3)}` : ""}`;
-      const contextId = (_a9 = state.context) != null ? _a9 : CONTEXT_PHRASES[colonialPart][0][0];
+      const contextId = (_a10 = state.context) != null ? _a10 : CONTEXT_PHRASES[colonialPart][0][0];
       make = (presetName, text) => modulePresetContent(colonialPresetOf(colonialPart, state, contextId, { packName: presetName, description: text, biome: biomeText(found) }));
       owns = (existing, presetName) => !!(colonialPart === "2" ? parseModulePreset(existing, presetName).exploration : parseModulePreset(existing, presetName).expansion);
     } else if (this.placeIsBritain()) {
@@ -176431,22 +176477,22 @@ ${n.origin}${also}${echo}` };
   }
   /** A preset's "[[Salt Marshes]]" biome link, as the land's biome: the pack's path (as the tribal preset does). */
   async presetLand(land, from) {
-    var _a9, _b4;
-    if (!((_a9 = land.biome) == null ? void 0 : _a9.startsWith("[["))) return land;
+    var _a10, _b4;
+    if (!((_a10 = land.biome) == null ? void 0 : _a10.startsWith("[["))) return land;
     const name = land.biome.slice(2, -2);
     const target = this.app.metadataCache.getFirstLinkpathDest(name, from);
     const found = (await this.loadCustomBiomes()).find((b) => {
-      var _a10;
-      return ((_a10 = b.custom) == null ? void 0 : _a10.path) === (target == null ? void 0 : target.path) || b.label === name;
+      var _a11;
+      return ((_a11 = b.custom) == null ? void 0 : _a11.path) === (target == null ? void 0 : target.path) || b.label === name;
     });
     return { ...land, biome: (_b4 = found == null ? void 0 : found.custom) == null ? void 0 : _b4.path };
   }
   placeRunOptions(catalogue) {
-    var _a9;
+    var _a10;
     return {
       catalogue,
       count: this.generationCount,
-      seed: this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0,
+      seed: this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0,
       faithfulness: this.plugin.settings.faithfulness,
       strictness: this.plugin.settings.strictness
     };
@@ -176551,14 +176597,14 @@ ${n.origin}${also}${echo}` };
   }
   /** Group brief §13: "{tradition} · {type or family} · {setting}", described by the sentence. */
   openSaveGroupPreset(family) {
-    var _a9;
+    var _a10;
     const state = this.groupState(family);
-    const tradition = (_a9 = findTradition(state.tradition)) != null ? _a9 : TRIBAL_TRADITIONS[0];
+    const tradition = (_a10 = findTradition(state.tradition)) != null ? _a10 : TRIBAL_TRADITIONS[0];
     const type = family.types.find((t) => t.key === state.type);
     const name = [tradition.label, type ? type.menu : family.label, SETTING_PHRASES[groupSetting(state.genre, state.fantastic)]].join(" \xB7 ");
     const description = groupSentenceText(groupSentence(state, family));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
-      var _a10;
+      var _a11;
       if (!presetName) {
         new import_obsidian12.Notice("nameForge: give the preset a name.");
         return false;
@@ -176569,7 +176615,7 @@ ${n.origin}${also}${echo}` };
         description: text,
         family: family.key,
         tradition: state.tradition,
-        groupType: (_a10 = state.type) != null ? _a10 : "any",
+        groupType: (_a11 = state.type) != null ? _a11 : "any",
         genre: state.genre,
         fantastic: state.genre === "scifi" ? false : state.fantastic,
         form: state.form,
@@ -176581,8 +176627,8 @@ ${n.origin}${also}${echo}` };
         ...effectiveScale(state) !== "any" ? { scale: effectiveScale(state) } : {}
       });
       return this.writePreset(presetName, content, (existing) => {
-        var _a11;
-        return ((_a11 = parseModulePreset(existing, presetName).group) == null ? void 0 : _a11.family) === family.key;
+        var _a12;
+        return ((_a12 = parseModulePreset(existing, presetName).group) == null ? void 0 : _a12.family) === family.key;
       });
     }).open();
   }
@@ -176638,8 +176684,8 @@ ${n.origin}${also}${echo}` };
   }
   /** Group brief §2: a group-name module's choices (session only), per family. */
   groupState(family) {
-    var _a9, _b4, _c4;
-    return (_c4 = (_a9 = this.groupStates)[_b4 = family.key]) != null ? _c4 : _a9[_b4] = { ...DEFAULT_GROUP_STATE };
+    var _a10, _b4, _c4;
+    return (_c4 = (_a10 = this.groupStates)[_b4 = family.key]) != null ? _c4 : _a10[_b4] = { ...DEFAULT_GROUP_STATE };
   }
   /** Group brief §2: the module's sentence, rendered as tribes and kin groups' is. */
   renderGroupSentence(row, family) {
@@ -176657,8 +176703,8 @@ ${n.origin}${also}${echo}` };
   }
   /** Group brief §14: names only, no details; history "{module} · {setting} · {tradition}". */
   async runGroupNames(family, state = this.groupState(family), label, problems = []) {
-    var _a9;
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    var _a10;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     const guards = await this.loadGroupSafeguards();
     let result;
     try {
@@ -176696,10 +176742,10 @@ ${n.origin}${also}${echo}` };
   }
   /** Group brief §12.6: every group safeguard pack in the names folder, merged with the built-in lists. */
   async loadGroupSafeguards() {
-    var _a9;
+    var _a10;
     const folder = this.app.vault.getFolderByPath((0, import_obsidian12.normalizePath)(this.getFolderPath() || DEFAULT_NAMES_FOLDER));
     const packs = [];
-    for (const child of (_a9 = folder == null ? void 0 : folder.children) != null ? _a9 : []) {
+    for (const child of (_a10 = folder == null ? void 0 : folder.children) != null ? _a10 : []) {
       if (!(child instanceof import_obsidian12.TFile) || child.extension !== "md") continue;
       const content = await this.app.vault.cachedRead(child);
       if (isGroupSafeguardPackContent(content)) packs.push(parseSafeguardPack(content));
@@ -176711,10 +176757,10 @@ ${n.origin}${also}${echo}` };
   }
   /** Land brief §10: every tribal safeguard pack in the names folder, merged with the built-in lists. */
   async loadSafeguards() {
-    var _a9;
+    var _a10;
     const folder = this.app.vault.getFolderByPath((0, import_obsidian12.normalizePath)(this.getFolderPath() || DEFAULT_NAMES_FOLDER));
     const packs = [];
-    for (const child of (_a9 = folder == null ? void 0 : folder.children) != null ? _a9 : []) {
+    for (const child of (_a10 = folder == null ? void 0 : folder.children) != null ? _a10 : []) {
       if (!(child instanceof import_obsidian12.TFile) || child.extension !== "md") continue;
       const content = await this.app.vault.cachedRead(child);
       if (isSafeguardPackContent(content)) packs.push(parseSafeguardPack(content));
@@ -176773,8 +176819,8 @@ ${n.origin}${also}${echo}` };
   }
   /** The river options button: river names, and place names' British river names. */
   refreshRiverOptions() {
-    var _a9;
-    (_a9 = this.riverOptionsButton) == null ? void 0 : _a9.toggle(this.activeSection === "riverNames" || this.activeSection === "placeShapes" && this.placeIsRivers());
+    var _a10;
+    (_a10 = this.riverOptionsButton) == null ? void 0 : _a10.toggle(this.activeSection === "riverNames" || this.activeSection === "placeShapes" && this.placeIsRivers());
   }
   /** Land brief §8.1: river names' options menu. */
   openRiverOptions(evt) {
@@ -176852,8 +176898,8 @@ ${n.origin}${also}${echo}` };
   async enterAgeingSection() {
     const index = await this.scanFolderPacks();
     this.ageingPacks = index.filter((entry) => !entry.parsed.template).map((entry) => {
-      var _a9;
-      const label = entry.parsed.packName || ((_a9 = entry.path.split("/").pop()) == null ? void 0 : _a9.replace(/\.md$/i, "")) || entry.path;
+      var _a10;
+      const label = entry.parsed.packName || ((_a10 = entry.path.split("/").pop()) == null ? void 0 : _a10.replace(/\.md$/i, "")) || entry.path;
       return { path: entry.path, label, reason: this.targetPackReason(entry, index) };
     }).sort((a, b) => a.label.localeCompare(b.label));
     if (this.ageingTargetPath && !this.ageingPacks.some((p) => p.path === this.ageingTargetPath && !p.reason)) {
@@ -176878,7 +176924,7 @@ ${n.origin}${also}${echo}` };
    * names for Breakdown, List and Place; the weighted blend for Mix. Returns a reason on failure.
    */
   ageingTargetNames(entry, index) {
-    var _a9;
+    var _a10;
     const { parsed } = entry;
     if (parsed.packType === "mixPack") {
       const resolved = resolveMixSources((0, import_obsidian12.normalizePath)(entry.path), parsed, index);
@@ -176887,12 +176933,12 @@ ${n.origin}${also}${echo}` };
       return { names: distinct, corpus: buildWeightedCorpus(resolved.sources), endings: [] };
     }
     const names = extractNamesFromMarkdown(parsed.names.join("\n"));
-    const endings = parsed.packType === "placePack" && ((_a9 = parsed.placeGenerator) != null ? _a9 : "breakdown") === "breakdown" ? PlaceNameModel.build(names).endings.map((e) => e.suffix).filter((x) => x) : [];
+    const endings = parsed.packType === "placePack" && ((_a10 = parsed.placeGenerator) != null ? _a10 : "breakdown") === "breakdown" ? PlaceNameModel.build(names).endings.map((e) => e.suffix).filter((x) => x) : [];
     return { names, corpus: names, endings };
   }
   async runAgeing() {
-    var _a9, _b4, _c4, _d3, _e3, _f, _g;
-    const source = (_b4 = (_a9 = this.ageingSourceInput) == null ? void 0 : _a9.value.trim()) != null ? _b4 : "";
+    var _a10, _b4, _c4, _d3, _e3, _f, _g;
+    const source = (_b4 = (_a10 = this.ageingSourceInput) == null ? void 0 : _a10.value.trim()) != null ? _b4 : "";
     const problem = validateSource(source);
     if (problem) {
       new import_obsidian12.Notice(`nameForge: ${problem}`);
@@ -176937,10 +176983,10 @@ ${n.origin}${also}${echo}` };
     this.setStatus((_g = result.notice) != null ? _g : "");
   }
   async recordAgeingHistory(label) {
-    var _a9;
+    var _a10;
     if (this.currentSeed === null) return;
     const entry = { timestamp: formatHistoryTimestamp(/* @__PURE__ */ new Date()), seed: this.currentSeed, label };
-    this.plugin.settings.ageingHistory = [entry, ...(_a9 = this.plugin.settings.ageingHistory) != null ? _a9 : []].slice(0, MAX_HISTORY_ENTRIES);
+    this.plugin.settings.ageingHistory = [entry, ...(_a10 = this.plugin.settings.ageingHistory) != null ? _a10 : []].slice(0, MAX_HISTORY_ENTRIES);
     await this.plugin.saveSettings();
   }
   /** Ageing results: final name with its trail beneath, selectable and insertable like Generate's. */
@@ -177016,10 +177062,10 @@ ${n.origin}${also}${echo}` };
     update();
   }
   unmount() {
-    var _a9, _b4;
+    var _a10, _b4;
     activeDocument.removeEventListener("click", this.handlePackDropdownOutsideClick);
     this.closePackDropdown();
-    (_a9 = this.rootEl) == null ? void 0 : _a9.empty();
+    (_a10 = this.rootEl) == null ? void 0 : _a10.empty();
     this.rootEl = null;
     this.resultsEl = null;
     this.statusEl = null;
@@ -177067,7 +177113,7 @@ ${n.origin}${also}${echo}` };
   }
   /** Parks the active module's results, seed and status, then shows `section`'s (empty the first time). */
   swapSectionView(section) {
-    var _a9, _b4;
+    var _a10, _b4;
     if (!this.rootEl || !this.resultsEl || section === this.activeSection) return;
     this.sectionViews.set(this.activeSection, {
       resultsEl: this.resultsEl,
@@ -177075,7 +177121,7 @@ ${n.origin}${also}${echo}` };
       seedLocked: this.seedLocked,
       seedInputEl: this.seedInputEl,
       seedLockButton: this.seedLockButton,
-      status: (_b4 = (_a9 = this.statusEl) == null ? void 0 : _a9.textContent) != null ? _b4 : ""
+      status: (_b4 = (_a10 = this.statusEl) == null ? void 0 : _a10.textContent) != null ? _b4 : ""
     });
     this.resultsEl.hide();
     const view = this.sectionViews.get(section);
@@ -177114,15 +177160,15 @@ ${n.origin}${also}${echo}` };
     }
   }
   openPackDropdown() {
-    var _a9, _b4;
+    var _a10, _b4;
     this.isPackDropdownOpen = true;
-    (_a9 = this.packDropdownMenuEl) == null ? void 0 : _a9.show();
+    (_a10 = this.packDropdownMenuEl) == null ? void 0 : _a10.show();
     (_b4 = this.packDropdownTrigger) == null ? void 0 : _b4.setAttribute("aria-expanded", "true");
   }
   closePackDropdown() {
-    var _a9, _b4;
+    var _a10, _b4;
     this.isPackDropdownOpen = false;
-    (_a9 = this.packDropdownMenuEl) == null ? void 0 : _a9.hide();
+    (_a10 = this.packDropdownMenuEl) == null ? void 0 : _a10.hide();
     (_b4 = this.packDropdownTrigger) == null ? void 0 : _b4.setAttribute("aria-expanded", "false");
   }
   updatePackDropdownTrigger(packPath, packType, subGenerator) {
@@ -177131,8 +177177,8 @@ ${n.origin}${also}${echo}` };
   }
   /** The pack box label: the session hint while it is showing, otherwise the loaded pack. */
   renderPackTrigger() {
-    var _a9, _b4;
-    (_a9 = this.packDropdownIconEl) == null ? void 0 : _a9.toggle(!this.showSessionHint);
+    var _a10, _b4;
+    (_a10 = this.packDropdownIconEl) == null ? void 0 : _a10.toggle(!this.showSessionHint);
     if (this.showSessionHint) {
       if (this.packDropdownLabelEl) this.packDropdownLabelEl.textContent = SESSION_HINT;
       return;
@@ -177168,8 +177214,8 @@ ${n.origin}${also}${echo}` };
       return;
     }
     packs.forEach(({ path, packType, compoundGenerator }) => {
-      var _a9;
-      const label = ((_a9 = path.split("/").pop()) == null ? void 0 : _a9.replace(/\.md$/i, "")) || path;
+      var _a10;
+      const label = ((_a10 = path.split("/").pop()) == null ? void 0 : _a10.replace(/\.md$/i, "")) || path;
       const item2 = this.packDropdownMenuEl.createEl("button", {
         cls: "nameforge-modal__pack-dropdown-item",
         attr: { type: "button" }
@@ -177205,8 +177251,8 @@ ${n.origin}${also}${echo}` };
     return resolveNamesFolderPath(this.plugin.settings.folderPath, this.plugin.settings.namesFilePath);
   }
   getResolvedFilePath() {
-    var _a9;
-    const configured = (_a9 = this.plugin.settings.namesFilePath) == null ? void 0 : _a9.trim();
+    var _a10;
+    const configured = (_a10 = this.plugin.settings.namesFilePath) == null ? void 0 : _a10.trim();
     if (configured == null ? void 0 : configured.toLowerCase().endsWith(".md")) {
       return configured;
     }
@@ -177234,7 +177280,7 @@ ${n.origin}${also}${echo}` };
     });
   }
   async saveToConfiguredFile(namesText, templateOf, placeGenerator) {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const filePath = this.getResolvedFilePath();
     if (!filePath) {
       this.setStatus("No folder set for name packs. Set one first.");
@@ -177245,7 +177291,7 @@ ${n.origin}${also}${echo}` };
       this.setStatus("No names to save. Enter at least one name.");
       return;
     }
-    const sectioned = this.currentPackType === "listPack" || this.currentPackType === "breakdownPack" || this.currentPackType === "placePack" ? (_a9 = parseNameSections(namesText)) != null ? _a9 : void 0 : void 0;
+    const sectioned = this.currentPackType === "listPack" || this.currentPackType === "breakdownPack" || this.currentPackType === "placePack" ? (_a10 = parseNameSections(namesText)) != null ? _a10 : void 0 : void 0;
     const normalizedFilePath = (0, import_obsidian12.normalizePath)(filePath);
     const folderPath = normalizedFilePath.includes("/") ? normalizedFilePath.substring(0, normalizedFilePath.lastIndexOf("/")) : "";
     if (folderPath && !this.app.vault.getFolderByPath(folderPath)) {
@@ -177294,7 +177340,7 @@ ${n.origin}${also}${echo}` };
     if (short.length > 0) new import_obsidian12.Notice(shortListsSaveNotice(short), 1e4);
   }
   async saveCompoundToConfiguredFile(parts, generator, joining, templateOf, options = {}) {
-    var _a9, _b4;
+    var _a10, _b4;
     const filePath = this.getResolvedFilePath();
     if (!filePath) {
       this.setStatus("No folder set for name packs. Set one first.");
@@ -177310,7 +177356,7 @@ ${n.origin}${also}${echo}` };
       this.setStatus(`Folder not found at ${folderPath}. Select or create it first.`);
       return;
     }
-    const packName = (_b4 = (_a9 = this.plugin.settings.packName) == null ? void 0 : _a9.trim()) != null ? _b4 : "";
+    const packName = (_b4 = (_a10 = this.plugin.settings.packName) == null ? void 0 : _a10.trim()) != null ? _b4 : "";
     const nameIssue = nameProblem(packName);
     if (nameIssue) {
       this.setStatus(nameIssue);
@@ -177345,7 +177391,7 @@ ${n.origin}${also}${echo}` };
     );
   }
   async saveMixToConfiguredFile(sources2, templateOf) {
-    var _a9, _b4;
+    var _a10, _b4;
     const filePath = this.getResolvedFilePath();
     if (!filePath) {
       this.setStatus("No folder set for name packs. Set one first.");
@@ -177361,7 +177407,7 @@ ${n.origin}${also}${echo}` };
       this.setStatus(`Folder not found at ${folderPath}. Select or create it first.`);
       return;
     }
-    const packName = (_b4 = (_a9 = this.plugin.settings.packName) == null ? void 0 : _a9.trim()) != null ? _b4 : "";
+    const packName = (_b4 = (_a10 = this.plugin.settings.packName) == null ? void 0 : _a10.trim()) != null ? _b4 : "";
     const nameIssue = nameProblem(packName);
     if (nameIssue) {
       this.setStatus(nameIssue);
@@ -177483,14 +177529,14 @@ ${n.origin}${also}${echo}` };
   }
   /** No packs of the user's own: the built-in example packs, with a note saying so. */
   async showExamplePacks(options) {
-    var _a9;
+    var _a10;
     const examples = examplePacks().map((e) => {
       const parsed = parseNamesFileContent(e.content);
       return { path: e.path, packType: parsed.packType, compoundGenerator: parsed.compoundGenerator };
     });
     this.renderPackDropdownMenu(examples, true);
     const lastUsed = this.plugin.settings.namesFilePath;
-    const selected = (_a9 = examples.find((e) => e.path === lastUsed)) != null ? _a9 : examples[0];
+    const selected = (_a10 = examples.find((e) => e.path === lastUsed)) != null ? _a10 : examples[0];
     if (options.preserveSelection && selected.path === lastUsed) {
       this.updatePackDropdownTrigger(selected.path, selected.packType, packSubGenerator(selected.packType, selected.compoundGenerator));
       return;
@@ -177498,7 +177544,7 @@ ${n.origin}${also}${echo}` };
     await this.loadPack(selected.path);
   }
   async loadPack(packPath) {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     const example = isExamplePackPath(packPath) ? examplePacks().find((e) => e.path === packPath) : void 0;
     const file = example ? null : this.app.vault.getFileByPath((0, import_obsidian12.normalizePath)(packPath));
     if (!example && !(file instanceof import_obsidian12.TFile)) {
@@ -177522,7 +177568,7 @@ ${n.origin}${also}${echo}` };
     }
     this.currentRecipePath = void 0;
     this.currentPresetPath = void 0;
-    (_a9 = this.openPresetButton) == null ? void 0 : _a9.hide();
+    (_a10 = this.openPresetButton) == null ? void 0 : _a10.hide();
     const resolved = await this.resolvePackTemplate(packPath, parseNamesFileContent(content));
     const parsed = resolved.parsed;
     this.currentTemplateError = resolved.error;
@@ -177585,7 +177631,7 @@ ${n.origin}${also}${echo}` };
   /** A recipe pack (§6): no names of its own; it generates place names from shapes. */
   /** Presets brief §9: a tribal preset; its problems show in the status line, as a recipe's do. */
   async loadTribalPreset(file, content) {
-    var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B;
+    var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B;
     const { preset, group, byname, vessel, waters, wilds, realm: realm2, route: route3, street, inn, building, monument, kit, event, money, time, thing, peoples, deity, nativePlace, exploration, expansion, problems } = parseModulePreset(content, file.basename);
     this.currentPackType = nativePlace ? "nativePlacePreset" : exploration ? "explorationPreset" : expansion ? "expansionPreset" : wilds ? "wildsPreset" : deity ? "deityPreset" : peoples ? "peoplePreset" : thing ? "thingPreset" : time ? time.timeModule === "sky" ? "skyPreset" : "calendarPreset" : money ? "moneyPreset" : event ? "eventPreset" : kit ? "kitPreset" : monument ? "monumentPreset" : building ? "buildingPreset" : inn ? "innPreset" : street ? "streetPreset" : route3 ? "routePreset" : realm2 ? "realmPreset" : waters ? "watersPreset" : vessel ? "vesselPreset" : byname ? "bynamePreset" : group ? "groupPreset" : "tribalPreset";
     this.currentPresetPath = file.path;
@@ -177594,7 +177640,7 @@ ${n.origin}${also}${echo}` };
     this.currentSectioned = void 0;
     this.currentTemplateError = void 0;
     this.sectionChoices = [];
-    (_a9 = this.sectionSentenceEl) == null ? void 0 : _a9.hide();
+    (_a10 = this.sectionSentenceEl) == null ? void 0 : _a10.hide();
     this.retiredPresetText = void 0;
     this.syncPillSpacing();
     const retired = (_b4 = nativePlace != null ? nativePlace : exploration) != null ? _b4 : expansion;
@@ -177621,12 +177667,12 @@ ${n.origin}${also}${echo}` };
     this.syncPillSpacing();
   }
   async loadRecipePack(file) {
-    var _a9, _b4, _c4, _d3, _e3;
+    var _a10, _b4, _c4, _d3, _e3;
     this.retiredPresetText = void 0;
     this.currentPackType = "recipePack";
     this.currentRecipePath = file.path;
     this.currentPresetPath = void 0;
-    (_a9 = this.openPresetButton) == null ? void 0 : _a9.hide();
+    (_a10 = this.openPresetButton) == null ? void 0 : _a10.hide();
     this.recipeEtymology = void 0;
     this.currentNamesText = "";
     this.currentSectioned = void 0;
@@ -177648,7 +177694,7 @@ ${n.origin}${also}${echo}` };
     this.setStatus(problems.join(" "));
   }
   async runRecipe() {
-    var _a9;
+    var _a10;
     const file = this.currentRecipePath ? this.app.vault.getFileByPath(this.currentRecipePath) : null;
     if (!(file instanceof import_obsidian12.TFile)) {
       this.setStatus("Recipe not found. Reselect it from the pack list.");
@@ -177671,12 +177717,12 @@ ${n.origin}${also}${echo}` };
       const packs = await this.loadCustomBiomes();
       const target = this.app.metadataCache.getFirstLinkpathDest(name, file.path);
       const found = packs.find((b) => {
-        var _a10;
-        return ((_a10 = b.custom) == null ? void 0 : _a10.path) === (target == null ? void 0 : target.path) || b.label === name;
+        var _a11;
+        return ((_a11 = b.custom) == null ? void 0 : _a11.path) === (target == null ? void 0 : target.path) || b.label === name;
       });
       biome = found ? await host.withPackDraws(found, file.path) : void 0;
     }
-    const seedOverride = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+    const seedOverride = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
     renderLoading(this.resultsEl);
     await waitForPaint();
     let result;
@@ -177789,7 +177835,7 @@ ${n.origin}${also}${echo}` };
   /** Compound brief §1: the sections sentence's choices — the pack's `##` headings (for Mix packs,
    * its sources' headings), then whole pack. The first heading is chosen on every load. */
   async updateSectionChoices(parsed) {
-    var _a9;
+    var _a10;
     let choices = [];
     if (parsed.sectioned && parsed.sectioned.sections.length > 0) {
       choices = sectionOptions(parsed.sectioned);
@@ -177799,7 +177845,7 @@ ${n.origin}${also}${echo}` };
     } else if (parsed.packType === "mixPack") {
       const index = await this.scanFolderPacks();
       const seen = /* @__PURE__ */ new Set();
-      for (const ref of (_a9 = parsed.mixSources) != null ? _a9 : []) {
+      for (const ref of (_a10 = parsed.mixSources) != null ? _a10 : []) {
         const source = findPackInIndex(index, ref.packName);
         for (const option of (source == null ? void 0 : source.parsed.sectioned) ? headingOptions(source.parsed.sectioned) : []) {
           if (seen.has(option.label.toLowerCase())) continue;
@@ -177849,9 +177895,9 @@ ${n.origin}${also}${echo}` };
       () => this.sectionChoices.map((c, i) => ({ id: String(i), label: c.label })),
       String(this.sectionChoiceIndex),
       (id) => {
-        var _a9;
+        var _a10;
         this.sectionChoiceIndex = Number(id != null ? id : 0);
-        if ((_a9 = this.sectionChoice) == null ? void 0 : _a9.whole) this.sectionLabelsShown = true;
+        if ((_a10 = this.sectionChoice) == null ? void 0 : _a10.whole) this.sectionLabelsShown = true;
         rerender();
       }
     );
@@ -177877,18 +177923,18 @@ ${n.origin}${also}${echo}` };
   }
   /** The bracketed example: the pack's first heading and one of its names. */
   sectionExample() {
-    var _a9;
+    var _a10;
     if (this.currentCompound && this.compoundLoaded()) {
       const data = compoundPartData(this.currentCompound);
       const title = compoundTitles(data)[0];
       const fragments = compoundPartsFor(data, title).map((names) => names[0]).filter((n) => n !== void 0);
-      if (title && fragments.length > 0) return { name: joinCompoundParts(fragments, (_a9 = this.currentCompound.compoundJoining) != null ? _a9 : "joined"), tag: title };
+      if (title && fragments.length > 0) return { name: joinCompoundParts(fragments, (_a10 = this.currentCompound.compoundJoining) != null ? _a10 : "joined"), tag: title };
     }
     const first = this.currentSectioned ? labelledLists(this.currentSectioned).find((l) => l.tag) : void 0;
     return first ? { name: first.names[0], tag: first.tag } : { name: "Alfred", tag: "male" };
   }
   async generateSelectedCount() {
-    var _a9, _b4, _c4, _d3, _e3, _f, _g;
+    var _a10, _b4, _c4, _d3, _e3, _f, _g;
     if (this.activeSection === "settlementNames") {
       await this.runSettlementNames();
       return;
@@ -177899,7 +177945,7 @@ ${n.origin}${also}${echo}` };
     }
     const placeRivers = this.activeSection === "placeShapes" && this.placeIsRivers();
     if (this.activeSection === "riverNames" || placeRivers) {
-      const seedOverride2 = this.seedLocked ? parseSeedInput((_a9 = this.seedInputEl) == null ? void 0 : _a9.value) : void 0;
+      const seedOverride2 = this.seedLocked ? parseSeedInput((_a10 = this.seedInputEl) == null ? void 0 : _a10.value) : void 0;
       const setting = placeRivers ? "british" : this.riverSetting;
       const british = setting === "british";
       const region = placeRivers ? this.selectedRegion : this.riverRegion;
@@ -178224,8 +178270,8 @@ ${n.origin}${also}${echo}` };
       this.renderResults(result2.names.map((n) => n.name), void 0, result2.names.map((n) => n.tag));
       await this.recordGenerationHistory(result2.names.length);
       this.setStatus(result2.small.map((l) => {
-        var _a10;
-        return smallListNotice((_a10 = l.tag) != null ? _a10 : "untitled", l.count);
+        var _a11;
+        return smallListNotice((_a11 = l.tag) != null ? _a11 : "untitled", l.count);
       }).join(" "));
       return;
     }
@@ -178277,7 +178323,7 @@ ${n.origin}${also}${echo}` };
     return this.activeSection;
   }
   async recordGenerationHistory(count, packName, block) {
-    var _a9;
+    var _a10;
     if (this.currentSeed === null) return;
     const entry = {
       packName: packName != null ? packName : this.plugin.settings.packName || "nameForge",
@@ -178288,13 +178334,13 @@ ${n.origin}${also}${echo}` };
     };
     this.plugin.settings.previousGenerations = [
       entry,
-      ...(_a9 = this.plugin.settings.previousGenerations) != null ? _a9 : []
+      ...(_a10 = this.plugin.settings.previousGenerations) != null ? _a10 : []
     ].slice(0, MAX_HISTORY_ENTRIES);
     await this.plugin.saveSettings();
   }
   async copySeedToClipboard() {
-    var _a9, _b4;
-    const value = (_b4 = (_a9 = this.seedInputEl) == null ? void 0 : _a9.value) == null ? void 0 : _b4.trim();
+    var _a10, _b4;
+    const value = (_b4 = (_a10 = this.seedInputEl) == null ? void 0 : _a10.value) == null ? void 0 : _b4.trim();
     if (!value) {
       this.setStatus("No seed to copy yet.");
       return;
@@ -178442,8 +178488,8 @@ ${n.origin}${also}${echo}` };
     updateInsertButtons();
   }
   getActiveEditor() {
-    var _a9;
-    return (_a9 = this.app.workspace.activeEditor) == null ? void 0 : _a9.editor;
+    var _a10;
+    return (_a10 = this.app.workspace.activeEditor) == null ? void 0 : _a10.editor;
   }
   insertPlainText(name) {
     const editor = this.getActiveEditor();
@@ -178456,7 +178502,7 @@ ${n.origin}${also}${echo}` };
     this.dismissAfterInsert();
   }
   insertNamesAsList(names, listType) {
-    var _a9, _b4;
+    var _a10, _b4;
     if (names.length === 0) {
       return;
     }
@@ -178474,7 +178520,7 @@ ${n.origin}${also}${echo}` };
     if (/^\s*$/.test(lineText)) {
       insertion = names.map((name) => `${marker}${name}`).join("\n");
     } else if (cursor.ch === lineText.length && emptyMarkerPattern.test(lineText)) {
-      const indent = (_b4 = (_a9 = lineText.match(emptyMarkerPattern)) == null ? void 0 : _a9[1]) != null ? _b4 : "";
+      const indent = (_b4 = (_a10 = lineText.match(emptyMarkerPattern)) == null ? void 0 : _a10[1]) != null ? _b4 : "";
       const [first, ...rest] = names;
       insertion = first + rest.map((name) => `
 ${indent}${marker}${name}`).join("");
@@ -178546,7 +178592,7 @@ ${indent}${marker}${name}`).join("");
   /** Template packs of one type (or word lists), for "Start from template" in the editor. */
   /** The user's own template notes of the given pack types, with their names or parts, for the templates pane. */
   async listTemplates(kinds) {
-    var _a9;
+    var _a10;
     const folderPath = this.getFolderPath();
     const folder = folderPath ? this.app.vault.getFolderByPath((0, import_obsidian12.normalizePath)(folderPath)) : null;
     if (!folder) return [];
@@ -178559,7 +178605,7 @@ ${indent}${marker}${name}`).join("");
         const parsed = parseNamesFileContent(content);
         if (!parsed.template || !kinds.includes(parsed.packType)) continue;
         out.push(
-          isCompoundPack(parsed) ? { name: child.basename, parts: (_a9 = parsed.parts) != null ? _a9 : [], partTexts: compoundPartData(parsed).map(serialiseCompoundPart) } : { name: child.basename, names: parsed.names, placeGenerator: parsed.placeGenerator }
+          isCompoundPack(parsed) ? { name: child.basename, parts: (_a10 = parsed.parts) != null ? _a10 : [], partTexts: compoundPartData(parsed).map(serialiseCompoundPart) } : { name: child.basename, names: parsed.names, placeGenerator: parsed.placeGenerator }
         );
       } catch (e) {
         continue;
@@ -178570,10 +178616,10 @@ ${indent}${marker}${name}`).join("");
   async listFolderPacks() {
     const index = await this.scanFolderPacks();
     return index.filter((entry) => !entry.parsed.template).map((entry) => {
-      var _a9;
+      var _a10;
       return {
         path: entry.path,
-        packName: entry.parsed.packName || ((_a9 = entry.path.split("/").pop()) == null ? void 0 : _a9.replace(/\.md$/i, "")) || entry.path,
+        packName: entry.parsed.packName || ((_a10 = entry.path.split("/").pop()) == null ? void 0 : _a10.replace(/\.md$/i, "")) || entry.path,
         packType: entry.parsed.packType,
         compoundGenerator: entry.parsed.compoundGenerator
       };
@@ -178620,12 +178666,12 @@ var AgeingHistoryModal = class extends import_obsidian12.Modal {
     this.parent = parent;
   }
   onOpen() {
-    var _a9;
+    var _a10;
     this.titleEl.setText("Ageing history");
     this.modalEl.addClass("nameforge-history-modal");
     const { contentEl } = this;
     contentEl.addClass("nameforge-history-modal__content");
-    const history2 = (_a9 = this.parent.plugin.settings.ageingHistory) != null ? _a9 : [];
+    const history2 = (_a10 = this.parent.plugin.settings.ageingHistory) != null ? _a10 : [];
     if (history2.length === 0) {
       contentEl.createDiv({ cls: "nameforge-history-modal__empty", text: "No ageing runs yet." });
       return;
@@ -178666,9 +178712,9 @@ var PreviousGenerationsModal = class extends import_obsidian12.Modal {
     this.contentEl.empty();
   }
   async renderList(container) {
-    var _a9, _b4;
+    var _a10, _b4;
     const section = this.parent.historySectionShown();
-    const history2 = ((_a9 = this.parent.plugin.settings.previousGenerations) != null ? _a9 : []).filter(
+    const history2 = ((_a10 = this.parent.plugin.settings.previousGenerations) != null ? _a10 : []).filter(
       (entry) => historySection(entry.packName) === section
     );
     if (history2.length === 0) {
@@ -178976,7 +179022,7 @@ var NameForgeEditorModal = class extends import_obsidian12.Modal {
     const percents = this.mixPercents();
     const selectedNames = this.mixSources.map((source) => source.packName).filter(Boolean);
     this.mixSources.forEach((source, index) => {
-      var _a9;
+      var _a10;
       const row = this.mixSourcesEl.createDiv({ cls: "nameforge-modal__mix-source-row" });
       const select = row.createEl("select", { cls: "nameforge-modal__mix-source-select" });
       select.createEl("option", { text: "Select a pack\u2026", attr: { value: "" } });
@@ -179013,7 +179059,7 @@ var NameForgeEditorModal = class extends import_obsidian12.Modal {
       });
       row.createSpan({
         cls: "nameforge-modal__mix-percent",
-        text: `${(_a9 = percents[index]) != null ? _a9 : 0}%`
+        text: `${(_a10 = percents[index]) != null ? _a10 : 0}%`
       });
       const removeButton = row.createEl("button", {
         cls: "nameforge-modal__mix-remove",
@@ -179033,8 +179079,8 @@ var NameForgeEditorModal = class extends import_obsidian12.Modal {
     const percents = this.mixPercents();
     const labels2 = this.mixSourcesEl.querySelectorAll(".nameforge-modal__mix-percent");
     labels2.forEach((label, index) => {
-      var _a9;
-      label.textContent = `${(_a9 = percents[index]) != null ? _a9 : 0}%`;
+      var _a10;
+      label.textContent = `${(_a10 = percents[index]) != null ? _a10 : 0}%`;
     });
   }
   setPackType(type) {
@@ -179044,11 +179090,11 @@ var NameForgeEditorModal = class extends import_obsidian12.Modal {
   }
   /** The chosen base: a built-in id, or a user pack's path. */
   biomeBase() {
-    var _a9, _b4, _c4, _d3;
-    const value = (_b4 = (_a9 = this.biomeBaseSelect) == null ? void 0 : _a9.value) != null ? _b4 : "temperate";
+    var _a10, _b4, _c4, _d3;
+    const value = (_b4 = (_a10 = this.biomeBaseSelect) == null ? void 0 : _a10.value) != null ? _b4 : "temperate";
     return (_d3 = (_c4 = BUILT_IN_BIOMES.find(value)) != null ? _c4 : this.parent.customBiomesCache().find((b) => {
-      var _a10;
-      return ((_a10 = b.custom) == null ? void 0 : _a10.path) === value;
+      var _a11;
+      return ((_a11 = b.custom) == null ? void 0 : _a11.path) === value;
     })) != null ? _d3 : BIOMES[0];
   }
   /** The base as editable text: its sections, without frontmatter or guide. */
@@ -179061,9 +179107,9 @@ var NameForgeEditorModal = class extends import_obsidian12.Modal {
    * becomes that built-in (unless the user has already chosen one) and a line under the name says so.
    */
   onBiomeNameInput() {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     void this.updateBiomeProblem();
-    const builtIn = this.biomeMode ? builtInForPackName((_b4 = (_a9 = this.packNameInput) == null ? void 0 : _a9.value) != null ? _b4 : "") : void 0;
+    const builtIn = this.biomeMode ? builtInForPackName((_b4 = (_a10 = this.packNameInput) == null ? void 0 : _a10.value) != null ? _b4 : "") : void 0;
     (_c4 = this.biomeReplacesEl) == null ? void 0 : _c4.toggle(!!builtIn);
     if (!builtIn) return;
     (_d3 = this.biomeReplacesEl) == null ? void 0 : _d3.setText(`Replaces the built-in ${builtIn.label} biome wherever it's used.`);
@@ -179074,16 +179120,16 @@ var NameForgeEditorModal = class extends import_obsidian12.Modal {
   }
   /** §2, §2.1: whether the biome's phrase is already another biome's label or phrase (a replacement may keep its built-in's). */
   biomePhraseProblem(name, custom) {
-    var _a9;
+    var _a10;
     const catalogue = biomeCatalogue(custom);
     const replaces = builtInForPackName(name);
-    const typed = (_a9 = this.biomePhraseInput) == null ? void 0 : _a9.value.trim();
+    const typed = (_a10 = this.biomePhraseInput) == null ? void 0 : _a10.value.trim();
     const phrase = typed || (replaces || !name ? void 0 : /^the\b/i.test(name) ? name : `the ${name.toLowerCase()}`);
     return phraseProblem(phrase, [...catalogue.all, ...catalogue.space], { editingPath: this.biomeEditing, replaces });
   }
   /** Shows the name or phrase problem as the user types, alongside the "Replaces the built-in" line. */
   async updateBiomeProblem() {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const el = this.biomeProblemEl;
     if (!el) return;
     if (!this.biomeMode) {
@@ -179091,24 +179137,24 @@ var NameForgeEditorModal = class extends import_obsidian12.Modal {
       return;
     }
     const custom = await this.parent.loadCustomBiomes();
-    const name = (_b4 = (_a9 = this.packNameInput) == null ? void 0 : _a9.value.trim()) != null ? _b4 : "";
+    const name = (_b4 = (_a10 = this.packNameInput) == null ? void 0 : _a10.value.trim()) != null ? _b4 : "";
     const problem = (_c4 = name ? this.parent.nameProblemNow(name, this.biomeEditing) : void 0) != null ? _c4 : this.biomePhraseProblem(name, custom);
     el.toggle(!!problem);
     el.setText(problem != null ? problem : "");
   }
   /** Land brief §9.4: fills the base choices, and loads an existing pack of the same name merged. */
   async enterBiomeMode() {
-    var _a9, _b4;
+    var _a10, _b4;
     this.biomeBaseChosen = false;
     const custom = await this.parent.loadCustomBiomes();
     const select = this.biomeBaseSelect;
     if (!select) return;
     select.empty();
     for (const item2 of startFromItems(custom)) select.createEl("option", { text: item2.label, value: item2.id });
-    const name = (_a9 = this.packNameInput) == null ? void 0 : _a9.value.trim().toLowerCase();
+    const name = (_a10 = this.packNameInput) == null ? void 0 : _a10.value.trim().toLowerCase();
     const existing = custom.find((b) => {
-      var _a10;
-      return b.label.toLowerCase() === name || ((_a10 = b.custom) == null ? void 0 : _a10.path.replace(/^.*\//, "").replace(/\.md$/i, "").toLowerCase()) === name;
+      var _a11;
+      return b.label.toLowerCase() === name || ((_a11 = b.custom) == null ? void 0 : _a11.path.replace(/^.*\//, "").replace(/\.md$/i, "").toLowerCase()) === name;
     });
     this.biomeEditing = (_b4 = existing == null ? void 0 : existing.custom) == null ? void 0 : _b4.path;
     if (existing) {
@@ -179127,9 +179173,9 @@ ${this.biomeBody(existing)}`;
   }
   /** Refills the textarea from the base, unless it has been edited since it was last filled. */
   refillBiome() {
-    var _a9;
+    var _a10;
     const base = this.biomeBase();
-    if (this.biomePhraseInput) this.biomePhraseInput.placeholder = `the ${(((_a9 = this.packNameInput) == null ? void 0 : _a9.value.trim()) || base.label).toLowerCase()}`;
+    if (this.biomePhraseInput) this.biomePhraseInput.placeholder = `the ${(((_a10 = this.packNameInput) == null ? void 0 : _a10.value.trim()) || base.label).toLowerCase()}`;
     if (!this.inputEl) return;
     if (this.inputEl.value.trim() && this.inputEl.value !== this.biomeFilled) {
       this.parent.setStatus("Your edits are kept; sections you haven't changed come from the new base.");
@@ -179139,10 +179185,10 @@ ${this.biomeBody(existing)}`;
   }
   /** Land brief §9.4: saves only the sections that differ from the base, with the guide text. */
   async saveBiome(packName) {
-    var _a9, _b4, _c4, _d3;
+    var _a10, _b4, _c4, _d3;
     const base = this.biomeBase();
     const basedOn = base.custom ? `[[${base.label}]]` : base.id;
-    const phrase = (_a9 = this.biomePhraseInput) == null ? void 0 : _a9.value.trim();
+    const phrase = (_a10 = this.biomePhraseInput) == null ? void 0 : _a10.value.trim();
     const front = ["---", "type: biome", `packName: ${packName}`, "setting: ", `based-on: "${basedOn}"`, ...phrase ? [`phrase: ${phrase}`] : [], "---"].join("\n");
     const { text, own } = diffAgainstBase(`${front}
 
@@ -179182,10 +179228,10 @@ ${(_c4 = (_b4 = this.inputEl) == null ? void 0 : _b4.value) != null ? _c4 : ""}`
     this.close();
   }
   updateTypeButtons() {
-    var _a9, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v;
+    var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v;
     const isBiome = this.biomeMode;
     const other = isBiome;
-    (_a9 = this.biomeButton) == null ? void 0 : _a9.classList.toggle("is-active", isBiome);
+    (_a10 = this.biomeButton) == null ? void 0 : _a10.classList.toggle("is-active", isBiome);
     (_b4 = this.biomeButton) == null ? void 0 : _b4.setAttribute("aria-pressed", String(isBiome));
     (_c4 = this.biomeRowEl) == null ? void 0 : _c4.toggle(isBiome);
     const isBreakdown = !other && this.selectedPackType === "breakdownPack";
@@ -179222,7 +179268,7 @@ ${(_c4 = (_b4 = this.inputEl) == null ? void 0 : _b4.value) != null ? _c4 : ""}`
   }
   /** Lists the built-in templates, then the user's own, for the pack type's kind of template. */
   async renderTemplatesPane(type) {
-    var _a9, _b4, _c4;
+    var _a10, _b4, _c4;
     const pane = this.templatesPaneEl;
     if (!pane) return;
     const kinds = type === "people" ? ["breakdownPack", "listPack"] : type === "people-compound" ? ["compoundPack"] : ["placePack"];
@@ -179237,24 +179283,24 @@ ${(_c4 = (_b4 = this.inputEl) == null ? void 0 : _b4.value) != null ? _c4 : ""}`
     for (const entry of entries) {
       const row = pane.createEl("button", { cls: "nameforge-editor-modal__template-item", attr: { type: "button" } });
       row.createSpan({ cls: "nameforge-editor-modal__template-name", text: entry.name });
-      const count = entry.parts ? `${entry.parts.length} parts` : `${(_c4 = (_b4 = entry.count) != null ? _b4 : (_a9 = entry.names) == null ? void 0 : _a9.length) != null ? _c4 : 0} names`;
+      const count = entry.parts ? `${entry.parts.length} parts` : `${(_c4 = (_b4 = entry.count) != null ? _b4 : (_a10 = entry.names) == null ? void 0 : _a10.length) != null ? _c4 : 0} names`;
       row.createSpan({ cls: "nameforge-editor-modal__template-count", text: count });
       row.addEventListener("click", () => void this.useTemplate(entry));
     }
   }
   /** Fills the box (or the compound parts) from a template, asking first if there is text to replace. */
   async useTemplate(entry) {
-    var _a9, _b4;
+    var _a10, _b4;
     if (entry.parts) {
       const editor = this.selectedPackType === "placePack" ? this.placeCompound : this.peopleCompound;
       if (!editor) return;
       const parts = entry.parts.slice(0, 3);
       if (editor.hasText(parts.length) && !await confirmReplace(this.app, "Replace what's in the parts?")) return;
       editor.fill(parts.map((part, i) => {
-        var _a10, _b5;
+        var _a11, _b5;
         return `${i === 0 ? `# ${entry.name}
 
-` : ""}${(_b5 = (_a10 = entry.partTexts) == null ? void 0 : _a10[i]) != null ? _b5 : part.join("\n")}`;
+` : ""}${(_b5 = (_a11 = entry.partTexts) == null ? void 0 : _a11[i]) != null ? _b5 : part.join("\n")}`;
       }));
       return;
     }
@@ -179263,7 +179309,7 @@ ${(_c4 = (_b4 = this.inputEl) == null ? void 0 : _b4.value) != null ? _c4 : ""}`
     if (box.value.trim() && !await confirmReplace(this.app, "Replace what's in the box?")) return;
     box.value = `# ${entry.name}
 
-${(_b4 = entry.text) != null ? _b4 : ((_a9 = entry.names) != null ? _a9 : []).join("\n")}`;
+${(_b4 = entry.text) != null ? _b4 : ((_a10 = entry.names) != null ? _a10 : []).join("\n")}`;
     if (this.selectedPackType === "placePack" && entry.placeGenerator && entry.placeGenerator !== "compound") this.setPlaceGenerator(entry.placeGenerator);
   }
   /** The text box a pack type writes in; compound and mix have their own sections instead. */
@@ -179271,8 +179317,8 @@ ${(_b4 = entry.text) != null ? _b4 : ((_a9 = entry.names) != null ? _a9 : []).jo
     return type === "breakdownPack" || type === "listPack" || type === "placePack" ? type : void 0;
   }
   async saveNames() {
-    var _a9, _b4, _c4, _d3, _e3;
-    const boxName = (_b4 = (_a9 = this.packNameInput) == null ? void 0 : _a9.value) == null ? void 0 : _b4.trim();
+    var _a10, _b4, _c4, _d3, _e3;
+    const boxName = (_b4 = (_a10 = this.packNameInput) == null ? void 0 : _a10.value) == null ? void 0 : _b4.trim();
     const templateOf = void 0;
     if (this.biomeMode) {
       const name = await this.parent.checkNewName(boxName, this.biomeEditing);
@@ -179372,8 +179418,8 @@ ${(_b4 = entry.text) != null ? _b4 : ((_a9 = entry.names) != null ? _a9 : []).jo
 
 // src/hostConnectRetry.ts
 function softConnectWithRetry(tryConnect, opts) {
-  var _a9, _b4;
-  const intervalMs = (_a9 = opts.intervalMs) != null ? _a9 : 1e3;
+  var _a10, _b4;
+  const intervalMs = (_a10 = opts.intervalMs) != null ? _a10 : 1e3;
   const setIntervalFn = (_b4 = opts.setIntervalFn) != null ? _b4 : (handler, timeout) => window.setInterval(handler, timeout);
   tryConnect();
   const handle = setIntervalFn(() => {
@@ -179568,7 +179614,7 @@ function parseSettingsMarkdownContent(content) {
   return parsed;
 }
 function createSettingsMarkdownContent(settings) {
-  var _a9, _b4, _c4;
+  var _a10, _b4, _c4;
   const folderPath = resolveNamesFolderPath(settings.folderPath, settings.namesFilePath);
   const lines2 = [`folder: ${folderPath || DEFAULT_NAMES_FOLDER}`, `namesFilePath: ${settings.namesFilePath || ""}`];
   const trimmedPackName = (settings.packName || "").trim().replace(/\s+/g, " ");
@@ -179579,7 +179625,7 @@ function createSettingsMarkdownContent(settings) {
   if (settlements) {
     lines2.push(`settlementsFolder: ${settlements}`);
   }
-  lines2.push(`faithfulness: ${(_a9 = settings.faithfulness) != null ? _a9 : DEFAULT_SETTINGS.faithfulness}`);
+  lines2.push(`faithfulness: ${(_a10 = settings.faithfulness) != null ? _a10 : DEFAULT_SETTINGS.faithfulness}`);
   lines2.push(`strictness: ${(_b4 = settings.strictness) != null ? _b4 : DEFAULT_SETTINGS.strictness}`);
   const frontmatter = `---
 type: configurationFile
@@ -179748,9 +179794,9 @@ var NameForgePlugin = class extends import_obsidian14.Plugin {
     this.connectToStoryForge();
   }
   onunload() {
-    var _a9;
+    var _a10;
     try {
-      (_a9 = this.unregisterCompanionPanel) == null ? void 0 : _a9.call(this);
+      (_a10 = this.unregisterCompanionPanel) == null ? void 0 : _a10.call(this);
     } catch (e) {
     }
     this.unregisterCompanionPanel = null;
@@ -179766,7 +179812,7 @@ var NameForgePlugin = class extends import_obsidian14.Plugin {
    */
   connectToStoryForge() {
     const tryConnect = () => {
-      var _a9;
+      var _a10;
       const api = getStoryForgeHostApi(this.app);
       if (!(api == null ? void 0 : api.registerCompanionPanel)) {
         this.unregisterCompanionPanel = null;
@@ -179777,7 +179823,7 @@ var NameForgePlugin = class extends import_obsidian14.Plugin {
         return true;
       }
       try {
-        (_a9 = this.unregisterCompanionPanel) == null ? void 0 : _a9.call(this);
+        (_a10 = this.unregisterCompanionPanel) == null ? void 0 : _a10.call(this);
       } catch (e) {
       }
       registerNameForgeIcons();

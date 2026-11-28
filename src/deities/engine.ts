@@ -6,7 +6,7 @@
 
 import lensData from "../data/lens.json";
 import { townSource } from "../bynames/engine";
-import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
+import { sensitiveParent, breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { drawSeed, registerResolver } from "../fill";
@@ -697,7 +697,7 @@ export const deityTitlePasses = (text: string) => !deityTitleBlocked(text);
 
 /** §10.3: one deity title for a group-names tradition and setting (sensitive traditions: none). */
 export function deityTitleForTradition(tradition: string, setting: GroupSetting, rng: () => number, tone?: GroupToneChoice): string | undefined {
-  if (DEITY_DATA.sensitiveTraditions.includes(tradition)) return undefined;
+  if (DEITY_DATA.sensitiveTraditions.includes(sensitiveParent(tradition) ?? tradition)) return undefined;
   const era: RouteEra = setting === "SF" ? "IS" : setting === "MR" || setting === "MF" ? "MO" : "MD";
   return deityTitle({ culture: DEITY_DATA.traditionCulture[tradition] ?? "general", era, fantastic: setting === "FH" || setting === "MF", tone, rng });
 }

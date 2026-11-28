@@ -8,7 +8,7 @@
 
 import "../lexiconWiring";
 import LENS from "../data/lens.json";
-import { breaksStones, drawSaint, SAINT_WORDING, saintFault, saintsAllowed } from "../saints";
+import { breaksSacred, breaksStones, drawSaint, SAINT_WORDING, saintFault, saintsAllowed } from "../saints";
 import worldData from "../data/world-place-names.json";
 import { type Biome, type BiomeCatalogue, biomeTitleCase, biomeWords, BRITAIN, BUILT_IN_BIOMES, pluralOf, shortWords, spaceBiomeFor, terrainWeights } from "../biomes";
 import groupData from "../data/group-names.json";
@@ -244,7 +244,7 @@ export class WorldRenderer {
   private readonly saintEra: string | undefined;
   /** Whether a finished name uses saint wording its culture and era may not (brief §16). */
   breaksRules(text: string): boolean {
-    return breaksStones(text, this.culture.id) || (this.culture.id !== MISSION_NAMES && SAINT_WORDING.test(text) && (!this.saints || saintFault(text, this.culture.id, this.saintEra) !== undefined));
+    return breaksSacred(text, this.culture.id, this.saintEra) || breaksStones(text, this.culture.id) || (this.culture.id !== MISSION_NAMES && SAINT_WORDING.test(text) && (!this.saints || saintFault(text, this.culture.id, this.saintEra) !== undefined));
   }
   /** The culture's lists before any settlement filter: biome swaps weigh their slots against these. */
   private readonly allLists: Record<string, string[]>;

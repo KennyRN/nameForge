@@ -33,7 +33,7 @@ test("where the shape is an owner's slot and a table word, the whole owner goes"
 test("a single possessive, a plural possessive name with its owner, and possessives in two phrases are left alone", () => {
   for (const [text, word] of [
     ["Saint's Way", "Saint's Way"], ["Fallen Soldiers' Stone", "Fallen Soldiers' Stone"], ["[owner]'s Pilgrims' Lodge", "Pilgrims' Lodge"], ["Chandlers' Weavers' Quarter", "Weavers' Quarter"],
-    ["Top Field's Fallen Soldiers' Stone", "Fallen Soldiers' Stone"], ["Lourenco's Quay Fishermen's Cove", "Fishermen's Cove"], ["Pilgrims' Hermit's Path to Priest Cecilia", "Hermit's Path"],
+    ["Top Field's Fallen Soldiers' Stone", "Fallen Soldiers' Stone"], ["Lourenco's Quay Fishermen's Cove", "Fishermen's Cove"], ["Elvira's Pilgrims' Lodge", "Pilgrims' Lodge"],
     ["Eustathius's Port Smugglers' Cove", "Smugglers' Cove"], ["Pilgrims' Road to Saint Chad's Well", "Pilgrims' Road"], ["Skiers' Mountain Above Hamid's Halt", "Skiers' Mountain"], ["Mina's Peak Above Hamid's Halt", "Peak"],
   ]) {
     assert.equal(mended(text, word), text);

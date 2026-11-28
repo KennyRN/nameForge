@@ -171,6 +171,8 @@ interface FormChoice {
 
 /** 6c Part A §6: a colonial authority is a form for the cultures that colonised or were colonised (the Mongol, Persian, Egyptian and Bantu realms are not named for one by default). */
 const COLONIAL_CULTURES = new Set(["norman-british", "english", "french", "dutch", "spanish", "portuguese", "italian", "german", "scandinavian", "indian", "chinese", "japanese", "korean", "aztec", "maya", "andean", "polynesian", "american", "west-african", "general", "iberian"]);
+/** §16: the eras before there are colonies; "{compassAdj} Colonial Authority" is offered in every later one. */
+const NOT_YET_COLONIAL = new Set<string>(["AN", "MD"]);
 /** Every form a culture can draw in an era, with its weight before the character (§3.2–§3.4). */
 const FORM_CACHE = new Map<string, [FormChoice, number][]>();
 function cultureForms(culture: string, era: EraCode): [FormChoice, number][] {
@@ -683,12 +685,11 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
       .filter(([, w]) => w > 0);
 
   /** §4: the shape for a name: character shapes, collectives or the namedFor's. */
-  // A colonial shape has never been offered here: the test since the 6c work read a key that this string does not have, so it always failed. The type error is mended without changing a
-  // draw; whether the colonial cultures should have these shapes is a decision of its own (it would move recorded output).
+  // §16: a colonial shape is for the cultures marked colonial (by the culture asked for), from the early modern era on.
   const chooseShape = (character: string, nf: RealmNamedFor): { shape: RealmShape; kind: ShapeKind; nf: string; t: GroupTone[] } | undefined => {
     const weigh = (shapes: RealmShape[], extra: GroupTone[] = []) =>
       shapes
-        .filter((s) => (!s.eras || s.eras.includes(era)) && (!s.ceremonialOnly || length === "ceremonial") && !/Colonial/.test(s.p))
+        .filter((s) => (!s.eras || s.eras.includes(era)) && (!s.ceremonialOnly || length === "ceremonial") && (!/Colonial/.test(s.p) || (COLONIAL_CULTURES.has(options.culture ?? "general") && !NOT_YET_COLONIAL.has(era))))
         .map((s): [RealmShape, number] => [s, s.w * toneFactor([...extra, ...(s.t ?? [])], tone)])
         .filter(([, w]) => w > 0);
     const own = REALM_DATA.characterShapes[character];

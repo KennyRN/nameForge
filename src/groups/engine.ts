@@ -12,7 +12,7 @@ import { type BiomeCatalogue, BUILT_IN_BIOMES, pluralOf } from "../biomes";
 import { deityHooks } from "../deities/hook";
 import { tribalCultureWeights } from "../lens";
 import { mulberry32 } from "../markov";
-import { breaksSaintsOrStones, drawSaint } from "../saints";
+import { breaksSaintsOrStones, sensitiveParent, drawSaint } from "../saints";
 import { boostContext, contextSaint, selfPatterns, TownTurn, type SettlementContext } from "../settlement/contextShared";
 import { generatePlaceNames } from "../names/engine";
 import { britishPlaceNamesRecipe } from "../names/recipe";
@@ -961,7 +961,7 @@ function deityShapeAllowed(ctx: Ctx, shape: GroupShape): boolean {
   const hooks = deityHooks();
   if (!hooks) return false;
   const tradition = ctx.people?.key ?? "general";
-  if (hooks.sensitiveTraditions.includes(tradition)) return false;
+  if (hooks.sensitiveTraditions.includes(sensitiveParent(tradition) ?? tradition)) return false;
   if (ctx.context && !ctx.context.deity) return false;
   const fantastic = ctx.setting === "FH" || ctx.setting === "MF";
   if (shape.p.startsWith("{holyMembers}") && hooks.christianTraditions.includes(tradition) && !fantastic) return false;

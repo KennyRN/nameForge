@@ -1,3 +1,4 @@
+import { sensitiveParent } from "../saints";
 // Time and sky (docs/time-and-sky-brief.md): the data layer. The systems and their table (§5), the
 // season cycles and the layout of the year (§6) and the culture names (§8), read from time-sky.json.
 // The engine (engine.ts) draws names from them. No Obsidian imports.
@@ -185,7 +186,7 @@ export const kindsOfModule = (module: TimeModule) => TIME_KINDS.filter((k) => k.
 /** Northern Europe brief 5d: those, and Welsh, Scottish, Irish, Cornish, Scandinavian and German, which read the legacy keys' tables (`engineAlias`) beneath their own words. */
 export const TIME_CULTURES = NORTH_CULTURES;
 export const findTimeCulture = (key: string | undefined) => TIME_CULTURES.find((c) => c.key === key);
-export const isSensitive = (culture: string) => TIME_SKY.sensitive.includes(engineCulture(culture, "time"));
+export const isSensitive = (culture: string) => TIME_SKY.sensitive.includes(sensitiveParent(culture) ?? engineCulture(culture, "time"));
 
 // ── Eras ────────────────────────────────────────────────────────────────────
 
