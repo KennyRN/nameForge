@@ -640,6 +640,38 @@
    ]
   }
  },
+ "saintEras": {
+  "$comment": "Second-tier tables brief §16: who names saints, and from which era. A culture not listed names none in any era. All saint wording, named or generic (\"Sceptre of the Saints\"), reads this and nothing else; it is not the christian group. A mix follows its halves.",
+  "from": {
+   "byzantine": "AN",
+   "greek-byzantine": "AN",
+   "general": "MD",
+   "english": "MD",
+   "welsh": "MD",
+   "scottish": "MD",
+   "irish": "MD",
+   "cornish": "MD",
+   "celtic": "MD",
+   "norman-british": "MD",
+   "anglo-saxon": "MD",
+   "french": "MD",
+   "german": "MD",
+   "dutch": "MD",
+   "italian": "MD",
+   "spanish": "MD",
+   "portuguese": "MD",
+   "iberian": "MD",
+   "slavic": "MD",
+   "scandinavian": "MD",
+   "egyptian": "MD",
+   "ethiopian": "MD",
+   "germanic": "MD",
+   "mediterranean": "MD",
+   "aztec": "EM",
+   "maya": "EM",
+   "andean": "EM"
+  }
+ },
  "regions": [
   {
    "code": "COR",
@@ -1096,6 +1128,10 @@
     "mongol"
    ],
    "note": "Peoples and tongues, bynames: cultures with no place-name form."
+  },
+  "stoneCircles": {
+   "cultures": ["welsh", "scottish", "irish", "cornish", "celtic", "english", "norman-british", "anglo-saxon", "french", "scandinavian", "norse"],
+   "note": "Second-tier tables brief §16: the only cultures that draw “Standing Stone” or “Stone Circle”, in every module."
   },
   "realmsChristian": {
    "cultures": [

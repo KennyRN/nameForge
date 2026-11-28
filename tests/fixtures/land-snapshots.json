@@ -5468,8 +5468,8 @@
    "template": "{name:pos} {gen}"
   },
   {
-   "text": "Aldhelm's Stone",
-   "etymology": "[holy person: Aldhelm]'s [church word: Stone]",
+   "text": "Birinus's Stone",
+   "etymology": "[holy person: Birinus]'s [church word: Stone]",
    "template": "{saint:pos} {church}"
   },
   {
@@ -5478,8 +5478,8 @@
    "template": "{name:pos} {gen}"
   },
   {
-   "text": "Osyth's Church",
-   "etymology": "[holy person: Osyth]'s [church word: Church]",
+   "text": "Dunstan's Church",
+   "etymology": "[holy person: Dunstan]'s [church word: Church]",
    "template": "{saint:pos} {church}"
   },
   {
@@ -5901,13 +5901,13 @@
    "template": "Fort of {person}"
   },
   {
-   "text": "Church of Piran",
-   "etymology": "church of [holy person: Piran]",
+   "text": "Church of Drostan",
+   "etymology": "church of [holy person: Drostan]",
    "template": "Church of {saint}"
   },
   {
-   "text": "Cell of Brigid",
-   "etymology": "cell of [holy person: Brigid]",
+   "text": "Cell of Melangell",
+   "etymology": "cell of [holy person: Melangell]",
    "template": "Cell of {saint}"
   },
   {
@@ -5926,6 +5926,11 @@
    "template": "Mouth of the {#river}"
   },
   {
+   "text": "Church of Maelrubha",
+   "etymology": "church of [holy person: Maelrubha]",
+   "template": "Church of {saint}"
+  },
+  {
    "text": "Headland of the Swan",
    "etymology": "headland of the [animal: Swan]",
    "template": "Headland of the {animal}"
@@ -5941,13 +5946,13 @@
    "template": "Valley of the {#river}"
   },
   {
-   "text": "Island of Kentigern",
-   "etymology": "island of [holy person: Kentigern]",
+   "text": "Island of Tydfil",
+   "etymology": "island of [holy person: Tydfil]",
    "template": "Island of {saint}"
   },
   {
-   "text": "Island of Petroc",
-   "etymology": "island of [holy person: Petroc]",
+   "text": "Island of Brendan",
+   "etymology": "island of [holy person: Brendan]",
    "template": "Island of {saint}"
   },
   {
@@ -5956,18 +5961,13 @@
    "template": "Hill of the {animal:pl}"
   },
   {
-   "text": "Cell of Tysilio",
-   "etymology": "cell of [holy person: Tysilio]",
+   "text": "Cell of Piran",
+   "etymology": "cell of [holy person: Piran]",
    "template": "Cell of {saint}"
   },
   {
-   "text": "Church of Illtud beside the Ford",
-   "etymology": "church of [holy person: Illtud] [position: beside the] [feature: Ford]",
-   "template": "Church of {saint} {prep} {feature}"
-  },
-  {
-   "text": "Church of Beuno above the Hollow",
-   "etymology": "church of [holy person: Beuno] [position: above the] [feature: Hollow]",
+   "text": "Church of Moluag beside the Ford",
+   "etymology": "church of [holy person: Moluag] [position: beside the] [feature: Ford]",
    "template": "Church of {saint} {prep} {feature}"
   }
  ],
@@ -6075,9 +6075,9 @@
  ],
  "world roman medieval": [
   {
-   "text": "Village of the Foxes",
-   "etymology": "[settlement word: Village] of the [animal: Foxes]",
-   "template": "{town} of the {animal:pl}"
+   "text": "Free Hill",
+   "etymology": "[quality: Free] [mountain word: Hill]",
+   "template": "{adj} {peak}"
   },
   {
    "text": "Red Water",
@@ -6085,94 +6085,94 @@
    "template": "{adj} Water"
   },
   {
-   "text": "Borough of Saint Martino",
-   "etymology": "borough of saint [holy person: Martino]",
-   "template": "Borough of Saint {saint}"
-  },
-  {
-   "text": "Great Rock",
-   "etymology": "[quality: Great] [mountain word: Rock]",
-   "template": "{adj} {peak}"
-  },
-  {
-   "text": "Black Village",
-   "etymology": "[quality: Black] [settlement word: Village]",
+   "text": "White Hamlet",
+   "etymology": "[quality: White] [settlement word: Hamlet]",
    "template": "{adj} {town}"
   },
   {
-   "text": "High Castle",
-   "etymology": "[quality: High] [settlement word: Castle]",
-   "template": "{adj} {town}"
-  },
-  {
-   "text": "Free Borough",
-   "etymology": "[quality: Free] [settlement word: Borough]",
-   "template": "{adj} {town}"
-  },
-  {
-   "text": "Tower of the Abbot",
-   "etymology": "tower of the [status: Abbot]",
-   "template": "Tower of the {status}"
-  },
-  {
-   "text": "Saint John by the Sea",
-   "etymology": "saint [holy person: John] [dedication: by the Sea]",
-   "template": "Saint {saint} {where}"
-  },
-  {
-   "text": "New Hamlet",
-   "etymology": "new [settlement word: Hamlet]",
-   "template": "New {town}"
-  },
-  {
-   "text": "Borough of Saint Michael",
-   "etymology": "borough of saint [holy person: Michael]",
-   "template": "Borough of Saint {saint}"
-  },
-  {
-   "text": "Town of the Oxen",
-   "etymology": "[settlement word: Town] of the [animal: Oxen]",
+   "text": "Rock of the Stags",
+   "etymology": "[settlement word: Rock] of the [animal: Stags]",
    "template": "{town} of the {animal:pl}"
   },
   {
-   "text": "Saint Vitale by the Sea",
-   "etymology": "saint [holy person: Vitale] [dedication: by the Sea]",
-   "template": "Saint {saint} {where}"
+   "text": "Village of the Bears",
+   "etymology": "[settlement word: Village] of the [animal: Bears]",
+   "template": "{town} of the {animal:pl}"
   },
   {
-   "text": "Tower of the Prior",
-   "etymology": "tower of the [status: Prior]",
+   "text": "Fair Town",
+   "etymology": "[quality: Fair] [settlement word: Town]",
+   "template": "{adj} {town}"
+  },
+  {
+   "text": "Great Hamlet",
+   "etymology": "[quality: Great] [settlement word: Hamlet]",
+   "template": "{adj} {town}"
+  },
+  {
+   "text": "Fair Village",
+   "etymology": "[quality: Fair] [settlement word: Village]",
+   "template": "{adj} {town}"
+  },
+  {
+   "text": "Tower of the Oxen",
+   "etymology": "[settlement word: Tower] of the [animal: Oxen]",
+   "template": "{town} of the {animal:pl}"
+  },
+  {
+   "text": "Fair Tower",
+   "etymology": "[quality: Fair] [settlement word: Tower]",
+   "template": "{adj} {town}"
+  },
+  {
+   "text": "Royal Mount",
+   "etymology": "[quality: Royal] [mountain word: Mount]",
+   "template": "{adj} {peak}"
+  },
+  {
+   "text": "Tower of the Lords",
+   "etymology": "tower of the [status: Lords]",
    "template": "Tower of the {status}"
   },
   {
-   "text": "Saint Romano in the Ford",
-   "etymology": "saint [holy person: Romano] [dedication: in the Ford]",
-   "template": "Saint {saint} {where}"
+   "text": "Castle of the Prior",
+   "etymology": "castle of the [status: Prior]",
+   "template": "Castle of the {status}"
   },
   {
-   "text": "Borough of Saint Agatha",
-   "etymology": "borough of saint [holy person: Agatha]",
-   "template": "Borough of Saint {saint}"
+   "text": "Royal Castle",
+   "etymology": "[quality: Royal] [settlement word: Castle]",
+   "template": "{adj} {town}"
   },
   {
-   "text": "Saint Peter on the Hill",
-   "etymology": "saint [holy person: Peter] [dedication: on the Hill]",
-   "template": "Saint {saint} {where}"
-  },
-  {
-   "text": "New Village",
-   "etymology": "new [settlement word: Village]",
+   "text": "New Borough",
+   "etymology": "new [settlement word: Borough]",
    "template": "New {town}"
   },
   {
-   "text": "Saint John outside the Walls",
-   "etymology": "saint [holy person: John] [dedication: outside the Walls]",
-   "template": "Saint {saint} {where}"
+   "text": "New Hamlet",
+   "etymology": "[quality: New] [settlement word: Hamlet]",
+   "template": "{adj} {town}"
   },
   {
-   "text": "Castle of the Abbot",
-   "etymology": "castle of the [status: Abbot]",
-   "template": "Castle of the {status}"
+   "text": "New Mount",
+   "etymology": "[quality: New] [mountain word: Mount]",
+   "template": "{adj} {peak}"
+  },
+  {
+   "text": "Borough of the Holy Trinity",
+   "etymology": "borough of the holy [holy name: Trinity]",
+   "template": "Borough of the Holy {holyname}"
+  },
+  {
+   "text": "Castle on the Taglio",
+   "etymology": "[settlement word: Castle] on the [river: Taglio]",
+   "template": "{town} on the {#river}"
+  },
+  {
+   "text": "Tower of the Marquis",
+   "etymology": "tower of the [status: Marquis]",
+   "template": "Tower of the {status}"
   }
  ],
  "world chinese imperial": [
@@ -6692,13 +6692,13 @@
    "template": "New {homeland}"
   },
   {
-   "text": "Royal Mines of Saint Gabriel",
-   "etymology": "royal mines of saint [holy person: Gabriel]",
+   "text": "Royal Mines of Saint Philip of Jesus",
+   "etymology": "royal mines of saint [holy person: Philip of Jesus]",
    "template": "Royal Mines of Saint {saint}"
   },
   {
-   "text": "Saint Anthony of the Dogs",
-   "etymology": "saint [holy person: Anthony] of the [animal: Dogs]",
+   "text": "Saint Philip of the Dogs",
+   "etymology": "saint [holy person: Philip] of the [animal: Dogs]",
    "template": "Saint {saint} of the {animal:pl}"
   },
   {
@@ -6707,13 +6707,13 @@
    "template": "New {homeland}"
   },
   {
-   "text": "Saint Matthew of the Turkeys",
-   "etymology": "saint [holy person: Matthew] of the [animal: Turkeys]",
+   "text": "Saint Francis of the Turkeys",
+   "etymology": "saint [holy person: Francis] of the [animal: Turkeys]",
    "template": "Saint {saint} of the {animal:pl}"
   },
   {
-   "text": "Saint Bartholomew of Jaguar Hill",
-   "etymology": "saint [holy person: Bartholomew] of [native name: Jaguar Hill]",
+   "text": "Saint Louis of Jaguar Hill",
+   "etymology": "saint [holy person: Louis] of [native name: Jaguar Hill]",
    "template": "Saint {saint} of {native}"
   },
   {
@@ -6722,53 +6722,48 @@
    "template": "Our Lady of {native}"
   },
   {
-   "text": "Mission of Saint Anthony",
-   "etymology": "mission of saint [holy person: Anthony]",
+   "text": "Mission of Saint Philip",
+   "etymology": "mission of saint [holy person: Philip]",
    "template": "Mission of Saint {saint}"
   },
   {
-   "text": "Saint Francis of the Copal Trees",
-   "etymology": "saint [holy person: Francis] of [native name: the Copal Trees]",
+   "text": "Saint John the Baptist of the Copal Trees",
+   "etymology": "saint [holy person: John the Baptist] of [native name: the Copal Trees]",
    "template": "Saint {saint} of {native}"
   },
   {
-   "text": "Mission of Saint Augustine",
-   "etymology": "mission of saint [holy person: Augustine]",
-   "template": "Mission of Saint {saint}"
-  },
-  {
-   "text": "Saint Catherine of the Frogs",
-   "etymology": "saint [holy person: Catherine] of [native name: the Frogs]",
+   "text": "Saint Barbara of the Frogs",
+   "etymology": "saint [holy person: Barbara] of [native name: the Frogs]",
    "template": "Saint {saint} of {native}"
   },
   {
-   "text": "Saint Joseph of the Frogs",
-   "etymology": "saint [holy person: Joseph] of [native name: the Frogs]",
+   "text": "Saint Christopher of the Frogs",
+   "etymology": "saint [holy person: Christopher] of [native name: the Frogs]",
    "template": "Saint {saint} of {native}"
   },
   {
-   "text": "Saint Paul of the Frogs",
-   "etymology": "saint [holy person: Paul] of the [animal: Frogs]",
+   "text": "Saint Bartholomew of the Frogs",
+   "etymology": "saint [holy person: Bartholomew] of the [animal: Frogs]",
    "template": "Saint {saint} of the {animal:pl}"
   },
   {
-   "text": "Saint Augustine of the Magueys",
-   "etymology": "saint [holy person: Augustine] of [native name: the Magueys]",
+   "text": "Saint Sebastian of the Magueys",
+   "etymology": "saint [holy person: Sebastian] of [native name: the Magueys]",
    "template": "Saint {saint} of {native}"
   },
   {
-   "text": "Saint Joseph of Yaretzi's Mountain",
-   "etymology": "saint [holy person: Joseph] of [native name: Yaretzi's Mountain]",
+   "text": "Saint Christopher of Yaretzi's Mountain",
+   "etymology": "saint [holy person: Christopher] of [native name: Yaretzi's Mountain]",
    "template": "Saint {saint} of {native}"
   },
   {
-   "text": "Saint Francis of Ixtli's Mountain",
-   "etymology": "saint [holy person: Francis] of [native name: Ixtli's Mountain]",
+   "text": "Saint John the Baptist of Ixtli's Mountain",
+   "etymology": "saint [holy person: John the Baptist] of [native name: Ixtli's Mountain]",
    "template": "Saint {saint} of {native}"
   },
   {
-   "text": "Saint Gabriel of the Waters",
-   "etymology": "saint [holy person: Gabriel] of [native name: the Waters]",
+   "text": "Saint Philip of Jesus of the Waters",
+   "etymology": "saint [holy person: Philip of Jesus] of [native name: the Waters]",
    "template": "Saint {saint} of {native}"
   },
   {
@@ -6777,13 +6772,18 @@
    "template": "Our Lady of {native}"
   },
   {
-   "text": "Saint Thomas of the Fish",
-   "etymology": "saint [holy person: Thomas] of the [animal: Fish]",
+   "text": "Saint Hippolytus of the Fish",
+   "etymology": "saint [holy person: Hippolytus] of the [animal: Fish]",
    "template": "Saint {saint} of the {animal:pl}"
   },
   {
    "text": "Town of the Assumption",
    "etymology": "town of the [holy name: Assumption]",
+   "template": "Town of the {holyname}"
+  },
+  {
+   "text": "Town of the True Cross",
+   "etymology": "town of the [holy name: True Cross]",
    "template": "Town of the {holyname}"
   }
  ],
@@ -7013,14 +7013,14 @@
    "template": "Rule the {region}"
   },
   {
-   "text": "Saint Constantine's City",
-   "etymology": "saint [monarch: Constantine]'s city",
-   "template": "Saint {monarch:pos} City"
+   "text": "Saint Barbara's City",
+   "etymology": "saint [holy person: Barbara]'s city",
+   "template": "Saint {saint:pos} City"
   },
   {
-   "text": "Saint Nicholas's City",
-   "etymology": "saint [monarch: Nicholas]'s city",
-   "template": "Saint {monarch:pos} City"
+   "text": "Saint Boris's City",
+   "etymology": "saint [holy person: Boris]'s city",
+   "template": "Saint {saint:pos} City"
   },
   {
    "text": "Alexander's City",
@@ -7053,9 +7053,9 @@
    "template": "Rule the {region}"
   },
   {
-   "text": "Fortress of Saint Anna",
-   "etymology": "fortress of saint [monarch: Anna]",
-   "template": "Fortress of Saint {monarch}"
+   "text": "Fortress of Saint Ludmila",
+   "etymology": "fortress of saint [holy person: Ludmila]",
+   "template": "Fortress of Saint {saint}"
   },
   {
    "text": "Elizabeth's Fort",
@@ -8125,8 +8125,8 @@
    "template": "Gate of {holy}"
   },
   {
-   "text": "Mount of Garima",
-   "etymology": "mount of [holy person: Garima]",
+   "text": "Mount of Tekle Haymanot",
+   "etymology": "mount of [holy person: Tekle Haymanot]",
    "template": "Mount of {saint}"
   },
   {
@@ -8145,13 +8145,13 @@
    "template": "New {new}"
   },
   {
-   "text": "Church of Gabriel in the Rock",
-   "etymology": "church of [holy person: Gabriel] in the rock",
+   "text": "Church of Aftse in the Rock",
+   "etymology": "church of [holy person: Aftse] in the rock",
    "template": "Church of {saint} in the Rock"
   },
   {
-   "text": "Mount of Aregawi",
-   "etymology": "mount of [holy person: Aregawi]",
+   "text": "Mount of Yimata",
+   "etymology": "mount of [holy person: Yimata]",
    "template": "Mount of {saint}"
   },
   {
@@ -8165,13 +8165,13 @@
    "template": "{king:pos} Town"
   },
   {
-   "text": "Mount of Mark",
-   "etymology": "mount of [holy person: Mark]",
+   "text": "Mount of Frumentius",
+   "etymology": "mount of [holy person: Frumentius]",
    "template": "Mount of {saint}"
   },
   {
-   "text": "Church of Garima in the Rock",
-   "etymology": "church of [holy person: Garima] in the rock",
+   "text": "Church of Lalibela in the Rock",
+   "etymology": "church of [holy person: Lalibela] in the rock",
    "template": "Church of {saint} in the Rock"
   },
   {
@@ -8180,8 +8180,8 @@
    "template": "{king:pos} Town"
   },
   {
-   "text": "Mount of Aftse",
-   "etymology": "mount of [holy person: Aftse]",
+   "text": "Mount of Ewostatewos",
+   "etymology": "mount of [holy person: Ewostatewos]",
    "template": "Mount of {saint}"
   },
   {
@@ -8195,8 +8195,8 @@
    "template": "{king:pos} Town"
   },
   {
-   "text": "Mount of Alef",
-   "etymology": "mount of [holy person: Alef]",
+   "text": "Mount of George",
+   "etymology": "mount of [holy person: George]",
    "template": "Mount of {saint}"
   },
   {

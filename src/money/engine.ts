@@ -4,6 +4,7 @@
 // vocabulary packs); places, realms and figures from the route engine, saints and companies from group
 // names, animals from bynames. No Obsidian imports.
 
+import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import "../lexiconWiring";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -310,6 +311,8 @@ export interface MoneyBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Brief §16: the culture asked for, whose saints and saint wording the names take. */
+  saintCulture: string;
   rng: () => number;
   culture: MoneyCulture;
   era: RouteEra;
@@ -633,7 +636,7 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
     case "dynasty":
       return "[dynasty]";
     case "holy":
-      return placeholders ? "[holy person]" : groupSaint(ctx.setting, rng);
+      return placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.saintCulture, ctx.era);
     case "god": {
       const g = godName(ctx);
       // "the Twins" is plural: the Twins' Bull (OUP).
@@ -715,9 +718,9 @@ export function moneyWordBlocked(word: string, guards?: GroupSafeguards, pool?: 
 
 // ── Shapes (§8) ─────────────────────────────────────────────────────────────
 
-/** §3.1: whether a shape's cultures allow this one; dutch and american count as christian at ×0.3 for `{holy}` shapes. */
+/** §3.1: whether a shape's cultures allow this one. A saint shape reads saintEras (brief §16), the Dutch and American ones at ×0.3. */
 function cultureFactor(ctx: Ctx, s: MoneyShape): number {
-  if (s.p.includes("{holy}") && DUTCH_AMERICAN.has(ctx.culture.key)) return 0.3;
+  if (namesSaint(s.p)) return saintsAllowed(ctx.saintCulture, ctx.era) ? (DUTCH_AMERICAN.has(ctx.saintCulture) ? 0.3 : 1) : 0;
   return cultureAllowed(s.c, ctx.culture.key, ctx.era) ? 1 : 0;
 }
 
@@ -816,10 +819,10 @@ const FRACTION_SHAPE = "{fraction}{coinWord}";
 /** §9: the theme a coinage draws: only those the culture and era can make. */
 function drawTheme(S: Session): string {
   const ctx = S.newCtx("coin");
-  const christian = cultureAllowed(["christian"], S.culture.key, S.era);
+  const saints = saintsAllowed(S.base.saintCulture, S.era);
   const names = cachedPool(ctx, "moneyFixed:coin").some(([e]) => !e.fx);
   const options = MONEY_DATA.series.themes.filter((t) => {
-    if (t.key === "holy") return christian;
+    if (t.key === "holy") return saints;
     if (t.key === "gods") return S.era === "AN" && (findVesselCulture(S.culture.key)?.gods?.list ?? []).length > 0 && THEME_SHAPES.gods.some((p) => ALL_SHAPES.some((s) => s.p === p && shapeWeight(ctx, s) > 0));
     if (t.key === "rulers") return !S.culture.moneyOnly || (S.culture.figure ?? []).length > 0;
     if (t.key === "names") return names;
@@ -1065,7 +1068,7 @@ function generateMoneyNamesUnmended(options: MoneyOptions): MoneyBatch {
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
   const guards = options.safeguards ?? defaultMoneySafeguards();
   const block = new Set([...guards.block, ...(guards.flagListBlocks ? guards.flag : [])].map((w) => w.toLowerCase()));
-  const ok = (text: string) => !block.has(text.toLowerCase()) && !breaksMoneyWords(text) && withinCap(text, MONEY_DATA.cap) && (options.people !== "invented" || noBracket(text));
+  const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(text.toLowerCase()) && !breaksMoneyWords(text) && withinCap(text, MONEY_DATA.cap) && (options.people !== "invented" || noBracket(text));
   return {
     ...batch,
     names: applySignature(batch.names, "moneyNames", requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: moneyCapitals(text), name: moneyCapitals(text), loan: false, shape: "signature" }), keep: (n) => !!n.loan || !!n.real || n.value !== undefined }),
@@ -1091,6 +1094,7 @@ function generateMoneyNamesCore(options: MoneyOptions): MoneyBatch {
   const tone = options.tone ?? "any";
 
   const base: Ctx = {
+    saintCulture: options.culture && findMoneyCulture(options.culture) ? options.culture : "norman-british",
     rng,
     culture,
     era,
@@ -1131,7 +1135,7 @@ function generateMoneyNamesCore(options: MoneyOptions): MoneyBatch {
     if (block.has(bare(text))) return false;
     // Second pass (brief §12 §6): a weapon on its own is not a coin ("Sword").
     if (counted.length === 1 && /^(Sword|Spear|Axe|Bow|Arrow|Shield|Hammer|Mace|Dagger|Lance|Knife|Club)s?$/i.test(text)) return false;
-    if (breaksMoneyWords(text, kind === "goods")) return false;
+    if (breaksMoneyWords(text, kind === "goods") || breaksSaintsOrStones(text, base.saintCulture, era)) return false;
     if ((era === "NF" || era === "IS") && hasSpaceBlock(text)) return false;
     return true;
   };

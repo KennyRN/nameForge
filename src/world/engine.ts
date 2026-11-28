@@ -7,6 +7,8 @@
 // from it, as the river engine does.
 
 import "../lexiconWiring";
+import LENS from "../data/lens.json";
+import { breaksStones, drawSaint, SAINT_WORDING, saintFault, saintsAllowed } from "../saints";
 import worldData from "../data/world-place-names.json";
 import { type Biome, type BiomeCatalogue, biomeTitleCase, biomeWords, BRITAIN, BUILT_IN_BIOMES, pluralOf, shortWords, spaceBiomeFor, terrainWeights } from "../biomes";
 import groupData from "../data/group-names.json";
@@ -228,11 +230,22 @@ export interface WorldOptions {
   region?: string;
 }
 
+const WORLD_ERA_CODES = (LENS as unknown as { mappings: { eras: { world: Record<string, string[]> } } }).mappings.eras.world;
+/** §15: the American mission names are settlement names. */
+const MISSION_NAMES = "american";
+const namesASaint = (text: string) => /\{saint[}:]/.test(text) || SAINT_WORDING.test(text);
+
 /** Renders names for one culture and era. Holds the batch-level Markov pools. */
 export class WorldRenderer {
   readonly culture: WorldCulture;
   readonly era: WorldEra;
   private readonly lists: Record<string, string[]>;
+  private readonly saints: boolean;
+  private readonly saintEra: string | undefined;
+  /** Whether a finished name uses saint wording its culture and era may not (brief §16). */
+  breaksRules(text: string): boolean {
+    return breaksStones(text, this.culture.id) || (this.culture.id !== MISSION_NAMES && SAINT_WORDING.test(text) && (!this.saints || saintFault(text, this.culture.id, this.saintEra) !== undefined));
+  }
   /** The culture's lists before any settlement filter: biome swaps weigh their slots against these. */
   private readonly allLists: Record<string, string[]>;
   private readonly templates: [string, number][];
@@ -262,6 +275,11 @@ export class WorldRenderer {
       const plans: [{ t: string; r: boolean }, number][] = [...base.map(([t, w]): [{ t: string; r: boolean }, number] => [{ t, r: false }, w]), ...region.templates.map(([t, w]): [{ t: string; r: boolean }, number] => [{ t, r: true }, w])];
       return balanceRegion(plans, (p) => p.r).map(([p, w]): [string, number] => [p.t, w]);
     };
+    // Brief §16: saint wording, named or generic, only where saintEras gives this world era's every lens era to the culture. American mission names are settlement
+    // names of their own (§15) and stay.
+    const codes = WORLD_ERA_CODES[`${this.culture.id}:${this.era.id}`] ?? [];
+    this.saintEra = codes[0];
+    this.saints = codes.length > 0 && codes.every((code) => saintsAllowed(this.culture.id, code));
     this.templates = withRegion(this.era.templates);
     if (settlement) {
       // Urban brief §6.2: the era's templates cut to those listed at the size, and each listed list filtered.
@@ -271,6 +289,10 @@ export class WorldRenderer {
         const filtered = filterWorldList(this.culture.id, key, entries, settlement.size);
         if (filtered) this.lists[key] = filtered;
       }
+    }
+    if (!this.saints && this.culture.id !== MISSION_NAMES) {
+      this.templates = this.templates.filter(([t]) => !namesASaint(t));
+      for (const [key, entries] of Object.entries(this.lists)) this.lists[key] = entries.filter((e) => !namesASaint(e));
     }
     this.markov = { ...(this.culture.markov ?? {}), ...(this.era.markov ?? {}) };
     // Stellar brief §12.3: an earthly biome has no meaning in space; §12.4: no biome swaps there either.
@@ -465,12 +487,13 @@ export class WorldRenderer {
       const text = token.form === "pos" ? possessive(name) : name;
       return { text, etym: `[${this.label(token.key)}: ${name}]${token.form === "pos" ? possessiveTail(name) : ""}`, fusable: false };
     }
-    const list = this.lists[token.key];
+    const saint = token.key === "saint" ? drawSaint(this.culture.id, this.saintEra, rng) : undefined;
+    const list = saint !== undefined ? [saint] : this.lists[token.key];
     if (!list || list.length === 0) {
       this.notices.add(`No word list "${token.key}" for ${this.culture.label}.`);
       return { text: `[${token.key}]`, etym: `[${token.key}]`, fusable: false };
     }
-    const entry = parseEntry(this.swapEntry(token.key, rng) ?? pickUniform(list, rng));
+    const entry = parseEntry(saint ?? this.swapEntry(token.key, rng) ?? pickUniform(list, rng));
     if (entry.word.includes("{") && depth < WORLD_PLACE_NAMES.maxDepth) {
       const inner = this.render(entry.word, rng, depth + 1);
       const single = /^\{[^}]+\}$/.test(entry.word);
@@ -572,7 +595,7 @@ export function generateWorldPlaceNames(options: WorldOptions & { count: number;
   for (let attempt = 0; attempt < count * 50 && names.length < count; attempt++) {
     const name = renderer.name(rng);
     const key = name.text.toLowerCase();
-    if (seen.has(key)) continue;
+    if (seen.has(key) || renderer.breaksRules(name.text)) continue;
     // Stellar brief §10: a franchise phrase is redrawn within the attempt cap.
     if (renderer.interstellar && hasSpaceBlock(name.text)) continue;
     seen.add(key);

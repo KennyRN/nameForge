@@ -4,6 +4,7 @@
 // places and culture animals, the biomes' terrain words and the tribal engine's peoples.
 // No Obsidian imports.
 
+import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { drawSeed, fillGenre, registerResolver } from "../fill";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -292,6 +293,8 @@ export interface RealmBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Brief §16: the culture asked for, whose saints and saint wording the names take. */
+  saintCulture: string;
   catalogue: BiomeCatalogue;
   rng: () => number;
   setting: GroupSetting;
@@ -452,7 +455,6 @@ function drawModifier(ctx: Ctx): string | undefined {
 const DYNASTY = (f: FormChoice) => (f.g === "crown" || f.g === "imperial") && !f.compound && !f.peoplesOnly;
 const PEOPLES = (f: FormChoice) => f.g === "federal" || f.g === "tribal" || ["Kingdom", "Realm", "Nation"].includes(f.w);
 const PLAIN_FORM = (f: FormChoice) => !f.peoplesOnly;
-const CHRISTIAN = cultureSet("realmsChristian");
 
 /** §6.1: a place for the culture, without a leading "The", without deity or saint names in the no-gods cultures. */
 function place(ctx: Ctx): string | undefined {
@@ -516,7 +518,7 @@ function token(ctx: Ctx, name: string, shape: RealmShape, kind: string): string 
     }
     case "holy":
       if (ctx.mode === "placeholders") return "[holy person]";
-      return CHRISTIAN.has(ctx.culture) ? groupSaint(ctx.setting, rng, ctx.culture) : `the ${gnWord(ctx, "holyTitle")}`;
+      return groupSaint(ctx.setting, rng, ctx.saintCulture, ctx.era) ?? `the ${gnWord(ctx, "holyTitle")}`;
     case "beast": {
       const animals = cultureAnimals(ctx.culture);
       const pool: [string, number][] = [...groupListWords("beast", ctx.setting), ...animals.map((a): [string, number] => [a, 3])];
@@ -617,7 +619,7 @@ function generateRealmNamesUnmended(options: RealmOptions): RealmBatch {
   const requested = REALM_CULTURES.some((c) => c.key === options.culture) ? options.culture! : "general";
   const guards = options.safeguards ?? { block: REALM_DATA.safeguards.block, flag: REALM_DATA.safeguards.flag, flagListBlocks: REALM_DATA.safeguards.flagListBlocks };
   const block = new Set([...guards.block, ...(guards.flagListBlocks ? guards.flag : [])].map(normForBlock));
-  const ok = (text: string) => !block.has(normForBlock(text)) && !breaksRealmWords(text) && !breaksGroupColourRule(text) && (options.people !== "invented" || noBracket(text));
+  const ok = (text: string) => !breaksSaintsOrStones(text, requested, eraCode(options.era ?? "medieval")) && !block.has(normForBlock(text)) && !breaksRealmWords(text) && !breaksGroupColourRule(text) && (options.people !== "invented" || noBracket(text));
   return {
     ...batch,
     names: applySignature(batch.names, "realms", requested, batch.seed, {
@@ -632,7 +634,7 @@ function generateRealmNamesUnmended(options: RealmOptions): RealmBatch {
 function generateRealmNamesCore(options: RealmOptions): RealmBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateRealmNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era ?? options.genre, settlementPlaces: true });
+  if (fillMode) return fillPeopleBatch(generateRealmNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era ?? options.genre, saintEra: eraCode(options.era ?? "medieval"), settlementPlaces: true });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(seed);
   const notices: string[] = [];
@@ -718,7 +720,7 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
 
   function build(character: string, choice: { shape: RealmShape; kind: ShapeKind; nf: string; t: GroupTone[] }): RealmName | undefined {
     const { shape, kind } = choice;
-    const ctx: Ctx = { rng, setting, era, culture, character, tone, mode, biome: landBiome, lists, pools, tribal, drawn: new Set(), values: new Map(), scale, catalogue: biomes };
+    const ctx: Ctx = { saintCulture: REALM_CULTURES.some((c) => c.key === options.culture) ? options.culture! : "general", rng, setting, era, culture, character, tone, mode, biome: landBiome, lists, pools, tribal, drawn: new Set(), values: new Map(), scale, catalogue: biomes };
     // Forms and collective nouns first: modifiers and qualifiers must suit them (§7).
     if (/\{(form|federalForm)\}/.test(shape.p)) {
       const keep = shape.p.includes("{federalForm}")
@@ -780,6 +782,7 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
     if (repeatsContent(words)) return undefined;
     for (const n of [official, short]) if (block.has(normForBlock(n))) return undefined;
     if ((ctx.era === "NF" || ctx.era === "IS") && (hasSpaceBlock(official) || hasSpaceBlock(short))) return undefined;
+    if (breaksSaintsOrStones(official, ctx.saintCulture, era) || breaksSaintsOrStones(short, ctx.saintCulture, era)) return undefined;
     if (breaksRealmWords(official) || breaksGroupColourRule(official) || COLOUR_BEFORE_PEOPLE.test(official)) return undefined;
     const text = output === "official" ? official : output === "short" ? short : official.toLowerCase() === short.toLowerCase() ? official : `${official} (${short})`;
     const tones = new Set<GroupTone>([...choice.t, ...ctx.drawn, ...(ceremonial ? REALM_DATA.ceremonial.t : [])]);

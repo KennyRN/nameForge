@@ -1,4 +1,5 @@
 // Settlement kit (Settlement kit brief §13).
+import { saintsAllowed } from "../src/saints";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -49,11 +50,11 @@ test("§13.1: town and the 6 neighbours are all different, never placeholders, a
   }
 });
 
-test("§13.1: holy only for christian cultures; trades null for indian and west-african; two goods", () => {
+test("§13.1, brief §16: holy only where saintEras allows; trades null for indian and west-african; two goods", () => {
   for (const c of ROUTE_CULTURES) {
     for (const era of ["AN", "MD", "ST"] as RouteEra[]) {
       const ctx = ctxFor(c.key, era);
-      if (inCultureGroup("christian", c.key, era)) assert.ok(ctx.holy?.startsWith("Saint "), `${c.key} ${era}`);
+      if (saintsAllowed(c.key, era)) assert.ok(ctx.holy?.startsWith("Saint "), `${c.key} ${era}`);
       else assert.equal(ctx.holy, null, `${c.key} ${era}`);
       if (c.key === "indian" || c.key === "west-african") assert.equal(ctx.trades, null);
       else assert.equal(ctx.trades?.length, 2, c.key);

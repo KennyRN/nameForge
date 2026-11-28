@@ -1,5 +1,6 @@
 // Money and coins (docs/money-and-coins-brief.md §16).
 
+import { saintsAllowed } from "../src/saints";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { engineCulture } from "../src/lens";
@@ -376,7 +377,7 @@ test("§16.5: 10,000 names across options hold no block-list match and no banned
   assert.ok(total >= 10000, String(total));
 });
 
-test("§13.4, §3.3: {holy} only in christian cultures (dutch and american at ×0.3), {god} only in roman and greek-byzantine in the ancient world", () => {
+test("§13.4, §3.3, brief §16: {holy} only where saintEras allows (dutch at ×0.3), {god} only in roman and greek-byzantine in the ancient world", () => {
   const christian = new Set(["anglo-saxon", "celtic", "norman-british", "slavic", "french", "iberian", "greek-byzantine", "roman", "dutch", "american", "welsh", "scottish", "irish", "cornish", "scandinavian", "german", "italian", "spanish", "portuguese", "greek", "byzantine"]);
   let holy = 0;
   let gods = 0;
@@ -385,7 +386,7 @@ test("§13.4, §3.3: {holy} only in christian cultures (dutch and american at ×
       for (const n of many({ culture: c.key, era, kind: "coin", people: "invented" }, 80)) {
         if (n.shape.includes("{holy}")) {
           holy++;
-          assert.ok(christian.has(c.key), `${c.key}: ${n.text}`);
+          assert.ok(saintsAllowed(c.key, era), `${c.key} ${era}: ${n.text}`);
         }
         if (n.shape.includes("{god")) {
           gods++;

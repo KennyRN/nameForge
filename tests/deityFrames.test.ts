@@ -29,18 +29,26 @@ test("deity frames: the own frames of two cultures never agree for more than two
   assert.deepEqual(bad.slice(0, 8), []);
 });
 
-test("deity names: no fixed name stands in more than two core-depth cultures' ten-name lists (seeds 1 to 5, every era)", () => {
+/**
+ * Brief §16: a name written out in full is one whose text stands whole in the data: a shape with no slot ("the Silent Fleet"), a shape that is one list slot and
+ * nothing else ("{fixed}", "{archetype}"), or a signature frame with no slot ("the Guardian of the Cairn"). A name a pattern fills round words of its own is not.
+ */
+const WHOLE_SHAPE = /^(?:[^{}]+|\{[^{}]+\})$/;
+const WHOLE_FRAMES = new Set(Object.values((north5d as unknown as { modules: { deityNames: { cultures: Record<string, { f: Frame[] }> } } }).modules.deityNames.cultures).flatMap((c) => c.f.map((f) => f[0])).filter((f) => !f.includes("{")).map((f) => f.toLowerCase()));
+const writtenOut = (n: { text: string; shape: string }): boolean => (n.shape === "signature" ? WHOLE_FRAMES.has(n.text.toLowerCase()) : WHOLE_SHAPE.test(n.shape));
+
+test("deity names: no fixed name written out in full stands in more than two core-depth cultures' ten-name lists (seeds 1 to 40, every era)", () => {
   const spread = new Map<string, Set<string>>();
   // English is the deities module's general engine (it has no culture of its own there), so it is not one of the cultures counted.
-  for (const c of DEITY_OWN_CULTURES.filter((key: string) => deityCulture(key).culture === key).map((key: string) => ({ key }))) for (const era of ["AN", "MD", "EM", "ST", "MO", "NF", "IS"]) for (let seed = 1; seed <= 5; seed++) {
-    let names: { text?: string }[];
+  for (const c of DEITY_OWN_CULTURES.filter((key: string) => deityCulture(key).culture === key).map((key: string) => ({ key }))) for (const era of ["AN", "MD", "EM", "ST", "MO", "NF", "IS"]) for (let seed = 1; seed <= 40; seed++) {
+    let names: { text: string; shape: string }[];
     try {
-      names = generateDeityNames({ ...DEFAULT_DEITY_STATE, culture: c.key, era, count: 10, seed, people: "placeholders" } as never).names as { text?: string }[];
+      names = generateDeityNames({ ...DEFAULT_DEITY_STATE, culture: c.key, era, count: 10, seed, people: "placeholders" } as never).names as { text: string; shape: string }[];
     } catch {
       continue;
     }
     for (const n of names) {
-      if (!n.text || n.text.includes("[")) continue;
+      if (!n.text || n.text.includes("[") || !writtenOut(n)) continue;
       const key = `${era} seed ${seed}: ${n.text}`;
       spread.set(key, (spread.get(key) ?? new Set()).add(c.key));
     }

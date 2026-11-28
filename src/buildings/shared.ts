@@ -3,6 +3,7 @@
 // renderer and the batch loop. Moved out of buildings/engine.ts unchanged, so buildings draws the same
 // names for the same seed. No Obsidian imports.
 
+import { namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { freshNouns, noteNoun } from "../northData";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import buildingData from "../data/building-names.json";
@@ -15,7 +16,6 @@ import {
   groupPlural,
   groupPossessive,
   groupSaint,
-  saintsFit,
   groupStarIn,
   pickWeighted,
   toneFactor,
@@ -163,7 +163,7 @@ export function commonToken<C extends BaseCtx>(r: Renderer<C>, ctx: C, name: str
     case "dynasty":
       return placeholders || !DYNASTY_CULTURES.includes(ctx.culture.key) ? "[dynasty]" : gnWord(ctx, "house");
     case "holy": {
-      const other = () => (placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.culture.key));
+      const other = () => (placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.culture.key, ctx.era));
       return ctx.context ? contextSaint(ctx.context, other, rng) : other();
     }
     case "deity": {
@@ -255,7 +255,7 @@ export interface ShapeLike {
 export function shapeAllowed(ctx: BaseCtx, s: ShapeLike): boolean {
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return false;
-  if (!cultureAllowed(s.c, c.key, ctx.era)) return false;
+  if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return false;
   if (s.h !== undefined && s.h !== ctx.fantastic) return false;
   if (c.sensitive && (s.h || LIGHT_OR_GRIM(s.t))) return false;
   if (CASTE.has(c.key) && s.p.includes("{trade")) return false;
@@ -263,7 +263,7 @@ export function shapeAllowed(ctx: BaseCtx, s: ShapeLike): boolean {
   if (ctx.mode === "invented" && s.p.includes("{patron") && personNames(c.key).length === 0) return false;
   if (ctx.mode === "invented" && s.p.includes("{owner") && ownerNames(ctx).length === 0) return false;
   if (s.p.includes("{god") && (godNames(c.key).length === 0 || !SHARED_LISTS.godCultures.includes(c.key))) return false;
-  if (/\{holy[}:]/.test(s.p) && !(cultureAllowed(["christian"], c.key, ctx.era) && saintsFit(c.key, ctx.era))) return false;
+  if (namesSaint(s.p) && !saintsAllowed(c.key, ctx.era)) return false;
   return true;
 }
 

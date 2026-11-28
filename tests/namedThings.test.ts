@@ -1,4 +1,5 @@
 // Named things (docs/named-things-brief.md): arms and armour, treasures and regalia, books and writings.
+import { saintsAllowed } from "../src/saints";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -266,7 +267,7 @@ test("§16.5: with describe on, every name follows one of the §10 forms; the ob
   assert.ok(many({ module: "treasure", describe: true, people: "placeholders", kind: "jewel" }, 400).some((n) => /, held by \[ruler\]$|, jewel of \[ruler\]$/.test(n.text)));
 });
 
-test("§16.5: 10,000 names across options: no block-list matches or banned words; {holy} and the Christian manuscripts only where allowed; gun brands never in guns", () => {
+test("§16.5: 10,000 names across options: no block-list matches or banned words; {holy} only where saintEras allows, the Christian manuscripts only where allowed; gun brands never in guns", () => {
   const block = new Set(DATA.safeguards.block.map(squash));
   let total = 0;
   for (let i = 0; total < 10000; i++) {
@@ -281,7 +282,7 @@ test("§16.5: 10,000 names across options: no block-list matches or banned words
       total++;
       assert.ok(!block.has(squash(n.name)), `blocked ${n.name}`);
       assert.ok(!hasBannedWord(n.name) && !BANNED_RE.some((re) => re.test(n.name)), n.name);
-      if (/\[holy person\]|\bSaint\b/.test(n.name) && n.words.length >= 0) assert.ok(isChristianCulture(c.key, era), `${c.key} ${era}: ${n.name}`);
+      if (/\[holy person\]|\bSaints?\b/.test(n.name)) assert.ok(saintsAllowed(c.key, era), `${c.key} ${era}: ${n.name}`);
       if (/Psalter|Gospels/.test(n.name)) assert.ok(isChristianCulture(c.key, era) && (era === "MD" || era === "EM"), `${c.key} ${era}: ${n.name}`);
       if (kind === "gun" || kind === "cannon") assert.ok(!DATA.safeguards.gunBrands.some((w) => new RegExp(`\\b${w}\\b`, "i").test(n.name)), n.name);
     }

@@ -42,3 +42,40 @@ test("place fills: every [place] fill of a culture is the shape of one of its ow
     }
   }
 });
+
+// Brief §16: every culture's sacred places draw their place fills from its own settlement names only.
+test("place fills: every culture's sacred places read its own settlement names only, in every era", async () => {
+  const { generateDeityNames, sacredPlaceSources } = await import("../src/deities/engine");
+  const { generatePlaceNames } = await import("../src/names/engine");
+  const { britishPlaceNamesRecipe } = await import("../src/names/recipe");
+  const { generateWorldPlaceNames } = await import("../src/world/engine");
+  const { probeOfferedCultures, probeSpecs } = await import("./fixtures/lensOffersProbe");
+  const { DEFAULT_SACRED_PLACE_STATE, sacredPlaceAsDeityState } = await import("../src/deities/sentence");
+  const pools = new Map<string, string[]>();
+  const pool = (key: string): string[] => {
+    let found = pools.get(key);
+    if (!found) {
+      const names = key === "britain" ? generatePlaceNames({ recipe: britishPlaceNamesRecipe(undefined), slots: {}, count: 300, seed: 1789 }).names : generateWorldPlaceNames({ culture: key, count: 300, seed: 1789 }).names;
+      pools.set(key, (found = names.map((n) => n.text.replace(/^The /, "").toLowerCase())));
+    }
+    return found;
+  };
+  const spec = (probeSpecs() as { key: string }[]).find((s) => s.key === "sacredPlaces")!;
+  const bad: string[] = [];
+  let seen = 0;
+  for (const culture of probeOfferedCultures(spec as never) as string[]) {
+    const own = (sacredPlaceSources(culture) ?? ["britain"]).flatMap(pool);
+    for (const era of ["AN", "MD", "EM", "ST", "MO"]) for (let seed = 1; seed <= 6; seed++) {
+      for (const n of generateDeityNames({ ...(sacredPlaceAsDeityState({ ...DEFAULT_SACRED_PLACE_STATE, culture, era } as never) as never as object), kinds: ["place"], count: 12, seed, signature: false } as never).names) {
+        if (!/\{place[}:]/.test(n.shape)) continue;
+        // The grammar mend drops the owner where two possessives would stack ("Saint's Well"): no place is left to judge.
+        if (/^[\p{L}-]+['’]s?( [\p{L}-]+){1,2}$/u.test(n.text)) continue;
+        seen++;
+        const text = n.text.toLowerCase();
+        if (!own.some((t) => text.includes(t))) bad.push(`${culture} ${era}: ${n.text} (${n.shape})`);
+      }
+    }
+  }
+  assert.ok(seen > 200, `${seen} names with a place`);
+  assert.deepEqual([...new Set(bad)].slice(0, 25), [], `${bad.length} places that are not the culture's own`);
+});

@@ -3,6 +3,7 @@
 // settlement pools (with vocabulary packs); gods, saints, places, realms and events from the deities,
 // groups, routes and events engines; lands from biomes. One seeded stream a batch. No Obsidian imports.
 
+import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { legacyWeightOf } from "../northData";
@@ -401,8 +402,8 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
       return groupPossessive(g.replace(/^the /i, ""), plural);
     }
     case "holy": {
-      const h = placeholders ? "[holy person]" : groupSaint(ctx.setting, ctx.rng);
-      return mod === "poss" ? groupPossessive(h, false) : h;
+      const h = placeholders ? "[holy person]" : groupSaint(ctx.setting, ctx.rng, ctx.requested ?? ctx.culture, ctx.era);
+      return h !== undefined && mod === "poss" ? groupPossessive(h, false) : h;
     }
     case "figure": {
       const f = routeFigure(ctx.culture, ctx.setting, ctx.rng);
@@ -570,7 +571,7 @@ function planWeight(ctx: Ctx, plan: Plan): number {
   if (s.sp && !ctx.land.space) return 0;
   if (s.sys && (!ctx.system || !s.sys.includes(ctx.system))) return 0;
   if (s.ns && ctx.sensitive) return 0;
-  if (s.ch && !isChristianCulture(ctx.culture, ctx.era)) return 0;
+  if (namesSaint(plan.p) ? !saintsAllowed(ctx.requested ?? ctx.culture, ctx.era) : s.ch && !isChristianCulture(ctx.culture, ctx.era)) return 0;
   if (blockedTone(ctx, plan.tones)) return 0;
   let mult = 1;
   if (s.c) {
@@ -603,7 +604,7 @@ function acceptable(ctx: Ctx, text: string, kind: TimeKind, culture = false): bo
   if (counted.length === 0 || counted.length > TIME_SKY.cap) return false;
   if (repeatsContent(counted)) return false;
   if (RULES.block.has(bare(text)) || TIME_SKY.safeguards.kindBlock[kind]?.some((b) => bare(b) === bare(text))) return false;
-  if (breaksTimeWords(text)) return false;
+  if (breaksTimeWords(text) || breaksSaintsOrStones(text, ctx.requested ?? ctx.culture, ctx.era)) return false;
   if (!culture && hasRealDivineName(text)) return false;
   if (isFutureEra(ctx.era) && hasSpaceBlock(text)) return false;
   return true;
@@ -1291,7 +1292,8 @@ function festivalSeries(S: Series, cycleKey: string): TimeName[] {
   const christian = isChristianCulture(ctx.culture, ctx.era) && inEras("MD+", ctx.era);
   const themes = TIME_SKY.themes.festival.filter(([t]) => {
     if (t === "seasons" || t === "work") return !space && !!ctx.cycle;
-    if (t === "gods") return (!ctx.sensitive && ctx.mode === "invented") || (christian && ctx.mode === "invented");
+    // Brief §16: the christian cultures' "gods" theme reads saints, so it needs them.
+    if (t === "gods") return christian ? ctx.mode === "invented" && saintsAllowed(ctx.requested ?? ctx.culture, ctx.era) : !ctx.sensitive && ctx.mode === "invented";
     if (t === "commemorations") return inEras("ST+", ctx.era);
     return true;
   });
@@ -1377,7 +1379,7 @@ function generateTimeSkyNamesUnmended(options: TimeSkyOptions): TimeBatch {
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
   const guards = options.safeguards ?? defaultTimeSafeguards();
   const block = timeBlockSet(guards, kind);
-  const ok = (text: string) => !block.has(bare(text)) && !breaksTimeWords(text) && withinCap(text, TIME_SKY.cap) && (options.people !== "invented" || !text.includes("["));
+  const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(bare(text)) && !breaksTimeWords(text) && withinCap(text, TIME_SKY.cap) && (options.people !== "invented" || !text.includes("["));
   return {
     ...batch,
     names: applySignature(batch.names, module, requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic, kind }, keep: (n) => !!n.real || !!n.loan || !!n.leap || !!n.extra, set: (n, text) => ({ ...n, text: timeCapitals(text), shape: "signature" }) }),

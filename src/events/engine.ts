@@ -4,6 +4,7 @@
 // vocabulary packs); places, peoples, realms, people and figures come from the route engine, dynasties
 // from realms, epithets from bynames, colours and numbers from group names. No Obsidian imports.
 
+import { breaksSaintsOrStones, saintShapeCultures } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { drawSeed, registerResolver } from "../fill";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -148,6 +149,8 @@ export interface EventBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Brief §16: the culture asked for, whose saints and saint wording the names take. */
+  saintCulture: string;
   rng: () => number;
   culture: RouteCulture;
   era: RouteEra;
@@ -362,7 +365,7 @@ const GREAT = /(^|\s)(Great|World)(\s|$)/;
 function shapeWeight(ctx: Ctx, s: EventShape): number {
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
-  if (!cultureAllowed(s.c, c.key, ctx.era)) return 0;
+  if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
   if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
   if (c.sensitive && (s.h || LIGHT_OR_GRIM(s.t))) return 0;
   if (s.sc && !s.sc.includes(ctx.scale)) return 0;
@@ -410,7 +413,7 @@ function generateEventNamesUnmended(options: EventOptions): EventBatch {
   const requested = options.culture && findRouteCulture(options.culture) ? options.culture : "norman-british";
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
   const block = eventBlockSet(options.safeguards);
-  const ok = (text: string) => !block.has(bare(text)) && !breaksEventWords(text) && withinCap(text, EVENT_DATA.cap) && (options.people !== "invented" || noBracket(text));
+  const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(bare(text)) && !breaksEventWords(text) && withinCap(text, EVENT_DATA.cap) && (options.people !== "invented" || noBracket(text));
   return {
     ...batch,
     names: applySignature(batch.names, "eventNames", requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: eventCapitals(text), shape: "signature" }) }),
@@ -438,6 +441,7 @@ function generateEventNamesCore(options: EventOptions): EventBatch {
   const base: Ctx = {
     rng,
     culture,
+    saintCulture: options.culture && findRouteCulture(options.culture) ? options.culture : "norman-british",
     era,
     setting: routeSetting(era, fantastic),
     fantastic,
@@ -458,7 +462,7 @@ function generateEventNamesCore(options: EventOptions): EventBatch {
     if (counted.length === 0 || counted.length > EVENT_DATA.cap) return false;
     if (repeatsContent(counted) && !s.p.includes("{colour} and the {colour}")) return false;
     if (block.has(bare(text))) return false;
-    if (breaksEventWords(text, !!s.purge)) return false;
+    if (breaksEventWords(text, !!s.purge) || breaksSaintsOrStones(text, base.saintCulture, era)) return false;
     if ((era === "NF" || era === "IS") && hasSpaceBlock(text)) return false;
     return true;
   };

@@ -13,7 +13,7 @@ import {
   type RouteOptions,
 } from "../src/routes/engine";
 import { hasBannedWord } from "../src/groups/engine";
-import { inCultureGroup } from "../src/settlement/vocab";
+import { saintsAllowed } from "../src/saints";
 
 /** Up to n names from batches of 100 with consecutive seeds. */
 function many(o: Omit<RouteOptions, "count" | "seed">, n: number): RouteName[] {
@@ -225,7 +225,7 @@ test("§15.7: 5,000 names per culture: no block-list matches, no banned words; {
       assert.ok(!block.has(routeNorm(n.text)), `${c.key}: ${n.text}`);
       assert.ok(!hasBannedWord(n.text) && !BANNED.some((re) => re.test(n.text)), `${c.key}: ${n.text}`);
       if (n.shape.includes("{god}")) assert.ok(GOD_CULTURES.has(c.key), `${c.key}: ${n.text}`);
-      if (n.shape.includes("{holy}")) assert.ok(inCultureGroup("christian", c.key, n.era), `${c.key} ${n.era}: ${n.text}`);
+      if (n.shape.includes("{holy}")) assert.ok(saintsAllowed(c.key, n.era), `${c.key} ${n.era}: ${n.text}`);
     }
   }
 });

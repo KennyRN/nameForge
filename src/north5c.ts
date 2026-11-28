@@ -3,6 +3,7 @@
 // groups, the bynames modules, realms, peoples and tongues, ships, aircraft and land vehicles. A culture's own frames take
 // `SIGNATURE_SHARE` of a batch's names (§11.3); the rest come from the module's own draw. No Obsidian imports.
 
+import { hashText } from "./sixD";
 import north from "./data/north5c.json";
 import north5d from "./data/north5d.json";
 import { mulberry32 } from "./markov";
@@ -78,6 +79,10 @@ export interface DrawCtx {
   eras?: readonly string[];
   fantastic?: boolean;
   sex?: "male" | "female";
+  /** Second-tier brief §16: a word this name may not hold ("Standing Stone"). Another from the same list stands in for it, chosen without a draw, so nothing else moves. */
+  unfit?: (word: string) => boolean;
+  /** Set with `unfit`: whether a mended name can't be used (the batch has it already), so the next word of the same list is tried. */
+  clash?: (name: string) => boolean;
 }
 const ERA_ORDER = ["AN", "MD", "EM", "ST", "MO", "NF", "IS"];
 const tagCache = new Map<string, { eras: string[] | null; h: boolean }>();
@@ -141,6 +146,7 @@ export function signatureDrawer(module: string, culture: string | undefined, fra
   const parts = sources(module, key).map((p) => ({ ...p, content: { ...p.content, f: frameFilter ? p.content.f.filter(([f]) => frameFilter(f)) : p.content.f } })).filter((p) => p.content.f.length > 0);
   if (parts.length === 0) return undefined;
   const used = new Map<string, number>();
+  let mended = 0;
   return (rng, ctx) => {
     for (let attempt = 0; attempt < 12; attempt++) {
       const { content } = pickWeighted(parts.map((p) => [p, p.weight] as [typeof p, number]), rng);
@@ -150,9 +156,11 @@ export function signatureDrawer(module: string, culture: string | undefined, fra
       const frame = pickWeighted(frames.map((f) => [f[0], f[1]] as [string, number]), rng);
       const chosen: string[] = [];
       let failed = false;
+      // A mended slot is left open until the whole name is known, so that another word of the same list can be tried in it.
+      let repair: { fit: string[]; chosen: number; at: number } | undefined;
       // Second pass (brief §12 §6): a compound frame ("{N1}{N0}") joins its words as one ("Stormwarden"); a second word of its own ("Sky Father") stands apart.
       const joined = (word: string, at: number): string => (at > 0 && frame[at - 1] === "}" ? (word.includes(" ") ? ` ${word}` : word.charAt(0).toLowerCase() + word.slice(1)) : word);
-      const text = frame.replace(/\{(N[012]|A|R)\}/g, (_m, slot: string, at: number) => {
+      const drawn = frame.replace(/\{(N[012]|A|R)\}/g, (_m, slot: string, at: number) => {
         if (slot === "R") {
           const pairs = content.r ?? [];
           if (pairs.length === 0) {
@@ -176,13 +184,35 @@ export function signatureDrawer(module: string, culture: string | undefined, fra
           failed = true;
           return "";
         }
-        const word = pick(pool, rng);
+        let word = pick(pool, rng);
+        if (ctx?.unfit?.(word)) {
+          // The same kind of list (a land word stays a land word); a list with nothing fit gives no name.
+          const fit = pool.filter((w) => !ctx.unfit!(w) && !chosen.includes(w));
+          if (fit.length === 0) {
+            failed = true;
+            return "";
+          }
+          const start = hashText(`${culture}|${frame}|${chosen.join(" ")}|${mended++}`) % fit.length;
+          repair = { fit: [...fit.slice(start), ...fit.slice(0, start)], chosen: chosen.length, at };
+          chosen.push(repair.fit[0]);
+          return "\u0000";
+        }
         chosen.push(word);
         return joined(word, at);
       });
+      const cased = (t: string): string => (capitalise ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+      let text = drawn;
+      if (repair) {
+        const { fit, at } = repair;
+        const said = (word: string) => drawn.replace("\u0000", joined(word, at));
+        // Trying again here keeps the name's kind: a new try would draw a frame of any kind.
+        const found = fit.find((word) => !ctx?.clash?.(cased(said(word)))) ?? fit[0];
+        text = said(found);
+        chosen[repair.chosen] = found;
+      }
       if (failed || text.length > 60) continue;
       for (const w of chosen) used.set(w, (used.get(w) ?? 0) + 1);
-      return capitalise ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+      return cased(text);
     }
     return undefined;
   };
@@ -253,7 +283,7 @@ export function applySignature<T extends { text: string }>(
     const native = opts.native && opts.native.forms.length > 0 && rng() < opts.native.share;
     const gender = (n as unknown as { gender?: unknown }).gender;
     const sex: "male" | "female" = gender === "male" || gender === "female" ? gender : rng() < 0.5 ? "female" : "male";
-    const ctx: DrawCtx = { ...opts.ctx, ...opts.ctxOf?.(n), sex };
+    const ctx: DrawCtx = { ...opts.ctx, ...opts.ctxOf?.(n), sex, ...(opts.ctx?.unfit ? { clash: (text: string) => seen.has(text.toLowerCase()) || !allowed(text) } : {}) };
     const tries = opts.force?.(n) ? 30 : 6;
     for (let attempt = 0; attempt < tries; attempt++) {
       const text = native ? resolveSexed(pick(opts.native!.forms, rng), sex) : draw(rng, ctx);

@@ -216,6 +216,6 @@
     "flagListBlocks": false,
     "banned": ["Harlot", "Strumpet", "Wench", "Gypsy", "Savage", "Barbarian", "Blackamoor", "Negro", "Saracen"],
     "racialSigns": ["Moor's Head", "Saracen's Head", "Turk's Head", "Black Boy", "Black's Head"],
-    "christian": ["Cross Keys", "Lamb and Flag", "Angel", "George and Dragon", "Saint", "Abbot", "Bishop", "Friar", "Monk", "Nun", "Prior", "Hospice"]
+    "christian": ["Cross Keys", "Lamb and Flag", "Angel", "George and Dragon", "Abbot", "Bishop", "Friar", "Monk", "Nun", "Prior", "Hospice"]
   }
 }

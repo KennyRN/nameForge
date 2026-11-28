@@ -4,6 +4,7 @@
 // and reuses its places, peoples, kingdoms and capitals, the group engine's weighted draws and tone
 // factor, the river and vessel engines, the star draw and the space safeguards. No Obsidian imports.
 
+import { breaksSaintsOrStones, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { ENGINE_ALIAS, engineCulture, readCelticView, readsBritishRegionWords, regionsOfCulture, type LensEra } from "../lens";
@@ -25,7 +26,6 @@ import {
   groupPerson,
   groupPossessive,
   groupSaint,
-  saintsFit,
   hasBannedWord,
   ordinalText,
   pickWeighted,
@@ -481,7 +481,7 @@ function token(ctx: Ctx, name: string): VocabEntry | string | undefined {
     case "kingdom":
       return placeholders ? PLACEHOLDER("kingdom") : routeKingdom(ctx.culture.key, ctx.era, rng, ctx.catalogue);
     case "holy":
-      return placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.culture.key);
+      return placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.culture.key, ctx.era);
     case "god":
       return placeholders ? "[deity]" : godName(ctx);
     case "river":
@@ -573,7 +573,7 @@ function tokensLive(ctx: Ctx, p: string): boolean {
       if (t === "god" && ctx.mode === "placeholders" && ctx.culture.sensitive) return false;
       if (t === "god" && ctx.mode === "placeholders" && godNames(ctx.culture.key).length === 0 && !deityHooks()?.cultureOffered(ctx.culture.key)) return false;
       if (t === "person" && ctx.mode === "invented" && personNames(ctx.culture.key).length === 0) return false;
-      if (t === "holy" && !(cultureAllowed(["christian"], ctx.culture.key, ctx.era) && saintsFit(ctx.culture.key, ctx.era))) return false;
+      if (t === "holy" && !saintsAllowed(ctx.culture.key, ctx.era)) return false;
       continue;
     }
     if (vocabPool(ctx, t).length === 0) return false;
@@ -585,7 +585,7 @@ function tokensLive(ctx: Ctx, p: string): boolean {
 function earthlyWeight(ctx: Ctx, s: WatersShape, hardOnly = false): number {
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
-  if (!cultureAllowed(s.c, c.key, ctx.era)) return 0;
+  if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
   if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
   const british = isBritishCulture(c.key);
   // §3.3: home-British shapes are live for the British cultures on home shores only.
@@ -782,7 +782,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
     if (repeatsContent(counted)) return false;
     const n = routeNorm(text);
     if (block.has(n) || block.has(stripThe(n))) return false;
-    if (breaksRouteWords(text) || hasBannedWord(text)) return false;
+    if (breaksRouteWords(text) || hasBannedWord(text) || breaksSaintsOrStones(text, culture.key, era)) return false;
     if (hyper && hasSpaceBlock(text)) return false;
     // Brief 5b §12.3: a name that is a real town ("South Bath") is drawn again.
     if (!hyper && isRealTownName(text)) return false;

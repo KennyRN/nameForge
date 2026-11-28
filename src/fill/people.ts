@@ -8,8 +8,10 @@ import "../lexiconWiring";
 import BYNAMES from "../data/bynames.json";
 import FILL from "../data/fill.json";
 import PEOPLE from "../data/people.json";
+import GROUP_NAMES from "../data/group-names.json";
+import { SAINT_DATA, SAINT_WORDING, saintPool } from "../saints";
 import { NORTH } from "../northData";
-import { eraWeights, PERSON_SLOT_FORMS, peopleSourceFor, type PeopleEntry, type PeoplePeriod, type PeopleTable } from "../people";
+import { eraWeights, PERSON_SLOT_FORMS, peopleSourceFor, peopleTable, type PeopleEntry, type PeoplePeriod, type PeopleTable } from "../people";
 import { generatedName, type GeneratedList } from "../peopleGenerated";
 import { hashText } from "../sixD";
 import { registerResolver, type FillRequest, type Resolver } from "./index";
@@ -142,12 +144,41 @@ function person(c: Ctx, slot: string, known?: "male" | "female", plain = false):
   });
 }
 
+/** Brief §16: the saint cultures' own "holy" tables name saints, so no draw outside saintEras reads them; the other tables lose the saints they name. */
+const NOT_THEIRS = new Set(SAINT_DATA.notOtherCultures);
+const holyPeople = (culture: string, table: PeopleTable | undefined): PeopleEntry[] =>
+  SAINT_DATA.lists[culture] || SAINT_DATA.mixes[culture] ? [] : (table?.holy ?? []).filter((e) => !NOT_THEIRS.has(e[0]));
+const HOLY_TITLES = (GROUP_NAMES as unknown as { lists: { holyTitle: { w: string }[] } }).lists.holyTitle.map((e) => e.w);
+
+const SAINT_STYLE = /^(?:Saint|Blessed|the Blessed|the Venerable|Bishop|Abbot|Abba|Father|Brother) \{n\}$/;
+
+/** A saint where the state's culture names them in its era; else one of the culture's other holy people, or a holy person by title. Two draws each way. */
 function holy(c: Ctx, plain = false): string {
-  const form = plain ? (c.req.rng() < 0.7 ? "Saint {n}" : "{n}") : pickForm(c.table.holyForms, c.req.rng);
-  const name = draw(c.table.holy, c.req.era, c.req.rng, c.req.avoid);
-  // Shared tables brief §13.4: a colonial saint ("Rose", "Martin de Porres") only ever takes the "Saint {n}" form.
-  return (c.table.saintOnly?.includes(name) ? "Saint {n}" : form).replace("{n}", name);
+  const saints = saintPool(c.req.saintCulture ?? c.req.culture, c.req.saintEra ?? c.req.era);
+  const roll = c.req.rng();
+  if (saints.length > 0) {
+    const free = saints.filter(([n]) => !c.req.avoid.has(n) && !c.req.avoid.has(`Saint ${n}`));
+    const from = free.length > 0 ? free : saints;
+    const name = pickWeighted(from.map(([n]) => n), from.map(([, w]) => w), c.req.rng);
+    if (plain) return roll < 0.7 ? `Saint ${name}` : name;
+    // The culture's own forms of address that suit a saint ("the Venerable {n}"); an apostle, Mary, an archangel or a saint of the whole Church, and every colonial one, is "Saint {n}".
+    const styles = SAINT_DATA.universal.includes(name) || SAINT_DATA.colonialRegional[c.req.saintCulture ?? c.req.culture] ? [] : c.table.holyForms.filter((f) => SAINT_STYLE.test(f[0]));
+    return (styles.length > 0 ? weighted(styles, roll) : "Saint {n}").replace("{n}", name);
+  }
+  let list = holyPeople(c.culture, c.table);
+  let table = c.table;
+  if (list.length === 0) {
+    const old = peopleTable(c.req.culture, "historic");
+    list = holyPeople(c.req.culture, old);
+    if (list.length > 0) table = old!;
+  }
+  if (list.length === 0) return `the ${HOLY_TITLES[Math.floor(c.req.rng() * HOLY_TITLES.length)]}`;
+  const forms = table.holyForms.filter((f) => !SAINT_WORDING.test(f[0]));
+  const picked = forms.length === 0 || (plain && roll >= 0.7) ? "{n}" : weighted(forms, roll);
+  return picked.replace("{n}", draw(list, c.req.era, c.req.rng, c.req.avoid));
 }
+/** The form a roll already made picks. */
+const weighted = (forms: readonly Form[], roll: number): string => pickForm(forms, () => roll);
 
 function context(req: FillRequest): Ctx | undefined {
   const source = peopleSourceFor(req.culture, req.region, req.era, req.rng);

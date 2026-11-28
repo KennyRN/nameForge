@@ -3,6 +3,7 @@
 // tags, tone factor, invented people and places, possessives, repetition check and safeguards.
 // No Obsidian imports.
 
+import { breaksSaintsOrStones, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { creaturesFor, type Habitat } from "../creatures";
 import "../lexiconWiring";
@@ -412,6 +413,8 @@ export interface VesselBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Brief §16: the band whose saint eras apply. */
+  saintEra: string;
   rng: () => number;
   module: VesselModule;
   setting: GroupSetting;
@@ -711,7 +714,7 @@ function baseToken(ctx: Ctx, name: string): string | undefined {
     case "scientist":
       return placeholders ? "[scientist]" : inventedPerson(ctx);
     case "holy":
-      return placeholders ? "[holy person]" : groupSaint(ctx.setting, rng);
+      return placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.asked ?? ctx.culture.key, ctx.saintEra);
     case "n":
       return String(1 + Math.floor(rng() * 99));
     case "ordinal": {
@@ -915,7 +918,7 @@ function acceptable(ctx: Ctx, guard: Guard, name: string): boolean {
   if (counted.length === 0 || counted.length > 8) return false;
   if (repeatsContent(counted)) return false;
   if (blocked(ctx, guard, name)) return false;
-  if (breaksVesselWords(name, ctx.module)) return false;
+  if (breaksVesselWords(name, ctx.module) || breaksSaintsOrStones(name, ctx.asked ?? ctx.culture.key, ctx.saintEra)) return false;
   if (ctx.module === "spacecraft" && hasSpaceBlock(name)) return false;
   return true;
 }
@@ -982,7 +985,7 @@ function roleShapes(ctx: Ctx, role: string, only?: string): [VesselShape, number
     if (shape.fn && !shape.fn.includes(ctx.fn)) continue;
     let w = shape.w * (shape.cx?.[c.key] ?? 1) * (shape.atx?.[ctx.level] ?? 1);
     if (shape.holy) {
-      const saints = holy === "christian" && !c.noSaints;
+      const saints = holy === "christian" && !c.noSaints && saintsAllowed(ctx.asked ?? c.key, ctx.saintEra);
       const ok =
         shape.holy === "saint" ? saints : shape.holy === "marian" ? saints && !!c.marian : shape.holy === "blessing" ? holy !== "none" : holy === "christian" || holy === "blessing";
       if (!ok) continue;
@@ -1205,7 +1208,7 @@ function generateVesselNamesUnmended(options: VesselOptions): VesselBatch {
   if (options.signature === false || fillModeOf(options.people) || options.series || options.context || options.module === "spacecraft" || options.function || options.naming === "types" || (options.style && options.style !== "none") || options.shape) return batch;
   const guards = options.safeguards ?? { block: VESSEL_DATA.safeguards.block, flag: VESSEL_DATA.safeguards.flag, flagListBlocks: VESSEL_DATA.safeguards.flagListBlocks };
   const block = new Set([...guards.block, ...(guards.flagListBlocks ? guards.flag : [])].map(normForBlock));
-  const ok = (text: string) => !block.has(normForBlock(text)) && !breaksVesselWords(text, options.module) && (options.people !== "invented" || noBracket(text));
+  const ok = (text: string) => !breaksSaintsOrStones(text, options.culture, options.genre ?? "fantasy") && !block.has(normForBlock(text)) && !breaksVesselWords(text, options.module) && (options.people !== "invented" || noBracket(text));
   return {
     ...batch,
     names: applySignature(batch.names, options.module, options.culture, batch.seed, {
@@ -1284,6 +1287,7 @@ function generateVesselNamesCore(options: VesselOptions): VesselBatch {
     customs: customsLevel(culture, level, module),
     shipCustoms: `T${range(culture.span)[1]}`,
     asked: options.culture,
+    saintEra: genre,
     naming,
     fn,
     style,

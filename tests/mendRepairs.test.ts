@@ -60,7 +60,7 @@ test("another culture's god is a fault, and a culture's own is not", () => {
 });
 
 test("route names: the three examples read plainly at their seeds", () => {
-  for (const [culture, seed, want] of [["anglo-saxon", 1, "Saint's Way"], ["roman", 42, "Pilgrims' Hermit's Path to Priest Cecilia"], ["greek-byzantine", 1, "Oracle's Path"]] as const) {
+  for (const [culture, seed, want] of [["anglo-saxon", 1, "Saint's Way"], ["roman", 42, "Long Hermit's Path"], ["greek-byzantine", 1, "Oracle's Path"]] as const) {
     const names = generateRouteNames({ ...DEFAULT_ROUTE_STATE, culture, people: "real", count: 12, seed } as never).names.map((n) => n.text);
     assert.ok(names.some((n) => n.endsWith(want)), `${culture} ${seed}: ${names.join("; ")}`);
     assert.ok(!names.some((n) => foreignGod(n, culture)), names.join("; "));

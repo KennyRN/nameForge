@@ -266,6 +266,6 @@
     "flagListBlocks": false,
     "banned": ["Asylum", "Lunatic", "Madhouse", "Leper House", "Bedlam", "Concentration Camp", "Labour Camp", "Slave", "Plantation"],
     "religious": ["Mosque", "Synagogue", "Gurdwara", "Pagoda", "Stupa", "Mandir", "Wat"],
-    "christian": ["Church", "Chapel", "Minster", "Abbey", "Priory", "Cathedral", "Friary", "Saint", "Almshouse", "Hospice", "Holy Well"]
+    "christian": ["Church", "Chapel", "Minster", "Abbey", "Priory", "Cathedral", "Friary", "Almshouse", "Hospice", "Holy Well"]
   }
 }

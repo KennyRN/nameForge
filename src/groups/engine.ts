@@ -3,7 +3,7 @@
 // No Obsidian imports.
 
 import { mendBatch } from "../grammarFix";
-import { fitFor, foreignGod, townList } from "../sixD";
+import { fitFor, foreignGod, townList, hashText } from "../sixD";
 import "../lexiconWiring";
 import { drawSeed, fillGenre, registerResolver } from "../fill";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -12,6 +12,7 @@ import { type BiomeCatalogue, BUILT_IN_BIOMES, pluralOf } from "../biomes";
 import { deityHooks } from "../deities/hook";
 import { tribalCultureWeights } from "../lens";
 import { mulberry32 } from "../markov";
+import { breaksSaintsOrStones, drawSaint } from "../saints";
 import { boostContext, contextSaint, selfPatterns, TownTurn, type SettlementContext } from "../settlement/contextShared";
 import { generatePlaceNames } from "../names/engine";
 import { britishPlaceNamesRecipe } from "../names/recipe";
@@ -132,7 +133,6 @@ interface GroupData {
     person: { p: string; w: number }[];
     personOther: { p: string; w: number }[];
     surnameTraditions: string[];
-    saintTraditions: string[];
     sfTown: { p: string; w: number }[];
   };
 }
@@ -435,6 +435,9 @@ interface Ctx {
   scale: ScaleChoice;
   /** Wizard retirement brief §5: the biome lookups for the town pool. */
   catalogue?: BiomeCatalogue;
+  /** Brief §16: whose saints, and in which era (the module's band). */
+  saintCulture: string;
+  saintEra: string;
 }
 
 export const pickWeighted = <T>(items: [T, number][], rng: () => number): T | undefined => {
@@ -660,13 +663,10 @@ function token(ctx: Ctx, name: string, type: GroupType, shape?: GroupShape): Pie
     case "holy": {
       if (ctx.context?.holy) {
         const other = () => holyText(ctx, type, placeholders);
-        return { text: contextSaint(ctx.context, other, rng), plural: false };
+        return { text: contextSaint(ctx.context, other, rng)!, plural: false };
       }
       if (placeholders) return { text: "[holy person]", plural: false };
-      const saints = GROUP_DATA.people.saintTraditions.includes(ctx.people?.key ?? "general");
-      if (!saints) return { text: `the ${pick(ctx, "holyTitle", type)}`, plural: false };
-      const saint = pick(ctx, "saintName", type);
-      return { text: S === "SF" ? `the Blessed ${saint}` : `Saint ${saint}`, plural: false };
+      return { text: ownHoly(ctx, type), plural: false };
     }
     case "deity": {
       // Deities brief §10.3, §10.4: the settlement's deity, or an invented one; without its own "the".
@@ -778,9 +778,12 @@ function drawGroupStar(ctx: Ctx, type: GroupType): string {
 /** §8.2: `{holy}` as drawn without a settlement context. */
 function holyText(ctx: Ctx, type: GroupType, placeholders: boolean): string {
   if (placeholders) return "[holy person]";
-  if (!GROUP_DATA.people.saintTraditions.includes(ctx.people?.key ?? "general")) return `the ${pick(ctx, "holyTitle", type)}`;
-  const saint = pick(ctx, "saintName", type);
-  return ctx.setting === "SF" ? `the Blessed ${saint}` : `Saint ${saint}`;
+  return ownHoly(ctx, type);
+}
+
+/** A saint where the culture names them, else a holy person by title. */
+function ownHoly(ctx: Ctx, type: GroupType): string {
+  return groupSaint(ctx.setting, ctx.rng, ctx.saintCulture, ctx.saintEra) ?? `the ${pick(ctx, "holyTitle", type)}`;
 }
 
 /** §8.2: an invented person. */
@@ -821,12 +824,21 @@ function sharedCtx(setting: GroupSetting, rng: () => number, scale: ScaleChoice 
   let found = sharedCtxs.get(cacheKey);
   if (!found) {
     const family = GROUP_FAMILIES[0];
-    const ctx: Ctx = { rng, setting, family, vocab: undefined, people: undefined, mode: "invented", form: "any", block: new Set(), pools: new Map(), tone: "any", drawn: new Set(), scale };
+    const ctx: Ctx = { rng, setting, family, vocab: undefined, people: undefined, mode: "invented", form: "any", block: new Set(), pools: new Map(), tone: "any", drawn: new Set(), scale, saintCulture: "general", saintEra: "MD" };
     found = { ctx, type: family.types[0] };
     sharedCtxs.set(cacheKey, found);
   }
   found.ctx.rng = rng;
   return found;
+}
+
+/** One of several sources' settlement names, chosen by a text already drawn: it takes nothing from a batch's stream. */
+export function ownTown(sources: readonly string[], seedText: string, catalogue?: BiomeCatalogue): string {
+  const hash = hashText(seedText);
+  const source = sources[hash % sources.length];
+  const names = townPool(source, catalogue);
+  const picked = names[Math.floor(hash / sources.length) % names.length];
+  return fitFor(picked, names, source).replace(/^The /, "");
 }
 
 /** §8.4: an invented place: a pool for a world culture or "britain", else a land compound; SF patterns in SF. */
@@ -907,35 +919,12 @@ export function groupPerson(setting: GroupSetting, surnames: boolean, rng: () =>
   return renderPattern(ctx, pattern, type);
 }
 
-/** §8.2: an invented holy person: Saint {saintName}, or the Blessed {saintName} in sci-fi. */
-/**
- * Brief 6d §2: saints come only from the culture's own list, and only in the eras when it was Christian. Aztec, Maya, Andean and Polynesian have the Spanish colonial and mission saints from the
- * early modern era; American has no saint shapes of its own (its Spanish and French mission names are settlement names). Every other culture reads the shared list, as before.
- */
-const OWN_SAINTS: Record<string, string[]> = {
-  aztec: ["Michael", "Peter", "Paul", "James", "John", "Francis", "Joseph", "Anthony", "Martin", "Mary", "Anne", "Catherine"],
-  maya: ["Michael", "Peter", "Paul", "James", "John", "Francis", "Joseph", "Anthony", "Martin", "Mary", "Anne", "Catherine"],
-  andean: ["Rose", "Martin", "Peter", "Paul", "James", "Anne", "Francis", "Joseph", "Michael", "John", "Mary", "Toribius"],
-  polynesian: ["John", "Peter", "Paul", "Mary", "Joseph", "Michael", "Francis", "Anne", "James", "Matthew"],
-};
-const SAINTLESS = new Set(["american"]);
-/** Whether a culture draws saints in an era at all (the shared christian gate still applies as well). */
-export function saintsFit(culture: string | undefined, era?: string): boolean {
-  if (!culture) return true;
-  if (SAINTLESS.has(culture)) return false;
-  if (OWN_SAINTS[culture]) return era === undefined || ["EM", "ST", "MO"].includes(era);
-  return true;
+/** §8.2: an invented holy person who is a saint: Saint {n}, or the Blessed {n} in sci-fi. Brief §16: from the culture's own list, and none where saintEras gives it none. */
+export function groupSaint(setting: GroupSetting, rng: () => number, culture: string, era: string): string | undefined {
+  const saint = drawSaint(culture, era, rng);
+  return saint === undefined ? undefined : saintSaid(setting, saint);
 }
-export function groupSaint(setting: GroupSetting, rng: () => number, culture?: string): string {
-  const own = culture ? OWN_SAINTS[culture] : undefined;
-  if (own) {
-    const saint = own[Math.floor(rng() * own.length)];
-    return setting === "SF" ? `the Blessed ${saint}` : `Saint ${saint}`;
-  }
-  const { ctx, type } = sharedCtx(setting, rng);
-  const saint = pick(ctx, "saintName", type);
-  return setting === "SF" ? `the Blessed ${saint}` : `Saint ${saint}`;
-}
+const saintSaid = (setting: GroupSetting, saint: string) => (setting === "SF" ? `the Blessed ${saint}` : `Saint ${saint}`);
 
 /** §11.6: initials of a formal name for the same type. */
 function initialsToken(ctx: Ctx, type: GroupType): Piece | undefined {
@@ -1088,6 +1077,7 @@ function acceptable(ctx: Ctx, text: string, formal: boolean): boolean {
   if (BANNED.some((re) => re.test(text))) return false;
   if (ctx.setting === "SF" && hasSpaceBlock(text)) return false;
   if (breaksGroupColourRule(text)) return false;
+  if (breaksSaintsOrStones(text, ctx.saintCulture, ctx.saintEra)) return false;
   return true;
 }
 
@@ -1333,7 +1323,7 @@ function generateGroupNamesInner(options: GroupOptions): GroupBatch {
   if (!culture || !family || !contentKey(culture)) return batch;
   const guards = options.safeguards ?? { block: GROUP_DATA.safeguards.block, flag: GROUP_DATA.safeguards.flag, flagListBlocks: GROUP_DATA.safeguards.flagListBlocks };
   const block = new Set([...guards.block, ...(guards.flagListBlocks ? guards.flag : [])].map(norm));
-  const ok = (text: string) => !block.has(norm(text)) && !breaksGroupColourRule(text) && (options.people !== "invented" || noBracket(text));
+  const ok = (text: string) => !breaksSaintsOrStones(text, culture, options.genre ?? "fantasy") && !block.has(norm(text)) && !breaksGroupColourRule(text) && (options.people !== "invented" || noBracket(text));
   // 5d §14.1: the words are drawn to fit the setting's eras and to be fantastic only where it is (a supernatural court always is).
   const genre = options.genre ?? "fantasy";
   const ctx = { eras: GENRE_ERAS[genre], fantastic: family.section === "supernaturalCourts" || (!!options.fantastic && genre !== "scifi") };
@@ -1343,7 +1333,7 @@ function generateGroupNamesInner(options: GroupOptions): GroupBatch {
 function generateGroupNamesCore(options: GroupOptions): GroupBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateGroupNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true });
+  if (fillMode) return fillPeopleBatch(generateGroupNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true, saintCulture: options.culture ?? options.tradition });
   const family = findFamily(options.family);
   if (!family) throw new Error(`Unknown family “${options.family}”.`);
   if (options.series && !options.type) throw new Error("Series needs a type.");
@@ -1374,6 +1364,8 @@ function generateGroupNamesCore(options: GroupOptions): GroupBatch {
     context: options.context,
     scale: setting === "SF" ? options.scale ?? "any" : "any",
     catalogue: options.catalogue,
+    saintCulture: options.culture ?? options.tradition ?? "general",
+    saintEra: genre,
   };
   const chosen = options.type ? available.find((t) => t.key === options.type) : undefined;
   if (options.type && !chosen) {

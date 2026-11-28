@@ -14,6 +14,8 @@ export const fillModeOf = (people: string | undefined): FillMode | undefined => 
 export interface FillWhere {
   /** The state's lens culture (or a module's own key). */
   culture: string | undefined;
+  saintCulture?: string;
+  saintEra?: string;
   /** An era code, or a band's genre. */
   era: string | undefined;
   region?: string;
@@ -41,7 +43,7 @@ export function fillPeopleBatch<T extends { names: { text: string }[]; seed: num
   const batchSeen = series ? undefined : new Map<string, Set<string>>();
   return {
     ...batch,
-    names: batch.names.map((n) => ({ ...n, text: fillSlots(n.text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, biome: where.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where.personAsFounder, onlyLabels: where.onlyLabels, settlementPlaces: where.settlementPlaces }) })),
+    names: batch.names.map((n) => ({ ...n, text: fillSlots(n.text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, biome: where.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where.personAsFounder, onlyLabels: where.onlyLabels, settlementPlaces: where.settlementPlaces, saintCulture: where.saintCulture, saintEra: where.saintEra }) })),
   };
 }
 

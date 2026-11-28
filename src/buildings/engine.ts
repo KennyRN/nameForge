@@ -5,6 +5,7 @@
 // packs); places, people, gods and figures come from the route engine, creatures and colours from
 // group names, dynasties from realms, and the settings and rendering from inns. No Obsidian imports.
 
+import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
@@ -387,6 +388,7 @@ function generateBuildingNamesUnmended(options: BuildingOptions): BuildingBatch 
     if (breaksBuildingWords(text)) return false;
     if (isFuture(era) && hasSpaceBlock(text)) return false;
     if (hasChristianBuilding(text) && !cultureAllowed(["christian"], culture.key, era)) return false;
+    if (breaksSaintsOrStones(text, culture.key, era)) return false;
     return true;
   };
 

@@ -6,6 +6,7 @@
 // the name the places around it take (§8), and streets, squares, districts, inns and the settlement
 // kit draw monuments back from here (§11–§12). No Obsidian imports.
 
+import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
@@ -520,6 +521,7 @@ function generateMonumentNamesUnmended(options: MonumentOptions): MonumentBatch 
     if (hasHonouree(s.honourees, text)) return false;
     if (isFuture(era) && hasSpaceBlock(text)) return false;
     if (hasChristianBuilding(text) && !cultureAllowed(["christian"], culture.key, era)) return false;
+    if (breaksSaintsOrStones(text, culture.key, era)) return false;
     return true;
   };
 

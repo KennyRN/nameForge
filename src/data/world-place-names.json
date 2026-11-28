@@ -143,7 +143,6 @@
         "name": ["Beorma", "Hæsta", "Cola", "Dudda", "Tota", "Wulfric", "Eadric", "Godwine", "Leofric", "Osric", "Cyneburg", "Æthelflæd", "Hild", "Eadgifu", "Brihtwine", "Sæwine", "Ceolmund", "Wigheard", "Ecgbert", "Tidda", "Babba", "Pymma", "Cufa", "Sigeric"],
         "god": ["Woden", "Woden", "Thunor", "Tiw", "Frige", "Grim"],
         "holy": ["Fort", "Barrow", "Dyke", "Grove", "Hill", "Field", "Clearing", "Shrine", "Ley", "Way"],
-        "saint": ["Alban", "Edmund", "Cuthbert", "Neot", "Ives", "Botolph", "Osyth", "Edith", "Wilfrid", "Chad", "Guthlac", "Etheldreda", "Werburgh", "Swithun", "Aldhelm"],
         "church": ["Minster", "Stone", "Church", "Well", "Holy Place"],
         "water": ["Water", "Pool", "Mere", "Well", "Spring", "Brook"]
       },
@@ -329,7 +328,6 @@
           "label": "Saints",
           "guide": "Churches and cells of the saints, river mouths, forts and headlands.",
           "lists": {
-            "saint": ["Mary", "David", "Patrick", "Columba", "Brigid", "Kentigern", "Ninian", "Teilo", "Cadoc", "Illtud", "Dyfrig", "Piran", "Petroc", "Ciarán", "Brendan", "Kevin", "Aidan", "Winifred", "Non", "Deiniol", "Beuno", "Tysilio", "Mungo", "Maelrubha", "Fillan", "Moluag", "Cybi", "Seiriol"],
             "person": ["Cadwal", "Cynan", "Brude", "Fergus", "Conall", "Aed", "Niall", "Bran", "Owain", "Rhodri", "Cunedda", "Eidyn", "Luan", "Cormac", "Maelgwn", "Urien"],
             "prep": ["in the", "by the", "beside the", "above the", "under the", "across the"],
             "feature": ["Pool", "Hollow", "White Hazel", "Ford", "Stream", "Valley", "Wood", "Rock", "Marsh", "Meadow", "Waterfall", "Hill", "Grove", "Strand"]
@@ -364,7 +362,6 @@
           "guide": "Head-first naming carried into space: Church of, Cell of, Mouth of, Head of, Fort of.",
           "lists": {
             "god": ["Lugus", "Belenus", "Brigantia", "Taranis", "Epona", "Sulis"],
-            "saint": ["Mary", "David", "Patrick", "Columba", "Brigid", "Kentigern"],
             "prep": ["in the", "by the", "beside the", "above the", "under the", "across the"]
           },
           "templates": [
@@ -437,7 +434,6 @@
           "label": "Medieval",
           "guide": "Saints and castles; towers, rocks and boroughs; new villages on the hills.",
           "lists": {
-            "saint": ["Lawrence", "John", "Mark", "Peter", "Paul", "Michael", "Angelo", "Benedict", "Francis", "Clare", "Agatha", "Lucy", "Gimignano", "Miniato", "Severino", "Martino", "Leo", "Donato", "Vitale", "Romano", "Felice", "Giorgio", "Ambrose", "Zeno", "Prospero", "Quirico"],
             "where": ["in the Fields", "in the Ford", "in the Wood", "on the Mountain", "by the Sea", "of the Hills", "outside the Walls", "on the Hill", "in the Valley", "of the Bridge"],
             "town": ["Village", "Castle", "Borough", "Town", "Tower", "Hamlet", "Rock"],
             "adj": ["Free", "New", "Fair", "High", "Old", "Great", "Black", "White", "Strong", "Royal", "Good", "Beautiful", "Red"],
@@ -472,7 +468,6 @@
             "god": ["Jupiter", "Juno", "Minerva", "Mars", "Venus", "Mercury", "Apollo", "Diana"],
             "person": ["Julius", "Claudius", "Flavius", "Livius", "Cornelius", "Sempronius", "Appius", "Aurelius"],
             "emperor": ["Augustus", "Tiberius", "Claudius", "Vespasian", "Trajan", "Hadrian", "Antoninus", "Severus"],
-            "saint": ["Lawrence", "John", "Mark", "Peter", "Paul", "Michael", "Angelo", "Benedict"],
             "homeland": ["Rome", "Naples", "Milan", "Genoa", "Venice", "Turin", "Florence", "Palermo"]
           },
           "templates": [
@@ -724,7 +719,6 @@
           "label": "Colonial",
           "guide": "Saint plus native name, Our Lady, royal mines, missions and new homelands.",
           "lists": {
-            "saint": ["John", "Francis", "Michael", "James", "Peter", "Paul", "Anthony", "Augustine", "Dominic", "Bartholomew", "Matthew", "Andrew", "Lucy", "Martha", "Clare", "Catherine", "Isabel", "Joseph", "Lawrence", "Nicholas", "Christopher", "Sebastian", "Thomas", "Gabriel"],
             "native": ["{animal} Hill", "{animal} Hill", "the {plant:pl}", "the {animal:pl}", "{god:pos} Mountain", "the Waters", "the {plant} Fields"],
             "homeland": ["Spain", "Galicia", "León", "Castile", "Biscay", "Navarre", "Andalusia", "Estremadura"],
             "holyname": ["True Cross", "Holy Spirit", "Holy Faith", "Holy Trinity", "Conception", "Assumption"],
@@ -881,10 +875,10 @@
             ["{monarch:pos} City", 3],
             ["{monarch:pos} Town", 3],
             ["Glory of {monarch}", 2],
-            ["Saint {monarch:pos} City", 1],
+            ["Saint {saint:pos} City", 1],
             ["Ruler of the {region}", 2],
             ["Rule the {region}", 1],
-            ["Fortress of Saint {monarch}", 1],
+            ["Fortress of Saint {saint}", 1],
             ["{monarch:pos} Fort", 2],
             ["Tsar's Town", 1],
             ["Empress's Village", 1],
@@ -1437,7 +1431,6 @@
       "guide": "Mount of Light, Mount of Mark, New Flower, Hot Spring; royal camps and churches cut from the rock.",
       "fuseChance": 0,
       "lists": {
-        "saint": ["Mark", "Libanos", "Michael", "George", "Gabriel", "Mary", "Yared", "Tekle Haymanot", "Gebre Menfes Kidus", "Aregawi", "Pantelewon", "Garima", "Aftse", "Guba", "Alef", "Yemata", "Liqanos", "Sehma", "Abuna Salama"],
         "holy": ["Light", "Olives", "Grace", "Peace", "Mercy", "Wisdom", "Zion", "the Cross", "Salvation"],
         "king": ["Dawit", "Yeshaq", "Alemayehu", "Ayele", "Bereket", "Berhanu", "Fikre", "Gashaw", "Habtamu", "Kebede", "Lemma", "Melaku", "Negash", "Sisay", "Ezana", "Lalibela", "Tewodros"],
         "animal": ["Lion", "Hyena", "Eagle", "Ibex|Ibex", "Gelada|Geladas", "Leopard", "Elephant", "Crane", "Ox|Oxen", "Wolf|Wolves"],

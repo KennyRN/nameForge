@@ -1109,7 +1109,7 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 ## Shared tables
 
-People lists against brief §3.1 (core 60/60/60/15/15/24, second tier 30/30/30/8/8/12) and creatures against §8 (core 12, second tier 8, General 30).
+People lists against brief §3.1 (core 60/60/60/15/15/24, second tier 30/30/30/8/8/12) and creatures against §8 (core 12, second tier 8, General 30). Egyptian, Aztec, Maya and Andean have no holy table: their Holy column counts their saint lists (§16).
 
 | Culture | Periods | Given m/f | Surnames | Regnal m/f | Holy | Creatures |
 |---|---|---|---|---|---|---|
@@ -1138,7 +1138,7 @@ People lists against brief §3.1 (core 60/60/60/15/15/24, second tier 30/30/30/8
 | arabic-persian | historic, modern | 33/30 | 30 | 8/8 | 12 | 8/8 |
 | arabic | historic, modern | 30/30 | 30 | 8/8 | 12 | 12/12 |
 | persian | historic, modern | 30/30 | 30 | 8/8 | 12 | 12/12 |
-| egyptian | historic | 37/35 | – | 8/8 | 12 | 12/12 |
+| egyptian | historic | 37/35 | – | 8/8 | 25 | 12/12 |
 | ethiopian | historic, modern | 32/31 | – | 8/8 | 12 | 12/12 |
 | bantu | historic, modern | 31/32 | 32 | 8/8 | 12 | 12/12 |
 | west-african | historic, modern | 31/31 | 31 | 8/8 | 12 | 12/12 |
@@ -1146,9 +1146,9 @@ People lists against brief §3.1 (core 60/60/60/15/15/24, second tier 30/30/30/8
 | chinese | historic, modern | 30/30 | 30 | 8/8 | 12 | 8/8 |
 | japanese | historic, modern | 30/30 | 31 | 8/8 | 12 | 8/8 |
 | korean | historic, modern | 30/30 | 30 | 8/8 | 12 | 8/8 |
-| aztec | historic, modern | 41/42 | 36 | 8/8 | 12 | 8/12 |
-| maya | historic, modern | 38/37 | 32 | 8/8 | 13 | 8/12 |
-| andean | historic, modern | 33/33 | 35 | 8/8 | 14 | 8/12 |
+| aztec | historic, modern | 41/42 | 36 | 8/8 | 38 | 8/12 |
+| maya | historic, modern | 38/37 | 32 | 8/8 | 37 | 8/12 |
+| andean | historic, modern | 33/33 | 35 | 8/8 | 40 | 8/12 |
 | polynesian | historic, modern | 34/34 | – | 8/8 | 12 | 8/12 |
 | american | historic, modern | 35/34 | 42 | 8/8 | 12 | 8/12 |
 | general | – | – | – | – | – | 30/30 |

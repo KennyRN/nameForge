@@ -1,8 +1,9 @@
 // Builds the world-engine data for batch 6d's settlement names from scripts/tier6d/settlement.mjs and the people tables.
 import { readFileSync } from "node:fs";
-import { CULTURES, ERA_DEFAULTS, ERA_MAP, NEW_ERAS, SAINTS } from "./settlement.mjs";
+import { CULTURES, ERA_DEFAULTS, ERA_MAP, NEW_ERAS } from "./settlement.mjs";
 import { INTERSTELLAR_LIST_FARM2, INTERSTELLAR_TEMPLATES } from "../north5b/settlement.mjs";
 
+// Brief §16: {saint} reads the culture's saint list in people.json, so no era carries a saint list here.
 const people = JSON.parse(readFileSync(new URL("../../src/data/people.json", import.meta.url), "utf8")).cultures;
 const labels = JSON.parse(readFileSync(new URL("../../src/data/world-place-names.json", import.meta.url), "utf8")).labels;
 const north5bLabels = JSON.parse(readFileSync(new URL("../../src/data/north5b.json", import.meta.url), "utf8")).settlement.labels;
@@ -12,12 +13,8 @@ const isDaySign = (name) => name.toLowerCase().replace(/['\u2019]/g, "").split(/
 const pick = (culture, key, n) => people[culture].historic[key].filter((e) => !e[2] && !(key === "male" && isDaySign(e[0]))).slice(0, n).map((e) => e[0]);
 const TOKEN = /\{(\w+)(?::\w+)?\}/g;
 function check(where, lists, templates) {
-  for (const [p] of templates) for (const m of p.matchAll(TOKEN)) if (!(m[1] in lists)) throw new Error(`${where}: "${p}" uses the list {${m[1]}}, which the era does not define`);
+  for (const [p] of templates) for (const m of p.matchAll(TOKEN)) if (m[1] !== "saint" && !(m[1] in lists)) throw new Error(`${where}: "${p}" uses the list {${m[1]}}, which the era does not define`);
 }
-const saints = (culture) => {
-  const free = pick(culture, "holy", 14);
-  return free.length >= 8 ? free : people[culture].historic.holy.slice(0, 14).map((e) => e[0]);
-};
 const LABELS = { hill: "hill word", water: "water word", field: "field word", castle: "fort word", church: "church word", craft: "works word", dike: "dike word", fen: "wet ground word", haven: "harbour word", ridge: "ridge word", mill: "works word", tower: "fort word", commune: "town word", square: "square word", harbour: "harbour word", rank: "status", where: "landmark", land: "landscape word", good: "auspicious word", cape: "cape word", vine: "farm word", fort: "fort word", fishing: "fishing word", god: "deity", city: "settlement word", sacred: "sacred place", island: "island word", plain: "plain word", fortress: "fort word", monastery: "monastery word", imperial: "status", road: "road word", wood: "wood word", farm2: "steading word" };
 const withGreat = (codes) => (codes.includes("c") && !codes.includes("g") ? `${codes}g` : codes);
 const parse = (s) => s.split("|").map((x) => x.trim()).filter(Boolean);
@@ -31,7 +28,6 @@ export function buildSettlement() {
   for (const [id, c] of Object.entries(CULTURES)) {
     const lists = listsOf(c.lists);
     lists.name = pick(c.name, "male", 28);
-    lists.saint = SAINTS[id] ? parse(SAINTS[id]) : saints(c.saintFrom);
     const eraTables = {};
     const eras = c.eras.map((e) => {
       eraTables[e.id] = Object.fromEntries(e.templates.map(([p, , s]) => [p, withGreat(s)]));
@@ -53,7 +49,7 @@ export function buildSettlement() {
     augmentSizes[culture] = { eras: {}, lists: {} };
     for (const e of eras) {
       const beast = culture === "maya" ? ERA_DEFAULTS.mayaBeast : ERA_DEFAULTS.aztecBeast;
-      const lists = { adj: parse(ERA_DEFAULTS.adj), saint: parse(ERA_DEFAULTS.saint), beast: parse(beast), ...listsOf(e.lists), name: pick(e.name, "male", e.natives ?? 28) };
+      const lists = { adj: parse(ERA_DEFAULTS.adj), beast: parse(beast), ...listsOf(e.lists), name: pick(e.name, "male", e.natives ?? 28) };
       check(`${culture}/${e.id}`, lists, e.templates);
       newEras[culture].push({ id: e.id, label: e.label, guide: e.guide, lists, templates: e.templates.map(([p, w]) => [p, w]) });
       augmentSizes[culture].eras[e.id] = Object.fromEntries(e.templates.map(([p, , s]) => [p, withGreat(s)]));

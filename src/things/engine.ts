@@ -3,6 +3,7 @@
 // packs); people, places, realms, folk, gods and saints from the groups, routes, bynames and deities
 // engines. One seeded stream a batch. No Obsidian imports.
 
+import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { creaturesFor } from "../creatures";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -227,6 +228,8 @@ interface Plan {
 }
 
 interface Ctx {
+  /** Brief §16: the culture asked for, whose saints and saint wording the names take. */
+  saintCulture: string;
   rng: () => number;
   module: ThingModule;
   culture: string;
@@ -398,7 +401,7 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
     case "house":
       return shared(ctx, "house", () => (placeholders ? "[house]" : pickOne(housePool(ctx), ctx.rng)));
     case "holy": {
-      const h = shared(ctx, "holy", () => (placeholders ? "[holy person]" : groupSaint(ctx.setting, ctx.rng)));
+      const h = shared(ctx, "holy", () => (placeholders ? "[holy person]" : groupSaint(ctx.setting, ctx.rng, ctx.saintCulture, ctx.era)));
       return h === undefined ? undefined : withPoss(h, mod);
     }
     case "god": {
@@ -533,7 +536,7 @@ function viable(ctx: Ctx, plan: Plan): boolean {
         if (ctx.mode === "invented" && housePool(ctx).length === 0) return false;
         break;
       case "holy":
-        if (!ctx.christian) return false;
+        if (!saintsAllowed(ctx.saintCulture, ctx.era)) return false;
         break;
       case "fanTarget":
         if (!ctx.fantastic) return false;
@@ -554,7 +557,8 @@ function planWeight(ctx: Ctx, plan: Plan): number {
   if (s.m !== ctx.module || !plan.k.includes(ctx.kind)) return 0;
   if (!inEras(plan.e, ctx.era)) return 0;
   if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
-  if (plan.ch && !ctx.christian) return 0;
+  // A saint shape takes its eras from saintEras (viable); a Christian manuscript is still a Christian thing.
+  if (plan.ch && (!namesSaint(plan.p) || /Gospels|Psalter/.test(plan.p)) && !ctx.christian) return 0;
   if (s.nch && ctx.christian) return 0;
   let mult = 1;
   if (s.c) {
@@ -599,7 +603,7 @@ function acceptable(ctx: Ctx, name: string): boolean {
   if (counted.length === 0 || counted.length > THINGS_DATA.cap) return false;
   if (repeatsContent(counted)) return false;
   if (RULES.block.has(squash(name))) return false;
-  if (breaksThingWords(name, ctx.kind)) return false;
+  if (breaksThingWords(name, ctx.kind) || breaksSaintsOrStones(name, ctx.saintCulture, ctx.era)) return false;
   if (breaksDeityWords(name) || hasRealDivineName(name)) return false;
   if ((ctx.era === "NF" || ctx.era === "IS") && hasSpaceBlock(name)) return false;
   return true;
@@ -644,7 +648,7 @@ function generateThingNamesUnmended(options: ThingsOptions): ThingsBatch {
   const era: RouteEra = ERA_ORDER.includes(options.era as RouteEra) ? options.era! : "MD";
   const module = options.module === "arms" ? "armsNames" : options.module === "treasure" ? "treasureNames" : "bookNames";
   const block = thingBlockSet(options.safeguards);
-  const ok = (text: string) => !block.has(squash(text)) && !breaksThingWords(text) && withinCap(text, THINGS_DATA.cap) && (options.people !== "invented" || noBracket(text));
+  const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(squash(text)) && !breaksThingWords(text) && withinCap(text, THINGS_DATA.cap) && (options.people !== "invented" || noBracket(text));
   return {
     ...batch,
     names: applySignature(batch.names, module, requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: thingCapitals(text), name: thingCapitals(text), shape: "signature" }) }),
@@ -668,6 +672,7 @@ function generateThingNamesCore(options: ThingsOptions): ThingsBatch {
   RULES = { block: thingBlockSet(options.safeguards) };
   const notices = new Set<string>();
   const base: Ctx = {
+    saintCulture: options.culture && findThingCulture(options.culture) ? options.culture : "norman-british",
     rng,
     module,
     culture,

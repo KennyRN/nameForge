@@ -2117,3 +2117,194 @@ Polynesian, Aztec, Maya, Andean and American, rewritten: ordinary attested names
 <!-- tier6d-people:end -->
 
 **Stored states changed by the 6d people rewrite (20 November 2026), against the 6d M0 fixtures, by culture key:** aztec 82, maya 74, andean 78, polynesian 61, american 10, and the keys that read them: hawaiian 23, maori 20, w-polynesian 20 (the Polynesian lens keys resolve to the Polynesian table). Six states outside the batch moved because the interstellar era draws a quarter of its names from other cultures' modern lists, which now include the new tables: the spacecraft of chinese and swahili-omani at seed 42 (default, heroic and grim: 3 each). By module, 374 states: spacecraft 46, aircraft 52, land vehicles 40, ships 20, inns 16, monuments 16, buildings 15, mountains 17, riverNames 13, seas and lakes 13, and the rest in 20 other modules. Stored legacy keys outside these run as saved.
+
+<!-- saints:start -->
+## Saint lists (brief §16): drafts
+
+Every list below is a draft. A name is followed by the first era in which a place could be named for the saint (beatification or an established local cult). **U** marks a universal saint (together at most half of the culture's saint weight); **C** marks a universal saint the culture claims as its own, counted as local; **flagged** names are not confirmed, are never drawn and do not count towards twenty.
+
+### welsh
+
+Counted names by era: MD 24, EM 24, ST 24, MO 24.
+
+David MD; Teilo MD; Dyfrig MD; Illtyd MD; Padarn MD; Beuno MD; Deiniol MD; Cadog MD; Winifred MD; Dwynwen MD; Melangell MD; Non MD; Cybi MD; Seiriol MD; Tydfil MD; Asaph MD; Dyfnog MD; Elian MD; Collen MD; Brynach MD; Cynog MD; Tysilio MD; Cadfan MD; Mary MD (U).
+
+### scottish
+
+Counted names by era: MD 25, EM 25, ST 25, MO 25.
+
+Columba MD; Kentigern MD; Ninian MD; Moluag MD; Adomnan MD; Margaret MD (C); Machar MD; Serf MD; Cuthbert MD; Drostan MD; Fillan MD; Maelrubha MD; Brendan MD; Donnan MD; Bride MD; Mungo MD; Ethernan MD; Kessog MD; Blane MD; Comgall MD; Magnus MD; Duthac MD; Baithene MD; Bega MD; Andrew MD (C).
+
+### irish
+
+Counted names by era: MD 25, EM 25, ST 25, MO 25.
+
+Patrick MD; Brigid MD; Columba MD; Brendan MD; Kevin MD; Declan MD; Finbar MD; Malachy MD; Laurence O'Toole MD; Comgall MD; Aidan MD; Senan MD; Enda MD; Ita MD; Dympna MD; Gobnait MD; Attracta MD; Fintan MD; Colman MD; Kieran MD; Molaise MD; Mochua MD; Canice MD; Fursey MD; Fiacre MD.
+
+### cornish
+
+Counted names by era: MD 25, EM 25, ST 25, MO 25.
+
+Piran MD; Petroc MD; Constantine MD; Mawgan MD; Ruan MD; Tudy MD; Budoc MD; Cadoc MD; Kea MD; Germoe MD; Gluvias MD; Neot MD; Samson MD; Winnoc MD; Cleer MD; Morwenna MD; Wenna MD; Newlina MD; Ia MD; Keyne MD; Breaca MD; Endelienta MD; Elwyn MD; Mabena MD; Meriadoc MD.
+
+### anglo-saxon
+
+Counted names by era: MD 24, EM 24, ST 24, MO 24.
+
+Aidan MD; Bede MD; Cuthbert MD; Wilfrid MD; Oswald MD; Chad MD; Dunstan MD; Swithun MD; Aldhelm MD; Botolph MD; Guthlac MD; Edmund MD; Alphege MD; Cedd MD; Etheldreda MD; Hilda MD; Ebba MD; Frideswide MD; Ethelburga MD; Werburga MD; Mildred MD; Kenelm MD; Birinus MD; Edith MD.
+
+### norman-british
+
+Counted names by era: MD 29, EM 29, ST 29, MO 29.
+
+Thomas Becket MD; Edmund MD; Dunstan MD; Cuthbert MD; Alban MD; Botolph MD; Swithun MD; Chad MD; Aidan MD; Hugh MD; Anselm MD; Wilfrid MD; Oswald MD; Edward MD; Etheldreda MD; Frideswide MD; Hilda MD; Mildred MD; Werburga MD; Bede MD; Columba MD; Margaret MD (U); Katherine MD; Agnes MD (U); Ursula MD; George MD (C); Cecilia MD (U); Helena MD (U); John the Baptist MD (U).
+
+### french
+
+Counted names by era: MD 30, EM 30, ST 31, MO 33.
+
+Martin MD (C); Denis MD; Hilaire MD; Genevieve MD; Radegonde MD; Louis MD; Remi MD; Germain MD; Bernard MD; Eloi MD; Medard MD; Aignan MD; Loup MD; Honorat MD; Cesaire MD; Yves MD; Maclou MD; Wandrille MD; Philibert MD; Leger MD; Odile MD; Foy MD; Quentin MD; Sernin MD; Joan ST; Therese MO; Bernadette MO; Francis MD (U); Vincent MD; Benedict MD (U); Dominic MD (U); Joseph MD (U); John the Baptist MD (U).
+
+### german
+
+Counted names by era: MD 27, EM 27, ST 27, MO 28.
+
+Boniface MD; Elisabeth MD; Hildegard MD; Ulrich MD; Willibald MD; Kilian MD; Gall MD; Otmar MD; Wolfgang MD; Bruno MD; Norbert MD; Konrad MD; Bernward MD; Adalbert MD; Ansgar MD; Lambert MD; Gertrud MD; Hedwig MD; Kunigunde MD; Walburga MD; Ottilie MD; Corbinian MD; Emmeram MD; Liborius MD; Sebaldus MD; Heribert MD; Albert MD; Edith Stein MO.
+
+### dutch
+
+Counted names by era: MD 26, EM 26, ST 26, MO 27.
+
+Willibrord MD; Servatius MD; Lebuin MD; Ludger MD; Bavo MD; Lambert MD; Gertrude MD; Amand MD; Remaclus MD; Odulf MD; Boniface MD; Plechelm MD; Wiro MD; Otger MD; Adalbert MD; Jeron MD; Werenfried MD; Engelmund MD; Radboud MD; Frederick MD; Wulfram MD; Hubert MD; Marchelm MD; Liduina MD; Titus MO; Ursula MD; Peter MD (U).
+
+### italian
+
+Counted names by era: MD 31, EM 34, ST 34, MO 37.
+
+Catherine of Siena MD; Clare MD; Ambrose MD; Januarius MD; Rosalia EM; Zeno MD; Petronius MD; Gaudentius MD; Frediano MD; Geminianus MD; Ubaldus MD; Agatha MD; Syrus MD; Prosdocimus MD; Romuald MD; John Gualbert MD; Ranieri MD; Bernardine MD; Apollinaris MD; Vigilius MD; Ansanus MD; Charles Borromeo EM; Philip Neri EM; Frances of Rome MD; Rita MD; John Bosco MO; Gianna MO; Pio MO; Francis MD (C); Benedict MD (C); Anthony MD (C); Bernard MD; Dominic MD (U); Bonaventure MD; Thomas Aquinas MD; Lucy MD (C); Joseph MD (U).
+
+### spanish
+
+Counted names by era: MD 30, EM 35, ST 35, MO 36.
+
+Isidore MD; Ildefonsus MD; Vincent MD; Eulalia MD; Leander MD; Fructuosus MD; Millan MD; Braulio MD; Eugene MD; Justa MD; Rufina MD; Emeterius MD; Celedonius MD; Casilda MD; Dominic of Silos MD; Orosia MD; Leocadia MD; Torquatus MD; Pelagius MD; Eulogius MD; Froilan MD; Atilanus MD; Julian MD; Teresa EM; Ignatius EM; Ferdinand EM; Peter of Alcantara EM; Thomas of Villanova EM; Josemaria MO; Dominic MD (U); Francis MD (U); Joseph MD (U); Anthony MD (U); John the Baptist MD (U); James MD (C); Mary MD (U).
+
+### portuguese
+
+Counted names by era: MD 25, EM 27, ST 28, MO 29.
+
+Vincent MD; Teotonius MD; Fructuosus MD; Martin MD (U); Rudesind MD; Mamede MD; Gerald MD; Victor MD; Iria MD; Quiteria MD; Senhorinha MD; Verissimus MD; Maxima MD; Julia MD; Peter of Rates MD; Ovidius MD; Torpes MD; Mantius MD; Sisenandus MD; Isabel MD; John of God EM; Nuno MD; Beatriz MO; John de Brito ST; Anthony MD (C); Francis MD (U); Teresa EM; Joseph MD (U); Mary MD (U).
+
+### slavic
+
+Counted names by era: MD 29, EM 30, ST 32, MO 36.
+
+Cyril MD; Methodius MD; Wenceslas MD; Vladimir MD; Stanislaus MD; Adalbert MD; Sava MD; Olga MD; Sergius MD; Boris MD; Gleb MD; Ludmila MD; Theodosius MD; Anthony of the Caves MD; Clement of Ohrid MD; Naum MD; John of Rila MD; Procopius MD; Gorazd MD; Simeon MD; Cyril of Turov MD; Alexander Nevsky MD; Stephen of Perm MD; Parascheva MD; Casimir MD; Hyacinth MD; Dmitry ST; Josaphat EM; Seraphim ST; Maximilian MO; Faustina MO; John of Kronstadt MO; Matrona MO; Jadwiga MD; Nicholas MD (C); Barbara MD (U).
+
+### scandinavian
+
+Counted names by era: MD 23, EM 23, ST 23, MO 23.
+
+Olaf MD; Knut MD; Erik MD; Magnus MD; Sunniva MD; Anskar MD; Birgitta MD; Henrik MD; Sigfrid MD; Thorlak MD; Hallvard MD; Eskil MD; Rimbert MD; Willibrord MD; Elin MD; Gudmund MD; Thorfinn MD; Botolph MD; Ragnhild MD; Kjeld MD; Katarina of Vadstena MD; Nicholas MD (U); Lucy MD (U).
+
+### byzantine
+
+Counted names by era: AN 21, MD 39, EM 42, ST 42, MO 46.
+
+Basil AN; Gregory MD; Athanasius MD; Demetrius AN; Spyridon AN; Helena AN (U); John Chrysostom AN; Eleftherios MD; Paraskevi MD; Marina MD; Theodore AN; Panteleimon MD; Charalambos MD; Tryphon MD; Cosmas AN; Damian AN; Euphemia AN; Symeon Stylites AN; Euthymius AN; Polycarp AN; Eustathius MD; Sabbas MD; Romanos MD; Maximus MD; John of Damascus MD; Andrew of Crete MD; Phanourios EM; Gerasimus EM; Dionysios EM; Nektarios MO; Porphyrios MO; Paisios MO; Silouan MO; Ignatius AN; Thekla AN; Menas AN; Sergius AN; Mamas AN; Phocas AN; Babylas AN; Anthony AN (U); Nicholas MD (U); George AN (U); Catherine MD (U); Barbara MD (U); Photini MD.
+
+### ethiopian
+
+Counted names by era: MD 28, EM 29, ST 29, MO 29.
+
+Frumentius MD; Aregawi MD; Pantelewon MD; Garima MD; Aftse MD; Alef MD; Sehma MD; Guba MD; Liqanos MD; Yimata MD; Abreha MD (flagged); Atsbeha MD (flagged); Yared MD; Kaleb MD; Lalibela MD; Tekle Haymanot MD; Gebre Menfes Kidus MD; Ewostatewos MD; Iyasus Moa MD; Samuel of Waldebba MD; Zena Marqos MD; Kristos Samra MD; Walatta Petros EM; George MD (C); Hanna MD (U); Mary MD (U); Michael MD (U); Gabriel MD (U); John the Baptist MD (U); Peter MD (U); Paul MD (U).
+
+### egyptian
+
+Counted names by era: MD 25, EM 25, ST 25, MO 25.
+
+Pachomius MD; Shenouda MD; Antony MD; Macarius MD; Athanasius MD; Paul the Hermit MD; Cyril MD; Dioscorus MD; Menas MD; Peter of Alexandria MD; Demiana MD; Bishoy MD; John the Short MD; Moses the Black MD; Arsenius MD; Sisoes MD; Poemen MD; Barsum MD; Verena MD; Maurice MD; Abanoub MD; Mark MD (C); George MD (U); Mary MD (U); Michael MD (U).
+
+### New Spain and Peru: the shared base
+
+Mary EM (U); John the Baptist EM (U); Michael EM (U); Gabriel EM (U); Peter EM (U); Paul EM (U); James EM (U); Andrew EM (U); Matthew EM (U); Bartholomew EM (U); Thomas EM (U); Philip EM (U); Sebastian EM; Lawrence EM; Louis EM; Anthony of Padua EM; Francis EM; Dominic EM; Augustine EM; Bernardino EM; Joseph EM; Anne EM; Catherine EM; Barbara EM; Nicholas EM; Martin EM; Christopher EM; Jerome EM; Clare EM; Lucy EM; Monica EM; Isidore the Farmer EM; Teresa EM; Ignatius EM; Francis Xavier EM.
+
+### aztec (the base and these)
+
+Counted names by era: EM 37, ST 37, MO 38.
+
+Mary EM (U); John the Baptist EM (U); Michael EM (U); Gabriel EM (U); Peter EM (U); Paul EM (U); James EM (U); Andrew EM (U); Matthew EM (U); Bartholomew EM (U); Thomas EM (U); Philip EM (U); Sebastian EM; Lawrence EM; Louis EM; Anthony of Padua EM; Francis EM; Dominic EM; Augustine EM; Bernardino EM; Joseph EM; Anne EM; Catherine EM; Barbara EM; Nicholas EM; Martin EM; Christopher EM; Jerome EM; Clare EM; Lucy EM; Monica EM; Isidore the Farmer EM; Teresa EM; Ignatius EM; Francis Xavier EM; Hippolytus EM; Philip of Jesus EM; Juan Diego MO.
+
+### maya (the base and these)
+
+Counted names by era: EM 36, ST 36, MO 37.
+
+Mary EM (U); John the Baptist EM (U); Michael EM (U); Gabriel EM (U); Peter EM (U); Paul EM (U); James EM (U); Andrew EM (U); Matthew EM (U); Bartholomew EM (U); Thomas EM (U); Philip EM (U); Sebastian EM; Lawrence EM; Louis EM; Anthony of Padua EM; Francis EM; Dominic EM; Augustine EM; Bernardino EM; Joseph EM; Anne EM; Catherine EM; Barbara EM; Nicholas EM; Martin EM; Christopher EM; Jerome EM; Clare EM; Lucy EM; Monica EM; Isidore the Farmer EM; Teresa EM; Ignatius EM; Francis Xavier EM; Ildefonsus EM; Peter of Betancur MO.
+
+### andean (the base and these)
+
+Counted names by era: EM 38, ST 40, MO 40.
+
+Mary EM (U); John the Baptist EM (U); Michael EM (U); Gabriel EM (U); Peter EM (U); Paul EM (U); James EM (U); Andrew EM (U); Matthew EM (U); Bartholomew EM (U); Thomas EM (U); Philip EM (U); Sebastian EM; Lawrence EM; Louis EM; Anthony of Padua EM; Francis EM; Dominic EM; Augustine EM; Bernardino EM; Joseph EM; Anne EM; Catherine EM; Barbara EM; Nicholas EM; Martin EM; Christopher EM; Jerome EM; Clare EM; Lucy EM; Monica EM; Isidore the Farmer EM; Teresa EM; Ignatius EM; Francis Xavier EM; Rose of Lima EM; Francis Solano EM; Toribius EM; Martin de Porres ST; Juan Macias ST.
+
+### Checks
+
+Looked up by the saint's name only.
+
+- Catherine of Siena (MD): venerated in her lifetime; canonised 1461. https://britannica.com/biography/Saint-Catherine-of-Siena
+- Rita (MD): called blessed locally after her death in 1457, before her beatification. https://en.wikipedia.org/wiki/Rita_of_Cascia
+- Isabel (MD): popular cult soon after 1336; beatified 1516. https://www.mdpi.com/2077-1444/16/11/1454
+- John of God (EM): died 1550; beatified 1630. https://en.wikipedia.org/wiki/John_of_God
+- Casimir (MD): cult soon after his death in 1484. https://en.wikipedia.org/wiki/Saint_Casimir
+- Alexander Nevsky (MD): local saint in Vladimir by 1381; canonised 1547. https://www.britannica.com/biography/Saint-Alexander-Nevsky
+- Frances of Rome (MD): venerated from her death in 1440. https://en.wikipedia.org/wiki/Frances_of_Rome
+- Albert (MD): venerated in Cologne soon after 1280; beatified 1622. https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/albert-great-st
+- Hyacinth (MD): unofficial local cult before its approval in 1527. https://www.academia.edu/36708332/
+- Jadwiga (MD): venerated soon after her death in 1399. https://encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/jadwiga-1374-1399
+- Kristos Samra (MD): fifteenth century; life written about 1508. https://en.wikipedia.org/wiki/Kristos_Samra
+- Therese (MO): cause opened 1914; beatified 1923. https://en.wikipedia.com/wiki/St_Therese
+- Bernadette (MO): beatified 1925. https://www.lourdes-france.com/en/centenary-of-the-beatification-of-bernadette-soubirous/
+- John Bosco (MO): beatified 1929. https://www.sdb.org/en/Salesian_Holiness/Saints/John_Bosco
+- Nektarios (MO): died 1920; glorified 1961. https://orthodoxwiki.org/Nectarios_of_Aegina
+- John of Kronstadt (MO): glorified 1964 and 1990. https://orthodoxwiki.org/John_of_Kronstadt
+- Seraphim (ST): glorified 1903. https://en.wikipedia.org/wiki/Seraphim_of_Sarov
+- Peter of Betancur (MO): beatified 1980. https://www.vatican.va/content/john-paul-ii/pt/homilies/1980/documents/hf_jp-ii_hom_19800622_proclamazione-beati.html
+- Philip of Jesus (EM): beatified 1627. https://en.wikipedia.org/wiki/Philip_of_Jesus
+- Rose of Lima (EM): beatified 1668. https://www.britannica.com/print/article/509805
+- Francis Solano (EM): beatified 1675 (one source). https://www.catholic.com/encyclopedia/francis-solanus-saint
+- Toribius (EM): beatified 1679. https://en.wikipedia-on-ipfs.org/wiki/Turibius_of_Mogrovejo
+- Martin de Porres (ST): beatified 1837. https://en.wikipedia.org/wiki/Martin_de_Porres
+- Juan Macias (ST): beatified 1837. https://es.catholic.net/imprimir.php?id=31925
+- Josaphat (EM): beatified 1643. https://www.catholic.com/encyclopedia/josaphat-kuncevyc-saint
+- Nuno (MD): cult from his death, recognised 1918. https://www.vatican.va/news_services/liturgy/saints/2009/ns_lit_doc_20090426_nuno_en.html
+- Joan (ST): beatified 1909. https://www.vaticanstate.va/
+- Liduina (MD): local cult soon after her death in 1433. https://en.wikipedia.org/wiki/Lidwina
+- Francis Xavier (EM): beatified 1619. https://en.wikipedia.org/wiki/Francis_Xavier
+- Ildefonsus (Maya regional) (EM): patron of the cathedral of Mérida, built 1561 to 1598. https://gcatholic.org/churches/northamerica/2714
+- Hippolytus (Aztec regional) (EM): patron of colonial Mexico City. https://mexicocity.cdmx.gob.mx/venues/san-hipolito-church
+- The Nine Saints (Aregawi, Pantelewon, Garima, Aftse, Alef, Sehma, Guba, Liqanos, Yimata) (MD): arrived about 450 to 500; Ethiopian saints start in the medieval era by the owner's ruling. Some lists give another name for Sehma. https://en.wikipedia.com/wiki/Nine_Saints
+- Dmitry (ST): Dmitry of Rostov, glorified 1757. https://www.oca.org/saints/lives/
+- Catherine (Byzantine) (MD): earliest evidence of a cult in the eighth century. https://www.britannica.com/biography/Saint-Catherine-of-Alexandria
+- Barbara (Byzantine) (MD): cult from the seventh century. https://www.newadvent.org/cathen/02284d.htm
+- Dyfnog (MD): early Welsh saint with a holy well at Llanrhaeadr. https://en.wikipedia.org/wiki/Saint_Dyfnog
+- Mabena (MD): church dedication; named in a twelfth-century life. https://en.wikipedia.org/wiki/Mabyn
+- Elwyn (MD): chapel at Porthleven recorded by 1270. https://en.wikipedia.org/wiki/Elwen
+- Mantius (MD): venerated at Évora; written record 1195. https://en.wikipedia.org/wiki/Mantius_of_%C3%89vora
+- Sisenandus (MD): deacon of Beja, died 851. https://en.wikipedia.org/wiki/Sisenandus_of_Beja
+- Torpes (MD): early martyr venerated at Sines. https://wikipedia.com/wiki/Saint_Torpes
+- Jeron (MD): pilgrimage to Noordwijk recognised 1429. https://anastpaul.com/tag/st-jeroen-of-noordwijk/
+- Engelmund (MD): patron of Velsen, died about 739. https://en.wikipedia.org/wiki/Engelmund_of_Velsen
+- Marchelm (MD): venerated at Deventer. https://www.wikipedia.org/wiki/Lebuin
+- Werenfried (MD): tomb at Elst drew pilgrims. https://en.wikipedia.org/wiki/Werenfried_of_Elst
+- Ragnhild (MD): cult at Södertälje known from the fifteenth century. https://medieval.wiki.uib.no/Sancta_Ragnilde
+- Zena Marqos (MD): disciple of Tekle Haymanot. https://dacb.org/stories/ethiopia/zena-marqos/
+- Iyasus Moa, Samuel of Waldebba (MD): thirteenth to fifteenth centuries. https://dacb.org/stories/ethiopia/iyasus-moa/
+- Abanoub, Barsum (MD): Coptic synaxarium saints. https://copticchurch.net/synaxarium/saints/abanoub.html
+- Ethernan (MD): cult on the Isle of May. https://en.wikipedia.org/wiki/Ethernan
+- George (Ethiopian) (MD): venerated in Ethiopia by about 1400. https://www.vam.ac.uk/blog/medieval-and-renaissance/st-georges-day
+
+Ancient Byzantine saints, early cult checked one by one: Basil (encyclopedia.com/religion/.../basil-st); Demetrius (en.wikipedia.org/wiki/Hagios_Demetrios); Spyridon (ibcc.dighum.kcl.ac.uk/entries/b0104.html); Helena (worldhistory.org/Helena_of_Constantinople); John Chrysostom (oca.org/saints/id/lives/100327); Cosmas, Damian (britannica.com/biography/Saint-Cosmas); Euphemia (portal.sds.ox.ac.uk E07876); Symeon Stylites (portal.sds.ox.ac.uk E05721); Euthymius (portal.sds.ox.ac.uk E06470); Polycarp (portal.sds.ox.ac.uk E00087); George (portal.sds.ox.ac.uk E07916); Theodore (portal.sds.ox.ac.uk E01747); Ignatius (portal.sds.ox.ac.uk E02261); Thekla (chs.harvard.edu/chapter/introduction-38); Menas (en.wikipedia.com/wiki/Abu_Mena); Sergius (portal.sds.ox.ac.uk E02791); Mamas (portal.sds.ox.ac.uk E00719); Phocas (portal.sds.ox.ac.uk E01961); Babylas (portal.sds.ox.ac.uk E00095); Anthony (portal.sds.ox.ac.uk E00631).
+
+Not looked up: names whose era tag is far from a boundary and which are well attested.
+
+<!-- saints:end -->

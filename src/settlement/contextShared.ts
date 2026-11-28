@@ -142,7 +142,7 @@ export function boostPool<E extends { w: string }>(context: SettlementContext | 
 }
 
 /** §4: `{holy}`: the context's saint at ×4 beside one other saint at ×1. */
-export function contextSaint(context: SettlementContext, other: () => string, rng: () => number): string {
+export function contextSaint(context: SettlementContext, other: () => string | undefined, rng: () => number): string | undefined {
   if (!context.holy) return other();
   return rng() < CONTEXT_WEIGHT / (CONTEXT_WEIGHT + 1) ? context.holy : other();
 }

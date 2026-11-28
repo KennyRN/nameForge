@@ -1,5 +1,6 @@
 // Shared tables brief §3 (M2): the core people tables, how a culture, region and era pick one,
 // and the slot forms. Names are in src/data/people.json; docs/people-tables.md is the review copy.
+import { SAINT_DATA } from "../src/saints";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -25,6 +26,7 @@ const NO_SURNAMES = new Set([
   "greek-byzantine/historic", "greek/historic", "steppe/historic", "turkic/historic", "mongol/historic", "arabic-persian/historic", "arabic/historic", "persian/historic", "egyptian/historic", "ethiopian/historic", "ethiopian/modern", "bantu/historic", "west-african/historic", "indian/historic",
   "aztec/historic", "andean/historic", "polynesian/historic", "polynesian/modern",
 ]);
+const SAINT_LIST_ONLY = new Set(["egyptian", "aztec", "maya", "andean"]);
 const SECOND_SIZES = { male: 30, female: 30, surnames: 30, regnalMale: 8, regnalFemale: 8, holy: 12 } as const;
 /** Minimums (review amendment: a list may be larger when a built-in template is). */
 const SIZES = { male: 60, female: 60, surnames: 60, regnalMale: 15, regnalFemale: 15, holy: 24 } as const;
@@ -67,6 +69,11 @@ test("list sizes meet the §3.1 second-tier minimums, and surnames are absent ex
         const list = (t as unknown as Record<string, PeopleEntry[] | undefined>)[k];
         if (k === "surnames" && NO_SURNAMES.has(`${c}/${p}`)) {
           assert.equal(list, undefined, `${c}/${p} has no surnames`);
+          continue;
+        }
+        // Brief §16: for these four the saint list replaces the "holy" table.
+        if (k === "holy" && SAINT_LIST_ONLY.has(c)) {
+          assert.equal(list, undefined, `${c}/${p} has one saint source`);
           continue;
         }
         assert.ok((list?.length ?? 0) >= n, `${c}/${p}/${k}: ${list?.length} < ${n}`);
@@ -594,7 +601,7 @@ test("§13.4: Maya: short personal names in the given lists, the long forms in r
   for (const sex of ["male", "female"] as const) for (const n of names(t[sex])) assert.ok(n.split(" ").length <= 2, n);
   assert.ok(!names(t.female).includes("Ix Chel Ha"));
   assert.ok(t.holyForms.some((f) => f[0] === "Ah Kin {n}"));
-  assert.ok(!names(t.holy).some((n) => /^Ah Kin/.test(n)));
+  assert.equal(t.holy, undefined);
 });
 
 test("§13.4: Andean: no duplicates by spelling, no Nusta, Inti or Mayta among the women; the movements and titles are out", () => {
@@ -605,20 +612,23 @@ test("§13.4: Andean: no duplicates by spelling, no Nusta, Inti or Mayta among t
   assert.ok(!lower(names(t.male)).includes("inti") && !lower(names(t.male)).includes("kusi"));
   assert.ok(names(t.male).includes("Mayta"));
   assert.equal(lower(names(t.female)).filter((n) => ["cusi", "kusi"].includes(n)).length, 0);
-  for (const n of ["Taqui Onqoy", "Anchanchu", "Huillac Umu"]) assert.ok(!names(t.holy).includes(n), n);
-  for (const n of ["Rose", "Martin de Porres", "Toribius", "Francis Solano", "Juan Macias"]) assert.ok(t.saintOnly!.includes(n) && names(t.holy).includes(n), n);
+  // Brief §16: the Andean saints are the saint list's, with no "holy" table beside it.
+  assert.equal(t.holy, undefined);
+  const saints = SAINT_DATA.colonialRegional.andean.map((r) => r[0]);
+  for (const n of ["Rose of Lima", "Martin de Porres", "Toribius", "Francis Solano", "Juan Macias"]) assert.ok(saints.includes(n), n);
 });
 
-test("§13.4: a colonial saint of the Andean list only ever takes the Saint form, and Inca {m} never lands on a name ending in Inca", () => {
+test("§13.4, brief §16: a colonial saint only ever takes the Saint form, none before the early modern era, and Inca {m} never lands on a name ending in Inca", () => {
   const seen = new Set<string>();
   for (let seed = 1; seed <= 600; seed++) {
-    const h = fillSlots("[holy person]", { culture: "andean", era: "MD", mode: "real", rng: mulberry32(seed) });
+    const h = fillSlots("[holy person]", { culture: "andean", era: "ST", mode: "real", rng: mulberry32(seed) });
     seen.add(h);
-    if (/Rose|Porres|Toribius|Solano|Macias/.test(h)) assert.match(h, /^Saint /, h);
+    assert.match(h, /^Saint /, h);
+    assert.doesNotMatch(fillSlots("[holy person]", { culture: "andean", era: "MD", mode: "real", rng: mulberry32(seed) }), /Saint/);
     const m = fillSlots("[monarch]", { culture: "andean", era: "MD", mode: "real", rng: mulberry32(seed) });
     assert.ok(!/Inca .*Inca/.test(m), m);
   }
-  assert.ok([...seen].some((h) => /^Priest /.test(h)) && [...seen].some((h) => /Saint Rose/.test(h)));
+  assert.ok(seen.has("Saint Rose of Lima"));
 });
 
 test("§13.4: Roman and Egyptian have no modern period: later eras read Italian and Arabic and Persian", () => {

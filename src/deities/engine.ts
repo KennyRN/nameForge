@@ -4,6 +4,9 @@
 // Words come from the shared settlement pools (settlement/vocab.ts, with vocabulary packs); colours
 // from group names, saints from group names, places from the route engine. No Obsidian imports.
 
+import lensData from "../data/lens.json";
+import { townSource } from "../bynames/engine";
+import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { drawSeed, registerResolver } from "../fill";
@@ -14,6 +17,8 @@ import { applySignature } from "../north5c";
 import deityShared from "../data/deity-shared.json";
 import { fillSlots } from "../fill";
 import { titlePerson } from "../fill/people";
+import { MIX_HALVES } from "../tier6a";
+import { WORLD_CULTURES } from "../world/engine";
 import {
   type GroupSafeguards,
   type GroupSetting,
@@ -25,7 +30,7 @@ import {
   groupPlural,
   groupPossessive,
   groupSaint,
-  saintsFit,
+  ownTown,
   hasBannedWord,
   ordinalText,
   pickWeighted,
@@ -333,10 +338,17 @@ function token(ctx: Ctx, name: string): string | undefined {
     }
     case "deityRef":
       return deityRef(ctx);
-    case "place":
-      return isFuture(ctx.era) ? groupStarIn("any", "invented", rng) : routePlace(ctx.culture, ctx.setting, rng, ctx.catalogue);
+    case "place": {
+      if (isFuture(ctx.era)) return groupStarIn("any", "invented", rng);
+      // Brief §16: a sacred place takes its place from the culture's own settlement names.
+      const drawn = routePlace(ctx.culture, ctx.setting, rng, ctx.catalogue);
+      const own = ctx.shape?.kind === "place" ? sacredPlaceSources(ctx.culture) : undefined;
+      // Where the route engine already reads the culture's own names, its draw stands. Otherwise one of the culture's own takes its place, chosen by the text drawn, so no draw is added.
+      if (!own || drawn === undefined || (own.length === 1 && townSource(engineCulture(ctx.culture)) === own[0])) return drawn;
+      return ownTown(own, drawn, ctx.catalogue);
+    }
     case "holy":
-      return groupSaint(ctx.setting, rng, ctx.culture);
+      return groupSaint(ctx.setting, rng, ctx.culture, ctx.era);
     case "fixed":
       return fromPool(ctx, `deityFixed:${ctx.shape!.kind}`);
     case "sacredLand":
@@ -347,6 +359,17 @@ function token(ctx: Ctx, name: string): string | undefined {
 }
 
 const isFuture = (era: RouteEra) => era === "NF" || era === "IS";
+
+
+/** General and the English cultures name their settlements with the British engine. */
+const BRITISH_SETTLEMENTS = new Set(["general", "anglo-saxon", "norman-british"]);
+/** The settlement-name sources of a culture's sacred places: its own world culture, or a mix's halves; undefined where the British engine's names are its own. */
+export function sacredPlaceSources(culture: string): readonly string[] | undefined {
+  if (BRITISH_SETTLEMENTS.has(culture)) return undefined;
+  const halves = culture === "celtic" ? ["welsh", "scottish", "irish", "cornish"] : MIX_HALVES[culture];
+  if (halves) return halves.filter((h) => WORLD_CULTURES.some((w) => w.id === h));
+  return WORLD_CULTURES.some((w) => w.id === culture) ? [culture] : undefined;
+}
 
 function renderPattern(ctx: Ctx, pattern: string): string | undefined {
   let failed = false;
@@ -362,7 +385,8 @@ function renderPattern(ctx: Ctx, pattern: string): string | undefined {
     }
     if (name === "colour") colours.push(piece);
     // Brief 6d fixes §3: a possessive cannot take another ("Barnard's Star's Spring") in the five cultures of batch 6d.
-    if (mod === "poss" && SIX_D_TOWNS.has(ctx.culture) && /'s?\b/.test(piece)) {
+    // Nor does a sacred place's own settlement name in any culture ("Baatar's Ger Camp's Spring").
+    if (mod === "poss" && (SIX_D_TOWNS.has(ctx.culture) || (name === "place" && ctx.shape?.kind === "place" && !!sacredPlaceSources(ctx.culture))) && /['’]s\b|s'/.test(piece)) {
       failed = true;
       return "";
     }
@@ -413,11 +437,11 @@ function styleFor(culture: string, era: RouteEra): Style {
 
 function shapeWeight(ctx: Ctx, s: DeityShape): number {
   if (s.e && !s.e.includes(ctx.era)) return 0;
-  if (!cultureAllowed(s.c, ctx.culture, ctx.era)) return 0;
+  if (!cultureAllowed(saintShapeCultures(s.p, s.c), ctx.culture, ctx.era)) return 0;
   if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
-  if (s.christian && !ctx.christian) return 0;
+  if (s.christian && !namesSaint(s.p) && !ctx.christian) return 0;
   // Brief 6d §2: a saint only from the culture's own list and in its Christian eras.
-  if (/\{holy[}:]/.test(s.p) && !saintsFit(ctx.culture, ctx.era)) return 0;
+  if (namesSaint(s.p) && !saintsAllowed(ctx.culture, ctx.era)) return 0;
   if (s.domain && s.domain !== ctx.domain.key) return 0;
   if (s.gender && s.gender !== ctx.gender) return 0;
   const form = s.form ?? "";
@@ -484,19 +508,20 @@ export function generateDeityNames(options: DeityOptions): DeityBatch {
   return mendBatch(generateDeityNamesUnmended(options));
 }
 
+const takesFrames = (options: DeityOptions): boolean => !(options.signature === false || (options.kind && options.kind !== "deity") || (options.kinds && !options.kinds.includes("deity")) || options.domain || (options.gender && options.gender !== "any") || (options.names && options.names !== "titles") || options.series || options.forms || options.shape);
+
 /** §7: a batch of unique deity, pantheon and sacred place names; with series on, one pantheon (§8). */
 function generateDeityNamesUnmended(options: DeityOptions): DeityBatch {
   const batch = generateDeityNamesCore(options);
   // Northern Europe brief 5d: a core culture's own frames take their share of the deities' names. A chosen kind (a pantheon, a sacred place), a
   // domain, a gender, a name pack or placeholders, a pantheon (series) and the tests' forms keep the module's own draw.
-  if (options.signature === false || (options.kind && options.kind !== "deity") || (options.kinds && !options.kinds.includes("deity")) || options.domain || (options.gender && options.gender !== "any") || (options.names && options.names !== "titles") || options.series || options.forms || options.shape) return batch;
+  if (!takesFrames(options)) return batch;
   const requested = deityCulture(options.culture).culture;
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
   const guards = options.safeguards;
-  // Brief 6d A2: a shared legacy name this culture may not give is redrawn, except in the one form its own tradition is known for (Egyptian animal-headed names, Norse kennings).
-  const ownForms = requested === "egyptian" ? ["F"] : requested === "norse" ? ["G"] : [];
-  const mustChange = (n: { text: string; shape?: string; form?: string }) => n.shape !== "signature" && ((SHARED_DEITY_NAMES.has(n.text) && !mayGive(requested, n.text)) || (BATCH_ONLY_NAMES.has(n.text) && !!requested && BATCH_6D.has(requested))) && !(n.form && ownForms.includes(n.form));
-  const ok = (text: string) => !deityTitleBlocked(text, guards) && !hasRealDivineName(text) && withinCap(text, DEITY_DATA.cap);
+  // Brief §16: a core-depth culture gives no shared legacy fixed name (as 6b did for inn signs); General and the legacy mixes keep them, as they did.
+  const mustChange = (n: { text: string; shape?: string }) => n.shape !== "signature" && (CORE_DEPTH.has(requested) ? isLegacyName(n.text, n.shape) : SHARED_DEITY_NAMES.has(n.text) && !mayGive(requested, n.text));
+  const ok = (text: string) => !deityTitleBlocked(text, guards) && !hasRealDivineName(text) && !breaksSaintsOrStones(text, requested, era) && withinCap(text, DEITY_DATA.cap);
   // Second pass (brief §12 §5): a deity's place ("Sun Lord of [place]") is a settlement of its own culture in the default output too.
   const placed = (text: string, i: number): string => {
     if (!/\[(place|holy person)\]/.test(text)) return text;
@@ -561,7 +586,9 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
       const raw = renderPattern(ctx, honourPattern(ctx, s));
       if (!raw) continue;
       const title = deityCapitals(raw);
-      if (!titleOk(title, ctx)) continue;
+      if (!titleOk(title, ctx) || breaksSaintsOrStones(title, ctx.culture, ctx.era)) continue;
+      // Brief §16: where no frame of its own stands in for it, a core-depth culture draws again rather than give a shared legacy fixed name. The tests' shapes and forms are left to draw.
+      if (CORE_DEPTH.has(ctx.culture) && !takesFrames(options) && !options.shape && !options.forms && options.signature !== false && isLegacyName(title, s.p)) continue;
       let text = title;
       if (kind === "deity" && names !== "titles") {
         // §7.1: "[deity], Lady of Ash"; "[deity], the Hidden One" keeps its lower-case "the".
@@ -711,7 +738,11 @@ registerResolver("deity", (req) => {
 const SHARED_DEITY_NAMES = new Set((deityShared as { names: string[] }).names);
 /** Brief 6d: names the five batch cultures' lists added; refused to those cultures only, so no other culture's output moves. */
 const BATCH_ONLY_NAMES = new Set((deityShared as { batchNames?: string[] }).batchNames ?? []);
-const BATCH_6D = new Set(["aztec", "maya", "andean", "polynesian", "american"]);
+/** The cultures at core depth: those lens.json holds against General, bar Norman & British, which reads the general engine here. */
+const CORE_DEPTH = new Set((lensData as unknown as { distinctness: { general: string[] } }).distinctness.general.filter((c) => c !== "norman-british"));
+/** A standalone title that is one list entry and nothing else ("the Ember", "Hearth Lady") is a fixed name written out in full; inside a longer name the entry still serves. */
+const ONE_ENTRY_SHAPES = new Set(["{archetype}", "{fixed}"]);
+const isLegacyName = (text: string, shape = ""): boolean => ONE_ENTRY_SHAPES.has(shape) || SHARED_DEITY_NAMES.has(text) || BATCH_ONLY_NAMES.has(text);
 /** The cultures that took part in the hash pair before 6d: it stays fixed so that no pair moves when a culture joins the roster. */
 const NEW_IN_6D = new Set(["andean", "polynesian", "american"]);
 const hashOf = (text: string): number => { let h = 2166136261; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0; return h; };

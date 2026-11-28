@@ -3,14 +3,11 @@ import { readFileSync } from "node:fs";
 import { CULTURES, ERA_MAP, NEW_ERAS } from "./settlement.mjs";
 import { INTERSTELLAR_LIST_FARM2, INTERSTELLAR_TEMPLATES } from "../north5b/settlement.mjs";
 
+// Brief §16: {saint} reads the culture's saint list in people.json, so no era carries a saint list here.
 const people = JSON.parse(readFileSync(new URL("../../src/data/people.json", import.meta.url), "utf8")).cultures;
 const labels = JSON.parse(readFileSync(new URL("../../src/data/world-place-names.json", import.meta.url), "utf8")).labels;
 const north5bLabels = JSON.parse(readFileSync(new URL("../../src/data/north5b.json", import.meta.url), "utf8")).settlement.labels;
 const pick = (culture, key, n) => people[culture].historic[key].filter((e) => !e[2]).slice(0, n).map((e) => e[0]);
-const saints = (culture) => {
-  const free = pick(culture, "holy", 14);
-  return free.length >= 8 ? free : people[culture].historic.holy.slice(0, 14).map((e) => e[0]);
-};
 const LABELS = { hill: "hill word", water: "water word", field: "field word", castle: "fort word", church: "church word", craft: "works word", dike: "dike word", fen: "wet ground word", haven: "harbour word", ridge: "ridge word", mill: "works word", tower: "fort word", commune: "town word", square: "square word", harbour: "harbour word", rank: "status", where: "landmark", land: "landscape word", good: "auspicious word", cape: "cape word", vine: "farm word", fort: "fort word", fishing: "fishing word", god: "deity", city: "settlement word", sacred: "sacred place", island: "island word", plain: "plain word", fortress: "fort word", monastery: "monastery word", imperial: "status", road: "road word", wood: "wood word", farm2: "steading word" };
 const withGreat = (codes) => (codes.includes("c") && !codes.includes("g") ? `${codes}g` : codes);
 const parse = (s) => s.split("|").map((x) => x.trim()).filter(Boolean);
@@ -24,7 +21,6 @@ export function buildSettlement() {
   for (const [id, c] of Object.entries(CULTURES)) {
     const lists = listsOf(c.lists);
     lists.name = pick(c.name, "male", 28);
-    lists.saint = saints(c.saintFrom);
     const eraTables = {};
     const eras = c.eras.map((e) => {
       eraTables[e.id] = Object.fromEntries(e.templates.map(([p, , s]) => [p, withGreat(s)]));

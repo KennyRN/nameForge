@@ -2,6 +2,7 @@
 // names for twenty cultures, built from shapes and lists. Reuses the group engine's weighted draws,
 // setting tags, tone factor, invented places and safeguards. No Obsidian imports.
 
+import { breaksSaintsOrStones, SAINT_DATA } from "../saints";
 import { mendBatch } from "../grammarFix";
 import "../lexiconWiring";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -327,7 +328,8 @@ export function cultureLand(culture: string): string[] {
 const HOLY_NAMES = new Map(
   BYNAMES_DATA.safeguards.noGods.flatMap((key) => {
     const world = WORLD_CULTURES.find((c) => c.id === key);
-    const words = [...(world?.lists.god ?? []), ...(world?.lists.saint ?? [])].map(stripPlural).filter((w) => !w.includes("{"));
+    const saints = world ? (SAINT_DATA.lists[key] ?? []).map((r) => r[0]) : [];
+    const words = [...(world?.lists.god ?? []), ...(world?.lists.saint ?? []), ...saints].map(stripPlural).filter((w) => !w.includes("{"));
     return words.length > 0 ? [[key, new RegExp(`(^|[^\\p{L}])(${words.join("|")})($|[^\\p{L}])`, "u")] as const] : [];
   }),
 );
@@ -754,9 +756,10 @@ function generateBynamesInner(options: BynameOptions): BynameBatch {
     block: new Set([...guards.block, ...(guards.flagListBlocks ? guards.flag : [])].map(normForBlock)),
     patterns: BYNAMES_DATA.safeguards.blockPatterns.map((p) => new RegExp(p, "i")),
   };
-  const ok = (text: string) => acceptable(guard, { text, part: text, kind: "", shape: "", tones: [] }, 8) && (options.people !== "invented" || noBracket(text));
+  const ok = (text: string) => !breaksSaintsOrStones(text, requested, options.genre ?? "fantasy") && acceptable(guard, { text, part: text, kind: "", shape: "", tones: [] }, 8) && (options.people !== "invented" || noBracket(text));
   const genre = options.genre ?? "fantasy";
-  const ctx = { eras: GENRE_ERAS[genre], fantastic: !!options.fantastic && genre !== "scifi" };
+  // Brief §16: a family name's word the culture may not say gives way to another of its own list, never to a different kind of name.
+  const ctx = { eras: GENRE_ERAS[genre], fantastic: !!options.fantastic && genre !== "scifi", ...(options.module === "familyNames" ? { unfit: (word: string) => breaksSaintsOrStones(word, requested, genre) } : {}) };
   return { ...batch, names: applySignature(batch.names, options.module, requested, batch.seed, { allowed: ok, native, ctx }) };
 }
 
@@ -815,7 +818,7 @@ function generateBynamesCore(options: BynameOptions): BynameBatch {
         const built =
           module === "epithets" ? buildEpithet(ctx, kind) : module === "titles" ? buildTitle(ctx, kind, length) : buildFamily(ctx, kind);
         if (ctx.packFailed) packFailed = true;
-        if (!built || !acceptable(guard, built, length === "full" ? 24 : 8)) continue;
+        if (!built || !acceptable(guard, built, length === "full" ? 24 : 8) || breaksSaintsOrStones(built.text, requested, genre)) continue;
         if (ctx.setting === "SF" && hasSpaceBlock(built.text)) continue;
         return { text: built.text, module, culture, kind: built.kind, shape: built.shape, gender: sex, language: native ? "native" : "english", tones: built.tones };
       }

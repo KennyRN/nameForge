@@ -17992,83 +17992,6 @@
     ]
    }
   ],
-  "saintName": [
-   {
-    "w": "Aldric"
-   },
-   {
-    "w": "Bertilla"
-   },
-   {
-    "w": "Brannoc"
-   },
-   {
-    "w": "Cuthwin"
-   },
-   {
-    "w": "Cyneburg"
-   },
-   {
-    "w": "Edith"
-   },
-   {
-    "w": "Elfrida"
-   },
-   {
-    "w": "Felix"
-   },
-   {
-    "w": "Gerwin"
-   },
-   {
-    "w": "Hilary"
-   },
-   {
-    "w": "Hilde"
-   },
-   {
-    "w": "Ivo"
-   },
-   {
-    "w": "Juthwara"
-   },
-   {
-    "w": "Kenelm"
-   },
-   {
-    "w": "Leofric"
-   },
-   {
-    "w": "Lioba"
-   },
-   {
-    "w": "Maelor"
-   },
-   {
-    "w": "Mildred"
-   },
-   {
-    "w": "Osyth"
-   },
-   {
-    "w": "Petroc"
-   },
-   {
-    "w": "Sidwell"
-   },
-   {
-    "w": "Tecla"
-   },
-   {
-    "w": "Wendreda"
-   },
-   {
-    "w": "Wilfrid"
-   },
-   {
-    "w": "Ysolde"
-   }
-  ],
   "holyTitle": [
    {
     "w": "First Teacher"
@@ -22532,31 +22455,6 @@
    "scandinavian",
    "german",
    "english",
-   "dutch",
-   "slavic"
-  ],
-  "saintTraditions": [
-   "general",
-   "celtic",
-   "germanic",
-   "mediterranean",
-   "welsh",
-   "scottish",
-   "irish",
-   "cornish",
-   "norse",
-   "scandinavian",
-   "german",
-   "english",
-   "french",
-   "spanish",
-   "portuguese",
-   "italian",
-   "roman",
-   "greek",
-   "byzantine",
-   "iberian",
-   "greek-byzantine",
    "dutch",
    "slavic"
   ],

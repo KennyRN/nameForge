@@ -3,6 +3,7 @@
 // runs through each engine's optional `context` option. Also the small helpers the engines share for
 // it: which `{town}` is this place, and the ×4 weights for the context's words. No Obsidian imports.
 
+import { breaksSaintsOrStones } from "../saints";
 import { fitFor, townList } from "../sixD";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import {
@@ -151,7 +152,8 @@ export function buildContext(o: ContextOptions, rng: () => number): SettlementCo
         : pool.length > 0
           ? ((n) => (holyWords && holyWords.test(n) ? undefined : n))(pool[Math.floor(rng() * pool.length)])
           : routePlace(o.culture, setting, rng, o.catalogue);
-      if (t && !t.includes("[") && !blocked(t) && !taken.some((x) => x.toLowerCase() === t.toLowerCase())) {
+      // Brief §16: the town pool is not drawn by era, so a town keeps the kit's own saint and standing-stone rules here.
+      if (t && !t.includes("[") && !blocked(t) && (o.culture === "american" || !breaksSaintsOrStones(t, o.culture, o.era)) && !taken.some((x) => x.toLowerCase() === t.toLowerCase())) {
         taken.push(t);
         const used = [...taken, ...mended.values()].map((x) => x.toLowerCase());
         // A town drawn after it has already stood in for a replaced one is itself replaced, so that no town is given twice.
@@ -195,7 +197,7 @@ export function buildContext(o: ContextOptions, rng: () => number): SettlementCo
   const people = personNames(o.culture);
   const founder = o.people === "invented" && people.length > 0 ? people[Math.floor(rng() * people.length)] : "[founder]";
 
-  const holy = inCultureGroup("christian", o.culture, o.era) ? groupSaint(setting, rng) : null;
+  const holy = groupSaint(setting, rng, o.culture, o.era) ?? null;
   const trades = CASTE.has(o.culture) ? null : twoWords(vocab, "streetTrades", o, rng);
   const goods = twoWords(vocab, "streetGoods", o, rng, vocab.pools.routeGoods?.cultureExtra?.[o.culture] ?? []);
   // Deities brief §10.4: one deity for the faith group and building (drawn last, so the rest stay put);

@@ -7,6 +7,7 @@
 // so the filler can be wired in module by module without changing any output on the way.
 
 import FILL from "../data/fill.json";
+import { breaksSaintsOrStones } from "../saints";
 
 export type FillMode = "real" | "generated";
 export type FillPeriod = "historic" | "modern";
@@ -21,6 +22,10 @@ export type PersonSlot = (typeof PERSON_SLOTS)[number];
 export interface FillContext {
   /** The state's lens culture (a module's own key is fine: resolvers read it through the lens). */
   culture: string;
+  /** Brief §16: whose saints a holy fill draws, where that isn't the fill culture (a group's picked culture). */
+  saintCulture?: string;
+  /** Brief §16: the era whose saint rules apply, where the fill era doesn't say it (a realm's own era names). */
+  saintEra?: string;
   /** An era code, or a band's genre (`fantasy`, `modern`, `scifi`) for the modules that store only a band. */
   era: string;
   region?: string;
@@ -55,6 +60,8 @@ export interface FillRequest {
   source: string;
   slot?: string;
   culture: string;
+  saintCulture?: string;
+  saintEra?: string;
   era: FillEra;
   period: FillPeriod;
   region?: string;
@@ -193,6 +200,9 @@ export function repeatsGeneric(fill: string, rest: string): boolean {
 const NAME_TITLES: Record<string, "male" | "female"> = { Sir: "male", Lord: "male", Sire: "male", Master: "male", Dame: "female", Lady: "female", Madam: "female", Mistress: "female" };
 const BARE_TITLE = new RegExp(`^(${Object.keys(NAME_TITLES).join("|")})(?=['’]s\\b|$)`);
 
+/** §16: a fill keeps the saint and standing-stone rules of the state it fills; American mission names are settlement names (§15). */
+const breaksFill = (fill: string, ctx: FillContext, era: FillEra): boolean => ctx.culture !== "american" && breaksSaintsOrStones(fill, ctx.saintCulture ?? ctx.culture, ctx.saintEra ?? era);
+
 /**
  * Replaces each bracket in a name that a registered source can fill, by the rules of brief §5.3:
  * - "[founder]'s" takes the fill's possessive once; "of the [folk]" drops a doubled "the";
@@ -239,10 +249,10 @@ export function fillSlots(name: string, ctx: FillContext): string {
       let standIn = false;
       for (let attempt = 0; attempt < tries; attempt++) {
         standIn = false;
-        fill = resolver({ standsIn: () => { standIn = true; }, label: key, source: info.source, slot, culture: ctx.culture, era, period, region: ctx.region, biome: ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...(plain ? { plain } : {}), ...(place ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...(placeBefore ? { placeBefore } : {}), ...(ctx.settlementPlaces ? { settlementPlaces: true } : {}) } : {}), avoid });
-        if (fill === undefined || (!avoid.has(fill) && !/\[/.test(fill) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive && READS_AS_WORD.has(fill.toLowerCase())))) break;
+        fill = resolver({ standsIn: () => { standIn = true; }, label: key, source: info.source, slot, culture: ctx.culture, saintCulture: ctx.saintCulture, saintEra: ctx.saintEra, era, period, region: ctx.region, biome: ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...(plain ? { plain } : {}), ...(place ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...(placeBefore ? { placeBefore } : {}), ...(ctx.settlementPlaces ? { settlementPlaces: true } : {}) } : {}), avoid });
+        if (fill === undefined || (!avoid.has(fill) && !/\[/.test(fill) && !breaksFill(fill, ctx, era) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive && READS_AS_WORD.has(fill.toLowerCase())))) break;
       }
-      if (fill === undefined) return whole;
+      if (fill === undefined || breaksFill(fill, ctx, era)) return whole;
       fill = fill.trim();
       standInFill = standIn;
       // Brief 6a Part A §2: a fill that is itself a drawn name with a bracket of its own (a realm "of [dynasty]") has that bracket filled once; one that still has a bracket leaves the label as it was.

@@ -279,3 +279,46 @@ This section is a dated amendment; earlier sections are as they were. Where it c
 - French: “the [place] Mercury and Sentinel”; “The Port of Baudouin Mercury and Sentinel”.
 - Italian: “the [place] Mercury and Sentinel”; “The Station of Galeazzo Mercury and Sentinel”.
 - Iberian: “the [place] Weekly Mercury”; “the [place] Mercury and Sentinel”; “The Saint Fructuosus Weekly Mercury”; “The Bridge of Juan Mercury and Sentinel”; “the Evening Mercury”.
+
+## 16. Amendment, 27 November 2026: saints and standing stones
+
+This section is a dated amendment; earlier sections are as they were. Where it contradicts them (including §15 item 2 on saints), it governs.
+
+**1. Who names saints.** `lens.json` has a new `saintEras` table. It **replaces the earlier instruction to correct the `christian` group**: that group, its copy in `settlement-vocab.json` and the Ethiopian entry in `deity-names.json` are unchanged and play no part in any saint rule. Every named-saint rule reads `saintEras`, realms included.
+
+| Culture | Saints from |
+|---|---|
+| Byzantine | AN |
+| Welsh, Scottish, Irish, Cornish, Norman & British, Anglo-Saxon, French, German, Dutch, Italian, Spanish, Portuguese, Slavic, Scandinavian, Egyptian (Coptic), Ethiopian | MD |
+| General | MD, drawing the Norman & British list |
+| Aztec, Maya, Andean | EM |
+| Celtic, Iberian, Greek and Byzantine | as their halves, drawing their halves' lists |
+| American | none, except the Spanish and French mission names already ruled in §15 |
+| Polynesian, Greek, Roman, Norse, Hellenistic, Turkic, Mongol, Arabic, Persian, Bantu, West African, Indian, Chinese, Japanese, Korean | none, in any era |
+
+A culture's first era opens every later one, the near future and interstellar included (accepted by the owner). The stored mixes Germanic and Mediterranean name saints from the medieval era: Germanic draws only the German, Dutch, Scandinavian and English lists, Mediterranean only the Italian and Byzantine lists, and neither gives a saint to Roman, Greek or Norse output (`tests/saints.test.ts`). A module that stores only a band reads the band's middle era, as the filler does.
+
+**2. All saint wording.** Named saints and generic saint words ("Sceptre of the Saints", "Long Saint's Path", a gang's "Saints") follow the same table. This replaces an earlier ruling of the same day that generic words follow the `christian` group.
+
+**3. One list per culture.** The lists are in `people.json` under `saints` (content `scripts/saints/data.mjs`), at least twenty counted names in every era. For Egyptian, Aztec, Maya and Andean the list replaces the old "holy" table and the lists in the code; elsewhere only saints, never sages or other holy people, count. The shared fallback list is gone. A saint is available from beatification or an established local cult. New Spain and Peru share one base of colonial dedications, and each culture adds its own saints. Names not confirmed are flagged, never drawn and not counted. All lists are drafts (`docs/people-tables.md`).
+
+**4. Weights.** Universal saints take at most half of a culture's saint weight and its local saints at least half. Saints are not held to the famous-fifth rule. Universal saints are the apostles, Mary, John the Baptist, the archangels and saints honoured across the whole Church; a culture that claims one counts it as local. For Aztec, Maya and Andean only the apostles, Mary, John the Baptist and the archangels are universal. The universal list and the claims are data.
+
+**5. Own places and standing stones.** Every culture's sacred places take place fills only from its own settlement names (General and the English cultures from the British engine; Celtic from its four nations). Only the cultures in `lens.json` `cultureSets.stoneCircles` (the Stone Circle cultures and Norse) draw "Standing Stone" or "Stone Circle", in every module.
+
+**6. Repeated deity names.** *Received 27 November 2026.* In deities and sacred places, core-depth cultures (those of `lens.json` `distinctness.general`, with Norman & British read as the general English engine) no longer draw the shared legacy fixed names of `deity-shared.json`; those stay for General and the legacy mixes, as batch 6b did for inn signs. The test measures seeds 1 to 40 (it measured 1 to 5).
+
+*Received 28 November 2026.* The rule, no name in more than two cultures' lists, covers only fixed names written out in full. Names built from patterns don't count; the every-pair distinctness test covers those, and its limits are unchanged. Pattern variety is left to brief 7, and no content is added here.
+
+*Received 28 November 2026.* A standalone deity title that is a single list entry ("the Ember", "Hearth Lady", "War Mother") is a fixed name written out in full. Core-depth cultures no longer give one as a standalone name; General and the legacy mixes keep them. The same entries still fill `{archetype}` inside longer names.
+
+**7. Route retries.** *Received 27 and 28 November 2026.* Route names may try 200 times for each name asked for (it was 50), accepted if the baseline diff shows that only lists which had come short gain names. The extra tries come after the first 50, so a full list is unchanged.
+
+**8. Standing stones and own places.** *Received 28 November 2026.* The changes the standing-stone rule and the sacred places' own settlement names make are accepted as part of this amendment.
+
+**9. A replaced family name.** *Received 28 November 2026.* A family name that is replaced comes from the same kind of list, never a kinship word: "Standing Stone Farmer" must not become "Cousin". Where a culture may not say "Standing Stone", another land word of its own takes its place in the same frame, chosen without a draw; if the batch already has that name, the next land word is tried.
+
+**10. Coverage.** *Received 28 November 2026.* For Egyptian, Aztec, Maya and Andean the shared tables section of the coverage report counts the saint lists in place of the old holy tables. No target changes.
+
+**11. Known margin: French and Italian streets.** *Received 28 November 2026.* On seeds 11 to 15 French and Italian street names share 35% (limit 30%); before this amendment they shared 25%. It is recorded as a known margin and is not tuned. The cause is `saintEras` letting Italian use the saint street patterns, which the `christian` group had kept from it: with only Italian's gate on those patterns returned to the old one, the pair is within the limit again, and returning French's changes nothing. The names the two share hold no saint. That the added patterns bring Italian's draws into step with French's is the likely mechanism; it has not been shown.
+

@@ -5,6 +5,7 @@
 // factor, places, saints and safeguards, bynames' ranks, the tribal engine's peoples and realms'
 // short names. No Obsidian imports.
 
+import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
@@ -26,7 +27,6 @@ import {
   groupStarIn,
   groupPossessive,
   groupSaint,
-  saintsFit,
   groupTown,
   hasBannedWord,
   ordinalText,
@@ -461,7 +461,7 @@ function token(ctx: Ctx, name: string): string | undefined {
     case "kingdom":
       return placeholders ? "[kingdom]" : kingdom(ctx);
     case "holy": {
-      const other = () => (placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.culture.key));
+      const other = () => (placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.culture.key, ctx.era));
       return ctx.context ? contextSaint(ctx.context, other, rng) : other();
     }
     case "god": {
@@ -628,7 +628,7 @@ function shapeWeight(ctx: Ctx, kind: RouteKind, s: RouteShape, anyEra = false): 
   // Stellar brief §6.4: a space shape belongs to some scales; §6.2: an FTL shape needs that travel.
   if (s.sc && ctx.scale && !s.sc.includes(ctx.scale)) return 0;
   if (s.ftl && (ctx.ftl === "none" || (ctx.ftl !== "any" && ctx.ftl !== s.ftl))) return 0;
-  if (!cultureAllowed(s.c, c.key, ctx.era)) return 0;
+  if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
   if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
   // Deities brief §10.2: invented sacred places only with the deities engine loaded, never for the sensitive cultures.
   if (s.p.includes("{sacredPlace}") && (c.sensitive || !deityHooks()?.cultureOffered(c.key))) return 0;
@@ -637,7 +637,7 @@ function shapeWeight(ctx: Ctx, kind: RouteKind, s: RouteShape, anyEra = false): 
   // §4.2: invented people only where the culture has a name list.
   if (ctx.mode === "invented" && PERSON_TOKENS.test(s.p) && personNames(c.key).length === 0) return 0;
   if (s.p.includes("{god}") && godNames(c.key).length === 0) return 0;
-  if (((s.p.includes("{holy}") && !cultureAllowed(["christian"], c.key, ctx.era)) || (/\{holy[}:]/.test(s.p) && !saintsFit(c.key, ctx.era)))) return 0;
+  if (namesSaint(s.p) && !saintsAllowed(c.key, ctx.era)) return 0;
   if (s.p === "fixed") {
     const prev = ctx.shape;
     ctx.shape = s;
@@ -835,7 +835,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
         const plan = choosePlan(ctx, kind);
         if (!plan) break;
         const built = renderPlan(ctx, plan);
-        if (built && acceptable(built, block, future)) return built;
+        if (built && acceptable(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era)) return built;
       }
     }
     return undefined;
@@ -853,7 +853,8 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
   };
 
   if (options.series && offered.length > 0) drawNetwork();
-  else for (let attempt = 0; attempt < count * 50 && names.length < count; attempt++) {
+  // Brief §16: with fewer saint and standing-stone shapes some pilgrim batches need more tries; the extra ones only add names to a batch that would have fallen short.
+  else for (let attempt = 0; attempt < count * 200 && names.length < count; attempt++) {
     const built = oneBuilt();
     if (built) add(toName(built));
   }
@@ -877,7 +878,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
     const draw = (hooks: Hooks, p = plan) => {
       const ctx = newCtx(plan.scale);
       const built = renderPlan(ctx, p, hooks);
-      return built && acceptable(built, block, future) ? built : undefined;
+      return built && acceptable(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era) ? built : undefined;
     };
     const fill = (next: () => RouteName | undefined) => {
       for (let idle = 0; idle < 30 && names.length < count; ) idle = add(next()) ? 0 : idle + 1;

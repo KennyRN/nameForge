@@ -44,6 +44,11 @@ test("world: every slot in every template and list entry resolves for its era", 
           assert.ok(WORLD_DATA.labels[`@${token.key}`], `no label for space slot "@${token.key}"`);
           continue;
         }
+        // Brief §16: {saint} reads the culture's saint list in people.json, not a list of the world's.
+        if (token.key === "saint" && !token.markov) {
+          assert.ok(WORLD_DATA.labels.saint, "no label for {saint}");
+          continue;
+        }
         const ok = token.markov ? !!markov[token.key] : (lists[token.key]?.length ?? 0) > 0;
         assert.ok(ok, `${culture.id}/${era.id}: "${template}" uses missing {${token.markov ? "#" : ""}${token.key}}`);
         if (!token.markov) assert.ok(WORLD_DATA.labels[token.key], `no label for list "${token.key}"`);
