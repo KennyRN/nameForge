@@ -1139,7 +1139,7 @@ People lists against brief §3.1 (core 60/60/60/15/15/24, second tier 30/30/30/8
 | arabic | historic, modern | 30/30 | 30 | 8/8 | 12 | 12/12 |
 | persian | historic, modern | 30/30 | 30 | 8/8 | 12 | 12/12 |
 | egyptian | historic | 37/35 | – | 8/8 | 25 | 12/12 |
-| ethiopian | historic, modern | 32/31 | – | 8/8 | 12 | 12/12 |
+| ethiopian | historic, modern | 31/31 | – | 8/8 | 12 | 12/12 |
 | bantu | historic, modern | 31/32 | 32 | 8/8 | 12 | 12/12 |
 | west-african | historic, modern | 31/31 | 31 | 8/8 | 12 | 12/12 |
 | indian | historic, modern | 30/30 | 31 | 8/8 | 12 | 8/8 |

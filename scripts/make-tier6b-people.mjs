@@ -76,7 +76,7 @@ for (const [key, def] of Object.entries({ turkic: TURKIC, mongol: MONGOL, arabic
 const FLAG = {
   "egyptian.historic.male": ["Ramesses", "Tutankhamun", "Akhenaten", "Thutmose", "Amenhotep", "Khufu", "Ptolemy"],
   "egyptian.historic.female": ["Nefertiti", "Hatshepsut", "Cleopatra", "Nefertari", "Hypatia", "Ankhesenamun", "Tiye"],
-  "ethiopian.historic.male": ["Lalibela", "Menelik", "Tewodros", "Ezana", "Kaleb", "Zara Yaqob"],
+  "ethiopian.historic.male": ["Menelik", "Tewodros", "Ezana", "Kaleb", "Zara Yaqob"],
   "ethiopian.historic.female": ["Mentewab", "Taytu", "Zewditu", "Menen", "Judith", "Sabla Wengel"],
   "ethiopian.modern.male": ["Menelik", "Tewodros"],
   "ethiopian.modern.female": ["Taytu", "Zewditu", "Menen"],

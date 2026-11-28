@@ -1432,7 +1432,7 @@
       "fuseChance": 0,
       "lists": {
         "holy": ["Light", "Olives", "Grace", "Peace", "Mercy", "Wisdom", "Zion", "the Cross", "Salvation"],
-        "king": ["Dawit", "Yeshaq", "Alemayehu", "Ayele", "Bereket", "Berhanu", "Fikre", "Gashaw", "Habtamu", "Kebede", "Lemma", "Melaku", "Negash", "Sisay", "Ezana", "Lalibela", "Tewodros"],
+        "king": ["Dawit", "Yeshaq", "Alemayehu", "Ayele", "Bereket", "Berhanu", "Fikre", "Gashaw", "Habtamu", "Kebede", "Lemma", "Melaku", "Negash", "Sisay", "Ezana", "Tewodros"],
         "animal": ["Lion", "Hyena", "Eagle", "Ibex|Ibex", "Gelada|Geladas", "Leopard", "Elephant", "Crane", "Ox|Oxen", "Wolf|Wolves"],
         "adj": ["Hot", "Cold", "Sweet", "Bitter", "Red", "White", "Black", "High", "New", "Old"],
         "feature": ["Spring", "Water", "Rock", "Mountain", "Plateau", "Lake", "Gorge", "Pass", "Field", "Market"],

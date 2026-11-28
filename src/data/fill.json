@@ -80,6 +80,7 @@
     "house": { "source": "person", "slot": "house" },
     "holy person": { "source": "holy", "slot": "holy" },
     "prophet": { "source": "holy", "slot": "holy", "added": "a mystic order's prophet" },
+    "teacher": { "source": "person", "slot": "person", "added": "a school's teacher: an ordinary person (second-tier brief §17)" },
     "surname": { "source": "surname" },
     "place": { "source": "place" },
     "town": { "source": "place" },

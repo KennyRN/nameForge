@@ -769,17 +769,17 @@ The same rules as the core (brief §12) apply to every list. Weights follow list
 
 ### historic (AN, MD, EM)
 
-**Male given names** (32): Ezana (10), Kaleb (10), Lalibela (10), Dawit (10), Yeshaq (10), Menelik (7), Tewodros (7), Yohannes (7), Susenyos (7), Fasilides (7), Iyasu (5), Naod (5), Eskender (5), Zara Yaqob (5), Lebna Dengel (5), Amda Seyon (5), Yekuno Amlak (5), Sarsa Dengel (5), Baeda Maryam (3), Gebre Mesqel (3), Tekle Haymanot (3), Haile (3), Gebre (3), Kidane (3), Tesfaye (3), Mulugeta (3), Getachew (2), Girma (2), Bekele (2), Tadesse (2), Desta (2), Wolde (2)
+**Male given names** (32): Ezana (10), Kaleb (10), Dawit (10), Yeshaq (10), Menelik (7), Tewodros (7), Yohannes (7), Susenyos (7), Fasilides (7), Iyasu (5), Naod (5), Eskender (5), Zara Yaqob (5), Lebna Dengel (5), Amda Seyon (5), Yekuno Amlak (5), Sarsa Dengel (5), Baeda Maryam (3), Gebre Mesqel (3), Tekle Haymanot (3), Haile (3), Gebre (3), Kidane (3), Tesfaye (3), Mulugeta (3), Getachew (2), Girma (2), Bekele (2), Tadesse (2), Desta (2), Wolde (2)
 
 **Female given names** (31): Eleni (10), Mentewab (10), Zewditu (10), Taytu (10), Menen (10), Sabla Wengel (7), Romane Work (7), Judith (7), Almaz (7), Berhane (7), Tigist (5), Aster (5), Hirut (5), Selam (5), Mekdes (5), Meseret (5), Tsehay (5), Genet (5), Etenesh (3), Birtukan (3), Yeshi (3), Marta (3), Worknesh (3), Aberash (3), Mulu (3), Alem (3), Ababa (2), Tirunesh (2), Senait (2), Hiwot (2), Rahel (2)
 
 **Surnames**: none (see notes)
 
-**Regnal names, male** (8): Ezana (10), Kaleb (10), Lalibela (10), Zara Yaqob (10), Lebna Dengel (10), Fasilides (7), Tewodros (7), Yohannes (7)
+**Regnal names, male** (8): Ezana (10), Kaleb (10), Zara Yaqob (10), Lebna Dengel (10), Fasilides (7), Tewodros (7), Yohannes (7)
 
 **Regnal names, female** (8): Eleni (10), Mentewab (10), Sabla Wengel (10), Zewditu (10), Taytu (10), Menen (7), Judith (7), Romane Work (7)
 
-**Holy names** (12): Tekle Haymanot (10), Yared (10), Lalibela (10), Aregawi (10), Frumentius (10), Gebre Menfes Kidus (7), Zara Yaqob (7), Estifanos (7), Ewostatewos (7), Mikael (7), Gabriel (5), Hanna (5)
+**Holy names** (12): Tekle Haymanot (10), Yared (10), Aregawi (10), Frumentius (10), Gebre Menfes Kidus (7), Zara Yaqob (7), Estifanos (7), Ewostatewos (7), Mikael (7), Gabriel (5), Hanna (5)
 
 **Holy forms**: Saint {n} (60), Abba {n} (20), Father {n} (20)
 
@@ -797,7 +797,7 @@ The same rules as the core (brief §12) apply to every list. Weights follow list
 
 **Regnal names, female** (8): Zewditu (10), Taytu (10), Menen (10), Eleni (10), Mentewab (10), Sabla Wengel (7), Judith (7), Romane Work (7)
 
-**Holy names** (12): Tekle Haymanot (10), Yared (10), Lalibela (10), Aregawi (10), Frumentius (10), Gebre Menfes Kidus (7), Takla Haymanot (7), Abune Basilios (7), Estifanos (7), Mikael (7), Gabriel (5), Hanna (5)
+**Holy names** (12): Tekle Haymanot (10), Yared (10), Aregawi (10), Frumentius (10), Gebre Menfes Kidus (7), Takla Haymanot (7), Abune Basilios (7), Estifanos (7), Mikael (7), Gabriel (5), Hanna (5)
 
 **Recent male names (last thirty years)**: Abel, Dawit, Yonas, Nahom, Natnael, Henok, Biruk, Yared, Eyob, Robel, Amanuel, Kirubel
 

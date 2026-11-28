@@ -567,11 +567,11 @@
   },
   "ethiopian": {
    "historic": {
-    "male": [["Dawit",10],["Yeshaq",10],["Alemayehu",10],["Ayele",10],["Bereket",10],["Berhanu",7],["Fikre",7],["Gashaw",7],["Habtamu",7],["Kebede",7],["Lemma",5],["Melaku",5],["Negash",5],["Sisay",5],["Teshome",5],["Haile",5],["Gebre",3],["Kidane",3],["Tesfaye",3],["Mulugeta",3],["Getachew",3],["Girma",3],["Bekele",3],["Tadesse",3],["Desta",2],["Wolde",2],["Ezana",2,"r"],["Kaleb",2,"r"],["Lalibela",2,"r"],["Menelik",2,"r"],["Tewodros",2,"r"],["Zara Yaqob",2,"r"]],
+    "male": [["Dawit",10],["Yeshaq",10],["Alemayehu",10],["Ayele",10],["Bereket",10],["Berhanu",7],["Fikre",7],["Gashaw",7],["Habtamu",7],["Kebede",7],["Lemma",5],["Melaku",5],["Negash",5],["Sisay",5],["Teshome",5],["Haile",5],["Gebre",3],["Kidane",3],["Tesfaye",3],["Mulugeta",3],["Getachew",3],["Girma",3],["Bekele",3],["Tadesse",3],["Desta",2],["Wolde",2],["Ezana",2,"r"],["Kaleb",2,"r"],["Menelik",2,"r"],["Tewodros",2,"r"],["Zara Yaqob",2,"r"]],
     "female": [["Eleni",10],["Romane Work",10],["Almaz",10],["Berhane",10],["Tigist",10],["Aster",7],["Hirut",7],["Selam",7],["Mekdes",7],["Meseret",7],["Tsehay",5],["Genet",5],["Etenesh",5],["Birtukan",5],["Yeshi",5],["Marta",5],["Worknesh",3],["Aberash",3],["Mulu",3],["Alem",3],["Ababa",3],["Tirunesh",3],["Senait",3],["Hiwot",3],["Rahel",2],["Mentewab",2,"r"],["Zewditu",2,"r"],["Taytu",2,"r"],["Menen",2,"r"],["Sabla Wengel",2,"r"],["Judith",2,"r"]],
-    "regnalMale": [["Ezana",10],["Kaleb",10],["Lalibela",10],["Zara Yaqob",10],["Lebna Dengel",10],["Fasilides",7],["Tewodros",7],["Yohannes",7]],
+    "regnalMale": [["Ezana",10],["Kaleb",10],["Amda Seyon",10],["Zara Yaqob",10],["Lebna Dengel",10],["Fasilides",7],["Tewodros",7],["Yohannes",7]],
     "regnalFemale": [["Eleni",10],["Mentewab",10],["Sabla Wengel",10],["Zewditu",10],["Taytu",10],["Menen",7],["Judith",7],["Romane Work",7]],
-    "holy": [["Tekle Haymanot",10],["Yared",10],["Lalibela",10],["Aregawi",10],["Frumentius",10],["Gebre Menfes Kidus",7],["Zara Yaqob",7],["Estifanos",7],["Ewostatewos",7],["Mikael",7],["Gabriel",5],["Hanna",5]],
+    "holy": [["Tekle Haymanot",10],["Yared",10],["Libanos",10],["Aregawi",10],["Frumentius",10],["Gebre Menfes Kidus",7],["Zara Yaqob",7],["Estifanos",7],["Ewostatewos",7],["Mikael",7],["Gabriel",5],["Hanna",5]],
     "holyForms": [["Saint {n}",60],["Abba {n}",20],["Father {n}",20]],
     "rulerForms": {"male":[["Emperor {m}",60],["King {m}",30],["Negus {m}",10]],"female":[["Empress {f}",60],["Queen {f}",40]]}
    },
@@ -580,7 +580,7 @@
     "female": [["Marta",10,"","ST MO"],["Hiwot",10,"","ST MO"],["Rahel",10,"","ST MO"],["Senait",10,"","ST MO"],["Hanna",10,"","MO"],["Bethlehem",7,"","MO"],["Selam",7,"","MO"],["Mulu",7,"","ST"],["Meron",7,"","MO"],["Alem",7,"","ST"],["Rediet",5,"","MO"],["Aster",5,"","ST"],["Liya",5,"","MO"],["Tsehay",5,"","ST"],["Saron",5,"","MO"],["Almaz",5,"","ST"],["Eden",3,"","MO"],["Tigist",3,"","ST"],["Mahlet",3,"","MO"],["Berhane",3,"","ST"],["Meklit",3,"","MO"],["Ababa",3,"","ST"],["Tsion",3,"","MO"],["Aberash",3,"","ST"],["Blen",2,"","MO"],["Etenesh",2,"","ST"],["Heran",2,"","MO"],["Yeshi",2,"","ST"],["Kidist",2,"","MO"],["Worknesh",2,"","ST"],["Lidya",2,"","MO"],["Zewditu",2,"r","ST"],["Taytu",2,"r","ST"],["Menen",2,"r","ST"]],
     "regnalMale": [["Menelik",10],["Haile Selassie",10],["Tewodros",10],["Yohannes",10],["Iyasu",10],["Sahle Selassie",7],["Zara Yaqob",7],["Sarsa Dengel",7]],
     "regnalFemale": [["Zewditu",10],["Taytu",10],["Menen",10],["Eleni",10],["Mentewab",10],["Sabla Wengel",7],["Judith",7],["Romane Work",7]],
-    "holy": [["Tekle Haymanot",10],["Yared",10],["Lalibela",10],["Aregawi",10],["Frumentius",10],["Gebre Menfes Kidus",7],["Takla Haymanot",7],["Abune Basilios",7],["Estifanos",7],["Mikael",7],["Gabriel",5],["Hanna",5]],
+    "holy": [["Tekle Haymanot",10],["Yared",10],["Libanos",10],["Aregawi",10],["Frumentius",10],["Gebre Menfes Kidus",7],["Takla Haymanot",7],["Abune Basilios",7],["Estifanos",7],["Mikael",7],["Gabriel",5],["Hanna",5]],
     "recentMale": ["Abel","Dawit","Yonas","Nahom","Natnael","Henok","Biruk","Yared","Eyob","Robel","Amanuel","Kirubel"],
     "recentFemale": ["Hanna","Bethlehem","Selam","Meron","Rediet","Liya","Saron","Eden","Mahlet","Tsion","Blen","Heran"],
     "holyForms": [["Saint {n}",60],["Abba {n}",20],["Father {n}",20]],
