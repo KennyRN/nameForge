@@ -7,9 +7,10 @@ import { GROUP_LABELS, historySection, RETIRED_SECTIONS, SECTION_GROUPS, SECTION
 import { SECTION_ICONS } from "../src/sectionIcons";
 import { EXPANSION_PRESET_MODULE, EXPLORATION_PRESET_MODULE, NATIVE_PLACE_PRESET_MODULE, parseModulePreset } from "../src/presets";
 
-const RETIRED = ["placeShapes", "explorationPlaceShapes", "empireExpansionPlaceShapes"] as const;
+// Style tables brief §6.1: river names is retired with them (it never had a preset of its own).
+const RETIRED = ["placeShapes", "explorationPlaceShapes", "empireExpansionPlaceShapes", "riverNames"] as const;
 
-test("the three modules are out of the line-up, the place names group and the switcher", () => {
+test("the retired modules are out of the line-up, the place names group and the switcher", () => {
   assert.deepEqual([...RETIRED_SECTIONS], [...RETIRED]);
   for (const m of RETIRED) {
     assert.ok(!SECTION_ORDER.includes(m), m);

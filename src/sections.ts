@@ -141,10 +141,11 @@ export const GROUP_NAMES_ORDER: NameForgeSection[] = ["powerFactions", "realms",
 /** Urban brief §1.1, Monuments brief §1.1: the six urban modules, in order. */
 export const URBAN_SECTIONS: NameForgeSection[] = ["settlementNames", "streetNames", "innNames", "buildingNames", "monumentNames", "settlementKit"];
 
-/** Place modules split brief §9: the three wide place modules that left the line-up. Their section keys,
+/** Place modules split brief §9: the three wide place modules that left the line-up, and river names (style tables brief §6.1: its names are rivers and inland waters', which draws from the same
+ * river engine and tables). Their section keys,
  * engines, sentence builders, preset parsing and data stay: old presets still run, and history rows keep
  * their icons and labels. */
-export const RETIRED_SECTIONS: NameForgeSection[] = ["placeShapes", "explorationPlaceShapes", "empireExpansionPlaceShapes"];
+export const RETIRED_SECTIONS: NameForgeSection[] = ["placeShapes", "explorationPlaceShapes", "empireExpansionPlaceShapes", "riverNames"];
 
 export const SECTION_ORDER: NameForgeSection[] = [
   "markov",

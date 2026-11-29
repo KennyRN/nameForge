@@ -22200,7 +22200,8 @@ var lens_default = {
   retiredModules: [
     "placeShapes",
     "explorationPlaceShapes",
-    "empireExpansionPlaceShapes"
+    "empireExpansionPlaceShapes",
+    "riverNames"
   ],
   landModules: [
     "mountainNames",
@@ -25729,8 +25730,7 @@ var lens_default = {
       modules: [
         "starsSpace",
         "hyperspaceCharts",
-        "spacecraft",
-        "riverNames"
+        "spacecraft"
       ],
       cultures: [
         "french",

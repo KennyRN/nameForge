@@ -9,7 +9,6 @@ import { deityCoverage } from "./deities/coverage";
 import { groupCoverage } from "./groups/coverage";
 import { peopleCoverage } from "./peoples/coverage";
 import { realmCoverage } from "./realms/coverage";
-import { riverCoverage } from "./rivers/coverage";
 import { thingCoverage } from "./things/coverage";
 import { tribalCoverage } from "./tribes/coverage";
 import { vesselCoverage } from "./vessels/coverage";
@@ -43,7 +42,7 @@ import { placeCoverage } from "./places/coverage";
 export type { CoverageAdapter, CoverageRow, CoverageRowType } from "./coverageRows";
 
 /**
- * Every measured module's adapter, in the order the report lists them (the three retired place modules are not measured: place modules split brief §9). A lens module with no adapter here is
+ * Every measured module's adapter, in the order the report lists them (the retired modules are not measured: place modules split brief §9, style tables brief §6.1). A lens module with no adapter here is
  * reported as "no adapter yet", never as empty (a test checks that none is left).
  */
 /** The modules closed to the sensitive cultures (deities, sacred places, calendars, sky lore, money). */
@@ -71,7 +70,6 @@ export const COVERAGE_ADAPTERS: CoverageAdapter[] = [
   tribalCoverage,
   ...groupCoverage,
   ...vesselCoverage,
-  riverCoverage,
 ];
 
 // ── Cells ───────────────────────────────────────────────────────────────────

@@ -1077,7 +1077,8 @@
  "retiredModules": [
   "placeShapes",
   "explorationPlaceShapes",
-  "empireExpansionPlaceShapes"
+  "empireExpansionPlaceShapes",
+  "riverNames"
  ],
  "landModules": [
   "mountainNames",
@@ -4606,8 +4607,7 @@
    "modules": [
     "starsSpace",
     "hyperspaceCharts",
-    "spacecraft",
-    "riverNames"
+    "spacecraft"
    ],
    "cultures": [
     "french",

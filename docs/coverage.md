@@ -58,7 +58,6 @@ Targets: core 30 words and 10 shapes; second tier 12 and 4; local 4 and 1. Live 
 | spacecraft and stations | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | not offered | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) |
 | aircraft and airships | 44/10 + profile | 38/10 + profile | 38/10 + profile | 36/10 + profile | 37/10 + profile | 13/4 + profile | 39/10 | 38/10 | 36/10 | 37/10 + profile | 37/10 + profile | 37/10 | 38/10 | 15/4 + profile | 38/10 | 38/10 + profile | 36/10 | 39/10 | 15/4 | 36/10 + profile | 37/10 | 38/10 | 15/4 + profile | 37/10 | 38/10 | 15/4 + profile | 37/10 + profile | 39/10 + profile | 36/10 | 39/10 | 38/10 + profile | 37/10 + profile | 39/10 + profile | 36/10 + profile | 37/10 + profile | 36/10 + profile | 38/10 | 38/10 | 37/10 + profile |
 | land vehicles | 41/10 + profile | 42/10 + profile | 43/10 + profile | 41/10 + profile | 40/10 + profile | 15/4 + profile | 47/10 + profile | 42/10 + profile | 42/10 | 40/10 + profile | 40/10 + profile | 40/10 | 43/10 | 15/4 + profile | 42/10 | 41/10 + profile | 40/10 | 41/10 | 15/4 + profile | 42/10 + profile | 40/10 | 41/10 | 15/4 + profile | 40/10 | 40/10 | 15/4 + profile | 39/10 + profile | 41/10 + profile | 42/10 + profile | 42/10 + profile | 41/10 + profile | 41/10 + profile | 41/10 + profile | 41/10 + profile | 42/10 + profile | 40/10 + profile | 42/10 | 42/10 | 41/10 + profile |
-| river names | **112/0** | **66/0** | **77/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) |
 
 ### Local cultures
 
@@ -146,7 +145,6 @@ Era-restricted entries per module (target 12 per era the module offers). Land mo
 | spacecraft and stations | **0** | **0** | **0** | **0** | **0** | 67 | 59 |
 | aircraft and airships | 225 | 267 | 267 | 353 | 382 | **11** | **11** |
 | land vehicles | 226 | 265 | 292 | 641 | 570 | **11** | **11** |
-| river names (land) | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
 
 Style (words/shapes; target 16 and 4). Realistic is the default and isn't counted.
 
@@ -200,7 +198,6 @@ Style (words/shapes; target 16 and 4). Realistic is the default and isn't counte
 | spacecraft and stations | **0/0** | **21/3** | **21/3** | 19/4 | **17/3** | **0/0** | 35/7 | 89/18 |
 | aircraft and airships | **0/0** | 249/75 | 249/71 | **0/1** | **0/1** | **0/0** | **0/2** | 249/74 |
 | land vehicles | **0/0** | 120/75 | 120/71 | **0/1** | **0/1** | **0/0** | **0/2** | 120/73 |
-| river names | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** |
 
 ## 3. Module × tone
 
@@ -256,7 +253,6 @@ Tagged entries per tone (target 8 for grand, grim, light and strange; plain is t
 | spacecraft and stations | 22 | 9 | **3** | 11 | **4** |
 | aircraft and airships | **1** | 1 | **2** | 10 | **0** |
 | land vehicles | **4** | 0 | **5** | 22 | **3** |
-| river names | **0** | 0 | **0** | **0** | **0** |
 
 ## 4. Module × region
 
@@ -282,7 +278,6 @@ Entries restricted to or multiplied for each British region (target 6), for the 
 | seas and bays | 14 | 22 | 18 | 17 | 6 | 8 | 15 | 14 | 18 | 12 | 20 | 13 | 22 | 25 | 20 | 24 | 10 | 6 | 7 | 7 | 7 |
 | coasts and islands | 14 | 22 | 18 | 17 | 6 | 8 | 15 | 14 | 18 | 12 | 20 | 13 | 22 | 25 | 20 | 24 | 10 | 6 | 7 | 7 | 7 |
 | sea charts | 14 | 22 | 18 | 17 | 6 | 8 | 15 | 14 | 18 | 12 | 20 | 13 | 22 | 25 | 20 | 24 | 10 | 6 | 7 | 7 | 7 |
-| river names | 117 | 117 | 117 | 118 | 182 | 117 | 117 | 193 | 69 | 80 | 80 | 80 | **0** | **0** | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
 
 ## 5. Module × kind
 
@@ -609,11 +604,6 @@ Pools and lists under 8 entries, apart from those exempt in `lens.json`.
 | `styles/slavic` | epithets and bynames | 3 |
 | `traditions/sahul/signatureCollectives` | tribes and kin groups | 3 |
 | `vocabulary/voyages` | tribes and kin groups | 3 |
-| `waterWords/british/NSI` | river names | 3 |
-| `waterWords/british/SHH` | river names | 3 |
-| `waterWords/british/SLO` | river names | 3 |
-| `waterWords/british/WAL` | river names | 3 |
-| `waterWords/established` | river names | 3 |
 | `constellations/norse` | sky lore | 4 |
 | `constellations/scandinavian` | sky lore | 4 |
 | `constellations/steppe` | sky lore | 4 |
@@ -676,8 +666,6 @@ Pools and lists under 8 entries, apart from those exempt in `lens.json`.
 | `vocabulary/mythic` | tribes and kin groups | 4 |
 | `vocabulary/origins` | tribes and kin groups | 4 |
 | `vocabulary/speech` | tribes and kin groups | 4 |
-| `waterWords/british/SBL` | river names | 4 |
-| `waterWords/british/WMM` | river names | 4 |
 | `alleyWord` | shared | 5 |
 | `coinShapeWord` | shared | 5 |
 | `compDeath` | shared | 5 |
@@ -775,12 +763,6 @@ Pools and lists under 8 entries, apart from those exempt in `lens.json`.
 | `traditions/spanish/signatureCollectives` | tribes and kin groups | 5 |
 | `traditions/welsh/signatureCollectives` | tribes and kin groups | 5 |
 | `vocabulary/colourDirections` | tribes and kin groups | 5 |
-| `waterWords/british/COR` | river names | 5 |
-| `waterWords/british/EMD` | river names | 5 |
-| `waterWords/british/NTH` | river names | 5 |
-| `waterWords/british/SEA` | river names | 5 |
-| `waterWords/british/WCY` | river names | 5 |
-| `waterWords/new-land` | river names | 5 |
 | `welcomePhrase` | shared | 5 |
 | `world/celtic/lists/grove` | settlement names | 5 |
 | `bookPlace` | shared | 6 |
@@ -868,7 +850,6 @@ Pools and lists under 8 entries, apart from those exempt in `lens.json`.
 | `traditions/turkic/signatureCollectives` | tribes and kin groups | 6 |
 | `vocabulary/interpretiveQualities` | tribes and kin groups | 6 |
 | `vocabulary/warfareObjects` | tribes and kin groups | 6 |
-| `waterWords/british/EAN` | river names | 6 |
 | `bodyNumber` | shared | 7 |
 | `bodyPart` | shared | 7 |
 | `bookTreasure` | shared | 7 |
@@ -960,7 +941,6 @@ Pools and lists under 8 entries, apart from those exempt in `lens.json`.
 | `vocabulary/canoes` | tribes and kin groups | 7 |
 | `vocabulary/countedFeatures` | tribes and kin groups | 7 |
 | `warAnimal` | shared | 7 |
-| `waterWords/british/all` | river names | 7 |
 
 ## 7. Roster differences
 
@@ -1021,9 +1001,9 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | lens culture | words | shapes |
 | --- | --- | --- |
-| English | 3039 | 2475 |
-| Welsh | 2196 | 902 |
-| Scottish | 2334 | 1489 |
+| English | 2927 | 2475 |
+| Welsh | 2130 | 902 |
+| Scottish | 2257 | 1489 |
 | Irish | 2056 | 687 |
 | Cornish | 2100 | 891 |
 | Celtic | 888 | 433 |

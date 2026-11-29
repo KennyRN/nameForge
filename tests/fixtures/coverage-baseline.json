@@ -27869,568 +27869,8 @@
    "v": 99,
    "t": 6
   },
-  "culture|riverNames|english|words": {
-   "v": 112,
-   "t": 30
-  },
-  "culture|riverNames|english|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|english|profile": {
-   "v": 0
-  },
-  "culture|riverNames|welsh|words": {
-   "v": 66,
-   "t": 30
-  },
-  "culture|riverNames|welsh|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|welsh|profile": {
-   "v": 0
-  },
-  "culture|riverNames|scottish|words": {
-   "v": 77,
-   "t": 30
-  },
-  "culture|riverNames|scottish|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|scottish|profile": {
-   "v": 0
-  },
-  "culture|riverNames|irish|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|irish|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|irish|profile": {
-   "v": 0
-  },
-  "culture|riverNames|cornish|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|cornish|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|cornish|profile": {
-   "v": 0
-  },
-  "culture|riverNames|celtic|words": {
-   "v": 0,
-   "t": 12
-  },
-  "culture|riverNames|celtic|shapes": {
-   "v": 0,
-   "t": 4
-  },
-  "culture|riverNames|celtic|profile": {
-   "v": 0
-  },
-  "culture|riverNames|norse|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|norse|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|norse|profile": {
-   "v": 0
-  },
-  "culture|riverNames|scandinavian|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|scandinavian|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|scandinavian|profile": {
-   "v": 0
-  },
-  "culture|riverNames|german|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|german|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|german|profile": {
-   "v": 0
-  },
-  "culture|riverNames|french|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|french|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|french|profile": {
-   "v": 0
-  },
-  "culture|riverNames|dutch|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|dutch|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|dutch|profile": {
-   "v": 0
-  },
-  "culture|riverNames|spanish|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|spanish|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|spanish|profile": {
-   "v": 0
-  },
-  "culture|riverNames|portuguese|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|portuguese|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|portuguese|profile": {
-   "v": 0
-  },
-  "culture|riverNames|iberian|words": {
-   "v": 0,
-   "t": 12
-  },
-  "culture|riverNames|iberian|shapes": {
-   "v": 0,
-   "t": 4
-  },
-  "culture|riverNames|iberian|profile": {
-   "v": 0
-  },
-  "culture|riverNames|italian|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|italian|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|italian|profile": {
-   "v": 0
-  },
-  "culture|riverNames|roman|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|roman|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|roman|profile": {
-   "v": 0
-  },
-  "culture|riverNames|greek|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|greek|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|greek|profile": {
-   "v": 0
-  },
-  "culture|riverNames|byzantine|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|byzantine|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|byzantine|profile": {
-   "v": 0
-  },
-  "culture|riverNames|greek-byzantine|words": {
-   "v": 0,
-   "t": 12
-  },
-  "culture|riverNames|greek-byzantine|shapes": {
-   "v": 0,
-   "t": 4
-  },
-  "culture|riverNames|greek-byzantine|profile": {
-   "v": 0
-  },
-  "culture|riverNames|slavic|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|slavic|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|slavic|profile": {
-   "v": 0
-  },
-  "culture|riverNames|turkic|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|turkic|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|turkic|profile": {
-   "v": 0
-  },
-  "culture|riverNames|mongol|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|mongol|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|mongol|profile": {
-   "v": 0
-  },
-  "culture|riverNames|steppe|words": {
-   "v": 0,
-   "t": 12
-  },
-  "culture|riverNames|steppe|shapes": {
-   "v": 0,
-   "t": 4
-  },
-  "culture|riverNames|steppe|profile": {
-   "v": 0
-  },
-  "culture|riverNames|arabic|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|arabic|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|arabic|profile": {
-   "v": 0
-  },
-  "culture|riverNames|persian|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|persian|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|persian|profile": {
-   "v": 0
-  },
-  "culture|riverNames|arabic-persian|words": {
-   "v": 0,
-   "t": 12
-  },
-  "culture|riverNames|arabic-persian|shapes": {
-   "v": 0,
-   "t": 4
-  },
-  "culture|riverNames|arabic-persian|profile": {
-   "v": 0
-  },
-  "culture|riverNames|egyptian|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|egyptian|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|egyptian|profile": {
-   "v": 0
-  },
-  "culture|riverNames|ethiopian|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|ethiopian|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|ethiopian|profile": {
-   "v": 0
-  },
-  "culture|riverNames|bantu|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|bantu|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|bantu|profile": {
-   "v": 0
-  },
-  "culture|riverNames|west-african|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|west-african|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|west-african|profile": {
-   "v": 0
-  },
-  "culture|riverNames|indian|words": {
-   "v": 0,
-   "t": 12
-  },
-  "culture|riverNames|indian|shapes": {
-   "v": 0,
-   "t": 4
-  },
-  "culture|riverNames|indian|profile": {
-   "v": 0
-  },
-  "culture|riverNames|chinese|words": {
-   "v": 0,
-   "t": 12
-  },
-  "culture|riverNames|chinese|shapes": {
-   "v": 0,
-   "t": 4
-  },
-  "culture|riverNames|chinese|profile": {
-   "v": 0
-  },
-  "culture|riverNames|japanese|words": {
-   "v": 0,
-   "t": 12
-  },
-  "culture|riverNames|japanese|shapes": {
-   "v": 0,
-   "t": 4
-  },
-  "culture|riverNames|japanese|profile": {
-   "v": 0
-  },
-  "culture|riverNames|korean|words": {
-   "v": 0,
-   "t": 12
-  },
-  "culture|riverNames|korean|shapes": {
-   "v": 0,
-   "t": 4
-  },
-  "culture|riverNames|korean|profile": {
-   "v": 0
-  },
-  "culture|riverNames|aztec|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|aztec|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|aztec|profile": {
-   "v": 0
-  },
-  "culture|riverNames|maya|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|maya|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|maya|profile": {
-   "v": 0
-  },
-  "culture|riverNames|andean|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|andean|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|andean|profile": {
-   "v": 0
-  },
-  "culture|riverNames|polynesian|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|polynesian|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|polynesian|profile": {
-   "v": 0
-  },
-  "culture|riverNames|american|words": {
-   "v": 0,
-   "t": 30
-  },
-  "culture|riverNames|american|shapes": {
-   "v": 0,
-   "t": 10
-  },
-  "culture|riverNames|american|profile": {
-   "v": 0
-  },
-  "era|riverNames|AN": {
-   "v": 0,
-   "t": 12
-  },
-  "era|riverNames|MD": {
-   "v": 0,
-   "t": 12
-  },
-  "era|riverNames|EM": {
-   "v": 0,
-   "t": 12
-  },
-  "era|riverNames|ST": {
-   "v": 0,
-   "t": 12
-  },
-  "era|riverNames|MO": {
-   "v": 0,
-   "t": 12
-  },
-  "era|riverNames|NF": {
-   "v": 0,
-   "t": 12
-  },
-  "era|riverNames|IS": {
-   "v": 0,
-   "t": 12
-  },
-  "tone|riverNames|grand": {
-   "v": 0,
-   "t": 8
-  },
-  "tone|riverNames|plain": {
-   "v": 0
-  },
-  "tone|riverNames|grim": {
-   "v": 0,
-   "t": 8
-  },
-  "tone|riverNames|light": {
-   "v": 0,
-   "t": 8
-  },
-  "tone|riverNames|strange": {
-   "v": 0,
-   "t": 8
-  },
-  "region|riverNames|COR": {
-   "v": 117,
-   "t": 6
-  },
-  "region|riverNames|WCY": {
-   "v": 117,
-   "t": 6
-  },
-  "region|riverNames|SEA": {
-   "v": 117,
-   "t": 6
-  },
-  "region|riverNames|EAN": {
-   "v": 118,
-   "t": 6
-  },
-  "region|riverNames|WMM": {
-   "v": 182,
-   "t": 6
-  },
-  "region|riverNames|EMD": {
-   "v": 117,
-   "t": 6
-  },
-  "region|riverNames|NTH": {
-   "v": 117,
-   "t": 6
-  },
-  "region|riverNames|SBL": {
-   "v": 193,
-   "t": 6
-  },
-  "region|riverNames|WAL": {
-   "v": 69,
-   "t": 6
-  },
-  "region|riverNames|SLO": {
-   "v": 80,
-   "t": 6
-  },
-  "region|riverNames|SHH": {
-   "v": 80,
-   "t": 6
-  },
-  "region|riverNames|NSI": {
-   "v": 80,
-   "t": 6
-  },
-  "region|riverNames|DEN": {
-   "v": 0,
-   "t": 6
-  },
-  "region|riverNames|NOR": {
-   "v": 0,
-   "t": 6
-  },
-  "region|riverNames|SWE": {
-   "v": 0,
-   "t": 6
-  },
-  "region|riverNames|ICE": {
-   "v": 0,
-   "t": 6
-  },
-  "region|riverNames|NDT": {
-   "v": 0,
-   "t": 6
-  },
-  "region|riverNames|RHN": {
-   "v": 0,
-   "t": 6
-  },
-  "region|riverNames|MIT": {
-   "v": 0,
-   "t": 6
-  },
-  "region|riverNames|ALP": {
-   "v": 0,
-   "t": 6
-  },
-  "region|riverNames|OST": {
-   "v": 0,
-   "t": 6
-  },
   "total|culture|english|words": {
-   "v": 3039
+   "v": 2927
   },
   "total|culture|english|shapes": {
    "v": 2475
@@ -28442,13 +27882,13 @@
    "v": 433
   },
   "total|culture|welsh|words": {
-   "v": 2196
+   "v": 2130
   },
   "total|culture|welsh|shapes": {
    "v": 902
   },
   "total|culture|scottish|words": {
-   "v": 2334
+   "v": 2257
   },
   "total|culture|scottish|shapes": {
    "v": 1489
@@ -28773,7 +28213,7 @@
   }
  },
  "thinPools": {
-  "count": 620,
+  "count": 605,
   "entries": {
    "skyNames|constellations/anglo-saxon": 1,
    "realms|cultQualExtra/ethiopian": 1,
@@ -29043,11 +28483,6 @@
    "epithets|styles/slavic": 3,
    "tribalNames|traditions/sahul/signatureCollectives": 3,
    "tribalNames|vocabulary/voyages": 3,
-   "riverNames|waterWords/british/NSI": 3,
-   "riverNames|waterWords/british/SHH": 3,
-   "riverNames|waterWords/british/SLO": 3,
-   "riverNames|waterWords/british/WAL": 3,
-   "riverNames|waterWords/established": 3,
    "skyNames|constellations/norse": 4,
    "skyNames|constellations/scandinavian": 4,
    "skyNames|constellations/steppe": 4,
@@ -29110,8 +28545,6 @@
    "tribalNames|vocabulary/mythic": 4,
    "tribalNames|vocabulary/origins": 4,
    "tribalNames|vocabulary/speech": 4,
-   "riverNames|waterWords/british/SBL": 4,
-   "riverNames|waterWords/british/WMM": 4,
    "shared|alleyWord": 5,
    "shared|coinShapeWord": 5,
    "shared|compDeath": 5,
@@ -29209,12 +28642,6 @@
    "tribalNames|traditions/spanish/signatureCollectives": 5,
    "tribalNames|traditions/welsh/signatureCollectives": 5,
    "tribalNames|vocabulary/colourDirections": 5,
-   "riverNames|waterWords/british/COR": 5,
-   "riverNames|waterWords/british/EMD": 5,
-   "riverNames|waterWords/british/NTH": 5,
-   "riverNames|waterWords/british/SEA": 5,
-   "riverNames|waterWords/british/WCY": 5,
-   "riverNames|waterWords/new-land": 5,
    "shared|welcomePhrase": 5,
    "settlementNames|world/celtic/lists/grove": 5,
    "shared|bookPlace": 6,
@@ -29302,7 +28729,6 @@
    "tribalNames|traditions/turkic/signatureCollectives": 6,
    "tribalNames|vocabulary/interpretiveQualities": 6,
    "tribalNames|vocabulary/warfareObjects": 6,
-   "riverNames|waterWords/british/EAN": 6,
    "shared|bodyNumber": 7,
    "shared|bodyPart": 7,
    "shared|bookTreasure": 7,
@@ -29393,8 +28819,7 @@
    "tribalNames|traditions/celtic/signatureCollectives": 7,
    "tribalNames|vocabulary/canoes": 7,
    "tribalNames|vocabulary/countedFeatures": 7,
-   "shared|warAnimal": 7,
-   "riverNames|waterWords/british/all": 7
+   "shared|warAnimal": 7
   }
  }
 }
