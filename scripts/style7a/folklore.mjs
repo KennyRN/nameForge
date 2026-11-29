@@ -5,6 +5,16 @@ export const FOLKLORE_5A = {
  "nCoastCove": {
   "ethiopian": [
    "Forest Giant Beach!"
+  ],
+  "aztec": [
+   "Mountain Dwarf Beach!",
+   "Hill Giant Beach!"
+  ],
+  "chinese": [
+   "Jade Rabbit Creek!"
+  ],
+  "maya": [
+   "Stone Giant Beach!"
   ]
  },
  "nFarmField": {
@@ -19,11 +29,72 @@ export const FOLKLORE_5A = {
   ],
   "welsh": [
    "Water Monster Acre!"
+  ],
+  "aztec": [
+   "Water Dog Field!"
+  ],
+  "bantu": [
+   "Forest Ogre Field!"
+  ],
+  "egyptian": [
+   "Sphinx Acre!",
+   "Griffin Acre!"
+  ],
+  "ethiopian": [
+   "Forest Giant Acre!"
+  ],
+  "maya": [
+   "Forest Dwarf Field!"
+  ],
+  "mongol": [
+   "Iron Ogre Field!",
+   "Desert Ghost Field!"
+  ],
+  "steppe": [
+   "Many-Headed Giant Acre!",
+   "Winged Horse Meadow!"
+  ],
+  "turkic": [
+   "Phoenix Field!",
+   "Water Fairy Field!"
+  ],
+  "west-african": [
+   "Forest Dwarf Field!"
   ]
  },
  "nWoodGrove": {
   "celtic": [
    "Fairy Spinney!"
+  ],
+  "aztec": [
+   "Weeping Woman Copse!"
+  ],
+  "bantu": [
+   "Water Python Copse!"
+  ],
+  "chinese": [
+   "Immortal Copse!"
+  ],
+  "egyptian": [
+   "Ghoul Copse!",
+   "Sphinx Spinney!"
+  ],
+  "ethiopian": [
+   "Serpent King Spinney!"
+  ],
+  "mongol": [
+   "Wind Horse Copse!"
+  ],
+  "steppe": [
+   "Many-Headed Giant Spinney!",
+   "Winged Horse Grove!"
+  ],
+  "turkic": [
+   "Many-Headed Giant Copse!",
+   "Phoenix Copse!"
+  ],
+  "west-african": [
+   "Forest Dwarf Copse!"
   ]
  },
  "nGrassPlain": {
@@ -44,7 +115,8 @@ export const FOLKLORE_5A = {
    "Werewolf Lea!"
   ],
   "mongol": [
-   "Iron Ogre Plain!"
+   "Iron Ogre Plain!",
+   "Many-Headed Giant Flat!"
   ],
   "portuguese": [
    "Moorish Maiden Flat!",
@@ -56,6 +128,39 @@ export const FOLKLORE_5A = {
   "spanish": [
    "Werewolf Lea!",
    "Moorish Maiden Lea!"
+  ],
+  "aztec": [
+   "Hill Giant Lea!",
+   "Weeping Woman Flat!"
+  ],
+  "bantu": [
+   "Giant Lea!"
+  ],
+  "chinese": [
+   "Dragon King Flat!"
+  ],
+  "egyptian": [
+   "Phoenix Flat!"
+  ],
+  "ethiopian": [
+   "Ghost Flat!"
+  ],
+  "maya": [
+   "Cave Lord Lea!"
+  ],
+  "steppe": [
+   "Many-Headed Giant Plain!",
+   "Winged Horse Lea!"
+  ],
+  "turkic": [
+   "Winged Horse Flat!",
+   "Many-Headed Giant Flat!"
+  ],
+  "welsh": [
+   "Water Monster Plain!"
+  ],
+  "west-african": [
+   "Forest Dwarf Flat!"
   ]
  },
  "nLandsShire": {
@@ -70,11 +175,56 @@ export const FOLKLORE_5A = {
   ],
   "spanish": [
    "Werewolf Lordship!"
+  ],
+  "aztec": [
+   "Mountain Dwarf Territory!"
+  ],
+  "chinese": [
+   "Jade Rabbit Domain!"
+  ],
+  "mongol": [
+   "Desert Ghost Territory!"
+  ],
+  "steppe": [
+   "Many-Headed Giant Domain!"
+  ],
+  "turkic": [
+   "Water Fairy Territory!"
   ]
  },
  "nMoorMoor": {
   "celtic": [
    "Banshee Waste!"
+  ],
+  "aztec": [
+   "Mountain Dwarf Moor!"
+  ],
+  "bantu": [
+   "Cloud Serpent Moor!"
+  ],
+  "egyptian": [
+   "Griffin Heath!"
+  ],
+  "ethiopian": [
+   "Dragon Heath!"
+  ],
+  "maya": [
+   "Stone Giant Moor!"
+  ],
+  "mongol": [
+   "Desert Ghost Moor!",
+   "Many-Headed Giant Heath!"
+  ],
+  "steppe": [
+   "Winged Horse Waste!",
+   "Wind Horse Waste!"
+  ],
+  "turkic": [
+   "Water Fairy Moor!",
+   "Winged Horse Heath!"
+  ],
+  "west-african": [
+   "Water Mother Heath!"
   ]
  },
  "nRouteRoad": {
@@ -137,6 +287,12 @@ export const FOLKLORE_5A = {
   ],
   "west-african": [
    "Spider Trickster Way!"
+  ],
+  "norse": [
+   "Giant Road!"
+  ],
+  "scandinavian": [
+   "Water Horse Way!"
   ]
  },
  "nSacredWater": {
@@ -148,6 +304,15 @@ export const FOLKLORE_5A = {
   ],
   "spanish": [
    "Moorish Maiden Spring!"
+  ],
+  "aztec": [
+   "Water Dog Well!"
+  ],
+  "bantu": [
+   "Forest Ogre Well!"
+  ],
+  "maya": [
+   "Forest Dwarf Well!"
   ]
  },
  "nChartReef": {
@@ -162,6 +327,20 @@ export const FOLKLORE_5A = {
   ],
   "scottish": [
    "Blue Men Ledge!"
+  ],
+  "aztec": [
+   "Mountain Dwarf Reef!",
+   "Hill Giant Reef!"
+  ],
+  "chinese": [
+   "Jade Rabbit Rock!"
+  ],
+  "irish": [
+   "Pooka Ledge!",
+   "Pooka Reef!"
+  ],
+  "maya": [
+   "Stone Giant Reef!"
   ]
  },
  "nSeaBay": {
@@ -176,11 +355,163 @@ export const FOLKLORE_5A = {
   ],
   "scandinavian": [
    "Troll Inlet!"
+  ],
+  "aztec": [
+   "Mountain Dwarf Bay!"
+  ],
+  "irish": [
+   "Pooka Basin!",
+   "Pooka Bay!"
+  ],
+  "maya": [
+   "Stone Giant Bay!"
   ]
  },
  "nWetMarsh": {
   "portuguese": [
    "Mermaid Fen!"
+  ],
+  "aztec": [
+   "Water Dog Fen!",
+   "Mountain Dwarf Fen!"
+  ],
+  "chinese": [
+   "Mountain Ghost Fen!"
+  ],
+  "egyptian": [
+   "Sphinx Mere!"
+  ],
+  "maya": [
+   "Forest Dwarf Fen!"
+  ],
+  "steppe": [
+   "Winged Horse Marsh!"
+  ],
+  "turkic": [
+   "Phoenix Fen!"
+  ]
+ },
+ "nDesertDune": {
+  "bantu": [
+   "Water Python Sands!"
+  ],
+  "chinese": [
+   "Immortal Sands!"
+  ],
+  "egyptian": [
+   "Ghoul Sands!"
+  ],
+  "ethiopian": [
+   "Serpent King Waste!"
+  ],
+  "steppe": [
+   "Many-Headed Giant Waste!"
+  ],
+  "turkic": [
+   "Many-Headed Giant Sands!"
+  ],
+  "west-african": [
+   "Forest Dwarf Sands!"
+  ]
+ },
+ "nHillHill": {
+  "aztec": [
+   "Water Dog Knoll!",
+   "Mountain Dwarf Knoll!"
+  ],
+  "chinese": [
+   "Mountain Ghost Knoll!"
+  ],
+  "egyptian": [
+   "Sphinx Down!",
+   "Griffin Down!"
+  ],
+  "ethiopian": [
+   "Forest Giant Down!"
+  ],
+  "maya": [
+   "Forest Dwarf Knoll!"
+  ],
+  "mongol": [
+   "Iron Ogre Knoll!"
+  ],
+  "steppe": [
+   "Winged Horse Hill!"
+  ],
+  "turkic": [
+   "Phoenix Knoll!"
+  ],
+  "west-african": [
+   "Water Mother Down!"
+  ]
+ },
+ "nMountainPeak": {
+  "aztec": [
+   "Mountain Dwarf Crag!",
+   "Hill Giant Crag!"
+  ],
+  "chinese": [
+   "Jade Rabbit Tor!"
+  ],
+  "egyptian": [
+   "Griffin Tor!",
+   "Phoenix Tor!"
+  ],
+  "ethiopian": [
+   "Dragon Tor!"
+  ],
+  "maya": [
+   "Stone Giant Crag!"
+  ],
+  "mongol": [
+   "Desert Ghost Crag!",
+   "Many-Headed Giant Tor!"
+  ],
+  "steppe": [
+   "Wind Horse Peak!",
+   "Many-Headed Giant Peak!"
+  ],
+  "turkic": [
+   "Water Fairy Crag!",
+   "Winged Horse Tor!"
+  ],
+  "west-african": [
+   "Spider Trickster Tor!"
+  ]
+ },
+ "nRiverLake": {
+  "aztec": [
+   "Water Dog Water!",
+   "Mountain Dwarf Water!"
+  ],
+  "bantu": [
+   "Forest Ogre Water!"
+  ],
+  "chinese": [
+   "Mountain Ghost Water!"
+  ],
+  "egyptian": [
+   "Sphinx Tarn!"
+  ],
+  "ethiopian": [
+   "Forest Giant Tarn!"
+  ],
+  "maya": [
+   "Forest Dwarf Water!"
+  ],
+  "mongol": [
+   "Iron Ogre Water!"
+  ],
+  "steppe": [
+   "Winged Horse Lake!",
+   "Wind Horse Lake!"
+  ],
+  "turkic": [
+   "Phoenix Water!",
+   "Water Fairy Water!"
+  ],
+  "west-african": [
+   "Water Mother Tarn!"
   ]
  }
 };

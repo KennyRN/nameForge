@@ -2,7 +2,7 @@
 
 Written by `scripts/style7a/sort.mjs`. **The style tags are not in the data yet:** `src/data/` still says `h: true`; they go in with the shared style layer. The retagging below is in the data.
 
-3993 entries are tagged `h: true` (2086 rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:
+3921 entries are tagged `h: true` (2058 rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:
 
 1. Entries for the steam age only, and brass, aether and clockwork words: steampunk.
 2. Entries for the near future and interstellar eras only: space opera.
@@ -13,8 +13,8 @@ Written by `scripts/style7a/sort.mjs`. **The style tags are not in the data yet:
 
 | Style | Entries |
 |---|---|
-| high-fantasy | 3891 |
-| contemporary-fantasy | 461 |
+| high-fantasy | 3819 |
+| contemporary-fantasy | 471 |
 | steampunk | 98 |
 | space-opera | 3 |
 
@@ -43,55 +43,55 @@ Written by `scripts/style7a/sort.mjs`. **The style tags are not in the data yet:
 | named-things: shapes | 7 | 3 | 3 | 0 |
 | north5a: deities/styles | 40 | 0 | 0 | 0 |
 | north5a: nChartBank | 40 | 2 | 0 | 0 |
-| north5a: nChartChannel | 37 | 11 | 0 | 0 |
-| north5a: nChartReef | 43 | 2 | 0 | 0 |
-| north5a: nCoastCove | 41 | 1 | 0 | 0 |
-| north5a: nCoastHeadland | 39 | 2 | 0 | 0 |
-| north5a: nCoastIsland | 40 | 9 | 0 | 0 |
-| north5a: nDesertDesert | 18 | 1 | 0 | 0 |
-| north5a: nDesertDune | 18 | 1 | 0 | 0 |
-| north5a: nDesertRock | 18 | 1 | 0 | 0 |
-| north5a: nFarmEnclosure | 39 | 1 | 0 | 0 |
-| north5a: nFarmFarm | 40 | 0 | 0 | 0 |
-| north5a: nFarmField | 41 | 2 | 0 | 0 |
-| north5a: nGrassDown | 40 | 1 | 0 | 0 |
-| north5a: nGrassPlain | 44 | 5 | 0 | 0 |
-| north5a: nGrassVale | 36 | 0 | 0 | 0 |
-| north5a: nHillHill | 40 | 1 | 0 | 0 |
-| north5a: nHillRidge | 40 | 0 | 0 | 0 |
-| north5a: nHillValley | 40 | 0 | 0 | 0 |
-| north5a: nLandC | 230 | 29 | 0 | 0 |
+| north5a: nChartChannel | 33 | 11 | 0 | 0 |
+| north5a: nChartReef | 46 | 2 | 0 | 0 |
+| north5a: nCoastCove | 42 | 1 | 0 | 0 |
+| north5a: nCoastHeadland | 37 | 2 | 0 | 0 |
+| north5a: nCoastIsland | 39 | 9 | 0 | 0 |
+| north5a: nDesertDesert | 16 | 1 | 0 | 0 |
+| north5a: nDesertDune | 22 | 1 | 0 | 0 |
+| north5a: nDesertRock | 16 | 1 | 0 | 0 |
+| north5a: nFarmEnclosure | 35 | 1 | 0 | 0 |
+| north5a: nFarmFarm | 39 | 0 | 0 | 0 |
+| north5a: nFarmField | 44 | 3 | 0 | 0 |
+| north5a: nGrassDown | 35 | 1 | 0 | 0 |
+| north5a: nGrassPlain | 54 | 7 | 0 | 0 |
+| north5a: nGrassVale | 30 | 0 | 0 | 0 |
+| north5a: nHillHill | 48 | 2 | 0 | 0 |
+| north5a: nHillRidge | 34 | 0 | 0 | 0 |
+| north5a: nHillValley | 36 | 0 | 0 | 0 |
+| north5a: nLandC | 225 | 29 | 0 | 0 |
 | north5a: nLandD | 0 | 1 | 0 | 0 |
-| north5a: nLandsCountry | 40 | 0 | 0 | 0 |
-| north5a: nLandsParish | 40 | 21 | 0 | 0 |
-| north5a: nLandsShire | 40 | 5 | 0 | 0 |
-| north5a: nMoorHill | 39 | 1 | 0 | 0 |
-| north5a: nMoorMoor | 39 | 17 | 0 | 0 |
-| north5a: nMoorStone | 39 | 2 | 0 | 0 |
-| north5a: nMountainPeak | 39 | 1 | 0 | 0 |
-| north5a: nMountainRange | 40 | 0 | 0 | 0 |
-| north5a: nMountainRidge | 39 | 1 | 0 | 0 |
-| north5a: nRiverFalls | 40 | 0 | 0 | 0 |
-| north5a: nRiverLake | 40 | 3 | 0 | 0 |
-| north5a: nRiverStream | 40 | 5 | 0 | 0 |
-| north5a: nRouteC | 230 | 81 | 0 | 0 |
-| north5a: nRoutePilgrim | 68 | 2 | 0 | 0 |
-| north5a: nRouteRoad | 87 | 26 | 0 | 0 |
-| north5a: nRouteTrade | 45 | 3 | 0 | 0 |
+| north5a: nLandsCountry | 39 | 0 | 0 | 0 |
+| north5a: nLandsParish | 36 | 21 | 0 | 0 |
+| north5a: nLandsShire | 44 | 6 | 0 | 0 |
+| north5a: nMoorHill | 37 | 1 | 0 | 0 |
+| north5a: nMoorMoor | 44 | 18 | 0 | 0 |
+| north5a: nMoorStone | 34 | 2 | 0 | 0 |
+| north5a: nMountainPeak | 49 | 2 | 0 | 0 |
+| north5a: nMountainRange | 33 | 0 | 0 | 0 |
+| north5a: nMountainRidge | 35 | 1 | 0 | 0 |
+| north5a: nRiverFalls | 34 | 0 | 0 | 0 |
+| north5a: nRiverLake | 50 | 4 | 0 | 0 |
+| north5a: nRiverStream | 35 | 5 | 0 | 0 |
+| north5a: nRouteC | 211 | 81 | 0 | 0 |
+| north5a: nRoutePilgrim | 62 | 2 | 0 | 0 |
+| north5a: nRouteRoad | 83 | 26 | 0 | 0 |
+| north5a: nRouteTrade | 37 | 3 | 0 | 0 |
 | north5a: nSacredBuilt | 40 | 1 | 0 | 0 |
-| north5a: nSacredC | 193 | 36 | 0 | 0 |
-| north5a: nSacredStone | 40 | 0 | 0 | 0 |
+| north5a: nSacredC | 184 | 36 | 0 | 0 |
+| north5a: nSacredStone | 38 | 0 | 0 | 0 |
 | north5a: nSacredWater | 40 | 3 | 0 | 0 |
-| north5a: nSeaBay | 43 | 2 | 0 | 0 |
-| north5a: nSeaInlet | 40 | 0 | 0 | 0 |
-| north5a: nSeaStrait | 37 | 12 | 0 | 0 |
-| north5a: nWaterC | 229 | 41 | 1 | 0 |
-| north5a: nWetBog | 40 | 1 | 0 | 0 |
-| north5a: nWetIsle | 40 | 0 | 0 | 0 |
-| north5a: nWetMarsh | 40 | 3 | 0 | 0 |
-| north5a: nWoodClearing | 40 | 3 | 0 | 0 |
-| north5a: nWoodForest | 40 | 2 | 0 | 0 |
-| north5a: nWoodGrove | 40 | 5 | 0 | 0 |
+| north5a: nSeaBay | 44 | 2 | 0 | 0 |
+| north5a: nSeaInlet | 38 | 0 | 0 | 0 |
+| north5a: nSeaStrait | 36 | 12 | 0 | 0 |
+| north5a: nWaterC | 228 | 41 | 1 | 0 |
+| north5a: nWetBog | 37 | 1 | 0 | 0 |
+| north5a: nWetIsle | 38 | 0 | 0 | 0 |
+| north5a: nWetMarsh | 43 | 4 | 0 | 0 |
+| north5a: nWoodClearing | 33 | 3 | 0 | 0 |
+| north5a: nWoodForest | 37 | 2 | 0 | 0 |
+| north5a: nWoodGrove | 49 | 6 | 0 | 0 |
 | north5a: routes/cultureShapes | 40 | 0 | 0 | 0 |
 | north5b: nbBuildCivic | 13 | 1 | 0 | 0 |
 | north5b: nbBuildDefence | 63 | 8 | 0 | 0 |
@@ -374,7 +374,7 @@ The first sorting was unsure of 529 rows. Each is in one of three groups. Ordina
 | Cailleach's Path | high-fantasy |
 | Cailleach's Seat | high-fantasy |
 | Cailleach's Stone | high-fantasy |
-| Cave Crocodile | high-fantasy |
+| Cave Crocodile |  |
 | City of {wildMetal} | high-fantasy |
 | Cloud Palace | high-fantasy |
 | Colossus of {deity} | high-fantasy |
@@ -390,41 +390,41 @@ The first sorting was unsure of 529 rows. Each is in one of three groups. Ordina
 | Fire | high-fantasy |
 | Fire Dance Court | high-fantasy |
 | Flying Dutchman's | high-fantasy |
-| Fox Clearing | high-fantasy |
-| Fox Headland | high-fantasy |
-| Fox Hill | high-fantasy |
-| Fox Lake | high-fantasy |
-| Fox Lands | high-fantasy |
-| Fox Marsh | high-fantasy |
-| Fox Pasture | high-fantasy |
-| Fox Path | high-fantasy |
-| Fox Reef | high-fantasy |
-| Fox Ridge | high-fantasy |
-| Fox Road | high-fantasy |
-| Fox Rock | high-fantasy |
-| Fox Track | high-fantasy |
-| Fox's | high-fantasy |
+| Fox Clearing |  |
+| Fox Headland |  |
+| Fox Hill |  |
+| Fox Lake |  |
+| Fox Lands |  |
+| Fox Marsh |  |
+| Fox Pasture |  |
+| Fox Path |  |
+| Fox Reef |  |
+| Fox Ridge |  |
+| Fox Road |  |
+| Fox Rock |  |
+| Fox Track |  |
+| Fox's |  |
 | Glimmer | high-fantasy |
 | Grey Wolf | high-fantasy |
 | grimoire | high-fantasy |
 | Hall of the {tree:pl} | high-fantasy |
 | Halls of {town} | high-fantasy |
 | Hobgoblin Green | high-fantasy |
-| Hounds' | high-fantasy |
-| Hyena Amba | high-fantasy |
-| Hyena Clearing | high-fantasy |
-| Hyena Dune | high-fantasy |
-| Hyena Field | high-fantasy |
-| Hyena Moor | high-fantasy |
-| Hyena Plain | high-fantasy |
-| Hyena Ridge | high-fantasy |
-| Hyena's | high-fantasy |
-| Jackal Grove | high-fantasy |
-| Jackal Pen | high-fantasy |
-| Jackal Ridge | high-fantasy |
-| Jackal Valley | high-fantasy |
-| Jackal's | high-fantasy |
-| Jaguar | high-fantasy |
+| Hounds' |  |
+| Hyena Amba |  |
+| Hyena Clearing |  |
+| Hyena Dune |  |
+| Hyena Field |  |
+| Hyena Moor |  |
+| Hyena Plain |  |
+| Hyena Ridge |  |
+| Hyena's |  |
+| Jackal Grove |  |
+| Jackal Pen |  |
+| Jackal Ridge |  |
+| Jackal Valley |  |
+| Jackal's |  |
+| Jaguar |  |
 | Lady of the Lake's Isle | high-fantasy |
 | Lady's Lake | high-fantasy |
 | Lake of the Dead | high-fantasy |
@@ -439,8 +439,8 @@ The first sorting was unsure of 529 rows. Each is in one of three groups. Ordina
 | Lightning Halt | high-fantasy |
 | Lightning Hill | high-fantasy |
 | Lightning Ridge | high-fantasy |
-| Lion of the Hills | high-fantasy |
-| Lion's | high-fantasy |
+| Lion of the Hills |  |
+| Lion's |  |
 | Little People | high-fantasy |
 | Little People Farm | high-fantasy |
 | Little People Forest | high-fantasy |
@@ -473,53 +473,53 @@ The first sorting was unsure of 529 rows. Each is in one of three groups. Ordina
 | Paul Bunyan Statue | high-fantasy |
 | Pillars Strait | high-fantasy |
 | Plain of Delight | high-fantasy |
-| Puma | high-fantasy |
-| Puma Farm | high-fantasy |
-| Puma Forest | high-fantasy |
-| Puma Hill | high-fantasy |
-| Puma Inlet | high-fantasy |
-| Puma Island | high-fantasy |
-| Puma Isle | high-fantasy |
-| Puma Path | high-fantasy |
-| Puma Province | high-fantasy |
-| Puma Road | high-fantasy |
-| Puma Spur | high-fantasy |
-| Puma Stone | high-fantasy |
-| Puma Track | high-fantasy |
-| Quetzal Bay | high-fantasy |
-| Quetzal Bog | high-fantasy |
-| Quetzal Channel | high-fantasy |
-| Quetzal Cove | high-fantasy |
-| Quetzal Falls | high-fantasy |
-| Quetzal Field | high-fantasy |
+| Puma |  |
+| Puma Farm |  |
+| Puma Forest |  |
+| Puma Hill |  |
+| Puma Inlet |  |
+| Puma Island |  |
+| Puma Isle |  |
+| Puma Path |  |
+| Puma Province |  |
+| Puma Road |  |
+| Puma Spur |  |
+| Puma Stone |  |
+| Puma Track |  |
+| Quetzal Bay |  |
+| Quetzal Bog |  |
+| Quetzal Channel |  |
+| Quetzal Cove |  |
+| Quetzal Falls |  |
+| Quetzal Field |  |
 | Quetzal King | high-fantasy |
-| Quetzal Moor | high-fantasy |
-| Quetzal Path | high-fantasy |
-| Quetzal Range | high-fantasy |
-| Quetzal Road | high-fantasy |
-| Quetzal Spring | high-fantasy |
-| Quetzal Track | high-fantasy |
-| Quetzal Vale | high-fantasy |
-| Quetzal Valley | high-fantasy |
+| Quetzal Moor |  |
+| Quetzal Path |  |
+| Quetzal Range |  |
+| Quetzal Road |  |
+| Quetzal Spring |  |
+| Quetzal Track |  |
+| Quetzal Vale |  |
+| Quetzal Valley |  |
 | Rainmaker's Hut | high-fantasy |
-| Raven | high-fantasy |
-| Raven's Road | high-fantasy |
+| Raven |  |
+| Raven's Road |  |
 | Ring of {thingDomain} / Crown of {thingDomain} / the {thingDomain} Stone | high-fantasy |
 | Road of the {number} Gods | high-fantasy |
 | Salmon of Knowledge Fall | high-fantasy |
-| Scarab | high-fantasy |
-| Scarab Clearing | high-fantasy |
-| Scarab Dune | high-fantasy |
-| Scarab Field | high-fantasy |
-| Scarab Isle | high-fantasy |
+| Scarab |  |
+| Scarab Clearing |  |
+| Scarab Dune |  |
+| Scarab Field |  |
+| Scarab Isle |  |
 | Scarab King | high-fantasy |
-| Scarab Range | high-fantasy |
-| Scarab Stone | high-fantasy |
-| Scarab Valley | high-fantasy |
-| Sea Horse Channel | high-fantasy |
-| Sea Horse Inlet | high-fantasy |
-| Sea Horse Reef | high-fantasy |
-| Sea Horse Sound | high-fantasy |
+| Scarab Range |  |
+| Scarab Stone |  |
+| Scarab Valley |  |
+| Sea Horse Channel |  |
+| Sea Horse Inlet |  |
+| Sea Horse Reef |  |
+| Sea Horse Sound |  |
 | Sea Palace | high-fantasy |
 | Sea Wife | high-fantasy |
 | Sea Wife's Reef | high-fantasy |
@@ -539,12 +539,12 @@ The first sorting was unsure of 529 rows. Each is in one of three groups. Ordina
 | Sky Well | high-fantasy |
 | Sky's | high-fantasy |
 | Snow Woman | high-fantasy |
-| Spider Clearing | high-fantasy |
-| Spider Dune | high-fantasy |
-| Spider Field | high-fantasy |
-| Spider Pasture | high-fantasy |
-| Spider Ridge | high-fantasy |
-| Spider's Hill | high-fantasy |
+| Spider Clearing |  |
+| Spider Dune |  |
+| Spider Field |  |
+| Spider Pasture |  |
+| Spider Ridge |  |
+| Spider's Hill |  |
 | Spunkie's Moss | high-fantasy |
 | Staff of {thingDomain} / Orb of {thingDomain} | high-fantasy |
 | Star Path | high-fantasy |
@@ -580,7 +580,7 @@ The first sorting was unsure of 529 rows. Each is in one of three groups. Ordina
 | Thunder Range | high-fantasy |
 | Thunder Ridge | high-fantasy |
 | Thunder Valley | high-fantasy |
-| Tiger's | high-fantasy |
+| Tiger's |  |
 | Twin Hunter | high-fantasy |
 | Twin Hunter Clearing | high-fantasy |
 | Twin Hunter Headland | high-fantasy |
@@ -619,7 +619,7 @@ The first sorting was unsure of 529 rows. Each is in one of three groups. Ordina
 | Well of Wisdom | high-fantasy |
 | Whale Rider | high-fantasy |
 | Whispering Stone | high-fantasy |
-| White Cattle Meadow | high-fantasy |
+| White Cattle Meadow |  |
 | Wild Man | high-fantasy |
 | Wild Man's Grove | high-fantasy |
 | Wind | high-fantasy |
@@ -630,28 +630,28 @@ The first sorting was unsure of 529 rows. Each is in one of three groups. Ordina
 | Wind Horse Pole | high-fantasy |
 | Winged | high-fantasy |
 | Winged Horse | high-fantasy |
-| Wolf Clearing | high-fantasy |
-| Wolf Desert | high-fantasy |
-| Wolf Field | high-fantasy |
-| Wolf Forest | high-fantasy |
-| Wolf Grove | high-fantasy |
-| Wolf Lands | high-fantasy |
-| Wolf Moor | high-fantasy |
-| Wolf Mountain | high-fantasy |
-| Wolf Peak | high-fantasy |
-| Wolf Pen | high-fantasy |
-| Wolf Plain | high-fantasy |
-| Wolf Range | high-fantasy |
-| Wolf Realm | high-fantasy |
-| Wolf Ridge | high-fantasy |
-| Wolf Steppe | high-fantasy |
-| Wolf Stone | high-fantasy |
-| Wolf Stream | high-fantasy |
-| Wolf's | high-fantasy |
+| Wolf Clearing |  |
+| Wolf Desert |  |
+| Wolf Field |  |
+| Wolf Forest |  |
+| Wolf Grove |  |
+| Wolf Lands |  |
+| Wolf Moor |  |
+| Wolf Mountain |  |
+| Wolf Peak |  |
+| Wolf Pen |  |
+| Wolf Plain |  |
+| Wolf Range |  |
+| Wolf Realm |  |
+| Wolf Ridge |  |
+| Wolf Steppe |  |
+| Wolf Stone |  |
+| Wolf Stream |  |
+| Wolf's |  |
 
 ### Real animals, now ordinary in streets, inns, buildings and monuments (53), with their eras
 
-Only mythic beings and animals named as spirits or gods stay fantastic there (Blue Wolf, Fox Spirit, Lightning Bird, Wind Horse, Great Serpent). The 5a lists of landscape, route and sacred-place words are unchanged.
+Only mythic beings and animals named as spirits or gods stay fantastic (Blue Wolf, Fox Spirit, Lightning Bird, Wind Horse, Great Serpent).
 
 | Word | Eras |
 |---|---|
@@ -709,6 +709,12 @@ Only mythic beings and animals named as spirits or gods stay fantastic there (Bl
 | Wolf Tower | AN-EM |
 | Wolf's Wine House | MD-IS |
 
+### Real animals, now ordinary in the landscape, sea, route and sacred-place lists
+
+A plain animal, alone or with a landscape word, and the real warrior orders. A name that makes the animal a spirit, ruler, parent or mythic being stays fantastic. All take every era, but the warrior orders' names, which take the ancient to early modern eras.
+
+Cave Crocodile, Fox Clearing, Fox Headland, Fox Hill, Fox Lake, Fox Lands, Fox Marsh, Fox Pasture, Fox Path, Fox Reef, Fox Ridge, Fox Road, Fox Rock, Fox Track, Fox's, Hounds', Hyena Amba, Hyena Clearing, Hyena Dune, Hyena Field, Hyena Moor, Hyena Plain, Hyena Ridge, Hyena's, Jackal Grove, Jackal Pen, Jackal Ridge, Jackal Valley, Jackal's, Jaguar, Lion of the Hills, Lion's, Puma, Puma Farm, Puma Forest, Puma Hill, Puma Inlet, Puma Island, Puma Isle, Puma Path, Puma Province, Puma Road, Puma Spur, Puma Stone, Puma Track, Quetzal Bay, Quetzal Bog, Quetzal Channel, Quetzal Cove, Quetzal Falls, Quetzal Field, Quetzal Moor, Quetzal Path, Quetzal Range, Quetzal Road, Quetzal Spring, Quetzal Track, Quetzal Vale, Quetzal Valley, Raven, Raven's Road, Scarab, Scarab Clearing, Scarab Dune, Scarab Field, Scarab Isle, Scarab Range, Scarab Stone, Scarab Valley, Sea Horse Channel, Sea Horse Inlet, Sea Horse Reef, Sea Horse Sound, Spider Clearing, Spider Dune, Spider Field, Spider Pasture, Spider Ridge, Spider's Hill, Tiger's, White Cattle Meadow, Wolf Clearing, Wolf Desert, Wolf Field, Wolf Forest, Wolf Grove, Wolf Lands, Wolf Moor, Wolf Mountain, Wolf Peak, Wolf Pen, Wolf Plain, Wolf Range, Wolf Realm, Wolf Ridge, Wolf Steppe, Wolf Stone, Wolf Stream, Wolf's.
+
 ### New folklore words, for review
 
 Added where the retagging left a culture with fewer than three fantastic words in a module it had three or more in. All are plain English or words the tables already use: no loanword was added, so none was looked up.
@@ -724,12 +730,32 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | arabic | nRouteRoad | Roc Path |
 | arabic | nbBuildDefence | Roc Tower |
 | arabic-persian | nRouteRoad | Simurgh Road |
+| aztec | nChartReef | Mountain Dwarf Reef, Hill Giant Reef |
+| aztec | nCoastCove | Mountain Dwarf Beach, Hill Giant Beach |
+| aztec | nFarmField | Water Dog Field |
+| aztec | nGrassPlain | Hill Giant Lea, Weeping Woman Flat |
+| aztec | nHillHill | Water Dog Knoll, Mountain Dwarf Knoll |
+| aztec | nLandsShire | Mountain Dwarf Territory |
+| aztec | nMoorMoor | Mountain Dwarf Moor |
+| aztec | nMountainPeak | Mountain Dwarf Crag, Hill Giant Crag |
+| aztec | nRiverLake | Water Dog Water, Mountain Dwarf Water |
+| aztec | nSacredWater | Water Dog Well |
+| aztec | nSeaBay | Mountain Dwarf Bay |
+| aztec | nWetMarsh | Water Dog Fen, Mountain Dwarf Fen |
+| aztec | nWoodGrove | Weeping Woman Copse |
 | aztec | nbBuildDefence | Weeping Woman Tower |
 | aztec | nbInnInn | Water Dog Rest |
 | aztec | nbMonMemorial | Weeping Woman Statue, Water Dog Statue |
 | aztec | nbStreetStreet | Water Dog Way, Mountain Dwarf Way |
+| bantu | nDesertDune | Water Python Sands |
+| bantu | nFarmField | Forest Ogre Field |
+| bantu | nGrassPlain | Giant Lea |
+| bantu | nMoorMoor | Cloud Serpent Moor |
+| bantu | nRiverLake | Forest Ogre Water |
 | bantu | nRouteRoad | Water Python Path |
+| bantu | nSacredWater | Forest Ogre Well |
 | bantu | nSeaBay | Cloud Serpent Inlet |
+| bantu | nWoodGrove | Water Python Copse |
 | bantu | nbBuildDefence | Water Python Tower, Forest Ogre Tower |
 | bantu | nbMonMemorial | Water Python Statue |
 | byzantine | nRouteRoad | Griffin Road |
@@ -740,18 +766,45 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | celtic | nbInnInn | Banshee Lodge, Kelpie Lodge, Fairy Lodge |
 | celtic | nbMonMemorial | Kelpie Statue, Fairy Statue, Banshee Tablet |
 | celtic | nbStreetStreet | Fairy Way, Banshee Walk, Kelpie Walk |
+| chinese | nChartReef | Jade Rabbit Rock |
+| chinese | nCoastCove | Jade Rabbit Creek |
+| chinese | nDesertDune | Immortal Sands |
+| chinese | nGrassPlain | Dragon King Flat |
+| chinese | nHillHill | Mountain Ghost Knoll |
+| chinese | nLandsShire | Jade Rabbit Domain |
+| chinese | nMountainPeak | Jade Rabbit Tor |
+| chinese | nRiverLake | Mountain Ghost Water |
+| chinese | nWetMarsh | Mountain Ghost Fen |
+| chinese | nWoodGrove | Immortal Copse |
 | chinese | nbBuildDefence | Immortal Tower |
 | chinese | nbInnInn | Jade Rabbit Lodge, Dragon King Lodge |
 | chinese | nbStreetStreet | Jade Rabbit Walk |
 | cornish | nChartReef | Giant Ledge |
 | dutch | nRouteRoad | Water Wolf Path |
 | dutch | nbBuildDefence | Water Wolf Tower |
+| egyptian | nDesertDune | Ghoul Sands |
+| egyptian | nFarmField | Sphinx Acre, Griffin Acre |
+| egyptian | nGrassPlain | Phoenix Flat |
+| egyptian | nHillHill | Sphinx Down, Griffin Down |
+| egyptian | nMoorMoor | Griffin Heath |
+| egyptian | nMountainPeak | Griffin Tor, Phoenix Tor |
+| egyptian | nRiverLake | Sphinx Tarn |
+| egyptian | nWetMarsh | Sphinx Mere |
+| egyptian | nWoodGrove | Ghoul Copse, Sphinx Spinney |
 | egyptian | nbBuildDefence | Sphinx Gate, Griffin Gate |
 | egyptian | nbInnInn | Griffin Lodge |
 | egyptian | nbMonMemorial | Sphinx Memorial, Griffin Memorial |
 | egyptian | nbStreetStreet | Griffin Walk, Phoenix Walk |
 | ethiopian | nCoastCove | Forest Giant Beach |
+| ethiopian | nDesertDune | Serpent King Waste |
+| ethiopian | nFarmField | Forest Giant Acre |
+| ethiopian | nGrassPlain | Ghost Flat |
+| ethiopian | nHillHill | Forest Giant Down |
+| ethiopian | nMoorMoor | Dragon Heath |
+| ethiopian | nMountainPeak | Dragon Tor |
+| ethiopian | nRiverLake | Forest Giant Tarn |
 | ethiopian | nRouteRoad | Forest Giant Road |
+| ethiopian | nWoodGrove | Serpent King Spinney |
 | ethiopian | nbBuildDefence | Forest Giant Gate, Dragon Gate |
 | ethiopian | nbInnInn | Dragon Lodge |
 | ethiopian | nbMonMemorial | Forest Giant Memorial |
@@ -770,6 +823,8 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | iberian | nRouteRoad | Giant Path |
 | iberian | nSacredWater | Werewolf Spring |
 | indian | nbBuildDefence | Rakshasa Gate |
+| irish | nChartReef | Pooka Ledge, Pooka Reef |
+| irish | nSeaBay | Pooka Basin, Pooka Bay |
 | italian | nGrassPlain | Werewolf Lea |
 | italian | nLandsShire | Werewolf Lordship |
 | italian | nRouteRoad | Witch Path |
@@ -781,15 +836,34 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | korean | nbInnInn | Dragon Rest |
 | korean | nbMonMemorial | Nine-Tailed Fox Statue, Goblin Memorial |
 | korean | nbStreetStreet | Dragon Way, Goblin Walk |
+| maya | nChartReef | Stone Giant Reef |
+| maya | nCoastCove | Stone Giant Beach |
+| maya | nFarmField | Forest Dwarf Field |
+| maya | nGrassPlain | Cave Lord Lea |
+| maya | nHillHill | Forest Dwarf Knoll |
+| maya | nMoorMoor | Stone Giant Moor |
+| maya | nMountainPeak | Stone Giant Crag |
+| maya | nRiverLake | Forest Dwarf Water |
+| maya | nSacredWater | Forest Dwarf Well |
+| maya | nSeaBay | Stone Giant Bay |
+| maya | nWetMarsh | Forest Dwarf Fen |
 | maya | nbBuildDefence | Cave Lord Fort, Forest Dwarf Tower |
 | maya | nbInnInn | Forest Dwarf Rest, Stone Giant Rest |
 | maya | nbMonMemorial | Cave Lord Tablet, Forest Dwarf Statue |
 | maya | nbStreetStreet | Forest Dwarf Way, Stone Giant Way, Cave Lord Way |
-| mongol | nGrassPlain | Iron Ogre Plain |
+| mongol | nFarmField | Iron Ogre Field, Desert Ghost Field |
+| mongol | nGrassPlain | Iron Ogre Plain, Many-Headed Giant Flat |
+| mongol | nHillHill | Iron Ogre Knoll |
+| mongol | nLandsShire | Desert Ghost Territory |
+| mongol | nMoorMoor | Desert Ghost Moor, Many-Headed Giant Heath |
+| mongol | nMountainPeak | Desert Ghost Crag, Many-Headed Giant Tor |
+| mongol | nRiverLake | Iron Ogre Water |
 | mongol | nRouteRoad | Wind Horse Path |
+| mongol | nWoodGrove | Wind Horse Copse |
 | mongol | nbBuildDefence | Wind Horse Tower |
 | mongol | nbStreetStreet | Iron Ogre Way, Many-Headed Giant Walk |
 | norse | nChartReef | Kraken Rock |
+| norse | nRouteRoad | Giant Road |
 | norse | nSeaBay | Kraken Inlet |
 | persian | nRouteRoad | Demon Path |
 | persian | nbBuildDefence | Simurgh Gate |
@@ -809,6 +883,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | roman | nRouteRoad | Faun Path |
 | roman | nbBuildDefence | Faun Tower |
 | scandinavian | nChartReef | Water Horse Rock |
+| scandinavian | nRouteRoad | Water Horse Way |
 | scandinavian | nSeaBay | Troll Inlet |
 | scandinavian | nbInnInn | Water Horse Rest |
 | scottish | nChartReef | Blue Men Ledge |
@@ -822,14 +897,43 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | spanish | nbBuildDefence | Giant Tower, Werewolf Gate, Moorish Maiden Gate |
 | spanish | nbInnInn | Werewolf Lodge |
 | spanish | nbStreetStreet | Werewolf Walk |
+| steppe | nDesertDune | Many-Headed Giant Waste |
+| steppe | nFarmField | Many-Headed Giant Acre, Winged Horse Meadow |
+| steppe | nGrassPlain | Many-Headed Giant Plain, Winged Horse Lea |
+| steppe | nHillHill | Winged Horse Hill |
+| steppe | nLandsShire | Many-Headed Giant Domain |
+| steppe | nMoorMoor | Winged Horse Waste, Wind Horse Waste |
+| steppe | nMountainPeak | Wind Horse Peak, Many-Headed Giant Peak |
+| steppe | nRiverLake | Winged Horse Lake, Wind Horse Lake |
 | steppe | nRouteRoad | Winged Horse Path |
+| steppe | nWetMarsh | Winged Horse Marsh |
+| steppe | nWoodGrove | Many-Headed Giant Spinney, Winged Horse Grove |
+| turkic | nDesertDune | Many-Headed Giant Sands |
+| turkic | nFarmField | Phoenix Field, Water Fairy Field |
+| turkic | nGrassPlain | Winged Horse Flat, Many-Headed Giant Flat |
+| turkic | nHillHill | Phoenix Knoll |
+| turkic | nLandsShire | Water Fairy Territory |
+| turkic | nMoorMoor | Water Fairy Moor, Winged Horse Heath |
+| turkic | nMountainPeak | Water Fairy Crag, Winged Horse Tor |
+| turkic | nRiverLake | Phoenix Water, Water Fairy Water |
 | turkic | nRouteRoad | Many-Headed Giant Path |
+| turkic | nWetMarsh | Phoenix Fen |
+| turkic | nWoodGrove | Many-Headed Giant Copse, Phoenix Copse |
 | turkic | nbBuildDefence | Many-Headed Giant Tower, Phoenix Tower |
 | turkic | nbInnInn | Phoenix Rest |
 | turkic | nbMonMemorial | Many-Headed Giant Statue |
 | turkic | nbStreetStreet | Phoenix Way, Winged Horse Walk |
 | welsh | nFarmField | Water Monster Acre |
+| welsh | nGrassPlain | Water Monster Plain |
+| west-african | nDesertDune | Forest Dwarf Sands |
+| west-african | nFarmField | Forest Dwarf Field |
+| west-african | nGrassPlain | Forest Dwarf Flat |
+| west-african | nHillHill | Water Mother Down |
+| west-african | nMoorMoor | Water Mother Heath |
+| west-african | nMountainPeak | Spider Trickster Tor |
+| west-african | nRiverLake | Water Mother Tarn |
 | west-african | nRouteRoad | Spider Trickster Way |
+| west-african | nWoodGrove | Forest Dwarf Copse |
 | west-african | nbBuildDefence | Spider Trickster Fort, Forest Dwarf Fort |
 | west-african | nbInnInn | Forest Dwarf Inn |
 | west-african | nbMonMemorial | Spider Trickster Tablet |
@@ -1057,8 +1161,8 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Cailleach's Path | high-fantasy | 1 | north5a |
 | Cailleach's Seat | high-fantasy | 1 | north5a |
 | Cailleach's Stone | high-fantasy | 1 | north5a |
-| Cave Crocodile | high-fantasy | 1 | north5a |
 | Cave Lord Fort | high-fantasy | 1 | north5b |
+| Cave Lord Lea | high-fantasy | 1 | north5a |
 | Cave Lord Tablet | high-fantasy | 1 | north5b |
 | Cave Lord Way | high-fantasy | 1 | north5b |
 | Cenote Serpent | high-fantasy | 1 | north5a |
@@ -1075,6 +1179,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Clockwork Tower | steampunk | 1 | settlement-vocab |
 | Cloud Palace | high-fantasy | 1 | north5b |
 | Cloud Serpent Inlet | high-fantasy | 1 | north5a |
+| Cloud Serpent Moor | high-fantasy | 1 | north5a |
 | Cog | steampunk | 1 | settlement-vocab |
 | Cog Alley | steampunk | 1 | settlement-vocab |
 | Colossus of {deity} | high-fantasy | 1 | monument-names |
@@ -1107,6 +1212,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Demon's Isle | high-fantasy | 1 | north5a |
 | Demon's Peak | high-fantasy | 1 | north5a |
 | Demon's Tea House | high-fantasy | 1 | north5b |
+| Desert Ghost Crag | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Desert Ghost Field | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Desert Ghost Moor | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Desert Ghost Territory | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Devil's Stone | high-fantasy | 1 | north5a |
 | Difference Engine Hall | steampunk | 1 | settlement-vocab |
 | Djinn | high-fantasy | 2 | north5a |
@@ -1130,8 +1239,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Dragon Crown | high-fantasy | 1 | settlement-vocab |
 | Dragon Gate | high-fantasy | 1 | north5b |
 | Dragon Hall | high-fantasy | 1 | north5b |
+| Dragon Heath | high-fantasy | 1 | north5a |
 | Dragon Inn | high-fantasy | 1 | north5b |
 | Dragon King | high-fantasy | 2 | north5a |
+| Dragon King Flat | high-fantasy | 1 | north5a |
 | Dragon King Lodge | high-fantasy | 1 | north5b |
 | Dragon King's | high-fantasy | 1 | north5a |
 | Dragon King's Bay | high-fantasy | 1 | north5a |
@@ -1161,6 +1272,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Dragon Scale | high-fantasy | 1 | settlement-vocab |
 | Dragon Statue | high-fantasy | 1 | north5b |
 | Dragon Stone | high-fantasy | 1 | north5b |
+| Dragon Tor | high-fantasy | 1 | north5a |
 | Dragon Tower | high-fantasy | 4 | north5b |
 | Dragon Walk | high-fantasy | 1 | north5b |
 | Dragon Way | high-fantasy | 1 | north5b |
@@ -1211,19 +1323,6 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Dwarf | high-fantasy | 2 | north5a, settlement-vocab |
 | Dwarf Castle | high-fantasy | 1 | north5b |
 | Dwarf-Mark | high-fantasy | 1 | settlement-vocab |
-| Eagle Warrior | high-fantasy | 1 | north5a |
-| Eagle Warrior Clearing | high-fantasy | 1 | north5a |
-| Eagle Warrior Headland | high-fantasy | 1 | north5a |
-| Eagle Warrior Hill | high-fantasy | 1 | north5a |
-| Eagle Warrior Lake | high-fantasy | 1 | north5a |
-| Eagle Warrior Lands | high-fantasy | 1 | north5a |
-| Eagle Warrior Marsh | high-fantasy | 1 | north5a |
-| Eagle Warrior Pasture | high-fantasy | 1 | north5a |
-| Eagle Warrior Path | high-fantasy | 1 | north5a |
-| Eagle Warrior Reef | high-fantasy | 1 | north5a |
-| Eagle Warrior Ridge | high-fantasy | 1 | north5a |
-| Eagle Warrior Road | high-fantasy | 1 | north5a |
-| Eagle Warrior Track | high-fantasy | 1 | north5a |
 | Elf | high-fantasy | 8 | north5a, settlement-vocab |
 | Elf Alley | high-fantasy | 1 | north5b |
 | Elf Chapel | high-fantasy | 2 | north5a, north5b |
@@ -1346,33 +1445,35 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Fire Spirit | high-fantasy | 1 | north5a |
 | Floating Island | high-fantasy | 1 | settlement-vocab |
 | Flying Dutchman's | high-fantasy | 1 | north5a |
+| Forest Dwarf Copse | high-fantasy | 1 | north5a |
+| Forest Dwarf Fen | high-fantasy | 1 | north5a |
+| Forest Dwarf Field | high-fantasy | 2 | north5a |
+| Forest Dwarf Flat | high-fantasy | 1 | north5a |
 | Forest Dwarf Fort | high-fantasy | 1 | north5b |
 | Forest Dwarf Inn | high-fantasy | 1 | north5b |
+| Forest Dwarf Knoll | high-fantasy | 1 | north5a |
 | Forest Dwarf Rest | high-fantasy | 1 | north5b |
+| Forest Dwarf Sands | high-fantasy | 1 | north5a |
 | Forest Dwarf Statue | high-fantasy | 1 | north5b |
 | Forest Dwarf Tower | high-fantasy | 1 | north5b |
+| Forest Dwarf Water | high-fantasy | 1 | north5a |
 | Forest Dwarf Way | high-fantasy | 1 | north5b |
+| Forest Dwarf Well | high-fantasy | 1 | north5a |
+| Forest Giant Acre | high-fantasy | 1 | north5a |
 | Forest Giant Beach | high-fantasy | 1 | north5a |
+| Forest Giant Down | high-fantasy | 1 | north5a |
 | Forest Giant Gate | high-fantasy | 1 | north5b |
 | Forest Giant Memorial | high-fantasy | 1 | north5b |
 | Forest Giant Road | high-fantasy | 1 | north5a |
+| Forest Giant Tarn | high-fantasy | 1 | north5a |
 | Forest Maiden | high-fantasy | 1 | north5a |
 | Forest Maiden's | high-fantasy | 2 | north5a |
+| Forest Ogre Field | high-fantasy | 1 | north5a |
 | Forest Ogre Tower | high-fantasy | 1 | north5b |
+| Forest Ogre Water | high-fantasy | 1 | north5a |
+| Forest Ogre Well | high-fantasy | 1 | north5a |
 | Forest Spirit | high-fantasy | 3 | north5a |
 | Forest Spirit's | high-fantasy | 2 | north5a |
-| Fox Clearing | high-fantasy | 1 | north5a |
-| Fox Headland | high-fantasy | 1 | north5a |
-| Fox Hill | high-fantasy | 1 | north5a |
-| Fox Lake | high-fantasy | 1 | north5a |
-| Fox Lands | high-fantasy | 1 | north5a |
-| Fox Marsh | high-fantasy | 1 | north5a |
-| Fox Pasture | high-fantasy | 1 | north5a |
-| Fox Path | high-fantasy | 1 | north5a |
-| Fox Reef | high-fantasy | 1 | north5a |
-| Fox Ridge | high-fantasy | 1 | north5a |
-| Fox Road | high-fantasy | 1 | north5a |
-| Fox Rock | high-fantasy | 1 | north5a |
 | Fox Spirit | high-fantasy | 2 | north5a |
 | Fox Spirit Bank | high-fantasy | 1 | north5a |
 | Fox Spirit Domain | high-fantasy | 1 | north5a |
@@ -1388,8 +1489,6 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Fox Spirit Strait | high-fantasy | 1 | north5a |
 | Fox Spirit Stream | high-fantasy | 1 | north5a |
 | Fox Spirit Track | high-fantasy | 1 | north5a |
-| Fox Track | high-fantasy | 1 | north5a |
-| Fox's | high-fantasy | 5 | north5a |
 | Frost Giants' Realm | high-fantasy | 2 | north5a |
 | Frost Giants' Wall | high-fantasy | 1 | north5a |
 | Gaslight Arcade | steampunk | 1 | settlement-vocab |
@@ -1406,6 +1505,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Ghost Domain | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Ghost Dune | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Ghost Enclosure | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Ghost Flat | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Ghost Grove | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Ghost Hound Moor | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Ghost Marker | high-fantasy, contemporary-fantasy | 1 | north5b |
@@ -1428,6 +1528,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Ghost Track | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Ghoul | high-fantasy | 2 | north5a |
 | Ghoul Clearing | high-fantasy | 2 | north5a |
+| Ghoul Copse | high-fantasy | 1 | north5a |
 | Ghoul Desert | high-fantasy | 2 | north5a |
 | Ghoul Dune | high-fantasy | 2 | north5a |
 | Ghoul Field | high-fantasy | 2 | north5a |
@@ -1435,15 +1536,18 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Ghoul Lands | high-fantasy | 2 | north5a |
 | Ghoul Plain | high-fantasy | 2 | north5a |
 | Ghoul Quarter | high-fantasy | 2 | north5b |
+| Ghoul Sands | high-fantasy | 1 | north5a |
 | Ghoul Tower | high-fantasy | 2 | north5b |
 | Ghoul Valley | high-fantasy | 2 | north5a |
 | Ghoul's | high-fantasy | 4 | north5a |
 | Ghoul's Cafe | high-fantasy | 2 | north5b |
 | Giant | high-fantasy | 22 | north5a, settlement-vocab |
+| Giant Lea | high-fantasy | 1 | north5a |
 | Giant Ledge | high-fantasy | 1 | north5a |
 | Giant Lumberjack Lodge | high-fantasy | 1 | north5b |
 | Giant Octopus Inn | high-fantasy | 1 | north5b |
 | Giant Path | high-fantasy | 2 | north5a |
+| Giant Road | high-fantasy | 1 | north5a |
 | Giant Snake | high-fantasy | 1 | north5a |
 | Giant Tower | high-fantasy | 1 | north5b |
 | Giant's | high-fantasy | 22 | north5a |
@@ -1526,13 +1630,17 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Grendel-Kin | high-fantasy | 1 | north5a |
 | Grey Wolf | high-fantasy | 2 | north5a |
 | Griffin | high-fantasy | 1 | settlement-vocab |
+| Griffin Acre | high-fantasy | 1 | north5a |
+| Griffin Down | high-fantasy | 1 | north5a |
 | Griffin Flat | high-fantasy | 1 | north5a |
 | Griffin Gate | high-fantasy | 2 | north5b |
+| Griffin Heath | high-fantasy | 1 | north5a |
 | Griffin Lodge | high-fantasy | 1 | north5b |
 | Griffin Memorial | high-fantasy | 1 | north5b |
 | Griffin Noble | high-fantasy | 1 | settlement-vocab |
 | Griffin Plain | high-fantasy | 1 | north5a |
 | Griffin Road | high-fantasy | 2 | north5a |
+| Griffin Tor | high-fantasy | 1 | north5a |
 | Griffin Walk | high-fantasy | 1 | north5b |
 | grimoire | high-fantasy | 1 | named-things |
 | Griot's Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
@@ -1602,6 +1710,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Hidden Island Track | high-fantasy | 1 | north5a |
 | Hidden Valley | high-fantasy | 3 | north5a |
 | Hill Fairy Rest | high-fantasy | 1 | north5b |
+| Hill Giant Beach | high-fantasy | 1 | north5a |
+| Hill Giant Crag | high-fantasy | 1 | north5a |
+| Hill Giant Lea | high-fantasy | 1 | north5a |
+| Hill Giant Reef | high-fantasy | 1 | north5a |
 | Hill of the Sidhe Folk | high-fantasy | 1 | north5a |
 | Hippo Queen | high-fantasy | 2 | north5a |
 | Hippo Queen's Channel | high-fantasy | 1 | north5a |
@@ -1624,20 +1736,12 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Horse Goddess's Down | high-fantasy | 1 | north5a |
 | Horse Goddess's Farm | high-fantasy | 1 | north5a |
 | Horse Goddess's Road | high-fantasy | 1 | north5a |
-| Hounds' | high-fantasy | 1 | north5a |
 | House Goblin | high-fantasy | 1 | north5a |
-| Hyena Amba | high-fantasy | 1 | north5a |
-| Hyena Clearing | high-fantasy | 1 | north5a |
-| Hyena Dune | high-fantasy | 1 | north5a |
-| Hyena Field | high-fantasy | 1 | north5a |
-| Hyena Moor | high-fantasy | 1 | north5a |
-| Hyena Plain | high-fantasy | 1 | north5a |
-| Hyena Ridge | high-fantasy | 1 | north5a |
 | Hyena Spirit | high-fantasy | 1 | north5a |
-| Hyena's | high-fantasy | 1 | north5a |
 | Ice Phantom | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Immortal | high-fantasy | 1 | north5a |
 | Immortal Bank | high-fantasy | 1 | north5a |
+| Immortal Copse | high-fantasy | 1 | north5a |
 | Immortal Domain | high-fantasy | 1 | north5a |
 | Immortal Dune | high-fantasy | 1 | north5a |
 | Immortal Enclosure | high-fantasy | 1 | north5a |
@@ -1646,6 +1750,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Immortal Peak | high-fantasy | 1 | north5a |
 | Immortal Plain | high-fantasy | 1 | north5a |
 | Immortal Road | high-fantasy | 1 | north5a |
+| Immortal Sands | high-fantasy | 1 | north5a |
 | Immortal Shrine | high-fantasy | 1 | north5a |
 | Immortal Stone | high-fantasy | 1 | north5a |
 | Immortal Strait | high-fantasy | 1 | north5a |
@@ -1658,7 +1763,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Immortals' Shrine | high-fantasy | 1 | north5b |
 | Imperial Air Road | steampunk | 1 | route-names |
 | Iron Giant | high-fantasy | 1 | north5a |
+| Iron Ogre Field | high-fantasy | 1 | north5a |
+| Iron Ogre Knoll | high-fantasy | 1 | north5a |
 | Iron Ogre Plain | high-fantasy | 1 | north5a |
+| Iron Ogre Water | high-fantasy | 1 | north5a |
 | Iron Ogre Way | high-fantasy | 1 | north5b |
 | Isle of the Blessed | high-fantasy | 2 | north5a |
 | Isle of the Dead | high-fantasy | 1 | north5a |
@@ -1666,32 +1774,15 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Isle of the Drowned Bell | high-fantasy | 1 | north5a |
 | Isle of the Ever Young | high-fantasy | 1 | north5a |
 | Isle of the Selkies | high-fantasy | 1 | north5a |
-| Jackal Grove | high-fantasy | 1 | north5a |
-| Jackal Pen | high-fantasy | 1 | north5a |
-| Jackal Ridge | high-fantasy | 2 | north5a |
 | Jackal Spirit | high-fantasy | 1 | north5a |
-| Jackal Valley | high-fantasy | 1 | north5a |
-| Jackal's | high-fantasy | 1 | north5a |
 | Jackalope Gate | high-fantasy | 1 | north5b |
 | Jade Maiden | high-fantasy | 1 | north5a |
+| Jade Rabbit Creek | high-fantasy | 1 | north5a |
+| Jade Rabbit Domain | high-fantasy | 1 | north5a |
 | Jade Rabbit Lodge | high-fantasy | 1 | north5b |
+| Jade Rabbit Rock | high-fantasy | 1 | north5a |
+| Jade Rabbit Tor | high-fantasy | 1 | north5a |
 | Jade Rabbit Walk | high-fantasy | 1 | north5b |
-| Jaguar | high-fantasy | 2 | north5a |
-| Jaguar Warrior | high-fantasy | 1 | north5a |
-| Jaguar Warrior Bay | high-fantasy | 1 | north5a |
-| Jaguar Warrior Bog | high-fantasy | 1 | north5a |
-| Jaguar Warrior Channel | high-fantasy | 1 | north5a |
-| Jaguar Warrior Cove | high-fantasy | 1 | north5a |
-| Jaguar Warrior Falls | high-fantasy | 1 | north5a |
-| Jaguar Warrior Field | high-fantasy | 1 | north5a |
-| Jaguar Warrior Moor | high-fantasy | 1 | north5a |
-| Jaguar Warrior Path | high-fantasy | 1 | north5a |
-| Jaguar Warrior Range | high-fantasy | 1 | north5a |
-| Jaguar Warrior Road | high-fantasy | 1 | north5a |
-| Jaguar Warrior Spring | high-fantasy | 1 | north5a |
-| Jaguar Warrior Track | high-fantasy | 1 | north5a |
-| Jaguar Warrior Vale | high-fantasy | 1 | north5a |
-| Jaguar Warrior Valley | high-fantasy | 1 | north5a |
 | Kelpie | high-fantasy | 2 | north5a |
 | Kelpie Hall | high-fantasy | 1 | north5b |
 | Kelpie Inn | high-fantasy | 1 | north5b |
@@ -1783,8 +1874,6 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Lightning Hill | high-fantasy | 2 | north5a |
 | Lightning Ridge | high-fantasy | 1 | north5a |
 | Lightning Spire | steampunk | 1 | settlement-vocab |
-| Lion of the Hills | high-fantasy | 1 | north5a |
-| Lion's | high-fantasy | 1 | north5a |
 | Little People | high-fantasy | 2 | north5a |
 | Little People Farm | high-fantasy | 1 | north5a |
 | Little People Forest | high-fantasy | 1 | north5a |
@@ -1839,10 +1928,21 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Lyonnesse Land | high-fantasy | 1 | north5a |
 | Lyonnesse Sound | high-fantasy | 1 | north5a |
 | Maiden Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Many-Headed Giant Acre | high-fantasy | 1 | north5a |
+| Many-Headed Giant Copse | high-fantasy | 1 | north5a |
+| Many-Headed Giant Domain | high-fantasy | 1 | north5a |
+| Many-Headed Giant Flat | high-fantasy | 2 | north5a |
+| Many-Headed Giant Heath | high-fantasy | 1 | north5a |
 | Many-Headed Giant Path | high-fantasy | 1 | north5a |
+| Many-Headed Giant Peak | high-fantasy | 1 | north5a |
+| Many-Headed Giant Plain | high-fantasy | 1 | north5a |
+| Many-Headed Giant Sands | high-fantasy | 1 | north5a |
+| Many-Headed Giant Spinney | high-fantasy | 1 | north5a |
 | Many-Headed Giant Statue | high-fantasy | 1 | north5b |
+| Many-Headed Giant Tor | high-fantasy | 1 | north5a |
 | Many-Headed Giant Tower | high-fantasy | 1 | north5b |
 | Many-Headed Giant Walk | high-fantasy | 1 | north5b |
+| Many-Headed Giant Waste | high-fantasy | 1 | north5a |
 | Marid | high-fantasy | 2 | north5a |
 | Marid Bank | high-fantasy | 2 | north5a |
 | Marid Cape | high-fantasy | 2 | north5a |
@@ -1901,7 +2001,19 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Mother's Stone | high-fantasy | 1 | north5a |
 | Mother's Stream | high-fantasy | 1 | north5a |
 | Mound Spirit | high-fantasy | 1 | north5a |
+| Mountain Dwarf Bay | high-fantasy | 1 | north5a |
+| Mountain Dwarf Beach | high-fantasy | 1 | north5a |
+| Mountain Dwarf Crag | high-fantasy | 1 | north5a |
+| Mountain Dwarf Fen | high-fantasy | 1 | north5a |
+| Mountain Dwarf Knoll | high-fantasy | 1 | north5a |
+| Mountain Dwarf Moor | high-fantasy | 1 | north5a |
+| Mountain Dwarf Reef | high-fantasy | 1 | north5a |
+| Mountain Dwarf Territory | high-fantasy | 1 | north5a |
+| Mountain Dwarf Water | high-fantasy | 1 | north5a |
 | Mountain Dwarf Way | high-fantasy | 1 | north5b |
+| Mountain Ghost Fen | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Mountain Ghost Knoll | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Mountain Ghost Water | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Mountain Goblin | high-fantasy | 1 | north5a |
 | Mountain Goblin Clearing | high-fantasy | 1 | north5a |
 | Mountain Goblin Headland | high-fantasy | 1 | north5a |
@@ -2125,12 +2237,19 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Phantom's Inn | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Pharaoh's Phantom Realm | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Phoenix | high-fantasy | 1 | settlement-vocab |
+| Phoenix Copse | high-fantasy | 1 | north5a |
 | Phoenix Feather | high-fantasy | 1 | settlement-vocab |
+| Phoenix Fen | high-fantasy | 1 | north5a |
+| Phoenix Field | high-fantasy | 1 | north5a |
+| Phoenix Flat | high-fantasy | 1 | north5a |
 | Phoenix Gate | high-fantasy | 1 | north5b |
+| Phoenix Knoll | high-fantasy | 1 | north5a |
 | Phoenix Rest | high-fantasy | 1 | north5b |
 | Phoenix Statue | high-fantasy | 2 | north5b |
+| Phoenix Tor | high-fantasy | 1 | north5a |
 | Phoenix Tower | high-fantasy | 1 | north5b |
 | Phoenix Walk | high-fantasy | 1 | north5b |
+| Phoenix Water | high-fantasy | 1 | north5a |
 | Phoenix Way | high-fantasy | 1 | north5b |
 | Pilgrim Stars | space-opera | 1 | route-names |
 | Pillars Strait | high-fantasy | 10 | north5a |
@@ -2157,39 +2276,16 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Pneumatic Line | steampunk | 1 | route-names |
 | Pneumatic Row | steampunk | 1 | settlement-vocab |
 | Pooka | high-fantasy | 2 | north5a |
+| Pooka Basin | high-fantasy | 1 | north5a |
+| Pooka Bay | high-fantasy | 1 | north5a |
+| Pooka Ledge | high-fantasy | 1 | north5a |
+| Pooka Reef | high-fantasy | 1 | north5a |
 | Pooka's | high-fantasy | 1 | north5a |
 | Pooka's Glade | high-fantasy | 1 | north5a |
 | Pooka's Moor | high-fantasy | 1 | north5a |
 | Pooka's Road | high-fantasy | 1 | north5a |
 | Pooka's Stream | high-fantasy | 1 | north5a |
-| Puma | high-fantasy | 1 | north5a |
-| Puma Farm | high-fantasy | 1 | north5a |
-| Puma Forest | high-fantasy | 1 | north5a |
-| Puma Hill | high-fantasy | 1 | north5a |
-| Puma Inlet | high-fantasy | 1 | north5a |
-| Puma Island | high-fantasy | 1 | north5a |
-| Puma Isle | high-fantasy | 1 | north5a |
-| Puma Path | high-fantasy | 1 | north5a |
-| Puma Province | high-fantasy | 1 | north5a |
-| Puma Road | high-fantasy | 1 | north5a |
-| Puma Spur | high-fantasy | 1 | north5a |
-| Puma Stone | high-fantasy | 1 | north5a |
-| Puma Track | high-fantasy | 1 | north5a |
-| Quetzal Bay | high-fantasy | 1 | north5a |
-| Quetzal Bog | high-fantasy | 1 | north5a |
-| Quetzal Channel | high-fantasy | 1 | north5a |
-| Quetzal Cove | high-fantasy | 1 | north5a |
-| Quetzal Falls | high-fantasy | 1 | north5a |
-| Quetzal Field | high-fantasy | 1 | north5a |
 | Quetzal King | high-fantasy | 1 | north5a |
-| Quetzal Moor | high-fantasy | 1 | north5a |
-| Quetzal Path | high-fantasy | 1 | north5a |
-| Quetzal Range | high-fantasy | 1 | north5a |
-| Quetzal Road | high-fantasy | 1 | north5a |
-| Quetzal Spring | high-fantasy | 1 | north5a |
-| Quetzal Track | high-fantasy | 1 | north5a |
-| Quetzal Vale | high-fantasy | 1 | north5a |
-| Quetzal Valley | high-fantasy | 1 | north5a |
 | Rain Queen | high-fantasy | 1 | north5a |
 | Rainmaker's Hut | high-fantasy | 1 | north5b |
 | Rakshasa | high-fantasy | 1 | north5a |
@@ -2210,8 +2306,6 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Rakshasa Track | high-fantasy | 1 | north5a |
 | Rakshasa Vale | high-fantasy | 1 | north5a |
 | Rakshasa Valley | high-fantasy | 1 | north5a |
-| Raven | high-fantasy | 1 | north5a |
-| Raven's Road | high-fantasy | 2 | north5a |
 | Reed Boat Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Revenant | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Revenant's | high-fantasy, contemporary-fantasy | 1 | north5a |
@@ -2252,15 +2346,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Sand Troll's Dune | high-fantasy | 2 | north5a |
 | Satyr Plain | high-fantasy | 1 | north5a |
 | Satyr's Tavern | high-fantasy | 2 | north5b |
-| Scarab | high-fantasy | 1 | north5a |
-| Scarab Clearing | high-fantasy | 1 | north5a |
-| Scarab Dune | high-fantasy | 1 | north5a |
-| Scarab Field | high-fantasy | 1 | north5a |
-| Scarab Isle | high-fantasy | 1 | north5a |
 | Scarab King | high-fantasy | 1 | north5a |
-| Scarab Range | high-fantasy | 1 | north5a |
-| Scarab Stone | high-fantasy | 1 | north5a |
-| Scarab Valley | high-fantasy | 1 | north5a |
 | Sea Demon | high-fantasy | 1 | north5a |
 | Sea Djinn | high-fantasy | 2 | north5a |
 | Sea Dragon | high-fantasy | 4 | north5a |
@@ -2273,10 +2359,6 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Sea Hag | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Sea Hag's Reef | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Sea Hag's Strait | high-fantasy, contemporary-fantasy | 1 | north5a |
-| Sea Horse Channel | high-fantasy | 1 | north5a |
-| Sea Horse Inlet | high-fantasy | 1 | north5a |
-| Sea Horse Reef | high-fantasy | 1 | north5a |
-| Sea Horse Sound | high-fantasy | 1 | north5a |
 | Sea Immortal | high-fantasy | 1 | north5a |
 | Sea Maiden Island | high-fantasy | 1 | north5a |
 | Sea Monster | high-fantasy | 2 | north5a |
@@ -2320,32 +2402,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Selkie's Bay | high-fantasy | 1 | north5a |
 | Selkie's Links | high-fantasy | 1 | north5a |
 | Selkie's Mull | high-fantasy | 1 | north5a |
-| Serpent | high-fantasy | 1 | north5a |
-| Serpent Bay | high-fantasy | 1 | north5a |
-| Serpent Bog | high-fantasy | 1 | north5a |
-| Serpent Cataract | high-fantasy | 1 | north5a |
-| Serpent Channel | high-fantasy | 1 | north5a |
-| Serpent Cove | high-fantasy | 1 | north5a |
-| Serpent Falls | high-fantasy | 3 | north5a |
-| Serpent Field | high-fantasy | 2 | north5a |
-| Serpent Grove | high-fantasy | 1 | north5a |
 | Serpent King | high-fantasy | 2 | north5a |
-| Serpent Lake | high-fantasy | 1 | north5a |
-| Serpent Marsh | high-fantasy | 2 | north5a |
-| Serpent Moor | high-fantasy | 1 | north5a |
-| Serpent Pasture | high-fantasy | 1 | north5a |
-| Serpent Path | high-fantasy | 1 | north5a |
+| Serpent King Spinney | high-fantasy | 1 | north5a |
+| Serpent King Waste | high-fantasy | 1 | north5a |
 | Serpent Queen | high-fantasy | 2 | north5a |
-| Serpent Range | high-fantasy | 1 | north5a |
-| Serpent Road | high-fantasy | 1 | north5a |
-| Serpent Rock | high-fantasy | 1 | north5a |
-| Serpent Spring | high-fantasy | 1 | north5a |
-| Serpent Stone | high-fantasy | 2 | north5a |
-| Serpent Stream | high-fantasy | 2 | north5a |
-| Serpent Track | high-fantasy | 1 | north5a |
-| Serpent Vale | high-fantasy | 3 | north5a |
-| Serpent Valley | high-fantasy | 1 | north5a |
-| Serpent's | high-fantasy | 5 | north5a |
 | Shades | high-fantasy | 3 | north5a |
 | Shades' | high-fantasy | 2 | north5a |
 | Shades' Alley | high-fantasy | 1 | north5b |
@@ -2403,9 +2463,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Sleeping Giant | high-fantasy | 2 | north5a |
 | Sleeping Giant's Hill | high-fantasy | 1 | north5a |
 | Sleeping Hero | high-fantasy | 1 | north5a |
-| Sleeping Jaguar | high-fantasy | 1 | north5a |
 | Sleeping Pharaoh | high-fantasy | 1 | north5a |
-| Sleeping Puma | high-fantasy | 1 | north5a |
 | Sleeping Sage | high-fantasy | 1 | north5a |
 | Sleeping Samurai | high-fantasy | 1 | north5a |
 | Sleeping Scholar | high-fantasy | 1 | north5a |
@@ -2418,26 +2476,26 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Snow Woman | high-fantasy | 1 | north5a |
 | Spell Shard | high-fantasy | 1 | settlement-vocab |
 | Sphinx | high-fantasy | 1 | north5a |
+| Sphinx Acre | high-fantasy | 1 | north5a |
+| Sphinx Down | high-fantasy | 1 | north5a |
 | Sphinx Farm | high-fantasy | 1 | north5a |
 | Sphinx Gate | high-fantasy | 1 | north5b |
 | Sphinx Halt | high-fantasy | 1 | north5b |
 | Sphinx Hill | high-fantasy | 2 | north5a |
 | Sphinx Memorial | high-fantasy | 1 | north5b |
+| Sphinx Mere | high-fantasy | 1 | north5a |
 | Sphinx Mountain | high-fantasy | 1 | north5a |
 | Sphinx Pasture | high-fantasy | 1 | north5a |
 | Sphinx Rock | high-fantasy | 1 | north5a |
+| Sphinx Spinney | high-fantasy | 1 | north5a |
 | Sphinx Stone | high-fantasy | 2 | north5a, north5b |
+| Sphinx Tarn | high-fantasy | 1 | north5a |
 | Sphinx's | high-fantasy | 1 | north5a |
-| Spider Clearing | high-fantasy | 1 | north5a |
-| Spider Dune | high-fantasy | 1 | north5a |
-| Spider Field | high-fantasy | 1 | north5a |
-| Spider Pasture | high-fantasy | 1 | north5a |
-| Spider Ridge | high-fantasy | 1 | north5a |
 | Spider Trickster | high-fantasy | 1 | north5a |
 | Spider Trickster Fort | high-fantasy | 1 | north5b |
 | Spider Trickster Tablet | high-fantasy | 1 | north5b |
+| Spider Trickster Tor | high-fantasy | 1 | north5a |
 | Spider Trickster Way | high-fantasy | 1 | north5a |
-| Spider's Hill | high-fantasy | 2 | north5a |
 | Spirit | high-fantasy | 1 | north5a |
 | Spirit Arm | high-fantasy | 1 | north5a |
 | Spirit Bank | high-fantasy | 3 | north5a |
@@ -2484,7 +2542,12 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Statue of {deity} | high-fantasy | 1 | monument-names |
 | Steam Sovereign | steampunk | 1 | settlement-vocab |
 | steampunk | steampunk | 1 | deity-names |
+| Stone Giant Bay | high-fantasy | 1 | north5a |
+| Stone Giant Beach | high-fantasy | 1 | north5a |
+| Stone Giant Crag | high-fantasy | 1 | north5a |
 | Stone Giant Lodge | high-fantasy | 1 | north5b |
+| Stone Giant Moor | high-fantasy | 1 | north5a |
+| Stone Giant Reef | high-fantasy | 1 | north5a |
 | Stone Giant Rest | high-fantasy | 1 | north5b |
 | Stone Giant Walk | high-fantasy | 1 | north5b |
 | Stone Giant Way | high-fantasy | 1 | north5b |
@@ -2566,7 +2629,6 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Thunder Range | high-fantasy | 1 | north5a |
 | Thunder Ridge | high-fantasy | 1 | north5a |
 | Thunder Valley | high-fantasy | 1 | north5a |
-| Tiger's | high-fantasy | 2 | north5a |
 | Titan | high-fantasy | 2 | north5a |
 | Titan's | high-fantasy | 2 | north5a |
 | Titan's Back | high-fantasy | 4 | north5a |
@@ -2693,9 +2755,19 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Warriors' | high-fantasy | 1 | north5a |
 | Washerwoman Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Water Bull's Muir | high-fantasy | 1 | north5a |
+| Water Dog Fen | high-fantasy | 1 | north5a |
+| Water Dog Field | high-fantasy | 1 | north5a |
+| Water Dog Knoll | high-fantasy | 1 | north5a |
 | Water Dog Rest | high-fantasy | 1 | north5b |
 | Water Dog Statue | high-fantasy | 1 | north5b |
+| Water Dog Water | high-fantasy | 1 | north5a |
 | Water Dog Way | high-fantasy | 1 | north5b |
+| Water Dog Well | high-fantasy | 1 | north5a |
+| Water Fairy Crag | high-fantasy | 1 | north5a |
+| Water Fairy Field | high-fantasy | 1 | north5a |
+| Water Fairy Moor | high-fantasy | 1 | north5a |
+| Water Fairy Territory | high-fantasy | 1 | north5a |
+| Water Fairy Water | high-fantasy | 1 | north5a |
 | Water Goblin Gate | high-fantasy | 1 | north5b |
 | Water Goddess | high-fantasy | 1 | north5a |
 | Water Goddess's Fall | high-fantasy | 1 | north5a |
@@ -2705,6 +2777,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Water Horse Inlet | high-fantasy | 1 | north5a |
 | Water Horse Rest | high-fantasy | 1 | north5b |
 | Water Horse Rock | high-fantasy | 1 | north5a |
+| Water Horse Way | high-fantasy | 1 | north5a |
 | Water Jaguar | high-fantasy | 1 | north5a |
 | Water Lily Maiden | high-fantasy | 1 | north5a |
 | Water Maiden | high-fantasy | 2 | north5a |
@@ -2717,12 +2790,16 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Water Maiden's Spring | high-fantasy | 1 | north5a |
 | Water Maiden's Stream | high-fantasy | 1 | north5a |
 | Water Monster Acre | high-fantasy | 1 | north5a |
+| Water Monster Plain | high-fantasy | 1 | north5a |
 | Water Mother | high-fantasy | 2 | north5a |
+| Water Mother Down | high-fantasy | 1 | north5a |
+| Water Mother Heath | high-fantasy | 1 | north5a |
 | Water Mother Lake | high-fantasy | 1 | north5a |
 | Water Mother Range | high-fantasy | 1 | north5a |
 | Water Mother Ridge | high-fantasy | 1 | north5a |
 | Water Mother Spring | high-fantasy | 1 | north5a |
 | Water Mother Statue | high-fantasy | 1 | north5b |
+| Water Mother Tarn | high-fantasy | 1 | north5a |
 | Water Mother's | high-fantasy | 1 | north5a |
 | Water Mother's Marsh | high-fantasy | 1 | north5a |
 | Water Mother's Shrine | high-fantasy | 1 | north5b |
@@ -2736,7 +2813,9 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Water Nymph's Vale | high-fantasy | 1 | north5a |
 | Water Palace | high-fantasy | 1 | north5b |
 | Water Puma | high-fantasy | 1 | north5a |
+| Water Python Copse | high-fantasy | 1 | north5a |
 | Water Python Path | high-fantasy | 1 | north5a |
+| Water Python Sands | high-fantasy | 1 | north5a |
 | Water Python Statue | high-fantasy | 1 | north5b |
 | Water Python Tower | high-fantasy | 1 | north5b |
 | Water Spirit | high-fantasy | 5 | north5a |
@@ -2760,6 +2839,8 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Wave Maiden | high-fantasy | 1 | north5a |
 | Wave Pillar | high-fantasy | 1 | north5b |
 | Weeping Woman | high-fantasy, contemporary-fantasy | 2 | north5a |
+| Weeping Woman Copse | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Weeping Woman Flat | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Weeping Woman Statue | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Weeping Woman Tower | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Weeping Woman's | high-fantasy, contemporary-fantasy | 2 | north5a |
@@ -2781,7 +2862,6 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Werewolf Walk | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Whale Rider | high-fantasy | 1 | north5a |
 | Whispering Stone | high-fantasy | 5 | north5b |
-| White Cattle Meadow | high-fantasy | 1 | north5a |
 | White Lady | high-fantasy, contemporary-fantasy | 2 | north5a |
 | White Lady's Grove | high-fantasy, contemporary-fantasy | 2 | north5a |
 | White Lady's Stream | high-fantasy, contemporary-fantasy | 2 | north5a |
@@ -2815,15 +2895,29 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Wind | high-fantasy | 1 | north5a |
 | Wind Horse | high-fantasy | 1 | north5a |
 | Wind Horse Camp | high-fantasy | 1 | north5b |
+| Wind Horse Copse | high-fantasy | 1 | north5a |
 | Wind Horse Desert | high-fantasy | 1 | north5a |
+| Wind Horse Lake | high-fantasy | 1 | north5a |
 | Wind Horse Palace | high-fantasy | 1 | north5b |
 | Wind Horse Path | high-fantasy | 1 | north5a |
+| Wind Horse Peak | high-fantasy | 1 | north5a |
 | Wind Horse Pole | high-fantasy | 1 | north5b |
 | Wind Horse Tower | high-fantasy | 1 | north5b |
+| Wind Horse Waste | high-fantasy | 1 | north5a |
 | Winged | high-fantasy | 6 | north5a |
 | Winged Horse | high-fantasy | 2 | north5a |
+| Winged Horse Flat | high-fantasy | 1 | north5a |
+| Winged Horse Grove | high-fantasy | 1 | north5a |
+| Winged Horse Heath | high-fantasy | 1 | north5a |
+| Winged Horse Hill | high-fantasy | 1 | north5a |
+| Winged Horse Lake | high-fantasy | 1 | north5a |
+| Winged Horse Lea | high-fantasy | 1 | north5a |
+| Winged Horse Marsh | high-fantasy | 1 | north5a |
+| Winged Horse Meadow | high-fantasy | 1 | north5a |
 | Winged Horse Path | high-fantasy | 1 | north5a |
+| Winged Horse Tor | high-fantasy | 1 | north5a |
 | Winged Horse Walk | high-fantasy | 1 | north5b |
+| Winged Horse Waste | high-fantasy | 1 | north5a |
 | Witch | high-fantasy, contemporary-fantasy | 3 | north5a, settlement-vocab |
 | Witch Month / Dragon Month / Fair Folk Month | high-fantasy, contemporary-fantasy | 1 | time-sky |
 | Witch Path | high-fantasy, contemporary-fantasy | 1 | north5a |
@@ -2844,26 +2938,8 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Witch's Tower | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Wizard | high-fantasy | 2 | settlement-vocab |
 | Wizard's Penny | high-fantasy | 1 | settlement-vocab |
-| Wolf Clearing | high-fantasy | 2 | north5a |
-| Wolf Desert | high-fantasy | 2 | north5a |
-| Wolf Field | high-fantasy | 3 | north5a |
-| Wolf Forest | high-fantasy | 2 | north5a |
-| Wolf Grove | high-fantasy | 1 | north5a |
-| Wolf Lands | high-fantasy | 2 | north5a |
-| Wolf Moor | high-fantasy | 3 | north5a |
 | Wolf Mother | high-fantasy | 1 | north5a |
 | Wolf Mother's | high-fantasy | 1 | north5a |
-| Wolf Mountain | high-fantasy | 2 | north5a |
-| Wolf Peak | high-fantasy | 1 | north5a |
-| Wolf Pen | high-fantasy | 3 | north5a |
-| Wolf Plain | high-fantasy | 2 | north5a |
-| Wolf Range | high-fantasy | 3 | north5a |
-| Wolf Realm | high-fantasy | 1 | north5a |
-| Wolf Ridge | high-fantasy | 3 | north5a |
-| Wolf Steppe | high-fantasy | 1 | north5a |
-| Wolf Stone | high-fantasy | 3 | north5a |
-| Wolf Stream | high-fantasy | 3 | north5a |
-| Wolf's | high-fantasy | 6 | north5a |
 | Wood Spirit | high-fantasy | 1 | north5a |
 | Wood Spirit's | high-fantasy | 1 | north5a |
 | Wood Sprite Path | high-fantasy | 1 | north5a |

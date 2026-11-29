@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import NORTH5A from "../src/data/north5a.json";
 import NORTH5B from "../src/data/north5b.json";
 import { containsRealGroup, FICTION_NAMES, isRealGroup, isRealPlace } from "../src/realPlaces";
-import { ANIMALS, ORDINARY, REAL } from "../scripts/style7a/retag.mjs";
+import { animalEras, ANIMALS, ORDINARY, REAL } from "../scripts/style7a/retag.mjs";
 import { FOLKLORE_5A, FOLKLORE_5B } from "../scripts/style7a/folklore.mjs";
 
 type Entry = { w: string; c?: string[]; h?: boolean };
@@ -32,6 +32,10 @@ test("a marked folklore word is fantastic everywhere, so none reaches a mix's re
 
 test("ordinary words and real animals are not fantastic, and a removed real name is gone", () => {
   for (const [pool, entries] of pools(NORTH5B)) for (const e of entries) assert.ok(!(e.h && (ANIMALS.has(e.w) || ORDINARY.has(e.w))), `${pool}: ${e.w}`);
+  // §: real animals are ordinary in every module, landscape, routes and sacred places included.
+  for (const [pool, entries] of [...pools(NORTH5A), ...pools(NORTH5B)]) for (const e of entries) assert.ok(!(e.h && animalEras(e.w)), `${pool}: ${e.w}`);
+  for (const w of ["Wolf Peak", "Fox Hill", "Raven's Road", "Jaguar Warrior Bay"]) assert.ok(animalEras(w), w);
+  for (const w of ["Fox Spirit Peak", "Serpent King", "Wolf Mother", "Sea Serpent Bay", "Wind Horse", "Blue Wolf", "Grey Wolf", "Nine-Tailed Fox"]) assert.ok(!animalEras(w), w);
   for (const [pool, entries] of [...pools(NORTH5A), ...pools(NORTH5B)]) for (const e of entries) assert.ok(!REAL.has(e.w), `${pool}: ${e.w}`);
 });
 

@@ -90,7 +90,8 @@ test("a module's cells: culture targets by tier, excluded and unoffered cultures
 // the `{wildWeather} Monastery` and `Temple` settlement shapes tagged for Chinese and Indian, and the words
 // of the shared pools "wild lands" reads that are tagged for the culture (Chinese 3, Indian 3, Norse 0).
 // 6c: each of the four cultures has its own thirty mountain words and ten shapes besides its older fixed names and shapes.
-test("mountains: Chinese 3 fixed names and 3 pool words, 2 settlement shapes, and (6c) its own thirty words and ten shapes", () => assert.equal(cell("mountainNames", "chinese"), "36/12"));
+// Brief 7a-1: one new folklore mountain word, so that Chinese mountains keep three fantastic words (37 words).
+test("mountains: Chinese 3 fixed names and 3 pool words, 2 settlement shapes, and (6c) its own thirty words and ten shapes", () => assert.equal(cell("mountainNames", "chinese"), "37/12"));
 test("mountains: Indian 2 fixed names and 3 pool words, 2 settlement shapes, and (6c) its own thirty words and ten shapes", () => assert.equal(cell("mountainNames", "indian"), "35/12"));
 test("mountains: Norse reaches the batch target (30 signature words, 10 shapes)", () => {
   const [w, s] = cell("mountainNames", "norse").split("/").map(Number);

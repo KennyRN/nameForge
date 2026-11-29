@@ -77,7 +77,7 @@
    "v": 0
   },
   "culture|routeNames|norse|words": {
-   "v": 37,
+   "v": 38,
    "t": 30
   },
   "culture|routeNames|norse|shapes": {
@@ -88,7 +88,7 @@
    "v": 0
   },
   "culture|routeNames|scandinavian|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|routeNames|scandinavian|shapes": {
@@ -440,15 +440,15 @@
    "v": 0
   },
   "era|routeNames|AN": {
-   "v": 456,
+   "v": 462,
    "t": 12
   },
   "era|routeNames|MD": {
-   "v": 494,
+   "v": 500,
    "t": 12
   },
   "era|routeNames|EM": {
-   "v": 497,
+   "v": 503,
    "t": 12
   },
   "era|routeNames|ST": {
@@ -468,7 +468,7 @@
    "t": 12
   },
   "style|routeNames|high-fantasy|words": {
-   "v": 200,
+   "v": 182,
    "t": 16
   },
   "style|routeNames|high-fantasy|shapes": {
@@ -476,7 +476,7 @@
    "t": 4
   },
   "style|routeNames|contemporary-fantasy|words": {
-   "v": 200,
+   "v": 182,
    "t": 16
   },
   "style|routeNames|contemporary-fantasy|shapes": {
@@ -484,7 +484,7 @@
    "t": 4
   },
   "style|routeNames|space-opera|words": {
-   "v": 200,
+   "v": 182,
    "t": 16
   },
   "style|routeNames|space-opera|shapes": {
@@ -6297,7 +6297,7 @@
    "v": 1
   },
   "culture|mountainNames|turkic|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|mountainNames|turkic|shapes": {
@@ -6308,7 +6308,7 @@
    "v": 0
   },
   "culture|mountainNames|mongol|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|mountainNames|mongol|shapes": {
@@ -6319,7 +6319,7 @@
    "v": 0
   },
   "culture|mountainNames|steppe|words": {
-   "v": 13,
+   "v": 15,
    "t": 12
   },
   "culture|mountainNames|steppe|shapes": {
@@ -6363,7 +6363,7 @@
    "v": 1
   },
   "culture|mountainNames|egyptian|words": {
-   "v": 33,
+   "v": 35,
    "t": 30
   },
   "culture|mountainNames|egyptian|shapes": {
@@ -6374,7 +6374,7 @@
    "v": 1
   },
   "culture|mountainNames|ethiopian|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|mountainNames|ethiopian|shapes": {
@@ -6396,7 +6396,7 @@
    "v": 1
   },
   "culture|mountainNames|west-african|words": {
-   "v": 31,
+   "v": 32,
    "t": 30
   },
   "culture|mountainNames|west-african|shapes": {
@@ -6418,7 +6418,7 @@
    "v": 1
   },
   "culture|mountainNames|chinese|words": {
-   "v": 36,
+   "v": 37,
    "t": 12
   },
   "culture|mountainNames|chinese|shapes": {
@@ -6451,7 +6451,7 @@
    "v": 1
   },
   "culture|mountainNames|aztec|words": {
-   "v": 35,
+   "v": 37,
    "t": 30
   },
   "culture|mountainNames|aztec|shapes": {
@@ -6462,7 +6462,7 @@
    "v": 1
   },
   "culture|mountainNames|maya|words": {
-   "v": 33,
+   "v": 34,
    "t": 30
   },
   "culture|mountainNames|maya|shapes": {
@@ -6534,7 +6534,7 @@
    "t": 12
   },
   "style|mountainNames|high-fantasy|words": {
-   "v": 134,
+   "v": 133,
    "t": 16
   },
   "style|mountainNames|high-fantasy|shapes": {
@@ -6542,7 +6542,7 @@
    "t": 4
   },
   "style|mountainNames|contemporary-fantasy|words": {
-   "v": 134,
+   "v": 133,
    "t": 16
   },
   "style|mountainNames|contemporary-fantasy|shapes": {
@@ -6550,7 +6550,7 @@
    "t": 4
   },
   "style|mountainNames|space-opera|words": {
-   "v": 134,
+   "v": 133,
    "t": 16
   },
   "style|mountainNames|space-opera|shapes": {
@@ -6938,7 +6938,7 @@
    "v": 1
   },
   "culture|forestNames|turkic|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|forestNames|turkic|shapes": {
@@ -6949,7 +6949,7 @@
    "v": 0
   },
   "culture|forestNames|mongol|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|forestNames|mongol|shapes": {
@@ -6960,7 +6960,7 @@
    "v": 0
   },
   "culture|forestNames|steppe|words": {
-   "v": 12,
+   "v": 14,
    "t": 12
   },
   "culture|forestNames|steppe|shapes": {
@@ -7004,7 +7004,7 @@
    "v": 1
   },
   "culture|forestNames|egyptian|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|forestNames|egyptian|shapes": {
@@ -7015,7 +7015,7 @@
    "v": 1
   },
   "culture|forestNames|ethiopian|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|forestNames|ethiopian|shapes": {
@@ -7026,7 +7026,7 @@
    "v": 1
   },
   "culture|forestNames|bantu|words": {
-   "v": 32,
+   "v": 33,
    "t": 30
   },
   "culture|forestNames|bantu|shapes": {
@@ -7037,7 +7037,7 @@
    "v": 1
   },
   "culture|forestNames|west-african|words": {
-   "v": 32,
+   "v": 33,
    "t": 30
   },
   "culture|forestNames|west-african|shapes": {
@@ -7059,7 +7059,7 @@
    "v": 1
   },
   "culture|forestNames|chinese|words": {
-   "v": 34,
+   "v": 35,
    "t": 12
   },
   "culture|forestNames|chinese|shapes": {
@@ -7092,7 +7092,7 @@
    "v": 1
   },
   "culture|forestNames|aztec|words": {
-   "v": 32,
+   "v": 33,
    "t": 30
   },
   "culture|forestNames|aztec|shapes": {
@@ -7175,7 +7175,7 @@
    "t": 12
   },
   "style|forestNames|high-fantasy|words": {
-   "v": 136,
+   "v": 135,
    "t": 16
   },
   "style|forestNames|high-fantasy|shapes": {
@@ -7183,7 +7183,7 @@
    "t": 4
   },
   "style|forestNames|contemporary-fantasy|words": {
-   "v": 136,
+   "v": 135,
    "t": 16
   },
   "style|forestNames|contemporary-fantasy|shapes": {
@@ -7191,7 +7191,7 @@
    "t": 4
   },
   "style|forestNames|space-opera|words": {
-   "v": 136,
+   "v": 135,
    "t": 16
   },
   "style|forestNames|space-opera|shapes": {
@@ -7549,7 +7549,7 @@
    "v": 1
   },
   "culture|desertNames|turkic|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|desertNames|turkic|shapes": {
@@ -7571,7 +7571,7 @@
    "v": 0
   },
   "culture|desertNames|steppe|words": {
-   "v": 13,
+   "v": 14,
    "t": 12
   },
   "culture|desertNames|steppe|shapes": {
@@ -7615,7 +7615,7 @@
    "v": 1
   },
   "culture|desertNames|egyptian|words": {
-   "v": 31,
+   "v": 32,
    "t": 30
   },
   "culture|desertNames|egyptian|shapes": {
@@ -7626,7 +7626,7 @@
    "v": 1
   },
   "culture|desertNames|ethiopian|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|desertNames|ethiopian|shapes": {
@@ -7637,7 +7637,7 @@
    "v": 1
   },
   "culture|desertNames|bantu|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|desertNames|bantu|shapes": {
@@ -7648,7 +7648,7 @@
    "v": 1
   },
   "culture|desertNames|west-african|words": {
-   "v": 31,
+   "v": 32,
    "t": 30
   },
   "culture|desertNames|west-african|shapes": {
@@ -7670,7 +7670,7 @@
    "v": 1
   },
   "culture|desertNames|chinese|words": {
-   "v": 36,
+   "v": 37,
    "t": 12
   },
   "culture|desertNames|chinese|shapes": {
@@ -8092,7 +8092,7 @@
    "v": 1
   },
   "culture|moorNames|turkic|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|moorNames|turkic|shapes": {
@@ -8103,7 +8103,7 @@
    "v": 0
   },
   "culture|moorNames|mongol|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|moorNames|mongol|shapes": {
@@ -8114,7 +8114,7 @@
    "v": 0
   },
   "culture|moorNames|steppe|words": {
-   "v": 12,
+   "v": 14,
    "t": 12
   },
   "culture|moorNames|steppe|shapes": {
@@ -8158,7 +8158,7 @@
    "v": 1
   },
   "culture|moorNames|egyptian|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|moorNames|egyptian|shapes": {
@@ -8169,7 +8169,7 @@
    "v": 1
   },
   "culture|moorNames|ethiopian|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|moorNames|ethiopian|shapes": {
@@ -8180,7 +8180,7 @@
    "v": 1
   },
   "culture|moorNames|bantu|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|moorNames|bantu|shapes": {
@@ -8191,7 +8191,7 @@
    "v": 1
   },
   "culture|moorNames|west-african|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|moorNames|west-african|shapes": {
@@ -8246,7 +8246,7 @@
    "v": 1
   },
   "culture|moorNames|aztec|words": {
-   "v": 32,
+   "v": 33,
    "t": 30
   },
   "culture|moorNames|aztec|shapes": {
@@ -8257,7 +8257,7 @@
    "v": 1
   },
   "culture|moorNames|maya|words": {
-   "v": 32,
+   "v": 33,
    "t": 30
   },
   "culture|moorNames|maya|shapes": {
@@ -8327,7 +8327,7 @@
    "t": 12
   },
   "style|moorNames|high-fantasy|words": {
-   "v": 133,
+   "v": 131,
    "t": 16
   },
   "style|moorNames|high-fantasy|shapes": {
@@ -8335,7 +8335,7 @@
    "t": 4
   },
   "style|moorNames|contemporary-fantasy|words": {
-   "v": 133,
+   "v": 131,
    "t": 16
   },
   "style|moorNames|contemporary-fantasy|shapes": {
@@ -8343,7 +8343,7 @@
    "t": 4
   },
   "style|moorNames|space-opera|words": {
-   "v": 133,
+   "v": 131,
    "t": 16
   },
   "style|moorNames|space-opera|shapes": {
@@ -8719,7 +8719,7 @@
    "v": 1
   },
   "culture|wetlandNames|turkic|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|wetlandNames|turkic|shapes": {
@@ -8741,7 +8741,7 @@
    "v": 0
   },
   "culture|wetlandNames|steppe|words": {
-   "v": 12,
+   "v": 13,
    "t": 12
   },
   "culture|wetlandNames|steppe|shapes": {
@@ -8785,7 +8785,7 @@
    "v": 1
   },
   "culture|wetlandNames|egyptian|words": {
-   "v": 31,
+   "v": 32,
    "t": 30
   },
   "culture|wetlandNames|egyptian|shapes": {
@@ -8840,7 +8840,7 @@
    "v": 1
   },
   "culture|wetlandNames|chinese|words": {
-   "v": 33,
+   "v": 34,
    "t": 12
   },
   "culture|wetlandNames|chinese|shapes": {
@@ -8873,7 +8873,7 @@
    "v": 1
   },
   "culture|wetlandNames|aztec|words": {
-   "v": 34,
+   "v": 36,
    "t": 30
   },
   "culture|wetlandNames|aztec|shapes": {
@@ -8884,7 +8884,7 @@
    "v": 1
   },
   "culture|wetlandNames|maya|words": {
-   "v": 32,
+   "v": 33,
    "t": 30
   },
   "culture|wetlandNames|maya|shapes": {
@@ -8956,7 +8956,7 @@
    "t": 12
   },
   "style|wetlandNames|high-fantasy|words": {
-   "v": 136,
+   "v": 134,
    "t": 16
   },
   "style|wetlandNames|high-fantasy|shapes": {
@@ -8964,7 +8964,7 @@
    "t": 4
   },
   "style|wetlandNames|contemporary-fantasy|words": {
-   "v": 136,
+   "v": 134,
    "t": 16
   },
   "style|wetlandNames|contemporary-fantasy|shapes": {
@@ -8972,7 +8972,7 @@
    "t": 4
   },
   "style|wetlandNames|space-opera|words": {
-   "v": 136,
+   "v": 134,
    "t": 16
   },
   "style|wetlandNames|space-opera|shapes": {
@@ -9143,7 +9143,7 @@
    "v": 1
   },
   "culture|grasslandNames|welsh|words": {
-   "v": 34,
+   "v": 35,
    "t": 30
   },
   "culture|grasslandNames|welsh|shapes": {
@@ -9352,7 +9352,7 @@
    "v": 1
   },
   "culture|grasslandNames|turkic|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|grasslandNames|turkic|shapes": {
@@ -9363,7 +9363,7 @@
    "v": 0
   },
   "culture|grasslandNames|mongol|words": {
-   "v": 31,
+   "v": 32,
    "t": 30
   },
   "culture|grasslandNames|mongol|shapes": {
@@ -9374,7 +9374,7 @@
    "v": 0
   },
   "culture|grasslandNames|steppe|words": {
-   "v": 13,
+   "v": 15,
    "t": 12
   },
   "culture|grasslandNames|steppe|shapes": {
@@ -9418,7 +9418,7 @@
    "v": 1
   },
   "culture|grasslandNames|egyptian|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|grasslandNames|egyptian|shapes": {
@@ -9429,7 +9429,7 @@
    "v": 1
   },
   "culture|grasslandNames|ethiopian|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|grasslandNames|ethiopian|shapes": {
@@ -9440,7 +9440,7 @@
    "v": 1
   },
   "culture|grasslandNames|bantu|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|grasslandNames|bantu|shapes": {
@@ -9451,7 +9451,7 @@
    "v": 1
   },
   "culture|grasslandNames|west-african|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|grasslandNames|west-african|shapes": {
@@ -9473,7 +9473,7 @@
    "v": 1
   },
   "culture|grasslandNames|chinese|words": {
-   "v": 33,
+   "v": 34,
    "t": 12
   },
   "culture|grasslandNames|chinese|shapes": {
@@ -9506,7 +9506,7 @@
    "v": 1
   },
   "culture|grasslandNames|aztec|words": {
-   "v": 32,
+   "v": 34,
    "t": 30
   },
   "culture|grasslandNames|aztec|shapes": {
@@ -9517,7 +9517,7 @@
    "v": 1
   },
   "culture|grasslandNames|maya|words": {
-   "v": 32,
+   "v": 33,
    "t": 30
   },
   "culture|grasslandNames|maya|shapes": {
@@ -9589,7 +9589,7 @@
    "t": 12
   },
   "style|grasslandNames|high-fantasy|words": {
-   "v": 136,
+   "v": 135,
    "t": 16
   },
   "style|grasslandNames|high-fantasy|shapes": {
@@ -9597,7 +9597,7 @@
    "t": 4
   },
   "style|grasslandNames|contemporary-fantasy|words": {
-   "v": 136,
+   "v": 135,
    "t": 16
   },
   "style|grasslandNames|contemporary-fantasy|shapes": {
@@ -9605,7 +9605,7 @@
    "t": 4
   },
   "style|grasslandNames|space-opera|words": {
-   "v": 136,
+   "v": 135,
    "t": 16
   },
   "style|grasslandNames|space-opera|shapes": {
@@ -9985,7 +9985,7 @@
    "v": 1
   },
   "culture|lands|turkic|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|lands|turkic|shapes": {
@@ -9996,7 +9996,7 @@
    "v": 0
   },
   "culture|lands|mongol|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|lands|mongol|shapes": {
@@ -10007,7 +10007,7 @@
    "v": 0
   },
   "culture|lands|steppe|words": {
-   "v": 12,
+   "v": 13,
    "t": 12
   },
   "culture|lands|steppe|shapes": {
@@ -10106,7 +10106,7 @@
    "v": 1
   },
   "culture|lands|chinese|words": {
-   "v": 30,
+   "v": 31,
    "t": 12
   },
   "culture|lands|chinese|shapes": {
@@ -10139,7 +10139,7 @@
    "v": 1
   },
   "culture|lands|aztec|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|lands|aztec|shapes": {
@@ -10222,7 +10222,7 @@
    "t": 12
   },
   "style|lands|high-fantasy|words": {
-   "v": 129,
+   "v": 128,
    "t": 16
   },
   "style|lands|high-fantasy|shapes": {
@@ -10230,7 +10230,7 @@
    "t": 4
   },
   "style|lands|contemporary-fantasy|words": {
-   "v": 129,
+   "v": 128,
    "t": 16
   },
   "style|lands|contemporary-fantasy|shapes": {
@@ -10238,7 +10238,7 @@
    "t": 4
   },
   "style|lands|space-opera|words": {
-   "v": 129,
+   "v": 128,
    "t": 16
   },
   "style|lands|space-opera|shapes": {
@@ -10602,7 +10602,7 @@
    "v": 1
   },
   "culture|riversInland|turkic|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|riversInland|turkic|shapes": {
@@ -10613,7 +10613,7 @@
    "v": 0
   },
   "culture|riversInland|mongol|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|riversInland|mongol|shapes": {
@@ -10624,7 +10624,7 @@
    "v": 0
   },
   "culture|riversInland|steppe|words": {
-   "v": 14,
+   "v": 16,
    "t": 12
   },
   "culture|riversInland|steppe|shapes": {
@@ -10668,7 +10668,7 @@
    "v": 1
   },
   "culture|riversInland|egyptian|words": {
-   "v": 31,
+   "v": 32,
    "t": 30
   },
   "culture|riversInland|egyptian|shapes": {
@@ -10679,7 +10679,7 @@
    "v": 1
   },
   "culture|riversInland|ethiopian|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|riversInland|ethiopian|shapes": {
@@ -10690,7 +10690,7 @@
    "v": 1
   },
   "culture|riversInland|bantu|words": {
-   "v": 32,
+   "v": 33,
    "t": 30
   },
   "culture|riversInland|bantu|shapes": {
@@ -10701,7 +10701,7 @@
    "v": 1
   },
   "culture|riversInland|west-african|words": {
-   "v": 31,
+   "v": 32,
    "t": 30
   },
   "culture|riversInland|west-african|shapes": {
@@ -10723,7 +10723,7 @@
    "v": 1
   },
   "culture|riversInland|chinese|words": {
-   "v": 34,
+   "v": 35,
    "t": 12
   },
   "culture|riversInland|chinese|shapes": {
@@ -10756,7 +10756,7 @@
    "v": 1
   },
   "culture|riversInland|aztec|words": {
-   "v": 31,
+   "v": 33,
    "t": 30
   },
   "culture|riversInland|aztec|shapes": {
@@ -10767,7 +10767,7 @@
    "v": 1
   },
   "culture|riversInland|maya|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|riversInland|maya|shapes": {
@@ -10839,7 +10839,7 @@
    "t": 12
   },
   "style|riversInland|high-fantasy|words": {
-   "v": 129,
+   "v": 128,
    "t": 16
   },
   "style|riversInland|high-fantasy|shapes": {
@@ -10847,7 +10847,7 @@
    "t": 4
   },
   "style|riversInland|contemporary-fantasy|words": {
-   "v": 129,
+   "v": 128,
    "t": 16
   },
   "style|riversInland|contemporary-fantasy|shapes": {
@@ -10855,7 +10855,7 @@
    "t": 4
   },
   "style|riversInland|space-opera|words": {
-   "v": 129,
+   "v": 128,
    "t": 16
   },
   "style|riversInland|space-opera|shapes": {
@@ -11226,7 +11226,7 @@
    "v": 1
   },
   "culture|hillsValleys|turkic|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|hillsValleys|turkic|shapes": {
@@ -11237,7 +11237,7 @@
    "v": 0
   },
   "culture|hillsValleys|mongol|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|hillsValleys|mongol|shapes": {
@@ -11248,7 +11248,7 @@
    "v": 0
   },
   "culture|hillsValleys|steppe|words": {
-   "v": 12,
+   "v": 13,
    "t": 12
   },
   "culture|hillsValleys|steppe|shapes": {
@@ -11292,7 +11292,7 @@
    "v": 1
   },
   "culture|hillsValleys|egyptian|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|hillsValleys|egyptian|shapes": {
@@ -11303,7 +11303,7 @@
    "v": 1
   },
   "culture|hillsValleys|ethiopian|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|hillsValleys|ethiopian|shapes": {
@@ -11325,7 +11325,7 @@
    "v": 1
   },
   "culture|hillsValleys|west-african|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|hillsValleys|west-african|shapes": {
@@ -11347,7 +11347,7 @@
    "v": 1
   },
   "culture|hillsValleys|chinese|words": {
-   "v": 30,
+   "v": 31,
    "t": 12
   },
   "culture|hillsValleys|chinese|shapes": {
@@ -11380,7 +11380,7 @@
    "v": 1
   },
   "culture|hillsValleys|aztec|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|hillsValleys|aztec|shapes": {
@@ -11391,7 +11391,7 @@
    "v": 1
   },
   "culture|hillsValleys|maya|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|hillsValleys|maya|shapes": {
@@ -11463,7 +11463,7 @@
    "t": 12
   },
   "style|hillsValleys|high-fantasy|words": {
-   "v": 129,
+   "v": 127,
    "t": 16
   },
   "style|hillsValleys|high-fantasy|shapes": {
@@ -11471,7 +11471,7 @@
    "t": 4
   },
   "style|hillsValleys|contemporary-fantasy|words": {
-   "v": 129,
+   "v": 127,
    "t": 16
   },
   "style|hillsValleys|contemporary-fantasy|shapes": {
@@ -11479,7 +11479,7 @@
    "t": 4
   },
   "style|hillsValleys|space-opera|words": {
-   "v": 129,
+   "v": 127,
    "t": 16
   },
   "style|hillsValleys|space-opera|shapes": {
@@ -11846,7 +11846,7 @@
    "v": 1
   },
   "culture|farmland|turkic|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|farmland|turkic|shapes": {
@@ -11857,7 +11857,7 @@
    "v": 0
   },
   "culture|farmland|mongol|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|farmland|mongol|shapes": {
@@ -11868,7 +11868,7 @@
    "v": 0
   },
   "culture|farmland|steppe|words": {
-   "v": 12,
+   "v": 14,
    "t": 12
   },
   "culture|farmland|steppe|shapes": {
@@ -11912,7 +11912,7 @@
    "v": 1
   },
   "culture|farmland|egyptian|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|farmland|egyptian|shapes": {
@@ -11923,7 +11923,7 @@
    "v": 1
   },
   "culture|farmland|ethiopian|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|farmland|ethiopian|shapes": {
@@ -11934,7 +11934,7 @@
    "v": 1
   },
   "culture|farmland|bantu|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|farmland|bantu|shapes": {
@@ -11945,7 +11945,7 @@
    "v": 1
   },
   "culture|farmland|west-african|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|farmland|west-african|shapes": {
@@ -12000,7 +12000,7 @@
    "v": 1
   },
   "culture|farmland|aztec|words": {
-   "v": 31,
+   "v": 32,
    "t": 30
   },
   "culture|farmland|aztec|shapes": {
@@ -12011,7 +12011,7 @@
    "v": 1
   },
   "culture|farmland|maya|words": {
-   "v": 31,
+   "v": 32,
    "t": 30
   },
   "culture|farmland|maya|shapes": {
@@ -12083,7 +12083,7 @@
    "t": 12
   },
   "style|farmland|high-fantasy|words": {
-   "v": 129,
+   "v": 127,
    "t": 16
   },
   "style|farmland|high-fantasy|shapes": {
@@ -12091,7 +12091,7 @@
    "t": 4
   },
   "style|farmland|contemporary-fantasy|words": {
-   "v": 129,
+   "v": 127,
    "t": 16
   },
   "style|farmland|contemporary-fantasy|shapes": {
@@ -12099,7 +12099,7 @@
    "t": 4
   },
   "style|farmland|space-opera|words": {
-   "v": 129,
+   "v": 127,
    "t": 16
   },
   "style|farmland|space-opera|shapes": {
@@ -12783,7 +12783,7 @@
    "v": 0
   },
   "culture|seasLakes|irish|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|seasLakes|irish|shapes": {
@@ -13124,7 +13124,7 @@
    "v": 1
   },
   "culture|seasLakes|aztec|words": {
-   "v": 33,
+   "v": 34,
    "t": 30
   },
   "culture|seasLakes|aztec|shapes": {
@@ -13135,7 +13135,7 @@
    "v": 1
   },
   "culture|seasLakes|maya|words": {
-   "v": 31,
+   "v": 32,
    "t": 30
   },
   "culture|seasLakes|maya|shapes": {
@@ -13207,7 +13207,7 @@
    "t": 12
   },
   "style|seasLakes|high-fantasy|words": {
-   "v": 120,
+   "v": 118,
    "t": 16
   },
   "style|seasLakes|high-fantasy|shapes": {
@@ -13215,7 +13215,7 @@
    "t": 4
   },
   "style|seasLakes|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 118,
    "t": 16
   },
   "style|seasLakes|contemporary-fantasy|shapes": {
@@ -13223,7 +13223,7 @@
    "t": 4
   },
   "style|seasLakes|space-opera|words": {
-   "v": 120,
+   "v": 118,
    "t": 16
   },
   "style|seasLakes|space-opera|shapes": {
@@ -13708,7 +13708,7 @@
    "v": 1
   },
   "culture|coastsIslands|chinese|words": {
-   "v": 30,
+   "v": 31,
    "t": 12
   },
   "culture|coastsIslands|chinese|shapes": {
@@ -13741,7 +13741,7 @@
    "v": 1
   },
   "culture|coastsIslands|aztec|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|coastsIslands|aztec|shapes": {
@@ -13752,7 +13752,7 @@
    "v": 1
   },
   "culture|coastsIslands|maya|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|coastsIslands|maya|shapes": {
@@ -13824,7 +13824,7 @@
    "t": 12
   },
   "style|coastsIslands|high-fantasy|words": {
-   "v": 120,
+   "v": 118,
    "t": 16
   },
   "style|coastsIslands|high-fantasy|shapes": {
@@ -13832,7 +13832,7 @@
    "t": 4
   },
   "style|coastsIslands|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 118,
    "t": 16
   },
   "style|coastsIslands|contemporary-fantasy|shapes": {
@@ -13840,7 +13840,7 @@
    "t": 4
   },
   "style|coastsIslands|space-opera|words": {
-   "v": 120,
+   "v": 118,
    "t": 16
   },
   "style|coastsIslands|space-opera|shapes": {
@@ -14017,7 +14017,7 @@
    "v": 0
   },
   "culture|seaCharts|irish|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|seaCharts|irish|shapes": {
@@ -14325,7 +14325,7 @@
    "v": 1
   },
   "culture|seaCharts|chinese|words": {
-   "v": 30,
+   "v": 31,
    "t": 12
   },
   "culture|seaCharts|chinese|shapes": {
@@ -14358,7 +14358,7 @@
    "v": 1
   },
   "culture|seaCharts|aztec|words": {
-   "v": 30,
+   "v": 32,
    "t": 30
   },
   "culture|seaCharts|aztec|shapes": {
@@ -14369,7 +14369,7 @@
    "v": 1
   },
   "culture|seaCharts|maya|words": {
-   "v": 30,
+   "v": 31,
    "t": 30
   },
   "culture|seaCharts|maya|shapes": {
@@ -14441,7 +14441,7 @@
    "t": 12
   },
   "style|seaCharts|high-fantasy|words": {
-   "v": 120,
+   "v": 119,
    "t": 16
   },
   "style|seaCharts|high-fantasy|shapes": {
@@ -14449,7 +14449,7 @@
    "t": 4
   },
   "style|seaCharts|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 119,
    "t": 16
   },
   "style|seaCharts|contemporary-fantasy|shapes": {
@@ -14457,7 +14457,7 @@
    "t": 4
   },
   "style|seaCharts|space-opera|words": {
-   "v": 120,
+   "v": 119,
    "t": 16
   },
   "style|seaCharts|space-opera|shapes": {
@@ -20335,7 +20335,7 @@
    "v": 0
   },
   "culture|sacredPlaces|bantu|words": {
-   "v": 48,
+   "v": 49,
    "t": 30
   },
   "culture|sacredPlaces|bantu|shapes": {
@@ -20401,7 +20401,7 @@
    "v": 1
   },
   "culture|sacredPlaces|aztec|words": {
-   "v": 49,
+   "v": 50,
    "t": 30
   },
   "culture|sacredPlaces|aztec|shapes": {
@@ -20412,7 +20412,7 @@
    "v": 1
   },
   "culture|sacredPlaces|maya|words": {
-   "v": 44,
+   "v": 45,
    "t": 30
   },
   "culture|sacredPlaces|maya|shapes": {
@@ -20452,15 +20452,15 @@
    "v": 0
   },
   "era|sacredPlaces|AN": {
-   "v": 330,
+   "v": 331,
    "t": 12
   },
   "era|sacredPlaces|MD": {
-   "v": 315,
+   "v": 316,
    "t": 12
   },
   "era|sacredPlaces|EM": {
-   "v": 327,
+   "v": 328,
    "t": 12
   },
   "era|sacredPlaces|ST": {
@@ -20488,7 +20488,7 @@
    "t": 4
   },
   "style|sacredPlaces|high-fantasy|words": {
-   "v": 124,
+   "v": 122,
    "t": 16
   },
   "style|sacredPlaces|high-fantasy|shapes": {
@@ -20496,7 +20496,7 @@
    "t": 4
   },
   "style|sacredPlaces|contemporary-fantasy|words": {
-   "v": 124,
+   "v": 122,
    "t": 16
   },
   "style|sacredPlaces|contemporary-fantasy|shapes": {
@@ -20504,7 +20504,7 @@
    "t": 4
   },
   "style|sacredPlaces|space-opera|words": {
-   "v": 124,
+   "v": 122,
    "t": 16
   },
   "style|sacredPlaces|space-opera|shapes": {
@@ -27882,7 +27882,7 @@
    "v": 433
   },
   "total|culture|welsh|words": {
-   "v": 2131
+   "v": 2132
   },
   "total|culture|welsh|shapes": {
    "v": 902
@@ -27894,7 +27894,7 @@
    "v": 1489
   },
   "total|culture|irish|words": {
-   "v": 2056
+   "v": 2060
   },
   "total|culture|irish|shapes": {
    "v": 687
@@ -27912,7 +27912,7 @@
    "v": 652
   },
   "total|culture|norse|words": {
-   "v": 2070
+   "v": 2071
   },
   "total|culture|norse|shapes": {
    "v": 1131
@@ -27924,25 +27924,25 @@
    "v": 407
   },
   "total|culture|egyptian|words": {
-   "v": 2085
+   "v": 2098
   },
   "total|culture|egyptian|shapes": {
    "v": 640
   },
   "total|culture|west-african|words": {
-   "v": 1952
+   "v": 1960
   },
   "total|culture|west-african|shapes": {
    "v": 580
   },
   "total|culture|ethiopian|words": {
-   "v": 1882
+   "v": 1890
   },
   "total|culture|ethiopian|shapes": {
    "v": 538
   },
   "total|culture|steppe|words": {
-   "v": 696
+   "v": 712
   },
   "total|culture|steppe|shapes": {
    "v": 288
@@ -27954,7 +27954,7 @@
    "v": 600
   },
   "total|culture|chinese|words": {
-   "v": 2206
+   "v": 2216
   },
   "total|culture|chinese|shapes": {
    "v": 657
@@ -28020,7 +28020,7 @@
    "v": 576
   },
   "total|culture|maya|words": {
-   "v": 2291
+   "v": 2302
   },
   "total|culture|maya|shapes": {
    "v": 651
@@ -28038,19 +28038,19 @@
    "v": 618
   },
   "total|culture|bantu|words": {
-   "v": 2029
+   "v": 2036
   },
   "total|culture|bantu|shapes": {
    "v": 551
   },
   "total|culture|aztec|words": {
-   "v": 2241
+   "v": 2261
   },
   "total|culture|aztec|shapes": {
    "v": 640
   },
   "total|culture|scandinavian|words": {
-   "v": 2194
+   "v": 2195
   },
   "total|culture|scandinavian|shapes": {
    "v": 1192
@@ -28074,13 +28074,13 @@
    "v": 513
   },
   "total|culture|turkic|words": {
-   "v": 1958
+   "v": 1974
   },
   "total|culture|turkic|shapes": {
    "v": 532
   },
   "total|culture|mongol|words": {
-   "v": 1985
+   "v": 1996
   },
   "total|culture|mongol|shapes": {
    "v": 516
@@ -28134,13 +28134,13 @@
    "v": 0
   },
   "total|era|AN": {
-   "v": 12779
+   "v": 12786
   },
   "total|era|MD": {
-   "v": 16609
+   "v": 16616
   },
   "total|era|EM": {
-   "v": 18241
+   "v": 18248
   },
   "total|era|ST": {
    "v": 17627
@@ -28155,19 +28155,19 @@
    "v": 1887
   },
   "total|style|high-fantasy|words": {
-   "v": 5592
+   "v": 5554
   },
   "total|style|high-fantasy|shapes": {
    "v": 1984
   },
   "total|style|contemporary-fantasy|words": {
-   "v": 5508
+   "v": 5470
   },
   "total|style|contemporary-fantasy|shapes": {
    "v": 1982
   },
   "total|style|space-opera|words": {
-   "v": 5644
+   "v": 5606
   },
   "total|style|space-opera|shapes": {
    "v": 1815

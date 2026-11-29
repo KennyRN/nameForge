@@ -1,7 +1,7 @@
 // Style tables brief, batch 7a-1 Part C: sorts every entry tagged `h: true` into the styles of lens.json, by what the entry is. This run writes the table only
 // (scripts/style7a/tags.json and docs/style-7a.md); it changes no data. The tags go into src/data/ with the shared style layer, which is what reads them.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { ANIMALS, ORDINARY, REAL } from "./retag.mjs";
+import { animalEras, ANIMALS, ORDINARY, REAL } from "./retag.mjs";
 import { FOLKLORE_5A, FOLKLORE_5B, ORDINARY_ADDED } from "./folklore.mjs";
 
 const DATA = new URL("../../src/data/", import.meta.url);
@@ -123,11 +123,17 @@ writeFileSync(
     "",
     `### Real animals, now ordinary in streets, inns, buildings and monuments (${ANIMALS.size}), with their eras`,
     "",
-    "Only mythic beings and animals named as spirits or gods stay fantastic there (Blue Wolf, Fox Spirit, Lightning Bird, Wind Horse, Great Serpent). The 5a lists of landscape, route and sacred-place words are unchanged.",
+    "Only mythic beings and animals named as spirits or gods stay fantastic (Blue Wolf, Fox Spirit, Lightning Bird, Wind Horse, Great Serpent).",
     "",
     "| Word | Eras |",
     "|---|---|",
     ...[...ANIMALS].sort((a, b) => a[0].localeCompare(b[0], "en")).map(([w, eras]) => `| ${cell(w)} | ${eraText(eras)} |`),
+    "",
+    "### Real animals, now ordinary in the landscape, sea, route and sacred-place lists",
+    "",
+    "A plain animal, alone or with a landscape word, and the real warrior orders. A name that makes the animal a spirit, ruler, parent or mythic being stays fantastic. All take every era, but the warrior orders' names, which take the ancient to early modern eras.",
+    "",
+    FIRST_UNSURE.concat(["Raven's Road"]).filter((w, i, all) => animalEras(w) && !ANIMALS.has(w) && all.indexOf(w) === i).sort().join(", ") + ".",
     "",
     "### New folklore words, for review",
     "",

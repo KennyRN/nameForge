@@ -30,7 +30,7 @@ export const REAL = new Set(["Etruscan League"]);
 export const retag = (entries) =>
   entries
     .map((e) => {
-      const eras = e.h === true ? ORDINARY.get(e.w) : undefined;
+      const eras = e.h === true ? ORDINARY.get(e.w) ?? animalEras(e.w) : undefined;
       if (!eras) return e;
       const { h: _h, ...rest } = e;
       return eras.length === ERAS.length ? (delete rest.e, rest) : { ...rest, e: eras };
@@ -50,3 +50,18 @@ const ANIMAL_GROUPS = {
   "AN-EM": "Condor Warriors' Hall|Eagle Warriors' Hall|Jackal Tower|Jaguar Warriors' Hall|Lion Tower|Serpent Tower|Shark Warriors' Hall|Tiger Tower|Wolf Tower",
 };
 export const ANIMALS = new Map(Object.entries(ANIMAL_GROUPS).flatMap(([eras, words]) => words.split("|").map((w) => [w, span(eras)])));
+
+/**
+ * The same decision in every other list (29 November 2026, "animals everywhere"): the landscape, sea, route and sacred-place words of 5a. A plain animal with or without a landscape word
+ * ("Wolf Peak", "Fox Hill", "Raven's Road") is ordinary. A name that makes the animal a spirit, a ruler, a parent or a mythic being (Fox Spirit, Serpent King, Wolf Mother, Sea Serpent,
+ * Water Horse, Wind Horse, Black Dog, Grey Wolf the Turkic ancestor, Salmon of Knowledge, Jade Rabbit, Nine-Tailed Fox) is not matched, and stays fantastic.
+ */
+const BEASTS = "Fox|Wolf|Hyena|Jackal|Jaguar|Puma|Quetzal|Scarab|Spider|Serpent|Raven|Tiger|Lion|Hound";
+const MYTHIC_AFTER = "Spirit|King|Queen|Lord|Mother|Trickster|Goddess";
+const PLAIN_BEAST = new RegExp(`^(?:${BEASTS})(?:s'|'s|')?(?: (?!(?:${MYTHIC_AFTER})(?![A-Za-z]))[A-Z][a-z]+)?$`);
+/** Real warrior orders and other plain animal names that do not start with the animal. */
+const WARRIORS = /^(?:Eagle|Jaguar) Warrior(?: [A-Z][a-z]+)?$/;
+const OTHER_BEASTS = new Set(["Cave Crocodile", "Sea Horse Channel", "Sea Horse Inlet", "Sea Horse Reef", "Sea Horse Sound", "Sleeping Jaguar", "Sleeping Puma", "Lion of the Hills", "White Cattle Meadow"]);
+
+/** The eras a real animal's name takes, or undefined for a word that is not one. */
+export const animalEras = (w) => ANIMALS.get(w) ?? (WARRIORS.test(w) ? span("AN-EM") : PLAIN_BEAST.test(w) || OTHER_BEASTS.has(w) ? span("AN-IS") : undefined);
