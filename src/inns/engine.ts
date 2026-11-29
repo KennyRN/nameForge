@@ -5,6 +5,7 @@
 // places, people, gods, figures and routes come from the route engine, trades and goods from the
 // street pools. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { creaturesFor } from "../creatures";
@@ -662,7 +663,7 @@ function eraPlans(ctx: Ctx, only?: string): [Plan, number][] {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateInnNames(options: InnOptions): InnBatch {
-  return mendBatch(generateInnNamesUnmended(options));
+  return mendBatch(generateInnNamesUnmended(withoutFantasy(options)));
 }
 
 /** §7: a batch of unique inn names. */

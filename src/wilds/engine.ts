@@ -5,6 +5,7 @@
 // tone factor, and the river engine. The helpers are mirrored from the waters engine so that its
 // fixtures can't move. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
@@ -863,7 +864,7 @@ function kindShapes(ctx: Ctx, kind: string): WildsShape[] {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateWildsNames(options: WildsOptions): WildsBatch {
-  return mendBatch(generateWildsNamesUnmended(options));
+  return mendBatch(generateWildsNamesUnmended(withoutFantasy(options)));
 }
 
 /** §7: a batch of unique names for one of the six modules. */

@@ -4,6 +4,7 @@
 // one separate›". The culture, era and world links are the lens clause's (one sentence brief §4, §7.4);
 // technology and style stay the module's own. Built as segments like the group sentence. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { lensCultureLabel } from "../lens";
 import { type GroupGenre, type GroupPeople, type GroupToneChoice, GROUP_TONES, groupSetting, SETTING_PHRASES, TONE_PHRASES } from "../groups/engine";
 import { asSegment, chooseLens, eraWorldSegments, type LensedSegment } from "../lensSentence";
@@ -92,7 +93,8 @@ export const showsCodes = (state: VesselSentenceState, module: VesselModule) => 
 const airLandFunction = (f: { menu: string; plural: string; afMenu?: string; afPlural?: string }, technology: string) =>
   technology === "AF" && f.afMenu ? { menu: f.afMenu, plural: f.afPlural ?? f.plural } : { menu: f.menu, plural: f.plural };
 
-export function vesselSentence(state: VesselSentenceState, module: VesselModule): VesselSegment[] {
+export function vesselSentence(asked: VesselSentenceState, module: VesselModule): VesselSegment[] {
+  const state = withoutFantasy(asked);
   const out: VesselSegment[] = [];
   const culture = VESSEL_CULTURES.find((c) => c.key === state.culture) ?? VESSEL_CULTURES[0];
   const setting = vesselSetting(state);

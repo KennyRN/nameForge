@@ -1,4 +1,5 @@
 // Ships and spacecraft (Ships and spacecraft brief §16).
+import { fantasyClosed } from "../src/fantasyGate";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -209,9 +210,13 @@ test("§16.4: styles only in their settings; a style takes at least half the nam
 test("§16.4: oceanic never uses a sensitive culture's lists", () => {
   for (const c of VESSEL_CULTURES.filter((x) => x.sensitive)) {
     const own = new Set(Object.values(c.lists ?? {}).flatMap(entryWords));
+    // Brief 7a-1: fantasy is off for the keys that map to Polynesian or Andean, so they are given no oceanic name at all.
     for (const n of many({ module: "ships", culture: c.key, style: "oceanic", ...SETTINGS.FH }, 300)) {
-      assert.equal(n.route, "style", n.text);
-      for (const w of n.words) assert.ok(!own.has(w.word), `${c.key}: ${n.text}`);
+      if (fantasyClosed(c.key)) assert.notEqual(n.route, "style", n.text);
+      else {
+        assert.equal(n.route, "style", n.text);
+        for (const w of n.words) assert.ok(!own.has(w.word), `${c.key}: ${n.text}`);
+      }
     }
   }
 });

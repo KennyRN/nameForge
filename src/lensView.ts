@@ -5,6 +5,7 @@
 // stored value and no table changes, and a stored value is always shown and kept (brief rule 4).
 // No Obsidian imports.
 
+import { fantasyClosed } from "./fantasyGate";
 import { regionPhrase } from "./colonialSentence";
 import lensData from "./data/lens.json";
 import offersData from "./data/lens-offers.json";
@@ -344,11 +345,13 @@ function worldSegment(moduleKey: string, entry: SentenceEntry, state: State): Le
   const f = entry.fields!;
   if (!f.fantastic) return undefined;
   const row = worldRow(entry, state);
-  const stored = get(state, f.fantastic) === true ? "fantastic" : "plain";
+  // A culture closed to fantasy is offered no fantastic world, and a stored one shows, and runs, as the realistic world.
+  const closed = [get(state, f.culture ?? "culture"), get(state, "tradition")].some((k) => typeof k === "string" && fantasyClosed(k));
+  const stored = get(state, f.fantastic) === true && !closed ? "fantastic" : "plain";
   const future = isFutureGenre(entry, state);
   // A science fiction genre has no fantastic setting today: one plain choice, whatever the switch holds.
   const current = future ? "plain" : stored;
-  let ids = future ? ["plain"] : offeredWorlds(moduleKey, entry, state);
+  let ids = future || closed ? ["plain"] : offeredWorlds(moduleKey, entry, state);
   ids = RULES[moduleKey]?.worlds?.(state, [...ids]) ?? ids;
   // Rule 4: the stored world is always among the choices.
   if (!ids.includes(current)) ids = [...ids, current].sort((a, b) => (a === "plain" ? -1 : b === "plain" ? 1 : 0));
@@ -478,8 +481,9 @@ export function applyLensChoice<S extends object>(moduleKey: string, state: S, f
     }
     case "world": {
       if (!f.fantastic) break;
-      // Science fiction has no fantastic switch: leave it as stored.
+      // Science fiction has no fantastic switch: leave it as stored. So does a culture closed to fantasy, whose one world is shown whatever is stored.
       if (isFutureGenre(entry, previous)) break;
+      if ([get(previous, f.culture ?? "culture"), get(previous, "tradition")].some((k) => typeof k === "string" && fantasyClosed(k))) break;
       put(next, f.fantastic, id === "fantastic");
       break;
     }

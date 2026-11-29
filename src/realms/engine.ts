@@ -4,6 +4,7 @@
 // places and culture animals, the biomes' terrain words and the tribal engine's peoples.
 // No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { drawSeed, fillGenre, registerResolver } from "../fill";
@@ -610,7 +611,7 @@ type ShapeKind = "land" | "place" | "dynasty" | "stars" | "collective" | "people
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateRealmNames(options: RealmOptions): RealmBatch {
-  return mendBatch(generateRealmNamesUnmended(options));
+  return mendBatch(generateRealmNamesUnmended(withoutFantasy(options)));
 }
 
 /** §4: a batch of unique names. */

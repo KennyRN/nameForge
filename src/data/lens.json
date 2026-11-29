@@ -4827,6 +4827,7 @@
    "reason": "The Polynesian islands have no moors of their own, so the moor module carries no Polynesian moor words."
   }
  },
+ "coverageSensitive": {"$comment": "Brief 7a-1 (the owner's decision of 29 November 2026): Polynesian and Andean hold no fantastic entry, so these cells, which counted theirs, fall short of target. They are exempt: sensitive, and nothing is written to fill them.", "cells": {"streetNames": ["polynesian"], "monumentNames": ["polynesian", "andean"], "mountainNames": ["polynesian"], "forestNames": ["polynesian"], "wetlandNames": ["polynesian"], "grasslandNames": ["polynesian"], "lands": ["polynesian", "andean"], "riversInland": ["polynesian", "andean"], "hillsValleys": ["polynesian", "andean"], "farmland": ["polynesian", "andean"], "coastsIslands": ["polynesian", "andean"], "seaCharts": ["polynesian", "andean"]}},
  "coverageByDesign": {
   "$comment": "Brief 6c: a cell that is not held to its target by design, not because the module is excluded: the culture stays in the module's menu and makes names as it does. The reason is here and in docs/second-tier-6c.md.",
   "familyNames": {

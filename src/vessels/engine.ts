@@ -3,6 +3,7 @@
 // tags, tone factor, invented people and places, possessives, repetition check and safeguards.
 // No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { creaturesFor, type Habitat } from "../creatures";
@@ -1197,7 +1198,7 @@ function typeShapes(ctx: Ctx, family: string): TypeShape[] {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateVesselNames(options: VesselOptions): VesselBatch {
-  return mendBatch(generateVesselNamesUnmended(options));
+  return mendBatch(generateVesselNamesUnmended(withoutFantasy(options)));
 }
 
 /** §5: a batch of unique names. */

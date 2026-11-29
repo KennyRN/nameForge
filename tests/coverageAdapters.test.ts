@@ -108,8 +108,8 @@ test("inns and taverns: Scandinavian reaches the batch target (30 signature word
 // Brief 7a-1: one new folklore inn word, so that Japanese inns keep three fantastic words (54 words).
 test("inns and taverns: Japanese 54 words and 10 shapes", () => assert.equal(cell("innNames", "japanese"), "54/10"));
 // Brief 6d: Polynesian has inn words and shapes of its own now (they carry no light, grim or fantastic entry: the sensitive rule stands).
-// Brief 7a-1: two new folklore inn words (33 words).
-test("inns and taverns: Polynesian 33 words and 12 shapes", () => assert.equal(cell("innNames", "polynesian"), "33/12"));
+// Brief 7a-1: Polynesian holds no fantastic entry (30 words).
+test("inns and taverns: Polynesian 30 words and 12 shapes", () => assert.equal(cell("innNames", "polynesian"), "30/12"));
 
 // ── Adapters and the reader table ──────────────────────────────────────────
 

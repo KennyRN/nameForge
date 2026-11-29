@@ -407,7 +407,7 @@
    "v": 0
   },
   "culture|routeNames|andean|words": {
-   "v": 78,
+   "v": 72,
    "t": 30
   },
   "culture|routeNames|andean|shapes": {
@@ -418,7 +418,7 @@
    "v": 0
   },
   "culture|routeNames|polynesian|words": {
-   "v": 81,
+   "v": 69,
    "t": 30
   },
   "culture|routeNames|polynesian|shapes": {
@@ -468,7 +468,7 @@
    "t": 12
   },
   "style|routeNames|high-fantasy|words": {
-   "v": 182,
+   "v": 164,
    "t": 16
   },
   "style|routeNames|high-fantasy|shapes": {
@@ -476,7 +476,7 @@
    "t": 4
   },
   "style|routeNames|contemporary-fantasy|words": {
-   "v": 182,
+   "v": 164,
    "t": 16
   },
   "style|routeNames|contemporary-fantasy|shapes": {
@@ -484,7 +484,7 @@
    "t": 4
   },
   "style|routeNames|space-opera|words": {
-   "v": 182,
+   "v": 164,
    "t": 16
   },
   "style|routeNames|space-opera|shapes": {
@@ -1152,7 +1152,7 @@
    "v": 0
   },
   "culture|streetNames|andean|words": {
-   "v": 36,
+   "v": 33,
    "t": 30
   },
   "culture|streetNames|andean|shapes": {
@@ -1163,12 +1163,10 @@
    "v": 0
   },
   "culture|streetNames|polynesian|words": {
-   "v": 32,
-   "t": 30
+   "v": 29
   },
   "culture|streetNames|polynesian|shapes": {
-   "v": 13,
-   "t": 10
+   "v": 13
   },
   "culture|streetNames|polynesian|profile": {
    "v": 0
@@ -1221,7 +1219,7 @@
    "t": 4
   },
   "style|streetNames|high-fantasy|words": {
-   "v": 117,
+   "v": 111,
    "t": 16
   },
   "style|streetNames|high-fantasy|shapes": {
@@ -1229,7 +1227,7 @@
    "t": 4
   },
   "style|streetNames|contemporary-fantasy|words": {
-   "v": 117,
+   "v": 111,
    "t": 16
   },
   "style|streetNames|contemporary-fantasy|shapes": {
@@ -1237,7 +1235,7 @@
    "t": 4
   },
   "style|streetNames|space-opera|words": {
-   "v": 117,
+   "v": 111,
    "t": 16
   },
   "style|streetNames|space-opera|shapes": {
@@ -1765,7 +1763,7 @@
    "v": 0
   },
   "culture|innNames|andean|words": {
-   "v": 33,
+   "v": 30,
    "t": 30
   },
   "culture|innNames|andean|shapes": {
@@ -1776,7 +1774,7 @@
    "v": 0
   },
   "culture|innNames|polynesian|words": {
-   "v": 33,
+   "v": 30,
    "t": 30
   },
   "culture|innNames|polynesian|shapes": {
@@ -1834,7 +1832,7 @@
    "t": 4
   },
   "style|innNames|high-fantasy|words": {
-   "v": 126,
+   "v": 120,
    "t": 16
   },
   "style|innNames|high-fantasy|shapes": {
@@ -1842,7 +1840,7 @@
    "t": 4
   },
   "style|innNames|contemporary-fantasy|words": {
-   "v": 126,
+   "v": 120,
    "t": 16
   },
   "style|innNames|contemporary-fantasy|shapes": {
@@ -1850,7 +1848,7 @@
    "t": 4
   },
   "style|innNames|space-opera|words": {
-   "v": 126,
+   "v": 120,
    "t": 16
   },
   "style|innNames|space-opera|shapes": {
@@ -2394,7 +2392,7 @@
    "v": 0
   },
   "culture|buildingNames|andean|words": {
-   "v": 34,
+   "v": 31,
    "t": 30
   },
   "culture|buildingNames|andean|shapes": {
@@ -2405,7 +2403,7 @@
    "v": 0
   },
   "culture|buildingNames|polynesian|words": {
-   "v": 34,
+   "v": 31,
    "t": 30
   },
   "culture|buildingNames|polynesian|shapes": {
@@ -2463,7 +2461,7 @@
    "t": 4
   },
   "style|buildingNames|high-fantasy|words": {
-   "v": 110,
+   "v": 104,
    "t": 16
   },
   "style|buildingNames|high-fantasy|shapes": {
@@ -2471,7 +2469,7 @@
    "t": 4
   },
   "style|buildingNames|contemporary-fantasy|words": {
-   "v": 110,
+   "v": 104,
    "t": 16
   },
   "style|buildingNames|contemporary-fantasy|shapes": {
@@ -2479,7 +2477,7 @@
    "t": 4
   },
   "style|buildingNames|space-opera|words": {
-   "v": 110,
+   "v": 104,
    "t": 16
   },
   "style|buildingNames|space-opera|shapes": {
@@ -3035,23 +3033,19 @@
    "v": 0
   },
   "culture|monumentNames|andean|words": {
-   "v": 32,
-   "t": 30
+   "v": 29
   },
   "culture|monumentNames|andean|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|monumentNames|andean|profile": {
    "v": 0
   },
   "culture|monumentNames|polynesian|words": {
-   "v": 31,
-   "t": 30
+   "v": 28
   },
   "culture|monumentNames|polynesian|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|monumentNames|polynesian|profile": {
    "v": 0
@@ -3104,7 +3098,7 @@
    "t": 4
   },
   "style|monumentNames|high-fantasy|words": {
-   "v": 119,
+   "v": 113,
    "t": 16
   },
   "style|monumentNames|high-fantasy|shapes": {
@@ -3112,7 +3106,7 @@
    "t": 4
   },
   "style|monumentNames|contemporary-fantasy|words": {
-   "v": 119,
+   "v": 113,
    "t": 16
   },
   "style|monumentNames|contemporary-fantasy|shapes": {
@@ -3120,7 +3114,7 @@
    "t": 4
   },
   "style|monumentNames|space-opera|words": {
-   "v": 119,
+   "v": 113,
    "t": 16
   },
   "style|monumentNames|space-opera|shapes": {
@@ -6473,7 +6467,7 @@
    "v": 1
   },
   "culture|mountainNames|andean|words": {
-   "v": 34,
+   "v": 32,
    "t": 30
   },
   "culture|mountainNames|andean|shapes": {
@@ -6484,12 +6478,10 @@
    "v": 1
   },
   "culture|mountainNames|polynesian|words": {
-   "v": 32,
-   "t": 30
+   "v": 29
   },
   "culture|mountainNames|polynesian|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|mountainNames|polynesian|profile": {
    "v": 1
@@ -6534,7 +6526,7 @@
    "t": 12
   },
   "style|mountainNames|high-fantasy|words": {
-   "v": 133,
+   "v": 128,
    "t": 16
   },
   "style|mountainNames|high-fantasy|shapes": {
@@ -6542,7 +6534,7 @@
    "t": 4
   },
   "style|mountainNames|contemporary-fantasy|words": {
-   "v": 133,
+   "v": 128,
    "t": 16
   },
   "style|mountainNames|contemporary-fantasy|shapes": {
@@ -6550,7 +6542,7 @@
    "t": 4
   },
   "style|mountainNames|space-opera|words": {
-   "v": 133,
+   "v": 128,
    "t": 16
   },
   "style|mountainNames|space-opera|shapes": {
@@ -7114,7 +7106,7 @@
    "v": 1
   },
   "culture|forestNames|andean|words": {
-   "v": 33,
+   "v": 31,
    "t": 30
   },
   "culture|forestNames|andean|shapes": {
@@ -7125,12 +7117,10 @@
    "v": 1
   },
   "culture|forestNames|polynesian|words": {
-   "v": 31,
-   "t": 30
+   "v": 28
   },
   "culture|forestNames|polynesian|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|forestNames|polynesian|profile": {
    "v": 1
@@ -7175,7 +7165,7 @@
    "t": 12
   },
   "style|forestNames|high-fantasy|words": {
-   "v": 135,
+   "v": 130,
    "t": 16
   },
   "style|forestNames|high-fantasy|shapes": {
@@ -7183,7 +7173,7 @@
    "t": 4
   },
   "style|forestNames|contemporary-fantasy|words": {
-   "v": 135,
+   "v": 130,
    "t": 16
   },
   "style|forestNames|contemporary-fantasy|shapes": {
@@ -7191,7 +7181,7 @@
    "t": 4
   },
   "style|forestNames|space-opera|words": {
-   "v": 135,
+   "v": 130,
    "t": 16
   },
   "style|forestNames|space-opera|shapes": {
@@ -7721,7 +7711,7 @@
    "v": 1
   },
   "culture|desertNames|andean|words": {
-   "v": 33,
+   "v": 30,
    "t": 30
   },
   "culture|desertNames|andean|shapes": {
@@ -7780,7 +7770,7 @@
    "t": 12
   },
   "style|desertNames|high-fantasy|words": {
-   "v": 70,
+   "v": 67,
    "t": 16
   },
   "style|desertNames|high-fantasy|shapes": {
@@ -7788,7 +7778,7 @@
    "t": 4
   },
   "style|desertNames|contemporary-fantasy|words": {
-   "v": 70,
+   "v": 67,
    "t": 16
   },
   "style|desertNames|contemporary-fantasy|shapes": {
@@ -7796,7 +7786,7 @@
    "t": 4
   },
   "style|desertNames|space-opera|words": {
-   "v": 70,
+   "v": 67,
    "t": 16
   },
   "style|desertNames|space-opera|shapes": {
@@ -8268,7 +8258,7 @@
    "v": 1
   },
   "culture|moorNames|andean|words": {
-   "v": 32,
+   "v": 31,
    "t": 30
   },
   "culture|moorNames|andean|shapes": {
@@ -8327,7 +8317,7 @@
    "t": 12
   },
   "style|moorNames|high-fantasy|words": {
-   "v": 131,
+   "v": 130,
    "t": 16
   },
   "style|moorNames|high-fantasy|shapes": {
@@ -8335,7 +8325,7 @@
    "t": 4
   },
   "style|moorNames|contemporary-fantasy|words": {
-   "v": 131,
+   "v": 130,
    "t": 16
   },
   "style|moorNames|contemporary-fantasy|shapes": {
@@ -8343,7 +8333,7 @@
    "t": 4
   },
   "style|moorNames|space-opera|words": {
-   "v": 131,
+   "v": 130,
    "t": 16
   },
   "style|moorNames|space-opera|shapes": {
@@ -8895,7 +8885,7 @@
    "v": 1
   },
   "culture|wetlandNames|andean|words": {
-   "v": 32,
+   "v": 31,
    "t": 30
   },
   "culture|wetlandNames|andean|shapes": {
@@ -8906,12 +8896,10 @@
    "v": 1
   },
   "culture|wetlandNames|polynesian|words": {
-   "v": 30,
-   "t": 30
+   "v": 27
   },
   "culture|wetlandNames|polynesian|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|wetlandNames|polynesian|profile": {
    "v": 1
@@ -8956,7 +8944,7 @@
    "t": 12
   },
   "style|wetlandNames|high-fantasy|words": {
-   "v": 134,
+   "v": 130,
    "t": 16
   },
   "style|wetlandNames|high-fantasy|shapes": {
@@ -8964,7 +8952,7 @@
    "t": 4
   },
   "style|wetlandNames|contemporary-fantasy|words": {
-   "v": 134,
+   "v": 130,
    "t": 16
   },
   "style|wetlandNames|contemporary-fantasy|shapes": {
@@ -8972,7 +8960,7 @@
    "t": 4
   },
   "style|wetlandNames|space-opera|words": {
-   "v": 134,
+   "v": 130,
    "t": 16
   },
   "style|wetlandNames|space-opera|shapes": {
@@ -9528,7 +9516,7 @@
    "v": 1
   },
   "culture|grasslandNames|andean|words": {
-   "v": 33,
+   "v": 31,
    "t": 30
   },
   "culture|grasslandNames|andean|shapes": {
@@ -9539,12 +9527,10 @@
    "v": 1
   },
   "culture|grasslandNames|polynesian|words": {
-   "v": 30,
-   "t": 30
+   "v": 27
   },
   "culture|grasslandNames|polynesian|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|grasslandNames|polynesian|profile": {
    "v": 1
@@ -9589,7 +9575,7 @@
    "t": 12
   },
   "style|grasslandNames|high-fantasy|words": {
-   "v": 135,
+   "v": 130,
    "t": 16
   },
   "style|grasslandNames|high-fantasy|shapes": {
@@ -9597,7 +9583,7 @@
    "t": 4
   },
   "style|grasslandNames|contemporary-fantasy|words": {
-   "v": 135,
+   "v": 130,
    "t": 16
   },
   "style|grasslandNames|contemporary-fantasy|shapes": {
@@ -9605,7 +9591,7 @@
    "t": 4
   },
   "style|grasslandNames|space-opera|words": {
-   "v": 135,
+   "v": 130,
    "t": 16
   },
   "style|grasslandNames|space-opera|shapes": {
@@ -10161,23 +10147,19 @@
    "v": 1
   },
   "culture|lands|andean|words": {
-   "v": 30,
-   "t": 30
+   "v": 28
   },
   "culture|lands|andean|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|lands|andean|profile": {
    "v": 1
   },
   "culture|lands|polynesian|words": {
-   "v": 30,
-   "t": 30
+   "v": 27
   },
   "culture|lands|polynesian|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|lands|polynesian|profile": {
    "v": 1
@@ -10222,7 +10204,7 @@
    "t": 12
   },
   "style|lands|high-fantasy|words": {
-   "v": 128,
+   "v": 123,
    "t": 16
   },
   "style|lands|high-fantasy|shapes": {
@@ -10230,7 +10212,7 @@
    "t": 4
   },
   "style|lands|contemporary-fantasy|words": {
-   "v": 128,
+   "v": 123,
    "t": 16
   },
   "style|lands|contemporary-fantasy|shapes": {
@@ -10238,7 +10220,7 @@
    "t": 4
   },
   "style|lands|space-opera|words": {
-   "v": 128,
+   "v": 123,
    "t": 16
   },
   "style|lands|space-opera|shapes": {
@@ -10778,23 +10760,19 @@
    "v": 1
   },
   "culture|riversInland|andean|words": {
-   "v": 31,
-   "t": 30
+   "v": 29
   },
   "culture|riversInland|andean|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|riversInland|andean|profile": {
    "v": 1
   },
   "culture|riversInland|polynesian|words": {
-   "v": 30,
-   "t": 30
+   "v": 27
   },
   "culture|riversInland|polynesian|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|riversInland|polynesian|profile": {
    "v": 1
@@ -10839,7 +10817,7 @@
    "t": 12
   },
   "style|riversInland|high-fantasy|words": {
-   "v": 128,
+   "v": 123,
    "t": 16
   },
   "style|riversInland|high-fantasy|shapes": {
@@ -10847,7 +10825,7 @@
    "t": 4
   },
   "style|riversInland|contemporary-fantasy|words": {
-   "v": 128,
+   "v": 123,
    "t": 16
   },
   "style|riversInland|contemporary-fantasy|shapes": {
@@ -10855,7 +10833,7 @@
    "t": 4
   },
   "style|riversInland|space-opera|words": {
-   "v": 128,
+   "v": 123,
    "t": 16
   },
   "style|riversInland|space-opera|shapes": {
@@ -11402,23 +11380,19 @@
    "v": 1
   },
   "culture|hillsValleys|andean|words": {
-   "v": 30,
-   "t": 30
+   "v": 29
   },
   "culture|hillsValleys|andean|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|hillsValleys|andean|profile": {
    "v": 1
   },
   "culture|hillsValleys|polynesian|words": {
-   "v": 30,
-   "t": 30
+   "v": 27
   },
   "culture|hillsValleys|polynesian|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|hillsValleys|polynesian|profile": {
    "v": 1
@@ -11463,7 +11437,7 @@
    "t": 12
   },
   "style|hillsValleys|high-fantasy|words": {
-   "v": 127,
+   "v": 123,
    "t": 16
   },
   "style|hillsValleys|high-fantasy|shapes": {
@@ -11471,7 +11445,7 @@
    "t": 4
   },
   "style|hillsValleys|contemporary-fantasy|words": {
-   "v": 127,
+   "v": 123,
    "t": 16
   },
   "style|hillsValleys|contemporary-fantasy|shapes": {
@@ -11479,7 +11453,7 @@
    "t": 4
   },
   "style|hillsValleys|space-opera|words": {
-   "v": 127,
+   "v": 123,
    "t": 16
   },
   "style|hillsValleys|space-opera|shapes": {
@@ -12022,23 +11996,19 @@
    "v": 1
   },
   "culture|farmland|andean|words": {
-   "v": 30,
-   "t": 30
+   "v": 29
   },
   "culture|farmland|andean|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|farmland|andean|profile": {
    "v": 1
   },
   "culture|farmland|polynesian|words": {
-   "v": 30,
-   "t": 30
+   "v": 27
   },
   "culture|farmland|polynesian|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|farmland|polynesian|profile": {
    "v": 1
@@ -12083,7 +12053,7 @@
    "t": 12
   },
   "style|farmland|high-fantasy|words": {
-   "v": 127,
+   "v": 123,
    "t": 16
   },
   "style|farmland|high-fantasy|shapes": {
@@ -12091,7 +12061,7 @@
    "t": 4
   },
   "style|farmland|contemporary-fantasy|words": {
-   "v": 127,
+   "v": 123,
    "t": 16
   },
   "style|farmland|contemporary-fantasy|shapes": {
@@ -12099,7 +12069,7 @@
    "t": 4
   },
   "style|farmland|space-opera|words": {
-   "v": 127,
+   "v": 123,
    "t": 16
   },
   "style|farmland|space-opera|shapes": {
@@ -13146,7 +13116,7 @@
    "v": 1
   },
   "culture|seasLakes|andean|words": {
-   "v": 32,
+   "v": 31,
    "t": 30
   },
   "culture|seasLakes|andean|shapes": {
@@ -13157,7 +13127,7 @@
    "v": 1
   },
   "culture|seasLakes|polynesian|words": {
-   "v": 36,
+   "v": 33,
    "t": 30
   },
   "culture|seasLakes|polynesian|shapes": {
@@ -13207,7 +13177,7 @@
    "t": 12
   },
   "style|seasLakes|high-fantasy|words": {
-   "v": 118,
+   "v": 114,
    "t": 16
   },
   "style|seasLakes|high-fantasy|shapes": {
@@ -13215,7 +13185,7 @@
    "t": 4
   },
   "style|seasLakes|contemporary-fantasy|words": {
-   "v": 118,
+   "v": 114,
    "t": 16
   },
   "style|seasLakes|contemporary-fantasy|shapes": {
@@ -13223,7 +13193,7 @@
    "t": 4
   },
   "style|seasLakes|space-opera|words": {
-   "v": 118,
+   "v": 114,
    "t": 16
   },
   "style|seasLakes|space-opera|shapes": {
@@ -13763,23 +13733,19 @@
    "v": 1
   },
   "culture|coastsIslands|andean|words": {
-   "v": 30,
-   "t": 30
+   "v": 29
   },
   "culture|coastsIslands|andean|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|coastsIslands|andean|profile": {
    "v": 1
   },
   "culture|coastsIslands|polynesian|words": {
-   "v": 30,
-   "t": 30
+   "v": 27
   },
   "culture|coastsIslands|polynesian|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|coastsIslands|polynesian|profile": {
    "v": 1
@@ -13824,7 +13790,7 @@
    "t": 12
   },
   "style|coastsIslands|high-fantasy|words": {
-   "v": 118,
+   "v": 114,
    "t": 16
   },
   "style|coastsIslands|high-fantasy|shapes": {
@@ -13832,7 +13798,7 @@
    "t": 4
   },
   "style|coastsIslands|contemporary-fantasy|words": {
-   "v": 118,
+   "v": 114,
    "t": 16
   },
   "style|coastsIslands|contemporary-fantasy|shapes": {
@@ -13840,7 +13806,7 @@
    "t": 4
   },
   "style|coastsIslands|space-opera|words": {
-   "v": 118,
+   "v": 114,
    "t": 16
   },
   "style|coastsIslands|space-opera|shapes": {
@@ -14380,23 +14346,19 @@
    "v": 1
   },
   "culture|seaCharts|andean|words": {
-   "v": 30,
-   "t": 30
+   "v": 28
   },
   "culture|seaCharts|andean|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|seaCharts|andean|profile": {
    "v": 1
   },
   "culture|seaCharts|polynesian|words": {
-   "v": 30,
-   "t": 30
+   "v": 27
   },
   "culture|seaCharts|polynesian|shapes": {
-   "v": 10,
-   "t": 10
+   "v": 10
   },
   "culture|seaCharts|polynesian|profile": {
    "v": 1
@@ -14441,7 +14403,7 @@
    "t": 12
   },
   "style|seaCharts|high-fantasy|words": {
-   "v": 119,
+   "v": 114,
    "t": 16
   },
   "style|seaCharts|high-fantasy|shapes": {
@@ -14449,7 +14411,7 @@
    "t": 4
   },
   "style|seaCharts|contemporary-fantasy|words": {
-   "v": 119,
+   "v": 114,
    "t": 16
   },
   "style|seaCharts|contemporary-fantasy|shapes": {
@@ -14457,7 +14419,7 @@
    "t": 4
   },
   "style|seaCharts|space-opera|words": {
-   "v": 119,
+   "v": 114,
    "t": 16
   },
   "style|seaCharts|space-opera|shapes": {
@@ -20423,7 +20385,7 @@
    "v": 1
   },
   "culture|sacredPlaces|andean|words": {
-   "v": 30
+   "v": 29
   },
   "culture|sacredPlaces|andean|shapes": {
    "v": 10
@@ -20432,7 +20394,7 @@
    "v": 0
   },
   "culture|sacredPlaces|polynesian|words": {
-   "v": 30
+   "v": 27
   },
   "culture|sacredPlaces|polynesian|shapes": {
    "v": 10
@@ -20488,7 +20450,7 @@
    "t": 4
   },
   "style|sacredPlaces|high-fantasy|words": {
-   "v": 122,
+   "v": 118,
    "t": 16
   },
   "style|sacredPlaces|high-fantasy|shapes": {
@@ -20496,7 +20458,7 @@
    "t": 4
   },
   "style|sacredPlaces|contemporary-fantasy|words": {
-   "v": 122,
+   "v": 118,
    "t": 16
   },
   "style|sacredPlaces|contemporary-fantasy|shapes": {
@@ -20504,7 +20466,7 @@
    "t": 4
   },
   "style|sacredPlaces|space-opera|words": {
-   "v": 122,
+   "v": 118,
    "t": 16
   },
   "style|sacredPlaces|space-opera|shapes": {
@@ -28026,13 +27988,13 @@
    "v": 651
   },
   "total|culture|andean|words": {
-   "v": 1976
+   "v": 1936
   },
   "total|culture|andean|shapes": {
    "v": 629
   },
   "total|culture|polynesian|words": {
-   "v": 1935
+   "v": 1875
   },
   "total|culture|polynesian|shapes": {
    "v": 618
@@ -28155,19 +28117,19 @@
    "v": 1887
   },
   "total|style|high-fantasy|words": {
-   "v": 5554
+   "v": 5454
   },
   "total|style|high-fantasy|shapes": {
    "v": 1984
   },
   "total|style|contemporary-fantasy|words": {
-   "v": 5470
+   "v": 5370
   },
   "total|style|contemporary-fantasy|shapes": {
    "v": 1982
   },
   "total|style|space-opera|words": {
-   "v": 5606
+   "v": 5506
   },
   "total|style|space-opera|shapes": {
    "v": 1815

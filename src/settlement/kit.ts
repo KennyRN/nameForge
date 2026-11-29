@@ -3,6 +3,7 @@
 // settlement context once (context.ts) and running the modules already built with it, in order (§6),
 // then applying the kit's rules (§8). The kit has no word lists of its own. No Obsidian imports.
 
+import { fantasyClosed } from "../fantasyGate";
 import { fillModeOf, fillText } from "../fill/batch";
 import type { BiomeCatalogue } from "../biomes";
 import kitData from "../data/settlement-kit.json";
@@ -204,7 +205,7 @@ export function resolveKitOptions(o: KitOptions): ResolvedKitOptions {
   return {
     culture,
     era,
-    fantastic: !!o.fantastic,
+    fantastic: !!o.fantastic && !fantasyClosed(o.culture),
     region: regionOf(culture, o.region),
     size: KIT_SIZES.includes(o.size as KitSize) ? o.size! : "town",
     position: KIT_POSITIONS.some((p) => p.key === o.position) ? o.position! : "inland",

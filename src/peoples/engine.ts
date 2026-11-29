@@ -3,6 +3,7 @@
 // of real demonyms (the Sun's system apart). Reuses the group engine's weighted draws, tone factor and
 // repetition check, the money module's banned words, and `pluralOf`. No Obsidian imports.
 
+import { fantasyClosed } from "../fantasyGate";
 import peoplesData from "../data/peoples-tongues.json";
 import { pluralOf } from "../biomes";
 import { grammarFix } from "../grammarFix";
@@ -685,7 +686,7 @@ export function generatePeopleRows(options: PeopleOptions): PeopleBatch {
   return {
     rows: rows.map((row) => {
       if (rng() >= signatureShareFor(options.culture, "peoplesTongues")) return row;
-      const ctx = { eras: options.era ? [options.era] : undefined, fantastic: true };
+      const ctx = { eras: options.era ? [options.era] : undefined, fantastic: !fantasyClosed(options.culture) };
       const people = peopleOf(rng, ctx);
       const language = tongueOf(rng, ctx);
       if (!people || !language) return row;

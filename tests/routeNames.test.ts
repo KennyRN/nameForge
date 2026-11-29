@@ -1,4 +1,5 @@
 // Route names (Route names brief §15.3–§15.8).
+import { fantasyClosed } from "../src/fantasyGate";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -55,7 +56,8 @@ test("§15.3: every culture × era × kind offered × fantastic × people gives 
   for (const c of ROUTE_CULTURES) {
     for (const era of ERAS) {
       for (const fantastic of [false, true]) {
-        for (const k of kindsOffered(era, fantastic)) {
+        // Brief 7a-1: a culture closed to fantasy runs a fantastic state as the realistic one, so it is offered the realistic kinds.
+        for (const k of kindsOffered(era, fantastic && !fantasyClosed(c.key))) {
           for (const people of ["placeholders", "invented"] as const) {
             const b = generateRouteNames({ culture: c.key, era, fantastic, kind: k.key, people, count: 20, seed: 3 });
             const where = `${c.key} ${era} ${fantastic ? "fantastic" : "realistic"} ${k.key} ${people}`;

@@ -88,3 +88,54 @@ test("§16: Sun Temple stays Andean's faith building, with a full list", () => {
     assert.ok(names.every((n) => n.startsWith("Sun Temple of ")), names.join("; "));
   }
 });
+
+// Brief 7a-1, the owner's decision of 29 November 2026: no fantasy for any key that maps to Polynesian or Andean, in any module.
+test("fantasy is off: every module gives these cultures the same output with fantasy on as with it off, and offers no fantastic world", () => {
+  const differ: string[] = [];
+  const offered: string[] = [];
+  let runs = 0;
+  const same = (where: string, run: (fantastic: boolean, seed: number) => unknown) => {
+    for (let seed = 1; seed <= 5; seed++) {
+      let on: string, off: string;
+      try { off = JSON.stringify(run(false, seed)); } catch { continue; }
+      try { on = JSON.stringify(run(true, seed)); } catch (error) { on = String(error); }
+      runs++;
+      if (on !== off) differ.push(`${where} s${seed}: ${on.slice(0, 120)} / ${off.slice(0, 120)}`);
+    }
+  };
+  for (const spec of probeSpecs() as any[]) {
+    for (const culture of probeOfferedCultures(spec) as string[]) {
+      if (!KEYS.includes(culture)) continue;
+      assert.notEqual(spec.key, "supernaturalCourts", `supernatural courts are not offered to ${culture}`);
+      const states: object[] = spec.key === "realms" ? ["ancient", "medieval", "earlyModern", "modern", "nearFuture", "interstellar"].map((era) => ({ era })) : spec.family === "B" ? ["fantasy", "modern", "scifi"].map((genre) => ({ genre })) : [{}, ...["AN", "MD", "EM", "ST", "MO", "NF", "IS"].map((era) => ({ era }))];
+      for (const extra of states) {
+        for (const people of ["real", "invented"]) same(`${spec.key} ${culture} ${JSON.stringify(extra)} ${people}`, (fantastic, seed) => spec.run({ ...spec.state(), [spec.culture]: culture, ...extra, people, fantastic }, seed));
+        const state = { ...spec.state(), [spec.culture]: culture, ...extra, fantastic: true };
+        for (const segment of spec.sentence(state) as { field?: string; choices?: { id?: string }[] }[]) if (typeof segment !== "string" && segment.field === "world" && segment.choices!.some((c) => c.id === "fantastic")) offered.push(`${spec.key} ${culture} ${JSON.stringify(extra)}`);
+      }
+    }
+  }
+  for (const culture of KEYS) for (const family of GROUP_FAMILIES) for (const genre of ["fantasy", "modern", "scifi"] as const) {
+    const run = (fantastic: boolean, seed: number) => generateGroupNames({ family: family.key, culture, tradition: culture, genre, fantastic, people: "invented", count: 12, seed }).names.map((n) => n.text);
+    same(`groups ${family.key} ${culture} ${genre}`, run);
+    if (family.key === "supernatural") assert.deepEqual(run(true, 1), [], `${culture}: no courts`);
+  }
+  assert.ok(runs > 5000, `${runs} runs`);
+  assert.deepEqual(offered.slice(0, 10), [], `${offered.length} fantastic worlds offered`);
+  assert.deepEqual(differ.slice(0, 15), [], `${differ.length} outputs change with fantasy on`);
+});
+
+test("fantasy is off: the tables hold no fantastic entry for these cultures", async () => {
+  const bad: string[] = [];
+  const walk = (value: unknown, where: string, keyed: boolean): void => {
+    if (Array.isArray(value)) return value.forEach((v) => walk(v, where, keyed));
+    if (!value || typeof value !== "object") return;
+    const e = value as { h?: unknown; c?: unknown; culture?: unknown; w?: unknown; p?: unknown };
+    // A word or a pattern: a weighting setting that also says `h` is not an entry.
+    if (e.h === true && (typeof e.w === "string" || typeof e.p === "string" || Array.isArray(e.p)) && (keyed || (typeof e.culture === "string" && KEYS.includes(e.culture)) || (Array.isArray(e.c) && e.c.some((c) => KEYS.includes(c as string))))) bad.push(`${where}: ${e.w ?? e.p}`);
+    for (const [k, v] of Object.entries(value)) walk(v, `${where}/${k}`, keyed || KEYS.includes(k));
+  };
+  const { readdirSync, readFileSync } = await import("node:fs");
+  for (const file of readdirSync("src/data").filter((f) => f.endsWith(".json"))) walk(JSON.parse(readFileSync(`src/data/${file}`, "utf8")), file, false);
+  assert.deepEqual(bad.slice(0, 15), [], `${bad.length} fantastic entries`);
+});

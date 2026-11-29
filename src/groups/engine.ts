@@ -2,6 +2,7 @@
 // families of organisations for fantasy, modern and sci-fi settings, built from shapes and lists.
 // No Obsidian imports.
 
+import { fantasyClosed, withoutFantasy } from "../fantasyGate";
 import { mendBatch } from "../grammarFix";
 import { fitFor, foreignGod, townList, hashText } from "../sixD";
 import "../lexiconWiring";
@@ -1297,7 +1298,7 @@ function generateSeries(
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateGroupNames(options: GroupOptions): GroupBatch {
-  return mendBatch(generateGroupNamesUnmended(options));
+  return mendBatch(generateGroupNamesUnmended(withoutFantasy(options)));
 }
 
 /** §4: a batch of unique names. */
@@ -1319,7 +1320,12 @@ function generateGroupNamesUnmended(options: GroupOptions): GroupBatch {
   };
 }
 
-function generateGroupNamesInner(options: GroupOptions): GroupBatch {
+function generateGroupNamesInner(asked: GroupOptions): GroupBatch {
+  const options = withoutFantasy(asked);
+  // §: supernatural courts are fantasy by nature: a culture closed to fantasy isn't offered them, and a stored preset gives none.
+  if (options.family === "supernatural" && [options.culture, options.tradition].some(fantasyClosed)) {
+    return { names: [], seed: (options.seed ?? 0) >>> 0, notices: ["Supernatural courts and hosts aren't offered for this culture."] };
+  }
   const batch = generateGroupNamesCore(options);
   // Northern Europe brief 5c: a core culture's own frames take their share of the names (the filler path applies them inside, on the placeholders run).
   // A stored `celtic` or `germanic` tradition keeps its old draw; the eight new traditions, and a culture picked in the sentence, add the frames.

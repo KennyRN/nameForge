@@ -3,6 +3,7 @@
 // packs); people, places, realms, folk, gods and saints from the groups, routes, bynames and deities
 // engines. One seeded stream a batch. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { creaturesFor } from "../creatures";
@@ -636,7 +637,7 @@ function describe(ctx: Ctx, name: string): string {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateThingNames(options: ThingsOptions): ThingsBatch {
-  return mendBatch(generateThingNamesUnmended(options));
+  return mendBatch(generateThingNamesUnmended(withoutFantasy(options)));
 }
 
 function generateThingNamesUnmended(options: ThingsOptions): ThingsBatch {

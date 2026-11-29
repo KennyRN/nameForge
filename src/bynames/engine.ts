@@ -2,6 +2,7 @@
 // names for twenty cultures, built from shapes and lists. Reuses the group engine's weighted draws,
 // setting tags, tone factor, invented places and safeguards. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, SAINT_DATA } from "../saints";
 import { mendBatch } from "../grammarFix";
 import "../lexiconWiring";
@@ -727,7 +728,7 @@ export function sexedRanks(text: string, sex: Sex): string {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateBynames(options: BynameOptions): BynameBatch {
-  return mendBatch(generateBynamesUnmended(options));
+  return mendBatch(generateBynamesUnmended(withoutFantasy(options)));
 }
 
 function generateBynamesUnmended(options: BynameOptions): BynameBatch {

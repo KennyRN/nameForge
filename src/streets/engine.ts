@@ -4,6 +4,7 @@
 // places, peoples, people's names, gods and route names come from the route engine, which in turn
 // reuses the group, bynames, tribal and realms engines. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -698,7 +699,7 @@ interface Built {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateStreetNames(options: StreetOptions): StreetBatch {
-  return mendBatch(generateStreetNamesUnmended(options));
+  return mendBatch(generateStreetNamesUnmended(withoutFantasy(options)));
 }
 
 /** §8: a batch of unique street, square and district names. */

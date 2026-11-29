@@ -205,7 +205,10 @@ export function moduleCoverage(adapter: CoverageAdapter, rows: readonly Coverage
     const deferred = DEFERRED.modules.includes(module) && DEFERRED.cultures.includes(culture);
     const byDesign = (BY_DESIGN[module]?.cultures ?? []).includes(culture);
     // Brief 6d §15: Polynesian and Andean are living Indigenous traditions; nothing of their sacred life, calendar, sky or money is invented for them, so these modules are closed to them.
-    const sensitiveGate = excluded && (culture === "polynesian" || culture === "andean") && SENSITIVE_MODULES.has(module);
+    // Brief 7a-1: a cell these two fall short in because they hold no fantastic entry.
+    const short = !!target && (counted.words < target.words || counted.shapes < target.shapes);
+    const closedShort = short && (SENSITIVE_SHORT[module] ?? []).includes(culture);
+    const sensitiveGate = closedShort || (excluded && (culture === "polynesian" || culture === "andean") && SENSITIVE_MODULES.has(module));
     const cell: CultureCell = {
       ...counted,
       ...(target ? { target: { ...target } } : {}),
@@ -214,7 +217,7 @@ export function moduleCoverage(adapter: CoverageAdapter, rows: readonly Coverage
       ...(deferred ? { deferred: "styles" as const } : {}),
       ...(byDesign ? { exempt: "by design" as const } : sensitiveGate ? { exempt: "sensitive" as const } : {}),
       profile: profiled.has(culture),
-      below: !!target && !excluded && !notOffered && !deferred && !byDesign && (counted.words < target.words || counted.shapes < target.shapes),
+      below: short && !excluded && !notOffered && !deferred && !byDesign && !closedShort,
     };
     cultures[culture] = cell;
   }
@@ -301,5 +304,6 @@ export function buildCoverage(adapters: readonly CoverageAdapter[] = COVERAGE_AD
 const DEFERRED = (lensDeferred as unknown as { deferred: { styles: { modules: string[]; cultures: string[] } } }).deferred.styles;
 /** Brief 6c: a module a culture has no content for, because its land has none (`coverageExempt` in lens.json). */
 const COVERAGE_EXEMPT = (lensDeferred as unknown as { coverageExempt: Record<string, { cultures: string[] } | string> }).coverageExempt as Record<string, { cultures: string[] }>;
+const SENSITIVE_SHORT = (lensDeferred as unknown as { coverageSensitive: { cells: Record<string, string[]> } }).coverageSensitive.cells;
 /** Brief 6c: cells not held to their target by design (`coverageByDesign` in lens.json). */
 const BY_DESIGN = (lensDeferred as unknown as { coverageByDesign: Record<string, { cultures: string[] } | string> }).coverageByDesign as Record<string, { cultures: string[] }>;

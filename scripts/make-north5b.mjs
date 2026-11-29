@@ -1,5 +1,6 @@
 // Northern Europe tables brief, batch 5b: writes src/data/north5b.json and docs/northern-europe-5b.md from the authored content in
 // scripts/north5b/. Run with `node scripts/make-north5b.mjs`. The output is generated: edit the content, not the JSON.
+import { closeSensitive } from "./style7a/sensitive.mjs";
 import { writeFileSync } from "node:fs";
 import { buildSettlement } from "./north5b/settlementBuild.mjs";
 import { buildModules, CULTURES, MODULES } from "./north5b/modules.mjs";
@@ -18,7 +19,7 @@ const out = {
   buildings: modules.buildings,
   monuments: modules.monuments,
 };
-writeFileSync(new URL("../src/data/north5b.json", import.meta.url), `${JSON.stringify(out)}\n`);
+writeFileSync(new URL("../src/data/north5b.json", import.meta.url), `${JSON.stringify(closeSensitive(out))}\n`);
 
 // ── The review document ────────────────────────────────────────────────────
 const md = [];

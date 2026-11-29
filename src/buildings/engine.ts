@@ -5,6 +5,7 @@
 // packs); places, people, gods and figures come from the route engine, creatures and colours from
 // group names, dynasties from realms, and the settings and rendering from inns. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -348,7 +349,7 @@ function setup(options: BuildingOptions, seed = 0): Setup {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateBuildingNames(options: BuildingOptions): BuildingBatch {
-  return mendBatch(generateBuildingNamesUnmended(options));
+  return mendBatch(generateBuildingNamesUnmended(withoutFantasy(options)));
 }
 
 /** §7: a batch of unique building and landmark names. */

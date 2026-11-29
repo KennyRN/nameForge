@@ -1,6 +1,7 @@
 // Northern Europe tables brief, batch 5a: writes src/data/north5a.json and docs/northern-europe-5a.md from the
 // authored content in scripts/north5a/. Run with `node scripts/make-north5a.mjs`. The output is generated:
 // edit the content, not the JSON.
+import { closeSensitive } from "./style7a/sensitive.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { retag } from "./style7a/retag.mjs";
 import { added, FOLKLORE_5A, ORDINARY_ADDED } from "./style7a/folklore.mjs";
@@ -229,6 +230,6 @@ writeFileSync(new URL("../docs/northern-europe-5a.md", import.meta.url), `${md.j
   const swap = (o, six) => { if (Array.isArray(o)) o.forEach((x) => swap(x, six)); else if (o && typeof o === "object") { if (typeof o.p === "string") { o.p = o.p.replace(/ beside /g, " near "); if (six) o.p = o.p.replace(/\{deityRef(:poss)?\}/g, "{place$1}"); } Object.values(o).forEach((x) => swap(x, six)); } };
   for (const key of Object.keys(out.deities.styles)) swap(out.deities.styles[key], SIX_D.has(key));
 }
-writeFileSync(new URL("../src/data/north5a.json", import.meta.url), `${JSON.stringify(out)}\n`);
+writeFileSync(new URL("../src/data/north5a.json", import.meta.url), `${JSON.stringify(closeSensitive(out))}\n`);
 await import("./north5a/patchPools.mjs");
 console.log("wrote src/data/north5a.json", { pools: Object.keys(out.vocab.pools).length, wilds: out.wilds.cultureShapes.length, waters: out.waters.cultureShapes.length, routes: out.routes.cultureShapes.length });

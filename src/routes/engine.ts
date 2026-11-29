@@ -5,6 +5,7 @@
 // factor, places, saints and safeguards, bynames' ranks, the tribal engine's peoples and realms'
 // short names. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -739,7 +740,7 @@ function compassValues(ctx: Ctx, token: string): string[] {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateRouteNames(options: RouteOptions): RouteBatch {
-  return mendBatch(generateRouteNamesUnmended(options));
+  return mendBatch(generateRouteNamesUnmended(withoutFantasy(options)));
 }
 
 /** §7: a batch of unique route names. */

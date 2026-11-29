@@ -4,6 +4,7 @@
 // Words come from the shared settlement pools (settlement/vocab.ts, with vocabulary packs); colours
 // from group names, saints from group names, places from the route engine. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import lensData from "../data/lens.json";
 import { townSource } from "../bynames/engine";
 import { sensitiveParent, breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
@@ -505,7 +506,7 @@ export function deityCulture(key: string | undefined): { culture: string; notice
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateDeityNames(options: DeityOptions): DeityBatch {
-  return mendBatch(generateDeityNamesUnmended(options));
+  return mendBatch(generateDeityNamesUnmended(withoutFantasy(options)));
 }
 
 const takesFrames = (options: DeityOptions): boolean => !(options.signature === false || (options.kind && options.kind !== "deity") || (options.kinds && !options.kinds.includes("deity")) || options.domain || (options.gender && options.gender !== "any") || (options.names && options.names !== "titles") || options.series || options.forms || options.shape);

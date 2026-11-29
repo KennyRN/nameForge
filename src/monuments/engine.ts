@@ -6,6 +6,7 @@
 // the name the places around it take (§8), and streets, squares, districts, inns and the settlement
 // kit draw monuments back from here (§11–§12). No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -479,7 +480,7 @@ function siteOf(shape: MonumentShape, text: string, values: Record<string, strin
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateMonumentNames(options: MonumentOptions): MonumentBatch {
-  return mendBatch(generateMonumentNamesUnmended(options));
+  return mendBatch(generateMonumentNamesUnmended(withoutFantasy(options)));
 }
 
 /** §4–§9: a batch of unique monument and statue names. */

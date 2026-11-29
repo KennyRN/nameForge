@@ -4,6 +4,7 @@
 // and reuses its places, peoples, kingdoms and capitals, the group engine's weighted draws and tone
 // factor, the river and vessel engines, the star draw and the space safeguards. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
@@ -626,7 +627,7 @@ export const watersHasSeries = (module: WatersModule) => SERIES_MODULES.has(modu
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateWatersNames(options: WatersOptions): WatersBatch {
-  return mendBatch(generateWatersNamesUnmended(options));
+  return mendBatch(generateWatersNamesUnmended(withoutFantasy(options)));
 }
 
 /** §7: a batch of unique names for one of the four modules. */

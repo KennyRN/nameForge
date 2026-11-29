@@ -5,6 +5,8 @@
 // words exist (§3.1). Every draw comes from one seeded stream; the pipeline runs tradition → biome →
 // group type → perspective and tone → theme → template → words → rendering → safeguards (§4).
 
+import { fantasyClosed } from "../fantasyGate";
+import { withoutFantasy } from "../fantasyGate";
 import { mendBatch } from "../grammarFix";
 import "../lexiconWiring";
 import { drawSeed, registerResolver } from "../fill";
@@ -1392,7 +1394,7 @@ export interface TribalBatchResult {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateTribalNames(options: TribalOptions & { count: number; seed?: number }): TribalBatchResult {
-  return mendBatch(generateTribalNamesUnmended(options));
+  return mendBatch(generateTribalNamesUnmended(withoutFantasy(options)));
 }
 
 /** §4: `count` names, unique case-insensitively, at most count × 50 attempts. */
@@ -1402,7 +1404,7 @@ function generateTribalNamesUnmended(options: TribalOptions & { count: number; s
   if (options.signature === false || options.constraints || (options.biome && options.biome !== "homeland") || options.biomeData) return batch;
   const tradition = findTradition(options.tradition)?.key;
   if (!tradition || tradition === "germanic" || !contentKey(tradition)) return batch;
-  return { ...batch, names: applySignature(batch.names.map((n) => ({ ...n, text: n.name })), "tribalNames", tradition, batch.seed, { quota: true, ctx: { fantastic: true }, allowed: OWN_STREAM.slice(8).concat(["arabian", "westAfrican", "steppe", "bantu"]).includes(tradition) ? (text: string) => text.split(" ").length <= TRIBAL_DATA.lengthCaps[options.register ?? "plain"] : undefined }).map((n) => (n.text === n.name ? (({ text: _t, ...rest }) => rest)(n) as TribalName : ({ ...(({ text: _t, ...rest }) => rest)(n), name: n.text, inText: inTextOf(n.text) } as TribalName))) };
+  return { ...batch, names: applySignature(batch.names.map((n) => ({ ...n, text: n.name })), "tribalNames", tradition, batch.seed, { quota: true, ctx: { fantastic: !fantasyClosed(tradition) }, allowed: OWN_STREAM.slice(8).concat(["arabian", "westAfrican", "steppe", "bantu"]).includes(tradition) ? (text: string) => text.split(" ").length <= TRIBAL_DATA.lengthCaps[options.register ?? "plain"] : undefined }).map((n) => (n.text === n.name ? (({ text: _t, ...rest }) => rest)(n) as TribalName : ({ ...(({ text: _t, ...rest }) => rest)(n), name: n.text, inText: inTextOf(n.text) } as TribalName))) };
 }
 
 /** 5d §14.1 item 5: the eight traditions 5c added read their parent's tables, so each draws on a stream of its own (the same seed no longer gives "Spear Folk" in all of them). */

@@ -4,6 +4,7 @@
 // vocabulary packs); places, realms and figures from the route engine, saints and companies from group
 // names, animals from bynames. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import "../lexiconWiring";
@@ -1055,7 +1056,7 @@ function applyValues(ladder: MoneyLadder, coins: MoneyName[]) {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateMoneyNames(options: MoneyOptions): MoneyBatch {
-  return mendBatch(generateMoneyNamesUnmended(options));
+  return mendBatch(generateMoneyNamesUnmended(withoutFantasy(options)));
 }
 
 /** §6: a batch of unique money names; a coinage when the series says so (§9, §10). */

@@ -4,6 +4,7 @@
 // vocabulary packs); places, peoples, realms, people and figures come from the route engine, dynasties
 // from realms, epithets from bynames, colours and numbers from group names. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { drawSeed, registerResolver } from "../fill";
@@ -401,7 +402,7 @@ function plans(ctx: Ctx, kind: EventKind, only?: string): [EventShape, number][]
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateEventNames(options: EventOptions): EventBatch {
-  return mendBatch(generateEventNamesUnmended(options));
+  return mendBatch(generateEventNamesUnmended(withoutFantasy(options)));
 }
 
 /** §6: a batch of unique event names; with series on, a chronicle in order (§8). */

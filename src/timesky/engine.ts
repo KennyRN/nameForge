@@ -3,6 +3,7 @@
 // settlement pools (with vocabulary packs); gods, saints, places, realms and events from the deities,
 // groups, routes and events engines; lands from biomes. One seeded stream a batch. No Obsidian imports.
 
+import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -1365,7 +1366,7 @@ export const timeKindDefault = (module: "calendar" | "sky"): TimeKind => (module
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateTimeSkyNames(options: TimeSkyOptions): TimeBatch {
-  return mendBatch(generateTimeSkyNamesUnmended(options));
+  return mendBatch(generateTimeSkyNamesUnmended(withoutFantasy(options)));
 }
 
 function generateTimeSkyNamesUnmended(options: TimeSkyOptions): TimeBatch {

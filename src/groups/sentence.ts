@@ -4,6 +4,7 @@
 // clause's (one sentence brief §4, §7.2). Built as segments like the tribal sentence.
 // No Obsidian imports.
 
+import { fantasyClosed, withoutFantasy } from "../fantasyGate";
 import { chooseLens, eraWorldSegments } from "../lensSentence";
 import { lensClause, registerLensRules } from "../lensView";
 import { scalePhrase, scaleInfo, scalesFor, type ScaleChoice } from "../space/scale";
@@ -148,10 +149,12 @@ function highlightedFor(menu: { id: string }[], key: string): string | undefined
   return readers.length === 1 ? readers[0].id : undefined;
 }
 
-export function groupSentence(state: GroupSentenceState, family: GroupFamily): GroupSegment[] {
+export function groupSentence(asked: GroupSentenceState, family: GroupFamily): GroupSegment[] {
+  const state = withoutFantasy(asked);
   const out: GroupSegment[] = [];
   const tradition = TRIBAL_TRADITIONS.find((t) => t.key === state.tradition) ?? TRIBAL_TRADITIONS[0];
-  const menu = cultureMenu(state);
+  // Supernatural courts are not offered to a culture closed to fantasy.
+  const menu = cultureMenu(state).filter((c) => family.section !== "supernaturalCourts" || !fantasyClosed(c.id));
   // A stored tradition is shown with its own label until a culture is picked (one sentence brief rule 4).
   const picked = state.culture ? menu.find((c) => c.id === state.culture) : undefined;
   out.push({

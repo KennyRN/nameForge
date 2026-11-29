@@ -523,10 +523,6 @@ export const FOLKLORE_5B = {
   "american": [
    "Jackalope Gate!"
   ],
-  "andean": [
-   "Talking Condor Tower!",
-   "Golden Llama Tower!"
-  ],
   "arabic": [
    "Roc Tower!"
   ],
@@ -586,9 +582,6 @@ export const FOLKLORE_5B = {
   "persian": [
    "Simurgh Gate!"
   ],
-  "polynesian": [
-   "Little People's Gate!"
-  ],
   "portuguese": [
    "Werewolf Gate!",
    "Moorish Maiden Fort!"
@@ -616,10 +609,6 @@ export const FOLKLORE_5B = {
  "nbInnInn": {
   "american": [
    "Giant Lumberjack Lodge!"
-  ],
-  "andean": [
-   "Golden Llama Rest!",
-   "Stone Giant Lodge!"
   ],
   "aztec": [
    "Water Dog Rest!"
@@ -649,10 +638,6 @@ export const FOLKLORE_5B = {
    "Forest Dwarf Rest!",
    "Stone Giant Rest!"
   ],
-  "polynesian": [
-   "Giant Octopus Inn!",
-   "Talking Shark Inn!"
-  ],
   "scandinavian": [
    "Water Horse Rest!"
   ],
@@ -667,10 +652,6 @@ export const FOLKLORE_5B = {
   ]
  },
  "nbMonMemorial": {
-  "andean": [
-   "Talking Condor Statue!",
-   "Golden Llama Statue!"
-  ],
   "aztec": [
    "Weeping Woman Statue!",
    "Water Dog Statue!"
@@ -698,9 +679,6 @@ export const FOLKLORE_5B = {
    "Cave Lord Tablet!",
    "Forest Dwarf Statue!"
   ],
-  "polynesian": [
-   "Little People's Memorial!"
-  ],
   "portuguese": [
    "Werewolf Memorial!"
   ],
@@ -712,11 +690,6 @@ export const FOLKLORE_5B = {
   ]
  },
  "nbStreetStreet": {
-  "andean": [
-   "Golden Llama Way!",
-   "Stone Giant Walk!",
-   "Talking Condor Walk!"
-  ],
   "aztec": [
    "Water Dog Way!",
    "Mountain Dwarf Way!"
