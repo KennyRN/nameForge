@@ -24,7 +24,7 @@ export const POOLS = {
   tradeGuilds: {
     pre: p("0:Cutlers@MD-EM|0:Armourers@MD-EM|0:Bowyers@MD-EM|0:Chandlers@MD-EM|0:Glaziers@MD-EM|0:Lorimers@MD-EM|0:Pewterers@MD-EM|0:Scriveners@MD-EM|0:Salters@MD-EM|0:Potters@AN-EM|0:Bronzesmiths@AN-MD|0:Salt Boilers@AN-MD|0:Amber Traders@AN-MD|0:Weavers of the Hall@AN-EM|1:Beeswax@AN-EM|1:Ale@AN-EM|1:Dyes@AN-EM|1:Hides@AN-EM|2:Market Court@MD-EM|2:Fair Ground@AN-EM|2:Toll House@MD-EM"),
     mod: p("0:Engineers@ST-MO|0:Railwaymen@ST-MO|0:Dockers@ST-MO|0:Typesetters@ST-MO|0:Telegraphists@ST-MO|0:Co-operators@ST-MO|0:Tramwaymen@ST-MO|0:Electricians@MO|1:Steel@ST-MO|1:Newsprint@ST-MO|1:Cotton@ST-MO|1:Cement@ST-MO|2:Union Hall@ST-MO|2:Co-operative Store@ST-MO|2:Works@ST-MO"),
-    fant: p("0:Dwarf Smiths@*|0:Gnome Assayers@*|0:Elf Weavers@*|1:Mithril@*|1:Dragonglass@*|2:Hall Under the Mountain@*"),
+    fant: p("0:Dwarf Smiths@*|0:Gnome Assayers@*|0:Elf Weavers@*|1:Fairy Silver@*|1:Black Glass@*|2:Hall Under the Mountain@*"),
   },
   adventureCompanies: {
     pre: p("0:Wayfaring Band@AN-EM|0:Questing Knights@MD-EM|0:Merchant Venture@MD-EM|0:Pilgrim Band@MD-EM|0:Hunting Party@AN-EM|0:Sea Rovers@AN-EM|0:Caravan@AN-EM|1:Grail Quest@MD-EM|1:Dragon Hunt@MD-EM|1:Lost Kingdom Search@AN-EM|2:Shield and Banner@MD-EM|2:Cog@MD-EM|2:Boar Spear@AN-EM"),

@@ -24,6 +24,9 @@ export function isRealTownName(name: string): boolean {
   return TOWNS.has(words.slice(i).join(" "));
 }
 
+/** Style tables brief §5.4: a famous invented race, place, ship, faction, planet or thing, which no fixed name or fill may be. */
+export const FICTION_NAMES: readonly string[] = (data as unknown as { fiction: string[] }).fiction;
+
 // Northern Europe brief 5c §13.4: the well-known real groups, realms, craft and objects (the Hanseatic League, the Black Watch, the Mary Rose…).
 const GROUPS = new Set(((data as unknown as { groups: string[] }).groups).map((n) => n.toLowerCase().replace(/^the\s+/, "")));
 const REAL_PHRASE = new RegExp(
