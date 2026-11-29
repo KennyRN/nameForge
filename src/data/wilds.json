@@ -2292,7 +2292,18 @@
      "t": [
       "strange"
      ]
-    }
+    },
+  {"p": "The {hfAdj} Mountains", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The {hfMark} Heights", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Mountains of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Crowns of the Elder Kings", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Dragon-Backed Thrones", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Wyrm's Ribs", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Barrows of Giants", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Sleepy Giant Hills", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Bumbling Troll Heights", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Mountains That Walk", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Teeth of Yesterday", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "peak": [
     {
@@ -2530,7 +2541,18 @@
      "t": [
       "strange"
      ]
-    }
+    },
+  {"p": "The {hfAdj} Peak", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Horn", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Peak of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Throne of Stars", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Phoenix Crown", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Hollow King's Spire", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Oathbreaker's Fang", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Giant's Nightcap", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Old Griffin's Perch", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Peak That Dreams", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Backward Summit", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "ridge": [
     {
@@ -2635,7 +2657,18 @@
      "w": 2,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Edge", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Ridge", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Spine", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Starfire Wall", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The High King's Rampart", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Gibbet Wyrm Edge", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Ridge of Broken Oaths", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Dancing Pixie Edge", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Troll's Elbow", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Ridge That Hums", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Sleeping Serpent's Back", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "pass": [
     {
@@ -4028,7 +4061,18 @@
      "t": [
       "strange"
      ]
-    }
+    },
+  {"p": "The {hfAdj} Forest", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The {hfMark} Wood", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Forest of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Crownwood of Ages", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Elder Kings' Greenwood", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Forest of Hanging Oaths", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Wyrm-Blighted Weald", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Giggling Wood", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Pixies' Tangle", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Forest That Remembers", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Wood That Walks Home", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "grove": [
     {
@@ -4179,7 +4223,18 @@
      "t": [
       "strange"
      ]
-    }
+    },
+  {"p": "The {hfAdj} Grove", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Grove", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Grove of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Grove of the Star Throne", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Phoenix Bower", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Hollow King's Copse", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Strangling Elder Grove", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Honeyed Fey Bower", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Tipsy Dryad's Copse", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Grove of Backward Leaves", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Singing Mirror Trees", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "clearing": [
     {
@@ -4321,7 +4376,18 @@
      "t": [
       "strange"
      ]
-    }
+    },
+  {"p": "The {hfAdj} Glade", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Clearing", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Glade", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Glade of Crowned Stags", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The High Moot of Elves", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Glade of Black Rites", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Oathbreaker's Stump", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Fairy Picnic Ground", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Dancing Toadstool Ring", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Clearing Where Time Naps", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Glade That Moves", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "ride": [
     {
@@ -5178,7 +5244,18 @@
       "NF",
       "IS"
      ]
-    }
+    },
+  {"p": "The {hfAdj} Waste", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The {hfMark} Sands", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Desert of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Empire of Glass Sands", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Sun King's Waste", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Bone Wyrm Desert", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Waste of Fallen Thrones", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Djinn's Sandpit", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Merry Mirage", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Desert That Sings at Dusk", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Sea of Sleeping Sands", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "dune": [
     {
@@ -5243,7 +5320,18 @@
      "p": "{folkUncanny} Dune",
      "w": 1,
      "f": "unc"
-    }
+    },
+  {"p": "The {hfAdj} Dunes", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Dunes", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Drifts", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Golden Dragon Dunes", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Sunfire Crests", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Dunes of Buried Hosts", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Shifting Barrows", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Tumbling Imp Dunes", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Camel Wizard's Humps", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Dunes That Crawl", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Whispering Red Crests", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "plain": [
     {
@@ -5450,7 +5538,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Rock", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Pillar", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Rock of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Altar of the Sun Wyrm", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Colossus of Dawn", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Skull of the Last Giant", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Oathbreaker's Gibbet Rock", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Djinn's Footstool", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Winking Stone Face", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Floating Anvil", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Rock with No Shadow", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "canyon": [
     {
@@ -6345,7 +6444,18 @@
       "NF",
       "IS"
      ]
-    }
+    },
+  {"p": "The {hfAdj} Moor", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Moor", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Moor of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Moor of the Elder Crown", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Starfall Heath", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Barrow-King's Moor", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Weeping Wyrm Moss", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Brownie's Back Garden", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Pixie-Led Heath", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Moor That Rearranges Itself", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Heath of Second Sight", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "hill": [
     {
@@ -6490,7 +6600,18 @@
      "t": [
       "strange"
      ]
-    }
+    },
+  {"p": "The {hfAdj} Hill", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Howe", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Hill of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Hill of the Crowned Sleeper", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Dragonwatch Howe", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Barrow of the Hollow King", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Doom Wyrm Howe", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Pixie Pudding Hill", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Snoring Giant", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Hill That Breathes", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Hollow Hill of Echoes", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "bog": [
     {
@@ -6925,7 +7046,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Stone", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Stones", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Menhir", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Crowning Stone of Kings", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Starfire Menhir", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Wyrm-Blood Altar", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Stones of the Unforgiven", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Wishing Troll", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Tipsy Dancers", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Stone That Answers", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Uncountable Sisters", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "track": [
     {
@@ -7237,7 +7369,18 @@
      "t": [
       "strange"
      ]
-    }
+    },
+  {"p": "The {hfAdj} Marsh", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Fen", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Marsh of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Fen of the Sunken Crown", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Moon Queen's Mere-Lands", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Drowned Host Marshes", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Hydra's Wallow", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Frog Prince's Fen", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Will-o'-Wisp Dancing Ground", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Marsh That Dreams", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Fen of Upturned Stars", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "bog": [
     {
@@ -7318,7 +7461,18 @@
      "w": 1,
      "f": "mood",
      "of": true
-    }
+    },
+  {"p": "The {hfAdj} Bog", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Mire", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Quag", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Bog of Buried Regalia", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Phoenix Egg Mire", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Oathbreakers' Quag", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Swallowing Lich Mire", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Old Troll's Bathtub", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Chuckling Mud", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Bog That Gives Things Back", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Mire of Lost Hours", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "swamp": [
     {
@@ -7779,7 +7933,18 @@
      "p": "{folkUncanny} Island",
      "w": 1,
      "f": "unc"
-    }
+    },
+  {"p": "The {hfAdj} Eyot", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Holm", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Isle of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Isle of the Sleeping Sword", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Starlit Sanctuary Holm", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Hag Queen's Eyot", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Isle of Corpse Lanterns", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Heron Wizard's Holm", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Merry Newt Isle", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Eyot That Drifts Upstream", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Isle Seen Only Once", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "causeway": [
     {
@@ -8193,7 +8358,18 @@
       "NF",
       "IS"
      ]
-    }
+    },
+  {"p": "The {hfAdj} Plains", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Steppe", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Plains of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Fields of the Elder Host", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Griffin Kings' Plain", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Plain of a Thousand Barrows", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Wyrm-Burnt Steppe", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Centaurs' Gallop", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Laughing Grass Sea", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Plain Where Echoes Graze", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Grass That Walks by Night", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "down": [
     {
@@ -8288,7 +8464,18 @@
      "w": 1,
      "f": "sai",
      "rt": "down"
-    }
+    },
+  {"p": "The {hfAdj} Downs", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Down", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Down", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Downs of the Chalk Dragon", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Sunfire Wolds", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Gallows Wyrm Downs", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Grave-Wraith Wolds", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Giant's Picnic Downs", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Skipping Pixie Wolds", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Downs That Turn Over", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Chalk Figure's Walk", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "meadow": [
     {
@@ -8380,7 +8567,18 @@
      "w": 2,
      "f": "twn",
      "bt": "alpine"
-    }
+    },
+  {"p": "The {hfAdj} Meadow", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Lea", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Meadow of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Coronation Meadow of Elves", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Phoenix Lea", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Meadow of Silent Knights", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Bone Blossom Lea", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Unicorns' Nursery", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Buttercup Spell Meadow", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Meadow Always at Noon", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Lea of Talking Flowers", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "heath": [
     {

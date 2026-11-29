@@ -50,7 +50,7 @@ export interface LensRegion {
 export interface LensTargets {
   cultures: Record<"core" | "second" | "local", { words: number; shapes: number }>;
   era: number;
-  style: { words: number; shapes: number };
+  style: { words: number; shapes: number; kindWords: number; kindShapes: number; tone: number };
   tone: number;
   toneKeys: string[];
   region: number;

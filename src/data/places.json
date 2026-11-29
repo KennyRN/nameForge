@@ -959,7 +959,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Realm", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The {hfMark} Lands", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Realm of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Kingdom of the Dawn Throne", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Elder Dominion", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Blighted Crown Lands", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Realm of the Lich Lord", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Merry Kingdom of Winks", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Land of Plentiful Pies", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Country That Is Not Mapped", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Realm Behind the Mist", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "shire": [
     {
@@ -1027,7 +1038,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Shires", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Hundred", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Fief", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Griffin Lords' County", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Wardenry of the High Mages", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Hollow Hundred", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Gibbet Wyrm Riding", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Pixies' Riding", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Dumpling Wizard's Hundred", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Hundred of Odd Doors", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Riding That Moves at Midsummer", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "march": [
     {
@@ -1231,7 +1253,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The Parish of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Parish", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Parish", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Saintless Parish of the Star Spire", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Parish of the Dragon Bell", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Graveghast Parish", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Parish of Empty Cradles", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Brownie-under-Thatch", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Little Spellbinding-in-the-Wold", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Much Dreaming Parva", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Parish with Two Midnights", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "folk": [
     {
@@ -1427,7 +1460,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Brook", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Beck", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Burn", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Silver Stream of Queens", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Dragongold Water", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Wyrmblood Beck", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Weeping Oath Burn", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Giggling Nixie Brook", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Wizard's Drip", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Brook That Flows Uphill", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "Whisperwater", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "spring": [
     {
@@ -1781,7 +1825,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Mere", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Water", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Lake of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Mirror of the Star Throne", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Lake of the Waiting Sword", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Drowned King's Mere", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Kraken Tarn", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Mermaid's Paddling Pool", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Jolly Kelpie Mere", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Lake That Dreams of the Sea", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Mere with No Bottom", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "falls": [
     {
@@ -1873,7 +1928,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Falls", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Force", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Leap", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Crownfall Cataract", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Phoenix Veil Falls", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Hanged Giant's Force", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Thundering Wyrm Spout", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Troll's Shower", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Rainbow Pixie Force", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Falls That Rise", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Silent Cataract of Voices", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "riverland": [
     {
@@ -2178,7 +2244,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Hill", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Tor", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Hill of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Throne Tor of the Elf Kings", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Dragon Beacon Hill", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Mound of the Hollow King", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Lich Tor", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Tickled Giant Hill", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Pixies' Humpback", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Hill That Is a Sleeper", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Hill of Doors", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "ridge": [
     {
@@ -2280,7 +2357,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Ridge", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Edge", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Hogback", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Rampart of the Star Queen", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Phoenix Flame Edge", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Wyrmbone Ridge", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Edge of Fallen Banners", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Troll's Slide", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Wizard's Wobble Ridge", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Ridge That Coils", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Edge of Another World", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "valley": [
     {
@@ -2404,7 +2492,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Vale", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Dale", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Vale of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Vale of Everlasting Kings", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Sunfire Dale", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Dale of Dry Bones", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Oathbreaker's Bottom", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Vale of Long Naps", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Honeyspell Dale", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Valley Without Echoes", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Dale Where Yesterday Lingers", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "combe": [
     {
@@ -2738,7 +2837,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Field", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Acre", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Furlong", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Field of the Phoenix Harvest", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "King's Dragon-Furrow", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Wyrm-Salted Acre", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Field of Sown Teeth", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Scarecrow Wizard's Patch", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Pixie Turnip Piece", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Field That Ploughs Itself", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "Moonbarley Acre", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "enclosure": [
     {
@@ -2814,7 +2924,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Close", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Fold", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Paddock", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Griffin Paddock", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Unicorn Stud of Kings", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Bone-Fenced Fold", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Manticore Pen", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Hobgoblin's Pinfold", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Dragonling Nursery Close", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Fold with No Gate", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Counting-Sheep Paddock", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "farm": [
     {
@@ -2929,7 +3050,18 @@
      "w": 1,
      "f": "myth",
      "sty": ["high-fantasy"]
-    }
+    },
+  {"p": "The {hfAdj} Grange", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Farm", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Steading", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Star-Orchard Grange", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Golden Hen Manor Farm", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Blackrune Steading", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Farm of the Last Scream", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Bumbling Spell Farm", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Giant's Smallholding", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Nightharvest Grange", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Farm Where Eggs Whisper", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
    ],
    "common": [
     {

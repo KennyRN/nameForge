@@ -278,7 +278,18 @@
         {"p":"{river} Sea","w":2,"f":"riv","e":["AN","MD"],"c":["british"],"rt":"riverSea"},
         {"p":"Sea of {mariaWord}","w":4,"f":"maria","of":true,"t":["strange"]},
         {"p":"{seaMonster} Sea","w":3,"f":"mon","e":["AN","MD","EM","ST","MO","NF"],"t":["strange"],"sty":["high-fantasy"]},
-        {"p":"{seaMonster} Sea","w":4,"f":"mon","e":["IS"]}
+        {"p":"{seaMonster} Sea","w":4,"f":"mon","e":["IS"]},
+  {"p": "The {hfAdj} Sea", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The {hfMark} Sea", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Sea of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Sea of the Dawn Crown", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Emperor Serpent's Ocean", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Sea of Drowned Banners", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Leviathan's Maw", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Mermaids' Millpond", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Bubbling Sprite Sea", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Sea That Dreams", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Glass-Still Ocean of Voices", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
       ],
       "bay": [
         {"p":"{town} Bay","w":14,"f":"twn","t":["plain"]},
@@ -298,7 +309,18 @@
         {"p":"Bight of {town}","w":2,"f":"twn","of":true,"e":["EM","ST","MO","NF","IS"]},
         {"p":"False Bay","w":1,"f":"false","e":["EM","ST","MO","NF","IS"]},
         {"p":"{folkUncanny} Bay","w":2,"f":"unc","t":["strange"]},
-        {"p":"{seaMonster} Bay","w":2,"f":"mon","t":["grim"],"sty":["high-fantasy"]}
+        {"p":"{seaMonster} Bay","w":2,"f":"mon","t":["grim"],"sty":["high-fantasy"]},
+  {"p": "The {hfAdj} Bay", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Bay", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Haven", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Bay of the Golden Fleet of Elves", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Sea-Dragon Anchorage", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Wreckwyrm Bay", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Bight of Sunken Oaths", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Selkie's Cradle", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Merrow Frolic Bay", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Bay Where Tides Stand Still", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "Moonwrack Bight", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
       ],
       "inlet": [
         {"p":"Firth of {river}","w":10,"f":"riv","of":true,"c":["british","norse"],"rt":"firth","bt":"fjord"},
@@ -315,7 +337,18 @@
         {"p":"{explorerMood} Arm","w":2,"f":"mood","e":["EM","ST","MO","NF","IS"],"bt":"fjord"},
         {"p":"{town} Voe","w":6,"f":"twn","c":["british","norse"],"rt":"northIsle"},
         {"p":"{river} Estuary","w":4,"f":"riv","e":["ST","MO","NF","IS"],"t":["plain"]},
-        {"p":"{river} Mouth","w":3,"f":"riv","t":["plain"]}
+        {"p":"{river} Mouth","w":3,"f":"riv","t":["plain"]},
+  {"p": "The {hfAdj} Firth", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Inlet", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Fjord", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Fjord of the Giant-Kings' Longships", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Starfire Sound", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Corpse-Light Creek", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Gullet of the Deep Wyrm", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Otter Wizard's Creek", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Tickling Tide Inlet", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Inlet That Goes On Forever", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "Echo-Sleeper Fjord", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
       ],
       "strait": [
         {"p":"Strait of {town}","w":10,"f":"twn","of":true},
@@ -383,7 +416,18 @@
         {"p":"{holy:poss} Head","w":4,"f":"sai","c":["christian"]},
         {"p":"{endWord} End","w":2,"f":"qual","t":["grand"]},
         {"p":"False Point","w":1,"f":"false"},
-        {"p":"{town} Promontory","w":2,"f":"twn","c":["roman","greek-byzantine"],"t":["grand"]}
+        {"p":"{town} Promontory","w":2,"f":"twn","c":["roman","greek-byzantine"],"t":["grand"]},
+  {"p": "The {hfAdj} Head", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Ness", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Cape of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Beacon Cape of the Elder Kings", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Griffinwatch Head", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Wrecker Wyrm Point", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Cape of Last Farewells", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Waving Giant Head", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Puffin Mage's Nose", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Headland That Turns Its Face", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "Cape Mirage-of-Towers", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
       ],
       "cliff": [
         {"p":"{seaColour} Cliffs","w":8,"f":"col","bt":"cliff"},
@@ -450,7 +494,18 @@
         {"p":"{town} Fleet","w":2,"f":"twn","c":["british"],"rt":"fleet"},
         {"p":"{town} Lagoon","w":4,"f":"twn","bt":"tropic","cx":{"west-african":3}},
         {"p":"{town} Pass","w":3,"f":"twn","bt":"tropic","cx":{"polynesian":5}},
-        {"p":"Mermaid's Cove","w":1,"f":"unc","rt":"cove","t":["light"]}
+        {"p":"Mermaid's Cove","w":1,"f":"unc","rt":"cove","t":["light"]},
+  {"p": "The {hfAdj} Cove", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Cove", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Cove", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Cove of the Silver Swan-Ships", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Trident King's Quay", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Siren's Boneyard Cove", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Cove of the Wyrm-Banners", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Pirate Pixie Cove", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Napping Selkie Strand", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Cove Beneath the Waves", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "Moonshell Hollow Cove", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
       ],
       "island": [
         {"p":"{town} Island","w":8,"f":"twn","t":["plain"]},
@@ -477,7 +532,18 @@
         {"p":"{town} Atoll","w":3,"f":"twn","bt":"tropic","cx":{"polynesian":5}},
         {"p":"{person} Archipelago","w":2,"f":"per","e":["ST","MO","NF","IS"],"t":["grand"]},
         {"p":"{explorerMood} Island","w":3,"f":"mood"},
-        {"p":"The Drowned Isle of {town}","w":1,"f":"twn","of":true,"t":["strange"],"sty":["high-fantasy"]}
+        {"p":"The Drowned Isle of {town}","w":1,"f":"twn","of":true,"t":["strange"],"sty":["high-fantasy"]},
+  {"p": "The {hfAdj} Isle", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Isle", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Isle of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Isle of the Evergreen Throne", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Sapphire Phoenix Isle", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Isle of the Bone Tower", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Wyrm-Sleep Rock", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Isle of Dancing Crabs and Wizards", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Honeymead Holm", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Island That Sails", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Isle That Is a Shell", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
       ],
       "coast": [
         {"p":"{town} Coast","w":6,"f":"twn","t":["plain"]},
@@ -514,7 +580,18 @@
         {"p":"The {lengthAdj} {depthNumber}","w":3,"f":"qual","e":["EM","ST","MO"],"rt":"fourteens"},
         {"p":"{seaCreature} Grounds","w":3,"f":"crt","t":["plain"]},
         {"p":"{folkUncanny} Ground","w":2,"f":"unc","t":["strange"]},
-        {"p":"{ship} Bank","w":2,"f":"ship"}
+        {"p":"{ship} Bank","w":2,"f":"ship"},
+  {"p": "The {hfAdj} Bank", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Shoals", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Sands", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Dragon Hoard Bank", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Sunfire Gold Shallows", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Graveyard of Oathbreakers' Keels", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Wraithwater Shoals", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Walrus Wizard's Wallow", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Sandcastle Sprite Bank", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Bank That Is a Sleeping Whale", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Vanishing Moon Shoals", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
       ],
       "reef": [
         {"p":"{town} Reef","w":8,"f":"twn","t":["plain"]},
@@ -533,7 +610,18 @@
         {"p":"The {town} Pinnacle","w":2,"f":"twn"},
         {"p":"{town} Breakers","w":2,"f":"twn"},
         {"p":"Outer {town} Reef","w":2,"f":"twn","bt":"tropic"},
-        {"p":"{seaMonster} Reef","w":2,"f":"mon","t":["grim"],"sty":["high-fantasy"]}
+        {"p":"{seaMonster} Reef","w":2,"f":"mon","t":["grim"],"sty":["high-fantasy"]},
+  {"p": "The {hfAdj} Reef", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Rocks", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Teeth", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Coral Crown of the Sea King", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Pearl Throne Reef", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Drowned Giant's Knuckles", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Shipbane Wyrm Reef", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Mermaid's Comb", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Tickle-Keel Ledges", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Reef That Shifts at Night", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Singing Skerries", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
       ],
       "deep": [
         {"p":"{town} Deep","w":8,"f":"twn","t":["plain"]},
@@ -595,7 +683,18 @@
         {"p":"{town} Spitway","w":2,"f":"twn","c":["british"],"rt":"estuary"},
         {"p":"{town} Gut","w":2,"f":"twn"},
         {"p":"{town} Fairway","w":2,"f":"twn","e":["ST","MO"],"t":["plain"]},
-        {"p":"{town} Run","w":2,"f":"twn"}
+        {"p":"{town} Run","w":2,"f":"twn"},
+  {"p": "The {hfAdj} Channel", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Passage", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Gut", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Royal Road of the Swan-Ships", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Starlit Narrows", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Kraken's Throat", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Passage of the Drowned Oath", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Dolphin Bard's Run", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Merry Merrow Gut", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Channel Open One Day in Seven", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Backward-Tide Passage", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
       ]
     }
   },

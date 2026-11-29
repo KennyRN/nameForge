@@ -4,6 +4,8 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { animalEras, ANIMALS, ORDINARY, REAL } from "./retag.mjs";
 import { FOLKLORE_5A, FOLKLORE_5B, ORDINARY_ADDED } from "./folklore.mjs";
 import { ERAS, textOf } from "./rules.mjs";
+import { content72, progress72 } from "./progress.mjs";
+import { NEAR_COPIES } from "./content-land.mjs";
 
 const DATA = new URL("../../src/data/", import.meta.url);
 const STYLES = Object.fromEntries(JSON.parse(readFileSync(new URL("lens.json", DATA), "utf8")).styles.map((s) => [s.key, s.eras]));
@@ -72,7 +74,7 @@ const line = (w) => `| ${cell(w.text)} | ${w.tags.join(", ")} | ${w.n} | ${[...w
 // The owner's decisions: every entry the first sorting was unsure of, in one of three groups.
 const FIRST_UNSURE = JSON.parse(readFileSync(new URL("./unsure.json", import.meta.url), "utf8"));
 const eraText = (eras) => (eras.length === ERAS.length ? "all eras" : eras.length === 1 ? eras[0] : `${eras[0]}-${eras[eras.length - 1]}`);
-const folklore = FIRST_UNSURE.filter((w) => !ORDINARY.has(w) && !REAL.has(w) && !(ANIMALS.has(w) && !list.some((r) => r.text === w)));
+const folklore = FIRST_UNSURE.filter((w) => !NEAR_COPIES.some(([was]) => was === w)).filter((w) => !ORDINARY.has(w) && !REAL.has(w) && !(ANIMALS.has(w) && !list.some((r) => r.text === w)));
 const newWords = [FOLKLORE_5A, FOLKLORE_5B].flatMap((t) => Object.entries(t).flatMap(([pool, by]) => Object.entries(by).map(([culture, words]) => `| ${culture} | ${pool} | ${words.map((w) => w.slice(0, -1)).join(", ")} |`))).sort();
 const tagsOf = (w) => [...new Set(list.filter((r) => r.text === w).flatMap((r) => r.tags))].join(", ");
 
@@ -107,12 +109,14 @@ writeFileSync(
     "",
     "## High fantasy's own shapes, recounted after Part C",
     "",
-    "Target 4. **Style shapes** are high fantasy's own, shared by every culture: they carry the style route. A kind with fewer than four takes that fraction of the share (`lens.json` → `styleLayer.fullAt`), and the culture's patterns fill the rest. **Culture-based** shapes are a culture's own fantastic patterns, drawn on the culture route (the 5c frames are not counted). Every module not listed (bynames, titles, realms, every group module, every vehicle module) has no shared high-fantasy shape tagged in the data, so the fallback carries high fantasy there until 7a-2.",
+    "Target 4. **Style shapes** are high fantasy's own, shared by every culture: they carry the style route. A kind with fewer than four takes that fraction of the share (`lens.json` → `styleLayer.fullAt`), and the culture's patterns fill the rest. **Culture-based** shapes are a culture's own fantastic patterns, drawn on the culture route (the 5c frames are not counted). Modules not listed are not recounted here: see the 7a-2 progress section below and docs/coverage.md for what each module has now.",
     "",
     "| Module | Style shapes | Culture-based shapes (a culture) |",
     "|---|---|---|",
     ...recount,
     "",
+    ...progress72(),
+    ...content72(),
     "## The retagging (the owner's decisions)",
     "",
     `The first sorting was unsure of ${FIRST_UNSURE.length} rows. Each is in one of three groups. Ordinary words and real names are set in \`scripts/style7a/retag.mjs\`. Words tagged by mistake came mostly from one rule, in the 5a noun lists and the 5b lists of streets, inns, buildings and monuments: the ninth word of a list was made fantastic by its place. In the 5b lists a word is now fantastic only with its own mark (\`Elf Walk!\`).`,

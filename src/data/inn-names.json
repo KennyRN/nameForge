@@ -46,8 +46,8 @@
   "fantastic": [
     {"p": "the {heraldicBeast:poss} Hoard", "w": 3, "sty": ["high-fantasy"]},
     {"p": "the Wizard's {item}", "w": 3, "sty": ["high-fantasy"]},
-    {"p": "the Prancing {heraldicBeast}", "w": 2, "sty": ["high-fantasy"]},
-    {"p": "the Drunken Dragon", "w": 1, "sty": ["high-fantasy"]},
+    {"p": "the {heraldicBeast} Who Sang", "w": 2, "sty": ["high-fantasy"]},
+    {"p": "the Dragon With Hiccups", "w": 1, "sty": ["high-fantasy"]},
     {"p": "the Goblin's Rest", "w": 1, "sty": ["high-fantasy"], "house": false},
     {"p": "the Troll and Toadstool", "w": 1, "sty": ["high-fantasy"]}
   ],

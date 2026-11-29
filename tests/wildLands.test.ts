@@ -109,7 +109,8 @@ test("pools: every pool of wilds-pools.json is in settlement-vocab.json, unchang
   // (docs/monuments-and-statues-brief.md §4, §10).
   // Northern Europe brief 5a adds 61 pools: a noun pool for each module kind and the shared group pools (§11).
   // Northern Europe brief 5b adds 16: three noun pools and a region pool for each of its four modules.
-  assert.equal(Object.keys(pools).length, 253 + 51 + 27 - 2 + 61 + 16);
+  // Style tables brief, batch 7a-2 adds 4: high fantasy's shared words (hfAdj, hfOwner, hfFolk, hfMark).
+  assert.equal(Object.keys(pools).length, 253 + 51 + 27 - 2 + 61 + 16 + 4);
   for (const name of ["direction", "directionAdj", "explorerMood", "folkUncanny", "devilFeature", "gateWord", "lakeQuality", "lakeCreature", "lakeFuse", "lakeShape", "stackGroup", "fordBeast", "mariaWord"]) assert.ok(pools[name], name);
 });
 

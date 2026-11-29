@@ -64,7 +64,27 @@
     {"p": "{domainSg} {sacredLand}", "w": 8, "kind": "place", "form": "L9"},
     {"p": "{fixed}", "w": 5, "kind": "place", "form": "fixed"},
     {"p": "the {sacredQuality} Engine", "w": 8, "kind": "place", "form": "era", "e": ["ST"], "sty": ["steampunk"]},
-    {"p": "Shrine of the Spark", "w": 8, "kind": "place", "form": "era", "e": ["ST"], "sty": ["steampunk"]}
+    {"p": "Shrine of the Spark", "w": 8, "kind": "place", "form": "era", "e": ["ST"], "sty": ["steampunk"]},
+  {"p": "the {hfAdj} Shrine", "w": 14, "kind": "place", "form": "L2", "sty": ["high-fantasy"]},
+  {"p": "the Sanctum of the {hfFolk}", "w": 14, "kind": "place", "form": "L2", "sty": ["high-fantasy"]},
+  {"p": "the {hfMark} Altar", "w": 14, "kind": "place", "form": "L2", "sty": ["high-fantasy"]},
+  {"p": "the {hfAdj} {sacredLand} of the {hfFolk}", "w": 14, "kind": "place", "form": "L2", "sty": ["high-fantasy"]},
+  {"p": "the Temple of the Throne of Stars", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "the Sky Altar of the First Mages", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "the High Sanctum of the Phoenix", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "the Mountain of the Crowned Flame", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "the Barrow Shrine of the Hollow King", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "the Altar of Broken Oaths", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "the Well of the Weeping Wyrm", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "the Black Grove of the Unforgiven", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "the Chapel of the Lucky Toad", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "the Shrine of Misplaced Spoons", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "the Wishing Well of the Pixies", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "the Hermit Wizard's Kettle Stone", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "the Shrine That Dreams", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "the Well of Unasked Questions", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "the Temple Seen Only by Moonlight", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "the Stone That Remembers Tomorrow", "w": 2, "kind": "place", "form": "L2", "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
   ],
   "styles": {
     "anglo-saxon": {

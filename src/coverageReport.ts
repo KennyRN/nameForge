@@ -68,7 +68,7 @@ export function renderCoverageMarkdown(report: CoverageReport = buildCoverage())
   const eraMark = (m: ModuleCoverage, v: number) => (v < t.era ? `**${v}**` : String(v));
   out.push(table(["module", ...LENS_ERAS.map((e) => e.code)], mods.map((m) => [label(m.module) + (m.land ? " (land)" : ""), ...LENS_ERAS.map((e) => eraMark(m, m.eras[e.code] ?? 0))])), "");
   const styleKeys = [...TARGET_STYLES];
-  out.push(`Style (words/shapes; target ${t.style.words} and ${t.style.shapes}). A style counts only the entries tagged for it. Realistic is the default and low fantasy reads as it, so neither has a target. A cell below target is deferred to the batch that writes the style.`, "");
+  out.push(`Style (words/shapes; target ${t.style.words} and ${t.style.shapes}). A style counts only the shared entries tagged for it: a culture's own fantastic entry counts for the culture. A style also needs its words and shapes in each of a module's three main kinds, and its tones. Realistic is the default and low fantasy reads as it, so neither has a target. A cell below target is deferred to the batch that writes the style.`, "");
   out.push(
     table(
       ["module", ...styleKeys.map(styleLabel)],
@@ -77,6 +77,7 @@ export function renderCoverageMarkdown(report: CoverageReport = buildCoverage())
         ...styleKeys.map((k) => {
           const c = m.styles[k] ?? { words: 0, shapes: 0 };
           const text = `${c.words}/${c.shapes}`;
+          if ("notOffered" in c && c.notOffered) return `not offered: ${c.notOffered}`;
           if (c.deferred) return `${text} (deferred: ${c.deferred})`;
           return c.words < t.style.words || c.shapes < t.style.shapes ? `**${text}**` : text;
         }),

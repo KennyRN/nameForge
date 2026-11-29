@@ -121,7 +121,7 @@ test("§3.3 to §3.5: eras, land band, styles, tones and targets", () => {
   assert.deepEqual(LENS_TARGETS, {
     cultures: { core: { words: 30, shapes: 10 }, second: { words: 12, shapes: 4 }, local: { words: 4, shapes: 1 } },
     era: 12,
-    style: { words: 16, shapes: 4 },
+    style: { words: 16, shapes: 4, kindWords: 8, kindShapes: 2, tone: 4 },
     tone: 8,
     toneKeys: ["grand", "grim", "light", "strange"],
     region: 6,

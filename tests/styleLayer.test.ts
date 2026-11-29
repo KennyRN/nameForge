@@ -104,11 +104,20 @@ test("Part C: contemporary fantasy and space opera draw no high-fantasy shape", 
 test("§3: every style cell is at target or deferred to its batch; realistic and low fantasy have none", () => {
   const batches = (lensData as unknown as { deferred: { styleCells: Record<string, string> } }).deferred.styleCells;
   assert.ok(!TARGET_STYLES.includes("low-fantasy") && !TARGET_STYLES.includes("realistic"));
+  const MAIN_KINDS = (lensData as unknown as { styleMainKinds: Record<string, string[]> }).styleMainKinds;
   for (const m of buildCoverage().modules) {
     assert.deepEqual(Object.keys(m.styles), [...TARGET_STYLES], m.module);
     for (const [style, cell] of Object.entries(m.styles)) {
-      const short = cell.words < 16 || cell.shapes < 4;
+      if (cell.notOffered) continue;
+      const tones = ["grand", "grim", "light", "strange"];
+      const short = cell.words < 16 || cell.shapes < 4 || (MAIN_KINDS[m.module] ?? []).some((k) => (cell.kinds?.[k]?.words ?? 0) < 8 || (cell.kinds?.[k]?.shapes ?? 0) < 2) || (tones.some((t) => (m.tones[t] ?? 0) > 0) && tones.some((t) => (cell.tones?.[t] ?? 0) < 4));
       assert.equal(cell.deferred, short ? batches[style] : undefined, `${m.module} ${style}`);
     }
   }
+});
+
+test("§3, batch 7a-2: the land and sea modules reach high fantasy's targets with shared entries", () => {
+  const done = ["mountainNames", "forestNames", "desertNames", "moorNames", "wetlandNames", "grasslandNames", "lands", "farmland", "hillsValleys", "riversInland", "seasLakes", "coastsIslands", "seaCharts", "routeNames", "sacredPlaces"];
+  const cells = new Map(buildCoverage().modules.map((m) => [m.module, m.styles["high-fantasy"]]));
+  assert.deepEqual(done.filter((m) => cells.get(m)?.deferred), []);
 });

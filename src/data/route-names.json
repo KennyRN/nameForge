@@ -97,7 +97,18 @@
       {"p": "Fey Road", "w": 3, "sty": ["high-fantasy"]},
       {"p": "Road Under the Hill", "w": 2, "sty": ["high-fantasy"]},
       {"p": "Giant's Road", "w": 2, "sty": ["high-fantasy"]},
-      {"p": "Witch Way", "w": 2, "t": ["light"], "sty": ["high-fantasy", "contemporary-fantasy"]}
+      {"p": "Witch Way", "w": 2, "t": ["light"], "sty": ["high-fantasy", "contemporary-fantasy"]},
+  {"p": "The {hfAdj} Road", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Way", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Road of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Processional of the Dragon Throne", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The High King's Starway", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Gibbet Road of the Lich", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Wyrm-Scorched Way", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Tinker Wizard's Cart Track", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Toadstool Lane", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Road That Chooses", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Way with One End", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
     ],
     "trade": [
       {"p": "{goods} Way", "w": 15, "e": ["AN", "MD", "EM"], "t": ["plain"], "rw": {"token": "goods", "word": "Salt", "r": "salt"}},
@@ -108,7 +119,18 @@
       {"p": "{dayNumber} Days Road", "w": 5, "e": ["AN", "MD", "EM"], "c": ["arabic-persian", "egyptian", "west-african", "ethiopian", "steppe"], "t": ["strange"]},
       {"p": "Road of the {number} Wells", "w": 5, "e": ["AN", "MD", "EM"], "c": ["arabic-persian", "west-african", "steppe", "indian"]},
       {"p": "Caravan Road to {destination}", "w": 6, "e": ["AN", "MD", "EM", "ST"], "c": ["arabic-persian", "steppe", "ethiopian", "west-african", "indian", "chinese"]},
-      {"p": "fixed", "w": 4}
+      {"p": "fixed", "w": 4},
+  {"p": "The {hfAdj} Trade Road", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Road", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Way", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Moonsilver Way", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Phoenix Spice Road", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Bone-Merchants' Road", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Cursed Coin Way", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Pixie Pedlars' Run", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Cheese Wizard's Road", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Dream-Traders' Road", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Market Way of Shadows", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
     ],
     "pilgrim": [
       {"p": "Pilgrims' Road to {holySite}", "w": 15},
@@ -126,7 +148,18 @@
       {"p": "Ghost Road", "w": 3, "t": ["grim"], "sty": ["high-fantasy", "contemporary-fantasy"]},
       {"p": "Pilgrim Stars", "w": 10, "e": ["NF", "IS"], "sty": ["space-opera"]},
       {"p": "Starlit Way", "w": 10, "e": ["NF", "IS"], "sty": ["space-opera"]},
-      {"p": "Road of the {number} Suns", "w": 10, "e": ["NF", "IS"], "sty": ["space-opera"]}
+      {"p": "Road of the {number} Suns", "w": 10, "e": ["NF", "IS"], "sty": ["space-opera"]},
+  {"p": "The {hfAdj} Pilgrim Way", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Path", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Path of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
+  {"p": "The Stair to the Throne of Stars", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Ascent of the Elder Flame", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Penance Road of Oathbreakers", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Barefoot Barrow Path", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Merry Hermit's Ramble", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Blistered Bard's Path", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Path Walked Only Backward", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Pilgrimage to Nowhere Twice", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
     ],
     "military": [
       {"p": "{figure:poss} Army Road", "w": 5, "e": ["AN", "MD", "EM"], "t": ["grim"]},

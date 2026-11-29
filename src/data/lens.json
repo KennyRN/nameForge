@@ -904,6 +904,33 @@
   "MO"
  ],
  "styleLayer": {"$comment": "Style tables brief §2, batch 7a-1: the shared style layer. With a style chosen, `share.default` of names take the style's own shapes (`share.general` with culture General); the rest take the culture's own, with the style's words at ×`wordBoost`. A list with fewer than `fullAt` style shapes takes that fraction of the share, and the culture's patterns fill the rest. On the style route a word list with at least `wordsToFill` of the style's words draws only those. `marks` are the sorting rules for fantastic words that carry no `sty` list (the 5c `*` marks and the shared creatures): see docs/style-7a.md.", "share": {"default": 0.6, "general": 0.85}, "fullAt": 4, "wordsToFill": 3, "wordBoost": 3, "marks": {"steam": "aether|brass |clockwork|cog\\b|cog alley|gear|airship|gaslight|gasometer|gasworks|orrery|difference engine|engine |piston|pneumatic|smog|boiler yard|steam|steampunk|exhibition|glass exhibition", "urban": "ghost|haunt|phantom|witch|hag\\b|hag's|coven|vampire|werewolf|revenant|wight|curse|crystal ball|pentacle|ley line|black dog|black shuck|banshee|boggart|walking dead|mummy|weeping woman|white lady|hellhound|poltergeist"}},
+ "$styleCoverage": "Style tables brief §3, batch 7a-2 (owner, 29 November 2026). A style cell counts shared entries only: an entry restricted to a culture counts for its culture, never for the style. `styleMainKinds` names each module's three main kinds (the kinds batch 5a wrote word lists for), each needing `targets.style.kindWords` words and `kindShapes` shapes of the style's own; `styleNotOffered` names the modules a style does not reach ('*': every style), with the reason.",
+ "styleMainKinds": {
+  "mountainNames": ["peak", "range", "ridge"],
+  "forestNames": ["forest", "grove", "clearing"],
+  "desertNames": ["desert", "dune", "rock"],
+  "moorNames": ["moor", "hill", "stone"],
+  "wetlandNames": ["marsh", "bog", "isle"],
+  "grasslandNames": ["plain", "down", "meadow"],
+  "lands": ["country", "shire", "parish"],
+  "farmland": ["field", "enclosure", "farm"],
+  "hillsValleys": ["hill", "ridge", "valley"],
+  "riversInland": ["stream", "lake", "falls"],
+  "seasLakes": ["sea", "bay", "inlet"],
+  "coastsIslands": ["cove", "headland", "island"],
+  "seaCharts": ["reef", "bank", "channel"],
+  "routeNames": ["road", "trade", "pilgrim"]
+ },
+ "styleNotOffered": {
+  "*": {
+   "settlementKit": "built from other modules"
+  },
+  "high-fantasy": {
+   "starsSpace": "high fantasy doesn't reach its eras",
+   "spacecraft": "high fantasy doesn't reach its eras",
+   "hyperspaceCharts": "high fantasy doesn't reach its eras"
+  }
+ },
  "styles": [
   {
    "key": "realistic",
@@ -1018,7 +1045,10 @@
   "era": 12,
   "style": {
    "words": 16,
-   "shapes": 4
+   "shapes": 4,
+   "kindWords": 8,
+   "kindShapes": 2,
+   "tone": 4
   },
   "tone": 8,
   "region": 6,

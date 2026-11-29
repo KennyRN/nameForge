@@ -22027,6 +22027,33 @@ var lens_default = {
     "MO"
   ],
   styleLayer: { $comment: "Style tables brief \xA72, batch 7a-1: the shared style layer. With a style chosen, `share.default` of names take the style's own shapes (`share.general` with culture General); the rest take the culture's own, with the style's words at \xD7`wordBoost`. A list with fewer than `fullAt` style shapes takes that fraction of the share, and the culture's patterns fill the rest. On the style route a word list with at least `wordsToFill` of the style's words draws only those. `marks` are the sorting rules for fantastic words that carry no `sty` list (the 5c `*` marks and the shared creatures): see docs/style-7a.md.", share: { default: 0.6, general: 0.85 }, fullAt: 4, wordsToFill: 3, wordBoost: 3, marks: { steam: "aether|brass |clockwork|cog\\b|cog alley|gear|airship|gaslight|gasometer|gasworks|orrery|difference engine|engine |piston|pneumatic|smog|boiler yard|steam|steampunk|exhibition|glass exhibition", urban: "ghost|haunt|phantom|witch|hag\\b|hag's|coven|vampire|werewolf|revenant|wight|curse|crystal ball|pentacle|ley line|black dog|black shuck|banshee|boggart|walking dead|mummy|weeping woman|white lady|hellhound|poltergeist" } },
+  $styleCoverage: "Style tables brief \xA73, batch 7a-2 (owner, 29 November 2026). A style cell counts shared entries only: an entry restricted to a culture counts for its culture, never for the style. `styleMainKinds` names each module's three main kinds (the kinds batch 5a wrote word lists for), each needing `targets.style.kindWords` words and `kindShapes` shapes of the style's own; `styleNotOffered` names the modules a style does not reach ('*': every style), with the reason.",
+  styleMainKinds: {
+    mountainNames: ["peak", "range", "ridge"],
+    forestNames: ["forest", "grove", "clearing"],
+    desertNames: ["desert", "dune", "rock"],
+    moorNames: ["moor", "hill", "stone"],
+    wetlandNames: ["marsh", "bog", "isle"],
+    grasslandNames: ["plain", "down", "meadow"],
+    lands: ["country", "shire", "parish"],
+    farmland: ["field", "enclosure", "farm"],
+    hillsValleys: ["hill", "ridge", "valley"],
+    riversInland: ["stream", "lake", "falls"],
+    seasLakes: ["sea", "bay", "inlet"],
+    coastsIslands: ["cove", "headland", "island"],
+    seaCharts: ["reef", "bank", "channel"],
+    routeNames: ["road", "trade", "pilgrim"]
+  },
+  styleNotOffered: {
+    "*": {
+      settlementKit: "built from other modules"
+    },
+    "high-fantasy": {
+      starsSpace: "high fantasy doesn't reach its eras",
+      spacecraft: "high fantasy doesn't reach its eras",
+      hyperspaceCharts: "high fantasy doesn't reach its eras"
+    }
+  },
   styles: [
     {
       key: "realistic",
@@ -22141,7 +22168,10 @@ var lens_default = {
     era: 12,
     style: {
       words: 16,
-      shapes: 4
+      shapes: 4,
+      kindWords: 8,
+      kindShapes: 2,
+      tone: 4
     },
     tone: 8,
     region: 6,
@@ -122501,7 +122531,18 @@ var route_names_default = {
       { p: "Fey Road", w: 3, sty: ["high-fantasy"] },
       { p: "Road Under the Hill", w: 2, sty: ["high-fantasy"] },
       { p: "Giant's Road", w: 2, sty: ["high-fantasy"] },
-      { p: "Witch Way", w: 2, t: ["light"], sty: ["high-fantasy", "contemporary-fantasy"] }
+      { p: "Witch Way", w: 2, t: ["light"], sty: ["high-fantasy", "contemporary-fantasy"] },
+      { p: "The {hfAdj} Road", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "{hfMark} Way", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "Road of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+      { p: "The Processional of the Dragon Throne", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The High King's Starway", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Gibbet Road of the Lich", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "Wyrm-Scorched Way", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Tinker Wizard's Cart Track", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "Toadstool Lane", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Road That Chooses", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+      { p: "The Way with One End", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
     ],
     trade: [
       { p: "{goods} Way", w: 15, e: ["AN", "MD", "EM"], t: ["plain"], rw: { token: "goods", word: "Salt", r: "salt" } },
@@ -122512,7 +122553,18 @@ var route_names_default = {
       { p: "{dayNumber} Days Road", w: 5, e: ["AN", "MD", "EM"], c: ["arabic-persian", "egyptian", "west-african", "ethiopian", "steppe"], t: ["strange"] },
       { p: "Road of the {number} Wells", w: 5, e: ["AN", "MD", "EM"], c: ["arabic-persian", "west-african", "steppe", "indian"] },
       { p: "Caravan Road to {destination}", w: 6, e: ["AN", "MD", "EM", "ST"], c: ["arabic-persian", "steppe", "ethiopian", "west-african", "indian", "chinese"] },
-      { p: "fixed", w: 4 }
+      { p: "fixed", w: 4 },
+      { p: "The {hfAdj} Trade Road", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "{hfMark} Road", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "{hfOwner:poss} Way", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "The Moonsilver Way", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Phoenix Spice Road", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Bone-Merchants' Road", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Cursed Coin Way", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Pixie Pedlars' Run", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Cheese Wizard's Road", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Dream-Traders' Road", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+      { p: "The Market Way of Shadows", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
     ],
     pilgrim: [
       { p: "Pilgrims' Road to {holySite}", w: 15 },
@@ -122530,7 +122582,18 @@ var route_names_default = {
       { p: "Ghost Road", w: 3, t: ["grim"], sty: ["high-fantasy", "contemporary-fantasy"] },
       { p: "Pilgrim Stars", w: 10, e: ["NF", "IS"], sty: ["space-opera"] },
       { p: "Starlit Way", w: 10, e: ["NF", "IS"], sty: ["space-opera"] },
-      { p: "Road of the {number} Suns", w: 10, e: ["NF", "IS"], sty: ["space-opera"] }
+      { p: "Road of the {number} Suns", w: 10, e: ["NF", "IS"], sty: ["space-opera"] },
+      { p: "The {hfAdj} Pilgrim Way", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "{hfMark} Path", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "Path of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+      { p: "The Stair to the Throne of Stars", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Ascent of the Elder Flame", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Penance Road of Oathbreakers", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Barefoot Barrow Path", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Merry Hermit's Ramble", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Blistered Bard's Path", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Path Walked Only Backward", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+      { p: "The Pilgrimage to Nowhere Twice", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
     ],
     military: [
       { p: "{figure:poss} Army Road", w: 5, e: ["AN", "MD", "EM"], t: ["grim"] },
@@ -128728,7 +128791,124 @@ var settlement_vocab_default = {
         { w: "Elephant", bt: "hot" },
         { w: "Buffalo", pl: "Buffalo", bt: "hot" }
       ]
-    }
+    },
+    hfAdj: { entries: [
+      { w: "Elder", sty: ["high-fantasy"] },
+      { w: "Runed", sty: ["high-fantasy"] },
+      { w: "Oathbound", sty: ["high-fantasy"] },
+      { w: "Warded", sty: ["high-fantasy"] },
+      { w: "Spellbound", sty: ["high-fantasy"] },
+      { w: "Enchanted", sty: ["high-fantasy"] },
+      { w: "Charmed", sty: ["high-fantasy"] },
+      { w: "Ageless", sty: ["high-fantasy"] },
+      { w: "Starlit", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Crowned", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Everburning", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Undying", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Gleaming", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Hallowed", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Hollow", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Fallen", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Forsaken", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Shadowed", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Crownless", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Wyrm-Scarred", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Merry", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Lucky", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Singing", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Honeyed", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Laughing", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Dreaming", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Whispering", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Sleepless", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Moon-Mad", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Wandering", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Backward", t: ["strange"], sty: ["high-fantasy"] }
+    ] },
+    hfOwner: { entries: [
+      { w: "Rune-Smith", sty: ["high-fantasy"] },
+      { w: "Old Seer", sty: ["high-fantasy"] },
+      { w: "Last Mage", sty: ["high-fantasy"] },
+      { w: "Elf-Lord", sty: ["high-fantasy"] },
+      { w: "Wand-Wright", sty: ["high-fantasy"] },
+      { w: "Oath-Keeper", sty: ["high-fantasy"] },
+      { w: "Star Queen", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Dragon-Slayer", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Griffin Knight", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Sun King", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Phoenix Queen", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Hollow King", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Barrow Lord", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Oathbreaker", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Pale Enchantress", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Crownless Queen", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Hedge Wizard", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Muddled Mage", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Sleepy Giant", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Jolly Troll", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Lucky Squire", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Glass Witch", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Dream-Reader", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Moon Hermit", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Clockless Sage", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Mirror Queen", t: ["strange"], sty: ["high-fantasy"] }
+    ] },
+    hfFolk: { entries: [
+      { w: "Fair Folk", sty: ["high-fantasy"] },
+      { w: "Deep Delvers", sty: ["high-fantasy"] },
+      { w: "Old Ones", sty: ["high-fantasy"] },
+      { w: "Rune-Wrights", sty: ["high-fantasy"] },
+      { w: "Wand-Wrights", sty: ["high-fantasy"] },
+      { w: "Hidden People", sty: ["high-fantasy"] },
+      { w: "Elder Kings", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Star-Seers", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "First Mages", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Giant-Kings", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "High Wardens", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Oathbreakers", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Hollow Host", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Drowned Kings", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Unforgiven", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Wyrm-Cult", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Merry Pixies", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Hearth Sprites", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Wandering Bards", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Kindly Giants", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Lantern Imps", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Moon-Singers", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Dream-Walkers", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Stone-Singers", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Mirror Folk", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Unremembered", t: ["strange"], sty: ["high-fantasy"] }
+    ] },
+    hfMark: { entries: [
+      { w: "Rune", sty: ["high-fantasy"] },
+      { w: "Oath", sty: ["high-fantasy"] },
+      { w: "Spell", sty: ["high-fantasy"] },
+      { w: "Wand", sty: ["high-fantasy"] },
+      { w: "Elfstone", sty: ["high-fantasy"] },
+      { w: "Wardstone", sty: ["high-fantasy"] },
+      { w: "Star-Crown", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Dragon-Crown", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Phoenix", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Sunfire", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Griffin-Wing", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Wyrm-Bane", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Doomrune", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Oathbreak", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Kingsfall", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Ashen Crown", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Lucky Rune", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Pixie", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Wishing-Stone", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Honey-Spell", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Toadstool", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Dreamglass", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Moonspell", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Echo-Rune", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Mirrormist", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Sleeping Rune", t: ["strange"], sty: ["high-fantasy"] }
+    ] }
   },
   regions: ["COR", "WCY", "SEA", "EAN", "WMM", "WAL", "EMD", "NTH", "SBL", "SLO", "SHH", "NSI"],
   themes: ["rural", "urban", "maritime", "road", "magical"]
@@ -131112,7 +131292,27 @@ var deity_names_default = {
     { p: "{domainSg} {sacredLand}", w: 8, kind: "place", form: "L9" },
     { p: "{fixed}", w: 5, kind: "place", form: "fixed" },
     { p: "the {sacredQuality} Engine", w: 8, kind: "place", form: "era", e: ["ST"], sty: ["steampunk"] },
-    { p: "Shrine of the Spark", w: 8, kind: "place", form: "era", e: ["ST"], sty: ["steampunk"] }
+    { p: "Shrine of the Spark", w: 8, kind: "place", form: "era", e: ["ST"], sty: ["steampunk"] },
+    { p: "the {hfAdj} Shrine", w: 14, kind: "place", form: "L2", sty: ["high-fantasy"] },
+    { p: "the Sanctum of the {hfFolk}", w: 14, kind: "place", form: "L2", sty: ["high-fantasy"] },
+    { p: "the {hfMark} Altar", w: 14, kind: "place", form: "L2", sty: ["high-fantasy"] },
+    { p: "the {hfAdj} {sacredLand} of the {hfFolk}", w: 14, kind: "place", form: "L2", sty: ["high-fantasy"] },
+    { p: "the Temple of the Throne of Stars", w: 2, kind: "place", form: "L2", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { p: "the Sky Altar of the First Mages", w: 2, kind: "place", form: "L2", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { p: "the High Sanctum of the Phoenix", w: 2, kind: "place", form: "L2", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { p: "the Mountain of the Crowned Flame", w: 2, kind: "place", form: "L2", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { p: "the Barrow Shrine of the Hollow King", w: 2, kind: "place", form: "L2", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { p: "the Altar of Broken Oaths", w: 2, kind: "place", form: "L2", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { p: "the Well of the Weeping Wyrm", w: 2, kind: "place", form: "L2", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { p: "the Black Grove of the Unforgiven", w: 2, kind: "place", form: "L2", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { p: "the Chapel of the Lucky Toad", w: 2, kind: "place", form: "L2", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "the Shrine of Misplaced Spoons", w: 2, kind: "place", form: "L2", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "the Wishing Well of the Pixies", w: 2, kind: "place", form: "L2", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "the Hermit Wizard's Kettle Stone", w: 2, kind: "place", form: "L2", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "the Shrine That Dreams", w: 2, kind: "place", form: "L2", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { p: "the Well of Unasked Questions", w: 2, kind: "place", form: "L2", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { p: "the Temple Seen Only by Moonlight", w: 2, kind: "place", form: "L2", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { p: "the Stone That Remembers Tomorrow", w: 2, kind: "place", form: "L2", f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
   ],
   styles: {
     "anglo-saxon": {
@@ -139555,7 +139755,18 @@ var wilds_default = {
           t: [
             "strange"
           ]
-        }
+        },
+        { p: "The {hfAdj} Mountains", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfMark} Heights", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Mountains of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Crowns of the Elder Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Dragon-Backed Thrones", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Wyrm's Ribs", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Barrows of Giants", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Sleepy Giant Hills", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Bumbling Troll Heights", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Mountains That Walk", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Teeth of Yesterday", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       peak: [
         {
@@ -139793,7 +140004,18 @@ var wilds_default = {
           t: [
             "strange"
           ]
-        }
+        },
+        { p: "The {hfAdj} Peak", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Horn", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Peak of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Throne of Stars", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Phoenix Crown", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Hollow King's Spire", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Oathbreaker's Fang", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Giant's Nightcap", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Old Griffin's Perch", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Peak That Dreams", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Backward Summit", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       ridge: [
         {
@@ -139898,7 +140120,18 @@ var wilds_default = {
           w: 2,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Edge", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Ridge", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Spine", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Starfire Wall", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The High King's Rampart", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Gibbet Wyrm Edge", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Ridge of Broken Oaths", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Dancing Pixie Edge", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Troll's Elbow", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Ridge That Hums", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Sleeping Serpent's Back", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       pass: [
         {
@@ -141291,7 +141524,18 @@ var wilds_default = {
           t: [
             "strange"
           ]
-        }
+        },
+        { p: "The {hfAdj} Forest", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfMark} Wood", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Forest of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Crownwood of Ages", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Elder Kings' Greenwood", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Forest of Hanging Oaths", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Wyrm-Blighted Weald", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Giggling Wood", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Pixies' Tangle", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Forest That Remembers", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Wood That Walks Home", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       grove: [
         {
@@ -141442,7 +141686,18 @@ var wilds_default = {
           t: [
             "strange"
           ]
-        }
+        },
+        { p: "The {hfAdj} Grove", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Grove", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Grove of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Grove of the Star Throne", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Phoenix Bower", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Hollow King's Copse", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Strangling Elder Grove", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Honeyed Fey Bower", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Tipsy Dryad's Copse", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Grove of Backward Leaves", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Singing Mirror Trees", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       clearing: [
         {
@@ -141584,7 +141839,18 @@ var wilds_default = {
           t: [
             "strange"
           ]
-        }
+        },
+        { p: "The {hfAdj} Glade", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Clearing", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Glade", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Glade of Crowned Stags", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The High Moot of Elves", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Glade of Black Rites", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Oathbreaker's Stump", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Fairy Picnic Ground", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Dancing Toadstool Ring", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Clearing Where Time Naps", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Glade That Moves", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       ride: [
         {
@@ -142441,7 +142707,18 @@ var wilds_default = {
             "NF",
             "IS"
           ]
-        }
+        },
+        { p: "The {hfAdj} Waste", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfMark} Sands", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Desert of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Empire of Glass Sands", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Sun King's Waste", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Bone Wyrm Desert", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Waste of Fallen Thrones", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Djinn's Sandpit", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Merry Mirage", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Desert That Sings at Dusk", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Sea of Sleeping Sands", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       dune: [
         {
@@ -142506,7 +142783,18 @@ var wilds_default = {
           p: "{folkUncanny} Dune",
           w: 1,
           f: "unc"
-        }
+        },
+        { p: "The {hfAdj} Dunes", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Dunes", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Drifts", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Golden Dragon Dunes", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Sunfire Crests", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Dunes of Buried Hosts", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Shifting Barrows", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Tumbling Imp Dunes", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Camel Wizard's Humps", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Dunes That Crawl", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Whispering Red Crests", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       plain: [
         {
@@ -142713,7 +143001,18 @@ var wilds_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Rock", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Pillar", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Rock of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Altar of the Sun Wyrm", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Colossus of Dawn", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Skull of the Last Giant", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Oathbreaker's Gibbet Rock", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Djinn's Footstool", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Winking Stone Face", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Floating Anvil", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Rock with No Shadow", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       canyon: [
         {
@@ -143608,7 +143907,18 @@ var wilds_default = {
             "NF",
             "IS"
           ]
-        }
+        },
+        { p: "The {hfAdj} Moor", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Moor", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Moor of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Moor of the Elder Crown", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Starfall Heath", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Barrow-King's Moor", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Weeping Wyrm Moss", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Brownie's Back Garden", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Pixie-Led Heath", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Moor That Rearranges Itself", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Heath of Second Sight", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       hill: [
         {
@@ -143753,7 +144063,18 @@ var wilds_default = {
           t: [
             "strange"
           ]
-        }
+        },
+        { p: "The {hfAdj} Hill", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Howe", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Hill of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Hill of the Crowned Sleeper", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Dragonwatch Howe", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Barrow of the Hollow King", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Doom Wyrm Howe", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Pixie Pudding Hill", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Snoring Giant", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Hill That Breathes", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Hollow Hill of Echoes", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       bog: [
         {
@@ -144188,7 +144509,18 @@ var wilds_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Stone", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Stones", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Menhir", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Crowning Stone of Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Starfire Menhir", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Wyrm-Blood Altar", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Stones of the Unforgiven", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Wishing Troll", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Tipsy Dancers", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Stone That Answers", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Uncountable Sisters", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       track: [
         {
@@ -144500,7 +144832,18 @@ var wilds_default = {
           t: [
             "strange"
           ]
-        }
+        },
+        { p: "The {hfAdj} Marsh", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Fen", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Marsh of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Fen of the Sunken Crown", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Moon Queen's Mere-Lands", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Drowned Host Marshes", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Hydra's Wallow", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Frog Prince's Fen", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Will-o'-Wisp Dancing Ground", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Marsh That Dreams", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Fen of Upturned Stars", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       bog: [
         {
@@ -144581,7 +144924,18 @@ var wilds_default = {
           w: 1,
           f: "mood",
           of: true
-        }
+        },
+        { p: "The {hfAdj} Bog", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Mire", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Quag", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Bog of Buried Regalia", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Phoenix Egg Mire", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Oathbreakers' Quag", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Swallowing Lich Mire", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Old Troll's Bathtub", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Chuckling Mud", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Bog That Gives Things Back", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Mire of Lost Hours", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       swamp: [
         {
@@ -145042,7 +145396,18 @@ var wilds_default = {
           p: "{folkUncanny} Island",
           w: 1,
           f: "unc"
-        }
+        },
+        { p: "The {hfAdj} Eyot", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Holm", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Isle of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Isle of the Sleeping Sword", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Starlit Sanctuary Holm", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Hag Queen's Eyot", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Isle of Corpse Lanterns", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Heron Wizard's Holm", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Merry Newt Isle", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Eyot That Drifts Upstream", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Isle Seen Only Once", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       causeway: [
         {
@@ -145456,7 +145821,18 @@ var wilds_default = {
             "NF",
             "IS"
           ]
-        }
+        },
+        { p: "The {hfAdj} Plains", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Steppe", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Plains of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Fields of the Elder Host", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Griffin Kings' Plain", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Plain of a Thousand Barrows", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Wyrm-Burnt Steppe", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Centaurs' Gallop", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Laughing Grass Sea", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Plain Where Echoes Graze", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Grass That Walks by Night", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       down: [
         {
@@ -145551,7 +145927,18 @@ var wilds_default = {
           w: 1,
           f: "sai",
           rt: "down"
-        }
+        },
+        { p: "The {hfAdj} Downs", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Down", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Down", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Downs of the Chalk Dragon", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Sunfire Wolds", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Gallows Wyrm Downs", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Grave-Wraith Wolds", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Giant's Picnic Downs", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Skipping Pixie Wolds", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Downs That Turn Over", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Chalk Figure's Walk", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       meadow: [
         {
@@ -145643,7 +146030,18 @@ var wilds_default = {
           w: 2,
           f: "twn",
           bt: "alpine"
-        }
+        },
+        { p: "The {hfAdj} Meadow", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Lea", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Meadow of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Coronation Meadow of Elves", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Phoenix Lea", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Meadow of Silent Knights", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Bone Blossom Lea", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Unicorns' Nursery", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Buttercup Spell Meadow", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Meadow Always at Noon", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Lea of Talking Flowers", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       heath: [
         {
@@ -148230,7 +148628,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Realm", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfMark} Lands", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Realm of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Kingdom of the Dawn Throne", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Elder Dominion", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Blighted Crown Lands", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Realm of the Lich Lord", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Merry Kingdom of Winks", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Land of Plentiful Pies", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Country That Is Not Mapped", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Realm Behind the Mist", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       shire: [
         {
@@ -148298,7 +148707,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Shires", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Hundred", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Fief", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Griffin Lords' County", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Wardenry of the High Mages", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Hollow Hundred", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Gibbet Wyrm Riding", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Pixies' Riding", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Dumpling Wizard's Hundred", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Hundred of Odd Doors", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Riding That Moves at Midsummer", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       march: [
         {
@@ -148502,7 +148922,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The Parish of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "{hfMark} Parish", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Parish", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Saintless Parish of the Star Spire", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Parish of the Dragon Bell", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Graveghast Parish", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Parish of Empty Cradles", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Brownie-under-Thatch", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Little Spellbinding-in-the-Wold", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Much Dreaming Parva", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Parish with Two Midnights", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       folk: [
         {
@@ -148698,7 +149129,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Brook", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Beck", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Burn", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Silver Stream of Queens", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Dragongold Water", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Wyrmblood Beck", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Weeping Oath Burn", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Giggling Nixie Brook", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Wizard's Drip", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Brook That Flows Uphill", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "Whisperwater", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       spring: [
         {
@@ -149052,7 +149494,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Mere", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Water", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Lake of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Mirror of the Star Throne", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Lake of the Waiting Sword", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Drowned King's Mere", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Kraken Tarn", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Mermaid's Paddling Pool", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Jolly Kelpie Mere", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Lake That Dreams of the Sea", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Mere with No Bottom", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       falls: [
         {
@@ -149144,7 +149597,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Falls", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Force", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Leap", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Crownfall Cataract", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Phoenix Veil Falls", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Hanged Giant's Force", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Thundering Wyrm Spout", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Troll's Shower", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Rainbow Pixie Force", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Falls That Rise", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Silent Cataract of Voices", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       riverland: [
         {
@@ -149449,7 +149913,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Hill", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Tor", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Hill of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Throne Tor of the Elf Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Dragon Beacon Hill", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Mound of the Hollow King", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Lich Tor", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Tickled Giant Hill", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Pixies' Humpback", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Hill That Is a Sleeper", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Hill of Doors", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       ridge: [
         {
@@ -149551,7 +150026,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Ridge", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Edge", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Hogback", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Rampart of the Star Queen", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Phoenix Flame Edge", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Wyrmbone Ridge", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Edge of Fallen Banners", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Troll's Slide", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Wizard's Wobble Ridge", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Ridge That Coils", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Edge of Another World", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       valley: [
         {
@@ -149675,7 +150161,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Vale", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Dale", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Vale of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Vale of Everlasting Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Sunfire Dale", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Dale of Dry Bones", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Oathbreaker's Bottom", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Vale of Long Naps", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Honeyspell Dale", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Valley Without Echoes", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Dale Where Yesterday Lingers", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       combe: [
         {
@@ -150009,7 +150506,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Field", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Acre", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Furlong", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Field of the Phoenix Harvest", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "King's Dragon-Furrow", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Wyrm-Salted Acre", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Field of Sown Teeth", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Scarecrow Wizard's Patch", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Pixie Turnip Piece", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Field That Ploughs Itself", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "Moonbarley Acre", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       enclosure: [
         {
@@ -150085,7 +150593,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Close", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Fold", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Paddock", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Griffin Paddock", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Unicorn Stud of Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Bone-Fenced Fold", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Manticore Pen", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Hobgoblin's Pinfold", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Dragonling Nursery Close", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Fold with No Gate", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Counting-Sheep Paddock", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       farm: [
         {
@@ -150200,7 +150719,18 @@ var places_default = {
           w: 1,
           f: "myth",
           sty: ["high-fantasy"]
-        }
+        },
+        { p: "The {hfAdj} Grange", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Farm", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Steading", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Star-Orchard Grange", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Golden Hen Manor Farm", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Blackrune Steading", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Farm of the Last Scream", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Bumbling Spell Farm", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Giant's Smallholding", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Nightharvest Grange", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Farm Where Eggs Whisper", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       common: [
         {
@@ -152792,7 +153322,18 @@ var waters_default = {
         { p: "{river} Sea", w: 2, f: "riv", e: ["AN", "MD"], c: ["british"], rt: "riverSea" },
         { p: "Sea of {mariaWord}", w: 4, f: "maria", of: true, t: ["strange"] },
         { p: "{seaMonster} Sea", w: 3, f: "mon", e: ["AN", "MD", "EM", "ST", "MO", "NF"], t: ["strange"], sty: ["high-fantasy"] },
-        { p: "{seaMonster} Sea", w: 4, f: "mon", e: ["IS"] }
+        { p: "{seaMonster} Sea", w: 4, f: "mon", e: ["IS"] },
+        { p: "The {hfAdj} Sea", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfMark} Sea", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Sea of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Sea of the Dawn Crown", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Emperor Serpent's Ocean", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Sea of Drowned Banners", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Leviathan's Maw", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Mermaids' Millpond", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Bubbling Sprite Sea", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Sea That Dreams", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Glass-Still Ocean of Voices", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       bay: [
         { p: "{town} Bay", w: 14, f: "twn", t: ["plain"] },
@@ -152812,7 +153353,18 @@ var waters_default = {
         { p: "Bight of {town}", w: 2, f: "twn", of: true, e: ["EM", "ST", "MO", "NF", "IS"] },
         { p: "False Bay", w: 1, f: "false", e: ["EM", "ST", "MO", "NF", "IS"] },
         { p: "{folkUncanny} Bay", w: 2, f: "unc", t: ["strange"] },
-        { p: "{seaMonster} Bay", w: 2, f: "mon", t: ["grim"], sty: ["high-fantasy"] }
+        { p: "{seaMonster} Bay", w: 2, f: "mon", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Bay", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Bay", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Haven", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Bay of the Golden Fleet of Elves", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Sea-Dragon Anchorage", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Wreckwyrm Bay", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Bight of Sunken Oaths", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Selkie's Cradle", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Merrow Frolic Bay", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Bay Where Tides Stand Still", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "Moonwrack Bight", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       inlet: [
         { p: "Firth of {river}", w: 10, f: "riv", of: true, c: ["british", "norse"], rt: "firth", bt: "fjord" },
@@ -152829,7 +153381,18 @@ var waters_default = {
         { p: "{explorerMood} Arm", w: 2, f: "mood", e: ["EM", "ST", "MO", "NF", "IS"], bt: "fjord" },
         { p: "{town} Voe", w: 6, f: "twn", c: ["british", "norse"], rt: "northIsle" },
         { p: "{river} Estuary", w: 4, f: "riv", e: ["ST", "MO", "NF", "IS"], t: ["plain"] },
-        { p: "{river} Mouth", w: 3, f: "riv", t: ["plain"] }
+        { p: "{river} Mouth", w: 3, f: "riv", t: ["plain"] },
+        { p: "The {hfAdj} Firth", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Inlet", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Fjord", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Fjord of the Giant-Kings' Longships", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Starfire Sound", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Corpse-Light Creek", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Gullet of the Deep Wyrm", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Otter Wizard's Creek", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Tickling Tide Inlet", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Inlet That Goes On Forever", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "Echo-Sleeper Fjord", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       strait: [
         { p: "Strait of {town}", w: 10, f: "twn", of: true },
@@ -152897,7 +153460,18 @@ var waters_default = {
         { p: "{holy:poss} Head", w: 4, f: "sai", c: ["christian"] },
         { p: "{endWord} End", w: 2, f: "qual", t: ["grand"] },
         { p: "False Point", w: 1, f: "false" },
-        { p: "{town} Promontory", w: 2, f: "twn", c: ["roman", "greek-byzantine"], t: ["grand"] }
+        { p: "{town} Promontory", w: 2, f: "twn", c: ["roman", "greek-byzantine"], t: ["grand"] },
+        { p: "The {hfAdj} Head", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Ness", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Cape of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Beacon Cape of the Elder Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Griffinwatch Head", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Wrecker Wyrm Point", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Cape of Last Farewells", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Waving Giant Head", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Puffin Mage's Nose", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Headland That Turns Its Face", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "Cape Mirage-of-Towers", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       cliff: [
         { p: "{seaColour} Cliffs", w: 8, f: "col", bt: "cliff" },
@@ -152964,7 +153538,18 @@ var waters_default = {
         { p: "{town} Fleet", w: 2, f: "twn", c: ["british"], rt: "fleet" },
         { p: "{town} Lagoon", w: 4, f: "twn", bt: "tropic", cx: { "west-african": 3 } },
         { p: "{town} Pass", w: 3, f: "twn", bt: "tropic", cx: { polynesian: 5 } },
-        { p: "Mermaid's Cove", w: 1, f: "unc", rt: "cove", t: ["light"] }
+        { p: "Mermaid's Cove", w: 1, f: "unc", rt: "cove", t: ["light"] },
+        { p: "The {hfAdj} Cove", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Cove", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Cove", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Cove of the Silver Swan-Ships", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Trident King's Quay", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Siren's Boneyard Cove", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Cove of the Wyrm-Banners", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Pirate Pixie Cove", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Napping Selkie Strand", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Cove Beneath the Waves", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "Moonshell Hollow Cove", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       island: [
         { p: "{town} Island", w: 8, f: "twn", t: ["plain"] },
@@ -152991,7 +153576,18 @@ var waters_default = {
         { p: "{town} Atoll", w: 3, f: "twn", bt: "tropic", cx: { polynesian: 5 } },
         { p: "{person} Archipelago", w: 2, f: "per", e: ["ST", "MO", "NF", "IS"], t: ["grand"] },
         { p: "{explorerMood} Island", w: 3, f: "mood" },
-        { p: "The Drowned Isle of {town}", w: 1, f: "twn", of: true, t: ["strange"], sty: ["high-fantasy"] }
+        { p: "The Drowned Isle of {town}", w: 1, f: "twn", of: true, t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Isle", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Isle", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "Isle of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Isle of the Evergreen Throne", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Sapphire Phoenix Isle", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Isle of the Bone Tower", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Wyrm-Sleep Rock", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Isle of Dancing Crabs and Wizards", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Honeymead Holm", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Island That Sails", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Isle That Is a Shell", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       coast: [
         { p: "{town} Coast", w: 6, f: "twn", t: ["plain"] },
@@ -153028,7 +153624,18 @@ var waters_default = {
         { p: "The {lengthAdj} {depthNumber}", w: 3, f: "qual", e: ["EM", "ST", "MO"], rt: "fourteens" },
         { p: "{seaCreature} Grounds", w: 3, f: "crt", t: ["plain"] },
         { p: "{folkUncanny} Ground", w: 2, f: "unc", t: ["strange"] },
-        { p: "{ship} Bank", w: 2, f: "ship" }
+        { p: "{ship} Bank", w: 2, f: "ship" },
+        { p: "The {hfAdj} Bank", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Shoals", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Sands", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Dragon Hoard Bank", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Sunfire Gold Shallows", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Graveyard of Oathbreakers' Keels", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Wraithwater Shoals", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Walrus Wizard's Wallow", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Sandcastle Sprite Bank", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Bank That Is a Sleeping Whale", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Vanishing Moon Shoals", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       reef: [
         { p: "{town} Reef", w: 8, f: "twn", t: ["plain"] },
@@ -153047,7 +153654,18 @@ var waters_default = {
         { p: "The {town} Pinnacle", w: 2, f: "twn" },
         { p: "{town} Breakers", w: 2, f: "twn" },
         { p: "Outer {town} Reef", w: 2, f: "twn", bt: "tropic" },
-        { p: "{seaMonster} Reef", w: 2, f: "mon", t: ["grim"], sty: ["high-fantasy"] }
+        { p: "{seaMonster} Reef", w: 2, f: "mon", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Reef", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Rocks", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Teeth", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Coral Crown of the Sea King", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Pearl Throne Reef", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Drowned Giant's Knuckles", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Shipbane Wyrm Reef", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Mermaid's Comb", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Tickle-Keel Ledges", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Reef That Shifts at Night", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Singing Skerries", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       deep: [
         { p: "{town} Deep", w: 8, f: "twn", t: ["plain"] },
@@ -153109,7 +153727,18 @@ var waters_default = {
         { p: "{town} Spitway", w: 2, f: "twn", c: ["british"], rt: "estuary" },
         { p: "{town} Gut", w: 2, f: "twn" },
         { p: "{town} Fairway", w: 2, f: "twn", e: ["ST", "MO"], t: ["plain"] },
-        { p: "{town} Run", w: 2, f: "twn" }
+        { p: "{town} Run", w: 2, f: "twn" },
+        { p: "The {hfAdj} Channel", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Passage", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Gut", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The Royal Road of the Swan-Ships", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Starlit Narrows", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Kraken's Throat", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Passage of the Drowned Oath", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Dolphin Bard's Run", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Merry Merrow Gut", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Channel Open One Day in Seven", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Backward-Tide Passage", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ]
     }
   },
@@ -154557,8 +155186,8 @@ var inn_names_default = {
   fantastic: [
     { p: "the {heraldicBeast:poss} Hoard", w: 3, sty: ["high-fantasy"] },
     { p: "the Wizard's {item}", w: 3, sty: ["high-fantasy"] },
-    { p: "the Prancing {heraldicBeast}", w: 2, sty: ["high-fantasy"] },
-    { p: "the Drunken Dragon", w: 1, sty: ["high-fantasy"] },
+    { p: "the {heraldicBeast} Who Sang", w: 2, sty: ["high-fantasy"] },
+    { p: "the Dragon With Hiccups", w: 1, sty: ["high-fantasy"] },
     { p: "the Goblin's Rest", w: 1, sty: ["high-fantasy"], house: false },
     { p: "the Troll and Toadstool", w: 1, sty: ["high-fantasy"] }
   ],

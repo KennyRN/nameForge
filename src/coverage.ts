@@ -99,6 +99,12 @@ export interface CultureCell extends WordShape {
 export interface StyleCell extends WordShape {
   /** Below target, and the batch that writes the style's content. */
   deferred?: string;
+  /** The style does not reach the module (`styleNotOffered` in lens.json). */
+  notOffered?: string;
+  /** Words and shapes of the style's own per main kind (`styleMainKinds`). */
+  kinds?: Record<string, WordShape>;
+  /** The style's own entries per tone. */
+  tones?: Record<string, number>;
 }
 
 export interface ModuleCoverage {
@@ -177,7 +183,14 @@ export function moduleCoverage(adapter: CoverageAdapter, rows: readonly Coverage
       add(tally.get(culture)!, row);
     }
     for (const era of row.eras ?? []) eras[era] = (eras[era] ?? 0) + row.n;
-    for (const style of row.styles ?? []) if (styles[style]) add(styles[style], row);
+    // Batch 7a-2: only shared entries are a style's own; a culture's fantastic entry counts for its culture.
+    for (const style of row.cultures ? [] : row.styles ?? []) {
+      const cell = styles[style];
+      if (!cell) continue;
+      add(cell, row);
+      if (row.kind && STYLE_MAIN_KINDS[module]?.includes(row.kind)) add(((cell.kinds ??= {})[row.kind] ??= { words: 0, shapes: 0 }), row);
+      for (const tone of row.tones ?? []) if (LENS_TONES.includes(tone as never) && tone !== "plain") (cell.tones ??= {})[tone] = (cell.tones[tone] ?? 0) + row.n;
+    }
     for (const tone of row.tones ?? []) tones[tone] = (tones[tone] ?? 0) + row.n;
     for (const region of row.regions ?? []) if (regions) regions[region] = (regions[region] ?? 0) + row.n;
     // A shape open to `general` (no culture) serves its kind, or every kind when it names none.
@@ -187,8 +200,13 @@ export function moduleCoverage(adapter: CoverageAdapter, rows: readonly Coverage
   }
 
   for (const [style, cell] of Object.entries(styles)) {
+    const reason = STYLE_NOT_OFFERED[style]?.[module] ?? STYLE_NOT_OFFERED["*"]?.[module];
+    if (reason) {
+      cell.notOffered = reason;
+      continue;
+    }
     const batch = STYLE_DEFERRED[style];
-    if (batch && (cell.words < LENS_TARGETS.style.words || cell.shapes < LENS_TARGETS.style.shapes)) cell.deferred = batch;
+    if (batch && styleShort(module, cell, LENS_TARGETS.toneKeys.some((t) => (tones[t] ?? 0) > 0))) cell.deferred = batch;
   }
 
   const profiled = new Set((adapter.profiles?.() ?? []).flatMap((k) => cultureReading(module, k)));
@@ -276,7 +294,7 @@ export function buildCoverage(adapters: readonly CoverageAdapter[] = COVERAGE_AD
         add(totals.cultures[culture], row);
       }
       for (const era of row.eras ?? []) totals.eras[era] = (totals.eras[era] ?? 0) + row.n;
-      for (const style of row.styles ?? []) {
+      for (const style of row.cultures ? [] : row.styles ?? []) {
         if (!TARGET_STYLES.includes(style)) continue;
         totals.styles[style] ??= { words: 0, shapes: 0 };
         add(totals.styles[style], row);
@@ -306,6 +324,17 @@ export function buildCoverage(adapters: readonly CoverageAdapter[] = COVERAGE_AD
   const have = new Set(adapters.map((x) => x.module));
   return { modules, totals, thinPools, withoutAdapter: COVERAGE_MODULES.filter((m) => !have.has(m)) };
 }
+
+/** Style tables brief §3: whether a style cell misses its module total, a main kind or (where the module offers tones) a tone. */
+export function styleShort(module: string, cell: StyleCell, offersTones: boolean): boolean {
+  const t = LENS_TARGETS.style;
+  if (cell.words < t.words || cell.shapes < t.shapes) return true;
+  if ((STYLE_MAIN_KINDS[module] ?? []).some((k) => (cell.kinds?.[k]?.words ?? 0) < t.kindWords || (cell.kinds?.[k]?.shapes ?? 0) < t.kindShapes)) return true;
+  return offersTones && LENS_TARGETS.toneKeys.some((tone) => (cell.tones?.[tone] ?? 0) < t.tone);
+}
+
+const STYLE_MAIN_KINDS = (lensDeferred as unknown as { styleMainKinds: Record<string, string[]> }).styleMainKinds;
+const STYLE_NOT_OFFERED = (lensDeferred as unknown as { styleNotOffered: Record<string, Record<string, string>> }).styleNotOffered;
 
 /** The styles with targets (style tables brief §3). */
 export const TARGET_STYLES: readonly string[] = LENS_STYLES.map((s) => s.key).filter((k) => k !== "realistic" && k !== "low-fantasy");

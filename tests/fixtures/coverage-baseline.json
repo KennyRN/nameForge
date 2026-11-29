@@ -468,15 +468,15 @@
    "t": 12
   },
   "style|routeNames|high-fantasy|words": {
-   "v": 164,
+   "v": 133,
    "t": 16
   },
   "style|routeNames|high-fantasy|shapes": {
-   "v": 8,
+   "v": 17,
    "t": 4
   },
   "style|routeNames|contemporary-fantasy|words": {
-   "v": 31,
+   "v": 0,
    "t": 16
   },
   "style|routeNames|contemporary-fantasy|shapes": {
@@ -524,22 +524,22 @@
    "t": 4
   },
   "tone|routeNames|grand": {
-   "v": 13,
+   "v": 40,
    "t": 8
   },
   "tone|routeNames|plain": {
    "v": 25
   },
   "tone|routeNames|grim": {
-   "v": 8,
+   "v": 35,
    "t": 8
   },
   "tone|routeNames|light": {
-   "v": 5,
+   "v": 31,
    "t": 8
   },
   "tone|routeNames|strange": {
-   "v": 6,
+   "v": 33,
    "t": 8
   },
   "region|routeNames|0": {
@@ -735,15 +735,15 @@
    "t": 6
   },
   "kind|routeNames|road": {
-   "v": 105,
+   "v": 108,
    "t": 6
   },
   "kind|routeNames|trade": {
-   "v": 94,
+   "v": 97,
    "t": 6
   },
   "kind|routeNames|pilgrim": {
-   "v": 100,
+   "v": 103,
    "t": 6
   },
   "kind|routeNames|military": {
@@ -1235,7 +1235,7 @@
    "t": 12
   },
   "style|streetNames|high-fantasy|words": {
-   "v": 111,
+   "v": 0,
    "t": 16
   },
   "style|streetNames|high-fantasy|shapes": {
@@ -1243,7 +1243,7 @@
    "t": 4
   },
   "style|streetNames|contemporary-fantasy|words": {
-   "v": 41,
+   "v": 0,
    "t": 16
   },
   "style|streetNames|contemporary-fantasy|shapes": {
@@ -1872,7 +1872,7 @@
    "t": 12
   },
   "style|innNames|high-fantasy|words": {
-   "v": 120,
+   "v": 9,
    "t": 16
   },
   "style|innNames|high-fantasy|shapes": {
@@ -1880,7 +1880,7 @@
    "t": 4
   },
   "style|innNames|contemporary-fantasy|words": {
-   "v": 28,
+   "v": 2,
    "t": 16
   },
   "style|innNames|contemporary-fantasy|shapes": {
@@ -2525,7 +2525,7 @@
    "t": 12
   },
   "style|buildingNames|high-fantasy|words": {
-   "v": 104,
+   "v": 0,
    "t": 16
   },
   "style|buildingNames|high-fantasy|shapes": {
@@ -2533,7 +2533,7 @@
    "t": 4
   },
   "style|buildingNames|contemporary-fantasy|words": {
-   "v": 14,
+   "v": 0,
    "t": 16
   },
   "style|buildingNames|contemporary-fantasy|shapes": {
@@ -3186,7 +3186,7 @@
    "t": 12
   },
   "style|monumentNames|high-fantasy|words": {
-   "v": 113,
+   "v": 0,
    "t": 16
   },
   "style|monumentNames|high-fantasy|shapes": {
@@ -3194,7 +3194,7 @@
    "t": 4
   },
   "style|monumentNames|contemporary-fantasy|words": {
-   "v": 19,
+   "v": 0,
    "t": 16
   },
   "style|monumentNames|contemporary-fantasy|shapes": {
@@ -4590,15 +4590,15 @@
    "t": 12
   },
   "style|eventNames|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|eventNames|high-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "style|eventNames|contemporary-fantasy|words": {
-   "v": 34,
+   "v": 0,
    "t": 16
   },
   "style|eventNames|contemporary-fantasy|shapes": {
@@ -5174,11 +5174,11 @@
    "t": 12
   },
   "style|moneyNames|high-fantasy|words": {
-   "v": 145,
+   "v": 25,
    "t": 16
   },
   "style|moneyNames|high-fantasy|shapes": {
-   "v": 72,
+   "v": 2,
    "t": 4
   },
   "style|moneyNames|contemporary-fantasy|words": {
@@ -5750,11 +5750,11 @@
    "t": 12
   },
   "style|calendarNames|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|calendarNames|high-fantasy|shapes": {
-   "v": 74,
+   "v": 4,
    "t": 4
   },
   "style|calendarNames|contemporary-fantasy|words": {
@@ -6314,11 +6314,11 @@
    "t": 12
   },
   "style|skyNames|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|skyNames|high-fantasy|shapes": {
-   "v": 71,
+   "v": 1,
    "t": 4
   },
   "style|skyNames|contemporary-fantasy|words": {
@@ -6862,15 +6862,15 @@
    "t": 12
   },
   "style|mountainNames|high-fantasy|words": {
-   "v": 128,
+   "v": 149,
    "t": 16
   },
   "style|mountainNames|high-fantasy|shapes": {
-   "v": 13,
+   "v": 22,
    "t": 4
   },
   "style|mountainNames|contemporary-fantasy|words": {
-   "v": 4,
+   "v": 1,
    "t": 16
   },
   "style|mountainNames|contemporary-fantasy|shapes": {
@@ -6918,22 +6918,22 @@
    "t": 4
   },
   "tone|mountainNames|grand": {
-   "v": 23,
+   "v": 50,
    "t": 8
   },
   "tone|mountainNames|plain": {
    "v": 0
   },
   "tone|mountainNames|grim": {
-   "v": 40,
+   "v": 67,
    "t": 8
   },
   "tone|mountainNames|light": {
-   "v": 24,
+   "v": 50,
    "t": 8
   },
   "tone|mountainNames|strange": {
-   "v": 32,
+   "v": 59,
    "t": 8
   },
   "region|mountainNames|COR": {
@@ -7021,15 +7021,15 @@
    "t": 6
   },
   "kind|mountainNames|range": {
-   "v": 23,
+   "v": 26,
    "t": 6
   },
   "kind|mountainNames|peak": {
-   "v": 35,
+   "v": 38,
    "t": 6
   },
   "kind|mountainNames|ridge": {
-   "v": 17,
+   "v": 20,
    "t": 6
   },
   "kind|mountainNames|pass": {
@@ -7533,15 +7533,15 @@
    "t": 12
   },
   "style|forestNames|high-fantasy|words": {
-   "v": 130,
+   "v": 149,
    "t": 16
   },
   "style|forestNames|high-fantasy|shapes": {
-   "v": 7,
+   "v": 16,
    "t": 4
   },
   "style|forestNames|contemporary-fantasy|words": {
-   "v": 12,
+   "v": 1,
    "t": 16
   },
   "style|forestNames|contemporary-fantasy|shapes": {
@@ -7589,22 +7589,22 @@
    "t": 4
   },
   "tone|forestNames|grand": {
-   "v": 13,
+   "v": 40,
    "t": 8
   },
   "tone|forestNames|plain": {
    "v": 0
   },
   "tone|forestNames|grim": {
-   "v": 41,
+   "v": 68,
    "t": 8
   },
   "tone|forestNames|light": {
-   "v": 24,
+   "v": 50,
    "t": 8
   },
   "tone|forestNames|strange": {
-   "v": 27,
+   "v": 54,
    "t": 8
   },
   "region|forestNames|COR": {
@@ -7692,15 +7692,15 @@
    "t": 6
   },
   "kind|forestNames|forest": {
-   "v": 28,
+   "v": 31,
    "t": 6
   },
   "kind|forestNames|grove": {
-   "v": 24,
+   "v": 27,
    "t": 6
   },
   "kind|forestNames|clearing": {
-   "v": 24,
+   "v": 27,
    "t": 6
   },
   "kind|forestNames|ride": {
@@ -8170,15 +8170,15 @@
    "t": 12
   },
   "style|desertNames|high-fantasy|words": {
-   "v": 67,
+   "v": 149,
    "t": 16
   },
   "style|desertNames|high-fantasy|shapes": {
-   "v": 5,
+   "v": 14,
    "t": 4
   },
   "style|desertNames|contemporary-fantasy|words": {
-   "v": 4,
+   "v": 1,
    "t": 16
   },
   "style|desertNames|contemporary-fantasy|shapes": {
@@ -8226,30 +8226,30 @@
    "t": 4
   },
   "tone|desertNames|grand": {
-   "v": 12,
+   "v": 39,
    "t": 8
   },
   "tone|desertNames|plain": {
    "v": 0
   },
   "tone|desertNames|grim": {
-   "v": 44,
+   "v": 71,
    "t": 8
   },
   "tone|desertNames|light": {
-   "v": 23,
+   "v": 49,
    "t": 8
   },
   "tone|desertNames|strange": {
-   "v": 26,
+   "v": 53,
    "t": 8
   },
   "kind|desertNames|desert": {
-   "v": 20,
+   "v": 23,
    "t": 6
   },
   "kind|desertNames|dune": {
-   "v": 10,
+   "v": 13,
    "t": 6
   },
   "kind|desertNames|plain": {
@@ -8257,7 +8257,7 @@
    "t": 6
   },
   "kind|desertNames|rock": {
-   "v": 15,
+   "v": 18,
    "t": 6
   },
   "kind|desertNames|canyon": {
@@ -8749,15 +8749,15 @@
    "t": 12
   },
   "style|moorNames|high-fantasy|words": {
-   "v": 130,
+   "v": 149,
    "t": 16
   },
   "style|moorNames|high-fantasy|shapes": {
-   "v": 3,
+   "v": 12,
    "t": 4
   },
   "style|moorNames|contemporary-fantasy|words": {
-   "v": 22,
+   "v": 1,
    "t": 16
   },
   "style|moorNames|contemporary-fantasy|shapes": {
@@ -8805,22 +8805,22 @@
    "t": 4
   },
   "tone|moorNames|grand": {
-   "v": 7,
+   "v": 34,
    "t": 8
   },
   "tone|moorNames|plain": {
    "v": 0
   },
   "tone|moorNames|grim": {
-   "v": 41,
+   "v": 68,
    "t": 8
   },
   "tone|moorNames|light": {
-   "v": 23,
+   "v": 49,
    "t": 8
   },
   "tone|moorNames|strange": {
-   "v": 24,
+   "v": 51,
    "t": 8
   },
   "region|moorNames|COR": {
@@ -8908,11 +8908,11 @@
    "t": 6
   },
   "kind|moorNames|moor": {
-   "v": 24,
+   "v": 27,
    "t": 6
   },
   "kind|moorNames|hill": {
-   "v": 24,
+   "v": 27,
    "t": 6
   },
   "kind|moorNames|bog": {
@@ -8932,7 +8932,7 @@
    "t": 6
   },
   "kind|moorNames|stone": {
-   "v": 16,
+   "v": 19,
    "t": 6
   },
   "kind|moorNames|track": {
@@ -9408,15 +9408,15 @@
    "t": 12
   },
   "style|wetlandNames|high-fantasy|words": {
-   "v": 130,
+   "v": 149,
    "t": 16
   },
   "style|wetlandNames|high-fantasy|shapes": {
-   "v": 2,
+   "v": 11,
    "t": 4
   },
   "style|wetlandNames|contemporary-fantasy|words": {
-   "v": 6,
+   "v": 1,
    "t": 16
   },
   "style|wetlandNames|contemporary-fantasy|shapes": {
@@ -9464,22 +9464,22 @@
    "t": 4
   },
   "tone|wetlandNames|grand": {
-   "v": 8,
+   "v": 35,
    "t": 8
   },
   "tone|wetlandNames|plain": {
    "v": 0
   },
   "tone|wetlandNames|grim": {
-   "v": 41,
+   "v": 68,
    "t": 8
   },
   "tone|wetlandNames|light": {
-   "v": 23,
+   "v": 49,
    "t": 8
   },
   "tone|wetlandNames|strange": {
-   "v": 24,
+   "v": 51,
    "t": 8
   },
   "region|wetlandNames|COR": {
@@ -9567,11 +9567,11 @@
    "t": 6
   },
   "kind|wetlandNames|marsh": {
-   "v": 22,
+   "v": 25,
    "t": 6
   },
   "kind|wetlandNames|bog": {
-   "v": 15,
+   "v": 18,
    "t": 6
   },
   "kind|wetlandNames|swamp": {
@@ -9591,7 +9591,7 @@
    "t": 6
   },
   "kind|wetlandNames|isle": {
-   "v": 13,
+   "v": 16,
    "t": 6
   },
   "kind|wetlandNames|causeway": {
@@ -10071,15 +10071,15 @@
    "t": 12
   },
   "style|grasslandNames|high-fantasy|words": {
-   "v": 130,
+   "v": 149,
    "t": 16
   },
   "style|grasslandNames|high-fantasy|shapes": {
-   "v": 4,
+   "v": 13,
    "t": 4
   },
   "style|grasslandNames|contemporary-fantasy|words": {
-   "v": 9,
+   "v": 1,
    "t": 16
   },
   "style|grasslandNames|contemporary-fantasy|shapes": {
@@ -10127,22 +10127,22 @@
    "t": 4
   },
   "tone|grasslandNames|grand": {
-   "v": 9,
+   "v": 36,
    "t": 8
   },
   "tone|grasslandNames|plain": {
    "v": 0
   },
   "tone|grasslandNames|grim": {
-   "v": 41,
+   "v": 68,
    "t": 8
   },
   "tone|grasslandNames|light": {
-   "v": 23,
+   "v": 49,
    "t": 8
   },
   "tone|grasslandNames|strange": {
-   "v": 22,
+   "v": 49,
    "t": 8
   },
   "region|grasslandNames|COR": {
@@ -10230,15 +10230,15 @@
    "t": 6
   },
   "kind|grasslandNames|plain": {
-   "v": 18,
+   "v": 21,
    "t": 6
   },
   "kind|grasslandNames|down": {
-   "v": 16,
+   "v": 19,
    "t": 6
   },
   "kind|grasslandNames|meadow": {
-   "v": 16,
+   "v": 19,
    "t": 6
   },
   "kind|grasslandNames|heath": {
@@ -10732,15 +10732,15 @@
    "t": 12
   },
   "style|lands|high-fantasy|words": {
-   "v": 123,
+   "v": 142,
    "t": 16
   },
   "style|lands|high-fantasy|shapes": {
-   "v": 6,
+   "v": 15,
    "t": 4
   },
   "style|lands|contemporary-fantasy|words": {
-   "v": 27,
+   "v": 0,
    "t": 16
   },
   "style|lands|contemporary-fantasy|shapes": {
@@ -10788,22 +10788,22 @@
    "t": 4
   },
   "tone|lands|grand": {
-   "v": 6,
+   "v": 33,
    "t": 8
   },
   "tone|lands|plain": {
    "v": 0
   },
   "tone|lands|grim": {
-   "v": 5,
+   "v": 32,
    "t": 8
   },
   "tone|lands|light": {
-   "v": 2,
+   "v": 28,
    "t": 8
   },
   "tone|lands|strange": {
-   "v": 6,
+   "v": 33,
    "t": 8
   },
   "region|lands|COR": {
@@ -10891,11 +10891,11 @@
    "t": 6
   },
   "kind|lands|country": {
-   "v": 13,
+   "v": 16,
    "t": 6
   },
   "kind|lands|shire": {
-   "v": 14,
+   "v": 17,
    "t": 6
   },
   "kind|lands|march": {
@@ -10907,7 +10907,7 @@
    "t": 6
   },
   "kind|lands|parish": {
-   "v": 13,
+   "v": 16,
    "t": 6
   },
   "kind|lands|folk": {
@@ -11377,15 +11377,15 @@
    "t": 12
   },
   "style|riversInland|high-fantasy|words": {
-   "v": 123,
+   "v": 142,
    "t": 16
   },
   "style|riversInland|high-fantasy|shapes": {
-   "v": 5,
+   "v": 14,
    "t": 4
   },
   "style|riversInland|contemporary-fantasy|words": {
-   "v": 9,
+   "v": 0,
    "t": 16
   },
   "style|riversInland|contemporary-fantasy|shapes": {
@@ -11433,22 +11433,22 @@
    "t": 4
   },
   "tone|riversInland|grand": {
-   "v": 10,
+   "v": 37,
    "t": 8
   },
   "tone|riversInland|plain": {
    "v": 2
   },
   "tone|riversInland|grim": {
-   "v": 15,
+   "v": 42,
    "t": 8
   },
   "tone|riversInland|light": {
-   "v": 10,
+   "v": 36,
    "t": 8
   },
   "tone|riversInland|strange": {
-   "v": 10,
+   "v": 37,
    "t": 8
   },
   "region|riversInland|COR": {
@@ -11539,7 +11539,7 @@
    "v": 0
   },
   "kind|riversInland|stream": {
-   "v": 24,
+   "v": 27,
    "t": 6
   },
   "kind|riversInland|spring": {
@@ -11551,11 +11551,11 @@
    "t": 6
   },
   "kind|riversInland|lake": {
-   "v": 19,
+   "v": 22,
    "t": 6
   },
   "kind|riversInland|falls": {
-   "v": 15,
+   "v": 18,
    "t": 6
   },
   "kind|riversInland|riverland": {
@@ -12029,15 +12029,15 @@
    "t": 12
   },
   "style|hillsValleys|high-fantasy|words": {
-   "v": 123,
+   "v": 142,
    "t": 16
   },
   "style|hillsValleys|high-fantasy|shapes": {
-   "v": 6,
+   "v": 15,
    "t": 4
   },
   "style|hillsValleys|contemporary-fantasy|words": {
-   "v": 2,
+   "v": 0,
    "t": 16
   },
   "style|hillsValleys|contemporary-fantasy|shapes": {
@@ -12085,22 +12085,22 @@
    "t": 4
   },
   "tone|hillsValleys|grand": {
-   "v": 6,
+   "v": 33,
    "t": 8
   },
   "tone|hillsValleys|plain": {
    "v": 0
   },
   "tone|hillsValleys|grim": {
-   "v": 15,
+   "v": 42,
    "t": 8
   },
   "tone|hillsValleys|light": {
-   "v": 8,
+   "v": 34,
    "t": 8
   },
   "tone|hillsValleys|strange": {
-   "v": 7,
+   "v": 34,
    "t": 8
   },
   "region|hillsValleys|COR": {
@@ -12188,15 +12188,15 @@
    "t": 6
   },
   "kind|hillsValleys|hill": {
-   "v": 27,
-   "t": 6
-  },
-  "kind|hillsValleys|ridge": {
    "v": 30,
    "t": 6
   },
+  "kind|hillsValleys|ridge": {
+   "v": 33,
+   "t": 6
+  },
   "kind|hillsValleys|valley": {
-   "v": 27,
+   "v": 30,
    "t": 6
   },
   "kind|hillsValleys|combe": {
@@ -12677,15 +12677,15 @@
    "t": 12
   },
   "style|farmland|high-fantasy|words": {
-   "v": 123,
+   "v": 142,
    "t": 16
   },
   "style|farmland|high-fantasy|shapes": {
-   "v": 6,
+   "v": 15,
    "t": 4
   },
   "style|farmland|contemporary-fantasy|words": {
-   "v": 4,
+   "v": 0,
    "t": 16
   },
   "style|farmland|contemporary-fantasy|shapes": {
@@ -12733,22 +12733,22 @@
    "t": 4
   },
   "tone|farmland|grand": {
-   "v": 4,
+   "v": 31,
    "t": 8
   },
   "tone|farmland|plain": {
    "v": 0
   },
   "tone|farmland|grim": {
-   "v": 11,
+   "v": 38,
    "t": 8
   },
   "tone|farmland|light": {
-   "v": 6,
+   "v": 32,
    "t": 8
   },
   "tone|farmland|strange": {
-   "v": 8,
+   "v": 35,
    "t": 8
   },
   "region|farmland|COR": {
@@ -12836,15 +12836,15 @@
    "t": 6
   },
   "kind|farmland|field": {
-   "v": 30,
+   "v": 33,
    "t": 6
   },
   "kind|farmland|enclosure": {
-   "v": 21,
+   "v": 24,
    "t": 6
   },
   "kind|farmland|farm": {
-   "v": 26,
+   "v": 29,
    "t": 6
   },
   "kind|farmland|common": {
@@ -13865,15 +13865,15 @@
    "t": 12
   },
   "style|seasLakes|high-fantasy|words": {
-   "v": 114,
+   "v": 133,
    "t": 16
   },
   "style|seasLakes|high-fantasy|shapes": {
-   "v": 2,
+   "v": 11,
    "t": 4
   },
   "style|seasLakes|contemporary-fantasy|words": {
-   "v": 14,
+   "v": 0,
    "t": 16
   },
   "style|seasLakes|contemporary-fantasy|shapes": {
@@ -13921,22 +13921,22 @@
    "t": 4
   },
   "tone|seasLakes|grand": {
-   "v": 19,
+   "v": 46,
    "t": 8
   },
   "tone|seasLakes|plain": {
    "v": 13
   },
   "tone|seasLakes|grim": {
-   "v": 23,
+   "v": 50,
    "t": 8
   },
   "tone|seasLakes|light": {
-   "v": 11,
+   "v": 37,
    "t": 8
   },
   "tone|seasLakes|strange": {
-   "v": 18,
+   "v": 45,
    "t": 8
   },
   "region|seasLakes|COR": {
@@ -14028,15 +14028,15 @@
    "t": 6
   },
   "kind|seasLakes|sea": {
-   "v": 17,
+   "v": 20,
    "t": 6
   },
   "kind|seasLakes|bay": {
-   "v": 17,
+   "v": 20,
    "t": 6
   },
   "kind|seasLakes|inlet": {
-   "v": 10,
+   "v": 13,
    "t": 6
   },
   "kind|seasLakes|strait": {
@@ -14510,15 +14510,15 @@
    "t": 12
   },
   "style|coastsIslands|high-fantasy|words": {
-   "v": 114,
+   "v": 133,
    "t": 16
   },
   "style|coastsIslands|high-fantasy|shapes": {
-   "v": 1,
+   "v": 10,
    "t": 4
   },
   "style|coastsIslands|contemporary-fantasy|words": {
-   "v": 12,
+   "v": 0,
    "t": 16
   },
   "style|coastsIslands|contemporary-fantasy|shapes": {
@@ -14566,22 +14566,22 @@
    "t": 4
   },
   "tone|coastsIslands|grand": {
-   "v": 7,
+   "v": 34,
    "t": 8
   },
   "tone|coastsIslands|plain": {
    "v": 14
   },
   "tone|coastsIslands|grim": {
-   "v": 21,
+   "v": 48,
    "t": 8
   },
   "tone|coastsIslands|light": {
-   "v": 14,
+   "v": 40,
    "t": 8
   },
   "tone|coastsIslands|strange": {
-   "v": 4,
+   "v": 31,
    "t": 8
   },
   "region|coastsIslands|COR": {
@@ -14669,7 +14669,7 @@
    "t": 6
   },
   "kind|coastsIslands|headland": {
-   "v": 15,
+   "v": 18,
    "t": 6
   },
   "kind|coastsIslands|cliff": {
@@ -14681,11 +14681,11 @@
    "t": 6
   },
   "kind|coastsIslands|cove": {
-   "v": 11,
+   "v": 14,
    "t": 6
   },
   "kind|coastsIslands|island": {
-   "v": 19,
+   "v": 22,
    "t": 6
   },
   "kind|coastsIslands|coast": {
@@ -15155,15 +15155,15 @@
    "t": 12
   },
   "style|seaCharts|high-fantasy|words": {
-   "v": 114,
+   "v": 133,
    "t": 16
   },
   "style|seaCharts|high-fantasy|shapes": {
-   "v": 2,
+   "v": 11,
    "t": 4
   },
   "style|seaCharts|contemporary-fantasy|words": {
-   "v": 15,
+   "v": 0,
    "t": 16
   },
   "style|seaCharts|contemporary-fantasy|shapes": {
@@ -15211,22 +15211,22 @@
    "t": 4
   },
   "tone|seaCharts|grand": {
-   "v": 4,
+   "v": 31,
    "t": 8
   },
   "tone|seaCharts|plain": {
    "v": 18
   },
   "tone|seaCharts|grim": {
-   "v": 11,
+   "v": 38,
    "t": 8
   },
   "tone|seaCharts|light": {
-   "v": 8,
+   "v": 34,
    "t": 8
   },
   "tone|seaCharts|strange": {
-   "v": 7,
+   "v": 34,
    "t": 8
   },
   "region|seaCharts|COR": {
@@ -15314,11 +15314,11 @@
    "t": 6
   },
   "kind|seaCharts|bank": {
-   "v": 17,
+   "v": 20,
    "t": 6
   },
   "kind|seaCharts|reef": {
-   "v": 16,
+   "v": 19,
    "t": 6
   },
   "kind|seaCharts|deep": {
@@ -15334,7 +15334,7 @@
    "t": 6
   },
   "kind|seaCharts|channel": {
-   "v": 4,
+   "v": 7,
    "t": 6
   },
   "culture|hyperspaceCharts|english|words": {
@@ -16383,11 +16383,11 @@
    "t": 12
   },
   "style|epithets|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|epithets|high-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "style|epithets|contemporary-fantasy|words": {
@@ -16971,11 +16971,11 @@
    "t": 12
   },
   "style|titles|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|titles|high-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "style|titles|contemporary-fantasy|words": {
@@ -17533,11 +17533,11 @@
    "t": 12
   },
   "style|familyNames|high-fantasy|words": {
-   "v": 108,
+   "v": 0,
    "t": 16
   },
   "style|familyNames|high-fantasy|shapes": {
-   "v": 62,
+   "v": 0,
    "t": 4
   },
   "style|familyNames|contemporary-fantasy|words": {
@@ -18109,11 +18109,11 @@
    "t": 12
   },
   "style|armsNames|high-fantasy|words": {
-   "v": 126,
+   "v": 6,
    "t": 16
   },
   "style|armsNames|high-fantasy|shapes": {
-   "v": 86,
+   "v": 16,
    "t": 4
   },
   "style|armsNames|contemporary-fantasy|words": {
@@ -18701,11 +18701,11 @@
    "t": 12
   },
   "style|treasureNames|high-fantasy|words": {
-   "v": 121,
+   "v": 1,
    "t": 16
   },
   "style|treasureNames|high-fantasy|shapes": {
-   "v": 83,
+   "v": 13,
    "t": 4
   },
   "style|treasureNames|contemporary-fantasy|words": {
@@ -19301,11 +19301,11 @@
    "t": 12
   },
   "style|bookNames|high-fantasy|words": {
-   "v": 121,
+   "v": 1,
    "t": 16
   },
   "style|bookNames|high-fantasy|shapes": {
-   "v": 76,
+   "v": 6,
    "t": 4
   },
   "style|bookNames|contemporary-fantasy|words": {
@@ -19885,11 +19885,11 @@
    "t": 12
   },
   "style|realms|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|realms|high-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "style|realms|contemporary-fantasy|words": {
@@ -20469,11 +20469,11 @@
    "t": 12
   },
   "style|peoplesTongues|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|peoplesTongues|high-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "style|peoplesTongues|contemporary-fantasy|words": {
@@ -21017,11 +21017,11 @@
    "t": 12
   },
   "style|deityNames|high-fantasy|words": {
-   "v": 124,
+   "v": 4,
    "t": 16
   },
   "style|deityNames|high-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "style|deityNames|contemporary-fantasy|words": {
@@ -21562,15 +21562,15 @@
    "t": 12
   },
   "style|sacredPlaces|high-fantasy|words": {
-   "v": 118,
+   "v": 129,
    "t": 16
   },
   "style|sacredPlaces|high-fantasy|shapes": {
-   "v": 0,
+   "v": 4,
    "t": 4
   },
   "style|sacredPlaces|contemporary-fantasy|words": {
-   "v": 4,
+   "v": 0,
    "t": 16
   },
   "style|sacredPlaces|contemporary-fantasy|shapes": {
@@ -21618,26 +21618,26 @@
    "t": 4
   },
   "tone|sacredPlaces|grand": {
-   "v": 1,
+   "v": 26,
    "t": 8
   },
   "tone|sacredPlaces|plain": {
    "v": 1
   },
   "tone|sacredPlaces|grim": {
-   "v": 4,
+   "v": 29,
    "t": 8
   },
   "tone|sacredPlaces|light": {
-   "v": 2,
+   "v": 26,
    "t": 8
   },
   "tone|sacredPlaces|strange": {
-   "v": 9,
+   "v": 34,
    "t": 8
   },
   "kind|sacredPlaces|place": {
-   "v": 12,
+   "v": 16,
    "t": 6
   },
   "culture|tribalNames|general|words": {
@@ -22152,15 +22152,15 @@
    "t": 12
   },
   "style|tribalNames|high-fantasy|words": {
-   "v": 117,
+   "v": 0,
    "t": 16
   },
   "style|tribalNames|high-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "style|tribalNames|contemporary-fantasy|words": {
-   "v": 16,
+   "v": 0,
    "t": 16
   },
   "style|tribalNames|contemporary-fantasy|shapes": {
@@ -22782,15 +22782,15 @@
    "t": 12
   },
   "style|mysticOrders|high-fantasy|words": {
-   "v": 121,
+   "v": 0,
    "t": 16
   },
   "style|mysticOrders|high-fantasy|shapes": {
-   "v": 107,
+   "v": 37,
    "t": 4
   },
   "style|mysticOrders|contemporary-fantasy|words": {
-   "v": 24,
+   "v": 0,
    "t": 16
   },
   "style|mysticOrders|contemporary-fantasy|shapes": {
@@ -23392,11 +23392,11 @@
    "t": 12
   },
   "style|martialOrders|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|martialOrders|high-fantasy|shapes": {
-   "v": 82,
+   "v": 12,
    "t": 4
   },
   "style|martialOrders|contemporary-fantasy|words": {
@@ -24006,11 +24006,11 @@
    "t": 12
   },
   "style|underworldGroups|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|underworldGroups|high-fantasy|shapes": {
-   "v": 95,
+   "v": 25,
    "t": 4
   },
   "style|underworldGroups|contemporary-fantasy|words": {
@@ -24616,11 +24616,11 @@
    "t": 12
   },
   "style|tradeGuilds|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|tradeGuilds|high-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "style|tradeGuilds|contemporary-fantasy|words": {
@@ -25246,11 +25246,11 @@
    "t": 12
   },
   "style|adventureCompanies|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|adventureCompanies|high-fantasy|shapes": {
-   "v": 89,
+   "v": 19,
    "t": 4
   },
   "style|adventureCompanies|contemporary-fantasy|words": {
@@ -25844,11 +25844,11 @@
    "t": 12
   },
   "style|powerFactions|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|powerFactions|high-fantasy|shapes": {
-   "v": 77,
+   "v": 7,
    "t": 4
   },
   "style|powerFactions|contemporary-fantasy|words": {
@@ -26458,15 +26458,15 @@
    "t": 12
   },
   "style|supernaturalCourts|high-fantasy|words": {
-   "v": 259,
+   "v": 0,
    "t": 16
   },
   "style|supernaturalCourts|high-fantasy|shapes": {
-   "v": 146,
+   "v": 76,
    "t": 4
   },
   "style|supernaturalCourts|contemporary-fantasy|words": {
-   "v": 26,
+   "v": 0,
    "t": 16
   },
   "style|supernaturalCourts|contemporary-fantasy|shapes": {
@@ -27119,19 +27119,19 @@
    "t": 12
   },
   "style|ships|high-fantasy|words": {
-   "v": 225,
+   "v": 105,
    "t": 16
   },
   "style|ships|high-fantasy|shapes": {
-   "v": 93,
+   "v": 23,
    "t": 4
   },
   "style|ships|contemporary-fantasy|words": {
-   "v": 53,
+   "v": 21,
    "t": 16
   },
   "style|ships|contemporary-fantasy|shapes": {
-   "v": 38,
+   "v": 3,
    "t": 4
   },
   "style|ships|steampunk|words": {
@@ -28444,11 +28444,11 @@
    "t": 12
   },
   "style|aircraft|high-fantasy|words": {
-   "v": 230,
+   "v": 0,
    "t": 16
   },
   "style|aircraft|high-fantasy|shapes": {
-   "v": 75,
+   "v": 5,
    "t": 4
   },
   "style|aircraft|contemporary-fantasy|words": {
@@ -28456,11 +28456,11 @@
    "t": 16
   },
   "style|aircraft|contemporary-fantasy|shapes": {
-   "v": 36,
+   "v": 1,
    "t": 4
   },
   "style|aircraft|steampunk|words": {
-   "v": 19,
+   "v": 0,
    "t": 16
   },
   "style|aircraft|steampunk|shapes": {
@@ -29113,11 +29113,11 @@
    "t": 12
   },
   "style|landVehicles|high-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|landVehicles|high-fantasy|shapes": {
-   "v": 75,
+   "v": 5,
    "t": 4
   },
   "style|landVehicles|contemporary-fantasy|words": {
@@ -29125,7 +29125,7 @@
    "t": 16
   },
   "style|landVehicles|contemporary-fantasy|shapes": {
-   "v": 36,
+   "v": 1,
    "t": 4
   },
   "style|landVehicles|steampunk|words": {
@@ -29501,16 +29501,16 @@
    "v": 1887
   },
   "total|style|high-fantasy|words": {
-   "v": 5437
+   "v": 649
   },
   "total|style|high-fantasy|shapes": {
-   "v": 2011
+   "v": 469
   },
   "total|style|contemporary-fantasy|words": {
-   "v": 448
+   "v": 47
   },
   "total|style|contemporary-fantasy|shapes": {
-   "v": 348
+   "v": 243
   },
   "total|style|space-opera|words": {
    "v": 178
@@ -29519,7 +29519,7 @@
    "v": 51
   },
   "total|style|steampunk|words": {
-   "v": 103
+   "v": 84
   },
   "total|style|steampunk|shapes": {
    "v": 66
@@ -29537,23 +29537,23 @@
    "v": 18
   },
   "total|tone|grand": {
-   "v": 628
+   "v": 737
   },
   "total|tone|plain": {
    "v": 672
   },
   "total|tone|grim": {
-   "v": 503
+   "v": 612
   },
   "total|tone|light": {
-   "v": 399
+   "v": 507
   },
   "total|tone|strange": {
-   "v": 512
+   "v": 621
   }
  },
  "thinPools": {
-  "count": 605,
+  "count": 600,
   "entries": {
    "skyNames|constellations/anglo-saxon": 1,
    "realms|cultQualExtra/ethiopian": 1,
@@ -29586,12 +29586,9 @@
    "familyNames|lists/normanTrade": 1,
    "deityNames|lists/steppeNoColour": 1,
    "deityNames|lists/strangeNumber": 1,
-   "desertNames|shapes/desertNames/dune": 1,
    "desertNames|shapes/desertNames/oasis": 1,
    "forestNames|shapes/forestNames/ride": 1,
    "grasslandNames|shapes/grasslandNames/landmark": 1,
-   "grasslandNames|shapes/grasslandNames/meadow": 1,
-   "moorNames|shapes/moorNames/stone": 1,
    "mountainNames|shapes/mountainNames/cave": 1,
    "wetlandNames|shapes/wetlandNames/channel": 1,
    "mysticOrders|signatures/andean/members": 1,
@@ -29697,7 +29694,6 @@
    "desertNames|shapes/desertNames/landmark": 2,
    "forestNames|shapes/forestNames/tree": 2,
    "moorNames|shapes/moorNames/track": 2,
-   "mountainNames|shapes/mountainNames/peak": 2,
    "wetlandNames|shapes/wetlandNames/causeway": 2,
    "mysticOrders|signatures/andean/group": 2,
    "mysticOrders|signatures/arabian/group": 2,
@@ -29805,7 +29801,6 @@
    "peoplesTongues|older/NF": 3,
    "peoplesTongues|older/ST": 3,
    "shared|routeFixed:trade": 3,
-   "forestNames|shapes/forestNames/forest": 3,
    "forestNames|shapes/forestNames/walk": 3,
    "martialOrders|signatures/byzantine/unitGroup": 3,
    "martialOrders|signatures/french/unitGroup": 3,

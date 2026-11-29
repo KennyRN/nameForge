@@ -5,7 +5,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2563,
+   "rowCount": 2705,
    "cultures": {
     "general": {
      "words": 0,
@@ -415,12 +415,46 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 164,
-     "shapes": 8
+     "words": 133,
+     "shapes": 17,
+     "kinds": {
+      "road": {
+       "words": 8,
+       "shapes": 8
+      },
+      "trade": {
+       "words": 8,
+       "shapes": 3
+      },
+      "pilgrim": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "light": 27,
+      "grand": 27,
+      "grim": 28,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 31,
+     "words": 0,
      "shapes": 2,
+     "kinds": {
+      "road": {
+       "words": 0,
+       "shapes": 1
+      },
+      "pilgrim": {
+       "words": 0,
+       "shapes": 1
+      }
+     },
+     "tones": {
+      "light": 1,
+      "grim": 1
+     },
      "deferred": "7d"
     },
     "steampunk": {
@@ -446,15 +480,21 @@
     "space-opera": {
      "words": 0,
      "shapes": 3,
+     "kinds": {
+      "pilgrim": {
+       "words": 0,
+       "shapes": 3
+      }
+     },
      "deferred": "7b"
     }
    },
    "tones": {
-    "grand": 13,
+    "grand": 40,
     "plain": 25,
-    "grim": 8,
-    "light": 5,
-    "strange": 6
+    "grim": 35,
+    "light": 31,
+    "strange": 33
    },
    "regions": {
     "0": 28,
@@ -507,9 +547,9 @@
     "b": 2
    },
    "kinds": {
-    "road": 105,
-    "trade": 94,
-    "pilgrim": 100,
+    "road": 108,
+    "trade": 97,
+    "pilgrim": 103,
     "military": 93,
     "drove": 92,
     "sea": 93,
@@ -955,18 +995,22 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 111,
+     "words": 0,
      "shapes": 0,
      "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 41,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
     "steampunk": {
      "words": 21,
-     "shapes": 10
+     "shapes": 10,
+     "tones": {
+      "grim": 2
+     },
+     "deferred": "7c"
     },
     "dieselpunk": {
      "words": 0,
@@ -1461,11 +1505,12 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 6
+     "words": 9,
+     "shapes": 6,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 28,
+     "words": 2,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -1971,12 +2016,12 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 104,
+     "words": 0,
      "shapes": 0,
      "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 14,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -2487,11 +2532,17 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 113,
-     "shapes": 9
+     "words": 0,
+     "shapes": 9,
+     "tones": {
+      "strange": 5,
+      "grim": 2,
+      "grand": 2
+     },
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 19,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -3121,37 +3172,37 @@
     "high-fantasy": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7a-2"
+     "notOffered": "built from other modules"
     },
     "contemporary-fantasy": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7d"
+     "notOffered": "built from other modules"
     },
     "steampunk": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7c"
+     "notOffered": "built from other modules"
     },
     "dieselpunk": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7d"
+     "notOffered": "built from other modules"
     },
     "cyberpunk": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7d"
+     "notOffered": "built from other modules"
     },
     "post-apocalyptic": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7d"
+     "notOffered": "built from other modules"
     },
     "space-opera": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7b"
+     "notOffered": "built from other modules"
     }
    },
    "tones": {
@@ -3588,17 +3639,21 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 34,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
     "steampunk": {
      "words": 3,
      "shapes": 6,
+     "tones": {
+      "grim": 1
+     },
      "deferred": "7c"
     },
     "dieselpunk": {
@@ -4091,8 +4146,13 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 145,
-     "shapes": 72
+     "words": 25,
+     "shapes": 2,
+     "tones": {
+      "strange": 4,
+      "light": 1
+     },
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 1,
@@ -4592,8 +4652,9 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 74
+     "words": 0,
+     "shapes": 4,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -4603,6 +4664,9 @@
     "steampunk": {
      "words": 0,
      "shapes": 2,
+     "tones": {
+      "light": 1
+     },
      "deferred": "7c"
     },
     "dieselpunk": {
@@ -5090,8 +5154,9 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 71
+     "words": 0,
+     "shapes": 1,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -5166,7 +5231,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3108,
+   "rowCount": 3250,
    "cultures": {
     "general": {
      "words": 0,
@@ -5578,11 +5643,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 128,
-     "shapes": 13
+     "words": 149,
+     "shapes": 22,
+     "kinds": {
+      "range": {
+       "words": 8,
+       "shapes": 4
+      },
+      "peak": {
+       "words": 8,
+       "shapes": 5
+      },
+      "ridge": {
+       "words": 8,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 4,
+     "words": 1,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -5613,11 +5698,11 @@
     }
    },
    "tones": {
-    "grand": 23,
+    "grand": 50,
     "plain": 0,
-    "grim": 40,
-    "light": 24,
-    "strange": 32
+    "grim": 67,
+    "light": 50,
+    "strange": 59
    },
    "regions": {
     "COR": 34,
@@ -5643,9 +5728,9 @@
     "OST": 35
    },
    "kinds": {
-    "range": 23,
-    "peak": 35,
-    "ridge": 17,
+    "range": 26,
+    "peak": 38,
+    "ridge": 20,
     "pass": 26,
     "gorge": 17,
     "valley": 18,
@@ -5683,7 +5768,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3238,
+   "rowCount": 3380,
    "cultures": {
     "general": {
      "words": 0,
@@ -6094,11 +6179,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 130,
-     "shapes": 7
+     "words": 149,
+     "shapes": 16,
+     "kinds": {
+      "forest": {
+       "words": 8,
+       "shapes": 4
+      },
+      "grove": {
+       "words": 8,
+       "shapes": 4
+      },
+      "clearing": {
+       "words": 8,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 12,
+     "words": 1,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -6129,11 +6234,11 @@
     }
    },
    "tones": {
-    "grand": 13,
+    "grand": 40,
     "plain": 0,
-    "grim": 41,
-    "light": 24,
-    "strange": 27
+    "grim": 68,
+    "light": 50,
+    "strange": 54
    },
    "regions": {
     "COR": 34,
@@ -6159,9 +6264,9 @@
     "OST": 35
    },
    "kinds": {
-    "forest": 28,
-    "grove": 24,
-    "clearing": 24,
+    "forest": 31,
+    "grove": 27,
+    "clearing": 27,
     "ride": 17,
     "stream": 15,
     "river": 9,
@@ -6197,7 +6302,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 1443,
+   "rowCount": 1585,
    "cultures": {
     "general": {
      "words": 0,
@@ -6621,11 +6726,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 67,
-     "shapes": 5
+     "words": 149,
+     "shapes": 14,
+     "kinds": {
+      "desert": {
+       "words": 8,
+       "shapes": 4
+      },
+      "dune": {
+       "words": 8,
+       "shapes": 3
+      },
+      "rock": {
+       "words": 8,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 4,
+     "words": 1,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -6656,17 +6781,17 @@
     }
    },
    "tones": {
-    "grand": 12,
+    "grand": 39,
     "plain": 0,
-    "grim": 44,
-    "light": 23,
-    "strange": 26
+    "grim": 71,
+    "light": 49,
+    "strange": 53
    },
    "kinds": {
-    "desert": 20,
-    "dune": 10,
+    "desert": 23,
+    "dune": 13,
     "plain": 15,
-    "rock": 15,
+    "rock": 18,
     "canyon": 17,
     "oasis": 15,
     "lake": 11,
@@ -6701,7 +6826,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2887,
+   "rowCount": 3029,
    "cultures": {
     "general": {
      "words": 0,
@@ -7112,12 +7237,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 130,
-     "shapes": 3,
-     "deferred": "7a-2"
+     "words": 149,
+     "shapes": 12,
+     "kinds": {
+      "moor": {
+       "words": 8,
+       "shapes": 4
+      },
+      "hill": {
+       "words": 8,
+       "shapes": 3
+      },
+      "stone": {
+       "words": 8,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 22,
+     "words": 1,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -7148,11 +7292,11 @@
     }
    },
    "tones": {
-    "grand": 7,
+    "grand": 34,
     "plain": 0,
-    "grim": 41,
-    "light": 23,
-    "strange": 24
+    "grim": 68,
+    "light": 49,
+    "strange": 51
    },
    "regions": {
     "COR": 34,
@@ -7178,13 +7322,13 @@
     "OST": 35
    },
    "kinds": {
-    "moor": 24,
-    "hill": 24,
+    "moor": 27,
+    "hill": 27,
     "bog": 16,
     "clough": 11,
     "stream": 16,
     "pool": 12,
-    "stone": 16,
+    "stone": 19,
     "track": 9,
     "settlement": 15
    },
@@ -7215,7 +7359,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3089,
+   "rowCount": 3231,
    "cultures": {
     "general": {
      "words": 0,
@@ -7626,12 +7770,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 130,
-     "shapes": 2,
-     "deferred": "7a-2"
+     "words": 149,
+     "shapes": 11,
+     "kinds": {
+      "marsh": {
+       "words": 8,
+       "shapes": 4
+      },
+      "bog": {
+       "words": 8,
+       "shapes": 3
+      },
+      "isle": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 6,
+     "words": 1,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -7662,11 +7825,11 @@
     }
    },
    "tones": {
-    "grand": 8,
+    "grand": 35,
     "plain": 0,
-    "grim": 41,
-    "light": 23,
-    "strange": 24
+    "grim": 68,
+    "light": 49,
+    "strange": 51
    },
    "regions": {
     "COR": 34,
@@ -7692,13 +7855,13 @@
     "OST": 35
    },
    "kinds": {
-    "marsh": 22,
-    "bog": 15,
+    "marsh": 25,
+    "bog": 18,
     "swamp": 16,
     "reed": 9,
     "water": 17,
     "channel": 13,
-    "isle": 13,
+    "isle": 16,
     "causeway": 12,
     "delta": 11,
     "settlement": 14
@@ -7730,7 +7893,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3235,
+   "rowCount": 3377,
    "cultures": {
     "general": {
      "words": 0,
@@ -8141,11 +8304,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 130,
-     "shapes": 4
+     "words": 149,
+     "shapes": 13,
+     "kinds": {
+      "plain": {
+       "words": 8,
+       "shapes": 4
+      },
+      "down": {
+       "words": 8,
+       "shapes": 3
+      },
+      "meadow": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 9,
+     "words": 1,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -8176,11 +8359,11 @@
     }
    },
    "tones": {
-    "grand": 9,
+    "grand": 36,
     "plain": 0,
-    "grim": 41,
-    "light": 23,
-    "strange": 22
+    "grim": 68,
+    "light": 49,
+    "strange": 49
    },
    "regions": {
     "COR": 34,
@@ -8206,9 +8389,9 @@
     "OST": 35
    },
    "kinds": {
-    "plain": 18,
-    "down": 16,
-    "meadow": 16,
+    "plain": 21,
+    "down": 19,
+    "meadow": 19,
     "heath": 12,
     "vale": 15,
     "stream": 14,
@@ -8244,7 +8427,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3021,
+   "rowCount": 3163,
    "cultures": {
     "general": {
      "words": 0,
@@ -8656,11 +8839,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 123,
-     "shapes": 6
+     "words": 142,
+     "shapes": 15,
+     "kinds": {
+      "country": {
+       "words": 8,
+       "shapes": 4
+      },
+      "shire": {
+       "words": 8,
+       "shapes": 4
+      },
+      "parish": {
+       "words": 8,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 27,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -8691,11 +8894,11 @@
     }
    },
    "tones": {
-    "grand": 6,
+    "grand": 33,
     "plain": 0,
-    "grim": 5,
-    "light": 2,
-    "strange": 6
+    "grim": 32,
+    "light": 28,
+    "strange": 33
    },
    "regions": {
     "COR": 34,
@@ -8721,11 +8924,11 @@
     "OST": 35
    },
    "kinds": {
-    "country": 13,
-    "shire": 14,
+    "country": 16,
+    "shire": 17,
     "march": 15,
     "province": 12,
-    "parish": 13,
+    "parish": 16,
     "folk": 11
    },
    "roster": {
@@ -8755,7 +8958,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2891,
+   "rowCount": 3033,
    "cultures": {
     "general": {
      "words": 0,
@@ -9167,11 +9370,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 123,
-     "shapes": 5
+     "words": 142,
+     "shapes": 14,
+     "kinds": {
+      "stream": {
+       "words": 8,
+       "shapes": 4
+      },
+      "lake": {
+       "words": 8,
+       "shapes": 4
+      },
+      "falls": {
+       "words": 8,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 9,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -9202,11 +9425,11 @@
     }
    },
    "tones": {
-    "grand": 10,
+    "grand": 37,
     "plain": 2,
-    "grim": 15,
-    "light": 10,
-    "strange": 10
+    "grim": 42,
+    "light": 36,
+    "strange": 37
    },
    "regions": {
     "COR": 34,
@@ -9233,11 +9456,11 @@
    },
    "kinds": {
     "river": 0,
-    "stream": 24,
+    "stream": 27,
     "spring": 18,
     "pool": 16,
-    "lake": 19,
-    "falls": 15,
+    "lake": 22,
+    "falls": 18,
     "riverland": 21,
     "cut": 10
    },
@@ -9271,7 +9494,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3078,
+   "rowCount": 3220,
    "cultures": {
     "general": {
      "words": 0,
@@ -9683,11 +9906,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 123,
-     "shapes": 6
+     "words": 142,
+     "shapes": 15,
+     "kinds": {
+      "hill": {
+       "words": 8,
+       "shapes": 4
+      },
+      "ridge": {
+       "words": 8,
+       "shapes": 4
+      },
+      "valley": {
+       "words": 8,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 2,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -9718,11 +9961,11 @@
     }
    },
    "tones": {
-    "grand": 6,
+    "grand": 33,
     "plain": 0,
-    "grim": 15,
-    "light": 8,
-    "strange": 7
+    "grim": 42,
+    "light": 34,
+    "strange": 34
    },
    "regions": {
     "COR": 34,
@@ -9748,9 +9991,9 @@
     "OST": 35
    },
    "kinds": {
-    "hill": 27,
-    "ridge": 30,
-    "valley": 27,
+    "hill": 30,
+    "ridge": 33,
+    "valley": 30,
     "combe": 26,
     "ravine": 16,
     "terrace": 12,
@@ -9786,7 +10029,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3135,
+   "rowCount": 3277,
    "cultures": {
     "general": {
      "words": 0,
@@ -10198,11 +10441,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 123,
-     "shapes": 6
+     "words": 142,
+     "shapes": 15,
+     "kinds": {
+      "field": {
+       "words": 8,
+       "shapes": 4
+      },
+      "enclosure": {
+       "words": 8,
+       "shapes": 4
+      },
+      "farm": {
+       "words": 8,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 4,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -10233,11 +10496,11 @@
     }
    },
    "tones": {
-    "grand": 4,
+    "grand": 31,
     "plain": 0,
-    "grim": 11,
-    "light": 6,
-    "strange": 8
+    "grim": 38,
+    "light": 32,
+    "strange": 35
    },
    "regions": {
     "COR": 34,
@@ -10263,9 +10526,9 @@
     "OST": 35
    },
    "kinds": {
-    "field": 30,
-    "enclosure": 21,
-    "farm": 26,
+    "field": 33,
+    "enclosure": 24,
+    "farm": 29,
     "common": 13,
     "moot": 19,
     "works": 28,
@@ -10757,7 +11020,11 @@
     "high-fantasy": {
      "words": 9,
      "shapes": 0,
-     "deferred": "7a-2"
+     "tones": {
+      "grim": 1,
+      "grand": 1
+     },
+     "notOffered": "high fantasy doesn't reach its eras"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -10849,7 +11116,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2323,
+   "rowCount": 2465,
    "cultures": {
     "general": {
      "words": 0,
@@ -11259,12 +11526,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 114,
-     "shapes": 2,
-     "deferred": "7a-2"
+     "words": 133,
+     "shapes": 11,
+     "kinds": {
+      "sea": {
+       "words": 8,
+       "shapes": 4
+      },
+      "bay": {
+       "words": 8,
+       "shapes": 4
+      },
+      "inlet": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "strange": 28,
+      "grand": 27,
+      "grim": 28,
+      "light": 26
+     }
     },
     "contemporary-fantasy": {
-     "words": 14,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -11295,11 +11581,11 @@
     }
    },
    "tones": {
-    "grand": 19,
+    "grand": 46,
     "plain": 13,
-    "grim": 23,
-    "light": 11,
-    "strange": 18
+    "grim": 50,
+    "light": 37,
+    "strange": 45
    },
    "regions": {
     "COR": 14,
@@ -11326,9 +11612,9 @@
    },
    "kinds": {
     "ocean": 7,
-    "sea": 17,
-    "bay": 17,
-    "inlet": 10,
+    "sea": 20,
+    "bay": 20,
+    "inlet": 13,
     "strait": 13,
     "lake": 13
    },
@@ -11359,7 +11645,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2007,
+   "rowCount": 2149,
    "cultures": {
     "general": {
      "words": 0,
@@ -11771,12 +12057,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 114,
-     "shapes": 1,
-     "deferred": "7a-2"
+     "words": 133,
+     "shapes": 10,
+     "kinds": {
+      "headland": {
+       "words": 8,
+       "shapes": 3
+      },
+      "cove": {
+       "words": 8,
+       "shapes": 3
+      },
+      "island": {
+       "words": 8,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 27,
+      "grim": 27,
+      "light": 26,
+      "strange": 28
+     }
     },
     "contemporary-fantasy": {
-     "words": 12,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -11807,11 +12112,11 @@
     }
    },
    "tones": {
-    "grand": 7,
+    "grand": 34,
     "plain": 14,
-    "grim": 21,
-    "light": 14,
-    "strange": 4
+    "grim": 48,
+    "light": 40,
+    "strange": 31
    },
    "regions": {
     "COR": 14,
@@ -11837,11 +12142,11 @@
     "OST": 7
    },
    "kinds": {
-    "headland": 15,
+    "headland": 18,
     "cliff": 19,
     "beach": 13,
-    "cove": 11,
-    "island": 19,
+    "cove": 14,
+    "island": 22,
     "coast": 11
    },
    "roster": {
@@ -11871,7 +12176,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2356,
+   "rowCount": 2498,
    "cultures": {
     "general": {
      "words": 0,
@@ -12283,12 +12588,31 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 114,
-     "shapes": 2,
-     "deferred": "7a-2"
+     "words": 133,
+     "shapes": 11,
+     "kinds": {
+      "bank": {
+       "words": 8,
+       "shapes": 3
+      },
+      "reef": {
+       "words": 8,
+       "shapes": 4
+      },
+      "channel": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 27,
+      "grim": 29,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
-     "words": 15,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -12319,11 +12643,11 @@
     }
    },
    "tones": {
-    "grand": 4,
+    "grand": 31,
     "plain": 18,
-    "grim": 11,
-    "light": 8,
-    "strange": 7
+    "grim": 38,
+    "light": 34,
+    "strange": 34
    },
    "regions": {
     "COR": 14,
@@ -12349,12 +12673,12 @@
     "OST": 7
    },
    "kinds": {
-    "bank": 17,
-    "reef": 16,
+    "bank": 20,
+    "reef": 19,
     "deep": 11,
     "race": 16,
     "roads": 8,
-    "channel": 4
+    "channel": 7
    },
    "roster": {
     "localKeys": [],
@@ -12819,7 +13143,7 @@
     "high-fantasy": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7a-2"
+     "notOffered": "high fantasy doesn't reach its eras"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -13296,8 +13620,9 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -13795,8 +14120,9 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -14289,8 +14615,9 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 108,
-     "shapes": 62
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -14785,8 +15112,9 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 126,
-     "shapes": 86
+     "words": 6,
+     "shapes": 16,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 1,
@@ -15285,8 +15613,9 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 121,
-     "shapes": 83
+     "words": 1,
+     "shapes": 13,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -15787,8 +16116,9 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 121,
-     "shapes": 76
+     "words": 1,
+     "shapes": 6,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -16285,8 +16615,9 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -16783,8 +17114,9 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -17276,8 +17608,9 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 124,
-     "shapes": 70
+     "words": 4,
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -17348,7 +17681,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 1799,
+   "rowCount": 1928,
    "cultures": {
     "general": {
      "words": 0,
@@ -17762,12 +18095,17 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 118,
-     "shapes": 0,
-     "deferred": "7a-2"
+     "words": 129,
+     "shapes": 4,
+     "tones": {
+      "grand": 25,
+      "grim": 25,
+      "light": 24,
+      "strange": 25
+     }
     },
     "contemporary-fantasy": {
-     "words": 4,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -17798,14 +18136,14 @@
     }
    },
    "tones": {
-    "grand": 1,
+    "grand": 26,
     "plain": 1,
-    "grim": 4,
-    "light": 2,
-    "strange": 9
+    "grim": 29,
+    "light": 26,
+    "strange": 34
    },
    "kinds": {
-    "place": 12
+    "place": 16
    },
    "roster": {
     "localKeys": [],
@@ -18299,11 +18637,12 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 117,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 16,
+     "words": 0,
      "shapes": 0,
      "deferred": "7d"
     },
@@ -18851,12 +19190,24 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 121,
-     "shapes": 107
+     "words": 0,
+     "shapes": 37,
+     "tones": {
+      "grand": 6,
+      "strange": 7,
+      "light": 5
+     },
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 24,
-     "shapes": 37
+     "words": 0,
+     "shapes": 37,
+     "tones": {
+      "grand": 6,
+      "strange": 7,
+      "light": 5
+     },
+     "deferred": "7d"
     },
     "steampunk": {
      "words": 0,
@@ -19397,12 +19748,25 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 82
+     "words": 0,
+     "shapes": 12,
+     "tones": {
+      "light": 1,
+      "grim": 1,
+      "grand": 1,
+      "strange": 1
+     },
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
      "shapes": 12,
+     "tones": {
+      "light": 1,
+      "grim": 1,
+      "grand": 1,
+      "strange": 1
+     },
      "deferred": "7d"
     },
     "steampunk": {
@@ -19945,12 +20309,25 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 95
+     "words": 0,
+     "shapes": 25,
+     "tones": {
+      "light": 2,
+      "grand": 1,
+      "strange": 1,
+      "grim": 1
+     },
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
      "shapes": 36,
+     "tones": {
+      "light": 3,
+      "grand": 1,
+      "strange": 2,
+      "grim": 1
+     },
      "deferred": "7d"
     },
     "steampunk": {
@@ -20492,12 +20869,17 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
      "shapes": 15,
+     "tones": {
+      "strange": 1,
+      "grand": 2
+     },
      "deferred": "7d"
     },
     "steampunk": {
@@ -21044,12 +21426,25 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 89
+     "words": 0,
+     "shapes": 19,
+     "tones": {
+      "light": 5,
+      "strange": 1,
+      "grand": 2,
+      "grim": 1
+     },
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
      "shapes": 19,
+     "tones": {
+      "light": 5,
+      "strange": 1,
+      "grand": 2,
+      "grim": 1
+     },
      "deferred": "7d"
     },
     "steampunk": {
@@ -21588,12 +21983,19 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 77
+     "words": 0,
+     "shapes": 7,
+     "tones": {
+      "grand": 4
+     },
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
      "shapes": 7,
+     "tones": {
+      "grand": 4
+     },
      "deferred": "7d"
     },
     "steampunk": {
@@ -22136,12 +22538,26 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 259,
-     "shapes": 146
+     "words": 0,
+     "shapes": 76,
+     "tones": {
+      "strange": 15,
+      "light": 6,
+      "grand": 16,
+      "grim": 4
+     },
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 26,
-     "shapes": 76
+     "words": 0,
+     "shapes": 76,
+     "tones": {
+      "strange": 15,
+      "light": 6,
+      "grand": 16,
+      "grim": 4
+     },
+     "deferred": "7d"
     },
     "steampunk": {
      "words": 0,
@@ -22737,16 +23153,19 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 225,
-     "shapes": 93
+     "words": 105,
+     "shapes": 23,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 53,
-     "shapes": 38
+     "words": 21,
+     "shapes": 3,
+     "deferred": "7d"
     },
     "steampunk": {
      "words": 19,
-     "shapes": 4
+     "shapes": 4,
+     "deferred": "7c"
     },
     "dieselpunk": {
      "words": 17,
@@ -22760,11 +23179,13 @@
     },
     "post-apocalyptic": {
      "words": 35,
-     "shapes": 7
+     "shapes": 7,
+     "deferred": "7d"
     },
     "space-opera": {
      "words": 89,
-     "shapes": 18
+     "shapes": 18,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -23363,7 +23784,7 @@
     "high-fantasy": {
      "words": 21,
      "shapes": 3,
-     "deferred": "7a-2"
+     "notOffered": "high fantasy doesn't reach its eras"
     },
     "contemporary-fantasy": {
      "words": 21,
@@ -23372,7 +23793,8 @@
     },
     "steampunk": {
      "words": 19,
-     "shapes": 4
+     "shapes": 4,
+     "deferred": "7c"
     },
     "dieselpunk": {
      "words": 17,
@@ -23386,11 +23808,13 @@
     },
     "post-apocalyptic": {
      "words": 35,
-     "shapes": 7
+     "shapes": 7,
+     "deferred": "7d"
     },
     "space-opera": {
      "words": 89,
-     "shapes": 18
+     "shapes": 18,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -23969,16 +24393,17 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 230,
-     "shapes": 75
+     "words": 0,
+     "shapes": 5,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
-     "shapes": 36,
+     "shapes": 1,
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 19,
+     "words": 0,
      "shapes": 1,
      "deferred": "7c"
     },
@@ -24577,12 +25002,13 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 75
+     "words": 0,
+     "shapes": 5,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 0,
-     "shapes": 36,
+     "shapes": 1,
      "deferred": "7d"
     },
     "steampunk": {
@@ -24850,19 +25276,19 @@
   },
   "styles": {
    "high-fantasy": {
-    "words": 5437,
-    "shapes": 2011
+    "words": 649,
+    "shapes": 469
    },
    "contemporary-fantasy": {
-    "words": 448,
-    "shapes": 348
+    "words": 47,
+    "shapes": 243
    },
    "space-opera": {
     "words": 178,
     "shapes": 51
    },
    "steampunk": {
-    "words": 103,
+    "words": 84,
     "shapes": 66
    },
    "dieselpunk": {
@@ -24875,11 +25301,11 @@
    }
   },
   "tones": {
-   "grand": 628,
+   "grand": 737,
    "plain": 672,
-   "grim": 503,
-   "light": 399,
-   "strange": 512
+   "grim": 612,
+   "light": 507,
+   "strange": 621
   }
  },
  "thinPools": [
@@ -25070,12 +25496,6 @@
    "minimum": 8
   },
   {
-   "pool": "shapes/desertNames/dune",
-   "module": "desertNames",
-   "entries": 1,
-   "minimum": 8
-  },
-  {
    "pool": "shapes/desertNames/oasis",
    "module": "desertNames",
    "entries": 1,
@@ -25090,18 +25510,6 @@
   {
    "pool": "shapes/grasslandNames/landmark",
    "module": "grasslandNames",
-   "entries": 1,
-   "minimum": 8
-  },
-  {
-   "pool": "shapes/grasslandNames/meadow",
-   "module": "grasslandNames",
-   "entries": 1,
-   "minimum": 8
-  },
-  {
-   "pool": "shapes/moorNames/stone",
-   "module": "moorNames",
    "entries": 1,
    "minimum": 8
   },
@@ -25729,12 +26137,6 @@
   {
    "pool": "shapes/moorNames/track",
    "module": "moorNames",
-   "entries": 2,
-   "minimum": 8
-  },
-  {
-   "pool": "shapes/mountainNames/peak",
-   "module": "mountainNames",
    "entries": 2,
    "minimum": 8
   },
@@ -26370,12 +26772,6 @@
   },
   {
    "pool": "routeFixed:trade",
-   "entries": 3,
-   "minimum": 8
-  },
-  {
-   "pool": "shapes/forestNames/forest",
-   "module": "forestNames",
    "entries": 3,
    "minimum": 8
   },
