@@ -5,6 +5,7 @@
 // factor, places, saints and safeguards, bynames' ranks, the tribal engine's peoples and realms'
 // short names. No Obsidian imports.
 
+import { rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -66,6 +67,7 @@ export interface RouteShape {
   /** §4.4: a region tag on one word of a token ("salt (Salt only)"). */
   rw?: { token: string; word: string; r: string };
   /** true: fantastic only; false: realistic only. */
+  sty?: string[];
   h?: boolean;
   /** The words a token may take here (the travellers a shape names). */
   only?: Record<string, string[]>;
@@ -250,6 +252,8 @@ export interface RouteBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Style tables brief §2: the route this name takes. */
+  route?: StyleRoute;
   rng: () => number;
   culture: RouteCulture;
   era: RouteEra;
@@ -312,7 +316,7 @@ function vocabPoolAll(ctx: Ctx, pool: string, token: string): [VocabEntry, numbe
   const shape = ctx.shape;
   const only = shape?.only?.[token];
   const cw = shape?.cw?.[ctx.culture.key]?.[token];
-  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, region: ctx.region, scale: ctx.scale })
+  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, region: ctx.region, scale: ctx.scale })
     .filter(([e]) => (!only || only.includes(e.w)) && !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t)))
     .map(([e, w]): [VocabEntry, number] => {
       let n = w * toneFactor(e.t ?? [], ctx.tone) * regionMult(ctx, e.rt) * (cw?.[e.w] ?? 1);
@@ -630,11 +634,11 @@ function shapeWeight(ctx: Ctx, kind: RouteKind, s: RouteShape, anyEra = false): 
   if (s.sc && ctx.scale && !s.sc.includes(ctx.scale)) return 0;
   if (s.ftl && (ctx.ftl === "none" || (ctx.ftl !== "any" && ctx.ftl !== s.ftl))) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
-  if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
+  if (!styleAllows(s, ctx)) return 0;
   // Deities brief §10.2: invented sacred places only with the deities engine loaded, never for the sensitive cultures.
   if (s.p.includes("{sacredPlace}") && (c.sensitive || !deityHooks()?.cultureOffered(c.key))) return 0;
   // §12.4: no fantastic shapes, no light or grim shapes, no fixed pilgrim names for the sensitive cultures.
-  if (c.sensitive && (s.h || LIGHT_OR_GRIM(s.t) || (s.p === "fixed" && kind === "pilgrim"))) return 0;
+  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t) || (s.p === "fixed" && kind === "pilgrim"))) return 0;
   // §4.2: invented people only where the culture has a name list.
   if (ctx.mode === "invented" && PERSON_TOKENS.test(s.p) && personNames(c.key).length === 0) return 0;
   if (s.p.includes("{god}") && godNames(c.key).length === 0) return 0;
@@ -803,12 +807,22 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
 
   /** §7: a shape for a kind: 25% (10% at the larger scales) of space lanes borrow one of the culture's shapes. */
   const choosePlan = (ctx: Ctx, kind: RouteKind): Plan | undefined => {
+    // Style tables brief §2: the style route comes first (a space lane's own and borrowed shapes alike); the culture route is the module's own routes, without the style's shapes.
+    const shapeOf = (p: Plan) => p.shape;
+    if (styleFor(ctx.era, ctx.fantastic) && !options.shape) {
+      const routed = rollStyle([...kindPlans(ctx, kind), ...(kind === "space" ? borrowedPlans(ctx) : [])], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: culture.key }, rng);
+      ctx.route = routed.route;
+      if (routed.route === "style") return pickWeighted(routed.list, rng);
+    }
+    const own = (list: [Plan, number][]) => (options.shape ? list : withoutStyle(list, shapeOf, ctx));
     const share = ROUTE_DATA.spaceBorrow.share;
     if (kind === "space" && !options.shape && rng() < (typeof share === "number" ? share : share[ctx.scale ?? "Pl"])) {
-      const plan = pickWeighted(borrowedPlans(ctx), rng);
+      const plan = pickWeighted(own(borrowedPlans(ctx)), rng);
       if (plan) return plan;
     }
-    return pickWeighted(kindPlans(ctx, kind, options.shape), rng);
+    const all = kindPlans(ctx, kind, options.shape);
+    const rest = own(all);
+    return pickWeighted(rest.length > 0 ? rest : all, rng);
   };
 
   const toName = (built: Built, series?: RouteName["series"]): RouteName => ({

@@ -2,7 +2,7 @@
 // from the numbers in coverage.ts. Pure string building; `npm run coverage` writes the files.
 
 import { sharedTablesMarkdown } from "./sharedTablesCoverage";
-import { buildCoverage, COVERAGE_ADAPTERS, type CoverageReport, type CultureCell, type ModuleCoverage } from "./coverage";
+import { buildCoverage, TARGET_STYLES, COVERAGE_ADAPTERS, type CoverageReport, type CultureCell, type ModuleCoverage } from "./coverage";
 import { LENS_CULTURES, LENS_ERAS, LENS_STYLES, LENS_TARGETS, LENS_TONES, LENS_REGIONS, isLiveCulture } from "./lens";
 import { SECTION_LABELS, type NameForgeSection } from "./sections";
 
@@ -67,8 +67,8 @@ export function renderCoverageMarkdown(report: CoverageReport = buildCoverage())
   out.push("## 2. Module × era and module × style", "", `Era-restricted entries per module (target ${t.era} per era the module offers). Land modules read the land band (EM, ST, MO) as one; entries tagged with five or more eras count as open.`, "");
   const eraMark = (m: ModuleCoverage, v: number) => (v < t.era ? `**${v}**` : String(v));
   out.push(table(["module", ...LENS_ERAS.map((e) => e.code)], mods.map((m) => [label(m.module) + (m.land ? " (land)" : ""), ...LENS_ERAS.map((e) => eraMark(m, m.eras[e.code] ?? 0))])), "");
-  const styleKeys = LENS_STYLES.filter((s) => s.key !== "realistic").map((s) => s.key);
-  out.push(`Style (words/shapes; target ${t.style.words} and ${t.style.shapes}). Realistic is the default and isn't counted.`, "");
+  const styleKeys = [...TARGET_STYLES];
+  out.push(`Style (words/shapes; target ${t.style.words} and ${t.style.shapes}). A style counts only the entries tagged for it. Realistic is the default and low fantasy reads as it, so neither has a target. A cell below target is deferred to the batch that writes the style.`, "");
   out.push(
     table(
       ["module", ...styleKeys.map(styleLabel)],
@@ -77,6 +77,7 @@ export function renderCoverageMarkdown(report: CoverageReport = buildCoverage())
         ...styleKeys.map((k) => {
           const c = m.styles[k] ?? { words: 0, shapes: 0 };
           const text = `${c.words}/${c.shapes}`;
+          if (c.deferred) return `${text} (deferred: ${c.deferred})`;
           return c.words < t.style.words || c.shapes < t.style.shapes ? `**${text}**` : text;
         }),
       ]),

@@ -230,10 +230,10 @@ test("no focused place module throws for a tradition that exists only in the oth
 // ── Own shapes ──────────────────────────────────────────────────────────────
 
 test("every non-delegated kind has at least six own shapes open to General (no culture, no era limit, not fantastic-only), in common English", () => {
-  const shapes = (placesData.shapes as unknown as Record<string, Record<string, { p: string; c?: string[]; h?: boolean; e?: string[]; f: string }[]>>)[S];
+  const shapes = (placesData.shapes as unknown as Record<string, Record<string, { p: string; c?: string[]; h?: boolean; sty?: string[]; e?: string[]; f: string }[]>>)[S];
   assert.deepEqual(Object.keys(shapes), ["world", "orbit", "star", "nebula", "expanse"], "stations are delegated: no own shapes");
   for (const kind of kindsOf().filter((k) => !src(k.key).delegate)) {
-    const open = shapes[kind.key].filter((s) => !s.c && !s.h && !s.e);
+    const open = shapes[kind.key].filter((s) => !s.c && !s.h && !s.sty && !s.e);
     assert.ok(open.length >= 6, `${kind.key}: ${open.length} open shapes`);
   }
 });
@@ -260,11 +260,12 @@ test("the history label names the where and any chosen scale", () => {
   assert.equal(wildsHistoryLabel(S, state, SECTION_LABELS[S]), "stars and space · interstellar · General · settled space · star system · orbits, belts and boundaries");
 });
 
-test("the probe records the two future eras apart, both worlds, no views, and two classes", () => {
+test("the probe records the two future eras apart, the realistic world only, no views, and two classes", () => {
   const m = (lensOffers as unknown as { modules: Record<string, { family: string; eras: string[][]; worlds: Record<string, string[]>; views?: string[]; classes?: string[] }> }).modules[S];
   assert.equal(m.family, "A");
   assert.deepEqual(m.eras, [["NF"], ["IS"]]);
-  assert.deepEqual(m.worlds.IS, ["plain", "fantastic"]);
+  // Batch 7a-1, the owner's decision: space opera changes no name here until it has content, so it isn't offered. The choice returns with 7b–7d.
+  assert.deepEqual(m.worlds.IS, ["plain"]);
   assert.equal(m.views, undefined);
   assert.deepEqual(m.classes, ["natural", "constructed"]);
 });

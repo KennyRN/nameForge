@@ -57,4 +57,6 @@ md.push("Words in this batch that are dictionary loanwords or regional entries: 
 md.push("## Dictionary check\n\nEvery loanword in this batch and in the 5a table was looked up on collinsdictionary.com; the result of each, and every replacement, is in `docs/loanwords.md`.\n");
 writeFileSync(new URL("../docs/northern-europe-5b.md", import.meta.url), `${md.join("\n")}\n`);
 await import("./north5b/patchPools.mjs");
+// Style tables brief, batch 7a-1: the fantastic entries name their styles.
+await import("./style7a/apply-tags.mjs");
 console.log("wrote src/data/north5b.json", { cultures: settlement.cultures.length, pools: Object.keys(modules.vocab.pools).length });

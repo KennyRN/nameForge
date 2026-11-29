@@ -89,6 +89,7 @@ export interface TimeShape {
   ch?: true;
   cm?: { christian: number; other: number };
   t?: GroupTone[];
+  sty?: string[];
   h?: boolean;
   sys?: string[];
   /** The culture names row. */

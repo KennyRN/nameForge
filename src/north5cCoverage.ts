@@ -6,6 +6,7 @@
 import { type CoverageRow, makeRow } from "./coverageRows";
 import { NORTH5C } from "./north5c";
 import { readTag } from "./north5c";
+import { markedStyles } from "./styleLayer";
 
 /** The lens cultures a content culture counts for: itself (the lens counts Anglo-Saxon and Norman & British together as `english`). */
 const countsFor = (culture: string, key: string): string[] => (culture === "english" ? ["english"] : [key]);
@@ -20,16 +21,16 @@ export function north5cRows(module: string, cultureKey: (culture: string) => str
     const source = `north5c/${culture}`;
     const own = countsFor(culture, key);
     c.n.forEach((list, i) =>
-      list.forEach((_w, j) => {
+      list.forEach((word, j) => {
         const tag = readTag(c.nt?.[i]?.[j]);
-        const row = makeRow({ ...(tag.eras ? { e: tag.eras } : {}), ...(tag.h ? { h: true } : {}) }, { module, source, type: "word", culture: key });
+        const row = makeRow({ ...(tag.eras ? { e: tag.eras } : {}), ...(tag.h ? { sty: markedStyles(word, tag.eras) } : {}) }, { module, source, type: "word", culture: key });
         row.cultures = own;
         out.push(row);
       }),
     );
     for (const f of c.f) {
       const tag = readTag(f[2]);
-      const row = makeRow({ ...(tag.h ? { h: true } : {}) }, { module, source, type: "shape", culture: key });
+      const row = makeRow({ ...(tag.h ? { sty: markedStyles(f[0], tag.eras) } : {}) }, { module, source, type: "shape", culture: key });
       row.cultures = own;
       out.push(row);
     }

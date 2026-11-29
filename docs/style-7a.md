@@ -1,22 +1,24 @@
 # Style tables, batch 7a-1: sorting the fantastic words
 
-Written by `scripts/style7a/sort.mjs`. **The style tags are not in the data yet:** `src/data/` still says `h: true`; they go in with the shared style layer. The retagging below is in the data.
+Written by `scripts/style7a/sort.mjs`. The style tags are in the data: each fantastic entry of `src/data/` names its styles in `sty` (put there by `scripts/style7a/apply-tags.mjs`), and only those styles draw it.
 
-3751 entries are tagged `h: true` (1947 rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:
+3751 entries carry style tags (1947 rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:
 
 1. Entries for the steam age only, and brass, aether and clockwork words: steampunk.
 2. Entries for the near future and interstellar eras only: space opera.
 3. Hauntings, witchcraft and the occult: high fantasy and contemporary fantasy.
 4. Everything else: high fantasy.
 
+One exception, the owner's decision: stars and space has only future eras, so its five fantastic shapes are tagged space opera. All five fill from `{mythBeast}`, whose words are high fantasy's, so none can be drawn until space opera has words for them.
+
 ## Counts by style
 
 | Style | Entries |
 |---|---|
-| high-fantasy | 3649 |
+| high-fantasy | 3644 |
 | contemporary-fantasy | 462 |
 | steampunk | 98 |
-| space-opera | 3 |
+| space-opera | 8 |
 
 ## Counts by module
 
@@ -109,7 +111,7 @@ Written by `scripts/style7a/sort.mjs`. **The style tags are not in the data yet:
 | places: shapes/hillsValleys | 6 | 0 | 0 | 0 |
 | places: shapes/lands | 6 | 0 | 0 | 0 |
 | places: shapes/riversInland | 5 | 0 | 0 | 0 |
-| places: shapes/starsSpace | 5 | 0 | 0 | 0 |
+| places: shapes/starsSpace | 0 | 0 | 0 | 5 |
 | riversInland | 38 | 0 | 0 | 0 |
 | route-names: shapes/pilgrim | 3 | 1 | 0 | 3 |
 | route-names: shapes/rail | 0 | 0 | 7 | 0 |
@@ -149,6 +151,37 @@ Written by `scripts/style7a/sort.mjs`. **The style tags are not in the data yet:
 | wilds: shapes/moorNames | 3 | 0 | 0 | 0 |
 | wilds: shapes/mountainNames | 13 | 0 | 0 | 0 |
 | wilds: shapes/wetlandNames | 2 | 0 | 0 | 0 |
+
+## High fantasy's own shapes, recounted after Part C
+
+Target 4. **Style shapes** are high fantasy's own, shared by every culture: they carry the style route. A kind with fewer than four takes that fraction of the share (`lens.json` → `styleLayer.fullAt`), and the culture's patterns fill the rest. **Culture-based** shapes are a culture's own fantastic patterns, drawn on the culture route (the 5c frames are not counted). Every module not listed (bynames, titles, realms, every group module, every vehicle module) has no shared high-fantasy shape tagged in the data, so the fallback carries high fantasy there until 7a-2.
+
+| Module | Style shapes | Culture-based shapes (a culture) |
+|---|---|---|
+| mountainNames | 13 | 1 |
+| monumentNames | 9 | 0 |
+| routeNames | 8 | 1 |
+| arms, treasures and books (together) | 7 | 0 |
+| forestNames | 7 | 1 |
+| farmland | 6 | 1 |
+| hillsValleys | 6 | 1 |
+| innNames | 6 | 0 |
+| lands | 6 | 1 |
+| calendars and sky (together) | 5 | 0 |
+| desertNames | 5 | 1 |
+| riversInland | 5 | 1 |
+| grasslandNames | 4 | 1 |
+| moorNames | 3 | 1 |
+| moneyNames | 2 | 0 |
+| seaCharts | 2 | 1 |
+| seasLakes | 2 | 1 |
+| wetlandNames | 2 | 1 |
+| coastsIslands | 1 | 1 |
+| buildingNames | 0 | 0 |
+| deityNames | 0 | 0 |
+| eventNames | 0 | 0 |
+| starsSpace | 0 | 0 |
+| streetNames | 0 | 0 |
 
 ## The retagging (the owner's decisions)
 
@@ -264,7 +297,7 @@ The first sorting was unsure of 529 rows. Each is in one of three groups. Ordina
 | {mythBeast:poss} Gate | high-fantasy |
 | {mythBeast:poss} Lair | high-fantasy |
 | {mythBeast:poss} Tooth | high-fantasy |
-| {mythBeast} Belt | high-fantasy |
+| {mythBeast} Belt | space-opera |
 | {mythBeast} Brook | high-fantasy |
 | {mythBeast} Country | high-fantasy |
 | {mythBeast} Falls | high-fantasy |
@@ -282,7 +315,7 @@ The first sorting was unsure of 529 rows. Each is in one of three groups. Ordina
 | {mythBeast} March | high-fantasy |
 | {mythBeast} Marsh | high-fantasy |
 | {mythBeast} Moor | high-fantasy |
-| {mythBeast} Nebula | high-fantasy |
+| {mythBeast} Nebula | space-opera |
 | {mythBeast} Pass | high-fantasy |
 | {mythBeast} Peak | high-fantasy |
 | {mythBeast} Plain | high-fantasy |
@@ -291,17 +324,17 @@ The first sorting was unsure of 529 rows. Each is in one of three groups. Ordina
 | {mythBeast} Province | high-fantasy |
 | {mythBeast} Quarry | high-fantasy |
 | {mythBeast} Ravine | high-fantasy |
-| {mythBeast} Reach | high-fantasy |
+| {mythBeast} Reach | space-opera |
 | {mythBeast} Ridge | high-fantasy |
 | {mythBeast} Rock | high-fantasy |
 | {mythBeast} Shire | high-fantasy |
 | {mythBeast} Spring | high-fantasy |
-| {mythBeast} Star | high-fantasy |
+| {mythBeast} Star | space-opera |
 | {mythBeast} Stone | high-fantasy |
 | {mythBeast} Swamp | high-fantasy |
 | {mythBeast} Terraces | high-fantasy |
 | {mythBeast} Vale | high-fantasy |
-| {mythBeast} World | high-fantasy |
+| {mythBeast} World | space-opera |
 | {mythFuse} Grove | high-fantasy |
 | {mythFuse} Road | high-fantasy |
 | {mythFuse}hold | high-fantasy |
@@ -954,7 +987,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {mythBeast:poss} Gate | high-fantasy | 1 | wilds |
 | {mythBeast:poss} Lair | high-fantasy | 1 | wilds |
 | {mythBeast:poss} Tooth | high-fantasy | 1 | wilds |
-| {mythBeast} Belt | high-fantasy | 1 | places |
+| {mythBeast} Belt | space-opera | 1 | places |
 | {mythBeast} Brook | high-fantasy | 1 | places |
 | {mythBeast} Country | high-fantasy | 1 | places |
 | {mythBeast} Falls | high-fantasy | 1 | places |
@@ -972,7 +1005,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {mythBeast} March | high-fantasy | 1 | places |
 | {mythBeast} Marsh | high-fantasy | 1 | wilds |
 | {mythBeast} Moor | high-fantasy | 1 | wilds |
-| {mythBeast} Nebula | high-fantasy | 1 | places |
+| {mythBeast} Nebula | space-opera | 1 | places |
 | {mythBeast} Pass | high-fantasy | 1 | wilds |
 | {mythBeast} Peak | high-fantasy | 1 | wilds |
 | {mythBeast} Plain | high-fantasy | 1 | wilds |
@@ -981,17 +1014,17 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {mythBeast} Province | high-fantasy | 1 | places |
 | {mythBeast} Quarry | high-fantasy | 1 | places |
 | {mythBeast} Ravine | high-fantasy | 1 | places |
-| {mythBeast} Reach | high-fantasy | 1 | places |
+| {mythBeast} Reach | space-opera | 1 | places |
 | {mythBeast} Ridge | high-fantasy | 1 | places |
 | {mythBeast} Rock | high-fantasy | 1 | wilds |
 | {mythBeast} Shire | high-fantasy | 1 | places |
 | {mythBeast} Spring | high-fantasy | 1 | places |
-| {mythBeast} Star | high-fantasy | 1 | places |
+| {mythBeast} Star | space-opera | 1 | places |
 | {mythBeast} Stone | high-fantasy | 2 | places, wilds |
 | {mythBeast} Swamp | high-fantasy | 1 | wilds |
 | {mythBeast} Terraces | high-fantasy | 1 | places |
 | {mythBeast} Vale | high-fantasy | 1 | places |
-| {mythBeast} World | high-fantasy | 1 | places |
+| {mythBeast} World | space-opera | 1 | places |
 | {mythFuse} Grove | high-fantasy | 1 | wilds |
 | {mythFuse} Road | high-fantasy | 1 | wilds |
 | {mythFuse}hold | high-fantasy | 1 | wilds |

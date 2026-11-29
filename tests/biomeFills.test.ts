@@ -16,7 +16,7 @@ const OWN = Object.keys(TIER6B_FILLS).filter((c) => OWN_FILL_CULTURES.includes(c
 test("biome fills: no module draws a fill tagged only for another biome", () => {
   const bad: string[] = [];
   for (const culture of OWN) for (const pool of FILL_POOLS) {
-    if (BUILT_IN_VOCAB.pools[pool]?.entries.some((e) => e.h === true)) continue;
+    if (BUILT_IN_VOCAB.pools[pool]?.entries.some((e) => e.sty)) continue;
     for (const code of CODES) {
       const live = poolEntries(BUILT_IN_VOCAB, pool, { culture, era: "MD", fantastic: false, biome: code } as never).map(([e]) => e.w);
       const tagged = new Map((TIER6B_FILLS[culture]?.[FILL_KIND[pool]] ?? []).map((raw) => { const s = splitFill(raw); return [s.w, s.biomes] as const; }));

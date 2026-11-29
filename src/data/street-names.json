@@ -61,7 +61,7 @@
     {"p": "{royal} {sw}", "w": 1.5, "e": ["ST", "MO"], "c": ["british", "general"], "t": ["grand"]},
     {"p": "{royal} {planned}", "w": 1.5, "e": ["ST", "MO"], "c": ["british", "general"], "t": ["grand"], "g": ["planned"]},
     {"p": "{streetFixed}", "w": 6},
-    {"p": "{streetSteampunk}", "w": 15, "e": ["ST"], "h": true}
+    {"p": "{streetSteampunk}", "w": 15, "e": ["ST"], "sty": ["steampunk"]}
   ],
   "cultureStreets": [
     {"p": "{trade:poss} Street", "w": 15, "culture": "norse"},
@@ -249,15 +249,15 @@
     {"p": "Terrace Quarter", "w": 20, "culture": "andean", "fn": "any"}
   ],
   "steampunkDistricts": [
-    {"p": "Engine Quarter", "w": 20, "e": ["ST"], "h": true},
-    {"p": "Brass Quarter", "w": 20, "e": ["ST"], "h": true},
-    {"p": "Aether Works", "w": 20, "e": ["ST"], "h": true},
-    {"p": "Clockmakers' Row", "w": 20, "e": ["ST"], "h": true},
-    {"p": "Glass Arcade", "w": 20, "e": ["ST"], "h": true},
-    {"p": "Exhibition Quarter", "w": 20, "e": ["ST"], "h": true},
-    {"p": "Airship Docks", "w": 20, "e": ["ST"], "h": true},
-    {"p": "Gaslight District", "w": 20, "e": ["ST"], "h": true},
-    {"p": "Smog End", "w": 20, "e": ["ST"], "t": ["grim"], "h": true}
+    {"p": "Engine Quarter", "w": 20, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Brass Quarter", "w": 20, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Aether Works", "w": 20, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Clockmakers' Row", "w": 20, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Glass Arcade", "w": 20, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Exhibition Quarter", "w": 20, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Airship Docks", "w": 20, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Gaslight District", "w": 20, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Smog End", "w": 20, "e": ["ST"], "t": ["grim"], "sty": ["steampunk"]}
   ],
   "scifiDistricts": {
     "share": 0.6,

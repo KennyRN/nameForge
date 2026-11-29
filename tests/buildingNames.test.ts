@@ -161,7 +161,7 @@ test("§15.4: Temple of {god} only for the five cultures; Polynesian has no fait
 });
 
 test("§12.4: sensitive cultures draw no light, grim or fantastic entries", () => {
-  const fantasticShapes = new Set(BUILDING_DATA.eraShapes.filter((s) => s.h).map((s) => s.p));
+  const fantasticShapes = new Set(BUILDING_DATA.eraShapes.filter((s) => s.sty).map((s) => s.p));
   for (const culture of ["polynesian", "andean"]) {
     for (const era of ["MD", "ST", "MO"] as RouteEra[]) {
       for (const n of many({ culture, era, fantastic: true, people: "invented" }, 500)) {

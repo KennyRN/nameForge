@@ -3,6 +3,7 @@
 // renderer and the batch loop. Moved out of buildings/engine.ts unchanged, so buildings draws the same
 // names for the same seed. No Obsidian imports.
 
+import { styleAllows, type StyleRoute } from "../styleLayer";
 import { namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { freshNouns, noteNoun } from "../northData";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
@@ -35,6 +36,8 @@ const SHARED_LISTS = buildingData.lists;
 
 /** What a draw needs, in either module. */
 export interface BaseCtx {
+  /** Style tables brief §2: the route this name takes. */
+  route?: StyleRoute;
   rng: () => number;
   culture: RouteCulture;
   era: RouteEra;
@@ -66,7 +69,7 @@ const SF_LISTS = new Set(["star", "greek"]);
 
 /** A shared pool's entries here (region, setting themes, tone; never light or grim for the sensitive cultures). */
 export function vocabPool(ctx: BaseCtx, pool: string): [VocabEntry, number][] {
-  return boostPool(ctx.context, pool, poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, region: ctx.region, themes: ctx.themes }))
+  return boostPool(ctx.context, pool, poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, region: ctx.region, themes: ctx.themes }))
     .filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t)))
     .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone)])
     .filter(([, w]) => w > 0);
@@ -247,6 +250,7 @@ export interface ShapeLike {
   e?: RouteEra[];
   c?: string[];
   t?: GroupTone[];
+  sty?: string[];
   h?: boolean;
 }
 
@@ -256,8 +260,8 @@ export function shapeAllowed(ctx: BaseCtx, s: ShapeLike): boolean {
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return false;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return false;
-  if (s.h !== undefined && s.h !== ctx.fantastic) return false;
-  if (c.sensitive && (s.h || LIGHT_OR_GRIM(s.t))) return false;
+  if (!styleAllows(s, ctx)) return false;
+  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return false;
   if (CASTE.has(c.key) && s.p.includes("{trade")) return false;
   if (ctx.mode === "invented" && !ctx.founder && s.p.includes("{founder") && personNames(c.key).length === 0) return false;
   if (ctx.mode === "invented" && s.p.includes("{patron") && personNames(c.key).length === 0) return false;

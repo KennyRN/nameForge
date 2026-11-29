@@ -3,6 +3,7 @@
 // words to them. Route names reads these pools, and every later settlement module will too.
 // No Obsidian imports.
 
+import { creatureAllowed, styleAllows, styleFor, styleWords, type StyleRoute } from "../styleLayer";
 import vocabData from "../data/settlement-vocab.json";
 import { CELTIC_MIX, CELTIC_MIX_WEIGHT, NORTH } from "../northData";
 import { NORTH5B } from "../northData5b";
@@ -28,7 +29,9 @@ export interface VocabEntry {
   e?: SettlementEra[];
   /** Cultures where it's used (all); `!key` excludes; "british" and "christian" name groups. */
   c?: string[];
-  /** true: fantastic only; false: realistic only (both). */
+  /** Style tables brief §2: the styles that draw a fantastic word. */
+  sty?: string[];
+  /** false: realistic only. */
   h?: boolean;
   /** Plural, where `pluralOf` would be wrong. */
   pl?: string;
@@ -127,6 +130,8 @@ export interface VocabWhere {
   culture: string;
   era: SettlementEra;
   fantastic: boolean;
+  /** Style tables brief §2: the route this name takes; absent reads as the culture's. */
+  route?: StyleRoute;
   /** Streets brief §3.1: a region code; only the British cultures read it. */
   region?: string;
   /** Inns brief §3: theme multipliers a module asks for (the inn setting); other modules leave it out. */
@@ -143,7 +148,7 @@ const regionFor = (where: VocabWhere) => (where.region && (inCultureGroup("briti
 /** §3.1: whether an entry is used here (era, culture, fantastic, region). */
 export function entryAllowed(e: VocabEntry, where: VocabWhere): boolean {
   if (e.e && !e.e.includes(where.era)) return false;
-  if (e.h !== undefined && e.h !== where.fantastic) return false;
+  if (!styleAllows(e, where)) return false;
   if (where.scale && !scaleAllows(e, where.scale)) return false;
   const region = regionFor(where);
   if (region && e.r && !e.r.includes(region)) return false;
@@ -193,7 +198,7 @@ function mythicEntries(name: string, where: VocabWhere): VocabEntry[] {
   for (const h of habitats) {
     for (const c of creaturesFor(where.culture, h)) {
       const w = c.name.replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
-      if (seen.has(w)) continue;
+      if (seen.has(w) || !creatureAllowed(c.name, styleFor(where.era, where.fantastic))) continue;
       seen.add(w);
       out.push({ w, t: c.tones } as unknown as VocabEntry);
     }
@@ -218,7 +223,7 @@ export function poolEntries(vocab: Vocabulary, name: string, where: VocabWhere):
   // Second pass (brief §12 §3): a 6b culture's plant, tree, bird and beast fills are its own lists' words (a mix's, its halves'), never the shared English ones; the fantastic pools stay as they are.
   const kind = FILL_KIND[name];
   const halvesOf = MIX_HALVES[where.culture];
-  const ownWords = OWN_FILL_CULTURES.includes(where.culture) && FILL_POOLS.includes(name) && !pool.entries.some((e) => e.h === true) ? (halvesOf ? halvesOf.flatMap((h) => TIER6B_FILLS[h]?.[kind] ?? []) : TIER6B_FILLS[where.culture]?.[kind] ?? []) : [];
+  const ownWords = OWN_FILL_CULTURES.includes(where.culture) && FILL_POOLS.includes(name) && !pool.entries.some((e) => e.sty) ? (halvesOf ? halvesOf.flatMap((h) => TIER6B_FILLS[h]?.[kind] ?? []) : TIER6B_FILLS[where.culture]?.[kind] ?? []) : [];
   if (ownWords.length > 0) {
     const fits = (raw: string) => { const { biomes } = splitFill(raw); return !biomes || !where.biome || biomes.includes(where.biome); };
     // A culture with nothing for this biome reads all its words rather than none.
@@ -250,7 +255,7 @@ export function poolEntries(vocab: Vocabulary, name: string, where: VocabWhere):
   }
   // Shared tables brief §8: in a fantastic world the culture's mythic creatures of the pool's habitats join it, unless the pool has the word.
   for (const e of mythicEntries(name, where)) if (!at.has(e.w)) add(e, 1);
-  return out.filter(([, w]) => w > 0);
+  return styleWords(out, where).filter(([, w]) => w > 0);
 }
 
 // ── Vocabulary packs (§3.3) ─────────────────────────────────────────────────

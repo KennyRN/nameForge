@@ -109,7 +109,7 @@ test("§15.4: interstellar at star-system scale is space lanes only, at least 10
 });
 
 test("§15.4, §12.4: Polynesian, 2,000 names: at least 40% sea routes; none light or grim; no fantastic shapes", () => {
-  const fantasticShapes = new Set(Object.values(ROUTE_DATA.shapes).flat().filter((s) => s.h).map((s) => s.p));
+  const fantasticShapes = new Set(Object.values(ROUTE_DATA.shapes).flat().filter((s) => s.sty).map((s) => s.p));
   for (const era of ["AN", "MD"] as RouteEra[]) {
     for (const fantastic of [false, true]) {
       const names = many({ culture: "polynesian", era, fantastic, people: "invented" }, 2000);

@@ -4,6 +4,7 @@
 // Words come from the shared settlement pools (settlement/vocab.ts, with vocabulary packs); colours
 // from group names, saints from group names, places from the route engine. No Obsidian imports.
 
+import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import lensData from "../data/lens.json";
 import { townSource } from "../bynames/engine";
@@ -66,6 +67,7 @@ interface Domain {
   key: string;
   label: string;
   e?: RouteEra[];
+  sty?: string[];
   h?: boolean;
   words: { w: string; sg: string; x?: number; c?: string[] }[];
   archetypes: Archetype[];
@@ -80,6 +82,7 @@ export interface DeityShape {
   e?: RouteEra[];
   c?: string[];
   t?: GroupTone[];
+  sty?: string[];
   h?: boolean;
   christian?: boolean;
   domain?: string;
@@ -149,7 +152,7 @@ export const deityCultureOffered = (key: string) => DEITY_CULTURES.some((c) => c
 export const DEITY5A_CULTURES = DEITY_CULTURES;
 
 /** §4.1: the domains offered in an era (steampunk: the steam age with fantastic). */
-export const domainsOffered = (era: RouteEra, fantastic: boolean) => DEITY_DOMAINS.filter((d) => (!d.e || d.e.includes(era)) && (d.h === undefined || d.h === fantastic));
+export const domainsOffered = (era: RouteEra, fantastic: boolean) => DEITY_DOMAINS.filter((d) => (!d.e || d.e.includes(era)) && styleAllows(d, { era, fantastic }));
 
 /** §6: the christian cultures (the vocabulary's group, and Ethiopian). */
 export const isChristianCulture = (culture: string, era: RouteEra) => inCultureGroup("christian", culture, era) || DEITY_DATA.christian.cultures.includes(culture);
@@ -208,6 +211,8 @@ export interface DeityBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Style tables brief §2: the route this name takes. */
+  route?: StyleRoute;
   rng: () => number;
   culture: string;
   era: RouteEra;
@@ -237,7 +242,7 @@ function vocabPool(ctx: Ctx, pool: string, keep?: (e: VocabEntry) => boolean): [
 }
 
 function vocabPoolAll(ctx: Ctx, pool: string, keep?: (e: VocabEntry) => boolean): [VocabEntry, number][] {
-  return poolEntries(ctx.vocab, pool, { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic })
+  return poolEntries(ctx.vocab, pool, { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route })
     .filter(([e]) => !keep || keep(e))
     .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone)])
     .filter(([, w]) => w > 0);
@@ -439,7 +444,7 @@ function styleFor(culture: string, era: RouteEra): Style {
 function shapeWeight(ctx: Ctx, s: DeityShape): number {
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), ctx.culture, ctx.era)) return 0;
-  if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
+  if (!styleAllows(s, ctx)) return 0;
   if (s.christian && !namesSaint(s.p) && !ctx.christian) return 0;
   // Brief 6d §2: a saint only from the culture's own list and in its Christian eras.
   if (namesSaint(s.p) && !saintsAllowed(ctx.culture, ctx.era)) return 0;
@@ -581,7 +586,9 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
     for (let i = 0; i < 20; i++) {
       const ctx: Ctx = { ...base, drawn: new Set(), words: [], gender: genderFixed ?? pickOne(GENDERS, rng), ...extra };
       if (!extra.domain) ctx.domain = chosenDomain ?? pickWeighted(domainWeights(ctx), rng)!;
-      const s = pickWeighted(shapesFor(ctx, kind, options.forms, options.shape), rng);
+      const routed = routePlans(shapesFor(ctx, kind, options.forms, options.shape), (x) => x, { era, fantastic, culture: ctx.culture }, rng);
+      ctx.route = routed.route;
+      const s = pickWeighted(routed.list, rng);
       if (!s) return undefined;
       ctx.shape = s;
       const raw = renderPattern(ctx, honourPattern(ctx, s));
@@ -599,7 +606,7 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
       }
       const tones = new Set<GroupTone>([...(s.t ?? []), ...ctx.drawn]);
       const usesDomain = /\{(domainWord|domainSg|archetype)\}/.test(s.p) || s.form === "A" || !!s.domain;
-      return {
+      const named: DeityName = {
         text,
         title,
         kind,
@@ -610,6 +617,7 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
         tones: GROUP_TONES.filter((t) => tones.has(t)),
         words: ctx.words,
       };
+      return ctx.route === "style" ? markStyled(named) : named;
     }
     return undefined;
   };

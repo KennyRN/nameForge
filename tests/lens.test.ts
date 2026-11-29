@@ -40,7 +40,6 @@ import {
   lensCulturesFor,
   lensErasFor,
   lensStyleFor,
-  lensStyleForVocabulary,
   moduleKnowsCulture,
   offeredLensCultures,
   offeredLensCulturesFor,
@@ -172,8 +171,6 @@ test("every culture, era and style a mapping names exists in the lens", () => {
   const readings = [
     ...Object.values(styles["vessel"] as Record<string, { style: string; eras?: string[] }[]>).flat(),
     ...Object.values(styles["genreSettings"] as Record<string, { style: string; eras: string[] }>),
-    ...(styles["vocabulary"] as { fantastic: { otherwise: { style: string }[] }; notFantastic: { style: string }[] }).fantastic.otherwise,
-    ...(styles["vocabulary"] as { notFantastic: { style: string }[] }).notFantastic,
     ...(styles["default"] as { style: string }[]),
   ];
   for (const r of readings) {
@@ -402,15 +399,8 @@ test("every genre setting and vessel style in the data reads as a lens style", (
   assert.deepEqual(lensStyleFor("ships", "no-such-style"), [{ style: "realistic" }], "everything else is realistic");
 });
 
-test("§4.3: the vocabulary's fantastic flag reads as a style, and the steampunk names are listed", () => {
-  assert.deepEqual(lensStyleForVocabulary({ h: false, e: ["MD"] }), [{ style: "realistic" }]);
-  assert.deepEqual(lensStyleForVocabulary({ e: ["MD"] }), [{ style: "realistic" }], "no flag is not fantastic");
-  assert.deepEqual(lensStyleForVocabulary({ h: true, e: ["ST"] }), [{ style: "steampunk", eras: ["ST"] }]);
-  assert.deepEqual(lensStyleForVocabulary({ h: true, e: ["MD"] }), [
-    { style: "high-fantasy", eras: ["AN", "MD", "EM"] },
-    { style: "contemporary-fantasy", eras: ["MO"] },
-    { style: "space-opera", eras: ["NF", "IS"] },
-  ]);
+// Style tables brief §3, batch 7a-1: the shared "fantastic" flag is gone (each entry names its styles in `sty`, tested in styleLayer.test.ts).
+test("§4.3: the steampunk names are listed", () => {
   assert.deepEqual(STEAMPUNK_NAMES.pools, ["compSteampunk", "streetSteampunk", "steampunkLandmark", "steampunkMonument"]);
   for (const p of STEAMPUNK_NAMES.pools) assert.ok(p in SETTLEMENT_VOCAB.pools, `${p} is a real pool`);
 });

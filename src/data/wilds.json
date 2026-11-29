@@ -2278,7 +2278,7 @@
      "p": "The {mythBeast} Mountains",
      "w": 3,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "Mountains of {mariaWord}",
@@ -2511,13 +2511,13 @@
      "p": "{mythBeast} Peak",
      "w": 3,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "{mythBeast:poss} Tooth",
      "w": 2,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "Mount {mariaWord}",
@@ -2634,7 +2634,7 @@
      "p": "{mythBeast:poss} Back",
      "w": 2,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "pass": [
@@ -2789,13 +2789,13 @@
      "p": "{mythBeast} Pass",
      "w": 2,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "{mythBeast:poss} Gate",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "gorge": [
@@ -2914,7 +2914,7 @@
      "p": "{mythBeast} Gorge",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "valley": [
@@ -3303,7 +3303,7 @@
      "p": "{mythBeast} Lake",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "ice": [
@@ -3539,13 +3539,13 @@
      "p": "{mythBeast:poss} Lair",
      "w": 2,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "The Deep Halls of {town}",
      "w": 2,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "Caverns of {mariaWord}",
@@ -3798,14 +3798,14 @@
      "p": "{town} Hold",
      "w": 3,
      "f": "myth",
-     "h": true,
+     "sty": ["high-fantasy"],
      "sz": "vtc"
     },
     {
      "p": "{wildMetal} Hold",
      "w": 2,
      "f": "myth",
-     "h": true,
+     "sty": ["high-fantasy"],
      "sz": "tc"
     },
     {
@@ -3813,7 +3813,7 @@
      "w": 2,
      "f": "myth",
      "of": true,
-     "h": true,
+     "sty": ["high-fantasy"],
      "sz": "tc"
     }
    ]
@@ -3987,7 +3987,7 @@
      "p": "{mythFuse}wood",
      "w": 3,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "The {fstQuality} Jungle",
@@ -4165,7 +4165,7 @@
      "p": "{mythFuse} Grove",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "Grove of {mariaWord}",
@@ -4301,7 +4301,7 @@
      "p": "{fstSprite} Glade",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "Glade of {moodOf}",
@@ -4426,7 +4426,7 @@
      "p": "{mythFuse} Road",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "stream": [
@@ -4711,7 +4711,7 @@
      "p": "The {mythFuse} Tree",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "walk": [
@@ -5023,14 +5023,14 @@
      "w": 2,
      "f": "myth",
      "of": true,
-     "h": true,
+     "sty": ["high-fantasy"],
      "sz": "vt"
     },
     {
      "p": "{mythFuse}home",
      "w": 2,
      "f": "myth",
-     "h": true,
+     "sty": ["high-fantasy"],
      "sz": "vt"
     },
     {
@@ -5155,7 +5155,7 @@
      "p": "The {mythBeast:poss} Waste",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "Desert of {mariaWord}",
@@ -5330,7 +5330,7 @@
      "p": "{mythBeast} Plain",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "Plain of {mariaWord}",
@@ -5449,7 +5449,7 @@
      "p": "{mythBeast} Rock",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "canyon": [
@@ -5977,7 +5977,7 @@
      "p": "{mythBeast:poss} Bones",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "{mariaWord} Crater",
@@ -6141,7 +6141,7 @@
      "w": 2,
      "f": "myth",
      "of": true,
-     "h": true,
+     "sty": ["high-fantasy"],
      "sz": "c"
     },
     {
@@ -6334,7 +6334,7 @@
      "p": "{mythBeast} Moor",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "Moor of {mariaWord}",
@@ -6924,7 +6924,7 @@
      "p": "{mythBeast} Stone",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "track": [
@@ -7097,7 +7097,7 @@
      "p": "{mythFuse}hold",
      "w": 1,
      "f": "myth",
-     "h": true,
+     "sty": ["high-fantasy"],
      "sz": "hv"
     }
    ]
@@ -7223,7 +7223,7 @@
      "p": "{mythBeast} Marsh",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "Marsh of {mariaWord}",
@@ -7415,7 +7415,7 @@
      "p": "{mythBeast} Swamp",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "Swamp of {mariaWord}",
@@ -8182,7 +8182,7 @@
      "p": "{mythBeast} Plains",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     },
     {
      "p": "Plain of {mariaWord}",
@@ -8451,7 +8451,7 @@
      "p": "{mythBeast} Heath",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "vale": [
@@ -8890,7 +8890,7 @@
      "p": "{mythBeast:poss} Barrow",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "settlement": [
@@ -9053,7 +9053,7 @@
      "p": "{town} Riders' Hall",
      "w": 1,
      "f": "myth",
-     "h": true,
+     "sty": ["high-fantasy"],
      "sz": "v"
     }
    ]

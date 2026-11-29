@@ -6,6 +6,7 @@
 // the name the places around it take (§8), and streets, squares, districts, inns and the settlement
 // kit draw monuments back from here (§11–§12). No Obsidian imports.
 
+import { rollStyle, withoutStyle } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -79,6 +80,7 @@ export interface MonumentShape {
   e?: RouteEra[];
   c?: string[];
   t?: GroupTone[];
+  sty?: string[];
   h?: boolean;
   /** §7.1, §7.4: the kinds a shared or era shape serves (all when absent). */
   kinds?: MonumentKind[];
@@ -372,7 +374,17 @@ function plans(ctx: Ctx, only?: string): [Plan, number][] {
 /** §5.1: in the near future and beyond, 50% of names in any kind that has sci-fi shapes are sci-fi shapes. */
 function choosePlan(ctx: Ctx, only?: string): Plan | undefined {
   const sf = isFuture(ctx.era) ? live(ctx, MONUMENT_DATA.scifi.shapes, "scifi", only) : [];
-  const rest = plans(ctx, only);
+  const all = plans(ctx, only);
+  const shapeOf = (p: Plan) => p.shape;
+  // Style tables brief §2: the style route comes first; the culture route is the module's own routes, without the style's shapes.
+  let rest = all;
+  if (!only) {
+    const routed = rollStyle([...sf, ...all], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: ctx.culture.key }, ctx.rng);
+    ctx.route = routed.route;
+    if (routed.route === "style") return pickWeighted(routed.list, ctx.rng);
+    const own = withoutStyle(all, shapeOf, ctx);
+    if (own.length > 0) rest = own;
+  }
   if (sf.length > 0 && (rest.length === 0 || ctx.rng() < MONUMENT_DATA.scifi.share)) return pickWeighted(sf, ctx.rng);
   return pickWeighted(rest, ctx.rng);
 }

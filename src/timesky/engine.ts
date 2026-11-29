@@ -3,6 +3,7 @@
 // settlement pools (with vocabulary packs); gods, saints, places, realms and events from the deities,
 // groups, routes and events engines; lands from biomes. One seeded stream a batch. No Obsidian imports.
 
+import { markStyled, routePlans, styleAllows, styleWords, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -166,6 +167,8 @@ interface Plan {
 }
 
 interface Ctx {
+  /** Style tables brief §2: the route this name takes. */
+  route?: StyleRoute;
   rng: () => number;
   culture: string;
   /** The culture as the user chose it (Mongol reads the steppe tables as Turkic does, in words of its own). */
@@ -217,7 +220,7 @@ const POOL_CACHE = new WeakMap<Vocabulary, Map<string, [VocabEntry, number][]>>(
  * without one, words that fit some season of the land. Duplicates in different seasons stay separate. */
 function poolWords(ctx: Ctx, pool: string, season?: string | null): [VocabEntry, number][] {
   const seasons = ctx.cycle ? ctx.cycle.map(([s]) => s) : [];
-  const key = `${pool}|${ctx.culture}|${ctx.era}|${ctx.fantastic}|${season ?? "*"}|${seasons.join()}|${ctx.tone}|${ctx.sensitive}`;
+  const key = `${pool}|${ctx.culture}|${ctx.era}|${ctx.fantastic}|${season ?? "*"}|${seasons.join()}|${ctx.tone}|${ctx.sensitive}|${ctx.route}`;
   let cache = POOL_CACHE.get(ctx.vocab);
   if (!cache) {
     cache = new Map();
@@ -225,7 +228,7 @@ function poolWords(ctx: Ctx, pool: string, season?: string | null): [VocabEntry,
   }
   const hit = cache.get(key);
   if (hit) return hit;
-  const where = { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic };
+  const where = { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route };
   const source = ctx.vocab.pools[pool];
   const out: [VocabEntry, number][] = [];
   if (source) {
@@ -240,8 +243,9 @@ function poolWords(ctx: Ctx, pool: string, season?: string | null): [VocabEntry,
       if (w > 0) out.push([e, w]);
     }
   }
-  cache.set(key, out);
-  return out;
+  const styled = styleWords(out, where);
+  cache.set(key, styled);
+  return styled;
 }
 
 /** Draws a word, noting its tones; `cls` is the class a series keeps distinct. */
@@ -568,7 +572,7 @@ function viable(ctx: Ctx, p: string): boolean {
 function planWeight(ctx: Ctx, plan: Plan): number {
   const s = plan.shape;
   if (s.e && !inEras(s.e, ctx.era)) return 0;
-  if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
+  if (!styleAllows(s, ctx)) return 0;
   if (s.sp && !ctx.land.space) return 0;
   if (s.sys && (!ctx.system || !s.sys.includes(ctx.system))) return 0;
   if (s.ns && ctx.sensitive) return 0;
@@ -623,14 +627,18 @@ function buildName(ctx: Ctx, kind: TimeKind, filter?: (p: Plan) => boolean, only
     ctx.drawn = new Set();
     ctx.log = [];
     const plans = plansFor(ctx, kind, only ? (p) => p.p === only : filter);
-    const plan = pickWeighted(plans, ctx.rng);
+    const routed = routePlans(plans, (p) => p.shape, ctx, ctx.rng);
+    ctx.route = routed.route;
+    const plan = pickWeighted(routed.list, ctx.rng);
     if (!plan) return undefined;
     const raw = renderPattern(ctx, plan.p);
+    ctx.route = undefined;
     if (!raw) continue;
     const text = finish(ctx, kind, raw);
     if (!acceptable(ctx, text, kind)) continue;
     const tones = new Set<GroupTone>([...plan.tones, ...ctx.drawn]);
-    return { text, kind, shape: plan.p, tones: GROUP_TONES.filter((t) => tones.has(t)), words: ctx.log, ...(ctx.season ? { season: ctx.season } : {}) };
+    const named: TimeName = { text, kind, shape: plan.p, tones: GROUP_TONES.filter((t) => tones.has(t)), words: ctx.log, ...(ctx.season ? { season: ctx.season } : {}) };
+    return routed.route === "style" ? markStyled(named) : named;
   }
   return undefined;
 }
@@ -755,14 +763,18 @@ function buildSign(ctx: Ctx, only?: string): TimeName | undefined {
     ctx.drawn = new Set();
     ctx.log = [];
     const plans = signPlans(ctx).filter(([p]) => !only || p.p === only);
-    const plan = pickWeighted(plans, ctx.rng);
+    const routed = routePlans(plans, (p) => p.shape, ctx, ctx.rng);
+    ctx.route = routed.route;
+    const plan = pickWeighted(routed.list, ctx.rng);
     if (!plan) return undefined;
     const raw = renderPattern(ctx, plan.p);
+    ctx.route = undefined;
     if (!raw) continue;
     const text = finish(ctx, "sign", raw);
     if (!acceptable(ctx, text, "sign")) continue;
     const tones = new Set<GroupTone>([...plan.tones, ...ctx.drawn]);
-    return { text, kind: "sign", shape: plan.p, tones: GROUP_TONES.filter((t) => tones.has(t)), words: ctx.log };
+    const named: TimeName = { text, kind: "sign", shape: plan.p, tones: GROUP_TONES.filter((t) => tones.has(t)), words: ctx.log };
+    return routed.route === "style" ? markStyled(named) : named;
   }
   return undefined;
 }

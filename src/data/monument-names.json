@@ -213,18 +213,18 @@
     ]
   },
   "eraShapes": [
-    {"p": "{steampunkMonument}", "w": 10, "e": ["ST"], "h": true, "kinds": ["statue"]},
-    {"p": "{town} {steampunkMonument}", "w": 10, "e": ["ST"], "h": true, "kinds": ["statue"], "self": true},
-    {"p": "{surname} {steampunkMonument}", "w": 5, "e": ["ST"], "h": true, "kinds": ["statue"]},
-    {"p": "the Petrified {creature}", "w": 5, "e": ["AN", "MD", "EM"], "t": ["strange"], "h": true, "kinds": ["statue"]},
-    {"p": "the Sleeping Giant", "w": 2, "e": ["AN", "MD", "EM"], "t": ["strange"], "h": true, "kinds": ["statue"]},
-    {"p": "the Drowned King", "w": 2, "e": ["AN", "MD", "EM"], "t": ["strange"], "h": true, "kinds": ["statue"]},
-    {"p": "the Stone Knight", "w": 2, "e": ["AN", "MD", "EM"], "t": ["strange"], "h": true, "kinds": ["statue"]},
-    {"p": "the {quality} Obelisk", "w": 5, "e": ["AN", "MD", "EM"], "t": ["strange"], "h": true, "kinds": ["obelisk"]},
-    {"p": "{creature:poss} Cairn", "w": 4, "e": ["AN", "MD", "EM"], "t": ["grim"], "h": true, "kinds": ["tomb"]},
-    {"p": "Barrow of the {figure}", "w": 4, "e": ["AN", "MD", "EM"], "t": ["grim"], "h": true, "kinds": ["tomb"]},
-    {"p": "Statue of {deity}", "w": 5, "e": ["AN", "MD", "EM"], "t": ["grand"], "h": true, "kinds": ["statue"], "deity": true},
-    {"p": "Colossus of {deity}", "w": 2, "e": ["AN", "MD", "EM"], "t": ["grand"], "h": true, "kinds": ["statue"], "deity": true}
+    {"p": "{steampunkMonument}", "w": 10, "e": ["ST"], "sty": ["steampunk"], "kinds": ["statue"]},
+    {"p": "{town} {steampunkMonument}", "w": 10, "e": ["ST"], "sty": ["steampunk"], "kinds": ["statue"], "self": true},
+    {"p": "{surname} {steampunkMonument}", "w": 5, "e": ["ST"], "sty": ["steampunk"], "kinds": ["statue"]},
+    {"p": "the Petrified {creature}", "w": 5, "e": ["AN", "MD", "EM"], "t": ["strange"], "sty": ["high-fantasy"], "kinds": ["statue"]},
+    {"p": "the Sleeping Giant", "w": 2, "e": ["AN", "MD", "EM"], "t": ["strange"], "sty": ["high-fantasy"], "kinds": ["statue"]},
+    {"p": "the Drowned King", "w": 2, "e": ["AN", "MD", "EM"], "t": ["strange"], "sty": ["high-fantasy"], "kinds": ["statue"]},
+    {"p": "the Stone Knight", "w": 2, "e": ["AN", "MD", "EM"], "t": ["strange"], "sty": ["high-fantasy"], "kinds": ["statue"]},
+    {"p": "the {quality} Obelisk", "w": 5, "e": ["AN", "MD", "EM"], "t": ["strange"], "sty": ["high-fantasy"], "kinds": ["obelisk"]},
+    {"p": "{creature:poss} Cairn", "w": 4, "e": ["AN", "MD", "EM"], "t": ["grim"], "sty": ["high-fantasy"], "kinds": ["tomb"]},
+    {"p": "Barrow of the {figure}", "w": 4, "e": ["AN", "MD", "EM"], "t": ["grim"], "sty": ["high-fantasy"], "kinds": ["tomb"]},
+    {"p": "Statue of {deity}", "w": 5, "e": ["AN", "MD", "EM"], "t": ["grand"], "sty": ["high-fantasy"], "kinds": ["statue"], "deity": true},
+    {"p": "Colossus of {deity}", "w": 2, "e": ["AN", "MD", "EM"], "t": ["grand"], "sty": ["high-fantasy"], "kinds": ["statue"], "deity": true}
   ],
   "scifi": {
     "share": 0.5,

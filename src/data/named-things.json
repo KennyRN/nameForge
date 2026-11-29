@@ -673,12 +673,12 @@
   },
   {
    "k": "mirror",
-   "h": true,
+   "sty": ["high-fantasy"],
    "w": 6
   },
   {
    "k": "grimoire",
-   "h": true,
+   "sty": ["high-fantasy"],
    "w": 10
   },
   {
@@ -3055,7 +3055,7 @@
     "bow"
    ],
    "e": "all",
-   "h": true
+   "sty": ["high-fantasy"]
   },
   {
    "m": "arms",
@@ -3066,7 +3066,7 @@
    ],
    "k": "*",
    "e": "all",
-   "h": true
+   "sty": ["high-fantasy"]
   },
   {
    "m": "treasure",
@@ -3097,7 +3097,7 @@
    "t": [
     "strange"
    ],
-   "h": true
+   "sty": ["high-fantasy"]
   },
   {
    "m": "treasure",
@@ -3119,7 +3119,7 @@
    ],
    "k": "*",
    "e": "all",
-   "h": true
+   "sty": ["high-fantasy"]
   },
   {
    "m": "arms",
@@ -3145,7 +3145,7 @@
    "t": [
     "strange"
    ],
-   "h": true
+   "sty": ["high-fantasy", "contemporary-fantasy"]
   },
   {
    "m": "treasure",
@@ -3172,7 +3172,7 @@
    "t": [
     "strange"
    ],
-   "h": true
+   "sty": ["high-fantasy", "contemporary-fantasy"]
   },
   {
    "m": "book",
@@ -3194,7 +3194,7 @@
    "t": [
     "strange"
    ],
-   "h": true
+   "sty": ["high-fantasy", "contemporary-fantasy"]
   },
   {
    "m": "arms",
@@ -3210,7 +3210,7 @@
     "armour"
    ],
    "e": "ST",
-   "h": true
+   "sty": ["steampunk"]
   },
   {
    "m": "treasure",
@@ -3226,7 +3226,7 @@
     "instrument"
    ],
    "e": "ST",
-   "h": true
+   "sty": ["steampunk"]
   },
   {
    "m": "book",
@@ -3241,7 +3241,7 @@
     "paper"
    ],
    "e": "ST",
-   "h": true
+   "sty": ["steampunk"]
   }
  ],
  "lists": {

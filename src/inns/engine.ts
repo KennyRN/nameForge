@@ -5,6 +5,7 @@
 // places, people, gods, figures and routes come from the route engine, trades and goods from the
 // street pools. No Obsidian imports.
 
+import { creatureAllowed, rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -72,6 +73,7 @@ export interface InnShape {
   e?: RouteEra[];
   c?: string[];
   t?: GroupTone[];
+  sty?: string[];
   h?: boolean;
   /** §8.1: the kinds a shape serves (culture shapes: inn, tavern and rest when unmarked). */
   kinds?: InnKind[];
@@ -217,6 +219,8 @@ export interface InnBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Style tables brief §2: the route this name takes. */
+  route?: StyleRoute;
   rng: () => number;
   culture: RouteCulture;
   era: RouteEra;
@@ -254,7 +258,7 @@ const themed = (ctx: Ctx, pool: string): [Word, number][] => vocabItems(ctx, poo
 
 /** A shared pool's words here (region, setting themes, tone; never light or grim for the sensitive cultures). */
 function vocabItems(ctx: Ctx, pool: string, mult = 1): [Word, number][] {
-  return boostPool(ctx.options.context, pool, poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, region: ctx.region, themes: ctx.themes }))
+  return boostPool(ctx.options.context, pool, poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, region: ctx.region, themes: ctx.themes }))
     .filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t)))
     .map(([e, w]): [Word, number] => [{ w: e.w, t: e.t ?? [] }, w * mult]);
 }
@@ -294,7 +298,7 @@ function draw(ctx: Ctx, pool: string, items: [Word, number][], use?: string): st
 /** §4.1: creatures: GN beast, bird, fish and heraldic beasts with innCreature (WAL doubles Dragon). */
 function creatureItems(ctx: Ctx): [Word, number][] {
   // Shared tables brief §8: in a fantastic world the culture's mythic creatures join the signs.
-  const mythic: [Word, number][] = ctx.fantastic && !ctx.culture.sensitive ? creaturesFor(ctx.culture.key).map((c): [Word, number] => [{ w: c.name.replace(/\b[a-z]/g, (ch) => ch.toUpperCase()), t: c.tones as never }, 1]) : [];
+  const mythic: [Word, number][] = !ctx.culture.sensitive ? creaturesFor(ctx.culture.key).filter((c) => creatureAllowed(c.name, styleFor(ctx.era, ctx.fantastic))).map((c): [Word, number] => [{ w: c.name.replace(/\b[a-z]/g, (ch) => ch.toUpperCase()), t: c.tones as never }, 1]) : [];
   const own = ownSigns(ctx);
   const items = own ? merged(ctx, [ownWords(own.creatures), themed(ctx, "innCreature"), mythic]) : merged(ctx, [...INN_DATA.lists.creatureLists.map((l) => gnItems(ctx, l)), vocabItems(ctx, "innCreature"), mythic]);
   if (ctx.region && INN_DATA.regionRules.dragonDouble.includes(ctx.region)) for (const it of items) if (it[0].w === "Dragon") it[1] *= 2;
@@ -602,8 +606,8 @@ function shapeWeight(ctx: Ctx, s: InnShape): number {
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
-  if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
-  if (c.sensitive && (s.h || LIGHT_OR_GRIM(s.t))) return 0;
+  if (!styleAllows(s, ctx)) return 0;
+  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
   if (ctx.mode === "invented" && s.p.includes("{owner") && ownerNames(ctx).length === 0) return 0;
   if (ctx.mode === "invented" && /\{(patron|founder)/.test(s.p) && personNames(c.key).length === 0) return 0;
   if (s.p.includes("{god") && godNames(c.key).length === 0) return 0;
@@ -714,22 +718,31 @@ function generateInnNamesUnmended(options: InnOptions): InnBatch {
 
   /** §7: era shapes 40% of names where there are some (60% for bars in the future); else the tradition. */
   const choosePlan = (ctx: Ctx, anchor?: string): Plan | undefined => {
-    if (anchor) return pickWeighted(englishPlans(ctx, settingKey, options.shape).filter(([p]) => p.anchor === anchor), rng);
-    // Brief 5b §12.1: a core culture's own shapes take the signature share, and with a region chosen the region's take the region share.
-    const own = northPlans(ctx, options.shape);
-    if (own.length > 0) {
-      const regional = ctx.region ? own.filter(([p]) => (p.shape as { rg?: boolean }).rg) : [];
-      if (regional.length > 0 && rng() < REGION_SHARE) return pickWeighted(regional, rng);
-      if (rng() < signatureShareFor(ctx.culture.key)) return pickWeighted(own, rng);
+    // Style tables brief §2: the style route comes first (the fantastic signs and the style's era signs); the culture route is the module's own routes, without the style's shapes.
+    const shapeOf = (p: Plan) => p.shape;
+    const own = (list: [Plan, number][]) => (options.shape ? list : withoutStyle(list, shapeOf, ctx));
+    if (anchor) return pickWeighted(own(englishPlans(ctx, settingKey, options.shape).filter(([p]) => p.anchor === anchor)), rng);
+    if (styleFor(ctx.era, ctx.fantastic) && !options.shape) {
+      const fan = live(ctx, INN_DATA.fantastic).map(([s, w]): [Plan, number] => [{ tradition: english > 0 ? "english" : "culture", anchor: "fantastic", shape: s }, w]);
+      const routed = rollStyle([...fan, ...eraPlans(ctx)], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: ctx.culture.key }, rng);
+      ctx.route = routed.route;
+      if (routed.route === "style") return pickWeighted(routed.list, rng);
     }
-    const era = eraPlans(ctx, options.shape);
+    // Brief 5b §12.1: a core culture's own shapes take the signature share, and with a region chosen the region's take the region share.
+    const north = own(northPlans(ctx, options.shape));
+    if (north.length > 0) {
+      const regional = ctx.region ? north.filter(([p]) => (p.shape as { rg?: boolean }).rg) : [];
+      if (regional.length > 0 && rng() < REGION_SHARE) return pickWeighted(regional, rng);
+      if (rng() < signatureShareFor(ctx.culture.key)) return pickWeighted(north, rng);
+    }
+    const era = own(eraPlans(ctx, options.shape));
     const share = isFuture(ctx.era) && ctx.kind === "bar" ? INN_DATA.eraShare.futureBar : INN_DATA.eraShare.default;
     if (era.length > 0 && (eraIndex(ctx.era) >= eraIndex("ST") || options.shape) && rng() < share) return pickWeighted(era, rng);
     if (english > 0 && rng() < english) {
-      const plan = pickWeighted(englishPlans(ctx, settingKey, options.shape), rng);
+      const plan = pickWeighted(own(englishPlans(ctx, settingKey, options.shape)), rng);
       if (plan) return plan;
     }
-    return pickWeighted(culturePlans(ctx, options.shape), rng) ?? pickWeighted(era, rng);
+    return pickWeighted(own(culturePlans(ctx, options.shape)), rng) ?? pickWeighted(era, rng) ?? pickWeighted(culturePlans(ctx, options.shape), rng);
   };
 
   /** §6.4: a sign with its house word, by the form. */

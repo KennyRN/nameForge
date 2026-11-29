@@ -264,7 +264,8 @@ test("world: the table of §7.1, both ways, for every era and band", () => {
     const readOn = lensClause("moneyNames", stateOf("moneyNames", { era, fantastic: true })).world!;
     assert.equal(readOff.text, off, `${era} off`);
     assert.equal(readOn.text, on, `${era} on`);
-    assert.deepEqual(readOff.choices.map((c) => c.label), [off, on]);
+    // Batch 7a-1, the owner's decision: money names offers no fantastic world where it changes no name (modern, near future, interstellar). The choices return with 7b–7d.
+    assert.deepEqual(readOff.choices.map((c) => c.label), ["MO", "NF", "IS"].includes(era) ? [off] : [off, on], era);
     assert.equal(applyLensChoice("moneyNames", stateOf("moneyNames", { era }), "world", "fantastic").fantastic, true);
     assert.equal(applyLensChoice("moneyNames", stateOf("moneyNames", { era, fantastic: true }), "world", "plain").fantastic, false);
   }

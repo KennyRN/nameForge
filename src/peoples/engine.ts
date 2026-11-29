@@ -686,7 +686,7 @@ export function generatePeopleRows(options: PeopleOptions): PeopleBatch {
   return {
     rows: rows.map((row) => {
       if (rng() >= signatureShareFor(options.culture, "peoplesTongues")) return row;
-      const ctx = { eras: options.era ? [options.era] : undefined, fantastic: !fantasyClosed(options.culture) };
+      const ctx = { eras: options.era ? [options.era] : undefined, fantastic: !fantasyClosed(options.culture), anyStyle: true };
       const people = peopleOf(rng, ctx);
       const language = tongueOf(rng, ctx);
       if (!people || !language) return row;

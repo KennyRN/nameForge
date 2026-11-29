@@ -3,6 +3,7 @@
 // packs); people, places, realms, folk, gods and saints from the groups, routes, bynames and deities
 // engines. One seeded stream a batch. No Obsidian imports.
 
+import { creatureAllowed, markStyled, routePlans, styleAllows, styleFor, styleWords, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -73,6 +74,7 @@ interface ThingShape {
   cx?: Record<string, number>;
   others?: number;
   kx?: Record<string, number>;
+  sty?: string[];
   h?: boolean;
   ch?: boolean;
   nch?: boolean;
@@ -83,7 +85,7 @@ interface ThingsData {
   modules: { key: ThingModule; section: string; label: string; any: string; ownerText: string; person: string; describeBy: string; icon: string }[];
   kinds: ThingKindInfo[];
   kindMult: { c?: string[]; ch?: boolean; e?: string; k: Record<string, number> }[];
-  kindSet: { k: string; c?: string[]; e?: string; h?: boolean; w: number }[];
+  kindSet: { k: string; c?: string[]; e?: string; sty?: string[]; h?: boolean; w: number }[];
   families: string[];
   leanings: Record<string, Record<string, number>>;
   surnames: string[];
@@ -136,7 +138,7 @@ export function thingKindWeight(kind: ThingKindInfo, requested: string, era: Rou
     if (r.k !== kind.key) continue;
     if (r.c && !r.c.includes(culture)) continue;
     if (r.e && !inEras(r.e, era)) continue;
-    if (r.h !== undefined && r.h !== fantastic) continue;
+    if (!styleAllows(r, { era, fantastic })) continue;
     w = Math.max(w, r.w);
   }
   return w;
@@ -229,6 +231,8 @@ interface Plan {
 }
 
 interface Ctx {
+  /** Style tables brief §2: the route this name takes. */
+  route?: StyleRoute;
   /** Brief §16: the culture asked for, whose saints and saint wording the names take. */
   saintCulture: string;
   rng: () => number;
@@ -266,7 +270,7 @@ const POOL_CACHE = new WeakMap<Vocabulary, Map<string, [VocabEntry, number][]>>(
 
 /** A pool's words here, not merged by word (a word may serve several kinds), for the kind when the entries carry one. */
 function poolWords(ctx: Ctx, pool: string, kind?: string): [VocabEntry, number][] {
-  const key = `${pool}|${ctx.culture}|${ctx.era}|${ctx.fantastic}`;
+  const key = `${pool}|${ctx.culture}|${ctx.era}|${ctx.fantastic}|${ctx.route}`;
   let cache = POOL_CACHE.get(ctx.vocab);
   if (!cache) {
     cache = new Map();
@@ -275,11 +279,11 @@ function poolWords(ctx: Ctx, pool: string, kind?: string): [VocabEntry, number][
   let all = cache.get(key);
   if (!all) {
     const source = ctx.vocab.pools[pool];
-    const where = { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic };
+    const where = { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route };
     all = [];
     for (const e of source?.entries ?? []) if (entryAllowed(e, where)) all.push([e, e.x ?? 1]);
     for (const e of source?.cultureExtra?.[ctx.culture] ?? []) if (entryAllowed(e, where)) all.push([e, (e.x ?? 1) * 3]);
-    cache.set(key, all);
+    cache.set(key, (all = styleWords(all, where)));
   }
   return kind ? all.filter(([e]) => !e.k || e.k.includes(kind)) : all.filter(([e]) => !e.k || e.k.length > 0);
 }
@@ -354,7 +358,7 @@ function beastItems(ctx: Ctx): [string, number][] {
   for (const w of cultureAnimals(ctx.culture)) if (!w.includes("{")) merged.set(biomeTitleCase(w), (merged.get(biomeTitleCase(w)) ?? 0) + 3);
   for (const w of worldAnimals(ctx.culture)) if (!w.includes("{")) merged.set(biomeTitleCase(w), (merged.get(biomeTitleCase(w)) ?? 0) + 1);
   // Shared tables brief §8: in a fantastic world the culture's mythic creatures join the beasts.
-  if (ctx.fantastic) for (const c of creaturesFor(ctx.culture)) if (!merged.has(biomeTitleCase(c.name))) merged.set(biomeTitleCase(c.name), 1);
+  for (const c of creaturesFor(ctx.culture)) if (creatureAllowed(c.name, styleFor(ctx.era, ctx.fantastic)) && !merged.has(biomeTitleCase(c.name))) merged.set(biomeTitleCase(c.name), 1);
   return [...merged.entries()];
 }
 
@@ -387,7 +391,7 @@ function shared(ctx: Ctx, key: string, make: () => string | undefined): string |
   return made;
 }
 
-const fantasticTargets = (ctx: Ctx) => poolWords(ctx, "deedTarget", ctx.kind).filter(([e]) => e.h === true);
+const fantasticTargets = (ctx: Ctx) => poolWords(ctx, "deedTarget", ctx.kind).filter(([e]) => e.sty);
 
 function token(ctx: Ctx, name: string, mod?: string): string | undefined {
   const placeholders = ctx.mode === "placeholders";
@@ -446,7 +450,7 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
     case "spaceLand":
       return ctx.setting === "SF" ? gnWord(ctx, "spaceLand", "SF") : undefined;
     case "metal": {
-      const items = poolEntries(ctx.vocab, "coinMetal", { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic }).map(([e, w]): [string, number] => [e.w, w]);
+      const items = poolEntries(ctx.vocab, "coinMetal", { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route }).map(([e, w]): [string, number] => [e.w, w]);
       return pickWeighted(items, ctx.rng);
     }
     case "object": {
@@ -475,7 +479,7 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
     case "thingAgent":
     case "kenningSecond":
     case "thingBodyPart":
-      return drawPool(ctx, name, { kind: ctx.kind, keep: name === "deedTarget" ? (e) => e.h === undefined || ctx.fantastic : undefined })?.w;
+      return drawPool(ctx, name, { kind: ctx.kind, keep: name === "deedTarget" ? (e) => !e.sty || ctx.fantastic : undefined })?.w;
     default:
       if (THINGS_DATA.lists[name]) return drawList(ctx, name);
       // The remaining naming pools have no kind.
@@ -557,7 +561,7 @@ function planWeight(ctx: Ctx, plan: Plan): number {
   const s = plan.shape;
   if (s.m !== ctx.module || !plan.k.includes(ctx.kind)) return 0;
   if (!inEras(plan.e, ctx.era)) return 0;
-  if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
+  if (!styleAllows(s, ctx)) return 0;
   // A saint shape takes its eras from saintEras (viable); a Christian manuscript is still a Christian thing.
   if (plan.ch && (!namesSaint(plan.p) || /Gospels|Psalter/.test(plan.p)) && !ctx.christian) return 0;
   if (s.nch && ctx.christian) return 0;
@@ -702,7 +706,9 @@ function generateThingNamesCore(options: ThingsOptions): ThingsBatch {
   const build = (kind: string): ThingName | undefined => {
     for (let i = 0; i < 40; i++) {
       const ctx: Ctx = { ...base, kind, drawn: new Set(), log: [], values: new Map(), picked: new Map(), object: undefined, person: false, female: false };
-      const plan = pickWeighted(plansFor(ctx, options.shape), rng);
+      const routed = routePlans(plansFor(ctx, options.shape), (p) => p.shape, { era, fantastic, culture }, rng);
+      ctx.route = routed.route;
+      const plan = pickWeighted(routed.list, rng);
       if (!plan) return undefined;
       ctx.female = plan.p.includes(":f}");
       let raw = renderPattern(ctx, plan.p);
@@ -717,7 +723,8 @@ function generateThingNamesCore(options: ThingsOptions): ThingsBatch {
       if (!acceptable(ctx, name)) continue;
       const tones = new Set<GroupTone>([...plan.tones, ...ctx.drawn]);
       const description = options.describe ? describe(ctx, name) : undefined;
-      return { text: description ?? name, name, kind, shape: plan.p, family: plan.fam, tones: GROUP_TONES.filter((t) => tones.has(t)), words: ctx.log, ...(description && description !== name ? { description: description.slice(name.length + 2) } : {}) };
+      const named: ThingName = { text: description ?? name, name, kind, shape: plan.p, family: plan.fam, tones: GROUP_TONES.filter((t) => tones.has(t)), words: ctx.log, ...(description && description !== name ? { description: description.slice(name.length + 2) } : {}) };
+      return ctx.route === "style" ? markStyled(named) : named;
     }
     return undefined;
   };

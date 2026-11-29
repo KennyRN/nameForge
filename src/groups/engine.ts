@@ -1339,7 +1339,8 @@ function generateGroupNamesInner(asked: GroupOptions): GroupBatch {
   const ok = (text: string) => !(bare && (SACRED_WORDS.test(text) || SAINT_WORDING.test(text))) && !breaksSaintsOrStones(text, culture, options.genre ?? "fantasy") && !block.has(norm(text)) && !breaksGroupColourRule(text) && (options.people !== "invented" || noBracket(text));
   // 5d §14.1: the words are drawn to fit the setting's eras and to be fantastic only where it is (a supernatural court always is).
   const genre = options.genre ?? "fantasy";
-  const ctx = { eras: GENRE_ERAS[genre], fantastic: family.section === "supernaturalCourts" || (!!options.fantastic && genre !== "scifi") };
+  // A supernatural court is fantasy whatever the world, so it takes every fantastic word.
+  const ctx = { eras: GENRE_ERAS[genre], fantastic: family.section === "supernaturalCourts" || (!!options.fantastic && genre !== "scifi"), anyStyle: family.section === "supernaturalCourts" };
   return { ...batch, names: applySignature(batch.names, family.section, culture, batch.seed, { allowed: ok, ctx }) };
 }
 

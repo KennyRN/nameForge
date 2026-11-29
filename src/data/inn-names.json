@@ -44,12 +44,12 @@
     {"key": "roadside", "w": 0, "shapes": [{"p": "the {route} Inn", "w": 10, "house": false}, {"p": "the {travellers:poss} Rest", "w": 10, "house": false}, {"p": "the {destination} Arms", "w": 5, "house": false}, {"p": "the Halfway House", "w": 3, "house": false}, {"p": "the {innNumber} Mile House", "w": 4, "house": false}, {"p": "the {roadLandmark} Inn", "w": 3, "house": false}]}
   ],
   "fantastic": [
-    {"p": "the {heraldicBeast:poss} Hoard", "w": 3, "h": true},
-    {"p": "the Wizard's {item}", "w": 3, "h": true},
-    {"p": "the Prancing {heraldicBeast}", "w": 2, "h": true},
-    {"p": "the Drunken Dragon", "w": 1, "h": true},
-    {"p": "the Goblin's Rest", "w": 1, "h": true, "house": false},
-    {"p": "the Troll and Toadstool", "w": 1, "h": true}
+    {"p": "the {heraldicBeast:poss} Hoard", "w": 3, "sty": ["high-fantasy"]},
+    {"p": "the Wizard's {item}", "w": 3, "sty": ["high-fantasy"]},
+    {"p": "the Prancing {heraldicBeast}", "w": 2, "sty": ["high-fantasy"]},
+    {"p": "the Drunken Dragon", "w": 1, "sty": ["high-fantasy"]},
+    {"p": "the Goblin's Rest", "w": 1, "sty": ["high-fantasy"], "house": false},
+    {"p": "the Troll and Toadstool", "w": 1, "sty": ["high-fantasy"]}
   ],
   "cultureShapes": {
     "anglo-saxon": [
@@ -165,12 +165,12 @@
     {"p": "{owner:poss} Coffee House", "w": 40, "e": ["ST"], "kinds": ["eating"]},
     {"p": "the {item} Chop House", "w": 30, "e": ["ST"], "kinds": ["eating"]},
     {"p": "{owner:poss} Dining Rooms", "w": 30, "e": ["ST"], "kinds": ["eating"]},
-    {"p": "the Brass {creature}", "w": 20, "e": ["ST"], "h": true},
-    {"p": "the Aether and Anchor", "w": 5, "e": ["ST"], "h": true},
-    {"p": "the Clockwork {creature}", "w": 20, "e": ["ST"], "h": true},
-    {"p": "the Gaslight Rooms", "w": 10, "e": ["ST"], "h": true},
-    {"p": "the {colour} Cog", "w": 15, "e": ["ST"], "h": true},
-    {"p": "the Copper Kettle and Boiler", "w": 5, "e": ["ST"], "h": true},
+    {"p": "the Brass {creature}", "w": 20, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "the Aether and Anchor", "w": 5, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "the Clockwork {creature}", "w": 20, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "the Gaslight Rooms", "w": 10, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "the {colour} Cog", "w": 15, "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "the Copper Kettle and Boiler", "w": 5, "e": ["ST"], "sty": ["steampunk"]},
     {"p": "{owner:poss} Café", "w": 40, "e": ["MO"], "kinds": ["eating"]},
     {"p": "the {item} Café", "w": 30, "e": ["MO"], "kinds": ["eating"]},
     {"p": "{town} Tea Rooms", "w": 30, "e": ["MO"], "kinds": ["eating"], "self": true},

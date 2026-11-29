@@ -5,6 +5,7 @@
 // packs); places, people, gods and figures come from the route engine, creatures and colours from
 // group names, dynasties from realms, and the settings and rendering from inns. No Obsidian imports.
 
+import { rollStyle, withoutStyle } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -59,6 +60,7 @@ export interface BuildingShape {
   e?: RouteEra[];
   c?: string[];
   t?: GroupTone[];
+  sty?: string[];
   h?: boolean;
   /** §8.1, §8.4: the kinds a shared or era shape serves (all when absent). */
   kinds?: BuildingKind[];
@@ -266,7 +268,17 @@ function plans(ctx: Ctx, only?: string): [Plan, number][] {
 /** §5.1: in the near future and beyond, 60% of names in every kind are sci-fi shapes. */
 function choosePlan(ctx: Ctx, only?: string): Plan | undefined {
   const sf = isFuture(ctx.era) ? live(ctx, BUILDING_DATA.scifi.shapes, "scifi", only) : [];
-  const rest = plans(ctx, only);
+  const all = plans(ctx, only);
+  const shapeOf = (p: Plan) => p.shape;
+  // Style tables brief §2: the style route comes first; the culture route is the module's own routes, without the style's shapes.
+  let rest = all;
+  if (!only) {
+    const routed = rollStyle([...sf, ...all], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: ctx.culture.key }, ctx.rng);
+    ctx.route = routed.route;
+    if (routed.route === "style") return pickWeighted(routed.list, ctx.rng);
+    const own = withoutStyle(all, shapeOf, ctx);
+    if (own.length > 0) rest = own;
+  }
   if (sf.length > 0 && (rest.length === 0 || ctx.rng() < BUILDING_DATA.scifi.share)) return pickWeighted(sf, ctx.rng);
   return pickWeighted(rest, ctx.rng);
 }

@@ -958,7 +958,7 @@
      "p": "{mythBeast} Country",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "shire": [
@@ -1026,7 +1026,7 @@
      "p": "{mythBeast} Shire",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "march": [
@@ -1093,7 +1093,7 @@
      "p": "{mythBeast} March",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "province": [
@@ -1163,7 +1163,7 @@
      "p": "{mythBeast} Province",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "parish": [
@@ -1230,7 +1230,7 @@
      "p": "{mythBeast} Manor",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "folk": [
@@ -1290,7 +1290,7 @@
      "p": "{mythBeast} Land",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ]
   },
@@ -1426,7 +1426,7 @@
      "p": "{mythBeast} Brook",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "spring": [
@@ -1510,7 +1510,7 @@
      "p": "{mythBeast} Spring",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "pool": [
@@ -1586,7 +1586,7 @@
      "p": "{mythBeast} Pool",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "lake": [
@@ -1780,7 +1780,7 @@
      "p": "{mythBeast} Lake",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "falls": [
@@ -1872,7 +1872,7 @@
      "p": "{mythBeast} Falls",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "riverland": [
@@ -2177,7 +2177,7 @@
      "p": "{mythBeast} Hill",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "ridge": [
@@ -2279,7 +2279,7 @@
      "p": "{mythBeast} Ridge",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "valley": [
@@ -2403,7 +2403,7 @@
      "p": "{mythBeast} Vale",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "combe": [
@@ -2496,7 +2496,7 @@
      "p": "{mythBeast} Hollow",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "ravine": [
@@ -2570,7 +2570,7 @@
      "p": "{mythBeast} Ravine",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "terrace": [
@@ -2623,7 +2623,7 @@
      "p": "{mythBeast} Terraces",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ]
   },
@@ -2737,7 +2737,7 @@
      "p": "{mythBeast} Field",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "enclosure": [
@@ -2813,7 +2813,7 @@
      "p": "{mythBeast} Fold",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "farm": [
@@ -2928,7 +2928,7 @@
      "p": "{mythBeast} Farm",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "common": [
@@ -2995,7 +2995,7 @@
      "p": "{mythBeast} Green",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "moot": [
@@ -3076,7 +3076,7 @@
      "p": "{mythBeast} Stone",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ],
    "works": [
@@ -3172,7 +3172,7 @@
      "p": "{mythBeast} Quarry",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["high-fantasy"]
     }
    ]
   },
@@ -3226,7 +3226,7 @@
      "p": "{mythBeast} World",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["space-opera"]
     }
    ],
    "orbit": [
@@ -3269,7 +3269,7 @@
      "p": "{mythBeast} Belt",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["space-opera"]
     }
    ],
    "star": [
@@ -3321,7 +3321,7 @@
      "p": "{mythBeast} Star",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["space-opera"]
     }
    ],
    "nebula": [
@@ -3364,7 +3364,7 @@
      "p": "{mythBeast} Nebula",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["space-opera"]
     }
    ],
    "expanse": [
@@ -3413,7 +3413,7 @@
      "p": "{mythBeast} Reach",
      "w": 1,
      "f": "myth",
-     "h": true
+     "sty": ["space-opera"]
     }
    ]
   }

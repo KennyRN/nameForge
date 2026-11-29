@@ -115,10 +115,10 @@ test("every generic and group the sources name exists in the retired engines' ta
 
 test("every non-delegated kind has at least six own shapes open to General (and unrestricted by era), in common English", () => {
   for (const m of [H, F]) {
-    const shapes = (placesData.shapes as unknown as Record<string, Record<string, { p: string; c?: string[]; h?: boolean; e?: string[]; f: string }[]>>)[m];
+    const shapes = (placesData.shapes as unknown as Record<string, Record<string, { p: string; c?: string[]; h?: boolean; sty?: string[]; e?: string[]; f: string }[]>>)[m];
     for (const kind of wildsKinds(m)) {
       if (kind.sources?.delegate) continue;
-      const open = shapes[kind.key].filter((s) => !s.c && s.h === undefined && (s.f as string) !== "fixed");
+      const open = shapes[kind.key].filter((s) => !s.c && s.h === undefined && !s.sty && (s.f as string) !== "fixed");
       assert.ok(open.length >= 6, `${m}.${kind.key}: ${open.length} open shapes`);
       assert.ok(open.filter((s) => !s.e).length >= 6, `${m}.${kind.key}: ${open.filter((s) => !s.e).length} open shapes with no era limit`);
     }

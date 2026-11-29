@@ -472,23 +472,15 @@
    "t": 16
   },
   "style|routeNames|high-fantasy|shapes": {
-   "v": 11,
+   "v": 8,
    "t": 4
   },
   "style|routeNames|contemporary-fantasy|words": {
-   "v": 164,
+   "v": 31,
    "t": 16
   },
   "style|routeNames|contemporary-fantasy|shapes": {
-   "v": 11,
-   "t": 4
-  },
-  "style|routeNames|space-opera|words": {
-   "v": 164,
-   "t": 16
-  },
-  "style|routeNames|space-opera|shapes": {
-   "v": 11,
+   "v": 2,
    "t": 4
   },
   "style|routeNames|steampunk|words": {
@@ -497,6 +489,38 @@
   },
   "style|routeNames|steampunk|shapes": {
    "v": 7,
+   "t": 4
+  },
+  "style|routeNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|routeNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|routeNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|routeNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|routeNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|routeNames|post-apocalyptic|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|routeNames|space-opera|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|routeNames|space-opera|shapes": {
+   "v": 3,
    "t": 4
   },
   "tone|routeNames|grand": {
@@ -1210,14 +1234,6 @@
    "v": 68,
    "t": 12
   },
-  "style|streetNames|steampunk|words": {
-   "v": 21,
-   "t": 16
-  },
-  "style|streetNames|steampunk|shapes": {
-   "v": 10,
-   "t": 4
-  },
   "style|streetNames|high-fantasy|words": {
    "v": 111,
    "t": 16
@@ -1227,15 +1243,47 @@
    "t": 4
   },
   "style|streetNames|contemporary-fantasy|words": {
-   "v": 111,
+   "v": 41,
    "t": 16
   },
   "style|streetNames|contemporary-fantasy|shapes": {
    "v": 0,
    "t": 4
   },
+  "style|streetNames|steampunk|words": {
+   "v": 21,
+   "t": 16
+  },
+  "style|streetNames|steampunk|shapes": {
+   "v": 10,
+   "t": 4
+  },
+  "style|streetNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|streetNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|streetNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|streetNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|streetNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|streetNames|post-apocalyptic|shapes": {
+   "v": 0,
+   "t": 4
+  },
   "style|streetNames|space-opera|words": {
-   "v": 111,
+   "v": 0,
    "t": 16
   },
   "style|streetNames|space-opera|shapes": {
@@ -1823,14 +1871,6 @@
    "v": 26,
    "t": 12
   },
-  "style|innNames|steampunk|words": {
-   "v": 9,
-   "t": 16
-  },
-  "style|innNames|steampunk|shapes": {
-   "v": 6,
-   "t": 4
-  },
   "style|innNames|high-fantasy|words": {
    "v": 120,
    "t": 16
@@ -1840,19 +1880,51 @@
    "t": 4
   },
   "style|innNames|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 28,
    "t": 16
   },
   "style|innNames|contemporary-fantasy|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|innNames|steampunk|words": {
+   "v": 9,
+   "t": 16
+  },
+  "style|innNames|steampunk|shapes": {
    "v": 6,
    "t": 4
   },
+  "style|innNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|innNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|innNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|innNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|innNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|innNames|post-apocalyptic|shapes": {
+   "v": 0,
+   "t": 4
+  },
   "style|innNames|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|innNames|space-opera|shapes": {
-   "v": 6,
+   "v": 0,
    "t": 4
   },
   "tone|innNames|grand": {
@@ -2452,14 +2524,6 @@
    "v": 37,
    "t": 12
   },
-  "style|buildingNames|steampunk|words": {
-   "v": 18,
-   "t": 16
-  },
-  "style|buildingNames|steampunk|shapes": {
-   "v": 3,
-   "t": 4
-  },
   "style|buildingNames|high-fantasy|words": {
    "v": 104,
    "t": 16
@@ -2469,15 +2533,47 @@
    "t": 4
   },
   "style|buildingNames|contemporary-fantasy|words": {
-   "v": 104,
+   "v": 14,
    "t": 16
   },
   "style|buildingNames|contemporary-fantasy|shapes": {
    "v": 0,
    "t": 4
   },
+  "style|buildingNames|steampunk|words": {
+   "v": 18,
+   "t": 16
+  },
+  "style|buildingNames|steampunk|shapes": {
+   "v": 3,
+   "t": 4
+  },
+  "style|buildingNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|buildingNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|buildingNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|buildingNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|buildingNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|buildingNames|post-apocalyptic|shapes": {
+   "v": 0,
+   "t": 4
+  },
   "style|buildingNames|space-opera|words": {
-   "v": 104,
+   "v": 0,
    "t": 16
   },
   "style|buildingNames|space-opera|shapes": {
@@ -3089,14 +3185,6 @@
    "v": 23,
    "t": 12
   },
-  "style|monumentNames|steampunk|words": {
-   "v": 6,
-   "t": 16
-  },
-  "style|monumentNames|steampunk|shapes": {
-   "v": 3,
-   "t": 4
-  },
   "style|monumentNames|high-fantasy|words": {
    "v": 113,
    "t": 16
@@ -3106,19 +3194,51 @@
    "t": 4
   },
   "style|monumentNames|contemporary-fantasy|words": {
-   "v": 113,
+   "v": 19,
    "t": 16
   },
   "style|monumentNames|contemporary-fantasy|shapes": {
-   "v": 9,
+   "v": 0,
+   "t": 4
+  },
+  "style|monumentNames|steampunk|words": {
+   "v": 6,
+   "t": 16
+  },
+  "style|monumentNames|steampunk|shapes": {
+   "v": 3,
+   "t": 4
+  },
+  "style|monumentNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|monumentNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|monumentNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|monumentNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|monumentNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|monumentNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|monumentNames|space-opera|words": {
-   "v": 113,
+   "v": 0,
    "t": 16
   },
   "style|monumentNames|space-opera|shapes": {
-   "v": 9,
+   "v": 0,
    "t": 4
   },
   "tone|monumentNames|grand": {
@@ -3715,6 +3835,62 @@
    "v": 885,
    "t": 12
   },
+  "style|settlementNames|high-fantasy|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementNames|high-fantasy|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementNames|contemporary-fantasy|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementNames|contemporary-fantasy|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementNames|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementNames|post-apocalyptic|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementNames|space-opera|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementNames|space-opera|shapes": {
+   "v": 0,
+   "t": 4
+  },
   "tone|settlementNames|grand": {
    "v": 0,
    "t": 8
@@ -3860,6 +4036,62 @@
   "era|settlementKit|IS": {
    "v": 0,
    "t": 12
+  },
+  "style|settlementKit|high-fantasy|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementKit|high-fantasy|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementKit|contemporary-fantasy|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementKit|contemporary-fantasy|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementKit|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementKit|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementKit|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementKit|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementKit|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementKit|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementKit|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementKit|post-apocalyptic|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|settlementKit|space-opera|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|settlementKit|space-opera|shapes": {
+   "v": 0,
+   "t": 4
   },
   "tone|settlementKit|grand": {
    "v": 0,
@@ -4357,14 +4589,6 @@
    "v": 31,
    "t": 12
   },
-  "style|eventNames|steampunk|words": {
-   "v": 3,
-   "t": 16
-  },
-  "style|eventNames|steampunk|shapes": {
-   "v": 6,
-   "t": 4
-  },
   "style|eventNames|high-fantasy|words": {
    "v": 120,
    "t": 16
@@ -4374,19 +4598,51 @@
    "t": 4
   },
   "style|eventNames|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 34,
    "t": 16
   },
   "style|eventNames|contemporary-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
+   "t": 4
+  },
+  "style|eventNames|steampunk|words": {
+   "v": 3,
+   "t": 16
+  },
+  "style|eventNames|steampunk|shapes": {
+   "v": 6,
+   "t": 4
+  },
+  "style|eventNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|eventNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|eventNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|eventNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|eventNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|eventNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|eventNames|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|eventNames|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|eventNames|grand": {
@@ -4926,19 +5182,11 @@
    "t": 4
   },
   "style|moneyNames|contemporary-fantasy|words": {
-   "v": 145,
+   "v": 1,
    "t": 16
   },
   "style|moneyNames|contemporary-fantasy|shapes": {
-   "v": 72,
-   "t": 4
-  },
-  "style|moneyNames|space-opera|words": {
-   "v": 145,
-   "t": 16
-  },
-  "style|moneyNames|space-opera|shapes": {
-   "v": 72,
+   "v": 0,
    "t": 4
   },
   "style|moneyNames|steampunk|words": {
@@ -4947,6 +5195,38 @@
   },
   "style|moneyNames|steampunk|shapes": {
    "v": 5,
+   "t": 4
+  },
+  "style|moneyNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|moneyNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|moneyNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|moneyNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|moneyNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|moneyNames|post-apocalyptic|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|moneyNames|space-opera|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|moneyNames|space-opera|shapes": {
+   "v": 0,
    "t": 4
   },
   "tone|moneyNames|grand": {
@@ -5478,19 +5758,11 @@
    "t": 4
   },
   "style|calendarNames|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|calendarNames|contemporary-fantasy|shapes": {
-   "v": 74,
-   "t": 4
-  },
-  "style|calendarNames|space-opera|words": {
-   "v": 120,
-   "t": 16
-  },
-  "style|calendarNames|space-opera|shapes": {
-   "v": 74,
+   "v": 3,
    "t": 4
   },
   "style|calendarNames|steampunk|words": {
@@ -5499,6 +5771,38 @@
   },
   "style|calendarNames|steampunk|shapes": {
    "v": 2,
+   "t": 4
+  },
+  "style|calendarNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|calendarNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|calendarNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|calendarNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|calendarNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|calendarNames|post-apocalyptic|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|calendarNames|space-opera|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|calendarNames|space-opera|shapes": {
+   "v": 0,
    "t": 4
   },
   "tone|calendarNames|grand": {
@@ -6018,19 +6322,51 @@
    "t": 4
   },
   "style|skyNames|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|skyNames|contemporary-fantasy|shapes": {
-   "v": 71,
+   "v": 1,
+   "t": 4
+  },
+  "style|skyNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|skyNames|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|skyNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|skyNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|skyNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|skyNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|skyNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|skyNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|skyNames|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|skyNames|space-opera|shapes": {
-   "v": 71,
+   "v": 0,
    "t": 4
   },
   "tone|skyNames|grand": {
@@ -6534,19 +6870,51 @@
    "t": 4
   },
   "style|mountainNames|contemporary-fantasy|words": {
-   "v": 128,
+   "v": 4,
    "t": 16
   },
   "style|mountainNames|contemporary-fantasy|shapes": {
-   "v": 13,
+   "v": 0,
+   "t": 4
+  },
+  "style|mountainNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|mountainNames|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|mountainNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|mountainNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|mountainNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|mountainNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|mountainNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|mountainNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|mountainNames|space-opera|words": {
-   "v": 128,
+   "v": 0,
    "t": 16
   },
   "style|mountainNames|space-opera|shapes": {
-   "v": 13,
+   "v": 0,
    "t": 4
   },
   "tone|mountainNames|grand": {
@@ -7173,19 +7541,51 @@
    "t": 4
   },
   "style|forestNames|contemporary-fantasy|words": {
-   "v": 130,
+   "v": 12,
    "t": 16
   },
   "style|forestNames|contemporary-fantasy|shapes": {
-   "v": 7,
+   "v": 0,
+   "t": 4
+  },
+  "style|forestNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|forestNames|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|forestNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|forestNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|forestNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|forestNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|forestNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|forestNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|forestNames|space-opera|words": {
-   "v": 130,
+   "v": 0,
    "t": 16
   },
   "style|forestNames|space-opera|shapes": {
-   "v": 7,
+   "v": 0,
    "t": 4
   },
   "tone|forestNames|grand": {
@@ -7778,19 +8178,51 @@
    "t": 4
   },
   "style|desertNames|contemporary-fantasy|words": {
-   "v": 67,
+   "v": 4,
    "t": 16
   },
   "style|desertNames|contemporary-fantasy|shapes": {
-   "v": 5,
+   "v": 0,
+   "t": 4
+  },
+  "style|desertNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|desertNames|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|desertNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|desertNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|desertNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|desertNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|desertNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|desertNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|desertNames|space-opera|words": {
-   "v": 67,
+   "v": 0,
    "t": 16
   },
   "style|desertNames|space-opera|shapes": {
-   "v": 5,
+   "v": 0,
    "t": 4
   },
   "tone|desertNames|grand": {
@@ -8325,19 +8757,51 @@
    "t": 4
   },
   "style|moorNames|contemporary-fantasy|words": {
-   "v": 130,
+   "v": 22,
    "t": 16
   },
   "style|moorNames|contemporary-fantasy|shapes": {
-   "v": 3,
+   "v": 0,
+   "t": 4
+  },
+  "style|moorNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|moorNames|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|moorNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|moorNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|moorNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|moorNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|moorNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|moorNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|moorNames|space-opera|words": {
-   "v": 130,
+   "v": 0,
    "t": 16
   },
   "style|moorNames|space-opera|shapes": {
-   "v": 3,
+   "v": 0,
    "t": 4
   },
   "tone|moorNames|grand": {
@@ -8952,19 +9416,51 @@
    "t": 4
   },
   "style|wetlandNames|contemporary-fantasy|words": {
-   "v": 130,
+   "v": 6,
    "t": 16
   },
   "style|wetlandNames|contemporary-fantasy|shapes": {
-   "v": 2,
+   "v": 0,
+   "t": 4
+  },
+  "style|wetlandNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|wetlandNames|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|wetlandNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|wetlandNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|wetlandNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|wetlandNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|wetlandNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|wetlandNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|wetlandNames|space-opera|words": {
-   "v": 130,
+   "v": 0,
    "t": 16
   },
   "style|wetlandNames|space-opera|shapes": {
-   "v": 2,
+   "v": 0,
    "t": 4
   },
   "tone|wetlandNames|grand": {
@@ -9583,19 +10079,51 @@
    "t": 4
   },
   "style|grasslandNames|contemporary-fantasy|words": {
-   "v": 130,
+   "v": 9,
    "t": 16
   },
   "style|grasslandNames|contemporary-fantasy|shapes": {
-   "v": 4,
+   "v": 0,
+   "t": 4
+  },
+  "style|grasslandNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|grasslandNames|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|grasslandNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|grasslandNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|grasslandNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|grasslandNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|grasslandNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|grasslandNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|grasslandNames|space-opera|words": {
-   "v": 130,
+   "v": 0,
    "t": 16
   },
   "style|grasslandNames|space-opera|shapes": {
-   "v": 4,
+   "v": 0,
    "t": 4
   },
   "tone|grasslandNames|grand": {
@@ -10212,19 +10740,51 @@
    "t": 4
   },
   "style|lands|contemporary-fantasy|words": {
-   "v": 123,
+   "v": 27,
    "t": 16
   },
   "style|lands|contemporary-fantasy|shapes": {
-   "v": 6,
+   "v": 0,
+   "t": 4
+  },
+  "style|lands|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|lands|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|lands|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|lands|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|lands|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|lands|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|lands|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|lands|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|lands|space-opera|words": {
-   "v": 123,
+   "v": 0,
    "t": 16
   },
   "style|lands|space-opera|shapes": {
-   "v": 6,
+   "v": 0,
    "t": 4
   },
   "tone|lands|grand": {
@@ -10825,19 +11385,51 @@
    "t": 4
   },
   "style|riversInland|contemporary-fantasy|words": {
-   "v": 123,
+   "v": 9,
    "t": 16
   },
   "style|riversInland|contemporary-fantasy|shapes": {
-   "v": 5,
+   "v": 0,
+   "t": 4
+  },
+  "style|riversInland|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|riversInland|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|riversInland|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|riversInland|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|riversInland|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|riversInland|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|riversInland|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|riversInland|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|riversInland|space-opera|words": {
-   "v": 123,
+   "v": 0,
    "t": 16
   },
   "style|riversInland|space-opera|shapes": {
-   "v": 5,
+   "v": 0,
    "t": 4
   },
   "tone|riversInland|grand": {
@@ -11445,19 +12037,51 @@
    "t": 4
   },
   "style|hillsValleys|contemporary-fantasy|words": {
-   "v": 123,
+   "v": 2,
    "t": 16
   },
   "style|hillsValleys|contemporary-fantasy|shapes": {
-   "v": 6,
+   "v": 0,
+   "t": 4
+  },
+  "style|hillsValleys|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|hillsValleys|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|hillsValleys|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|hillsValleys|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|hillsValleys|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|hillsValleys|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|hillsValleys|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|hillsValleys|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|hillsValleys|space-opera|words": {
-   "v": 123,
+   "v": 0,
    "t": 16
   },
   "style|hillsValleys|space-opera|shapes": {
-   "v": 6,
+   "v": 0,
    "t": 4
   },
   "tone|hillsValleys|grand": {
@@ -12061,19 +12685,51 @@
    "t": 4
   },
   "style|farmland|contemporary-fantasy|words": {
-   "v": 123,
+   "v": 4,
    "t": 16
   },
   "style|farmland|contemporary-fantasy|shapes": {
-   "v": 6,
+   "v": 0,
+   "t": 4
+  },
+  "style|farmland|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|farmland|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|farmland|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|farmland|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|farmland|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|farmland|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|farmland|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|farmland|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|farmland|space-opera|words": {
-   "v": 123,
+   "v": 0,
    "t": 16
   },
   "style|farmland|space-opera|shapes": {
-   "v": 6,
+   "v": 0,
    "t": 4
   },
   "tone|farmland|grand": {
@@ -12649,19 +13305,51 @@
    "t": 16
   },
   "style|starsSpace|high-fantasy|shapes": {
-   "v": 5,
+   "v": 0,
    "t": 4
   },
   "style|starsSpace|contemporary-fantasy|words": {
-   "v": 9,
+   "v": 0,
    "t": 16
   },
   "style|starsSpace|contemporary-fantasy|shapes": {
-   "v": 5,
+   "v": 0,
+   "t": 4
+  },
+  "style|starsSpace|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|starsSpace|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|starsSpace|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|starsSpace|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|starsSpace|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|starsSpace|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|starsSpace|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|starsSpace|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|starsSpace|space-opera|words": {
-   "v": 9,
+   "v": 0,
    "t": 16
   },
   "style|starsSpace|space-opera|shapes": {
@@ -13185,19 +13873,51 @@
    "t": 4
   },
   "style|seasLakes|contemporary-fantasy|words": {
-   "v": 114,
+   "v": 14,
    "t": 16
   },
   "style|seasLakes|contemporary-fantasy|shapes": {
-   "v": 2,
+   "v": 0,
+   "t": 4
+  },
+  "style|seasLakes|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|seasLakes|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|seasLakes|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|seasLakes|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|seasLakes|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|seasLakes|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|seasLakes|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|seasLakes|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|seasLakes|space-opera|words": {
-   "v": 114,
+   "v": 0,
    "t": 16
   },
   "style|seasLakes|space-opera|shapes": {
-   "v": 2,
+   "v": 0,
    "t": 4
   },
   "tone|seasLakes|grand": {
@@ -13798,19 +14518,51 @@
    "t": 4
   },
   "style|coastsIslands|contemporary-fantasy|words": {
-   "v": 114,
+   "v": 12,
    "t": 16
   },
   "style|coastsIslands|contemporary-fantasy|shapes": {
-   "v": 1,
+   "v": 0,
+   "t": 4
+  },
+  "style|coastsIslands|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|coastsIslands|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|coastsIslands|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|coastsIslands|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|coastsIslands|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|coastsIslands|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|coastsIslands|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|coastsIslands|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|coastsIslands|space-opera|words": {
-   "v": 114,
+   "v": 0,
    "t": 16
   },
   "style|coastsIslands|space-opera|shapes": {
-   "v": 1,
+   "v": 0,
    "t": 4
   },
   "tone|coastsIslands|grand": {
@@ -14411,19 +15163,51 @@
    "t": 4
   },
   "style|seaCharts|contemporary-fantasy|words": {
-   "v": 114,
+   "v": 15,
    "t": 16
   },
   "style|seaCharts|contemporary-fantasy|shapes": {
-   "v": 2,
+   "v": 0,
+   "t": 4
+  },
+  "style|seaCharts|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|seaCharts|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|seaCharts|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|seaCharts|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|seaCharts|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|seaCharts|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|seaCharts|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|seaCharts|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|seaCharts|space-opera|words": {
-   "v": 114,
+   "v": 0,
    "t": 16
   },
   "style|seaCharts|space-opera|shapes": {
-   "v": 2,
+   "v": 0,
    "t": 4
   },
   "tone|seaCharts|grand": {
@@ -15010,6 +15794,62 @@
    "v": 155,
    "t": 12
   },
+  "style|hyperspaceCharts|high-fantasy|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|hyperspaceCharts|high-fantasy|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|hyperspaceCharts|contemporary-fantasy|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|hyperspaceCharts|contemporary-fantasy|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|hyperspaceCharts|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|hyperspaceCharts|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|hyperspaceCharts|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|hyperspaceCharts|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|hyperspaceCharts|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|hyperspaceCharts|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|hyperspaceCharts|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|hyperspaceCharts|post-apocalyptic|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|hyperspaceCharts|space-opera|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|hyperspaceCharts|space-opera|shapes": {
+   "v": 0,
+   "t": 4
+  },
   "tone|hyperspaceCharts|grand": {
    "v": 2,
    "t": 8
@@ -15551,19 +16391,51 @@
    "t": 4
   },
   "style|epithets|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|epithets|contemporary-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
+   "t": 4
+  },
+  "style|epithets|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|epithets|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|epithets|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|epithets|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|epithets|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|epithets|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|epithets|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|epithets|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|epithets|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|epithets|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|epithets|grand": {
@@ -16107,19 +16979,51 @@
    "t": 4
   },
   "style|titles|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|titles|contemporary-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
+   "t": 4
+  },
+  "style|titles|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|titles|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|titles|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|titles|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|titles|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|titles|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|titles|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|titles|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|titles|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|titles|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|titles|grand": {
@@ -16637,19 +17541,51 @@
    "t": 4
   },
   "style|familyNames|contemporary-fantasy|words": {
-   "v": 108,
+   "v": 0,
    "t": 16
   },
   "style|familyNames|contemporary-fantasy|shapes": {
-   "v": 62,
+   "v": 0,
+   "t": 4
+  },
+  "style|familyNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|familyNames|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|familyNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|familyNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|familyNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|familyNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|familyNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|familyNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|familyNames|space-opera|words": {
-   "v": 108,
+   "v": 0,
    "t": 16
   },
   "style|familyNames|space-opera|shapes": {
-   "v": 62,
+   "v": 0,
    "t": 4
   },
   "tone|familyNames|grand": {
@@ -17177,23 +18113,55 @@
    "t": 16
   },
   "style|armsNames|high-fantasy|shapes": {
-   "v": 70,
+   "v": 86,
    "t": 4
   },
   "style|armsNames|contemporary-fantasy|words": {
-   "v": 126,
+   "v": 1,
    "t": 16
   },
   "style|armsNames|contemporary-fantasy|shapes": {
-   "v": 70,
+   "v": 10,
+   "t": 4
+  },
+  "style|armsNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|armsNames|steampunk|shapes": {
+   "v": 3,
+   "t": 4
+  },
+  "style|armsNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|armsNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|armsNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|armsNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|armsNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|armsNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|armsNames|space-opera|words": {
-   "v": 126,
+   "v": 0,
    "t": 16
   },
   "style|armsNames|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|armsNames|grand": {
@@ -17733,27 +18701,59 @@
    "t": 12
   },
   "style|treasureNames|high-fantasy|words": {
-   "v": 120,
+   "v": 121,
    "t": 16
   },
   "style|treasureNames|high-fantasy|shapes": {
-   "v": 70,
+   "v": 83,
    "t": 4
   },
   "style|treasureNames|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|treasureNames|contemporary-fantasy|shapes": {
-   "v": 70,
+   "v": 11,
+   "t": 4
+  },
+  "style|treasureNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|treasureNames|steampunk|shapes": {
+   "v": 4,
+   "t": 4
+  },
+  "style|treasureNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|treasureNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|treasureNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|treasureNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|treasureNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|treasureNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|treasureNames|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|treasureNames|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|treasureNames|grand": {
@@ -18301,27 +19301,59 @@
    "t": 12
   },
   "style|bookNames|high-fantasy|words": {
-   "v": 120,
+   "v": 121,
    "t": 16
   },
   "style|bookNames|high-fantasy|shapes": {
-   "v": 70,
+   "v": 76,
    "t": 4
   },
   "style|bookNames|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|bookNames|contemporary-fantasy|shapes": {
-   "v": 70,
+   "v": 6,
+   "t": 4
+  },
+  "style|bookNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|bookNames|steampunk|shapes": {
+   "v": 2,
+   "t": 4
+  },
+  "style|bookNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|bookNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|bookNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|bookNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|bookNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|bookNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|bookNames|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|bookNames|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|bookNames|grand": {
@@ -18861,19 +19893,51 @@
    "t": 4
   },
   "style|realms|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|realms|contemporary-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
+   "t": 4
+  },
+  "style|realms|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|realms|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|realms|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|realms|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|realms|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|realms|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|realms|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|realms|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|realms|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|realms|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|realms|grand": {
@@ -19413,19 +20477,51 @@
    "t": 4
   },
   "style|peoplesTongues|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|peoplesTongues|contemporary-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
+   "t": 4
+  },
+  "style|peoplesTongues|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|peoplesTongues|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|peoplesTongues|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|peoplesTongues|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|peoplesTongues|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|peoplesTongues|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|peoplesTongues|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|peoplesTongues|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|peoplesTongues|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|peoplesTongues|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|peoplesTongues|grand": {
@@ -19920,14 +21016,6 @@
    "v": 14,
    "t": 12
   },
-  "style|deityNames|steampunk|words": {
-   "v": 0,
-   "t": 16
-  },
-  "style|deityNames|steampunk|shapes": {
-   "v": 3,
-   "t": 4
-  },
   "style|deityNames|high-fantasy|words": {
    "v": 124,
    "t": 16
@@ -19937,19 +21025,51 @@
    "t": 4
   },
   "style|deityNames|contemporary-fantasy|words": {
-   "v": 124,
+   "v": 0,
    "t": 16
   },
   "style|deityNames|contemporary-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
+   "t": 4
+  },
+  "style|deityNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|deityNames|steampunk|shapes": {
+   "v": 3,
+   "t": 4
+  },
+  "style|deityNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|deityNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|deityNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|deityNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|deityNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|deityNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|deityNames|space-opera|words": {
-   "v": 124,
+   "v": 0,
    "t": 16
   },
   "style|deityNames|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|deityNames|grand": {
@@ -20441,14 +21561,6 @@
    "v": 9,
    "t": 12
   },
-  "style|sacredPlaces|steampunk|words": {
-   "v": 0,
-   "t": 16
-  },
-  "style|sacredPlaces|steampunk|shapes": {
-   "v": 2,
-   "t": 4
-  },
   "style|sacredPlaces|high-fantasy|words": {
    "v": 118,
    "t": 16
@@ -20458,15 +21570,47 @@
    "t": 4
   },
   "style|sacredPlaces|contemporary-fantasy|words": {
-   "v": 118,
+   "v": 4,
    "t": 16
   },
   "style|sacredPlaces|contemporary-fantasy|shapes": {
    "v": 0,
    "t": 4
   },
+  "style|sacredPlaces|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|sacredPlaces|steampunk|shapes": {
+   "v": 2,
+   "t": 4
+  },
+  "style|sacredPlaces|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|sacredPlaces|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|sacredPlaces|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|sacredPlaces|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|sacredPlaces|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|sacredPlaces|post-apocalyptic|shapes": {
+   "v": 0,
+   "t": 4
+  },
   "style|sacredPlaces|space-opera|words": {
-   "v": 118,
+   "v": 0,
    "t": 16
   },
   "style|sacredPlaces|space-opera|shapes": {
@@ -21016,19 +22160,51 @@
    "t": 4
   },
   "style|tribalNames|contemporary-fantasy|words": {
-   "v": 117,
+   "v": 16,
    "t": 16
   },
   "style|tribalNames|contemporary-fantasy|shapes": {
-   "v": 70,
+   "v": 0,
+   "t": 4
+  },
+  "style|tribalNames|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|tribalNames|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|tribalNames|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|tribalNames|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|tribalNames|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|tribalNames|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|tribalNames|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|tribalNames|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|tribalNames|space-opera|words": {
-   "v": 117,
+   "v": 0,
    "t": 16
   },
   "style|tribalNames|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|tribalNames|grand": {
@@ -21614,27 +22790,51 @@
    "t": 4
   },
   "style|mysticOrders|contemporary-fantasy|words": {
-   "v": 121,
+   "v": 24,
    "t": 16
   },
   "style|mysticOrders|contemporary-fantasy|shapes": {
-   "v": 107,
+   "v": 37,
    "t": 4
   },
-  "style|mysticOrders|low-fantasy|words": {
+  "style|mysticOrders|steampunk|words": {
    "v": 0,
    "t": 16
   },
-  "style|mysticOrders|low-fantasy|shapes": {
-   "v": 14,
+  "style|mysticOrders|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|mysticOrders|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|mysticOrders|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|mysticOrders|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|mysticOrders|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|mysticOrders|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|mysticOrders|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|mysticOrders|space-opera|words": {
-   "v": 121,
+   "v": 0,
    "t": 16
   },
   "style|mysticOrders|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|mysticOrders|grand": {
@@ -22191,14 +23391,6 @@
    "v": 12,
    "t": 12
   },
-  "style|martialOrders|low-fantasy|words": {
-   "v": 0,
-   "t": 16
-  },
-  "style|martialOrders|low-fantasy|shapes": {
-   "v": 12,
-   "t": 4
-  },
   "style|martialOrders|high-fantasy|words": {
    "v": 120,
    "t": 16
@@ -22208,19 +23400,51 @@
    "t": 4
   },
   "style|martialOrders|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|martialOrders|contemporary-fantasy|shapes": {
-   "v": 82,
+   "v": 12,
+   "t": 4
+  },
+  "style|martialOrders|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|martialOrders|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|martialOrders|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|martialOrders|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|martialOrders|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|martialOrders|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|martialOrders|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|martialOrders|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|martialOrders|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|martialOrders|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|martialOrders|grand": {
@@ -22781,14 +24005,6 @@
    "v": 22,
    "t": 12
   },
-  "style|underworldGroups|low-fantasy|words": {
-   "v": 0,
-   "t": 16
-  },
-  "style|underworldGroups|low-fantasy|shapes": {
-   "v": 25,
-   "t": 4
-  },
   "style|underworldGroups|high-fantasy|words": {
    "v": 120,
    "t": 16
@@ -22798,19 +24014,51 @@
    "t": 4
   },
   "style|underworldGroups|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|underworldGroups|contemporary-fantasy|shapes": {
-   "v": 106,
+   "v": 36,
+   "t": 4
+  },
+  "style|underworldGroups|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|underworldGroups|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|underworldGroups|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|underworldGroups|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|underworldGroups|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|underworldGroups|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|underworldGroups|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|underworldGroups|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|underworldGroups|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|underworldGroups|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|underworldGroups|grand": {
@@ -23367,14 +24615,6 @@
    "v": 15,
    "t": 12
   },
-  "style|tradeGuilds|contemporary-fantasy|words": {
-   "v": 120,
-   "t": 16
-  },
-  "style|tradeGuilds|contemporary-fantasy|shapes": {
-   "v": 85,
-   "t": 4
-  },
   "style|tradeGuilds|high-fantasy|words": {
    "v": 120,
    "t": 16
@@ -23383,12 +24623,52 @@
    "v": 70,
    "t": 4
   },
+  "style|tradeGuilds|contemporary-fantasy|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|tradeGuilds|contemporary-fantasy|shapes": {
+   "v": 15,
+   "t": 4
+  },
+  "style|tradeGuilds|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|tradeGuilds|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|tradeGuilds|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|tradeGuilds|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|tradeGuilds|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|tradeGuilds|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|tradeGuilds|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|tradeGuilds|post-apocalyptic|shapes": {
+   "v": 0,
+   "t": 4
+  },
   "style|tradeGuilds|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|tradeGuilds|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|tradeGuilds|grand": {
@@ -23965,14 +25245,6 @@
    "v": 19,
    "t": 12
   },
-  "style|adventureCompanies|low-fantasy|words": {
-   "v": 0,
-   "t": 16
-  },
-  "style|adventureCompanies|low-fantasy|shapes": {
-   "v": 19,
-   "t": 4
-  },
   "style|adventureCompanies|high-fantasy|words": {
    "v": 120,
    "t": 16
@@ -23982,19 +25254,51 @@
    "t": 4
   },
   "style|adventureCompanies|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|adventureCompanies|contemporary-fantasy|shapes": {
-   "v": 89,
+   "v": 19,
+   "t": 4
+  },
+  "style|adventureCompanies|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|adventureCompanies|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|adventureCompanies|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|adventureCompanies|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|adventureCompanies|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|adventureCompanies|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|adventureCompanies|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|adventureCompanies|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|adventureCompanies|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|adventureCompanies|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|adventureCompanies|grand": {
@@ -24539,14 +25843,6 @@
    "v": 7,
    "t": 12
   },
-  "style|powerFactions|low-fantasy|words": {
-   "v": 0,
-   "t": 16
-  },
-  "style|powerFactions|low-fantasy|shapes": {
-   "v": 7,
-   "t": 4
-  },
   "style|powerFactions|high-fantasy|words": {
    "v": 120,
    "t": 16
@@ -24556,19 +25852,51 @@
    "t": 4
   },
   "style|powerFactions|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|powerFactions|contemporary-fantasy|shapes": {
-   "v": 77,
+   "v": 7,
+   "t": 4
+  },
+  "style|powerFactions|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|powerFactions|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|powerFactions|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|powerFactions|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|powerFactions|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|powerFactions|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|powerFactions|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|powerFactions|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|powerFactions|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|powerFactions|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|powerFactions|grand": {
@@ -25129,14 +26457,6 @@
    "v": 0,
    "t": 12
   },
-  "style|supernaturalCourts|low-fantasy|words": {
-   "v": 0,
-   "t": 16
-  },
-  "style|supernaturalCourts|low-fantasy|shapes": {
-   "v": 63,
-   "t": 4
-  },
   "style|supernaturalCourts|high-fantasy|words": {
    "v": 259,
    "t": 16
@@ -25146,19 +26466,51 @@
    "t": 4
   },
   "style|supernaturalCourts|contemporary-fantasy|words": {
-   "v": 259,
+   "v": 26,
    "t": 16
   },
   "style|supernaturalCourts|contemporary-fantasy|shapes": {
-   "v": 146,
+   "v": 76,
+   "t": 4
+  },
+  "style|supernaturalCourts|steampunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|supernaturalCourts|steampunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|supernaturalCourts|dieselpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|supernaturalCourts|dieselpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|supernaturalCourts|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|supernaturalCourts|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
+  "style|supernaturalCourts|post-apocalyptic|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|supernaturalCourts|post-apocalyptic|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|supernaturalCourts|space-opera|words": {
-   "v": 259,
+   "v": 0,
    "t": 16
   },
   "style|supernaturalCourts|space-opera|shapes": {
-   "v": 70,
+   "v": 0,
    "t": 4
   },
   "tone|supernaturalCourts|grand": {
@@ -25775,11 +27127,11 @@
    "t": 4
   },
   "style|ships|contemporary-fantasy|words": {
-   "v": 141,
+   "v": 53,
    "t": 16
   },
   "style|ships|contemporary-fantasy|shapes": {
-   "v": 73,
+   "v": 38,
    "t": 4
   },
   "style|ships|steampunk|words": {
@@ -25798,6 +27150,14 @@
    "v": 3,
    "t": 4
   },
+  "style|ships|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|ships|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
   "style|ships|post-apocalyptic|words": {
    "v": 35,
    "t": 16
@@ -25807,11 +27167,11 @@
    "t": 4
   },
   "style|ships|space-opera|words": {
-   "v": 209,
+   "v": 89,
    "t": 16
   },
   "style|ships|space-opera|shapes": {
-   "v": 88,
+   "v": 18,
    "t": 4
   },
   "tone|ships|grand": {
@@ -26440,6 +27800,14 @@
   },
   "style|spacecraft|dieselpunk|shapes": {
    "v": 3,
+   "t": 4
+  },
+  "style|spacecraft|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|spacecraft|cyberpunk|shapes": {
+   "v": 0,
    "t": 4
   },
   "style|spacecraft|post-apocalyptic|words": {
@@ -27076,7 +28444,7 @@
    "t": 12
   },
   "style|aircraft|high-fantasy|words": {
-   "v": 249,
+   "v": 230,
    "t": 16
   },
   "style|aircraft|high-fantasy|shapes": {
@@ -27084,15 +28452,15 @@
    "t": 4
   },
   "style|aircraft|contemporary-fantasy|words": {
-   "v": 249,
+   "v": 0,
    "t": 16
   },
   "style|aircraft|contemporary-fantasy|shapes": {
-   "v": 71,
+   "v": 36,
    "t": 4
   },
   "style|aircraft|steampunk|words": {
-   "v": 0,
+   "v": 19,
    "t": 16
   },
   "style|aircraft|steampunk|shapes": {
@@ -27107,6 +28475,14 @@
    "v": 1,
    "t": 4
   },
+  "style|aircraft|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|aircraft|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
   "style|aircraft|post-apocalyptic|words": {
    "v": 0,
    "t": 16
@@ -27116,11 +28492,11 @@
    "t": 4
   },
   "style|aircraft|space-opera|words": {
-   "v": 249,
+   "v": 0,
    "t": 16
   },
   "style|aircraft|space-opera|shapes": {
-   "v": 74,
+   "v": 4,
    "t": 4
   },
   "tone|aircraft|grand": {
@@ -27745,11 +29121,11 @@
    "t": 4
   },
   "style|landVehicles|contemporary-fantasy|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|landVehicles|contemporary-fantasy|shapes": {
-   "v": 71,
+   "v": 36,
    "t": 4
   },
   "style|landVehicles|steampunk|words": {
@@ -27768,6 +29144,14 @@
    "v": 1,
    "t": 4
   },
+  "style|landVehicles|cyberpunk|words": {
+   "v": 0,
+   "t": 16
+  },
+  "style|landVehicles|cyberpunk|shapes": {
+   "v": 0,
+   "t": 4
+  },
   "style|landVehicles|post-apocalyptic|words": {
    "v": 0,
    "t": 16
@@ -27777,11 +29161,11 @@
    "t": 4
   },
   "style|landVehicles|space-opera|words": {
-   "v": 120,
+   "v": 0,
    "t": 16
   },
   "style|landVehicles|space-opera|shapes": {
-   "v": 73,
+   "v": 3,
    "t": 4
   },
   "tone|landVehicles|grand": {
@@ -28117,34 +29501,28 @@
    "v": 1887
   },
   "total|style|high-fantasy|words": {
-   "v": 5454
+   "v": 5437
   },
   "total|style|high-fantasy|shapes": {
-   "v": 1984
+   "v": 2011
   },
   "total|style|contemporary-fantasy|words": {
-   "v": 5370
+   "v": 448
   },
   "total|style|contemporary-fantasy|shapes": {
-   "v": 1982
+   "v": 348
   },
   "total|style|space-opera|words": {
-   "v": 5506
+   "v": 178
   },
   "total|style|space-opera|shapes": {
-   "v": 1815
+   "v": 51
   },
   "total|style|steampunk|words": {
-   "v": 84
+   "v": 103
   },
   "total|style|steampunk|shapes": {
-   "v": 57
-  },
-  "total|style|low-fantasy|words": {
-   "v": 0
-  },
-  "total|style|low-fantasy|shapes": {
-   "v": 140
+   "v": 66
   },
   "total|style|dieselpunk|words": {
    "v": 34

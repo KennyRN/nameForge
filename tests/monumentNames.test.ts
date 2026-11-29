@@ -201,7 +201,7 @@ test("§7.4: steampunk statues only in the steam age with fantastic on; fantasti
   const has = (n: MonumentName) => n.words.some((w) => sp.has(w.word));
   assert.ok(many({ culture: "norman-british", era: "ST", fantastic: true, kind: "statue", people: "invented" }, 400).some(has));
   assert.ok(!many({ culture: "norman-british", era: "ST", kind: "statue", people: "invented" }, 400).some(has));
-  const fantasticShapes = new Set(MONUMENT_DATA.eraShapes.filter((s) => s.h).map((s) => s.p));
+  const fantasticShapes = new Set(MONUMENT_DATA.eraShapes.filter((s) => s.sty).map((s) => s.p));
   for (const n of many({ culture: "norman-british", era: "MD", people: "invented" }, 400)) assert.ok(!fantasticShapes.has(n.shape), n.text);
   assert.ok(many({ culture: "norman-british", era: "MD", fantastic: true, kind: "statue", people: "invented" }, 600).some((n) => fantasticShapes.has(n.shape)));
 });

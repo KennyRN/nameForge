@@ -139,12 +139,12 @@
     {"p": "{dynasty} Peace", "w": 20, "kind": "era", "c": ["indian"]}
   ],
   "steampunk": [
-    {"p": "Aether Crash", "w": 10, "kind": "disaster", "e": ["ST"], "h": true},
-    {"p": "Engine Riots", "w": 10, "kind": "rebellion", "e": ["ST"], "h": true},
-    {"p": "{place} Exhibition of {year}", "w": 10, "kind": "era", "e": ["ST"], "h": true},
-    {"p": "{goods} Panic of {year}", "w": 10, "kind": "crisis", "e": ["ST"], "h": true},
-    {"p": "Smog Years", "w": 10, "kind": "era", "t": ["grim"], "e": ["ST"], "h": true},
-    {"p": "Brass Revolution", "w": 10, "kind": "rebellion", "e": ["ST"], "h": true}
+    {"p": "Aether Crash", "w": 10, "kind": "disaster", "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Engine Riots", "w": 10, "kind": "rebellion", "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "{place} Exhibition of {year}", "w": 10, "kind": "era", "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "{goods} Panic of {year}", "w": 10, "kind": "crisis", "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Smog Years", "w": 10, "kind": "era", "t": ["grim"], "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Brass Revolution", "w": 10, "kind": "rebellion", "e": ["ST"], "sty": ["steampunk"]}
   ],
   "lists": {
     "crisisFeeling": ["Doubt", "Silence", "Hunger", "Waiting"],

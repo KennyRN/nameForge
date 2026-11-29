@@ -42,7 +42,8 @@ test("§15.1: every entry has w; tones, eras, cultures and region tags are valid
     if (e.rt) assert.ok(VOCAB_REGION_TAGS.includes(e.rt), `${pool} ${e.w}: route region ${e.rt}`);
     for (const r of [...(e.r ?? []), ...Object.keys(e.rx ?? {})]) assert.ok(VOCAB_REGIONS.includes(r), `${pool} ${e.w}: region ${r}`);
     if (e.x !== undefined) assert.ok(e.x > 0, `${pool} ${e.w}: weight`);
-    if (e.h !== undefined) assert.equal(typeof e.h, "boolean");
+    if (e.h !== undefined) assert.equal(e.h, false);
+    if (e.sty !== undefined) assert.ok(Array.isArray(e.sty) && e.sty.length > 0);
     for (const th of e.th ?? []) assert.ok(VOCAB_THEMES.includes(th), `${pool} ${e.w}: theme ${th}`);
   };
   for (const [name, pool] of Object.entries(SETTLEMENT_VOCAB.pools)) {

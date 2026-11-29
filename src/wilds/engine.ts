@@ -5,6 +5,7 @@
 // tone factor, and the river engine. The helpers are mirrored from the waters engine so that its
 // fixtures can't move. No Obsidian imports.
 
+import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -75,6 +76,7 @@ export interface WildsShape {
   bt?: string;
   t?: GroupTone[];
   /** true: fantastic only; false: realistic only. */
+  sty?: string[];
   h?: boolean;
   cx?: Record<string, number>;
   /** §3.2: a multiplier in new country. */
@@ -432,6 +434,8 @@ export interface WildsBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Style tables brief §2: the route this name takes. */
+  route?: StyleRoute;
   rng: () => number;
   module: WildsLikeModule;
   culture: RouteCulture;
@@ -520,7 +524,7 @@ function vocabPool(ctx: Ctx, pool: string): [VocabEntry, number][] {
 }
 
 function vocabPoolAll(ctx: Ctx, pool: string): [VocabEntry, number][] {
-  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, biome: MODULE_BIOME[ctx.module] })
+  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, biome: MODULE_BIOME[ctx.module] })
     .filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t)))
     .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone) * regionMult(ctx, e.rt) * biomeMult(ctx, e.bt)])
     .filter(([, n]) => n > 0);
@@ -793,8 +797,8 @@ function shapeWeight(ctx: Ctx, s: WildsShape, hardOnly = false): number {
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
-  if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
-  if (c.sensitive && (s.h || LIGHT_OR_GRIM(s.t))) return 0;
+  if (!styleAllows(s, ctx)) return 0;
+  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
   if (!tokensLive(ctx, s.p)) return 0;
   if (hardOnly) return s.w;
   const D = wildsDataOf(ctx.module);
@@ -1040,7 +1044,9 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
       const ctx = newCtx();
       ctx.anchor = anchor;
       ctx.forceAnchor = parent;
-      const plan = pickWeighted(list, rng);
+      const routed = routePlans(list, (p) => p.shape, { era, fantastic, culture: culture.key }, rng);
+      ctx.route = routed.route;
+      const plan = pickWeighted(routed.list, rng);
       if (!plan) break;
       ctx.shape = plan.shape;
       const raw = renderPattern(ctx, plan.shape.p);

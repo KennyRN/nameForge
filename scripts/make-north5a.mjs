@@ -232,4 +232,6 @@ writeFileSync(new URL("../docs/northern-europe-5a.md", import.meta.url), `${md.j
 }
 writeFileSync(new URL("../src/data/north5a.json", import.meta.url), `${JSON.stringify(closeSensitive(out))}\n`);
 await import("./north5a/patchPools.mjs");
+// Style tables brief, batch 7a-1: the fantastic entries name their styles.
+await import("./style7a/apply-tags.mjs");
 console.log("wrote src/data/north5a.json", { pools: Object.keys(out.vocab.pools).length, wilds: out.wilds.cultureShapes.length, waters: out.waters.cultureShapes.length, routes: out.routes.cultureShapes.length });

@@ -144,7 +144,7 @@ test("§15.5: steam-age clubs use the era shapes; interstellar houses are mostly
 });
 
 test("§15.5: sensitive cultures draw no light, grim or fantastic entries", () => {
-  const fantasticShapes = new Set([...INN_DATA.fantastic, ...INN_DATA.eraShapes.filter((s) => s.h)].map((s) => s.p));
+  const fantasticShapes = new Set([...INN_DATA.fantastic, ...INN_DATA.eraShapes.filter((s) => s.sty)].map((s) => s.p));
   for (const culture of ["polynesian", "andean"]) {
     for (const era of ["MD", "ST", "MO"] as RouteEra[]) {
       for (const n of many({ culture, era, fantastic: true, people: "invented" }, 500)) {

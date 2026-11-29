@@ -4,6 +4,7 @@
 // and reuses its places, peoples, kingdoms and capitals, the group engine's weighted draws and tone
 // factor, the river and vessel engines, the star draw and the space safeguards. No Obsidian imports.
 
+import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -71,6 +72,7 @@ export interface WatersShape {
   bt?: string;
   t?: GroupTone[];
   /** true: fantastic only; false: realistic only. */
+  sty?: string[];
   h?: boolean;
   /** Culture multipliers on the shape ("‹norse› ×5"). */
   cx?: Record<string, number>;
@@ -92,6 +94,8 @@ export interface WatersKind {
 }
 
 export interface HyperShape {
+  sty?: string[];
+  h?: boolean;
   p: string;
   w: number;
   /** Register: s spacers' words, c chart words, v survey words. */
@@ -251,6 +255,8 @@ export interface WatersBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Style tables brief §2: the route this name takes. */
+  route?: StyleRoute;
   rng: () => number;
   module: WatersModule;
   hyper: boolean;
@@ -324,7 +330,7 @@ function vocabPool(ctx: Ctx, pool: string): [VocabEntry, number][] {
 }
 
 function vocabPoolAll(ctx: Ctx, pool: string): [VocabEntry, number][] {
-  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, biome: MODULE_BIOME[ctx.module] })
+  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, biome: MODULE_BIOME[ctx.module] })
     .filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t)))
     .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone) * regionMult(ctx, e.rt) * biomeMult(ctx, e.bt)])
     .filter(([, n]) => n > 0);
@@ -587,12 +593,12 @@ function earthlyWeight(ctx: Ctx, s: WatersShape, hardOnly = false): number {
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
-  if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
+  if (!styleAllows(s, ctx)) return 0;
   const british = isBritishCulture(c.key);
   // §3.3: home-British shapes are live for the British cultures on home shores only.
   if (s.c?.includes("british") && s.rt && british && ctx.where !== "home") return 0;
   if (s.nb && ctx.homeBritish) return 0;
-  if (c.sensitive && (s.h || LIGHT_OR_GRIM(s.t))) return 0;
+  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
   if (!tokensLive(ctx, s.p)) return 0;
   if (hardOnly) return s.w;
   const cm = WATERS_DATA.cultureMult[c.key] ?? {};
@@ -800,7 +806,9 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
       ctx.drawn = new Set();
       ctx.words = [];
       ctx.stars = [];
-      const plan = pickWeighted(list, rng);
+      const routed = routePlans(list, (p) => p.shape, { era, fantastic, culture: culture.key }, rng);
+      ctx.route = routed.route;
+      const plan = pickWeighted(routed.list, rng);
       if (!plan) break;
       ctx.shape = plan.shape;
       const raw = renderPattern(ctx, plan.shape.p);
@@ -871,7 +879,9 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
           raw = e?.w;
           plan = { kind: "fixed", shape: { p: "fixed", w: 0, f: "fixed" }, fixed: true };
         } else {
-          plan = pickWeighted(list!, rng);
+          const routed = routePlans(list!, (p) => p.shape, { era, fantastic, culture: culture.key }, rng);
+          ctx.route = routed.route;
+          plan = pickWeighted(routed.list, rng);
           if (!plan) break;
           ctx.shape = plan.shape;
           raw = renderPattern(ctx, plan.shape.p);

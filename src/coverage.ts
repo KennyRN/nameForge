@@ -15,7 +15,7 @@ import { vesselCoverage } from "./vessels/coverage";
 import { type CoverageAdapter, type CoverageRow, cultureReading, poolEntryCount, VOCAB_POOL_NAMES } from "./coverageRows";
 import { eventCoverage } from "./events/coverage";
 import { innCoverage } from "./inns/coverage";
-import {
+import { LENS_STYLES,
   LENS_CULTURES,
   LENS_ERAS,
   COVERAGE_MODULES,
@@ -96,6 +96,11 @@ export interface CultureCell extends WordShape {
   below: boolean;
 }
 
+export interface StyleCell extends WordShape {
+  /** Below target, and the batch that writes the style's content. */
+  deferred?: string;
+}
+
 export interface ModuleCoverage {
   module: string;
   land: boolean;
@@ -107,8 +112,8 @@ export interface ModuleCoverage {
   cultures: Record<string, CultureCell>;
   /** Restricted entries per lens era. */
   eras: Record<string, number>;
-  /** Words and shapes per lens style, `realistic` excepted (it is the default). */
-  styles: Record<string, WordShape>;
+  /** Words and shapes per lens style that has a target (`realistic` and low fantasy have none). A style counts only the entries tagged for it. */
+  styles: Record<string, StyleCell>;
   /** Tagged entries per tone. */
   tones: Record<string, number>;
   /** Entries restricted to or multiplied for each region; present only for modules that read regions. */
@@ -160,7 +165,7 @@ export function moduleCoverage(adapter: CoverageAdapter, rows: readonly Coverage
   const module = adapter.module;
   const cultures: Record<string, CultureCell> = {};
   const eras: Record<string, number> = Object.fromEntries(LENS_ERAS.map((e) => [e.code, 0]));
-  const styles: Record<string, WordShape> = {};
+  const styles: Record<string, StyleCell> = Object.fromEntries(TARGET_STYLES.map((s) => [s, { words: 0, shapes: 0 }]));
   const tones: Record<string, number> = Object.fromEntries(LENS_TONES.map((t) => [t, 0]));
   const regions: Record<string, number> | undefined = adapter.regions ? Object.fromEntries(LENS_REGIONS.map((r) => [r.code, 0])) : undefined;
   const kinds: Record<string, number> = Object.fromEntries((adapter.kinds ?? []).map((k) => [k, 0]));
@@ -172,17 +177,18 @@ export function moduleCoverage(adapter: CoverageAdapter, rows: readonly Coverage
       add(tally.get(culture)!, row);
     }
     for (const era of row.eras ?? []) eras[era] = (eras[era] ?? 0) + row.n;
-    for (const style of row.styles ?? []) {
-      if (style === "realistic") continue;
-      if (!styles[style]) styles[style] = { words: 0, shapes: 0 };
-      add(styles[style], row);
-    }
+    for (const style of row.styles ?? []) if (styles[style]) add(styles[style], row);
     for (const tone of row.tones ?? []) tones[tone] = (tones[tone] ?? 0) + row.n;
     for (const region of row.regions ?? []) if (regions) regions[region] = (regions[region] ?? 0) + row.n;
     // A shape open to `general` (no culture) serves its kind, or every kind when it names none.
     if (row.type === "shape" && !row.cultures) {
       for (const kind of row.kind ? [row.kind] : Object.keys(kinds)) if (kind in kinds) kinds[kind] += row.n;
     }
+  }
+
+  for (const [style, cell] of Object.entries(styles)) {
+    const batch = STYLE_DEFERRED[style];
+    if (batch && (cell.words < LENS_TARGETS.style.words || cell.shapes < LENS_TARGETS.style.shapes)) cell.deferred = batch;
   }
 
   const profiled = new Set((adapter.profiles?.() ?? []).flatMap((k) => cultureReading(module, k)));
@@ -271,7 +277,7 @@ export function buildCoverage(adapters: readonly CoverageAdapter[] = COVERAGE_AD
       }
       for (const era of row.eras ?? []) totals.eras[era] = (totals.eras[era] ?? 0) + row.n;
       for (const style of row.styles ?? []) {
-        if (style === "realistic") continue;
+        if (!TARGET_STYLES.includes(style)) continue;
         totals.styles[style] ??= { words: 0, shapes: 0 };
         add(totals.styles[style], row);
       }
@@ -301,6 +307,9 @@ export function buildCoverage(adapters: readonly CoverageAdapter[] = COVERAGE_AD
   return { modules, totals, thinPools, withoutAdapter: COVERAGE_MODULES.filter((m) => !have.has(m)) };
 }
 
+/** The styles with targets (style tables brief §3). */
+export const TARGET_STYLES: readonly string[] = LENS_STYLES.map((s) => s.key).filter((k) => k !== "realistic" && k !== "low-fantasy");
+const STYLE_DEFERRED = (lensDeferred as unknown as { deferred: { styleCells: Record<string, string> } }).deferred.styleCells;
 const DEFERRED = (lensDeferred as unknown as { deferred: { styles: { modules: string[]; cultures: string[] } } }).deferred.styles;
 /** Brief 6c: a module a culture has no content for, because its land has none (`coverageExempt` in lens.json). */
 const COVERAGE_EXEMPT = (lensDeferred as unknown as { coverageExempt: Record<string, { cultures: string[] } | string> }).coverageExempt as Record<string, { cultures: string[] }>;

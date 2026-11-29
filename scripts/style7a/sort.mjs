@@ -1,46 +1,21 @@
-// Style tables brief, batch 7a-1 Part C: sorts every entry tagged `h: true` into the styles of lens.json, by what the entry is. This run writes the table only
-// (scripts/style7a/tags.json and docs/style-7a.md); it changes no data. The tags go into src/data/ with the shared style layer, which is what reads them.
+// Style tables brief, batch 7a-1 Part C: writes the table of every fantastic entry and its style tags (scripts/style7a/tags.json and docs/style-7a.md), and the count of each
+// module's high-fantasy shapes, from the tags in src/data/. apply-tags.mjs puts the tags there, by the rules of rules.mjs.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { animalEras, ANIMALS, ORDINARY, REAL } from "./retag.mjs";
 import { FOLKLORE_5A, FOLKLORE_5B, ORDINARY_ADDED } from "./folklore.mjs";
+import { ERAS, textOf } from "./rules.mjs";
 
 const DATA = new URL("../../src/data/", import.meta.url);
 const STYLES = Object.fromEntries(JSON.parse(readFileSync(new URL("lens.json", DATA), "utf8")).styles.map((s) => [s.key, s.eras]));
-const ERAS = ["AN", "MD", "EM", "ST", "MO", "NF", "IS"];
-
-const word = (w) => new RegExp(`(?<![\\p{L}])(?:${w})`, "iu");
-/** Brass, aether and clockwork. */
-const STEAM = word("aether|brass |clockwork|cog\\b|cog alley|gear|airship|gaslight|gasometer|gasworks|orrery|difference engine|engine |piston|pneumatic|smog|boiler yard|steam|steampunk|exhibition|glass exhibition");
-/** Hauntings, witchcraft and the occult: at home in a modern city as well as in an epic. */
-const URBAN = word("ghost|haunt|phantom|witch|hag\\b|hag's|coven|vampire|werewolf|revenant|wight|curse|crystal ball|pentacle|ley line|black dog|black shuck|banshee|boggart|walking dead|mummy|weeping woman|white lady|hellhound|poltergeist");
-/** Creatures, peoples, places and powers that are plainly epic or mythic. */
-const EPIC = word("dragon|wyrm|wyvern|griffin|phoenix|unicorn|basilisk|sphinx|simurgh|roc\\b|elf|elves|erlking|fairy|fair folk|fey\\b|faun|satyr|centaur|nymph|nixie|nix's|naiad|neraid|siren|triton|mermaid|merrow|selkie|kelpie|kraken|giant|troll|goblin|gnome|dwarf|kobold|knocker|brownie|hob\\b|hob's|hobman|pisky|piskies|pixie|pooka|leprechaun|sidhe|imp\\b|djinn|marid|afrit|ghoul|peri\\b|peri's|demon|rakshasa|yaksha|apsara|naga|oni\\b|oni's|kylin|nine-tailed|fox spirit|immortal|titan|valkyrie|valhalla|fenrir|grendel|lamia|spirit|enchant|drowned|sunken|lost |hidden|vanishing|floating island|under the hill|otherworld|underworld|serpent|monster|water horse|water bull|will-o|wild hunt|green man|old gods|horned god|goddess|god's|maiden|queen|sleeping|wizard|enchantress|druid|rune|spell|wand\\b|moonsilver|elf-|dwarf-|dragon-|star-iron|orichalc|lyonnesse|ys\\b|isle of|land of the|stone guardian|treasure guardian|trickster|warrior|wolf mother|zar\\b|zar's|obsidian|feather|unicorn hair");
 
 const rows = [];
 const walk = (o, file, path) => {
   if (Array.isArray(o)) return o.forEach((v, i) => walk(v, file, [...path, String(i)]));
   if (!o || typeof o !== "object") return;
-  if (o.h === true) rows.push({ file, path, entry: o });
+  if (Array.isArray(o.sty)) rows.push({ file, path, entry: o });
   for (const [k, v] of Object.entries(o)) walk(v, file, [...path, k]);
 };
 for (const f of readdirSync(DATA).filter((f) => f.endsWith(".json")).sort()) walk(JSON.parse(readFileSync(new URL(f, DATA), "utf8")), f, []);
-
-const said = (x) => (typeof x === "string" ? x : x && typeof x === "object" ? [x.w, x.p].find((v) => typeof v === "string") ?? "" : "");
-const textOf = (e) => [e.w, e.p, e.k, e.key].map((x) => (Array.isArray(x) ? x.map(said).filter(Boolean).join(" / ") : x)).find((x) => typeof x === "string" && x !== "") ?? "(unnamed)";
-const erasOf = (e) => (Array.isArray(e.e) ? e.e : typeof e.e === "string" && ERAS.includes(e.e) ? [e.e] : undefined);
-
-function sort(e) {
-  const text = textOf(e);
-  const eras = erasOf(e);
-  const only = (list) => eras && eras.every((x) => list.includes(x));
-  if (only(["ST"]) || STEAM.test(text)) return { tags: ["steampunk"] };
-  if (only(["NF", "IS"])) return { tags: ["space-opera"] };
-  const urban = URBAN.test(text);
-  const tags = urban ? ["high-fantasy", "contemporary-fantasy"] : ["high-fantasy"];
-  // A style whose eras an entry never reaches can't draw it.
-  const fits = tags.filter((s) => !eras || eras.some((x) => STYLES[s].includes(x)));
-  return { tags: fits.length > 0 ? fits : ["high-fantasy"], unsure: !urban && !EPIC.test(text) };
-}
 
 const moduleOf = ({ file, path, entry }) => {
   if (typeof entry.module === "string") return entry.module;
@@ -52,11 +27,11 @@ const moduleOf = ({ file, path, entry }) => {
 const byWord = new Map();
 const counts = new Map();
 for (const r of rows) {
-  const { tags, unsure } = sort(r.entry);
+  const tags = r.entry.sty;
   const module = moduleOf(r);
   for (const t of tags) counts.set(`${module}\t${t}`, (counts.get(`${module}\t${t}`) ?? 0) + 1);
   const key = `${textOf(r.entry)}\t${tags.join(", ")}`;
-  const found = byWord.get(key) ?? { text: textOf(r.entry), tags, unsure: !!unsure, files: new Set(), n: 0 };
+  const found = byWord.get(key) ?? { text: textOf(r.entry), tags, files: new Set(), n: 0 };
   found.files.add(r.file.replace(".json", ""));
   found.n++;
   byWord.set(key, found);
@@ -64,7 +39,34 @@ for (const r of rows) {
 const list = [...byWord.values()].sort((a, b) => a.text.localeCompare(b.text, "en"));
 const styles = Object.keys(STYLES).filter((s) => list.some((w) => w.tags.includes(s)));
 const modules = [...new Set([...counts.keys()].map((k) => k.split("\t")[0]))].sort();
-const total = (s) => rows.filter((r) => sort(r.entry).tags.includes(s)).length;
+const total = (s) => rows.filter((r) => r.entry.sty.includes(s)).length;
+
+// The recount: each module's high-fantasy shapes of the style's own (shared by every culture), and the fantastic shapes a culture has of its own (the 5c frames not counted).
+const read = (f) => JSON.parse(readFileSync(new URL(f, DATA), "utf8"));
+const high = (list) => (list ?? []).filter((s) => s.sty?.includes("high-fantasy"));
+const shapeCounts = new Map();
+const shared = (module, list) => shapeCounts.set(module, { own: (shapeCounts.get(module)?.own ?? 0) + high(list).length });
+for (const f of ["wilds.json", "waters.json", "places.json"]) for (const [module, kinds] of Object.entries(read(f).shapes)) if (Object.values(kinds).every(Array.isArray)) shared(module, Object.values(kinds).flat());
+shared("routeNames", Object.values(read("route-names.json").shapes).flat());
+shared("innNames", [...read("inn-names.json").fantastic, ...read("inn-names.json").eraShapes]);
+shared("monumentNames", read("monument-names.json").eraShapes);
+shared("buildingNames", read("building-names.json").eraShapes);
+shared("moneyNames", read("money-names.json").shapes);
+shared("deityNames", read("deity-names.json").shapes);
+shared("eventNames", read("event-names.json").steampunk);
+shared("streetNames", read("street-names.json").steampunkDistricts);
+shared("arms, treasures and books (together)", read("named-things.json").shapes);
+shared("calendars and sky (together)", read("time-sky.json").shapes);
+const north = read("north5a.json");
+const cultureBased = (module) => {
+  const per = new Map();
+  for (const s of [...north.wilds.cultureShapes, ...north.waters.cultureShapes, ...north.routes.cultureShapes.map((s) => ({ ...s, module: "routeNames" }))]) {
+    if (s.module === module && s.sty?.includes("high-fantasy")) per.set(s.culture, (per.get(s.culture) ?? 0) + 1);
+  }
+  const n = [...per.values()].sort((a, b) => a - b);
+  return n.length === 0 ? "0" : n[0] === n[n.length - 1] ? String(n[0]) : `${n[0]} to ${n[n.length - 1]}`;
+};
+const recount = [...shapeCounts].sort((a, b) => b[1].own - a[1].own || a[0].localeCompare(b[0], "en")).map(([m, c]) => `| ${m} | ${c.own} | ${cultureBased(m)} |`);
 const cell = (t) => t.replace(/\|/g, "/");
 const line = (w) => `| ${cell(w.text)} | ${w.tags.join(", ")} | ${w.n} | ${[...w.files].join(", ")} |`;
 // The owner's decisions: every entry the first sorting was unsure of, in one of three groups.
@@ -80,14 +82,16 @@ writeFileSync(
   [
     "# Style tables, batch 7a-1: sorting the fantastic words",
     "",
-    "Written by `scripts/style7a/sort.mjs`. **The style tags are not in the data yet:** `src/data/` still says `h: true`; they go in with the shared style layer. The retagging below is in the data.",
+    "Written by `scripts/style7a/sort.mjs`. The style tags are in the data: each fantastic entry of `src/data/` names its styles in `sty` (put there by `scripts/style7a/apply-tags.mjs`), and only those styles draw it.",
     "",
-    `${rows.length} entries are tagged \`h: true\` (${list.length} rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:`,
+    `${rows.length} entries carry style tags (${list.length} rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:`,
     "",
     "1. Entries for the steam age only, and brass, aether and clockwork words: steampunk.",
     "2. Entries for the near future and interstellar eras only: space opera.",
     "3. Hauntings, witchcraft and the occult: high fantasy and contemporary fantasy.",
     "4. Everything else: high fantasy.",
+    "",
+    "One exception, the owner's decision: stars and space has only future eras, so its five fantastic shapes are tagged space opera. All five fill from `{mythBeast}`, whose words are high fantasy's, so none can be drawn until space opera has words for them.",
     "",
     "## Counts by style",
     "",
@@ -100,6 +104,14 @@ writeFileSync(
     `| Module or list | ${styles.join(" | ")} |`,
     `|---|${styles.map(() => "---|").join("")}`,
     ...modules.map((m) => `| ${m} | ${styles.map((s) => counts.get(`${m}\t${s}`) ?? 0).join(" | ")} |`),
+    "",
+    "## High fantasy's own shapes, recounted after Part C",
+    "",
+    "Target 4. **Style shapes** are high fantasy's own, shared by every culture: they carry the style route. A kind with fewer than four takes that fraction of the share (`lens.json` → `styleLayer.fullAt`), and the culture's patterns fill the rest. **Culture-based** shapes are a culture's own fantastic patterns, drawn on the culture route (the 5c frames are not counted). Every module not listed (bynames, titles, realms, every group module, every vehicle module) has no shared high-fantasy shape tagged in the data, so the fallback carries high fantasy there until 7a-2.",
+    "",
+    "| Module | Style shapes | Culture-based shapes (a culture) |",
+    "|---|---|---|",
+    ...recount,
     "",
     "## The retagging (the owner's decisions)",
     "",

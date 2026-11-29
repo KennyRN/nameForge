@@ -4,6 +4,7 @@
 // vocabulary packs); places, realms and figures from the route engine, saints and companies from group
 // names, animals from bynames. No Obsidian imports.
 
+import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -71,6 +72,7 @@ export interface MoneyShape {
   e?: RouteEra[];
   c?: string[];
   t?: GroupTone[];
+  sty?: string[];
   h?: boolean;
   /** The fixed row this shape draws (the pool entries with this `fx`); a `{fixed}` shape without it draws the culture's own names. */
   fx?: string;
@@ -312,6 +314,8 @@ export interface MoneyBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Style tables brief §2: the route this name takes. */
+  route?: StyleRoute;
   /** Brief §16: the culture asked for, whose saints and saint wording the names take. */
   saintCulture: string;
   rng: () => number;
@@ -363,9 +367,9 @@ function cachedPool(ctx: Ctx, pool: string): [VocabEntry, number][] {
     cache = new Map();
     POOL_CACHE.set(ctx.vocab, cache);
   }
-  const key = `${pool}|${ctx.culture.key}|${ctx.era}|${ctx.fantastic}`;
+  const key = `${pool}|${ctx.culture.key}|${ctx.era}|${ctx.fantastic}|${ctx.route}`;
   let items = cache.get(key);
-  if (!items) cache.set(key, (items = poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic })));
+  if (!items) cache.set(key, (items = poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route })));
   return items;
 }
 
@@ -729,7 +733,7 @@ function shapeWeight(ctx: Ctx, s: MoneyShape): number {
   if (s.e && !s.e.includes(ctx.era)) return 0;
   const cf = cultureFactor(ctx, s);
   if (cf === 0) return 0;
-  if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
+  if (!styleAllows(s, ctx)) return 0;
   const c = ctx.culture;
   // §3.2: the money-only cultures draw no {realm} or {folk} shapes; the Americans no {figure} shapes.
   if (c.moneyOnly && s.p.includes("{realm")) return 0;
@@ -867,7 +871,9 @@ function generatedStep(S: Session, kind: MoneyKind, tier: ValueTier, lay: Layout
       const w = shapeWeight(ctx, f);
       if (w > 0) shapes.push([f, w]);
     }
-    const s = pickWeighted(shapes, S.rng);
+    const routed = routePlans(shapes, (x) => x, { era: S.era, fantastic: ctx.fantastic, culture: S.culture.key }, S.rng);
+    ctx.route = routed.route;
+    const s = pickWeighted(routed.list, S.rng);
     if (!s) {
       // Nothing in the theme fits this tier: this step goes to the fallback.
       if (!relaxed && kind === "coin" && lay.theme) {
@@ -893,7 +899,8 @@ function generatedStep(S: Session, kind: MoneyKind, tier: ValueTier, lay: Layout
     lay.prev = { coinWord: ctx.log.find((w) => w.pool === "coinWord")?.word, tier };
     for (const e of ctx.emblems) if (kind === "coin" && !S.base.batchEmblems.includes(e)) S.base.batchEmblems.push(e);
     const tones = new Set<GroupTone>([...(s.t ?? []), ...ctx.drawn]);
-    return { text, name: text, kind, shape: s.p, tones: GROUP_TONES.filter((t) => tones.has(t)), words: ctx.log, tier, ...(ctx.loan ? { loan: true } : {}) };
+    const named: MoneyName = { text, name: text, kind, shape: s.p, tones: GROUP_TONES.filter((t) => tones.has(t)), words: ctx.log, tier, ...(ctx.loan ? { loan: true } : {}) };
+    return ctx.route === "style" ? markStyled(named) : named;
   }
   return undefined;
 }
@@ -1144,7 +1151,9 @@ function generateMoneyNamesCore(options: MoneyOptions): MoneyBatch {
   const build = (kind: MoneyKind): MoneyName | undefined => {
     for (let i = 0; i < 30; i++) {
       const ctx = newCtx(kind, { batchEmblems: base.batchEmblems });
-      const s = pickWeighted(plansFor(kind), rng);
+      const routed = routePlans(plansFor(kind), (x) => x, { era, fantastic, culture: culture.key }, rng);
+      ctx.route = routed.route;
+      const s = pickWeighted(routed.list, rng);
       if (!s) return undefined;
       ctx.shape = s;
       const raw = renderPattern(ctx, s.p);
@@ -1154,7 +1163,7 @@ function generateMoneyNamesCore(options: MoneyOptions): MoneyBatch {
       for (const e of ctx.emblems) if (kind === "coin" && !base.batchEmblems.includes(e)) base.batchEmblems.push(e);
       const tones = new Set<GroupTone>([...(s.t ?? []), ...ctx.drawn]);
       const tier = ctx.tier ?? s.tier;
-      return {
+      const named: MoneyName = {
         text,
         name: text,
         kind,
@@ -1164,6 +1173,7 @@ function generateMoneyNamesCore(options: MoneyOptions): MoneyBatch {
         ...(tier ? { tier } : {}),
         ...(ctx.loan ? { loan: true } : {}),
       };
+      return ctx.route === "style" ? markStyled(named) : named;
     }
     return undefined;
   };

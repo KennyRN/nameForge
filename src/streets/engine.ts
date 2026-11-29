@@ -4,6 +4,7 @@
 // places, peoples, people's names, gods and route names come from the route engine, which in turn
 // reuses the group, bynames, tribal and realms engines. No Obsidian imports.
 
+import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -82,6 +83,7 @@ export interface StreetShape {
   e?: RouteEra[];
   c?: string[];
   t?: GroupTone[];
+  sty?: string[];
   h?: boolean;
   /** §6.3: the shape groups the size multiplies (mainStreet, trade, planned, alley). */
   g?: string[];
@@ -217,6 +219,8 @@ export interface StreetBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Style tables brief §2: the route this name takes. */
+  route?: StyleRoute;
   rng: () => number;
   culture: RouteCulture;
   era: RouteEra;
@@ -250,7 +254,7 @@ const TRADE_TOKENS = /\{(trade|tradeSg)[}:]/;
 const POOL_OF: Record<string, string> = { sw: "streetWord", aw: "alleyWord", dw: "districtWord", jw: "junctionWord" };
 const SF_LISTS = new Set(["star", "greek", "stationDirection"]);
 
-const where = (ctx: Ctx, region = ctx.region) => ({ culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, region });
+const where = (ctx: Ctx, region = ctx.region) => ({ culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, region });
 
 /** A pool's words here, tone-weighted; never light or grim for the sensitive cultures. */
 function vocabPool(ctx: Ctx, pool: string, region = ctx.region): [VocabEntry, number][] {
@@ -621,9 +625,9 @@ function shapeWeight(ctx: Ctx, s: StreetShape): number {
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
-  if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
+  if (!styleAllows(s, ctx)) return 0;
   // RN §12.4: no fantastic, light or grim shapes for the sensitive cultures.
-  if (c.sensitive && (s.h || LIGHT_OR_GRIM(s.t))) return 0;
+  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
   // §13.4: no trades for indian and west-african.
   if (CASTE.has(c.key) && TRADE_TOKENS.test(s.p)) return 0;
   if (ctx.mode === "invented" && s.p.includes("{founder}") && personNames(c.key).length === 0) return 0;
@@ -804,7 +808,12 @@ function generateStreetNamesUnmended(options: StreetOptions): StreetBatch {
       const fn = k === "districts" ? fnFor() : undefined;
       if (k === "districts" && !fn) return undefined;
       const ctx = newCtx(fn);
-      const s = shape ?? pickWeighted(shapesFor(ctx, k), rng);
+      let s = shape;
+      if (!s) {
+        const routed = routePlans(shapesFor(ctx, k), (x) => x, { era, fantastic, culture: culture.key }, rng);
+        ctx.route = routed.route;
+        s = pickWeighted(routed.list, rng);
+      }
       if (!s) continue;
       const built = render(ctx, s);
       if (built && acceptable(built) && ok(built)) return { built, fn };

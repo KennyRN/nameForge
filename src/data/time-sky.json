@@ -5891,7 +5891,7 @@
     "Fair Folk Month"
    ],
    "w": 8,
-   "h": true,
+   "sty": ["high-fantasy", "contemporary-fantasy"],
    "sl": true
   },
   {
@@ -6081,7 +6081,7 @@
    "k": "day",
    "p": "Gear Day",
    "w": 2,
-   "h": true,
+   "sty": ["steampunk"],
    "e": "ST",
    "t": [
     "light"
@@ -6311,7 +6311,7 @@
     "Night of Ghosts"
    ],
    "w": 8,
-   "h": true
+   "sty": ["high-fantasy", "contemporary-fantasy"]
   },
   {
    "k": "festival",
@@ -6320,7 +6320,7 @@
     "Eclipse Feast"
    ],
    "w": 4,
-   "h": true
+   "sty": ["high-fantasy"]
   },
   {
    "k": "festival",
@@ -6330,7 +6330,7 @@
     "Aether Night"
    ],
    "w": 6,
-   "h": true,
+   "sty": ["steampunk"],
    "e": "ST"
   },
   {
@@ -6392,7 +6392,7 @@
     "Ghost Moon"
    ],
    "w": 6,
-   "h": true
+   "sty": ["high-fantasy", "contemporary-fantasy"]
   },
   {
    "k": "moonleap",
@@ -6515,7 +6515,7 @@
     "the Giant's {skyObject}"
    ],
    "w": 10,
-   "h": true,
+   "sty": ["high-fantasy", "contemporary-fantasy"],
    "ns": true
   },
   {

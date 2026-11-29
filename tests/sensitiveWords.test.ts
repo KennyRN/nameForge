@@ -132,7 +132,7 @@ test("fantasy is off: the tables hold no fantastic entry for these cultures", as
     if (!value || typeof value !== "object") return;
     const e = value as { h?: unknown; c?: unknown; culture?: unknown; w?: unknown; p?: unknown };
     // A word or a pattern: a weighting setting that also says `h` is not an entry.
-    if (e.h === true && (typeof e.w === "string" || typeof e.p === "string" || Array.isArray(e.p)) && (keyed || (typeof e.culture === "string" && KEYS.includes(e.culture)) || (Array.isArray(e.c) && e.c.some((c) => KEYS.includes(c as string))))) bad.push(`${where}: ${e.w ?? e.p}`);
+    if (e.sty && (typeof e.w === "string" || typeof e.p === "string" || Array.isArray(e.p)) && (keyed || (typeof e.culture === "string" && KEYS.includes(e.culture)) || (Array.isArray(e.c) && e.c.some((c) => KEYS.includes(c as string))))) bad.push(`${where}: ${e.w ?? e.p}`);
     for (const [k, v] of Object.entries(value)) walk(v, `${where}/${k}`, keyed || KEYS.includes(k));
   };
   const { readdirSync, readFileSync } = await import("node:fs");

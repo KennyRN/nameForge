@@ -102,7 +102,9 @@ test("data: beast pools, kind multipliers and homelands exist", () => {
 test("pools: every pool of wilds-pools.json is in settlement-vocab.json, unchanged, and no other pool was added", () => {
   const added = JSON.parse(readFileSync("tests/fixtures/wilds-pools.json", "utf8")).pools as Record<string, { entries: unknown[] }>;
   assert.equal(Object.keys(added).length, 51);
-  for (const [name, pool] of Object.entries(added)) assert.deepEqual(pools[name].entries, pool.entries, name);
+  // Style tables brief, batch 7a-1: the fixture's old `h: true` mark now reads as the styles that draw the entry (tested in styleLayer.test.ts); everything else is unchanged.
+  const unmarked = (entries: unknown[]) => entries.map((e) => { const { h, sty, ...rest } = e as { h?: boolean; sty?: string[] }; return { ...rest, ...(h === false ? { h } : {}), ...(h || sty ? { fantastic: true } : {}) }; });
+  for (const [name, pool] of Object.entries(added)) assert.deepEqual(unmarked(pools[name].entries), unmarked(pool.entries), name);
   // 253 earlier pools, the 51 wild pools, and monuments and statues' 27 less the two building monument pools it took over
   // (docs/monuments-and-statues-brief.md §4, §10).
   // Northern Europe brief 5a adds 61 pools: a noun pool for each module kind and the shared group pools (§11).
@@ -112,7 +114,7 @@ test("pools: every pool of wilds-pools.json is in settlement-vocab.json, unchang
 });
 
 test("pools: mythBeast and mythFuse entries are fantastic-only", () => {
-  for (const name of ["mythBeast", "mythFuse"]) for (const e of pools[name].entries as { h?: boolean }[]) assert.equal(e.h, true, name);
+  for (const name of ["mythBeast", "mythFuse"]) for (const e of pools[name].entries as { sty?: string[] }[]) assert.ok(e.sty?.length, name);
 });
 
 // ── Engine basics ──────────────────────────────────────────────────────────

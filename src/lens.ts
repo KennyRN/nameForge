@@ -108,7 +108,6 @@ interface LensData {
     styles: {
       genreSettings: Record<string, { eras: string[]; style: string }>;
       vessel: Record<string, LensStyleReading[]>;
-      vocabulary: { fantastic: { steampunkWhenEras: string[]; otherwise: LensStyleReading[] }; notFantastic: LensStyleReading[] };
       steampunkNames: { pools: string[]; shapeLists: string[] };
       default: LensStyleReading[];
     };
@@ -236,15 +235,6 @@ export function lensStyleFor(moduleKey: string, value: string): LensStyleReading
     return [{ style: s.style, eras: [...s.eras] }];
   }
   return styles.default.map((r) => ({ ...r }));
-}
-
-/** §4.3: the lens style of a shared-vocabulary entry, from its fantastic flag and eras. */
-export function lensStyleForVocabulary(entry: { h?: boolean; e?: readonly string[] }): LensStyleReading[] {
-  const rules = LENS.mappings.styles.vocabulary;
-  if (entry.h !== true) return rules.notFantastic.map((r) => ({ ...r }));
-  const eras = entry.e ?? [];
-  if (eras.length > 0 && eras.every((e) => rules.fantastic.steampunkWhenEras.includes(e))) return [{ style: "steampunk", eras: [...eras] }];
-  return rules.fantastic.otherwise.map((r) => ({ style: r.style, eras: [...(r.eras ?? [])] }));
 }
 
 /** §4.3: the pools and shape lists named for steampunk, which read as the steampunk style. */

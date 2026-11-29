@@ -18,7 +18,7 @@
     {"key": "love", "label": "love and the hearth", "words": [{"w": "the Hearth", "sg": "Hearth", "x": 2}, {"w": "Marriage", "sg": "Marriage"}, {"w": "Children", "sg": "Child"}, {"w": "Kinship", "sg": "Kinship"}, {"w": "Home", "sg": "Home"}, {"w": "Mercy", "sg": "Mercy"}, {"w": "Gardens", "sg": "Garden"}], "archetypes": [{"m": "Hearth Father", "f": "Hearth Mother", "n": "the Kindling"}, {"m": "the Lover", "f": "the Beloved", "n": "the Bond"}]},
     {"key": "trickery", "label": "tricks and luck", "words": [{"w": "Luck", "sg": "Luck"}, {"w": "Crossroads", "sg": "Crossroads", "x": 2}, {"w": "Masks", "sg": "Mask"}, {"w": "Riddles", "sg": "Riddle"}, {"w": "Thieves", "sg": "Thief"}, {"w": "Doors", "sg": "Door"}, {"w": "Chance", "sg": "Chance"}], "archetypes": [{"all": "the Trickster"}, {"m": "Lord of the Crossroads", "f": "Lady of the Crossroads", "n": "the Crossroads"}, {"all": "the Spider", "c": ["west-african", "bantu", "general"]}, {"all": "the Hare", "c": ["bantu", "general"]}, {"all": "the Raven", "c": ["norse", "general"]}, {"all": "the Fox", "c": ["chinese", "japanese", "korean"]}, {"all": "the Coyote", "c": ["aztec"]}]},
     {"key": "sun", "label": "sun, moon and stars", "words": [{"w": "the Sun", "sg": "Sun", "x": 2}, {"w": "the Moon", "sg": "Moon", "x": 2}, {"w": "the Stars", "sg": "Star"}, {"w": "Dawn", "sg": "Dawn"}, {"w": "Dusk", "sg": "Dusk"}, {"w": "the Night Sky", "sg": "Night Sky"}, {"w": "Eclipses", "sg": "Eclipse"}], "archetypes": [{"m": "Sun King", "f": "Sun Queen", "n": "the Sun"}, {"m": "Moon Man", "f": "Moon Mother", "n": "the Moon"}, {"m": "Star Father", "f": "Star Mother", "n": "the Star-Keeper"}, {"all": "the Twins", "pantheon": true}]},
-    {"key": "steampunk", "label": "engines and invention", "words": [{"w": "Gears", "sg": "Gear"}, {"w": "the Great Engine", "sg": "Great Engine"}, {"w": "Steam", "sg": "Steam"}, {"w": "Sparks", "sg": "Spark"}, {"w": "Springs", "sg": "Spring"}, {"w": "Clocks", "sg": "Clock"}, {"w": "Invention", "sg": "Invention"}], "archetypes": [{"m": "the Clockmaker", "f": "Lady of Gears", "n": "the Great Engine"}, {"all": "the Spark"}], "e": ["ST"], "h": true},
+    {"key": "steampunk", "label": "engines and invention", "words": [{"w": "Gears", "sg": "Gear"}, {"w": "the Great Engine", "sg": "Great Engine"}, {"w": "Steam", "sg": "Steam"}, {"w": "Sparks", "sg": "Spark"}, {"w": "Springs", "sg": "Spring"}, {"w": "Clocks", "sg": "Clock"}, {"w": "Invention", "sg": "Invention"}], "archetypes": [{"m": "the Clockmaker", "f": "Lady of Gears", "n": "the Great Engine"}, {"all": "the Spark"}], "e": ["ST"], "sty": ["steampunk"]},
     {"key": "machine", "label": "machines and the void", "words": [{"w": "the Void", "sg": "Void", "x": 2}, {"w": "Signals", "sg": "Signal"}, {"w": "the Machine", "sg": "Machine"}, {"w": "Stars", "sg": "Star"}, {"w": "the Long Dark", "sg": "Long Dark"}, {"w": "Code", "sg": "Code"}, {"w": "the Drift", "sg": "Drift"}], "archetypes": [{"all": "the Machine"}, {"all": "the Navigator"}, {"all": "the First Signal"}, {"all": "the Makers", "pantheon": true}, {"all": "the Sleeper"}, {"all": "the Void"}], "e": ["NF", "IS"]}
   ],
   "shapes": [
@@ -36,8 +36,8 @@
     {"p": "the {figure} Above", "w": 2, "kind": "deity", "form": "I", "t": ["strange"]},
     {"p": "the {figure} Between", "w": 2, "kind": "deity", "form": "I", "t": ["strange"]},
     {"p": "{fixed}", "w": 5, "kind": "deity", "form": "fixed"},
-    {"p": "the Clockwork {figure}", "w": 8, "kind": "deity", "form": "era", "e": ["ST"], "h": true},
-    {"p": "{figure} of the Great Engine", "w": 8, "kind": "deity", "form": "era", "e": ["ST"], "h": true},
+    {"p": "the Clockwork {figure}", "w": 8, "kind": "deity", "form": "era", "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "{figure} of the Great Engine", "w": 8, "kind": "deity", "form": "era", "e": ["ST"], "sty": ["steampunk"]},
     {"p": "the {divineQuality} Signal", "w": 8, "kind": "deity", "form": "era", "e": ["NF", "IS"]},
     {"p": "{pronoun} Who {divineVerb} in the Void", "w": 8, "kind": "deity", "form": "era", "e": ["NF", "IS"], "t": ["strange"]},
     {"p": "the {ordinal} Maker", "w": 8, "kind": "deity", "form": "era", "e": ["NF", "IS"]},
@@ -50,7 +50,7 @@
     {"p": "the {colour} and the {colour}", "w": 5, "kind": "pantheon", "form": "P7"},
     {"p": "{fixed}", "w": 7, "kind": "pantheon", "form": "fixed"},
     {"p": "the {number} {figure:pl} of the {sacredLand}", "w": 10, "kind": "pantheon", "form": "triple"},
-    {"p": "the Brass {pantheonNoun}", "w": 8, "kind": "pantheon", "form": "era", "e": ["ST"], "h": true},
+    {"p": "the Brass {pantheonNoun}", "w": 8, "kind": "pantheon", "form": "era", "e": ["ST"], "sty": ["steampunk"]},
     {"p": "the Silent Fleet", "w": 8, "kind": "pantheon", "form": "era", "e": ["NF", "IS"]},
     {"p": "the {number} Signals", "w": 8, "kind": "pantheon", "form": "era", "e": ["NF", "IS"]},
     {"p": "{sacredLand} of {deityRef}", "w": 20, "kind": "place", "form": "L1", "t": ["grand"]},
@@ -63,8 +63,8 @@
     {"p": "{holy:poss} {sacredLand}", "w": 8, "kind": "place", "form": "L8", "christian": true},
     {"p": "{domainSg} {sacredLand}", "w": 8, "kind": "place", "form": "L9"},
     {"p": "{fixed}", "w": 5, "kind": "place", "form": "fixed"},
-    {"p": "the {sacredQuality} Engine", "w": 8, "kind": "place", "form": "era", "e": ["ST"], "h": true},
-    {"p": "Shrine of the Spark", "w": 8, "kind": "place", "form": "era", "e": ["ST"], "h": true}
+    {"p": "the {sacredQuality} Engine", "w": 8, "kind": "place", "form": "era", "e": ["ST"], "sty": ["steampunk"]},
+    {"p": "Shrine of the Spark", "w": 8, "kind": "place", "form": "era", "e": ["ST"], "sty": ["steampunk"]}
   ],
   "styles": {
     "anglo-saxon": {

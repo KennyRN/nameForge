@@ -187,7 +187,7 @@ test("§17.1: in the near future and interstellar eras maria shapes are at least
 test("§17.1: with fantastic off no fantastic-only shape appears", () => {
   for (const module of EARTHLY_MODULES) {
     for (const era of waterEras(module)) {
-      const forbidden = new Set(allShapes(module).filter(({ shape }) => shape.h === true && (!shape.e || shape.e.includes(era))).map(({ shape }) => shape.p));
+      const forbidden = new Set(allShapes(module).filter(({ shape }) => shape.sty && (!shape.e || shape.e.includes(era))).map(({ shape }) => shape.p));
       const names = many({ module, era, fantastic: false }, 1000);
       assert.ok(names.every((n) => !forbidden.has(n.shape)), `${module} ${era}: ${names.find((n) => forbidden.has(n.shape))?.shape}`);
     }

@@ -80,9 +80,9 @@ test("every generic the sources name exists in the retired engines' tables", () 
 });
 
 test("every kind has at least six own shapes open to General (no culture, no era limit, no fantastic-only), in common English", () => {
-  const shapes = (placesData.shapes as unknown as Record<string, Record<string, { p: string; c?: string[]; h?: boolean; e?: string[]; f: string }[]>>)[L];
+  const shapes = (placesData.shapes as unknown as Record<string, Record<string, { p: string; c?: string[]; h?: boolean; sty?: string[]; e?: string[]; f: string }[]>>)[L];
   for (const kind of wildsKinds(L)) {
-    const open = shapes[kind.key].filter((s) => !s.c && s.h === undefined && !s.e && s.f !== "fixed");
+    const open = shapes[kind.key].filter((s) => !s.c && s.h === undefined && !s.sty && !s.e && s.f !== "fixed");
     assert.ok(open.length >= 6, `${kind.key}: ${open.length} open shapes with no era limit`);
   }
 });

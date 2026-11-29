@@ -93,11 +93,11 @@
       {"p": "{destination} Turnpike", "w": 6, "e": ["EM", "ST"], "c": ["british", "general"], "t": ["plain"]},
       {"p": "{destination} Mail Road", "w": 4, "e": ["EM", "ST"], "c": ["british", "general"]},
       {"p": "fixed", "w": 6},
-      {"p": "{heraldicBeast:poss} Road", "w": 4, "h": true},
-      {"p": "Fey Road", "w": 3, "h": true},
-      {"p": "Road Under the Hill", "w": 2, "h": true},
-      {"p": "Giant's Road", "w": 2, "h": true},
-      {"p": "Witch Way", "w": 2, "t": ["light"], "h": true}
+      {"p": "{heraldicBeast:poss} Road", "w": 4, "sty": ["high-fantasy"]},
+      {"p": "Fey Road", "w": 3, "sty": ["high-fantasy"]},
+      {"p": "Road Under the Hill", "w": 2, "sty": ["high-fantasy"]},
+      {"p": "Giant's Road", "w": 2, "sty": ["high-fantasy"]},
+      {"p": "Witch Way", "w": 2, "t": ["light"], "sty": ["high-fantasy", "contemporary-fantasy"]}
     ],
     "trade": [
       {"p": "{goods} Way", "w": 15, "e": ["AN", "MD", "EM"], "t": ["plain"], "rw": {"token": "goods", "word": "Salt", "r": "salt"}},
@@ -121,12 +121,12 @@
       {"p": "{destination} Pilgrim Road", "w": 8, "e": ["MD", "EM", "ST"], "c": ["japanese", "korean", "indian", "chinese"]},
       {"p": "White Road to {holySite}", "w": 10, "e": ["AN", "MD"], "c": ["maya"]},
       {"p": "fixed", "w": 6},
-      {"p": "Road of the {number} Gods", "w": 5, "e": ["AN", "MD", "EM"], "h": true},
-      {"p": "Spirit Road", "w": 4, "h": true},
-      {"p": "Ghost Road", "w": 3, "t": ["grim"], "h": true},
-      {"p": "Pilgrim Stars", "w": 10, "e": ["NF", "IS"], "h": true},
-      {"p": "Starlit Way", "w": 10, "e": ["NF", "IS"], "h": true},
-      {"p": "Road of the {number} Suns", "w": 10, "e": ["NF", "IS"], "h": true}
+      {"p": "Road of the {number} Gods", "w": 5, "e": ["AN", "MD", "EM"], "sty": ["high-fantasy"]},
+      {"p": "Spirit Road", "w": 4, "sty": ["high-fantasy"]},
+      {"p": "Ghost Road", "w": 3, "t": ["grim"], "sty": ["high-fantasy", "contemporary-fantasy"]},
+      {"p": "Pilgrim Stars", "w": 10, "e": ["NF", "IS"], "sty": ["space-opera"]},
+      {"p": "Starlit Way", "w": 10, "e": ["NF", "IS"], "sty": ["space-opera"]},
+      {"p": "Road of the {number} Suns", "w": 10, "e": ["NF", "IS"], "sty": ["space-opera"]}
     ],
     "military": [
       {"p": "{figure:poss} Army Road", "w": 5, "e": ["AN", "MD", "EM"], "t": ["grim"]},
@@ -168,13 +168,13 @@
       {"p": "{town} Light Railway", "w": 4, "e": ["ST", "MO"], "c": ["british", "general"], "t": ["light"], "self": true},
       {"p": "{town} Tramway", "w": 5, "e": ["ST", "MO"], "t": ["plain"], "self": true},
       {"p": "{directionAdj} Express", "w": 4, "e": ["MO", "NF", "IS"]},
-      {"p": "{town} Skyway", "w": 10, "e": ["ST"], "h": true, "self": true},
-      {"p": "Aether Lane {numberWord}", "w": 8, "e": ["ST"], "h": true},
-      {"p": "Imperial Air Road", "w": 3, "e": ["ST"], "h": true},
-      {"p": "Pneumatic Line", "w": 4, "e": ["ST"], "h": true},
-      {"p": "Brass Line", "w": 4, "e": ["ST"], "h": true},
-      {"p": "{town} Overhead", "w": 5, "e": ["ST"], "h": true, "self": true},
-      {"p": "{directionAdj} Airship Road", "w": 6, "e": ["ST"], "h": true},
+      {"p": "{town} Skyway", "w": 10, "e": ["ST"], "sty": ["steampunk"], "self": true},
+      {"p": "Aether Lane {numberWord}", "w": 8, "e": ["ST"], "sty": ["steampunk"]},
+      {"p": "Imperial Air Road", "w": 3, "e": ["ST"], "sty": ["steampunk"]},
+      {"p": "Pneumatic Line", "w": 4, "e": ["ST"], "sty": ["steampunk"]},
+      {"p": "Brass Line", "w": 4, "e": ["ST"], "sty": ["steampunk"]},
+      {"p": "{town} Overhead", "w": 5, "e": ["ST"], "sty": ["steampunk"], "self": true},
+      {"p": "{directionAdj} Airship Road", "w": 6, "e": ["ST"], "sty": ["steampunk"]},
       {"p": "fixed", "w": 4}
     ],
     "motor": [

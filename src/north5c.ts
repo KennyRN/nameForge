@@ -3,6 +3,7 @@
 // groups, the bynames modules, realms, peoples and tongues, ships, aircraft and land vehicles. A culture's own frames take
 // `SIGNATURE_SHARE` of a batch's names (§11.3); the rest come from the module's own draw. No Obsidian imports.
 
+import { isStyled, markedStyles, STYLE_LAYER, styleForEras } from "./styleLayer";
 import { hashText } from "./sixD";
 import north from "./data/north5c.json";
 import north5d from "./data/north5d.json";
@@ -78,6 +79,8 @@ export interface DrawCtx {
   kind?: string;
   eras?: readonly string[];
   fantastic?: boolean;
+  /** Style tables brief §2: a draw with no style of its own to hold to (peoples, tribes, supernatural courts), which takes every fantastic word. */
+  anyStyle?: boolean;
   sex?: "male" | "female";
   /** Second-tier brief §16: a word this name may not hold ("Standing Stone"). Another from the same list stands in for it, chosen without a draw, so nothing else moves. */
   unfit?: (word: string) => boolean;
@@ -107,11 +110,15 @@ export function readTag(tag: string | undefined): { eras: string[] | null; h: bo
   }
   return r;
 }
-/** Whether a tagged entry may be drawn in a context: a fantastic one only in a fantastic setting, an era one only where its eras meet the context's (unknown eras filter nothing). */
-export function tagOk(tag: string | undefined, ctx: DrawCtx | undefined): boolean {
+/** The one style a context draws, where it has eras to say it; none for a draw that takes every style's words (`anyStyle`). */
+const contextStyle = (ctx: DrawCtx | undefined): string | undefined => (ctx?.fantastic && !ctx.anyStyle ? styleForEras(ctx.eras) : undefined);
+/** Whether a tagged entry may be drawn in a context: a fantastic one only in a fantastic setting of one of its styles, an era one only where its eras meet the context's (unknown eras filter nothing). */
+export function tagOk(tag: string | undefined, ctx: DrawCtx | undefined, word = ""): boolean {
   if (!tag) return true;
   const t = readTag(tag);
   if (t.h && !ctx?.fantastic) return false;
+  const style = contextStyle(ctx);
+  if (t.h && style && !markedStyles(word, t.eras).includes(style)) return false;
   if (t.eras && ctx?.eras && ctx.eras.length > 0 && !t.eras.some((e) => ctx.eras!.includes(e))) return false;
   return true;
 }
@@ -151,7 +158,7 @@ export function signatureDrawer(module: string, culture: string | undefined, fra
     for (let attempt = 0; attempt < 12; attempt++) {
       const { content } = pickWeighted(parts.map((p) => [p, p.weight] as [typeof p, number]), rng);
       // 5d §14.1: a fantastic frame only where the setting is fantastic.
-      const frames = content.f.filter((f) => tagOk(f[2], ctx) && (!f[3] || !ctx?.kind || f[3] === ctx.kind));
+      const frames = content.f.filter((f) => tagOk(f[2], ctx, f[0]) && (!f[3] || !ctx?.kind || f[3] === ctx.kind));
       if (frames.length === 0) continue;
       const frame = pickWeighted(frames.map((f) => [f[0], f[1]] as [string, number]), rng);
       const chosen: string[] = [];
@@ -177,14 +184,16 @@ export function signatureDrawer(module: string, culture: string | undefined, fra
         const i = Number(slot[1]);
         const list = content.n[i];
         const tags = content.nt?.[i];
-        const ok = list.filter((w, j) => tagOk(tags?.[j], ctx));
+        const ok = list.filter((w, j) => tagOk(tags?.[j], ctx, w));
         const fresh = ok.filter((w) => (used.get(w) ?? 0) < NOUN_LIMIT);
         const pool = fresh.length ? fresh : ok;
         if (pool.length === 0) {
           failed = true;
           return "";
         }
-        let word = pick(pool, rng);
+        // Style tables brief §2: the culture route weighs the style's own words ×wordBoost.
+        const styled = contextStyle(ctx) ? pool.flatMap((w) => Array<string>(readTag(tags?.[list.indexOf(w)]).h ? STYLE_LAYER.wordBoost : 1).fill(w)) : pool;
+        let word = pick(styled, rng);
         if (ctx?.unfit?.(word)) {
           // The same kind of list (a land word stays a land word); a list with nothing fit gives no name.
           const fit = pool.filter((w) => !ctx.unfit!(w) && !chosen.includes(w));
@@ -273,7 +282,8 @@ export function applySignature<T extends { text: string }>(
     chosen = new Set(idx.slice(0, Math.min(idx.length, Math.ceil(names.length * share))));
   }
   return names.map((n, index) => {
-    if (opts.keep?.(n)) return n;
+    // Style tables brief §2: a name drawn on the style route is never replaced by a culture frame.
+    if (opts.keep?.(n) || (isStyled(n) && !opts.force?.(n))) return n;
     const nativeAll = !!opts.native?.all && opts.native.forms.length > 0;
     if (!opts.force?.(n)) {
       if (chosen) {

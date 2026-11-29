@@ -277,7 +277,7 @@
         {"p":"{euphemism} Sea","w":2,"f":"euph","t":["light"]},
         {"p":"{river} Sea","w":2,"f":"riv","e":["AN","MD"],"c":["british"],"rt":"riverSea"},
         {"p":"Sea of {mariaWord}","w":4,"f":"maria","of":true,"t":["strange"]},
-        {"p":"{seaMonster} Sea","w":3,"f":"mon","e":["AN","MD","EM","ST","MO","NF"],"t":["strange"],"h":true},
+        {"p":"{seaMonster} Sea","w":3,"f":"mon","e":["AN","MD","EM","ST","MO","NF"],"t":["strange"],"sty":["high-fantasy"]},
         {"p":"{seaMonster} Sea","w":4,"f":"mon","e":["IS"]}
       ],
       "bay": [
@@ -298,7 +298,7 @@
         {"p":"Bight of {town}","w":2,"f":"twn","of":true,"e":["EM","ST","MO","NF","IS"]},
         {"p":"False Bay","w":1,"f":"false","e":["EM","ST","MO","NF","IS"]},
         {"p":"{folkUncanny} Bay","w":2,"f":"unc","t":["strange"]},
-        {"p":"{seaMonster} Bay","w":2,"f":"mon","t":["grim"],"h":true}
+        {"p":"{seaMonster} Bay","w":2,"f":"mon","t":["grim"],"sty":["high-fantasy"]}
       ],
       "inlet": [
         {"p":"Firth of {river}","w":10,"f":"riv","of":true,"c":["british","norse"],"rt":"firth","bt":"fjord"},
@@ -477,7 +477,7 @@
         {"p":"{town} Atoll","w":3,"f":"twn","bt":"tropic","cx":{"polynesian":5}},
         {"p":"{person} Archipelago","w":2,"f":"per","e":["ST","MO","NF","IS"],"t":["grand"]},
         {"p":"{explorerMood} Island","w":3,"f":"mood"},
-        {"p":"The Drowned Isle of {town}","w":1,"f":"twn","of":true,"t":["strange"],"h":true}
+        {"p":"The Drowned Isle of {town}","w":1,"f":"twn","of":true,"t":["strange"],"sty":["high-fantasy"]}
       ],
       "coast": [
         {"p":"{town} Coast","w":6,"f":"twn","t":["plain"]},
@@ -533,7 +533,7 @@
         {"p":"The {town} Pinnacle","w":2,"f":"twn"},
         {"p":"{town} Breakers","w":2,"f":"twn"},
         {"p":"Outer {town} Reef","w":2,"f":"twn","bt":"tropic"},
-        {"p":"{seaMonster} Reef","w":2,"f":"mon","t":["grim"],"h":true}
+        {"p":"{seaMonster} Reef","w":2,"f":"mon","t":["grim"],"sty":["high-fantasy"]}
       ],
       "deep": [
         {"p":"{town} Deep","w":8,"f":"twn","t":["plain"]},
@@ -546,7 +546,7 @@
         {"p":"{town} Basin","w":3,"f":"twn","e":["MO"],"t":["plain"]},
         {"p":"{seaColour} Deep","w":3,"f":"col"},
         {"p":"{seaQuality} Deep","w":3,"f":"qual"},
-        {"p":"The {seaMonster:poss} Deep","w":2,"f":"mon","t":["grim"],"h":true}
+        {"p":"The {seaMonster:poss} Deep","w":2,"f":"mon","t":["grim"],"sty":["high-fantasy"]}
       ],
       "race": [
         {"p":"{town} Race","w":6,"f":"twn"},

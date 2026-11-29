@@ -903,6 +903,7 @@
   "ST",
   "MO"
  ],
+ "styleLayer": {"$comment": "Style tables brief §2, batch 7a-1: the shared style layer. With a style chosen, `share.default` of names take the style's own shapes (`share.general` with culture General); the rest take the culture's own, with the style's words at ×`wordBoost`. A list with fewer than `fullAt` style shapes takes that fraction of the share, and the culture's patterns fill the rest. On the style route a word list with at least `wordsToFill` of the style's words draws only those. `marks` are the sorting rules for fantastic words that carry no `sty` list (the 5c `*` marks and the shared creatures): see docs/style-7a.md.", "share": {"default": 0.6, "general": 0.85}, "fullAt": 4, "wordsToFill": 3, "wordBoost": 3, "marks": {"steam": "aether|brass |clockwork|cog\\b|cog alley|gear|airship|gaslight|gasometer|gasworks|orrery|difference engine|engine |piston|pneumatic|smog|boiler yard|steam|steampunk|exhibition|glass exhibition", "urban": "ghost|haunt|phantom|witch|hag\\b|hag's|coven|vampire|werewolf|revenant|wight|curse|crystal ball|pentacle|ley line|black dog|black shuck|banshee|boggart|walking dead|mummy|weeping woman|white lady|hellhound|poltergeist"}},
  "styles": [
   {
    "key": "realistic",
@@ -2870,41 +2871,6 @@
      }
     ]
    },
-   "vocabulary": {
-    "fantastic": {
-     "steampunkWhenEras": [
-      "ST"
-     ],
-     "otherwise": [
-      {
-       "style": "high-fantasy",
-       "eras": [
-        "AN",
-        "MD",
-        "EM"
-       ]
-      },
-      {
-       "style": "contemporary-fantasy",
-       "eras": [
-        "MO"
-       ]
-      },
-      {
-       "style": "space-opera",
-       "eras": [
-        "NF",
-        "IS"
-       ]
-      }
-     ]
-    },
-    "notFantastic": [
-     {
-      "style": "realistic"
-     }
-    ]
-   },
    "steampunkNames": {
     "pools": [
      "compSteampunk",
@@ -4602,6 +4568,7 @@
   ]
  },
  "deferred": {
+  "styleCells": {"$comment": "Style tables brief §3, batch 7a-1: a style cell below target is deferred to the batch that writes the style's content. Realistic and low fantasy have no style targets.", "high-fantasy": "7a-2", "space-opera": "7b", "steampunk": "7c", "contemporary-fantasy": "7d", "dieselpunk": "7d", "cyberpunk": "7d", "post-apocalyptic": "7d"},
   "$comment": "Brief 6a §9.6: cells the styles brief owns. A culture of the batch in one of these modules is reported as deferred, not below target.",
   "styles": {
    "modules": [

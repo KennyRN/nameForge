@@ -416,19 +416,37 @@
    "styles": {
     "high-fantasy": {
      "words": 164,
-     "shapes": 11
+     "shapes": 8
     },
     "contemporary-fantasy": {
-     "words": 164,
-     "shapes": 11
-    },
-    "space-opera": {
-     "words": 164,
-     "shapes": 11
+     "words": 31,
+     "shapes": 2,
+     "deferred": "7d"
     },
     "steampunk": {
      "words": 0,
-     "shapes": 7
+     "shapes": 7,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "space-opera": {
+     "words": 0,
+     "shapes": 3,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -936,21 +954,39 @@
     "IS": 68
    },
    "styles": {
+    "high-fantasy": {
+     "words": 111,
+     "shapes": 0,
+     "deferred": "7a-2"
+    },
+    "contemporary-fantasy": {
+     "words": 41,
+     "shapes": 0,
+     "deferred": "7d"
+    },
     "steampunk": {
      "words": 21,
      "shapes": 10
     },
-    "high-fantasy": {
-     "words": 111,
-     "shapes": 0
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
-    "contemporary-fantasy": {
-     "words": 111,
-     "shapes": 0
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 111,
-     "shapes": 0
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -1424,21 +1460,39 @@
     "IS": 26
    },
    "styles": {
-    "steampunk": {
-     "words": 9,
-     "shapes": 6
-    },
     "high-fantasy": {
      "words": 120,
      "shapes": 6
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 6
+     "words": 28,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 9,
+     "shapes": 6,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 6
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -1916,21 +1970,40 @@
     "IS": 37
    },
    "styles": {
-    "steampunk": {
-     "words": 18,
-     "shapes": 3
-    },
     "high-fantasy": {
      "words": 104,
-     "shapes": 0
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 104,
-     "shapes": 0
+     "words": 14,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 18,
+     "shapes": 3,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 104,
-     "shapes": 0
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -2413,21 +2486,39 @@
     "IS": 23
    },
    "styles": {
-    "steampunk": {
-     "words": 6,
-     "shapes": 3
-    },
     "high-fantasy": {
      "words": 113,
      "shapes": 9
     },
     "contemporary-fantasy": {
-     "words": 113,
-     "shapes": 9
+     "words": 19,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 6,
+     "shapes": 3,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 113,
-     "shapes": 9
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -2904,7 +2995,43 @@
     "NF": 0,
     "IS": 885
    },
-   "styles": {},
+   "styles": {
+    "high-fantasy": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7a-2"
+    },
+    "contemporary-fantasy": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "space-opera": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
+    }
+   },
    "tones": {
     "grand": 0,
     "plain": 0,
@@ -2990,7 +3117,43 @@
     "NF": 0,
     "IS": 0
    },
-   "styles": {},
+   "styles": {
+    "high-fantasy": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7a-2"
+    },
+    "contemporary-fantasy": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "space-opera": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
+    }
+   },
    "tones": {
     "grand": 0,
     "plain": 0,
@@ -3424,21 +3587,39 @@
     "IS": 31
    },
    "styles": {
-    "steampunk": {
-     "words": 3,
-     "shapes": 6
-    },
     "high-fantasy": {
      "words": 120,
      "shapes": 70
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 34,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 3,
+     "shapes": 6,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -3914,16 +4095,34 @@
      "shapes": 72
     },
     "contemporary-fantasy": {
-     "words": 145,
-     "shapes": 72
-    },
-    "space-opera": {
-     "words": 145,
-     "shapes": 72
+     "words": 1,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "steampunk": {
      "words": 9,
-     "shapes": 5
+     "shapes": 5,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "space-opera": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -4397,16 +4596,34 @@
      "shapes": 74
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 74
-    },
-    "space-opera": {
-     "words": 120,
-     "shapes": 74
+     "words": 0,
+     "shapes": 3,
+     "deferred": "7d"
     },
     "steampunk": {
      "words": 0,
-     "shapes": 2
+     "shapes": 2,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "space-opera": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -4877,12 +5094,34 @@
      "shapes": 71
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 71
+     "words": 0,
+     "shapes": 1,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 71
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -5343,12 +5582,34 @@
      "shapes": 13
     },
     "contemporary-fantasy": {
-     "words": 128,
-     "shapes": 13
+     "words": 4,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 128,
-     "shapes": 13
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -5837,12 +6098,34 @@
      "shapes": 7
     },
     "contemporary-fantasy": {
-     "words": 130,
-     "shapes": 7
+     "words": 12,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 130,
-     "shapes": 7
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -6342,12 +6625,34 @@
      "shapes": 5
     },
     "contemporary-fantasy": {
-     "words": 67,
-     "shapes": 5
+     "words": 4,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 67,
-     "shapes": 5
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -6808,15 +7113,38 @@
    "styles": {
     "high-fantasy": {
      "words": 130,
-     "shapes": 3
+     "shapes": 3,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 130,
-     "shapes": 3
+     "words": 22,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 130,
-     "shapes": 3
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -7299,15 +7627,38 @@
    "styles": {
     "high-fantasy": {
      "words": 130,
-     "shapes": 2
+     "shapes": 2,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 130,
-     "shapes": 2
+     "words": 6,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 130,
-     "shapes": 2
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -7794,12 +8145,34 @@
      "shapes": 4
     },
     "contemporary-fantasy": {
-     "words": 130,
-     "shapes": 4
+     "words": 9,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 130,
-     "shapes": 4
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -8287,12 +8660,34 @@
      "shapes": 6
     },
     "contemporary-fantasy": {
-     "words": 123,
-     "shapes": 6
+     "words": 27,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 123,
-     "shapes": 6
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -8776,12 +9171,34 @@
      "shapes": 5
     },
     "contemporary-fantasy": {
-     "words": 123,
-     "shapes": 5
+     "words": 9,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 123,
-     "shapes": 5
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -9270,12 +9687,34 @@
      "shapes": 6
     },
     "contemporary-fantasy": {
-     "words": 123,
-     "shapes": 6
+     "words": 2,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 123,
-     "shapes": 6
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -9763,12 +10202,34 @@
      "shapes": 6
     },
     "contemporary-fantasy": {
-     "words": 123,
-     "shapes": 6
+     "words": 4,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 123,
-     "shapes": 6
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -10295,15 +10756,38 @@
    "styles": {
     "high-fantasy": {
      "words": 9,
-     "shapes": 5
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 9,
-     "shapes": 5
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 9,
-     "shapes": 5
+     "words": 0,
+     "shapes": 5,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -10776,15 +11260,38 @@
    "styles": {
     "high-fantasy": {
      "words": 114,
-     "shapes": 2
+     "shapes": 2,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 114,
-     "shapes": 2
+     "words": 14,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 114,
-     "shapes": 2
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -11265,15 +11772,38 @@
    "styles": {
     "high-fantasy": {
      "words": 114,
-     "shapes": 1
+     "shapes": 1,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 114,
-     "shapes": 1
+     "words": 12,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 114,
-     "shapes": 1
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -11754,15 +12284,38 @@
    "styles": {
     "high-fantasy": {
      "words": 114,
-     "shapes": 2
+     "shapes": 2,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 114,
-     "shapes": 2
+     "words": 15,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 114,
-     "shapes": 2
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -12262,7 +12815,43 @@
     "NF": 155,
     "IS": 155
    },
-   "styles": {},
+   "styles": {
+    "high-fantasy": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7a-2"
+    },
+    "contemporary-fantasy": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "space-opera": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
+    }
+   },
    "tones": {
     "grand": 2,
     "plain": 8,
@@ -12711,12 +13300,34 @@
      "shapes": 70
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -13188,12 +13799,34 @@
      "shapes": 70
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -13660,12 +14293,34 @@
      "shapes": 62
     },
     "contemporary-fantasy": {
-     "words": 108,
-     "shapes": 62
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 108,
-     "shapes": 62
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -14131,15 +14786,37 @@
    "styles": {
     "high-fantasy": {
      "words": 126,
-     "shapes": 70
+     "shapes": 86
     },
     "contemporary-fantasy": {
-     "words": 126,
-     "shapes": 70
+     "words": 1,
+     "shapes": 10,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 3,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 126,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -14608,16 +15285,38 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 121,
+     "shapes": 83
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 11,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 4,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -15088,16 +15787,38 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 121,
+     "shapes": 76
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 6,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 2,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -15568,12 +16289,34 @@
      "shapes": 70
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -16044,12 +16787,34 @@
      "shapes": 70
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -16510,21 +17275,39 @@
     "IS": 14
    },
    "styles": {
-    "steampunk": {
-     "words": 0,
-     "shapes": 3
-    },
     "high-fantasy": {
      "words": 124,
      "shapes": 70
     },
     "contemporary-fantasy": {
-     "words": 124,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 3,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 124,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -16978,21 +17761,40 @@
     "IS": 9
    },
    "styles": {
-    "steampunk": {
-     "words": 0,
-     "shapes": 2
-    },
     "high-fantasy": {
      "words": 118,
-     "shapes": 0
+     "shapes": 0,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
-     "words": 118,
-     "shapes": 0
+     "words": 4,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 2,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 118,
-     "shapes": 0
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -17501,12 +18303,34 @@
      "shapes": 70
     },
     "contemporary-fantasy": {
-     "words": 117,
-     "shapes": 70
+     "words": 16,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 117,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -18031,16 +18855,33 @@
      "shapes": 107
     },
     "contemporary-fantasy": {
-     "words": 121,
-     "shapes": 107
+     "words": 24,
+     "shapes": 37
     },
-    "low-fantasy": {
+    "steampunk": {
      "words": 0,
-     "shapes": 14
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 121,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -18555,21 +19396,39 @@
     "IS": 12
    },
    "styles": {
-    "low-fantasy": {
-     "words": 0,
-     "shapes": 12
-    },
     "high-fantasy": {
      "words": 120,
      "shapes": 82
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 82
+     "words": 0,
+     "shapes": 12,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -19085,21 +19944,39 @@
     "IS": 22
    },
    "styles": {
-    "low-fantasy": {
-     "words": 0,
-     "shapes": 25
-    },
     "high-fantasy": {
      "words": 120,
      "shapes": 95
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 106
+     "words": 0,
+     "shapes": 36,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -19614,17 +20491,39 @@
     "IS": 15
    },
    "styles": {
-    "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 85
-    },
     "high-fantasy": {
      "words": 120,
      "shapes": 70
     },
+    "contemporary-fantasy": {
+     "words": 0,
+     "shapes": 15,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -20144,21 +21043,39 @@
     "IS": 19
    },
    "styles": {
-    "low-fantasy": {
-     "words": 0,
-     "shapes": 19
-    },
     "high-fantasy": {
      "words": 120,
      "shapes": 89
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 89
+     "words": 0,
+     "shapes": 19,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -20670,21 +21587,39 @@
     "IS": 7
    },
    "styles": {
-    "low-fantasy": {
-     "words": 0,
-     "shapes": 7
-    },
     "high-fantasy": {
      "words": 120,
      "shapes": 77
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 77
+     "words": 0,
+     "shapes": 7,
+     "deferred": "7d"
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -21200,21 +22135,38 @@
     "IS": 0
    },
    "styles": {
-    "low-fantasy": {
-     "words": 0,
-     "shapes": 63
-    },
     "high-fantasy": {
      "words": 259,
      "shapes": 146
     },
     "contemporary-fantasy": {
-     "words": 259,
-     "shapes": 146
+     "words": 26,
+     "shapes": 76
+    },
+    "steampunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7c"
+    },
+    "dieselpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
+    },
+    "post-apocalyptic": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 259,
-     "shapes": 70
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -21789,8 +22741,8 @@
      "shapes": 93
     },
     "contemporary-fantasy": {
-     "words": 141,
-     "shapes": 73
+     "words": 53,
+     "shapes": 38
     },
     "steampunk": {
      "words": 19,
@@ -21798,15 +22750,21 @@
     },
     "dieselpunk": {
      "words": 17,
-     "shapes": 3
+     "shapes": 3,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "post-apocalyptic": {
      "words": 35,
      "shapes": 7
     },
     "space-opera": {
-     "words": 209,
-     "shapes": 88
+     "words": 89,
+     "shapes": 18
     }
    },
    "tones": {
@@ -22404,11 +23362,13 @@
    "styles": {
     "high-fantasy": {
      "words": 21,
-     "shapes": 3
+     "shapes": 3,
+     "deferred": "7a-2"
     },
     "contemporary-fantasy": {
      "words": 21,
-     "shapes": 3
+     "shapes": 3,
+     "deferred": "7d"
     },
     "steampunk": {
      "words": 19,
@@ -22416,7 +23376,13 @@
     },
     "dieselpunk": {
      "words": 17,
-     "shapes": 3
+     "shapes": 3,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "post-apocalyptic": {
      "words": 35,
@@ -23003,28 +23969,38 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 249,
+     "words": 230,
      "shapes": 75
     },
     "contemporary-fantasy": {
-     "words": 249,
-     "shapes": 71
+     "words": 0,
+     "shapes": 36,
+     "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 1
+     "words": 19,
+     "shapes": 1,
+     "deferred": "7c"
     },
     "dieselpunk": {
      "words": 0,
-     "shapes": 1
+     "shapes": 1,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "post-apocalyptic": {
      "words": 0,
-     "shapes": 2
+     "shapes": 2,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 249,
-     "shapes": 74
+     "words": 0,
+     "shapes": 4,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -23605,24 +24581,34 @@
      "shapes": 75
     },
     "contemporary-fantasy": {
-     "words": 120,
-     "shapes": 71
+     "words": 0,
+     "shapes": 36,
+     "deferred": "7d"
     },
     "steampunk": {
      "words": 0,
-     "shapes": 1
+     "shapes": 1,
+     "deferred": "7c"
     },
     "dieselpunk": {
      "words": 0,
-     "shapes": 1
+     "shapes": 1,
+     "deferred": "7d"
+    },
+    "cyberpunk": {
+     "words": 0,
+     "shapes": 0,
+     "deferred": "7d"
     },
     "post-apocalyptic": {
      "words": 0,
-     "shapes": 2
+     "shapes": 2,
+     "deferred": "7d"
     },
     "space-opera": {
-     "words": 120,
-     "shapes": 73
+     "words": 0,
+     "shapes": 3,
+     "deferred": "7b"
     }
    },
    "tones": {
@@ -23864,24 +24850,20 @@
   },
   "styles": {
    "high-fantasy": {
-    "words": 5454,
-    "shapes": 1984
+    "words": 5437,
+    "shapes": 2011
    },
    "contemporary-fantasy": {
-    "words": 5370,
-    "shapes": 1982
+    "words": 448,
+    "shapes": 348
    },
    "space-opera": {
-    "words": 5506,
-    "shapes": 1815
+    "words": 178,
+    "shapes": 51
    },
    "steampunk": {
-    "words": 84,
-    "shapes": 57
-   },
-   "low-fantasy": {
-    "words": 0,
-    "shapes": 140
+    "words": 103,
+    "shapes": 66
    },
    "dieselpunk": {
     "words": 34,

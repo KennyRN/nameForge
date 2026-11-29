@@ -104,7 +104,7 @@ test("§11.4: no `{D} {N}` frame; era words stand on their own; Ley Line is mode
   assert.ok(ley.length > 0);
   for (const e of ley) {
     assert.deepEqual(e.e, ["MO"]);
-    assert.equal(e.h, true);
+    assert.ok(e.sty?.length);
   }
 });
 

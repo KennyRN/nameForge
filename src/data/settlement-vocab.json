@@ -573,13 +573,13 @@
     },
     "compSteampunk": {
       "entries": [
-        {"w": "Aether Works", "e": ["ST"], "h": true},
-        {"w": "Clock Tower", "e": ["ST"], "h": true},
-        {"w": "Glasshouse", "e": ["ST"], "h": true},
-        {"w": "Airship Mast", "e": ["ST"], "h": true},
-        {"w": "Pneumatic Exchange", "e": ["ST"], "h": true},
-        {"w": "Engine Hall", "e": ["ST"], "h": true},
-        {"w": "Gasometer", "e": ["ST"], "h": true}
+        {"w": "Aether Works", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Clock Tower", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Glasshouse", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Airship Mast", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Pneumatic Exchange", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Engine Hall", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Gasometer", "e": ["ST"], "sty": ["steampunk"]}
       ]
     },
     "compSciFi": {
@@ -705,8 +705,8 @@
         {"w": "Clockmakers", "e": ["ST"]},
         {"w": "Printers", "e": ["ST"]},
         {"w": "Engine Makers", "e": ["ST"]},
-        {"w": "Aethersmiths", "e": ["ST"], "h": true},
-        {"w": "Gearwrights", "e": ["ST"], "h": true}
+        {"w": "Aethersmiths", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Gearwrights", "e": ["ST"], "sty": ["steampunk"]}
       ]
     },
     "streetGoods": {
@@ -774,16 +774,16 @@
     },
     "streetSteampunk": {
       "entries": [
-        {"w": "Piston Street", "e": ["ST"], "h": true},
-        {"w": "Lamplight Row", "e": ["ST"], "h": true},
-        {"w": "Gasworks Lane", "e": ["ST"], "h": true},
-        {"w": "Cog Alley", "e": ["ST"], "h": true},
-        {"w": "Aether Terrace", "e": ["ST"], "h": true},
-        {"w": "Brass Parade", "e": ["ST"], "h": true},
-        {"w": "Gaslight Arcade", "e": ["ST"], "h": true},
-        {"w": "Smog Lane", "t": ["grim"], "e": ["ST"], "h": true},
-        {"w": "Pneumatic Row", "e": ["ST"], "h": true},
-        {"w": "Boiler Yard", "e": ["ST"], "h": true}
+        {"w": "Piston Street", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Lamplight Row", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Gasworks Lane", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Cog Alley", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Aether Terrace", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Brass Parade", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Gaslight Arcade", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Smog Lane", "t": ["grim"], "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Pneumatic Row", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Boiler Yard", "e": ["ST"], "sty": ["steampunk"]}
       ]
     },
     "streetFixed": {
@@ -835,8 +835,8 @@
         {"w": "Drum Tower Square", "c": ["chinese"]},
         {"w": "Clock Tower Square", "e": ["ST"], "c": ["indian", "general"]},
         {"w": "Horse Fair", "c": ["british"]},
-        {"w": "Exhibition Square", "e": ["ST"], "h": true},
-        {"w": "Aether Exchange", "e": ["ST"], "h": true},
+        {"w": "Exhibition Square", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Aether Exchange", "e": ["ST"], "sty": ["steampunk"]},
         {"w": "Hub", "e": ["NF", "IS"]},
         {"w": "Exchange Deck", "e": ["NF", "IS"]}
       ]
@@ -981,12 +981,12 @@
         {"w": "Monk", "c": ["christian"]},
         {"w": "Nun", "c": ["christian"]},
         {"w": "Prior", "c": ["christian"]},
-        {"w": "Wizard", "h": true, "th": ["magical"]},
-        {"w": "Enchantress", "h": true, "th": ["magical"]},
-        {"w": "Druid", "h": true, "th": ["magical"]},
-        {"w": "Giant", "h": true},
-        {"w": "Troll", "h": true},
-        {"w": "Goblin", "h": true}
+        {"w": "Wizard", "sty": ["high-fantasy"], "th": ["magical"]},
+        {"w": "Enchantress", "sty": ["high-fantasy"], "th": ["magical"]},
+        {"w": "Druid", "sty": ["high-fantasy"], "th": ["magical"]},
+        {"w": "Giant", "sty": ["high-fantasy"]},
+        {"w": "Troll", "sty": ["high-fantasy"]},
+        {"w": "Goblin", "sty": ["high-fantasy"]}
       ]
     },
     "innItem": {
@@ -1031,13 +1031,13 @@
         {"w": "Oar", "th": ["maritime"]},
         {"w": "Compass", "th": ["maritime"]},
         {"w": "Book", "th": ["magical"]},
-        {"w": "Crystal Ball", "h": true, "th": ["magical"]},
+        {"w": "Crystal Ball", "sty": ["high-fantasy", "contemporary-fantasy"], "th": ["magical"]},
         {"w": "Mandrake", "th": ["magical"]},
-        {"w": "Pentacle", "h": true, "th": ["magical"]},
+        {"w": "Pentacle", "sty": ["high-fantasy", "contemporary-fantasy"], "th": ["magical"]},
         {"w": "Scroll", "th": ["magical"]},
         {"w": "Staff", "th": ["magical"]},
         {"w": "Talisman", "th": ["magical"]},
-        {"w": "Wand", "h": true, "th": ["magical"]},
+        {"w": "Wand", "sty": ["high-fantasy"], "th": ["magical"]},
         {"w": "Zodiac", "th": ["magical"]}
       ]
     },
@@ -1617,15 +1617,15 @@
     },
     "steampunkLandmark": {
       "entries": [
-        {"w": "Aether Spire", "e": ["ST"], "h": true},
-        {"w": "Clockwork Tower", "e": ["ST"], "h": true},
-        {"w": "Difference Engine Hall", "e": ["ST"], "h": true},
-        {"w": "Airship Mast", "e": ["ST"], "h": true},
-        {"w": "Orrery Hall", "e": ["ST"], "h": true},
-        {"w": "Brass Observatory", "e": ["ST"], "h": true},
-        {"w": "Pneumatic Exchange", "e": ["ST"], "h": true},
-        {"w": "Glass Exhibition Palace", "e": ["ST"], "h": true},
-        {"w": "Gasometer Tower", "e": ["ST"], "h": true}
+        {"w": "Aether Spire", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Clockwork Tower", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Difference Engine Hall", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Airship Mast", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Orrery Hall", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Brass Observatory", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Pneumatic Exchange", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Glass Exhibition Palace", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Gasometer Tower", "e": ["ST"], "sty": ["steampunk"]}
       ]
     },
     "sciFiLandmark": {
@@ -2057,12 +2057,12 @@
     },
     "steampunkMonument": {
       "entries": [
-        {"w": "Clockwork Colossus", "x": 2, "e": ["ST"], "h": true},
-        {"w": "Brass Titan", "e": ["ST"], "h": true},
-        {"w": "Aether Obelisk", "e": ["ST"], "h": true},
-        {"w": "Great Orrery", "e": ["ST"], "h": true},
-        {"w": "Lightning Spire", "e": ["ST"], "h": true},
-        {"w": "Engine Memorial", "e": ["ST"], "h": true}
+        {"w": "Clockwork Colossus", "x": 2, "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Brass Titan", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Aether Obelisk", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Great Orrery", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Lightning Spire", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Engine Memorial", "e": ["ST"], "sty": ["steampunk"]}
       ]
     },
     "sfMonumentWord": {
@@ -2252,7 +2252,7 @@
         {"w": "Invention", "e": ["ST"]},
         {"w": "Gaslight", "e": ["ST"]},
         {"w": "Brass", "e": ["ST"]},
-        {"w": "Aether", "e": ["ST"], "h": true},
+        {"w": "Aether", "e": ["ST"], "sty": ["steampunk"]},
         {"w": "Machine", "e": ["MO"]},
         {"w": "Information", "e": ["MO"]},
         {"w": "Reconstruction", "e": ["MO"]},
@@ -2443,8 +2443,8 @@
         {"w": "Watching"},
         {"w": "Twice-Born", "t": ["strange"]},
         {"w": "Unsleeping"},
-        {"w": "Starborn", "h": true},
-        {"w": "Undying", "h": true}
+        {"w": "Starborn", "sty": ["high-fantasy"]},
+        {"w": "Undying", "sty": ["high-fantasy"]}
       ]
     },
     "divineVerb": {
@@ -2564,8 +2564,8 @@
         {"w": "Ring", "e": ["NF", "IS"]},
         {"w": "Wreck", "e": ["NF", "IS"]},
         {"w": "Beacon", "e": ["NF", "IS"]},
-        {"w": "Floating Island", "h": true},
-        {"w": "Sky Well", "h": true}
+        {"w": "Floating Island", "sty": ["high-fantasy"]},
+        {"w": "Sky Well", "sty": ["high-fantasy"]}
       ]
     },
     "sacredQuality": {
@@ -3416,11 +3416,11 @@
         {"w": "Platinum", "e": ["ST"], "c": ["slavic"], "v": ["h"]},
         {"w": "Platinum", "e": ["MO"], "v": ["h"]},
         {"w": "Aluminium", "e": ["MO"], "v": ["l"]},
-        {"w": "Moonsilver", "h": true, "v": ["m"]},
-        {"w": "Dragon-Gold", "h": true, "v": ["h"]},
-        {"w": "Star-Iron", "h": true, "v": ["l"]},
-        {"w": "Orichalc", "h": true, "v": ["h"]},
-        {"w": "Elf-Silver", "h": true, "v": ["m"]},
+        {"w": "Moonsilver", "sty": ["high-fantasy"], "v": ["m"]},
+        {"w": "Dragon-Gold", "sty": ["high-fantasy"], "v": ["h"]},
+        {"w": "Star-Iron", "sty": ["high-fantasy"], "v": ["l"]},
+        {"w": "Orichalc", "sty": ["high-fantasy"], "v": ["h"]},
+        {"w": "Elf-Silver", "sty": ["high-fantasy"], "v": ["m"]},
         {"w": "Iridium", "e": ["NF", "IS"], "v": ["h"]},
         {"w": "Palladium", "e": ["NF", "IS"], "v": ["h"]},
         {"w": "Titanium", "e": ["NF", "IS"], "v": ["m"]},
@@ -3500,17 +3500,17 @@
         {"w": "Lamb", "c": ["christian"]},
         {"w": "Liberty", "x": 3, "c": ["american"]},
         {"w": "Bison", "c": ["american"]},
-        {"w": "Wyvern", "h": true},
-        {"w": "Unicorn", "h": true},
-        {"w": "Basilisk", "h": true},
-        {"w": "Wizard", "h": true},
-        {"w": "Rune", "h": true},
+        {"w": "Wyvern", "sty": ["high-fantasy"]},
+        {"w": "Unicorn", "sty": ["high-fantasy"]},
+        {"w": "Basilisk", "sty": ["high-fantasy"]},
+        {"w": "Wizard", "sty": ["high-fantasy"]},
+        {"w": "Rune", "sty": ["high-fantasy"]},
         {"w": "Comet"},
-        {"w": "Kraken", "h": true},
-        {"w": "Gear", "e": ["ST"], "h": true},
-        {"w": "Cog", "e": ["ST"], "h": true},
-        {"w": "Piston", "e": ["ST"], "h": true},
-        {"w": "Airship", "e": ["ST"], "h": true}
+        {"w": "Kraken", "sty": ["high-fantasy"]},
+        {"w": "Gear", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Cog", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Piston", "e": ["ST"], "sty": ["steampunk"]},
+        {"w": "Airship", "e": ["ST"], "sty": ["steampunk"]}
       ]
     },
     "coinFraction": {
@@ -3835,18 +3835,18 @@
         {"w": "Gold Coin", "e": ["EM"], "c": ["iberian"], "v": ["h"], "loan": "Moidore"},
         {"w": "Little Piece", "e": ["ST", "MO"], "c": ["iberian"], "v": ["m"], "loan": "Peseta"},
         {"w": "Hundredth", "e": ["ST", "MO", "NF", "IS"], "c": ["iberian"], "v": ["l"], "loan": "Centavo"},
-        {"w": "Wizard's Penny", "h": true, "fx": "fantasy-coin"},
-        {"w": "Dragon Crown", "h": true, "fx": "fantasy-coin"},
-        {"w": "Fairy Gold", "t": ["strange"], "h": true, "fx": "fantasy-coin"},
-        {"w": "Witch Penny", "h": true, "fx": "fantasy-coin"},
-        {"w": "Troll's Copper", "t": ["light"], "h": true, "fx": "fantasy-coin"},
-        {"w": "Dwarf-Mark", "h": true, "fx": "fantasy-coin"},
-        {"w": "Rune Coin", "t": ["strange"], "h": true, "fx": "fantasy-coin"},
-        {"w": "Glimmer", "t": ["strange"], "h": true, "fx": "fantasy-coin"},
-        {"w": "Elf-Leaf", "h": true, "fx": "fantasy-coin"},
-        {"w": "Griffin Noble", "h": true, "fx": "fantasy-coin"},
-        {"w": "Clockwork Crown", "e": ["ST"], "h": true, "fx": "steam-coin"},
-        {"w": "Steam Sovereign", "e": ["ST"], "h": true, "fx": "steam-coin"},
+        {"w": "Wizard's Penny", "sty": ["high-fantasy"], "fx": "fantasy-coin"},
+        {"w": "Dragon Crown", "sty": ["high-fantasy"], "fx": "fantasy-coin"},
+        {"w": "Fairy Gold", "t": ["strange"], "sty": ["high-fantasy"], "fx": "fantasy-coin"},
+        {"w": "Witch Penny", "sty": ["high-fantasy", "contemporary-fantasy"], "fx": "fantasy-coin"},
+        {"w": "Troll's Copper", "t": ["light"], "sty": ["high-fantasy"], "fx": "fantasy-coin"},
+        {"w": "Dwarf-Mark", "sty": ["high-fantasy"], "fx": "fantasy-coin"},
+        {"w": "Rune Coin", "t": ["strange"], "sty": ["high-fantasy"], "fx": "fantasy-coin"},
+        {"w": "Glimmer", "t": ["strange"], "sty": ["high-fantasy"], "fx": "fantasy-coin"},
+        {"w": "Elf-Leaf", "sty": ["high-fantasy"], "fx": "fantasy-coin"},
+        {"w": "Griffin Noble", "sty": ["high-fantasy"], "fx": "fantasy-coin"},
+        {"w": "Clockwork Crown", "e": ["ST"], "sty": ["steampunk"], "fx": "steam-coin"},
+        {"w": "Steam Sovereign", "e": ["ST"], "sty": ["steampunk"], "fx": "steam-coin"},
         {"w": "Carbon Credit", "e": ["NF"], "fx": "nf-coin"},
         {"w": "Data Credit", "e": ["NF"], "fx": "nf-coin"},
         {"w": "Standard Unit", "e": ["IS"], "fx": "is-coin"},
@@ -3951,10 +3951,10 @@
         {"w": "Oxygen Ration", "e": ["NF", "IS"], "fx": "sf-goods"},
         {"w": "Fuel Cell", "e": ["NF", "IS"], "fx": "sf-goods"},
         {"w": "Ration Point", "e": ["NF", "IS"], "fx": "sf-goods"},
-        {"w": "Dragon Scale", "h": true, "fx": "fantasy-goods"},
-        {"w": "Spell Shard", "t": ["strange"], "h": true, "fx": "fantasy-goods"},
-        {"w": "Phoenix Feather", "h": true, "fx": "fantasy-goods"},
-        {"w": "Unicorn Hair", "h": true, "fx": "fantasy-goods"}
+        {"w": "Dragon Scale", "sty": ["high-fantasy"], "fx": "fantasy-goods"},
+        {"w": "Spell Shard", "t": ["strange"], "sty": ["high-fantasy"], "fx": "fantasy-goods"},
+        {"w": "Phoenix Feather", "sty": ["high-fantasy"], "fx": "fantasy-goods"},
+        {"w": "Unicorn Hair", "sty": ["high-fantasy"], "fx": "fantasy-goods"}
       ]
     },
     "moneyFixed:paper": {
@@ -3994,8 +3994,8 @@
         {"w": "Data Bond", "t": ["grim"], "e": ["NF", "IS"], "fx": "sf-paper"},
         {"w": "Credit Chit", "t": ["grim"], "e": ["NF", "IS"], "fx": "sf-paper"},
         {"w": "Debt Token", "t": ["grim"], "e": ["NF", "IS"], "fx": "sf-paper"},
-        {"w": "Aether Note", "e": ["ST"], "h": true, "fx": "steam-paper"},
-        {"w": "Engine Bond", "e": ["ST"], "h": true, "fx": "steam-paper"}
+        {"w": "Aether Note", "e": ["ST"], "sty": ["steampunk"], "fx": "steam-paper"},
+        {"w": "Engine Bond", "e": ["ST"], "sty": ["steampunk"], "fx": "steam-paper"}
       ]
     },
     "moneyFixed:scrip": {
@@ -4032,7 +4032,7 @@
         {"w": "Habitat Token", "e": ["NF", "IS"], "fx": "sf-scrip"},
         {"w": "Labour Credit", "e": ["NF", "IS"], "fx": "sf-scrip"},
         {"w": "Ration Credit", "e": ["NF", "IS"], "fx": "sf-scrip"},
-        {"w": "Airship Scrip", "e": ["ST"], "h": true, "fx": "steam-scrip"},
+        {"w": "Airship Scrip", "e": ["ST"], "sty": ["steampunk"], "fx": "steam-scrip"},
         {"w": "Jump Scrip", "e": ["IS"], "fx": "is-scrip"}
       ]
     },
@@ -4779,12 +4779,12 @@
         {"w": "Province", "k": ["cannon"], "c": ["japanese"], "x": 3},
         {"w": "Tower", "k": ["cannon"]},
         {"w": "Ship", "k": ["cannon", "bow"]},
-        {"w": "Troll", "h": true},
-        {"w": "Giant", "h": true},
-        {"w": "Dragon", "h": true},
-        {"w": "Demon", "h": true},
-        {"w": "Ghost", "h": true},
-        {"w": "Wyrm", "h": true}
+        {"w": "Troll", "sty": ["high-fantasy"]},
+        {"w": "Giant", "sty": ["high-fantasy"]},
+        {"w": "Dragon", "sty": ["high-fantasy"]},
+        {"w": "Demon", "sty": ["high-fantasy"]},
+        {"w": "Ghost", "sty": ["high-fantasy", "contemporary-fantasy"]},
+        {"w": "Wyrm", "sty": ["high-fantasy"]}
       ]
     },
     "deedVerb": {
@@ -5351,26 +5351,26 @@
     },
     "mythBeast": {
       "entries": [
-        {"w": "Dragon", "x": 3, "h": true},
-        {"w": "Wyrm", "h": true},
-        {"w": "Griffin", "h": true},
-        {"w": "Giant", "h": true},
-        {"w": "Troll", "h": true},
-        {"w": "Roc", "h": true},
-        {"w": "Wyvern", "h": true},
-        {"w": "Basilisk", "t": ["grim"], "h": true},
-        {"w": "Phoenix", "t": ["grand"], "h": true}
+        {"w": "Dragon", "x": 3, "sty": ["high-fantasy"]},
+        {"w": "Wyrm", "sty": ["high-fantasy"]},
+        {"w": "Griffin", "sty": ["high-fantasy"]},
+        {"w": "Giant", "sty": ["high-fantasy"]},
+        {"w": "Troll", "sty": ["high-fantasy"]},
+        {"w": "Roc", "sty": ["high-fantasy"]},
+        {"w": "Wyvern", "sty": ["high-fantasy"]},
+        {"w": "Basilisk", "t": ["grim"], "sty": ["high-fantasy"]},
+        {"w": "Phoenix", "t": ["grand"], "sty": ["high-fantasy"]}
       ]
     },
     "mythFuse": {
       "entries": [
-        {"w": "Elf", "x": 2, "h": true},
-        {"w": "Fey", "h": true},
-        {"w": "Witch", "h": true},
-        {"w": "Wyrm", "h": true},
-        {"w": "Troll", "h": true},
-        {"w": "Dwarf", "h": true},
-        {"w": "Moon", "h": true}
+        {"w": "Elf", "x": 2, "sty": ["high-fantasy"]},
+        {"w": "Fey", "sty": ["high-fantasy"]},
+        {"w": "Witch", "sty": ["high-fantasy", "contemporary-fantasy"]},
+        {"w": "Wyrm", "sty": ["high-fantasy"]},
+        {"w": "Troll", "sty": ["high-fantasy"]},
+        {"w": "Dwarf", "sty": ["high-fantasy"]},
+        {"w": "Moon", "sty": ["high-fantasy"]}
       ]
     },
     "leapWho": {

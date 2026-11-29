@@ -13,7 +13,6 @@ import {
   lensCulture,
   lensCulturesFor,
   lensErasFor,
-  lensStyleForVocabulary,
   STEAMPUNK_NAMES,
 } from "./lens";
 import { poolReaders } from "./coverageReaders";
@@ -83,8 +82,8 @@ export interface EntryTags {
   /** Era codes, or a range string such as "AN-MD". */
   e?: readonly string[] | string;
   t?: readonly string[];
-  /** True: fantastic only. */
-  h?: boolean;
+  /** The styles that draw a fantastic entry (style tables brief §3: it counts for those styles only). */
+  sty?: readonly string[];
   /** Regions the entry is restricted to. */
   r?: readonly string[];
   /** Region multipliers. */
@@ -188,7 +187,7 @@ export function makeRow(entry: EntryTags, o: RowOptions): CoverageRow {
   if (cultures) row.cultures = cultures;
   const eras = eraReading(o.module, rawEras);
   if (eras) row.eras = eras;
-  const styles = styleTags(entry, o.steampunk, rawEras);
+  const styles = styleTags(entry, o.steampunk);
   if (styles) row.styles = styles;
   if (entry.t && entry.t.length > 0) row.tones = [...entry.t];
   const regions = o.regions ? [...o.regions] : regionTags(entry);
@@ -196,12 +195,9 @@ export function makeRow(entry: EntryTags, o: RowOptions): CoverageRow {
   return row;
 }
 
-function styleTags(entry: EntryTags, steampunk: boolean | undefined, eras: readonly string[] | undefined): string[] | undefined {
+function styleTags(entry: EntryTags, steampunk: boolean | undefined): string[] | undefined {
   if (steampunk) return ["steampunk"];
-  if (entry.h !== true) return undefined;
-  const readings = lensStyleForVocabulary({ h: true, e: eras });
-  const styles = [...new Set(readings.map((r) => r.style))];
-  return styles.length > 0 ? styles : undefined;
+  return entry.sty && entry.sty.length > 0 ? [...entry.sty] : undefined;
 }
 
 // ── Tables ──────────────────────────────────────────────────────────────────

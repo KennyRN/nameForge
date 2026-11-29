@@ -9,8 +9,8 @@ import { listsUsed, wordListRows } from "../coverageUse";
 
 const LISTS = thingData.lists as unknown as Record<string, unknown[]>;
 const ROSTER = addNorth5c(bynameData.cultures as { key: string }[], (c) => c).map((c) => c.key);
-type Shape = { m: string; k: string[] | string; e?: string };
-type KindSet = { k: string; c: string[]; e?: string };
+type Shape = { m: string; k: string[] | string; e?: string; sty?: string[] };
+type KindSet = { k: string; c: string[]; e?: string; sty?: string[] };
 
 function rows(moduleKey: string, section: string): CoverageRow[] {
   const out: CoverageRow[] = [];
@@ -19,12 +19,12 @@ function rows(moduleKey: string, section: string): CoverageRow[] {
     const eras = s.e && s.e !== "all" ? s.e : undefined;
     // A pattern serves the kinds it lists ("*": every kind, so open).
     const kinds = Array.isArray(s.k) ? s.k : [undefined];
-    for (const kind of kinds) out.push(makeRow({ e: eras }, { module: section, source: "shapes", type: "shape", ...(kind ? { kind } : {}) }));
+    for (const kind of kinds) out.push(makeRow({ e: eras, sty: s.sty }, { module: section, source: "shapes", type: "shape", ...(kind ? { kind } : {}) }));
   }
   // Kinds only some cultures have (bells in China and Korea, mirrors in the Americas): culture-restricted whole kinds.
   const kinds = new Set((thingData.kinds as { module: string; key: string }[]).filter((k) => k.module === moduleKey).map((k) => k.key));
   for (const set of (thingData.kindSet as unknown as KindSet[]).filter((x) => kinds.has(x.k))) {
-    out.push(makeRow({ c: set.c, e: set.e }, { module: section, source: "kindSet", type: "word", kind: set.k }));
+    out.push(makeRow({ c: set.c, e: set.e, sty: set.sty }, { module: section, source: "kindSet", type: "word", kind: set.k }));
   }
   out.push(...wordListRows(LISTS, listsUsed(LISTS, shapes), { module: section }));
   out.push(...vocabularyRows(section));

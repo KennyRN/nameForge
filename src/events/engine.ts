@@ -4,6 +4,7 @@
 // vocabulary packs); places, peoples, realms, people and figures come from the route engine, dynasties
 // from realms, epithets from bynames, colours and numbers from group names. No Obsidian imports.
 
+import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -66,6 +67,7 @@ export interface EventShape {
   e?: RouteEra[];
   c?: string[];
   t?: GroupTone[];
+  sty?: string[];
   h?: boolean;
   /** §5.2: only at these scales. */
   sc?: EventScale[];
@@ -150,6 +152,8 @@ export interface EventBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Style tables brief §2: the route this name takes. */
+  route?: StyleRoute;
   /** Brief §16: the culture asked for, whose saints and saint wording the names take. */
   saintCulture: string;
   rng: () => number;
@@ -188,7 +192,7 @@ const SF_LISTS = new Set(["star", "spaceLand"]);
 
 function vocabPool(ctx: Ctx, pool: string): [VocabEntry, number][] {
   const only = ctx.shape?.only?.[pool];
-  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic })
+  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route })
     .filter(([e]) => (!only || only.includes(e.w)) && !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t)))
     .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone)])
     .filter(([, w]) => w > 0);
@@ -367,8 +371,8 @@ function shapeWeight(ctx: Ctx, s: EventShape): number {
   const c = ctx.culture;
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
-  if (s.h !== undefined && s.h !== ctx.fantastic) return 0;
-  if (c.sensitive && (s.h || LIGHT_OR_GRIM(s.t))) return 0;
+  if (!styleAllows(s, ctx)) return 0;
+  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
   if (s.sc && !s.sc.includes(ctx.scale)) return 0;
   if (s.purge && ctx.tone === "light") return 0;
   if (CASTE.has(c.key) && s.p.includes("{trade")) return 0;
@@ -471,7 +475,9 @@ function generateEventNamesCore(options: EventOptions): EventBatch {
   const build = (kind: EventKind, extra: Partial<Ctx> = {}, only?: string): EventName | undefined => {
     for (let i = 0; i < 20; i++) {
       const ctx = newCtx(extra);
-      const s = pickWeighted(plans(ctx, kind, only ?? options.shape), rng);
+      const routed = routePlans(plans(ctx, kind, only ?? options.shape), (x) => x, { era, fantastic, culture: culture.key }, rng);
+      ctx.route = routed.route;
+      const s = pickWeighted(routed.list, rng);
       if (!s) return undefined;
       ctx.shape = s;
       let raw = renderPattern(ctx, s.p);
@@ -481,7 +487,7 @@ function generateEventNamesCore(options: EventOptions): EventBatch {
       const text = eventCapitals(raw);
       if (!acceptable(text, s)) continue;
       const tones = new Set<GroupTone>([...(s.t ?? []), ...ctx.drawn]);
-      return {
+      const named: EventName = {
         text,
         kind,
         shape: s.p,
@@ -491,6 +497,7 @@ function generateEventNamesCore(options: EventOptions): EventBatch {
         ...(ctx.people ? { people: ctx.people } : {}),
         ...(ctx.realm ? { realm: ctx.realm } : {}),
       };
+      return ctx.route === "style" ? markStyled(named) : named;
     }
     return undefined;
   };

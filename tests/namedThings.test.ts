@@ -184,10 +184,12 @@ test("§16.3: grimoires and (outside chinese, aztec, maya, egyptian) mirrors onl
   for (const c of THING_CULTURES) {
     for (const era of ERAS) {
       assert.ok(!thingKindsOffered("book", c.key, era, false).some((k) => k.key === "grimoire"), c.key);
-      assert.ok(thingKindsOffered("book", c.key, era, true).some((k) => k.key === "grimoire"), c.key);
+      // Style tables brief, batch 7a-1 Part C: both are high fantasy's own, so only its eras offer them.
+      const high = ["AN", "MD", "EM"].includes(era);
+      assert.equal(thingKindsOffered("book", c.key, era, true).some((k) => k.key === "grimoire"), high, `${c.key} ${era}`);
       const real = thingKindsOffered("treasure", c.key, era, false).some((k) => k.key === "mirror");
       assert.equal(real, ["chinese", "aztec", "maya", "egyptian"].includes(c.key), `${c.key} ${era}`);
-      assert.ok(thingKindsOffered("treasure", c.key, era, true).some((k) => k.key === "mirror"));
+      assert.equal(thingKindsOffered("treasure", c.key, era, true).some((k) => k.key === "mirror"), high || real, `${c.key} ${era}`);
     }
   }
 });

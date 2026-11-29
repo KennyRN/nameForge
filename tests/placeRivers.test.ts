@@ -51,13 +51,13 @@ test("kinds and classes are the brief's §5.4", () => {
 });
 
 test("every non-delegated kind has at least six own shapes open to General, in common English", () => {
-  const shapes = placesData.shapes[M] as Record<string, { p: string; c?: string[]; h?: boolean; f: string }[]>;
+  const shapes = placesData.shapes[M] as Record<string, { p: string; c?: string[]; h?: boolean; sty?: string[]; f: string }[]>;
   for (const kind of wildsKinds(M)) {
     if (kind.sources?.delegate) {
       assert.equal(shapes[kind.key], undefined, `${kind.key} is delegated: no shapes of its own`);
       continue;
     }
-    const open = shapes[kind.key].filter((s) => !s.c && s.h === undefined && (s.f as string) !== "fixed");
+    const open = shapes[kind.key].filter((s) => !s.c && s.h === undefined && !s.sty && (s.f as string) !== "fixed");
     assert.ok(open.length >= 6, `${kind.key}: ${open.length} open shapes`);
   }
 });
