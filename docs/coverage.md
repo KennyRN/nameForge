@@ -10,11 +10,11 @@ Targets: core 30 words and 10 shapes; second tier 12 and 4; local 4 and 1. Live 
 
 | module | English | Welsh | Scottish | Irish | Cornish | Celtic | Norse | Scandinavian | German | French | Dutch | Spanish | Portuguese | Iberian | Italian | Roman | Greek | Byzantine | Greek and Byzantine | Slavic | Turkic | Mongol | Turkic and Mongol steppe | Arabic | Persian | Arabic and Persian | Egyptian | Ethiopian | Bantu | West African | Indian | Chinese | Japanese | Korean | Aztec | Maya | Andean | Polynesian | American |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| route names | 84/60 | 45/22 | 45/32 | 45/22 | 45/22 | 35/17 | 37/37 | 30/34 | 30/40 | 34/11 | 30/10 | 34/11 | 34/11 | 16/11 | 30/10 | 55/15 | 34/11 | 34/11 | 20/13 | 40/17 | 30/10 | 30/10 | 19/15 | 30/10 | 30/10 | 19/15 | 59/14 | 34/13 | 34/11 | 34/15 | 80/15 | 83/16 | 85/14 | 79/14 | 79/13 | 79/13 | 78/13 | 81/13 | 75/10 |
-| streets and districts | 146/35 | 64/22 | 88/21 | 64/21 | 64/21 | 63/10 | 60/15 | 54/15 | 60/15 | 45/15 | 30/10 | 45/15 | 45/15 | 27/9 | 30/10 | 49/24 | 45/15 | 45/15 | 32/14 | 52/22 | 30/10 | 30/10 | 18/8 | 30/10 | 30/10 | 27/10 | 35/15 | 34/12 | 34/12 | 34/17 | 38/16 | 41/19 | 42/18 | 39/15 | 41/16 | 39/14 | 33/12 | 32/13 | 30/10 |
-| inns and taverns | 147/13 | 73/15 | 97/15 | 73/15 | 73/15 | 68/4 | 57/15 | 54/15 | 60/16 | 54/10 | 30/10 | 54/10 | 54/10 | 36/4 | 30/10 | 59/16 | 54/10 | 54/10 | 40/8 | 56/14 | 30/10 | 30/10 | 15/8 | 30/10 | 30/10 | 32/10 | 31/13 | 31/12 | 31/12 | 32/14 | 43/15 | 67/10 | 53/10 | 61/10 | 35/13 | 34/13 | 31/12 | 31/12 | 30/10 |
-| buildings and landmarks | 145/22 | 71/22 | 95/22 | 71/22 | 71/23 | 66/12 | 57/15 | 54/14 | 60/15 | 57/18 | 30/10 | 57/18 | 57/18 | 39/12 | 30/10 | 79/22 | 57/18 | 57/18 | 41/14 | 57/22 | 30/10 | 30/10 | 14/6 | 30/10 | 30/10 | 41/10 | 33/15 | 31/12 | 32/11 | 31/14 | 56/17 | 76/14 | 71/15 | 73/14 | 40/14 | 38/16 | 32/13 | 33/12 | 32/10 |
-| monuments and statues | 146/17 | 73/18 | 97/18 | 73/18 | 73/18 | 69/8 | 58/15 | 54/14 | 60/14 | 36/14 | 30/10 | 36/14 | 36/14 | 18/8 | 30/10 | 38/20 | 36/14 | 36/14 | 20/11 | 37/18 | 30/10 | 30/10 | 13/7 | 30/10 | 30/10 | 13/7 | 33/17 | 31/14 | 30/12 | 30/13 | 31/15 | 33/16 | 31/13 | 33/13 | 30/12 | 31/13 | 30/10 | 30/10 | 30/10 |
+| route names | 84/60 | 45/22 | 45/32 | 45/22 | 45/22 | 35/17 | 37/37 | 30/34 | 30/40 | 35/11 | 31/10 | 35/11 | 35/11 | 17/11 | 31/10 | 56/15 | 35/11 | 35/11 | 21/13 | 41/17 | 31/10 | 31/10 | 20/15 | 31/10 | 31/10 | 20/15 | 59/14 | 35/13 | 35/11 | 35/15 | 80/15 | 83/16 | 85/14 | 79/14 | 79/13 | 79/13 | 78/13 | 81/13 | 75/10 |
+| streets and districts | 146/35 | 64/22 | 88/21 | 64/21 | 64/21 | 66/10 | 60/15 | 54/15 | 60/15 | 45/15 | 30/10 | 46/15 | 45/15 | 27/9 | 30/10 | 49/24 | 45/15 | 45/15 | 32/14 | 52/22 | 32/10 | 32/10 | 18/8 | 30/10 | 30/10 | 27/10 | 37/15 | 35/12 | 34/12 | 34/17 | 38/16 | 42/19 | 43/18 | 41/15 | 43/16 | 42/14 | 36/12 | 32/13 | 30/10 |
+| inns and taverns | 147/13 | 73/15 | 97/15 | 73/15 | 73/15 | 71/4 | 57/15 | 55/15 | 60/16 | 54/10 | 30/10 | 55/10 | 54/10 | 36/4 | 30/10 | 59/16 | 54/10 | 54/10 | 40/8 | 56/14 | 31/10 | 30/10 | 15/8 | 30/10 | 30/10 | 32/10 | 32/13 | 32/12 | 31/12 | 33/14 | 43/15 | 69/10 | 54/10 | 62/10 | 36/13 | 36/13 | 33/12 | 33/12 | 31/10 |
+| buildings and landmarks | 145/22 | 71/22 | 95/22 | 71/22 | 71/23 | 69/12 | 57/15 | 54/14 | 60/15 | 58/18 | 31/10 | 60/18 | 59/18 | 39/12 | 31/10 | 80/22 | 58/18 | 59/18 | 41/14 | 58/22 | 32/10 | 31/10 | 14/6 | 31/10 | 31/10 | 41/10 | 35/15 | 33/12 | 34/11 | 33/14 | 57/17 | 77/14 | 72/15 | 75/14 | 41/14 | 40/16 | 34/13 | 34/12 | 33/10 |
+| monuments and statues | 146/17 | 73/18 | 97/18 | 73/18 | 73/18 | 72/8 | 58/15 | 54/14 | 60/14 | 36/14 | 30/10 | 36/14 | 37/14 | 18/8 | 30/10 | 38/20 | 36/14 | 36/14 | 20/11 | 37/18 | 31/10 | 30/10 | 13/7 | 30/10 | 30/10 | 13/7 | 35/17 | 32/14 | 31/12 | 31/13 | 31/15 | 33/16 | 31/13 | 35/13 | 32/12 | 33/13 | 32/10 | 31/10 | 30/10 |
 | settlement names | 102/109 | 205/95 | 247/217 | 170/97 | 195/84 | 25/116 | 199/98 | 302/182 | 350/186 | 230/116 | 225/93 | 280/108 | 245/111 | not offered | 205/111 | 141/160 | 230/103 | 215/97 | not offered | 112/148 | 315/102 | 295/86 | not offered | 340/120 | 295/121 | **0/105** | 355/176 | 167/89 | 266/105 | 215/114 | 350/145 | 225/148 | 278/130 | 273/103 | 420/182 | 530/192 | 265/186 | 265/194 | 260/137 |
 | settlement kit (no tables of its own) | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
 | events and eras | 46/11 | 49/12 | 47/12 | 48/12 | 41/12 | 15/6 | 45/12 | 43/12 | 48/10 | 49/10 | 50/10 | 47/10 | 50/10 | 15/4 | 47/10 | 48/12 | 49/10 | 49/10 | 15/4 | 45/12 | 45/10 | 51/10 | 15/7 | 46/10 | 50/10 | 31/9 | 57/14 | 60/12 | 51/12 | 57/15 | 48/12 | 83/15 | 83/13 | 82/15 | 59/13 | 56/13 | 46/10 | 49/10 | 48/10 |
@@ -22,19 +22,19 @@ Targets: core 30 words and 10 shapes; second tier 12 and 4; local 4 and 1. Live 
 | calendars and festivals | 98/12 | 88/11 | 88/11 | 85/11 | 84/11 | 35/5 | 75/11 | 106/11 | 55/10 | 52/10 | 52/10 | 56/10 | 46/10 | 15/4 | 55/10 | 88/13 | 55/10 | 43/10 | 40/5 | 87/10 | 45/10 | 49/10 | 25/5 | 47/10 | 46/10 | 25/4 | 64/10 | 56/10 | 58/12 | 54/12 | 53/10 | 112/11 | 117/11 | 103/11 | 70/13 | 35/13 | excluded | excluded | 33/10 |
 | sky lore | 62/10 | 49/10 | 49/10 | 51/10 | 49/10 | 18/4 | 48/10 | 53/10 | 44/10 | 43/10 | 43/10 | 44/10 | 40/10 | 15/4 | 41/10 | 72/10 | 41/10 | 43/10 | 47/4 | 44/10 | 43/10 | 46/10 | 22/4 | 41/10 | 43/10 | 21/4 | 46/10 | 43/10 | 46/10 | 41/10 | 44/10 | 54/10 | 51/10 | 49/10 | 48/10 | 46/10 | excluded | excluded | 43/10 |
 | mountains | 64/118 + profile | 34/36 | 34/12 | 34/12 | 34/12 | 17/6 + profile | 33/14 + profile | 30/14 | 30/22 | 34/10 | excluded | 34/10 | 34/10 | 16/10 | 30/10 | 34/10 + profile | 34/10 | 34/10 | 18/10 + profile | 35/10 + profile | 30/10 | 30/10 | 13/10 + profile | 30/10 | 30/10 | 13/10 + profile | 33/10 + profile | 30/10 + profile | 32/10 + profile | 31/10 + profile | 35/12 + profile | 36/12 + profile | 33/12 + profile | 34/12 + profile | 35/10 + profile | 33/10 + profile | 34/10 + profile | 32/10 + profile | 30/10 |
-| forests and woods | 64/75 + profile | 34/36 | 34/84 | 34/12 | 34/36 | 17/6 + profile | 31/38 + profile | 30/38 | 30/136 | 34/12 | 30/10 | 34/12 | 34/12 | 16/12 | 30/10 | 35/12 + profile | 34/12 | 34/12 | 16/12 + profile | 35/12 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 32/10 + profile | 32/10 + profile | 34/10 + profile | 34/10 + profile | 35/10 + profile | 34/10 + profile | 32/10 + profile | 32/10 + profile | 33/10 + profile | 31/10 + profile | 30/10 |
+| forests and woods | 64/75 + profile | 34/36 | 34/84 | 34/12 | 34/36 | 18/6 + profile | 31/38 + profile | 30/38 | 30/136 | 34/12 | 30/10 | 34/12 | 34/12 | 16/12 | 30/10 | 35/12 + profile | 34/12 | 34/12 | 16/12 + profile | 35/12 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 32/10 + profile | 32/10 + profile | 34/10 + profile | 34/10 + profile | 35/10 + profile | 34/10 + profile | 32/10 + profile | 32/10 + profile | 33/10 + profile | 31/10 + profile | 30/10 |
 | deserts | **4/0 + profile** | **4/0** | **4/0** | **4/0** | **4/0** | **5/0 + profile** | **12/4 + profile** | **12/4** | **0/0** | excluded | excluded | excluded | excluded | excluded | excluded | excluded | excluded | excluded | excluded | excluded | 30/10 | 30/10 | 13/5 + profile | 30/10 | 30/10 | 12/6 + profile | 31/11 + profile | 30/11 + profile | 30/10 + profile | 31/11 + profile | 34/5 + profile | 36/4 + profile | excluded | excluded | 32/10 + profile | 32/10 + profile | 33/10 + profile | excluded | 30/10 |
-| moors and heaths | 64/22 + profile | 34/12 | 34/12 | 34/12 | 34/12 | 17/6 + profile | 30/13 + profile | 30/13 | 30/87 | 34/12 | 30/10 | 34/12 | 34/12 | 16/12 | 30/10 | 34/12 + profile | 34/12 | 34/12 | 16/12 + profile | 34/12 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 32/10 + profile | 32/10 + profile | 32/10 + profile | excluded | 30/10 |
-| wetlands | 65/69 + profile | 34/11 | 34/107 | 34/11 | 34/35 | 17/5 + profile | 30/35 + profile | 30/35 | 30/42 | 34/11 | 30/10 | 34/11 | 34/11 | 16/11 | 30/10 | 34/11 + profile | 34/11 | 34/11 | 16/11 + profile | 34/11 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 31/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 34/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 34/10 + profile | 32/10 + profile | 32/10 + profile | 30/10 + profile | 30/10 |
-| grasslands | 64/71 + profile | 34/37 | 34/85 | 34/13 | 34/37 | 17/7 + profile | 31/62 + profile | 30/62 | 30/111 | 34/11 | 30/10 | 34/11 | 34/11 | 16/11 | 30/10 | 34/11 + profile | 34/11 | 34/11 | 16/11 + profile | 35/11 + profile | 30/10 | 30/10 | 13/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 33/10 + profile | 33/10 + profile | 34/10 + profile | 33/10 + profile | 32/10 + profile | 32/10 + profile | 33/10 + profile | 30/10 + profile | 30/10 |
-| lands and territories | 61/356 + profile | 31/34 | 31/106 | 31/10 | 31/34 | 13/4 + profile | 30/109 + profile | 30/109 | 30/141 | 31/10 | 30/10 | 31/10 | 31/10 | 13/10 | 30/10 | 31/10 + profile | 31/10 | 31/10 | 13/10 + profile | 31/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 |
+| moors and heaths | 64/22 + profile | 34/12 | 34/12 | 34/12 | 34/12 | 18/6 + profile | 30/13 + profile | 30/13 | 30/87 | 34/12 | 30/10 | 34/12 | 34/12 | 16/12 | 30/10 | 34/12 + profile | 34/12 | 34/12 | 16/12 + profile | 34/12 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 32/10 + profile | 32/10 + profile | 32/10 + profile | excluded | 30/10 |
+| wetlands | 65/69 + profile | 34/11 | 34/107 | 34/11 | 34/35 | 17/5 + profile | 30/35 + profile | 30/35 | 30/42 | 34/11 | 30/10 | 34/11 | 35/11 | 16/11 | 30/10 | 34/11 + profile | 34/11 | 34/11 | 16/11 + profile | 34/11 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 31/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 34/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 34/10 + profile | 32/10 + profile | 32/10 + profile | 30/10 + profile | 30/10 |
+| grasslands | 64/71 + profile | 34/37 | 34/85 | 34/13 | 34/37 | 17/7 + profile | 31/62 + profile | 30/62 | 30/111 | 35/11 | 30/10 | 36/11 | 36/11 | 18/11 | 31/10 | 35/11 + profile | 35/11 | 34/11 | 17/11 + profile | 35/11 + profile | 30/10 | 31/10 | 13/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 33/10 + profile | 33/10 + profile | 34/10 + profile | 33/10 + profile | 32/10 + profile | 32/10 + profile | 33/10 + profile | 30/10 + profile | 30/10 |
+| lands and territories | 61/356 + profile | 31/34 | 31/106 | 31/10 | 31/34 | 13/4 + profile | 30/109 + profile | 30/109 | 30/141 | 31/10 | 30/10 | 32/10 | 32/10 | 14/10 | 31/10 | 31/10 + profile | 31/10 | 31/10 | 13/10 + profile | 31/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 |
 | rivers and inland waters | 61/181 + profile | 31/51 | 31/123 | 31/27 | 31/51 | 13/21 + profile | 30/14 + profile | 30/14 | 30/133 | 31/10 | 30/10 | 31/10 | 31/10 | 13/10 | 30/10 | 31/10 + profile | 31/10 | 31/10 | 14/10 + profile | 31/10 + profile | 30/10 | 30/10 | 14/10 + profile | 30/10 | 30/10 | 12/10 + profile | 31/10 + profile | 30/10 + profile | 32/10 + profile | 31/10 + profile | 31/10 + profile | 34/10 + profile | 33/10 + profile | 32/10 + profile | 31/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | 30/10 |
 | hills and valleys | 62/273 + profile | 32/47 | 32/95 | 32/23 | 32/47 | 14/17 + profile | 30/112 + profile | 30/112 | 30/141 | 32/10 | 30/10 | 32/10 | 32/10 | 14/10 | 30/10 | 32/10 + profile | 32/10 | 32/10 | 14/10 + profile | 32/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 |
-| farmland and countryside | 61/359 + profile | 31/37 | 31/109 | 31/13 | 31/37 | 13/7 + profile | 30/110 + profile | 30/110 | 30/138 | 31/10 | 30/10 | 31/10 | 31/10 | 13/10 | 30/10 | 31/10 + profile | 31/10 | 31/10 | 13/10 + profile | 31/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 |
+| farmland and countryside | 61/359 + profile | 32/37 | 31/109 | 31/13 | 31/37 | 13/7 + profile | 30/110 + profile | 30/110 | 30/138 | 31/10 | 30/10 | 32/10 | 32/10 | 14/10 | 30/10 | 31/10 + profile | 31/10 | 31/10 | 13/10 + profile | 31/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 |
 | stars and space | **1/0 + profile** | **1/0 + profile** | **1/0 + profile** | **1/0 + profile** | **1/0 + profile** | **1/0 + profile** | **0/0 + profile** | **0/0 + profile** | not offered | 1/0 (deferred: styles) | 0/0 (deferred: styles) | 1/0 (deferred: styles) | 1/0 (deferred: styles) | 1/0 (deferred: styles) | 0/0 (deferred: styles) | 1/0 (deferred: styles) | 1/0 (deferred: styles) | 1/0 (deferred: styles) | 1/0 (deferred: styles) | 1/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 2/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 2/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 3/0 (deferred: styles) | 2/0 (deferred: styles) | 0/0 (deferred: styles) | 2/0 (deferred: styles) | 0/0 (deferred: styles) |
-| seas and bays | 67/185 + profile | 30/51 | 30/27 | 30/27 | 30/51 | 14/21 + profile | 38/19 + profile | 30/16 | 30/68 | 30/11 | 30/10 | 30/11 | 30/11 | 12/11 | 30/10 | 32/11 + profile | 30/11 | 30/11 | 21/11 + profile | 30/11 + profile | 30/10 | 30/10 | 14/10 + profile | 30/10 | 30/10 | 13/10 + profile | 32/10 + profile | 30/10 + profile | 32/10 + profile | 31/10 + profile | 38/11 + profile | 34/10 + profile | 33/10 + profile | 31/10 + profile | 33/10 + profile | 31/10 + profile | 32/10 + profile | 36/10 + profile | 30/10 |
-| coasts and islands | 61/54 + profile | 31/42 | 31/42 | 31/42 | 31/42 | 13/36 + profile | 30/34 + profile | 30/22 | 30/19 | 31/13 | 30/10 | 31/13 | 31/13 | 13/13 | 30/10 | 31/15 + profile | 31/13 | 31/13 | 14/15 + profile | 31/13 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 |
-| sea charts | 60/181 + profile | 30/51 | 30/99 | 30/27 | 30/51 | 14/21 + profile | 31/110 + profile | 30/107 | 30/16 | 30/10 | 30/10 | 30/10 | 30/10 | 12/10 | 30/10 | 30/10 + profile | 30/10 | 30/10 | 13/10 + profile | 30/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 33/11 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 |
+| seas and bays | 67/185 + profile | 30/51 | 30/27 | 30/27 | 30/51 | 14/21 + profile | 39/19 + profile | 31/16 | 30/68 | 30/11 | 30/10 | 30/11 | 31/11 | 12/11 | 30/10 | 32/11 + profile | 30/11 | 30/11 | 21/11 + profile | 30/11 + profile | 30/10 | 30/10 | 14/10 + profile | 30/10 | 30/10 | 13/10 + profile | 32/10 + profile | 30/10 + profile | 33/10 + profile | 31/10 + profile | 38/11 + profile | 34/10 + profile | 33/10 + profile | 31/10 + profile | 33/10 + profile | 31/10 + profile | 32/10 + profile | 36/10 + profile | 30/10 |
+| coasts and islands | 61/54 + profile | 31/42 | 31/42 | 31/42 | 31/42 | 13/36 + profile | 30/34 + profile | 30/22 | 30/19 | 31/13 | 30/10 | 31/13 | 31/13 | 13/13 | 30/10 | 31/15 + profile | 31/13 | 31/13 | 14/15 + profile | 31/13 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 |
+| sea charts | 60/181 + profile | 30/51 | 31/99 | 30/27 | 31/51 | 14/21 + profile | 32/110 + profile | 31/107 | 30/16 | 30/10 | 30/10 | 30/10 | 30/10 | 12/10 | 30/10 | 30/10 + profile | 30/10 | 30/10 | 13/10 + profile | 30/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 33/11 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 |
 | hyperspace charts | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) | 0/0 (deferred: styles) |
 | epithets and bynames | 70/10 | 54/10 | 53/10 | 49/10 | 50/10 | 19/4 | 56/10 | 51/10 | 49/10 | 52/10 | 48/10 | 52/10 | 48/10 | 15/4 | 49/10 | 57/10 | 48/10 | 52/10 | 26/4 | 52/10 | 47/10 | 52/10 | 28/4 | 48/10 | 51/10 | 23/4 | 56/10 | 50/10 | 57/10 | 52/10 | 56/10 | 52/10 | 56/10 | 52/10 | 52/10 | 56/10 | 51/10 | 52/10 | 51/10 |
 | titles and honourifics | 68/10 | 51/10 | 50/10 | 48/10 | 59/10 | 20/4 | 46/10 | 53/10 | 47/10 | 47/10 | 52/10 | 49/10 | 50/10 | 15/4 | 49/10 | 56/10 | 45/10 | 53/10 | 24/4 | 54/10 | 45/10 | 51/10 | 21/4 | 49/10 | 46/10 | 23/4 | 55/10 | 58/10 | 52/10 | 53/10 | 55/10 | 52/10 | 57/10 | 54/10 | 53/10 | 58/10 | 51/10 | 53/10 | 47/10 |
@@ -45,7 +45,7 @@ Targets: core 30 words and 10 shapes; second tier 12 and 4; local 4 and 1. Live 
 | realms and polities | 53/10 + profile | 52/10 + profile | 50/10 + profile | 47/10 + profile | 50/10 + profile | 18/4 + profile | 49/10 + profile | 49/10 + profile | 49/10 | 47/10 | 47/10 | 48/10 | 47/10 | 15/4 | 48/10 | 50/10 + profile | 49/10 | 48/10 | 19/4 + profile | 52/10 + profile | 37/10 | 38/10 | 23/4 + profile | 37/10 | 37/10 | 22/4 + profile | 41/10 + profile | 39/10 + profile | 39/10 + profile | 39/10 + profile | 40/10 + profile | 39/10 + profile | 41/10 + profile | 38/10 + profile | 38/10 + profile | 38/10 + profile | 37/10 | 37/10 | 36/10 |
 | peoples and tongues | 47/10 + profile | 45/10 + profile | 49/10 + profile | 49/10 + profile | 45/10 + profile | 15/4 + profile | 49/10 + profile | 49/10 + profile | 49/10 | 49/10 | 49/10 | 47/10 | 49/10 | 15/4 | 49/10 | 48/10 + profile | 49/10 | 49/10 | 15/4 + profile | 49/10 + profile | 48/10 | 49/10 | 15/4 + profile | 48/10 | 48/10 | 15/4 + profile | 49/10 + profile | 49/10 + profile | 49/10 + profile | 48/10 + profile | 48/10 + profile | 49/10 + profile | 49/10 + profile | 49/10 + profile | 49/10 + profile | 48/10 + profile | 48/10 + profile | 49/10 + profile | 48/10 + profile |
 | deities | 75/11 + profile | 62/10 + profile | 62/10 + profile | 61/10 + profile | 62/10 + profile | 31/4 + profile | 63/11 + profile | 62/11 + profile | 46/10 | 46/10 | 46/10 | 45/10 | 46/10 | 15/4 | 45/10 | 58/10 | 45/10 | 46/10 | 22/4 | 58/10 | 46/10 | 46/10 | 25/6 + profile | 45/10 | 46/10 | 28/5 + profile | 57/10 + profile | 55/10 | 64/10 + profile | 61/10 + profile | 59/10 + profile | 57/10 + profile | 60/10 + profile | 57/10 + profile | 65/11 + profile | 60/11 + profile | excluded | excluded | 46/10 |
-| sacred places | 90/10 + profile | 30/10 | 30/10 | 30/10 | 30/10 | 28/4 + profile | 47/10 + profile | 30/10 | 30/10 | 30/10 | 30/10 | 30/10 | 30/10 | 12/10 | 30/10 | 42/10 | 30/10 | 30/10 | 19/10 | 42/10 | 30/10 | 30/10 | 22/10 + profile | 30/10 | 30/10 | 25/10 + profile | 41/10 + profile | 40/10 | 48/10 + profile | 45/10 + profile | 43/10 + profile | 42/10 + profile | 44/10 + profile | 41/10 + profile | 49/10 + profile | 44/10 + profile | excluded | excluded | 30/10 |
+| sacred places | 90/10 + profile | 30/10 | 30/10 | 30/10 | 30/10 | 28/4 + profile | 47/10 + profile | 30/10 | 30/10 | 30/10 | 30/10 | 31/10 | 31/10 | 13/10 | 30/10 | 42/10 | 30/10 | 30/10 | 19/10 | 42/10 | 30/10 | 30/10 | 22/10 + profile | 30/10 | 30/10 | 25/10 + profile | 41/10 + profile | 40/10 | 48/10 + profile | 45/10 + profile | 43/10 + profile | 42/10 + profile | 44/10 + profile | 41/10 + profile | 49/10 + profile | 44/10 + profile | excluded | excluded | 30/10 |
 | tribes and kin groups | 46/10 | 48/10 | 48/10 | 48/10 | 48/10 | **10/0** | 41/10 | 46/10 | 46/10 | 41/10 | 46/10 | 41/10 | 41/10 | 23/4 | 46/10 | 46/10 | 41/10 | 41/10 | 28/4 | 41/10 | 40/10 | 40/10 | 22/4 | 39/10 | 39/10 | 22/4 | 39/10 | 39/10 | 37/10 | 38/10 | 39/10 | 41/10 | 41/10 | 41/10 | 40/10 | 40/10 | 39/10 | 43/10 | not offered |
 | faiths and mystic orders | 50/10 | 55/10 | 49/10 | 49/10 | 53/10 | 18/4 | 44/10 | 43/10 | 45/10 | 52/10 | 46/10 | 54/10 | 52/10 | 19/4 | 57/10 | 56/10 | 51/10 | 54/10 | 23/4 | 47/10 | 47/10 | 46/10 | 15/4 | 51/10 | 50/10 | 17/4 | 41/10 | 52/10 | 45/10 | 51/10 | 53/10 | 53/12 | 55/12 | 52/12 | 48/10 | 48/10 | 52/10 | 50/10 | not offered |
 | armies and martial orders | 56/10 | 47/10 | 49/10 | 43/10 | 46/10 | 17/4 | 53/10 | 54/10 | 56/10 | 50/10 | 54/10 | 52/10 | 48/10 | 18/4 | 53/10 | 54/10 | 51/10 | 47/10 | 21/4 | 52/10 | 50/10 | 56/10 | 21/4 | 46/10 | 47/10 | 16/4 | 42/10 | 42/10 | 51/10 | 43/10 | 49/10 | 47/10 | 48/10 | 49/10 | 44/10 | 45/10 | 43/10 | 46/10 | not offered |
@@ -97,11 +97,11 @@ Era-restricted entries per module (target 12 per era the module offers). Land mo
 
 | module | AN | MD | EM | ST | MO | NF | IS |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| route names | 456 | 472 | 475 | 720 | 417 | 150 | 168 |
-| streets and districts | 362 | 371 | 348 | 657 | 268 | 70 | 68 |
-| inns and taverns | 361 | 371 | 355 | 624 | 241 | 26 | 26 |
-| buildings and landmarks | 366 | 382 | 362 | 635 | 246 | 35 | 35 |
-| monuments and statues | 445 | 437 | 382 | 605 | 256 | 25 | 23 |
+| route names | 456 | 494 | 497 | 742 | 437 | 150 | 168 |
+| streets and districts | 351 | 363 | 351 | 660 | 271 | 70 | 68 |
+| inns and taverns | 349 | 365 | 361 | 629 | 246 | 26 | 26 |
+| buildings and landmarks | 372 | 400 | 391 | 647 | 254 | 37 | 37 |
+| monuments and statues | 433 | 425 | 382 | 605 | 256 | 25 | 23 |
 | settlement names | 624 | 1355 | 988 | 1141 | 1168 | **0** | 885 |
 | settlement kit | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
 | events and eras | 220 | 302 | 304 | 240 | 253 | 28 | 31 |
@@ -114,14 +114,14 @@ Era-restricted entries per module (target 12 per era the module offers). Land mo
 | moors and heaths (land) | 322 | 310 | 525 | 525 | 525 | **5** | **5** |
 | wetlands (land) | 334 | 319 | 541 | 541 | 541 | **5** | **5** |
 | grasslands (land) | 331 | 319 | 548 | 548 | 548 | **4** | **4** |
-| lands and territories (land) | 330 | 315 | 542 | 542 | 542 | **0** | **0** |
+| lands and territories (land) | 330 | 318 | 546 | 546 | 546 | **0** | **0** |
 | rivers and inland waters (land) | 333 | 320 | 541 | 541 | 541 | **0** | **0** |
 | hills and valleys (land) | 330 | 315 | 537 | 537 | 537 | **0** | **0** |
 | farmland and countryside (land) | 330 | 316 | 539 | 539 | 539 | **0** | **0** |
 | stars and space | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
 | seas and bays (land) | 340 | 322 | 537 | 537 | 537 | **0** | **1** |
 | coasts and islands (land) | 331 | 315 | 539 | 539 | 539 | **0** | **0** |
-| sea charts (land) | 331 | 318 | 558 | 558 | 558 | **0** | **0** |
+| sea charts (land) | 331 | 319 | 559 | 559 | 559 | **0** | **0** |
 | hyperspace charts | **0** | **0** | **0** | **0** | **0** | 155 | 155 |
 | epithets and bynames | 291 | 380 | 223 | 212 | 223 | **0** | **0** |
 | titles and honourifics | 219 | 507 | 385 | 216 | 215 | **0** | **0** |
@@ -150,18 +150,18 @@ Style (words/shapes; target 16 and 4). Realistic is the default and isn't counte
 
 | module | historic or low fantasy | high or epic fantasy | contemporary fantasy | steampunk | dieselpunk | cyberpunk | post-apocalyptic | space opera |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| route names | **0/0** | 202/11 | 202/11 | **0/7** | **0/0** | **0/0** | **0/0** | 202/11 |
-| streets and districts | **0/0** | **108/0** | **108/0** | 21/10 | **0/0** | **0/0** | **0/0** | **108/0** |
-| inns and taverns | **0/0** | 117/6 | 117/6 | **9/6** | **0/0** | **0/0** | **0/0** | 117/6 |
+| route names | **0/0** | 200/11 | 200/11 | **0/7** | **0/0** | **0/0** | **0/0** | 200/11 |
+| streets and districts | **0/0** | **117/0** | **117/0** | 21/10 | **0/0** | **0/0** | **0/0** | **117/0** |
+| inns and taverns | **0/0** | 126/6 | 126/6 | **9/6** | **0/0** | **0/0** | **0/0** | 126/6 |
 | buildings and landmarks | **0/0** | **110/0** | **110/0** | **18/3** | **0/0** | **0/0** | **0/0** | **110/0** |
-| monuments and statues | **0/0** | 108/9 | 108/9 | **6/3** | **0/0** | **0/0** | **0/0** | 108/9 |
+| monuments and statues | **0/0** | 119/9 | 119/9 | **6/3** | **0/0** | **0/0** | **0/0** | 119/9 |
 | settlement names | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** |
 | settlement kit | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** | **0/0** |
 | events and eras | **0/0** | 120/70 | 120/70 | **3/6** | **0/0** | **0/0** | **0/0** | 120/70 |
-| money and coins | **0/0** | 146/72 | 146/72 | **9/5** | **0/0** | **0/0** | **0/0** | 146/72 |
+| money and coins | **0/0** | 145/72 | 145/72 | **9/5** | **0/0** | **0/0** | **0/0** | 145/72 |
 | calendars and festivals | **0/0** | 120/74 | 120/74 | **0/2** | **0/0** | **0/0** | **0/0** | 120/74 |
 | sky lore | **0/0** | 120/71 | 120/71 | **0/0** | **0/0** | **0/0** | **0/0** | 120/71 |
-| mountains | **0/0** | 136/13 | 136/13 | **0/0** | **0/0** | **0/0** | **0/0** | 136/13 |
+| mountains | **0/0** | 134/13 | 134/13 | **0/0** | **0/0** | **0/0** | **0/0** | 134/13 |
 | forests and woods | **0/0** | 136/7 | 136/7 | **0/0** | **0/0** | **0/0** | **0/0** | 136/7 |
 | deserts | **0/0** | 70/5 | 70/5 | **0/0** | **0/0** | **0/0** | **0/0** | 70/5 |
 | moors and heaths | **0/0** | **133/3** | **133/3** | **0/0** | **0/0** | **0/0** | **0/0** | **133/3** |
@@ -1002,44 +1002,44 @@ Distinct entries across the reported modules; a shared pool counts once.
 | lens culture | words | shapes |
 | --- | --- | --- |
 | English | 2927 | 2475 |
-| Welsh | 2130 | 902 |
-| Scottish | 2257 | 1489 |
+| Welsh | 2131 | 902 |
+| Scottish | 2258 | 1489 |
 | Irish | 2056 | 687 |
-| Cornish | 2100 | 891 |
-| Celtic | 888 | 433 |
-| Norse | 2068 | 1131 |
-| Scandinavian | 2191 | 1192 |
+| Cornish | 2101 | 891 |
+| Celtic | 902 | 433 |
+| Norse | 2070 | 1131 |
+| Scandinavian | 2194 | 1192 |
 | German | 2154 | 1590 |
-| French | 2001 | 566 |
-| Dutch | 1920 | 513 |
-| Spanish | 2024 | 557 |
-| Portuguese | 1969 | 560 |
-| Iberian | 677 | 282 |
-| Italian | 1895 | 531 |
-| Roman | 2068 | 652 |
-| Greek | 1974 | 552 |
-| Byzantine | 1944 | 546 |
-| Greek and Byzantine | 806 | 306 |
-| Slavic | 1946 | 630 |
-| Turkic | 1951 | 532 |
-| Mongol | 1980 | 516 |
-| Turkic and Mongol steppe | 695 | 288 |
-| Arabic | 1992 | 550 |
-| Persian | 1960 | 551 |
-| Arabic and Persian | 736 | 407 |
-| Egyptian | 2078 | 640 |
-| Ethiopian | 1875 | 538 |
-| Bantu | 2024 | 551 |
-| West African | 1947 | 580 |
-| Indian | 2124 | 600 |
-| Chinese | 2202 | 657 |
-| Japanese | 2177 | 609 |
-| Korean | 2127 | 576 |
-| Aztec | 2235 | 640 |
-| Maya | 2282 | 651 |
-| Andean | 1967 | 629 |
-| Polynesian | 1931 | 618 |
-| American | 1968 | 582 |
+| French | 2004 | 566 |
+| Dutch | 1922 | 513 |
+| Spanish | 2035 | 557 |
+| Portuguese | 1980 | 560 |
+| Iberian | 683 | 282 |
+| Italian | 1899 | 531 |
+| Roman | 2071 | 652 |
+| Greek | 1977 | 552 |
+| Byzantine | 1947 | 546 |
+| Greek and Byzantine | 808 | 306 |
+| Slavic | 1948 | 630 |
+| Turkic | 1958 | 532 |
+| Mongol | 1985 | 516 |
+| Turkic and Mongol steppe | 696 | 288 |
+| Arabic | 1994 | 550 |
+| Persian | 1962 | 551 |
+| Arabic and Persian | 737 | 407 |
+| Egyptian | 2085 | 640 |
+| Ethiopian | 1882 | 538 |
+| Bantu | 2029 | 551 |
+| West African | 1952 | 580 |
+| Indian | 2125 | 600 |
+| Chinese | 2206 | 657 |
+| Japanese | 2180 | 609 |
+| Korean | 2134 | 576 |
+| Aztec | 2241 | 640 |
+| Maya | 2291 | 651 |
+| Andean | 1976 | 629 |
+| Polynesian | 1935 | 618 |
+| American | 1970 | 582 |
 | Ottoman & Barbary | 0 | 0 |
 | Swahili & Omani | 0 | 0 |
 | Malay & Indonesian | 0 | 0 |
@@ -1059,24 +1059,24 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | era | entries |
 | --- | --- |
-| AN ancient | 12808 |
-| MD medieval | 16591 |
-| EM early modern | 18176 |
-| ST steam age | 17580 |
-| MO modern | 15795 |
-| NF near future | 879 |
-| IS interstellar | 1885 |
+| AN ancient | 12779 |
+| MD medieval | 16609 |
+| EM early modern | 18241 |
+| ST steam age | 17627 |
+| MO modern | 15836 |
+| NF near future | 881 |
+| IS interstellar | 1887 |
 
 | style | words | shapes |
 | --- | --- | --- |
 | historic or low fantasy | 0 | 140 |
-| high or epic fantasy | 5568 | 1984 |
-| contemporary fantasy | 5484 | 1982 |
+| high or epic fantasy | 5592 | 1984 |
+| contemporary fantasy | 5508 | 1982 |
 | steampunk | 84 | 57 |
 | dieselpunk | 34 | 8 |
 | cyberpunk | 0 | 0 |
 | post-apocalyptic | 70 | 18 |
-| space opera | 5620 | 1815 |
+| space opera | 5644 | 1815 |
 
 | tone | entries |
 | --- | --- |

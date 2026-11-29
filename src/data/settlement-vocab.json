@@ -1549,8 +1549,8 @@
         {"w": "Tolbooth", "c": ["british"], "rx": {"SLO": 3, "SBL": 3, "SHH": 3}},
         {"w": "Bridewell", "e": ["EM", "ST"], "c": ["british"]},
         {"w": "Workhouse", "t": ["grim"], "e": ["ST"]},
-        {"w": "Dungeon", "h": true},
-        {"w": "Oubliette", "h": true}
+        {"w": "Dungeon", "e": ["MD", "EM"]},
+        {"w": "Oubliette", "e": ["MD", "EM"]}
       ]
     },
     "buildingWord:maritime": {
@@ -3505,7 +3505,7 @@
         {"w": "Basilisk", "h": true},
         {"w": "Wizard", "h": true},
         {"w": "Rune", "h": true},
-        {"w": "Comet", "h": true},
+        {"w": "Comet"},
         {"w": "Kraken", "h": true},
         {"w": "Gear", "e": ["ST"], "h": true},
         {"w": "Cog", "e": ["ST"], "h": true},

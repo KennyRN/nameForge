@@ -5,7 +5,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2559,
+   "rowCount": 2579,
    "cultures": {
     "general": {
      "words": 0,
@@ -104,7 +104,7 @@
      "below": false
     },
     "french": {
-     "words": 34,
+     "words": 35,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -114,7 +114,7 @@
      "below": false
     },
     "dutch": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -124,7 +124,7 @@
      "below": false
     },
     "spanish": {
-     "words": 34,
+     "words": 35,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -134,7 +134,7 @@
      "below": false
     },
     "portuguese": {
-     "words": 34,
+     "words": 35,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -144,7 +144,7 @@
      "below": false
     },
     "iberian": {
-     "words": 16,
+     "words": 17,
      "shapes": 11,
      "target": {
       "words": 12,
@@ -154,7 +154,7 @@
      "below": false
     },
     "italian": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -164,7 +164,7 @@
      "below": false
     },
     "roman": {
-     "words": 55,
+     "words": 56,
      "shapes": 15,
      "target": {
       "words": 30,
@@ -174,7 +174,7 @@
      "below": false
     },
     "greek": {
-     "words": 34,
+     "words": 35,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -184,7 +184,7 @@
      "below": false
     },
     "byzantine": {
-     "words": 34,
+     "words": 35,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -194,7 +194,7 @@
      "below": false
     },
     "greek-byzantine": {
-     "words": 20,
+     "words": 21,
      "shapes": 13,
      "target": {
       "words": 12,
@@ -204,7 +204,7 @@
      "below": false
     },
     "slavic": {
-     "words": 40,
+     "words": 41,
      "shapes": 17,
      "target": {
       "words": 30,
@@ -214,7 +214,7 @@
      "below": false
     },
     "turkic": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -224,7 +224,7 @@
      "below": false
     },
     "mongol": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -234,7 +234,7 @@
      "below": false
     },
     "steppe": {
-     "words": 19,
+     "words": 20,
      "shapes": 15,
      "target": {
       "words": 12,
@@ -244,7 +244,7 @@
      "below": false
     },
     "arabic": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -254,7 +254,7 @@
      "below": false
     },
     "persian": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -264,7 +264,7 @@
      "below": false
     },
     "arabic-persian": {
-     "words": 19,
+     "words": 20,
      "shapes": 15,
      "target": {
       "words": 12,
@@ -284,7 +284,7 @@
      "below": false
     },
     "ethiopian": {
-     "words": 34,
+     "words": 35,
      "shapes": 13,
      "target": {
       "words": 30,
@@ -294,7 +294,7 @@
      "below": false
     },
     "bantu": {
-     "words": 34,
+     "words": 35,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -304,7 +304,7 @@
      "below": false
     },
     "west-african": {
-     "words": 34,
+     "words": 35,
      "shapes": 15,
      "target": {
       "words": 30,
@@ -406,24 +406,24 @@
    },
    "eras": {
     "AN": 456,
-    "MD": 472,
-    "EM": 475,
-    "ST": 720,
-    "MO": 417,
+    "MD": 494,
+    "EM": 497,
+    "ST": 742,
+    "MO": 437,
     "NF": 150,
     "IS": 168
    },
    "styles": {
     "high-fantasy": {
-     "words": 202,
+     "words": 200,
      "shapes": 11
     },
     "contemporary-fantasy": {
-     "words": 202,
+     "words": 200,
      "shapes": 11
     },
     "space-opera": {
-     "words": 202,
+     "words": 200,
      "shapes": 11
     },
     "steampunk": {
@@ -526,7 +526,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2320,
+   "rowCount": 2343,
    "cultures": {
     "general": {
      "words": 0,
@@ -585,7 +585,7 @@
      "below": false
     },
     "celtic": {
-     "words": 63,
+     "words": 66,
      "shapes": 10,
      "target": {
       "words": 12,
@@ -645,7 +645,7 @@
      "below": false
     },
     "spanish": {
-     "words": 45,
+     "words": 46,
      "shapes": 15,
      "target": {
       "words": 30,
@@ -735,7 +735,7 @@
      "below": false
     },
     "turkic": {
-     "words": 30,
+     "words": 32,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -745,7 +745,7 @@
      "below": false
     },
     "mongol": {
-     "words": 30,
+     "words": 32,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -795,7 +795,7 @@
      "below": false
     },
     "egyptian": {
-     "words": 35,
+     "words": 37,
      "shapes": 15,
      "target": {
       "words": 30,
@@ -805,7 +805,7 @@
      "below": false
     },
     "ethiopian": {
-     "words": 34,
+     "words": 35,
      "shapes": 12,
      "target": {
       "words": 30,
@@ -845,7 +845,7 @@
      "below": false
     },
     "chinese": {
-     "words": 41,
+     "words": 42,
      "shapes": 19,
      "target": {
       "words": 12,
@@ -855,7 +855,7 @@
      "below": false
     },
     "japanese": {
-     "words": 42,
+     "words": 43,
      "shapes": 18,
      "target": {
       "words": 12,
@@ -865,7 +865,7 @@
      "below": false
     },
     "korean": {
-     "words": 39,
+     "words": 41,
      "shapes": 15,
      "target": {
       "words": 12,
@@ -875,7 +875,7 @@
      "below": false
     },
     "aztec": {
-     "words": 41,
+     "words": 43,
      "shapes": 16,
      "target": {
       "words": 30,
@@ -885,7 +885,7 @@
      "below": false
     },
     "maya": {
-     "words": 39,
+     "words": 42,
      "shapes": 14,
      "target": {
       "words": 30,
@@ -895,7 +895,7 @@
      "below": false
     },
     "andean": {
-     "words": 33,
+     "words": 36,
      "shapes": 12,
      "target": {
       "words": 30,
@@ -926,11 +926,11 @@
     }
    },
    "eras": {
-    "AN": 362,
-    "MD": 371,
-    "EM": 348,
-    "ST": 657,
-    "MO": 268,
+    "AN": 351,
+    "MD": 363,
+    "EM": 351,
+    "ST": 660,
+    "MO": 271,
     "NF": 70,
     "IS": 68
    },
@@ -940,15 +940,15 @@
      "shapes": 10
     },
     "high-fantasy": {
-     "words": 108,
+     "words": 117,
      "shapes": 0
     },
     "contemporary-fantasy": {
-     "words": 108,
+     "words": 117,
      "shapes": 0
     },
     "space-opera": {
-     "words": 108,
+     "words": 117,
      "shapes": 0
     }
    },
@@ -1014,7 +1014,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2393,
+   "rowCount": 2414,
    "cultures": {
     "general": {
      "words": 0,
@@ -1073,7 +1073,7 @@
      "below": false
     },
     "celtic": {
-     "words": 68,
+     "words": 71,
      "shapes": 4,
      "target": {
       "words": 12,
@@ -1093,7 +1093,7 @@
      "below": false
     },
     "scandinavian": {
-     "words": 54,
+     "words": 55,
      "shapes": 15,
      "target": {
       "words": 30,
@@ -1133,7 +1133,7 @@
      "below": false
     },
     "spanish": {
-     "words": 54,
+     "words": 55,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -1223,7 +1223,7 @@
      "below": false
     },
     "turkic": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -1283,7 +1283,7 @@
      "below": false
     },
     "egyptian": {
-     "words": 31,
+     "words": 32,
      "shapes": 13,
      "target": {
       "words": 30,
@@ -1293,7 +1293,7 @@
      "below": false
     },
     "ethiopian": {
-     "words": 31,
+     "words": 32,
      "shapes": 12,
      "target": {
       "words": 30,
@@ -1313,7 +1313,7 @@
      "below": false
     },
     "west-african": {
-     "words": 32,
+     "words": 33,
      "shapes": 14,
      "target": {
       "words": 30,
@@ -1333,7 +1333,7 @@
      "below": false
     },
     "chinese": {
-     "words": 67,
+     "words": 69,
      "shapes": 10,
      "target": {
       "words": 12,
@@ -1343,7 +1343,7 @@
      "below": false
     },
     "japanese": {
-     "words": 53,
+     "words": 54,
      "shapes": 10,
      "target": {
       "words": 12,
@@ -1353,7 +1353,7 @@
      "below": false
     },
     "korean": {
-     "words": 61,
+     "words": 62,
      "shapes": 10,
      "target": {
       "words": 12,
@@ -1363,7 +1363,7 @@
      "below": false
     },
     "aztec": {
-     "words": 35,
+     "words": 36,
      "shapes": 13,
      "target": {
       "words": 30,
@@ -1373,7 +1373,7 @@
      "below": false
     },
     "maya": {
-     "words": 34,
+     "words": 36,
      "shapes": 13,
      "target": {
       "words": 30,
@@ -1383,7 +1383,7 @@
      "below": false
     },
     "andean": {
-     "words": 31,
+     "words": 33,
      "shapes": 12,
      "target": {
       "words": 30,
@@ -1393,7 +1393,7 @@
      "below": false
     },
     "polynesian": {
-     "words": 31,
+     "words": 33,
      "shapes": 12,
      "target": {
       "words": 30,
@@ -1403,7 +1403,7 @@
      "below": false
     },
     "american": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -1414,11 +1414,11 @@
     }
    },
    "eras": {
-    "AN": 361,
-    "MD": 371,
-    "EM": 355,
-    "ST": 624,
-    "MO": 241,
+    "AN": 349,
+    "MD": 365,
+    "EM": 361,
+    "ST": 629,
+    "MO": 246,
     "NF": 26,
     "IS": 26
    },
@@ -1428,15 +1428,15 @@
      "shapes": 6
     },
     "high-fantasy": {
-     "words": 117,
+     "words": 126,
      "shapes": 6
     },
     "contemporary-fantasy": {
-     "words": 117,
+     "words": 126,
      "shapes": 6
     },
     "space-opera": {
-     "words": 117,
+     "words": 126,
      "shapes": 6
     }
    },
@@ -1506,7 +1506,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2316,
+   "rowCount": 2357,
    "cultures": {
     "general": {
      "words": 0,
@@ -1565,7 +1565,7 @@
      "below": false
     },
     "celtic": {
-     "words": 66,
+     "words": 69,
      "shapes": 12,
      "target": {
       "words": 12,
@@ -1605,7 +1605,7 @@
      "below": false
     },
     "french": {
-     "words": 57,
+     "words": 58,
      "shapes": 18,
      "target": {
       "words": 30,
@@ -1615,7 +1615,7 @@
      "below": false
     },
     "dutch": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -1625,7 +1625,7 @@
      "below": false
     },
     "spanish": {
-     "words": 57,
+     "words": 60,
      "shapes": 18,
      "target": {
       "words": 30,
@@ -1635,7 +1635,7 @@
      "below": false
     },
     "portuguese": {
-     "words": 57,
+     "words": 59,
      "shapes": 18,
      "target": {
       "words": 30,
@@ -1655,7 +1655,7 @@
      "below": false
     },
     "italian": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -1665,7 +1665,7 @@
      "below": false
     },
     "roman": {
-     "words": 79,
+     "words": 80,
      "shapes": 22,
      "target": {
       "words": 30,
@@ -1675,7 +1675,7 @@
      "below": false
     },
     "greek": {
-     "words": 57,
+     "words": 58,
      "shapes": 18,
      "target": {
       "words": 30,
@@ -1685,7 +1685,7 @@
      "below": false
     },
     "byzantine": {
-     "words": 57,
+     "words": 59,
      "shapes": 18,
      "target": {
       "words": 30,
@@ -1705,7 +1705,7 @@
      "below": false
     },
     "slavic": {
-     "words": 57,
+     "words": 58,
      "shapes": 22,
      "target": {
       "words": 30,
@@ -1715,7 +1715,7 @@
      "below": false
     },
     "turkic": {
-     "words": 30,
+     "words": 32,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -1725,7 +1725,7 @@
      "below": false
     },
     "mongol": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -1745,7 +1745,7 @@
      "below": false
     },
     "arabic": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -1755,7 +1755,7 @@
      "below": false
     },
     "persian": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -1775,7 +1775,7 @@
      "below": false
     },
     "egyptian": {
-     "words": 33,
+     "words": 35,
      "shapes": 15,
      "target": {
       "words": 30,
@@ -1785,106 +1785,6 @@
      "below": false
     },
     "ethiopian": {
-     "words": 31,
-     "shapes": 12,
-     "target": {
-      "words": 30,
-      "shapes": 10
-     },
-     "profile": false,
-     "below": false
-    },
-    "bantu": {
-     "words": 32,
-     "shapes": 11,
-     "target": {
-      "words": 30,
-      "shapes": 10
-     },
-     "profile": false,
-     "below": false
-    },
-    "west-african": {
-     "words": 31,
-     "shapes": 14,
-     "target": {
-      "words": 30,
-      "shapes": 10
-     },
-     "profile": false,
-     "below": false
-    },
-    "indian": {
-     "words": 56,
-     "shapes": 17,
-     "target": {
-      "words": 12,
-      "shapes": 4
-     },
-     "profile": false,
-     "below": false
-    },
-    "chinese": {
-     "words": 76,
-     "shapes": 14,
-     "target": {
-      "words": 12,
-      "shapes": 4
-     },
-     "profile": false,
-     "below": false
-    },
-    "japanese": {
-     "words": 71,
-     "shapes": 15,
-     "target": {
-      "words": 12,
-      "shapes": 4
-     },
-     "profile": false,
-     "below": false
-    },
-    "korean": {
-     "words": 73,
-     "shapes": 14,
-     "target": {
-      "words": 12,
-      "shapes": 4
-     },
-     "profile": false,
-     "below": false
-    },
-    "aztec": {
-     "words": 40,
-     "shapes": 14,
-     "target": {
-      "words": 30,
-      "shapes": 10
-     },
-     "profile": false,
-     "below": false
-    },
-    "maya": {
-     "words": 38,
-     "shapes": 16,
-     "target": {
-      "words": 30,
-      "shapes": 10
-     },
-     "profile": false,
-     "below": false
-    },
-    "andean": {
-     "words": 32,
-     "shapes": 13,
-     "target": {
-      "words": 30,
-      "shapes": 10
-     },
-     "profile": false,
-     "below": false
-    },
-    "polynesian": {
      "words": 33,
      "shapes": 12,
      "target": {
@@ -1894,8 +1794,108 @@
      "profile": false,
      "below": false
     },
+    "bantu": {
+     "words": 34,
+     "shapes": 11,
+     "target": {
+      "words": 30,
+      "shapes": 10
+     },
+     "profile": false,
+     "below": false
+    },
+    "west-african": {
+     "words": 33,
+     "shapes": 14,
+     "target": {
+      "words": 30,
+      "shapes": 10
+     },
+     "profile": false,
+     "below": false
+    },
+    "indian": {
+     "words": 57,
+     "shapes": 17,
+     "target": {
+      "words": 12,
+      "shapes": 4
+     },
+     "profile": false,
+     "below": false
+    },
+    "chinese": {
+     "words": 77,
+     "shapes": 14,
+     "target": {
+      "words": 12,
+      "shapes": 4
+     },
+     "profile": false,
+     "below": false
+    },
+    "japanese": {
+     "words": 72,
+     "shapes": 15,
+     "target": {
+      "words": 12,
+      "shapes": 4
+     },
+     "profile": false,
+     "below": false
+    },
+    "korean": {
+     "words": 75,
+     "shapes": 14,
+     "target": {
+      "words": 12,
+      "shapes": 4
+     },
+     "profile": false,
+     "below": false
+    },
+    "aztec": {
+     "words": 41,
+     "shapes": 14,
+     "target": {
+      "words": 30,
+      "shapes": 10
+     },
+     "profile": false,
+     "below": false
+    },
+    "maya": {
+     "words": 40,
+     "shapes": 16,
+     "target": {
+      "words": 30,
+      "shapes": 10
+     },
+     "profile": false,
+     "below": false
+    },
+    "andean": {
+     "words": 34,
+     "shapes": 13,
+     "target": {
+      "words": 30,
+      "shapes": 10
+     },
+     "profile": false,
+     "below": false
+    },
+    "polynesian": {
+     "words": 34,
+     "shapes": 12,
+     "target": {
+      "words": 30,
+      "shapes": 10
+     },
+     "profile": false,
+     "below": false
+    },
     "american": {
-     "words": 32,
+     "words": 33,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -1906,13 +1906,13 @@
     }
    },
    "eras": {
-    "AN": 366,
-    "MD": 382,
-    "EM": 362,
-    "ST": 635,
-    "MO": 246,
-    "NF": 35,
-    "IS": 35
+    "AN": 372,
+    "MD": 400,
+    "EM": 391,
+    "ST": 647,
+    "MO": 254,
+    "NF": 37,
+    "IS": 37
    },
    "styles": {
     "steampunk": {
@@ -2001,7 +2001,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2059,
+   "rowCount": 2078,
    "cultures": {
     "general": {
      "words": 0,
@@ -2060,7 +2060,7 @@
      "below": false
     },
     "celtic": {
-     "words": 69,
+     "words": 72,
      "shapes": 8,
      "target": {
       "words": 12,
@@ -2130,7 +2130,7 @@
      "below": false
     },
     "portuguese": {
-     "words": 36,
+     "words": 37,
      "shapes": 14,
      "target": {
       "words": 30,
@@ -2210,7 +2210,7 @@
      "below": false
     },
     "turkic": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -2270,7 +2270,7 @@
      "below": false
     },
     "egyptian": {
-     "words": 33,
+     "words": 35,
      "shapes": 17,
      "target": {
       "words": 30,
@@ -2280,7 +2280,7 @@
      "below": false
     },
     "ethiopian": {
-     "words": 31,
+     "words": 32,
      "shapes": 14,
      "target": {
       "words": 30,
@@ -2290,7 +2290,7 @@
      "below": false
     },
     "bantu": {
-     "words": 30,
+     "words": 31,
      "shapes": 12,
      "target": {
       "words": 30,
@@ -2300,7 +2300,7 @@
      "below": false
     },
     "west-african": {
-     "words": 30,
+     "words": 31,
      "shapes": 13,
      "target": {
       "words": 30,
@@ -2340,7 +2340,7 @@
      "below": false
     },
     "korean": {
-     "words": 33,
+     "words": 35,
      "shapes": 13,
      "target": {
       "words": 12,
@@ -2350,7 +2350,7 @@
      "below": false
     },
     "aztec": {
-     "words": 30,
+     "words": 32,
      "shapes": 12,
      "target": {
       "words": 30,
@@ -2360,7 +2360,7 @@
      "below": false
     },
     "maya": {
-     "words": 31,
+     "words": 33,
      "shapes": 13,
      "target": {
       "words": 30,
@@ -2370,7 +2370,7 @@
      "below": false
     },
     "andean": {
-     "words": 30,
+     "words": 32,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -2380,7 +2380,7 @@
      "below": false
     },
     "polynesian": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -2401,8 +2401,8 @@
     }
    },
    "eras": {
-    "AN": 445,
-    "MD": 437,
+    "AN": 433,
+    "MD": 425,
     "EM": 382,
     "ST": 605,
     "MO": 256,
@@ -2415,15 +2415,15 @@
      "shapes": 3
     },
     "high-fantasy": {
-     "words": 108,
+     "words": 119,
      "shapes": 9
     },
     "contemporary-fantasy": {
-     "words": 108,
+     "words": 119,
      "shapes": 9
     },
     "space-opera": {
-     "words": 108,
+     "words": 119,
      "shapes": 9
     }
    },
@@ -3907,15 +3907,15 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 146,
+     "words": 145,
      "shapes": 72
     },
     "contemporary-fantasy": {
-     "words": 146,
+     "words": 145,
      "shapes": 72
     },
     "space-opera": {
-     "words": 146,
+     "words": 145,
      "shapes": 72
     },
     "steampunk": {
@@ -5335,15 +5335,15 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 136,
+     "words": 134,
      "shapes": 13
     },
     "contemporary-fantasy": {
-     "words": 136,
+     "words": 134,
      "shapes": 13
     },
     "space-opera": {
-     "words": 136,
+     "words": 134,
      "shapes": 13
     }
    },
@@ -5418,7 +5418,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3230,
+   "rowCount": 3231,
    "cultures": {
     "general": {
      "words": 0,
@@ -5477,7 +5477,7 @@
      "below": false
     },
     "celtic": {
-     "words": 17,
+     "words": 18,
      "shapes": 6,
      "target": {
       "words": 12,
@@ -6391,7 +6391,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2875,
+   "rowCount": 2876,
    "cultures": {
     "general": {
      "words": 0,
@@ -6450,7 +6450,7 @@
      "below": false
     },
     "celtic": {
-     "words": 17,
+     "words": 18,
      "shapes": 6,
      "target": {
       "words": 12,
@@ -6882,7 +6882,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3085,
+   "rowCount": 3086,
    "cultures": {
     "general": {
      "words": 0,
@@ -7011,7 +7011,7 @@
      "below": false
     },
     "portuguese": {
-     "words": 34,
+     "words": 35,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -7373,7 +7373,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3214,
+   "rowCount": 3226,
    "cultures": {
     "general": {
      "words": 0,
@@ -7472,7 +7472,7 @@
      "below": false
     },
     "french": {
-     "words": 34,
+     "words": 35,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -7492,7 +7492,7 @@
      "below": false
     },
     "spanish": {
-     "words": 34,
+     "words": 36,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -7502,7 +7502,7 @@
      "below": false
     },
     "portuguese": {
-     "words": 34,
+     "words": 36,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -7512,7 +7512,7 @@
      "below": false
     },
     "iberian": {
-     "words": 16,
+     "words": 18,
      "shapes": 11,
      "target": {
       "words": 12,
@@ -7522,7 +7522,7 @@
      "below": false
     },
     "italian": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -7532,7 +7532,7 @@
      "below": false
     },
     "roman": {
-     "words": 34,
+     "words": 35,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -7542,7 +7542,7 @@
      "below": false
     },
     "greek": {
-     "words": 34,
+     "words": 35,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -7562,7 +7562,7 @@
      "below": false
     },
     "greek-byzantine": {
-     "words": 16,
+     "words": 17,
      "shapes": 11,
      "target": {
       "words": 12,
@@ -7592,7 +7592,7 @@
      "below": false
     },
     "mongol": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -7864,7 +7864,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3017,
+   "rowCount": 3021,
    "cultures": {
     "general": {
      "words": 0,
@@ -7983,7 +7983,7 @@
      "below": false
     },
     "spanish": {
-     "words": 31,
+     "words": 32,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -7993,7 +7993,7 @@
      "below": false
     },
     "portuguese": {
-     "words": 31,
+     "words": 32,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -8003,7 +8003,7 @@
      "below": false
     },
     "iberian": {
-     "words": 13,
+     "words": 14,
      "shapes": 10,
      "target": {
       "words": 12,
@@ -8013,7 +8013,7 @@
      "below": false
     },
     "italian": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -8265,10 +8265,10 @@
    },
    "eras": {
     "AN": 330,
-    "MD": 315,
-    "EM": 542,
-    "ST": 542,
-    "MO": 542,
+    "MD": 318,
+    "EM": 546,
+    "ST": 546,
+    "MO": 546,
     "NF": 0,
     "IS": 0
    },
@@ -9334,7 +9334,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3122,
+   "rowCount": 3126,
    "cultures": {
     "general": {
      "words": 0,
@@ -9353,7 +9353,7 @@
      "below": false
     },
     "welsh": {
-     "words": 31,
+     "words": 32,
      "shapes": 37,
      "target": {
       "words": 30,
@@ -9453,7 +9453,7 @@
      "below": false
     },
     "spanish": {
-     "words": 31,
+     "words": 32,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -9463,7 +9463,7 @@
      "below": false
     },
     "portuguese": {
-     "words": 31,
+     "words": 32,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -9473,7 +9473,7 @@
      "below": false
     },
     "iberian": {
-     "words": 13,
+     "words": 14,
      "shapes": 10,
      "target": {
       "words": 12,
@@ -10350,7 +10350,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2319,
+   "rowCount": 2323,
    "cultures": {
     "general": {
      "words": 0,
@@ -10419,7 +10419,7 @@
      "below": false
     },
     "norse": {
-     "words": 38,
+     "words": 39,
      "shapes": 19,
      "target": {
       "words": 30,
@@ -10429,7 +10429,7 @@
      "below": false
     },
     "scandinavian": {
-     "words": 30,
+     "words": 31,
      "shapes": 16,
      "target": {
       "words": 30,
@@ -10479,7 +10479,7 @@
      "below": false
     },
     "portuguese": {
-     "words": 30,
+     "words": 31,
      "shapes": 11,
      "target": {
       "words": 30,
@@ -10639,7 +10639,7 @@
      "below": false
     },
     "bantu": {
-     "words": 32,
+     "words": 33,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -10837,7 +10837,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2006,
+   "rowCount": 2007,
    "cultures": {
     "general": {
      "words": 0,
@@ -11116,7 +11116,7 @@
      "below": false
     },
     "ethiopian": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -11324,7 +11324,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2351,
+   "rowCount": 2355,
    "cultures": {
     "general": {
      "words": 0,
@@ -11353,7 +11353,7 @@
      "below": false
     },
     "scottish": {
-     "words": 30,
+     "words": 31,
      "shapes": 99,
      "target": {
       "words": 30,
@@ -11373,7 +11373,7 @@
      "below": false
     },
     "cornish": {
-     "words": 30,
+     "words": 31,
      "shapes": 51,
      "target": {
       "words": 30,
@@ -11393,7 +11393,7 @@
      "below": false
     },
     "norse": {
-     "words": 31,
+     "words": 32,
      "shapes": 110,
      "target": {
       "words": 30,
@@ -11403,7 +11403,7 @@
      "below": false
     },
     "scandinavian": {
-     "words": 30,
+     "words": 31,
      "shapes": 107,
      "target": {
       "words": 30,
@@ -11725,10 +11725,10 @@
    },
    "eras": {
     "AN": 331,
-    "MD": 318,
-    "EM": 558,
-    "ST": 558,
-    "MO": 558,
+    "MD": 319,
+    "EM": 559,
+    "ST": 559,
+    "MO": 559,
     "NF": 0,
     "IS": 0
    },
@@ -16546,7 +16546,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 1797,
+   "rowCount": 1800,
    "cultures": {
     "general": {
      "words": 0,
@@ -16665,7 +16665,7 @@
      "below": false
     },
     "spanish": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -16675,7 +16675,7 @@
      "below": false
     },
     "portuguese": {
-     "words": 30,
+     "words": 31,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -16685,7 +16685,7 @@
      "below": false
     },
     "iberian": {
-     "words": 12,
+     "words": 13,
      "shapes": 10,
      "target": {
       "words": 12,
@@ -23662,15 +23662,15 @@
     "shapes": 2475
    },
    "celtic": {
-    "words": 888,
+    "words": 902,
     "shapes": 433
    },
    "welsh": {
-    "words": 2130,
+    "words": 2131,
     "shapes": 902
    },
    "scottish": {
-    "words": 2257,
+    "words": 2258,
     "shapes": 1489
    },
    "irish": {
@@ -23678,107 +23678,107 @@
     "shapes": 687
    },
    "cornish": {
-    "words": 2100,
+    "words": 2101,
     "shapes": 891
    },
    "roman": {
-    "words": 2068,
+    "words": 2071,
     "shapes": 652
    },
    "norse": {
-    "words": 2068,
+    "words": 2070,
     "shapes": 1131
    },
    "arabic-persian": {
-    "words": 736,
+    "words": 737,
     "shapes": 407
    },
    "egyptian": {
-    "words": 2078,
+    "words": 2085,
     "shapes": 640
    },
    "west-african": {
-    "words": 1947,
+    "words": 1952,
     "shapes": 580
    },
    "ethiopian": {
-    "words": 1875,
+    "words": 1882,
     "shapes": 538
    },
    "steppe": {
-    "words": 695,
+    "words": 696,
     "shapes": 288
    },
    "indian": {
-    "words": 2124,
+    "words": 2125,
     "shapes": 600
    },
    "chinese": {
-    "words": 2202,
+    "words": 2206,
     "shapes": 657
    },
    "slavic": {
-    "words": 1946,
+    "words": 1948,
     "shapes": 630
    },
    "french": {
-    "words": 2001,
+    "words": 2004,
     "shapes": 566
    },
    "iberian": {
-    "words": 677,
+    "words": 683,
     "shapes": 282
    },
    "spanish": {
-    "words": 2024,
+    "words": 2035,
     "shapes": 557
    },
    "portuguese": {
-    "words": 1969,
+    "words": 1980,
     "shapes": 560
    },
    "greek-byzantine": {
-    "words": 806,
+    "words": 808,
     "shapes": 306
    },
    "greek": {
-    "words": 1974,
+    "words": 1977,
     "shapes": 552
    },
    "byzantine": {
-    "words": 1944,
+    "words": 1947,
     "shapes": 546
    },
    "japanese": {
-    "words": 2177,
+    "words": 2180,
     "shapes": 609
    },
    "korean": {
-    "words": 2127,
+    "words": 2134,
     "shapes": 576
    },
    "maya": {
-    "words": 2282,
+    "words": 2291,
     "shapes": 651
    },
    "andean": {
-    "words": 1967,
+    "words": 1976,
     "shapes": 629
    },
    "polynesian": {
-    "words": 1931,
+    "words": 1935,
     "shapes": 618
    },
    "bantu": {
-    "words": 2024,
+    "words": 2029,
     "shapes": 551
    },
    "aztec": {
-    "words": 2235,
+    "words": 2241,
     "shapes": 640
    },
    "scandinavian": {
-    "words": 2191,
+    "words": 2194,
     "shapes": 1192
    },
    "german": {
@@ -23786,31 +23786,31 @@
     "shapes": 1590
    },
    "italian": {
-    "words": 1895,
+    "words": 1899,
     "shapes": 531
    },
    "dutch": {
-    "words": 1920,
+    "words": 1922,
     "shapes": 513
    },
    "turkic": {
-    "words": 1951,
+    "words": 1958,
     "shapes": 532
    },
    "mongol": {
-    "words": 1980,
+    "words": 1985,
     "shapes": 516
    },
    "arabic": {
-    "words": 1992,
+    "words": 1994,
     "shapes": 550
    },
    "persian": {
-    "words": 1960,
+    "words": 1962,
     "shapes": 551
    },
    "american": {
-    "words": 1968,
+    "words": 1970,
     "shapes": 582
    },
    "anglo-saxon": {
@@ -23835,25 +23835,25 @@
    }
   },
   "eras": {
-   "AN": 12808,
-   "MD": 16591,
-   "EM": 18176,
-   "ST": 17580,
-   "MO": 15795,
-   "NF": 879,
-   "IS": 1885
+   "AN": 12779,
+   "MD": 16609,
+   "EM": 18241,
+   "ST": 17627,
+   "MO": 15836,
+   "NF": 881,
+   "IS": 1887
   },
   "styles": {
    "high-fantasy": {
-    "words": 5568,
+    "words": 5592,
     "shapes": 1984
    },
    "contemporary-fantasy": {
-    "words": 5484,
+    "words": 5508,
     "shapes": 1982
    },
    "space-opera": {
-    "words": 5620,
+    "words": 5644,
     "shapes": 1815
    },
    "steampunk": {

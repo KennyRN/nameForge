@@ -2,6 +2,8 @@
 // authored content in scripts/north5a/. Run with `node scripts/make-north5a.mjs`. The output is generated:
 // edit the content, not the JSON.
 import { readFileSync, writeFileSync } from "node:fs";
+import { retag } from "./style7a/retag.mjs";
+import { added, FOLKLORE_5A, ORDINARY_ADDED } from "./style7a/folklore.mjs";
 import { columns, NORDIC_WATERS, NORDIC_WILDS } from "./north5a/regionColumns.mjs";
 import { LAND_MODULES, ownFrames, ownRouteFrames, ownSacredFrames, parseList, ROUTE_MODULE, SACRED_MODULE, SHARED, WATER_MODULES } from "./north5a/lib.mjs";
 import { GERMAN_LAKES, REGION_TAGS as REGION_TAGS_BASE, ROUTE_REGIONS } from "./north5a/regions.mjs";
@@ -51,7 +53,8 @@ const out = {
 
 // ── Words ──────────────────────────────────────────────────────────────────
 const pool = (name) => (out.vocab.pools[name] ??= { entries: [] });
-const add = (name, text, base) => pool(name).entries.push(...parseList(text, base));
+// Brief 7a-1: ordinary words tagged fantastic by their place in a list become realistic, and real names go, once every word has its eras (scripts/style7a/retag.mjs).
+const add = (name, text, base) => pool(name).entries.push(...retag(parseList(text, base)));
 /** §11.4: the older eras' words, for "Old {D}" from the steam age on. */
 const oldOf = (text) => (text ?? "").split("|").map((i) => i.trim()).filter((i) => i.split(";").slice(1).includes("AN-MD")).map((i) => `${i.split(";")[0]};ST-IS`).join("|");
 out.nounPools = [];
@@ -80,6 +83,9 @@ for (const c of CULTURES) {
   add(SHARED.sacred.D, c.sacred.D, base);
   add(SHARED.sacred.Dold, oldOf(c.sacred.D), base);
 }
+
+// Brief 7a-1: the new folklore words, and the Italian territory that stands in for a removed real name.
+for (const [name, entries] of [...added(FOLKLORE_5A), ...added(ORDINARY_ADDED)]) pool(name).entries.push(...entries);
 
 // ── Shapes ─────────────────────────────────────────────────────────────────
 // §11.1: the group frames (`grp`) are read by every module of a group and don't count towards a signature cell; the module's own frames do.

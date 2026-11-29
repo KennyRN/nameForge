@@ -1,6 +1,8 @@
 // Style tables brief, batch 7a-1 Part C: sorts every entry tagged `h: true` into the styles of lens.json, by what the entry is. This run writes the table only
 // (scripts/style7a/tags.json and docs/style-7a.md); it changes no data. The tags go into src/data/ with the shared style layer, which is what reads them.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { ANIMALS, ORDINARY, REAL } from "./retag.mjs";
+import { FOLKLORE_5A, FOLKLORE_5B, ORDINARY_ADDED } from "./folklore.mjs";
 
 const DATA = new URL("../../src/data/", import.meta.url);
 const STYLES = Object.fromEntries(JSON.parse(readFileSync(new URL("lens.json", DATA), "utf8")).styles.map((s) => [s.key, s.eras]));
@@ -65,7 +67,12 @@ const modules = [...new Set([...counts.keys()].map((k) => k.split("\t")[0]))].so
 const total = (s) => rows.filter((r) => sort(r.entry).tags.includes(s)).length;
 const cell = (t) => t.replace(/\|/g, "/");
 const line = (w) => `| ${cell(w.text)} | ${w.tags.join(", ")} | ${w.n} | ${[...w.files].join(", ")} |`;
-const unsure = list.filter((w) => w.unsure);
+// The owner's decisions: every entry the first sorting was unsure of, in one of three groups.
+const FIRST_UNSURE = JSON.parse(readFileSync(new URL("./unsure.json", import.meta.url), "utf8"));
+const eraText = (eras) => (eras.length === ERAS.length ? "all eras" : eras.length === 1 ? eras[0] : `${eras[0]}-${eras[eras.length - 1]}`);
+const folklore = FIRST_UNSURE.filter((w) => !ORDINARY.has(w) && !REAL.has(w) && !(ANIMALS.has(w) && !list.some((r) => r.text === w)));
+const newWords = [FOLKLORE_5A, FOLKLORE_5B].flatMap((t) => Object.entries(t).flatMap(([pool, by]) => Object.entries(by).map(([culture, words]) => `| ${culture} | ${pool} | ${words.map((w) => w.slice(0, -1)).join(", ")} |`))).sort();
+const tagsOf = (w) => [...new Set(list.filter((r) => r.text === w).flatMap((r) => r.tags))].join(", ");
 
 writeFileSync(new URL("./tags.json", import.meta.url), `${JSON.stringify(Object.fromEntries(list.map((w) => [w.text, w.tags])), null, 1)}\n`);
 writeFileSync(
@@ -73,16 +80,14 @@ writeFileSync(
   [
     "# Style tables, batch 7a-1: sorting the fantastic words",
     "",
-    "**A draft for review.** Written by `scripts/style7a/sort.mjs`. **No data has changed yet:** `src/data/` still says `h: true`, and every style draws what it drew before. The tags go in with the shared style layer.",
+    "Written by `scripts/style7a/sort.mjs`. **The style tags are not in the data yet:** `src/data/` still says `h: true`; they go in with the shared style layer. The retagging below is in the data.",
     "",
     `${rows.length} entries are tagged \`h: true\` (${list.length} rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:`,
     "",
     "1. Entries for the steam age only, and brass, aether and clockwork words: steampunk.",
     "2. Entries for the near future and interstellar eras only: space opera.",
     "3. Hauntings, witchcraft and the occult: high fantasy and contemporary fantasy.",
-    "4. Everything else: high fantasy. Where the word is not plainly epic or mythic, it is also listed under **Unsure**.",
-    "",
-    "The rules match words, so a row can be wrong either way: a plain word that happens to match is not listed as unsure.",
+    "4. Everything else: high fantasy.",
     "",
     "## Counts by style",
     "",
@@ -96,11 +101,43 @@ writeFileSync(
     `|---|${styles.map(() => "---|").join("")}`,
     ...modules.map((m) => `| ${m} | ${styles.map((s) => counts.get(`${m}\t${s}`) ?? 0).join(" | ")} |`),
     "",
-    `## Unsure (${unsure.length}), tagged high fantasy`,
+    "## The retagging (the owner's decisions)",
     "",
-    "| Word or pattern | Tags | Entries | Files |",
-    "|---|---|---|---|",
-    ...unsure.map(line),
+    `The first sorting was unsure of ${FIRST_UNSURE.length} rows. Each is in one of three groups. Ordinary words and real names are set in \`scripts/style7a/retag.mjs\`. Words tagged by mistake came mostly from one rule, in the 5a noun lists and the 5b lists of streets, inns, buildings and monuments: the ninth word of a list was made fantastic by its place. In the 5b lists a word is now fantastic only with its own mark (\`Elf Walk!\`).`,
+    "",
+    `### Ordinary kinds of thing, now realistic (${ORDINARY.size}), with their eras`,
+    "",
+    "| Word | Eras |",
+    "|---|---|",
+    ...[...ORDINARY].sort((a, b) => a[0].localeCompare(b[0], "en")).map(([w, eras]) => `| ${cell(w)} | ${eraText(eras)} |`),
+    "",
+    `### Real famous names, removed and added to the real-names list (${REAL.size})`,
+    "",
+    ...[...REAL].map((w) => `- ${w}`),
+    "",
+    `### Folklore, myth and invention, still fantastic (${folklore.length})`,
+    "",
+    "| Word or pattern | Tags |",
+    "|---|---|",
+    ...folklore.map((w) => `| ${cell(w)} | ${tagsOf(w)} |`),
+    "",
+    `### Real animals, now ordinary in streets, inns, buildings and monuments (${ANIMALS.size}), with their eras`,
+    "",
+    "Only mythic beings and animals named as spirits or gods stay fantastic there (Blue Wolf, Fox Spirit, Lightning Bird, Wind Horse, Great Serpent). The 5a lists of landscape, route and sacred-place words are unchanged.",
+    "",
+    "| Word | Eras |",
+    "|---|---|",
+    ...[...ANIMALS].sort((a, b) => a[0].localeCompare(b[0], "en")).map(([w, eras]) => `| ${cell(w)} | ${eraText(eras)} |`),
+    "",
+    "### New folklore words, for review",
+    "",
+    "Added where the retagging left a culture with fewer than three fantastic words in a module it had three or more in. All are plain English or words the tables already use: no loanword was added, so none was looked up.",
+    "",
+    "| Culture | List | New words |",
+    "|---|---|---|",
+    ...newWords,
+    "",
+    `**Italian lands:** ${ORDINARY_ADDED.nLandsShire.italian.map((e) => e.w).join(", ")} (ordinary, medieval to the steam age) takes the place of the removed Etruscan League. It is an English word, so no look-up was needed.`,
     "",
     "## Every row",
     "",
@@ -110,4 +147,4 @@ writeFileSync(
     "",
   ].join("\n"),
 );
-console.log(rows.length, "entries,", list.length, "rows,", unsure.length, "unsure", styles.map((s) => `${s} ${total(s)}`).join(", "));
+console.log(rows.length, "entries,", list.length, "rows,", ORDINARY.size, "ordinary", REAL.size, "real", folklore.length, "folklore", styles.map((s) => `${s} ${total(s)}`).join(", "));

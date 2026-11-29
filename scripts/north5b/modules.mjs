@@ -3,6 +3,8 @@
 import { ENGLISH, WELSH, SCOTTISH, IRISH, CORNISH } from "./content-a.mjs";
 import { NORSE, SCANDINAVIAN, GERMAN, CELTIC } from "./content-b.mjs";
 import { REGIONS } from "./regions.mjs";
+import { ANIMALS, ORDINARY, retag } from "../style7a/retag.mjs";
+import { added, FOLKLORE_5B } from "../style7a/folklore.mjs";
 import * as C6 from "../tier6a/north5b-content.mjs";
 import * as C6B from "../tier6b/north5b-content.mjs";
 import * as C6C from "../tier6c/north5b-content.mjs";
@@ -21,6 +23,7 @@ export const CULTURES = [
   { key: "celtic", keys: ["celtic"], label: "Celtic", c: CELTIC },
 ];
 // Brief 6a: the batch's cultures (no regions of their own); the mixes hold four words per list and four frames, like Celtic.
+// A mix's four words keep their marks, so that no folklore word reaches a mix's realistic output.
 const four = (t) => t.split("|").filter((_w, i) => [0, 3, 8, 9].includes(i)).join("|");
 const mixOf = (c) => ({ ...c, streets: c.streets.map(four), inns: c.inns.map(four), buildings: c.buildings.map(four), monuments: c.monuments.map(four) });
 for (const [key, label, c] of [["spanish", "Spanish", C6.SPANISH], ["portuguese", "Portuguese", C6.PORTUGUESE], ["french", "French", C6.FRENCH], ["dutch", "Dutch", C6.DUTCH], ["italian", "Italian", C6.ITALIAN], ["roman", "Roman", C6.ROMAN], ["slavic", "Slavic", C6.SLAVIC], ["greek", "Greek", C6.GREEK], ["byzantine", "Byzantine", C6.BYZANTINE]]) CULTURES.push({ key, keys: [key], label, c, tier6a: true });
@@ -43,26 +46,41 @@ export const MODULES = {
   monumentNames: { id: "monuments", pools: ["nbMonStone", "nbMonCross", "nbMonMemorial"], region: "nbMonRegion", kinds: ["stone", "cross", "memorial"], person: "owner", label: "monuments and statues" },
 };
 
+/** The eras a word takes from its place in a list. A word's place never makes it fantastic: only its own mark does (`Elf Walk!`, a word of the culture's folklore). */
 const ERA_BY_INDEX = (i, n) => {
-  if (n <= 8) return i < 3 ? ["AN", "MD"] : i < 5 ? ["EM", "ST"] : i < 6 ? ["ST", "MO"] : i < 7 ? "h" : undefined;
-  return i < 3 ? ["AN", "MD"] : i < 6 ? ["EM", "ST"] : i < 8 ? ["ST", "MO"] : i === 8 ? "h" : undefined;
+  if (n <= 8) return i < 3 ? ["AN", "MD"] : i < 5 ? ["EM", "ST"] : i < 6 ? ["ST", "MO"] : undefined;
+  return i < 3 ? ["AN", "MD"] : i < 6 ? ["EM", "ST"] : i < 8 ? ["ST", "MO"] : undefined;
 };
+/** The place in a list that was written for the folklore word. A word there must say which it is: marked, or in the ordinary table (scripts/style7a/retag.mjs). */
+const FOLKLORE_PLACE = (n) => (n <= 8 ? 6 : 8);
 
 const ERAS7 = ["AN", "MD", "EM", "ST", "MO", "NF", "IS"];
 const eraRange = (span) => { const [a, b] = span.split("-"); return ERAS7.slice(ERAS7.indexOf(a), ERAS7.indexOf(b) + 1); };
 const words = (text, base) => {
   const list = text.split("|").map((s) => s.trim()).filter(Boolean);
-  return list.map((w, i) => {
+  return retag(list.map((raw, i) => {
+    const folklore = raw.endsWith("!");
+    const w = folklore ? raw.slice(0, -1) : raw;
     const e = { w, ...base };
-    const custom = base.tags?.[i];
+    const own = base.tags?.[i];
+    const custom = own === "h" ? "" : own;
     delete e.tags;
-    const tag = base.noEra ? undefined : custom !== undefined ? (custom === "" ? undefined : custom === "h" ? "h" : custom.split("-").length === 2 ? eraRange(custom) : [custom]) : ERA_BY_INDEX(i, list.length);
+    const tag = base.noEra || folklore ? undefined : custom !== undefined ? (custom === "" ? undefined : custom.split("-").length === 2 ? eraRange(custom) : [custom]) : ERA_BY_INDEX(i, list.length);
     delete e.noEra;
-    if (tag === "h") e.h = true;
+    if (folklore) e.h = true;
     else if (custom !== undefined && tag) e.e = tag;
     else if (tag) e.e = tag.length === 2 && tag[0] === "AN" ? ["AN", "MD"] : tag[0] === "EM" ? ["EM", "ST"] : ["ST", "MO"];
+    // A culture's list of ten (or eight) words, not a list of region words.
+    const sorted = !base.noEra && !base.r && !folklore;
+    const atPlace = sorted && ((i === FOLKLORE_PLACE(list.length) && [8, 10, 12].includes(list.length)) || (list.length === 4 && i === 2));
+    const eras = ANIMALS.get(w) ?? (atPlace ? ORDINARY.get(w) : undefined);
+    if (atPlace && list.length !== 4 && !eras) throw new Error(`“${w}” stands where the folklore word was written: mark it “!” or add it to the ordinary table`);
+    if (eras && sorted) {
+      if (eras.length === ERAS7.length) delete e.e;
+      else e.e = eras;
+    }
     return e;
-  });
+  }));
 };
 
 /** Two-letter era spans for the nouns: AN-MD, EM-ST, ST-MO. */
@@ -136,5 +154,6 @@ export function buildModules() {
     for (const [code, r] of Object.entries(REGIONS)) regionEntries.push(...r[m.id].split("|").map((w) => ({ w, c: r.cultures, r: [code] })));
     add(m.region, regionEntries);
   }
+  for (const [pool, entries] of added(FOLKLORE_5B)) add(pool, entries);
   return { out, listing };
 }

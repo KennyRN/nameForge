@@ -1,22 +1,20 @@
 # Style tables, batch 7a-1: sorting the fantastic words
 
-**A draft for review.** Written by `scripts/style7a/sort.mjs`. **No data has changed yet:** `src/data/` still says `h: true`, and every style draws what it drew before. The tags go in with the shared style layer.
+Written by `scripts/style7a/sort.mjs`. **The style tags are not in the data yet:** `src/data/` still says `h: true`; they go in with the shared style layer. The retagging below is in the data.
 
-3975 entries are tagged `h: true` (2074 rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:
+3993 entries are tagged `h: true` (2086 rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:
 
 1. Entries for the steam age only, and brass, aether and clockwork words: steampunk.
 2. Entries for the near future and interstellar eras only: space opera.
 3. Hauntings, witchcraft and the occult: high fantasy and contemporary fantasy.
-4. Everything else: high fantasy. Where the word is not plainly epic or mythic, it is also listed under **Unsure**.
-
-The rules match words, so a row can be wrong either way: a plain word that happens to match is not listed as unsure.
+4. Everything else: high fantasy.
 
 ## Counts by style
 
 | Style | Entries |
 |---|---|
-| high-fantasy | 3873 |
-| contemporary-fantasy | 429 |
+| high-fantasy | 3891 |
+| contemporary-fantasy | 461 |
 | steampunk | 98 |
 | space-opera | 3 |
 
@@ -45,20 +43,20 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | named-things: shapes | 7 | 3 | 3 | 0 |
 | north5a: deities/styles | 40 | 0 | 0 | 0 |
 | north5a: nChartBank | 40 | 2 | 0 | 0 |
-| north5a: nChartChannel | 40 | 11 | 0 | 0 |
-| north5a: nChartReef | 40 | 2 | 0 | 0 |
-| north5a: nCoastCove | 40 | 1 | 0 | 0 |
-| north5a: nCoastHeadland | 40 | 2 | 0 | 0 |
+| north5a: nChartChannel | 37 | 11 | 0 | 0 |
+| north5a: nChartReef | 43 | 2 | 0 | 0 |
+| north5a: nCoastCove | 41 | 1 | 0 | 0 |
+| north5a: nCoastHeadland | 39 | 2 | 0 | 0 |
 | north5a: nCoastIsland | 40 | 9 | 0 | 0 |
 | north5a: nDesertDesert | 18 | 1 | 0 | 0 |
 | north5a: nDesertDune | 18 | 1 | 0 | 0 |
 | north5a: nDesertRock | 18 | 1 | 0 | 0 |
-| north5a: nFarmEnclosure | 40 | 1 | 0 | 0 |
+| north5a: nFarmEnclosure | 39 | 1 | 0 | 0 |
 | north5a: nFarmFarm | 40 | 0 | 0 | 0 |
-| north5a: nFarmField | 40 | 1 | 0 | 0 |
+| north5a: nFarmField | 41 | 2 | 0 | 0 |
 | north5a: nGrassDown | 40 | 1 | 0 | 0 |
-| north5a: nGrassPlain | 40 | 2 | 0 | 0 |
-| north5a: nGrassVale | 40 | 0 | 0 | 0 |
+| north5a: nGrassPlain | 44 | 5 | 0 | 0 |
+| north5a: nGrassVale | 36 | 0 | 0 | 0 |
 | north5a: nHillHill | 40 | 1 | 0 | 0 |
 | north5a: nHillRidge | 40 | 0 | 0 | 0 |
 | north5a: nHillValley | 40 | 0 | 0 | 0 |
@@ -66,27 +64,27 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | north5a: nLandD | 0 | 1 | 0 | 0 |
 | north5a: nLandsCountry | 40 | 0 | 0 | 0 |
 | north5a: nLandsParish | 40 | 21 | 0 | 0 |
-| north5a: nLandsShire | 40 | 3 | 0 | 0 |
+| north5a: nLandsShire | 40 | 5 | 0 | 0 |
 | north5a: nMoorHill | 39 | 1 | 0 | 0 |
-| north5a: nMoorMoor | 39 | 16 | 0 | 0 |
+| north5a: nMoorMoor | 39 | 17 | 0 | 0 |
 | north5a: nMoorStone | 39 | 2 | 0 | 0 |
-| north5a: nMountainPeak | 40 | 1 | 0 | 0 |
+| north5a: nMountainPeak | 39 | 1 | 0 | 0 |
 | north5a: nMountainRange | 40 | 0 | 0 | 0 |
-| north5a: nMountainRidge | 40 | 1 | 0 | 0 |
+| north5a: nMountainRidge | 39 | 1 | 0 | 0 |
 | north5a: nRiverFalls | 40 | 0 | 0 | 0 |
 | north5a: nRiverLake | 40 | 3 | 0 | 0 |
 | north5a: nRiverStream | 40 | 5 | 0 | 0 |
-| north5a: nRouteC | 234 | 81 | 0 | 0 |
+| north5a: nRouteC | 230 | 81 | 0 | 0 |
 | north5a: nRoutePilgrim | 68 | 2 | 0 | 0 |
-| north5a: nRouteRoad | 67 | 24 | 0 | 0 |
-| north5a: nRouteTrade | 67 | 3 | 0 | 0 |
+| north5a: nRouteRoad | 87 | 26 | 0 | 0 |
+| north5a: nRouteTrade | 45 | 3 | 0 | 0 |
 | north5a: nSacredBuilt | 40 | 1 | 0 | 0 |
-| north5a: nSacredC | 195 | 36 | 0 | 0 |
+| north5a: nSacredC | 193 | 36 | 0 | 0 |
 | north5a: nSacredStone | 40 | 0 | 0 | 0 |
-| north5a: nSacredWater | 40 | 2 | 0 | 0 |
-| north5a: nSeaBay | 40 | 1 | 0 | 0 |
+| north5a: nSacredWater | 40 | 3 | 0 | 0 |
+| north5a: nSeaBay | 43 | 2 | 0 | 0 |
 | north5a: nSeaInlet | 40 | 0 | 0 | 0 |
-| north5a: nSeaStrait | 40 | 12 | 0 | 0 |
+| north5a: nSeaStrait | 37 | 12 | 0 | 0 |
 | north5a: nWaterC | 229 | 41 | 1 | 0 |
 | north5a: nWetBog | 40 | 1 | 0 | 0 |
 | north5a: nWetIsle | 40 | 0 | 0 | 0 |
@@ -95,18 +93,18 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | north5a: nWoodForest | 40 | 2 | 0 | 0 |
 | north5a: nWoodGrove | 40 | 5 | 0 | 0 |
 | north5a: routes/cultureShapes | 40 | 0 | 0 | 0 |
-| north5b: nbBuildCivic | 36 | 1 | 0 | 0 |
-| north5b: nbBuildDefence | 36 | 3 | 0 | 0 |
-| north5b: nbBuildFaith | 36 | 5 | 0 | 0 |
-| north5b: nbInnInn | 36 | 8 | 0 | 0 |
-| north5b: nbInnTavern | 36 | 3 | 0 | 0 |
-| north5b: nbInnWayhouse | 36 | 11 | 0 | 0 |
-| north5b: nbMonCross | 36 | 2 | 0 | 0 |
-| north5b: nbMonMemorial | 36 | 12 | 0 | 0 |
+| north5b: nbBuildCivic | 13 | 1 | 0 | 0 |
+| north5b: nbBuildDefence | 63 | 8 | 0 | 0 |
+| north5b: nbBuildFaith | 34 | 5 | 0 | 0 |
+| north5b: nbInnInn | 53 | 10 | 0 | 0 |
+| north5b: nbInnTavern | 28 | 3 | 0 | 0 |
+| north5b: nbInnWayhouse | 36 | 13 | 0 | 0 |
+| north5b: nbMonCross | 34 | 2 | 0 | 0 |
+| north5b: nbMonMemorial | 49 | 17 | 0 | 0 |
 | north5b: nbMonStone | 36 | 0 | 0 | 0 |
-| north5b: nbStreetDistrict | 36 | 13 | 0 | 0 |
-| north5b: nbStreetSquare | 36 | 14 | 0 | 0 |
-| north5b: nbStreetStreet | 36 | 7 | 0 | 0 |
+| north5b: nbStreetDistrict | 31 | 15 | 0 | 0 |
+| north5b: nbStreetSquare | 32 | 17 | 0 | 0 |
+| north5b: nbStreetStreet | 54 | 9 | 0 | 0 |
 | places: shapes/farmland | 6 | 0 | 0 | 0 |
 | places: shapes/hillsValleys | 6 | 0 | 0 | 0 |
 | places: shapes/lands | 6 | 0 | 0 | 0 |
@@ -118,8 +116,7 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | route-names: shapes/road | 5 | 1 | 0 | 0 |
 | seaCharts | 40 | 0 | 0 | 0 |
 | seasLakes | 40 | 0 | 0 | 0 |
-| settlement-vocab: buildingWord:confinement | 2 | 0 | 0 | 0 |
-| settlement-vocab: coinEmblem | 7 | 0 | 4 | 0 |
+| settlement-vocab: coinEmblem | 6 | 0 | 4 | 0 |
 | settlement-vocab: coinMetal | 5 | 0 | 0 | 0 |
 | settlement-vocab: compSteampunk | 0 | 0 | 7 | 0 |
 | settlement-vocab: deedTarget | 6 | 1 | 0 | 0 |
@@ -153,539 +150,691 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | wilds: shapes/mountainNames | 13 | 0 | 0 | 0 |
 | wilds: shapes/wetlandNames | 2 | 0 | 0 | 0 |
 
-## Unsure (529), tagged high fantasy
+## The retagging (the owner's decisions)
 
-| Word or pattern | Tags | Entries | Files |
-|---|---|---|---|
-| {creature:poss} Cairn | high-fantasy | 1 | monument-names |
-| {element}-{edge} | high-fantasy | 1 | named-things |
-| {fanTarget}-Bane | high-fantasy | 1 | named-things |
-| {fixed} | high-fantasy | 2 | money-names |
-| {fstSprite} Glade | high-fantasy | 1 | wilds |
-| {heraldicBeast:poss} Road | high-fantasy | 1 | route-names |
-| {mythBeast:poss} Back | high-fantasy | 1 | wilds |
-| {mythBeast:poss} Barrow | high-fantasy | 1 | wilds |
-| {mythBeast:poss} Bones | high-fantasy | 1 | wilds |
-| {mythBeast:poss} Gate | high-fantasy | 1 | wilds |
-| {mythBeast:poss} Lair | high-fantasy | 1 | wilds |
-| {mythBeast:poss} Tooth | high-fantasy | 1 | wilds |
-| {mythBeast} Belt | high-fantasy | 1 | places |
-| {mythBeast} Brook | high-fantasy | 1 | places |
-| {mythBeast} Country | high-fantasy | 1 | places |
-| {mythBeast} Falls | high-fantasy | 1 | places |
-| {mythBeast} Farm | high-fantasy | 1 | places |
-| {mythBeast} Field | high-fantasy | 1 | places |
-| {mythBeast} Fold | high-fantasy | 1 | places |
-| {mythBeast} Gorge | high-fantasy | 1 | wilds |
-| {mythBeast} Green | high-fantasy | 1 | places |
-| {mythBeast} Heath | high-fantasy | 1 | wilds |
-| {mythBeast} Hill | high-fantasy | 1 | places |
-| {mythBeast} Hollow | high-fantasy | 1 | places |
-| {mythBeast} Lake | high-fantasy | 2 | places, wilds |
-| {mythBeast} Land | high-fantasy | 1 | places |
-| {mythBeast} Manor | high-fantasy | 1 | places |
-| {mythBeast} March | high-fantasy | 1 | places |
-| {mythBeast} Marsh | high-fantasy | 1 | wilds |
-| {mythBeast} Moor | high-fantasy | 1 | wilds |
-| {mythBeast} Nebula | high-fantasy | 1 | places |
-| {mythBeast} Pass | high-fantasy | 1 | wilds |
-| {mythBeast} Peak | high-fantasy | 1 | wilds |
-| {mythBeast} Plain | high-fantasy | 1 | wilds |
-| {mythBeast} Plains | high-fantasy | 1 | wilds |
-| {mythBeast} Pool | high-fantasy | 1 | places |
-| {mythBeast} Province | high-fantasy | 1 | places |
-| {mythBeast} Quarry | high-fantasy | 1 | places |
-| {mythBeast} Ravine | high-fantasy | 1 | places |
-| {mythBeast} Reach | high-fantasy | 1 | places |
-| {mythBeast} Ridge | high-fantasy | 1 | places |
-| {mythBeast} Rock | high-fantasy | 1 | wilds |
-| {mythBeast} Shire | high-fantasy | 1 | places |
-| {mythBeast} Spring | high-fantasy | 1 | places |
-| {mythBeast} Star | high-fantasy | 1 | places |
-| {mythBeast} Stone | high-fantasy | 2 | places, wilds |
-| {mythBeast} Swamp | high-fantasy | 1 | wilds |
-| {mythBeast} Terraces | high-fantasy | 1 | places |
-| {mythBeast} Vale | high-fantasy | 1 | places |
-| {mythBeast} World | high-fantasy | 1 | places |
-| {mythFuse} Grove | high-fantasy | 1 | wilds |
-| {mythFuse} Road | high-fantasy | 1 | wilds |
-| {mythFuse}hold | high-fantasy | 1 | wilds |
-| {mythFuse}home | high-fantasy | 1 | wilds |
-| {mythFuse}wood | high-fantasy | 1 | wilds |
-| {nLandC} {nDesertDune} | high-fantasy | 12 | north5a |
-| {nLandC} {nFarmFarm} | high-fantasy | 35 | north5a |
-| {nLandC} {nGrassDown} | high-fantasy | 35 | north5a |
-| {nLandC} {nHillValley} | high-fantasy | 35 | north5a |
-| {nLandC} {nLandD} | high-fantasy | 45 | north5a |
-| {nLandC} {nLandsShire} | high-fantasy | 35 | north5a |
-| {nLandC} {nMoorHill} | high-fantasy | 34 | north5a |
-| {nLandC} {nMountainRidge} | high-fantasy | 35 | north5a |
-| {nLandC} {nRiverLake} | high-fantasy | 35 | north5a |
-| {nLandC} {nWetBog} | high-fantasy | 35 | north5a |
-| {nLandC} {nWoodGrove} | high-fantasy | 35 | north5a |
-| {nRouteC} {nRouteRoad} | high-fantasy | 40 | north5a |
-| {nSacredC} {nSacredD} | high-fantasy | 5 | north5a |
-| {nSacredC} {nSacredWater} | high-fantasy | 35 | north5a |
-| {nWaterC} {nChartReef} | high-fantasy | 35 | north5a |
-| {nWaterC} {nCoastCove} | high-fantasy | 35 | north5a |
-| {nWaterC} {nSeaInlet} | high-fantasy | 35 | north5a |
-| {nWaterC} {nWaterD} | high-fantasy | 15 | north5a |
-| {seaMonster} Bay | high-fantasy | 1 | waters |
-| {seaMonster} Reef | high-fantasy | 1 | waters |
-| {seaMonster} Sea | high-fantasy | 1 | waters |
-| {town} Hold | high-fantasy | 1 | wilds |
-| {town} Riders' Hall | high-fantasy | 1 | wilds |
-| {wildMetal} Hold | high-fantasy | 1 | wilds |
-| Ancestor | high-fantasy | 1 | north5a |
-| Ancestor Lands | high-fantasy | 2 | north5a |
-| Ancestor Pen | high-fantasy | 1 | north5a |
-| Ancestor Quarter | high-fantasy | 1 | north5b |
-| Ancestor Shrine | high-fantasy | 1 | north5b |
-| Ancestors' | high-fantasy | 2 | north5a |
-| Antlered | high-fantasy | 1 | north5a |
-| Ark Guardian | high-fantasy | 1 | north5a |
-| Assembly House | high-fantasy | 1 | north5b |
-| Atlantic | high-fantasy | 1 | north5a |
-| Bar Strait | high-fantasy | 1 | north5a |
-| Barrow Dead Mound | high-fantasy | 1 | north5b |
-| Barrow Dead's | high-fantasy | 2 | north5a |
-| Barrow Dead's Howe | high-fantasy | 1 | north5a |
-| Barrow of the {figure} | high-fantasy | 1 | monument-names |
-| Bat Lord | high-fantasy | 1 | north5a |
-| Bat Lord Farm | high-fantasy | 1 | north5a |
-| Bat Lord Forest | high-fantasy | 1 | north5a |
-| Bat Lord Hill | high-fantasy | 1 | north5a |
-| Bat Lord Inlet | high-fantasy | 1 | north5a |
-| Bat Lord Island | high-fantasy | 1 | north5a |
-| Bat Lord Isle | high-fantasy | 1 | north5a |
-| Bat Lord Path | high-fantasy | 1 | north5a |
-| Bat Lord Province | high-fantasy | 1 | north5a |
-| Bat Lord Road | high-fantasy | 1 | north5a |
-| Bat Lord Rock | high-fantasy | 1 | north5a |
-| Bat Lord Spur | high-fantasy | 1 | north5a |
-| Bat Lord Stone | high-fantasy | 1 | north5a |
-| Bat Lord Track | high-fantasy | 1 | north5a |
-| Bat Lord's | high-fantasy | 1 | north5a |
-| Bat Quarter | high-fantasy | 1 | north5b |
-| Bell Under the Sea | high-fantasy | 1 | north5a |
-| Bell Under the Sea Reef | high-fantasy | 1 | north5a |
-| Blue Men | high-fantasy | 1 | north5a |
-| Blue Men's Loch | high-fantasy | 1 | north5a |
-| Blue Men's Reef | high-fantasy | 1 | north5a |
-| Blue Men's Sound | high-fantasy | 1 | north5a |
-| Blue Ox | high-fantasy | 1 | north5a |
-| Blue Wolf | high-fantasy | 1 | north5a |
-| Blue Wolf Statue | high-fantasy | 1 | north5b |
-| Blue Wolf Tavern | high-fantasy | 1 | north5b |
-| Boar Post | high-fantasy | 1 | north5b |
-| Boar Track | high-fantasy | 1 | north5b |
-| Bog Man's Bog | high-fantasy | 1 | north5a |
-| Bone Tower | high-fantasy | 1 | north5b |
-| Buried | high-fantasy | 13 | north5a |
-| Buried City | high-fantasy | 1 | north5a |
-| Cailleach's Path | high-fantasy | 1 | north5a |
-| Cailleach's Seat | high-fantasy | 1 | north5a |
-| Cailleach's Stone | high-fantasy | 1 | north5a |
-| Cave Crocodile | high-fantasy | 1 | north5a |
-| Cave Square | high-fantasy | 1 | north5b |
-| Cave Temple | high-fantasy | 1 | north5b |
-| City of {wildMetal} | high-fantasy | 1 | wilds |
-| Cloud Palace | high-fantasy | 1 | north5b |
-| Cocoa Board House | high-fantasy | 1 | north5b |
-| Coffee Exchange | high-fantasy | 1 | north5b |
-| Collector's Residence | high-fantasy | 1 | north5b |
-| Colossus of {deity} | high-fantasy | 1 | monument-names |
-| Comet | high-fantasy | 1 | settlement-vocab |
-| Condor Lord | high-fantasy | 1 | north5a |
-| Condor Pillar | high-fantasy | 1 | north5b |
-| Condor Way | high-fantasy | 1 | north5b |
-| Condor's Rest | high-fantasy | 1 | north5b |
-| Cork Vale | high-fantasy | 1 | north5a |
-| Corsair's Road | high-fantasy | 2 | north5a |
-| Council House | high-fantasy | 8 | north5b |
-| Dancing Stone | high-fantasy | 1 | north5a |
-| Dead Men's | high-fantasy | 1 | north5a |
-| Death Worm | high-fantasy | 1 | north5a |
-| Death Worm Rock | high-fantasy | 1 | north5a |
-| Devil's Stone | high-fantasy | 1 | north5a |
-| Drummers' | high-fantasy | 1 | north5a |
-| Dungeon | high-fantasy | 1 | settlement-vocab |
-| Eagle Pillar | high-fantasy | 1 | north5b |
-| Eagle Quarter | high-fantasy | 1 | north5b |
-| Emperor Under the Mountain's Realm | high-fantasy | 1 | north5a |
-| Etruscan | high-fantasy | 1 | north5a |
-| Etruscan League | high-fantasy | 1 | north5a |
-| Etruscan Plain | high-fantasy | 1 | north5a |
-| Fair Field | high-fantasy | 1 | north5a |
-| Fig Field | high-fantasy | 1 | north5a |
-| Fin Folk | high-fantasy | 1 | north5a |
-| Fionn's | high-fantasy | 1 | north5a |
-| Fire | high-fantasy | 1 | north5a |
-| Fire Dance Court | high-fantasy | 1 | north5b |
-| Flying Dutchman's | high-fantasy | 1 | north5a |
-| Ford House | high-fantasy | 1 | north5b |
-| Forest | high-fantasy | 1 | north5a |
-| Fox Clearing | high-fantasy | 1 | north5a |
-| Fox Headland | high-fantasy | 1 | north5a |
-| Fox Hill | high-fantasy | 1 | north5a |
-| Fox Inn | high-fantasy | 1 | north5b |
-| Fox Lake | high-fantasy | 1 | north5a |
-| Fox Lands | high-fantasy | 1 | north5a |
-| Fox Lane | high-fantasy | 1 | north5b |
-| Fox Marsh | high-fantasy | 1 | north5a |
-| Fox Pasture | high-fantasy | 1 | north5a |
-| Fox Path | high-fantasy | 1 | north5a |
-| Fox Reef | high-fantasy | 1 | north5a |
-| Fox Ridge | high-fantasy | 1 | north5a |
-| Fox Road | high-fantasy | 1 | north5a |
-| Fox Rock | high-fantasy | 1 | north5a |
-| Fox Square | high-fantasy | 1 | north5b |
-| Fox Tavern | high-fantasy | 1 | north5b |
-| Fox Track | high-fantasy | 1 | north5a |
-| Fox's | high-fantasy | 5 | north5a |
-| Fox's Inn | high-fantasy | 1 | north5b |
-| Gallic Plain | high-fantasy | 1 | north5a |
-| Glimmer | high-fantasy | 1 | settlement-vocab |
-| Governor's Mansion | high-fantasy | 1 | north5b |
-| Governor's Office | high-fantasy | 1 | north5b |
-| Grey Wolf | high-fantasy | 2 | north5a |
-| grimoire | high-fantasy | 1 | named-things |
-| Grove Rest | high-fantasy | 1 | north5b |
-| Hall of the {tree:pl} | high-fantasy | 1 | wilds |
-| Halls of {town} | high-fantasy | 1 | wilds |
-| Hanging Tree Fort | high-fantasy | 1 | north5b |
-| Hearth Hall | high-fantasy | 1 | north5b |
-| Heroes' Plain | high-fantasy | 2 | north5a |
-| Heron Marsh | high-fantasy | 1 | north5a |
-| Hippo Bay | high-fantasy | 1 | north5a |
-| Hippo Point | high-fantasy | 1 | north5a |
-| Hobgoblin Green | high-fantasy | 1 | north5a |
-| Hog's Back | high-fantasy | 1 | north5a |
-| Horse Stone | high-fantasy | 1 | north5b |
-| Hounds' | high-fantasy | 1 | north5a |
-| Hyena Amba | high-fantasy | 1 | north5a |
-| Hyena Clearing | high-fantasy | 1 | north5a |
-| Hyena Dune | high-fantasy | 1 | north5a |
-| Hyena Field | high-fantasy | 1 | north5a |
-| Hyena Lane | high-fantasy | 1 | north5b |
-| Hyena Moor | high-fantasy | 1 | north5a |
-| Hyena Plain | high-fantasy | 1 | north5a |
-| Hyena Ridge | high-fantasy | 1 | north5a |
-| Hyena Statue | high-fantasy | 1 | north5b |
-| Hyena's | high-fantasy | 1 | north5a |
-| Hyena's Halt | high-fantasy | 1 | north5b |
-| Iron Tower | high-fantasy | 1 | north5b |
-| Jackal Grove | high-fantasy | 1 | north5a |
-| Jackal Pen | high-fantasy | 1 | north5a |
-| Jackal Ridge | high-fantasy | 2 | north5a |
-| Jackal Statue | high-fantasy | 1 | north5b |
-| Jackal Tower | high-fantasy | 1 | north5b |
-| Jackal Valley | high-fantasy | 1 | north5a |
-| Jackal's | high-fantasy | 1 | north5a |
-| Jaguar | high-fantasy | 2 | north5a |
-| Jaguar Square | high-fantasy | 1 | north5b |
-| Jaguar Statue | high-fantasy | 2 | north5b |
-| Jaguar Way | high-fantasy | 1 | north5b |
-| Jaguar's Rest | high-fantasy | 1 | north5b |
-| Lady of the Lake's Isle | high-fantasy | 1 | north5a |
-| Lady's Lake | high-fantasy | 1 | north5a |
-| Lake of the Dead | high-fantasy | 1 | north5a |
-| Lamp Cove | high-fantasy | 2 | north5a |
-| Lantern Bog | high-fantasy | 17 | north5a |
-| Lantern Flat | high-fantasy | 4 | north5a |
-| Lantern Floodplain | high-fantasy | 1 | north5a |
-| Lantern Tower | high-fantasy | 1 | north5b |
-| Latin Plain | high-fantasy | 1 | north5a |
-| Lightning | high-fantasy | 1 | north5a |
-| Lightning Bird | high-fantasy | 1 | north5a |
-| Lightning Bird Statue | high-fantasy | 1 | north5b |
-| Lightning Desert | high-fantasy | 1 | north5a |
-| Lightning Halt | high-fantasy | 1 | north5b |
-| Lightning Hill | high-fantasy | 2 | north5a |
-| Lightning Ridge | high-fantasy | 1 | north5a |
-| Lion of the Hills | high-fantasy | 1 | north5a |
-| Lion Tower | high-fantasy | 1 | north5b |
-| Lion's | high-fantasy | 1 | north5a |
-| Little People | high-fantasy | 2 | north5a |
-| Little People Farm | high-fantasy | 1 | north5a |
-| Little People Forest | high-fantasy | 1 | north5a |
-| Little People Inlet | high-fantasy | 1 | north5a |
-| Little People Island | high-fantasy | 1 | north5a |
-| Little People Isle | high-fantasy | 1 | north5a |
-| Little People Path | high-fantasy | 1 | north5a |
-| Little People Province | high-fantasy | 1 | north5a |
-| Little People Road | high-fantasy | 1 | north5a |
-| Little People Spur | high-fantasy | 1 | north5a |
-| Little People Stone | high-fantasy | 1 | north5a |
-| Little People Track | high-fantasy | 1 | north5a |
-| Little People's | high-fantasy | 1 | north5a |
-| Lonesome Road Halt | high-fantasy | 1 | north5b |
-| Lost | high-fantasy | 7 | north5a |
-| Maelstrom Channel | high-fantasy | 2 | north5a |
-| Maelstrom Strait | high-fantasy | 2 | north5a |
-| Magistracy | high-fantasy | 1 | north5b |
-| Magistrate's Office | high-fantasy | 1 | north5b |
-| Market Hall | high-fantasy | 1 | north5b |
-| Masked | high-fantasy | 1 | north5a |
-| Mayor's Parlour | high-fantasy | 1 | north5b |
-| Mead Tavern | high-fantasy | 1 | north5b |
-| Mine Offices | high-fantasy | 1 | north5b |
-| mirror | high-fantasy | 1 | named-things |
-| Mist Moor | high-fantasy | 1 | north5a |
-| Mistletoe Grove | high-fantasy | 1 | north5a |
-| Monkey Tavern | high-fantasy | 1 | north5b |
-| Moon | high-fantasy | 1 | settlement-vocab |
-| Moon Quarter | high-fantasy | 1 | north5b |
-| Moon-Dark Eve / Eclipse Feast | high-fantasy | 1 | time-sky |
-| Moorish | high-fantasy | 4 | north5a |
-| Moorish Alley | high-fantasy | 1 | north5b |
-| Moorish Chapel | high-fantasy | 1 | north5b |
-| Moorish Emirate | high-fantasy | 2 | north5a |
-| Moorish Field | high-fantasy | 2 | north5a |
-| Moorish Fountain | high-fantasy | 2 | north5a |
-| Moorish Plain | high-fantasy | 2 | north5a |
-| Moorish Tavern | high-fantasy | 1 | north5b |
-| Moorish Tower | high-fantasy | 1 | north5b |
-| Moorish Treasure | high-fantasy | 2 | north5a |
-| Moorish Vale | high-fantasy | 2 | north5a |
-| Mother's | high-fantasy | 1 | north5a |
-| Mother's Acre | high-fantasy | 1 | north5a |
-| Mother's Grove | high-fantasy | 1 | north5a |
-| Mother's Meadow | high-fantasy | 1 | north5a |
-| Mother's Path | high-fantasy | 1 | north5a |
-| Mother's Stone | high-fantasy | 1 | north5a |
-| Mother's Stream | high-fantasy | 1 | north5a |
-| Mound | high-fantasy | 1 | north5b |
-| Mountain Square | high-fantasy | 1 | north5b |
-| Mountain Temple | high-fantasy | 1 | north5b |
-| Museum of Antiquities | high-fantasy | 1 | north5b |
-| Navigator's Stone | high-fantasy | 1 | north5b |
-| Nicor | high-fantasy | 1 | north5a |
-| Oubliette | high-fantasy | 1 | settlement-vocab |
-| Overseas Province | high-fantasy | 1 | north5a |
-| Palace of the Caliph | high-fantasy | 1 | north5b |
-| Palace of the Shah | high-fantasy | 1 | north5b |
-| Palisade | high-fantasy | 1 | north5b |
-| Paul Bunyan Statue | high-fantasy | 1 | north5b |
-| Pillars Strait | high-fantasy | 10 | north5a |
-| Plain of Delight | high-fantasy | 1 | north5a |
-| Puma | high-fantasy | 1 | north5a |
-| Puma Farm | high-fantasy | 1 | north5a |
-| Puma Forest | high-fantasy | 1 | north5a |
-| Puma Hill | high-fantasy | 1 | north5a |
-| Puma Inlet | high-fantasy | 1 | north5a |
-| Puma Island | high-fantasy | 1 | north5a |
-| Puma Isle | high-fantasy | 1 | north5a |
-| Puma Path | high-fantasy | 1 | north5a |
-| Puma Province | high-fantasy | 1 | north5a |
-| Puma Quarter | high-fantasy | 1 | north5b |
-| Puma Road | high-fantasy | 1 | north5a |
-| Puma Spur | high-fantasy | 1 | north5a |
-| Puma Statue | high-fantasy | 1 | north5b |
-| Puma Stone | high-fantasy | 1 | north5a |
-| Puma Track | high-fantasy | 1 | north5a |
-| Quetzal Bay | high-fantasy | 1 | north5a |
-| Quetzal Bog | high-fantasy | 1 | north5a |
-| Quetzal Channel | high-fantasy | 1 | north5a |
-| Quetzal Cove | high-fantasy | 1 | north5a |
-| Quetzal Falls | high-fantasy | 1 | north5a |
-| Quetzal Field | high-fantasy | 1 | north5a |
-| Quetzal King | high-fantasy | 1 | north5a |
-| Quetzal Moor | high-fantasy | 1 | north5a |
-| Quetzal Path | high-fantasy | 1 | north5a |
-| Quetzal Pillar | high-fantasy | 1 | north5b |
-| Quetzal Range | high-fantasy | 1 | north5a |
-| Quetzal Road | high-fantasy | 1 | north5a |
-| Quetzal Spring | high-fantasy | 1 | north5a |
-| Quetzal Track | high-fantasy | 1 | north5a |
-| Quetzal Vale | high-fantasy | 1 | north5a |
-| Quetzal Valley | high-fantasy | 1 | north5a |
-| Quetzal's Rest | high-fantasy | 1 | north5b |
-| Rainmaker's Hut | high-fantasy | 1 | north5b |
-| Raven | high-fantasy | 1 | north5a |
-| Raven's Road | high-fantasy | 2 | north5a |
-| Ring of {thingDomain} / Crown of {thingDomain} / the {thingDomain} Stone | high-fantasy | 1 | named-things |
-| Road of the {number} Gods | high-fantasy | 1 | route-names |
-| Robber Knight's | high-fantasy | 1 | north5a |
-| Saint's Shrine | high-fantasy | 1 | north5b |
-| Salmon of Knowledge Fall | high-fantasy | 1 | north5a |
-| Scarab | high-fantasy | 1 | north5a |
-| Scarab Clearing | high-fantasy | 1 | north5a |
-| Scarab Dune | high-fantasy | 1 | north5a |
-| Scarab Field | high-fantasy | 1 | north5a |
-| Scarab Isle | high-fantasy | 1 | north5a |
-| Scarab King | high-fantasy | 1 | north5a |
-| Scarab Pillar | high-fantasy | 1 | north5b |
-| Scarab Range | high-fantasy | 1 | north5a |
-| Scarab Square | high-fantasy | 1 | north5b |
-| Scarab Stone | high-fantasy | 1 | north5a |
-| Scarab Tavern | high-fantasy | 1 | north5b |
-| Scarab Valley | high-fantasy | 1 | north5a |
-| Sea Horse Channel | high-fantasy | 1 | north5a |
-| Sea Horse Inlet | high-fantasy | 1 | north5a |
-| Sea Horse Reef | high-fantasy | 1 | north5a |
-| Sea Horse Sound | high-fantasy | 1 | north5a |
-| Sea Palace | high-fantasy | 1 | north5b |
-| Sea Wife | high-fantasy | 1 | north5a |
-| Sea Wife's Reef | high-fantasy | 1 | north5a |
-| Sea Wife's Strait | high-fantasy | 1 | north5a |
-| Shades | high-fantasy | 3 | north5a |
-| Shades' | high-fantasy | 2 | north5a |
-| Shades' Alley | high-fantasy | 1 | north5b |
-| Shades' Mountains | high-fantasy | 1 | north5a |
-| Shades' Province | high-fantasy | 1 | north5a |
-| Shades' Tower | high-fantasy | 1 | north5b |
-| Shark Tavern | high-fantasy | 1 | north5b |
-| Skeleton Desert | high-fantasy | 3 | north5a |
-| Sky | high-fantasy | 1 | north5a |
-| Sky Father's Peak | high-fantasy | 1 | north5a |
-| Sky Palace | high-fantasy | 1 | north5b |
-| Sky Shrine | high-fantasy | 1 | north5b |
-| Sky Square | high-fantasy | 1 | north5b |
-| Sky Well | high-fantasy | 1 | settlement-vocab |
-| Sky's | high-fantasy | 1 | north5a |
-| Smugglers' Road | high-fantasy | 12 | north5a |
-| Smugglers' Track | high-fantasy | 8 | north5a |
-| Snow Pass Halt | high-fantasy | 1 | north5b |
-| Snow Woman | high-fantasy | 1 | north5a |
-| Spider Clearing | high-fantasy | 1 | north5a |
-| Spider Dune | high-fantasy | 1 | north5a |
-| Spider Field | high-fantasy | 1 | north5a |
-| Spider Pasture | high-fantasy | 1 | north5a |
-| Spider Pole | high-fantasy | 1 | north5b |
-| Spider Ridge | high-fantasy | 1 | north5a |
-| Spider's Hill | high-fantasy | 2 | north5a |
-| Spider's Tavern | high-fantasy | 1 | north5b |
-| Spring Mound | high-fantasy | 1 | north5b |
-| Spring Quarter | high-fantasy | 1 | north5b |
-| Spring Shrine | high-fantasy | 1 | north5b |
-| Spring Tavern | high-fantasy | 1 | north5b |
-| Spunkie's Moss | high-fantasy | 1 | north5a |
-| Staff of {thingDomain} / Orb of {thingDomain} | high-fantasy | 1 | named-things |
-| Star Path | high-fantasy | 1 | north5b |
-| Star Path Halt | high-fantasy | 1 | north5b |
-| Starborn | high-fantasy | 1 | settlement-vocab |
-| Starlit Pilgrim Path | high-fantasy | 1 | north5a |
-| Statue of {deity} | high-fantasy | 1 | monument-names |
-| Summit Cairn | high-fantasy | 1 | north5a |
-| Tall-Tale | high-fantasy | 1 | north5a |
-| Tall-Tale Desert | high-fantasy | 1 | north5a |
-| Tall-Tale Farm | high-fantasy | 1 | north5a |
-| Tall-Tale Forest | high-fantasy | 1 | north5a |
-| Tall-Tale Hill | high-fantasy | 1 | north5a |
-| Tall-Tale Inlet | high-fantasy | 1 | north5a |
-| Tall-Tale Island | high-fantasy | 1 | north5a |
-| Tall-Tale Isle | high-fantasy | 1 | north5a |
-| Tall-Tale Path | high-fantasy | 1 | north5a |
-| Tall-Tale Province | high-fantasy | 1 | north5a |
-| Tall-Tale Road | high-fantasy | 1 | north5a |
-| Tall-Tale Spur | high-fantasy | 1 | north5a |
-| Tall-Tale Stone | high-fantasy | 1 | north5a |
-| Tall-Tale Track | high-fantasy | 1 | north5a |
-| the {heraldicBeast:poss} Hoard | high-fantasy | 1 | inn-names |
-| The {mythBeast:poss} Waste | high-fantasy | 1 | wilds |
-| The {mythBeast} Mountains | high-fantasy | 1 | wilds |
-| The {mythFuse} Tree | high-fantasy | 1 | wilds |
-| the {quality} Obelisk | high-fantasy | 1 | monument-names |
-| The {seaMonster:poss} Deep | high-fantasy | 1 | waters |
-| The Deep Halls of {town} | high-fantasy | 1 | wilds |
-| the Petrified {creature} | high-fantasy | 1 | monument-names |
-| the Prancing {heraldicBeast} | high-fantasy | 1 | inn-names |
-| the Stone Knight | high-fantasy | 1 | monument-names |
-| Thunder Falls | high-fantasy | 1 | north5a |
-| Thunder Range | high-fantasy | 1 | north5a |
-| Thunder Ridge | high-fantasy | 1 | north5a |
-| Thunder Valley | high-fantasy | 1 | north5a |
-| Tiger Lane | high-fantasy | 1 | north5b |
-| Tiger Quarter | high-fantasy | 1 | north5b |
-| Tiger Statue | high-fantasy | 1 | north5b |
-| Tiger Tower | high-fantasy | 1 | north5b |
-| Tiger's | high-fantasy | 2 | north5a |
-| Tiger's Inn | high-fantasy | 1 | north5b |
-| Tiled Fountain | high-fantasy | 1 | north5a |
-| Tomb Quarter | high-fantasy | 1 | north5b |
-| Totem Post | high-fantasy | 1 | north5b |
-| Turtle Rest | high-fantasy | 1 | north5b |
-| Turtle Statue | high-fantasy | 1 | north5b |
-| Twin Hunter | high-fantasy | 1 | north5a |
-| Twin Hunter Clearing | high-fantasy | 1 | north5a |
-| Twin Hunter Headland | high-fantasy | 1 | north5a |
-| Twin Hunter Hill | high-fantasy | 1 | north5a |
-| Twin Hunter Lake | high-fantasy | 1 | north5a |
-| Twin Hunter Lands | high-fantasy | 1 | north5a |
-| Twin Hunter Marsh | high-fantasy | 1 | north5a |
-| Twin Hunter Pasture | high-fantasy | 1 | north5a |
-| Twin Hunter Path | high-fantasy | 1 | north5a |
-| Twin Hunter Reef | high-fantasy | 1 | north5a |
-| Twin Hunter Ridge | high-fantasy | 1 | north5a |
-| Twin Hunter Road | high-fantasy | 1 | north5a |
-| Twin Hunter Track | high-fantasy | 1 | north5a |
-| Twin Hunter's | high-fantasy | 2 | north5a |
-| Undying | high-fantasy | 1 | settlement-vocab |
-| War Band Hills | high-fantasy | 1 | north5a |
-| Wassail House | high-fantasy | 1 | north5b |
-| Water Jaguar | high-fantasy | 1 | north5a |
-| Water Mother | high-fantasy | 2 | north5a |
-| Water Mother Lake | high-fantasy | 1 | north5a |
-| Water Mother Range | high-fantasy | 1 | north5a |
-| Water Mother Ridge | high-fantasy | 1 | north5a |
-| Water Mother Spring | high-fantasy | 1 | north5a |
-| Water Mother Statue | high-fantasy | 1 | north5b |
-| Water Mother's | high-fantasy | 1 | north5a |
-| Water Mother's Marsh | high-fantasy | 1 | north5a |
-| Water Mother's Shrine | high-fantasy | 1 | north5b |
-| Water Palace | high-fantasy | 1 | north5b |
-| Water Puma | high-fantasy | 1 | north5a |
-| Water Sprite | high-fantasy | 4 | north5a |
-| Water Sprite's Inlet | high-fantasy | 1 | north5a |
-| Water Sprite's Marsh | high-fantasy | 1 | north5a |
-| Water Sprite's Strand | high-fantasy | 1 | north5a |
-| Wave Pillar | high-fantasy | 1 | north5b |
-| Well of the Seven Heads | high-fantasy | 1 | north5a |
-| Well of the Water Sprites | high-fantasy | 1 | north5a |
-| Well of Wisdom | high-fantasy | 3 | north5a |
-| Whale Rider | high-fantasy | 1 | north5a |
-| Whirlpool Channel | high-fantasy | 1 | north5a |
-| Whispering Stone | high-fantasy | 5 | north5b |
-| White Cattle Meadow | high-fantasy | 1 | north5a |
-| Wild Man | high-fantasy | 4 | north5a |
-| Wild Man's Grove | high-fantasy | 3 | north5a |
-| Wind | high-fantasy | 1 | north5a |
-| Wind Horse | high-fantasy | 1 | north5a |
-| Wind Horse Camp | high-fantasy | 1 | north5b |
-| Wind Horse Desert | high-fantasy | 1 | north5a |
-| Wind Horse Palace | high-fantasy | 1 | north5b |
-| Wind Horse Pole | high-fantasy | 1 | north5b |
-| Wind Valley | high-fantasy | 1 | north5a |
-| Windmill Plain | high-fantasy | 1 | north5a |
-| Winged | high-fantasy | 6 | north5a |
-| Winged Horse | high-fantasy | 2 | north5a |
-| Wolf Clearing | high-fantasy | 2 | north5a |
-| Wolf Desert | high-fantasy | 2 | north5a |
-| Wolf Field | high-fantasy | 3 | north5a |
-| Wolf Forest | high-fantasy | 2 | north5a |
-| Wolf Grove | high-fantasy | 1 | north5a |
-| Wolf Lands | high-fantasy | 2 | north5a |
-| Wolf Lane | high-fantasy | 1 | north5b |
-| Wolf Moor | high-fantasy | 3 | north5a |
-| Wolf Mountain | high-fantasy | 2 | north5a |
-| Wolf Peak | high-fantasy | 1 | north5a |
-| Wolf Pen | high-fantasy | 3 | north5a |
-| Wolf Plain | high-fantasy | 2 | north5a |
-| Wolf Quarter | high-fantasy | 2 | north5b |
-| Wolf Range | high-fantasy | 3 | north5a |
-| Wolf Realm | high-fantasy | 1 | north5a |
-| Wolf Ridge | high-fantasy | 3 | north5a |
-| Wolf Square | high-fantasy | 1 | north5b |
-| Wolf Statue | high-fantasy | 1 | north5b |
-| Wolf Steppe | high-fantasy | 1 | north5a |
-| Wolf Stone | high-fantasy | 3 | north5a |
-| Wolf Stream | high-fantasy | 3 | north5a |
-| Wolf Tower | high-fantasy | 2 | north5b |
-| Wolf's | high-fantasy | 6 | north5a |
-| Wolf's Wine House | high-fantasy | 1 | north5b |
-| Wreckers' | high-fantasy | 1 | north5a |
-| Wreckers' Reef | high-fantasy | 1 | north5a |
+The first sorting was unsure of 529 rows. Each is in one of three groups. Ordinary words and real names are set in `scripts/style7a/retag.mjs`. Words tagged by mistake came mostly from one rule, in the 5a noun lists and the 5b lists of streets, inns, buildings and monuments: the ninth word of a list was made fantastic by its place. In the 5b lists a word is now fantastic only with its own mark (`Elf Walk!`).
+
+### Ordinary kinds of thing, now realistic (85), with their eras
+
+| Word | Eras |
+|---|---|
+| Assembly House | AN-EM |
+| Atlantic | all eras |
+| Bar Strait | all eras |
+| Bone Tower | MD-EM |
+| Cave Square | AN-MD |
+| Cave Temple | AN-MD |
+| Cocoa Board House | MO |
+| Coffee Exchange | ST-MO |
+| Collector's Residence | EM-MO |
+| Comet | all eras |
+| Cork Vale | all eras |
+| Corsair's Road | MD-ST |
+| Council House | MD-IS |
+| Drummers' | MD-ST |
+| Dungeon | MD-EM |
+| Etruscan | all eras |
+| Etruscan Plain | all eras |
+| Fair Field | all eras |
+| Fig Field | all eras |
+| Ford House | MD-MO |
+| Forest | all eras |
+| Gallic Plain | all eras |
+| Governor's Mansion | EM-ST |
+| Governor's Office | EM-MO |
+| Grove Rest | MD-MO |
+| Hanging Tree Fort | AN-MD |
+| Hearth Hall | AN-MD |
+| Heroes' Plain | all eras |
+| Heron Marsh | all eras |
+| Hippo Bay | all eras |
+| Hippo Point | all eras |
+| Hog's Back | all eras |
+| Horse Stone | all eras |
+| Iron Tower | MD-EM |
+| Lantern Tower | MD-EM |
+| Latin Plain | all eras |
+| Lonesome Road Halt | ST-MO |
+| Maelstrom Channel | all eras |
+| Maelstrom Strait | all eras |
+| Magistracy | MD-EM |
+| Magistrate's Office | MD-MO |
+| Market Hall | MD-IS |
+| Mayor's Parlour | ST-IS |
+| Mead Tavern | MD-EM |
+| Mine Offices | ST-MO |
+| Mist Moor | all eras |
+| Mistletoe Grove | all eras |
+| Moorish Alley | MD-MO |
+| Moorish Chapel | MD-IS |
+| Moorish Emirate | MD-EM |
+| Moorish Field | all eras |
+| Moorish Fountain | MD-IS |
+| Moorish Plain | all eras |
+| Moorish Tavern | MD-IS |
+| Moorish Tower | MD-ST |
+| Moorish Vale | all eras |
+| Mound | all eras |
+| Mountain Square | all eras |
+| Mountain Temple | AN-MD |
+| Museum of Antiquities | ST-IS |
+| Navigator's Stone | all eras |
+| Oubliette | MD-EM |
+| Overseas Province | EM-ST |
+| Palace of the Caliph | MD-EM |
+| Palace of the Shah | MD-ST |
+| Palisade | AN-MD |
+| Robber Knight's | MD-EM |
+| Saint's Shrine | MD-IS |
+| Smugglers' Road | MD-MO |
+| Smugglers' Track | MD-MO |
+| Snow Pass Halt | MD-MO |
+| Spring Mound | all eras |
+| Spring Quarter | all eras |
+| Spring Shrine | all eras |
+| Spring Tavern | MD-MO |
+| Summit Cairn | all eras |
+| Tiled Fountain | MD-IS |
+| Tomb Quarter | MD-MO |
+| Totem Post | all eras |
+| Wassail House | MD-EM |
+| Whirlpool Channel | all eras |
+| Wind Valley | all eras |
+| Windmill Plain | MD-IS |
+| Wreckers' | MD-ST |
+| Wreckers' Reef | MD-ST |
+
+### Real famous names, removed and added to the real-names list (1)
+
+- Etruscan League
+
+### Folklore, myth and invention, still fantastic (396)
+
+| Word or pattern | Tags |
+|---|---|
+| {creature:poss} Cairn | high-fantasy |
+| {element}-{edge} | high-fantasy |
+| {fanTarget}-Bane | high-fantasy |
+| {fixed} | high-fantasy, steampunk |
+| {fstSprite} Glade | high-fantasy |
+| {heraldicBeast:poss} Road | high-fantasy |
+| {mythBeast:poss} Back | high-fantasy |
+| {mythBeast:poss} Barrow | high-fantasy |
+| {mythBeast:poss} Bones | high-fantasy |
+| {mythBeast:poss} Gate | high-fantasy |
+| {mythBeast:poss} Lair | high-fantasy |
+| {mythBeast:poss} Tooth | high-fantasy |
+| {mythBeast} Belt | high-fantasy |
+| {mythBeast} Brook | high-fantasy |
+| {mythBeast} Country | high-fantasy |
+| {mythBeast} Falls | high-fantasy |
+| {mythBeast} Farm | high-fantasy |
+| {mythBeast} Field | high-fantasy |
+| {mythBeast} Fold | high-fantasy |
+| {mythBeast} Gorge | high-fantasy |
+| {mythBeast} Green | high-fantasy |
+| {mythBeast} Heath | high-fantasy |
+| {mythBeast} Hill | high-fantasy |
+| {mythBeast} Hollow | high-fantasy |
+| {mythBeast} Lake | high-fantasy |
+| {mythBeast} Land | high-fantasy |
+| {mythBeast} Manor | high-fantasy |
+| {mythBeast} March | high-fantasy |
+| {mythBeast} Marsh | high-fantasy |
+| {mythBeast} Moor | high-fantasy |
+| {mythBeast} Nebula | high-fantasy |
+| {mythBeast} Pass | high-fantasy |
+| {mythBeast} Peak | high-fantasy |
+| {mythBeast} Plain | high-fantasy |
+| {mythBeast} Plains | high-fantasy |
+| {mythBeast} Pool | high-fantasy |
+| {mythBeast} Province | high-fantasy |
+| {mythBeast} Quarry | high-fantasy |
+| {mythBeast} Ravine | high-fantasy |
+| {mythBeast} Reach | high-fantasy |
+| {mythBeast} Ridge | high-fantasy |
+| {mythBeast} Rock | high-fantasy |
+| {mythBeast} Shire | high-fantasy |
+| {mythBeast} Spring | high-fantasy |
+| {mythBeast} Star | high-fantasy |
+| {mythBeast} Stone | high-fantasy |
+| {mythBeast} Swamp | high-fantasy |
+| {mythBeast} Terraces | high-fantasy |
+| {mythBeast} Vale | high-fantasy |
+| {mythBeast} World | high-fantasy |
+| {mythFuse} Grove | high-fantasy |
+| {mythFuse} Road | high-fantasy |
+| {mythFuse}hold | high-fantasy |
+| {mythFuse}home | high-fantasy |
+| {mythFuse}wood | high-fantasy |
+| {nLandC} {nDesertDune} | high-fantasy |
+| {nLandC} {nFarmFarm} | high-fantasy |
+| {nLandC} {nGrassDown} | high-fantasy |
+| {nLandC} {nHillValley} | high-fantasy |
+| {nLandC} {nLandD} | high-fantasy |
+| {nLandC} {nLandsShire} | high-fantasy |
+| {nLandC} {nMoorHill} | high-fantasy |
+| {nLandC} {nMountainRidge} | high-fantasy |
+| {nLandC} {nRiverLake} | high-fantasy |
+| {nLandC} {nWetBog} | high-fantasy |
+| {nLandC} {nWoodGrove} | high-fantasy |
+| {nRouteC} {nRouteRoad} | high-fantasy |
+| {nSacredC} {nSacredD} | high-fantasy |
+| {nSacredC} {nSacredWater} | high-fantasy |
+| {nWaterC} {nChartReef} | high-fantasy |
+| {nWaterC} {nCoastCove} | high-fantasy |
+| {nWaterC} {nSeaInlet} | high-fantasy |
+| {nWaterC} {nWaterD} | high-fantasy |
+| {seaMonster} Bay | high-fantasy |
+| {seaMonster} Reef | high-fantasy |
+| {seaMonster} Sea | high-fantasy |
+| {town} Hold | high-fantasy |
+| {town} Riders' Hall | high-fantasy |
+| {wildMetal} Hold | high-fantasy |
+| Ancestor | high-fantasy |
+| Ancestor Lands | high-fantasy |
+| Ancestor Pen | high-fantasy |
+| Ancestor Quarter | high-fantasy |
+| Ancestor Shrine | high-fantasy |
+| Ancestors' | high-fantasy |
+| Antlered | high-fantasy |
+| Ark Guardian | high-fantasy |
+| Barrow Dead Mound | high-fantasy |
+| Barrow Dead's | high-fantasy |
+| Barrow Dead's Howe | high-fantasy |
+| Barrow of the {figure} | high-fantasy |
+| Bat Lord | high-fantasy |
+| Bat Lord Farm | high-fantasy |
+| Bat Lord Forest | high-fantasy |
+| Bat Lord Hill | high-fantasy |
+| Bat Lord Inlet | high-fantasy |
+| Bat Lord Island | high-fantasy |
+| Bat Lord Isle | high-fantasy |
+| Bat Lord Path | high-fantasy |
+| Bat Lord Province | high-fantasy |
+| Bat Lord Road | high-fantasy |
+| Bat Lord Rock | high-fantasy |
+| Bat Lord Spur | high-fantasy |
+| Bat Lord Stone | high-fantasy |
+| Bat Lord Track | high-fantasy |
+| Bat Lord's | high-fantasy |
+| Bell Under the Sea | high-fantasy |
+| Bell Under the Sea Reef | high-fantasy |
+| Blue Men | high-fantasy |
+| Blue Men's Loch | high-fantasy |
+| Blue Men's Reef | high-fantasy |
+| Blue Men's Sound | high-fantasy |
+| Blue Ox | high-fantasy |
+| Blue Wolf | high-fantasy |
+| Blue Wolf Statue | high-fantasy |
+| Blue Wolf Tavern | high-fantasy |
+| Bog Man's Bog | high-fantasy |
+| Buried | high-fantasy |
+| Buried City | high-fantasy |
+| Cailleach's Path | high-fantasy |
+| Cailleach's Seat | high-fantasy |
+| Cailleach's Stone | high-fantasy |
+| Cave Crocodile | high-fantasy |
+| City of {wildMetal} | high-fantasy |
+| Cloud Palace | high-fantasy |
+| Colossus of {deity} | high-fantasy |
+| Condor Lord | high-fantasy |
+| Dancing Stone | high-fantasy |
+| Dead Men's | high-fantasy |
+| Death Worm | high-fantasy |
+| Death Worm Rock | high-fantasy |
+| Devil's Stone | high-fantasy |
+| Emperor Under the Mountain's Realm | high-fantasy |
+| Fin Folk | high-fantasy |
+| Fionn's | high-fantasy |
+| Fire | high-fantasy |
+| Fire Dance Court | high-fantasy |
+| Flying Dutchman's | high-fantasy |
+| Fox Clearing | high-fantasy |
+| Fox Headland | high-fantasy |
+| Fox Hill | high-fantasy |
+| Fox Lake | high-fantasy |
+| Fox Lands | high-fantasy |
+| Fox Marsh | high-fantasy |
+| Fox Pasture | high-fantasy |
+| Fox Path | high-fantasy |
+| Fox Reef | high-fantasy |
+| Fox Ridge | high-fantasy |
+| Fox Road | high-fantasy |
+| Fox Rock | high-fantasy |
+| Fox Track | high-fantasy |
+| Fox's | high-fantasy |
+| Glimmer | high-fantasy |
+| Grey Wolf | high-fantasy |
+| grimoire | high-fantasy |
+| Hall of the {tree:pl} | high-fantasy |
+| Halls of {town} | high-fantasy |
+| Hobgoblin Green | high-fantasy |
+| Hounds' | high-fantasy |
+| Hyena Amba | high-fantasy |
+| Hyena Clearing | high-fantasy |
+| Hyena Dune | high-fantasy |
+| Hyena Field | high-fantasy |
+| Hyena Moor | high-fantasy |
+| Hyena Plain | high-fantasy |
+| Hyena Ridge | high-fantasy |
+| Hyena's | high-fantasy |
+| Jackal Grove | high-fantasy |
+| Jackal Pen | high-fantasy |
+| Jackal Ridge | high-fantasy |
+| Jackal Valley | high-fantasy |
+| Jackal's | high-fantasy |
+| Jaguar | high-fantasy |
+| Lady of the Lake's Isle | high-fantasy |
+| Lady's Lake | high-fantasy |
+| Lake of the Dead | high-fantasy |
+| Lamp Cove | high-fantasy |
+| Lantern Bog | high-fantasy |
+| Lantern Flat | high-fantasy |
+| Lantern Floodplain | high-fantasy |
+| Lightning | high-fantasy |
+| Lightning Bird | high-fantasy |
+| Lightning Bird Statue | high-fantasy |
+| Lightning Desert | high-fantasy |
+| Lightning Halt | high-fantasy |
+| Lightning Hill | high-fantasy |
+| Lightning Ridge | high-fantasy |
+| Lion of the Hills | high-fantasy |
+| Lion's | high-fantasy |
+| Little People | high-fantasy |
+| Little People Farm | high-fantasy |
+| Little People Forest | high-fantasy |
+| Little People Inlet | high-fantasy |
+| Little People Island | high-fantasy |
+| Little People Isle | high-fantasy |
+| Little People Path | high-fantasy |
+| Little People Province | high-fantasy |
+| Little People Road | high-fantasy |
+| Little People Spur | high-fantasy |
+| Little People Stone | high-fantasy |
+| Little People Track | high-fantasy |
+| Little People's | high-fantasy |
+| Lost | high-fantasy |
+| Masked | high-fantasy |
+| mirror | high-fantasy |
+| Moon | high-fantasy |
+| Moon Quarter | high-fantasy |
+| Moon-Dark Eve / Eclipse Feast | high-fantasy |
+| Moorish | high-fantasy |
+| Moorish Treasure | high-fantasy |
+| Mother's | high-fantasy |
+| Mother's Acre | high-fantasy |
+| Mother's Grove | high-fantasy |
+| Mother's Meadow | high-fantasy |
+| Mother's Path | high-fantasy |
+| Mother's Stone | high-fantasy |
+| Mother's Stream | high-fantasy |
+| Nicor | high-fantasy |
+| Paul Bunyan Statue | high-fantasy |
+| Pillars Strait | high-fantasy |
+| Plain of Delight | high-fantasy |
+| Puma | high-fantasy |
+| Puma Farm | high-fantasy |
+| Puma Forest | high-fantasy |
+| Puma Hill | high-fantasy |
+| Puma Inlet | high-fantasy |
+| Puma Island | high-fantasy |
+| Puma Isle | high-fantasy |
+| Puma Path | high-fantasy |
+| Puma Province | high-fantasy |
+| Puma Road | high-fantasy |
+| Puma Spur | high-fantasy |
+| Puma Stone | high-fantasy |
+| Puma Track | high-fantasy |
+| Quetzal Bay | high-fantasy |
+| Quetzal Bog | high-fantasy |
+| Quetzal Channel | high-fantasy |
+| Quetzal Cove | high-fantasy |
+| Quetzal Falls | high-fantasy |
+| Quetzal Field | high-fantasy |
+| Quetzal King | high-fantasy |
+| Quetzal Moor | high-fantasy |
+| Quetzal Path | high-fantasy |
+| Quetzal Range | high-fantasy |
+| Quetzal Road | high-fantasy |
+| Quetzal Spring | high-fantasy |
+| Quetzal Track | high-fantasy |
+| Quetzal Vale | high-fantasy |
+| Quetzal Valley | high-fantasy |
+| Rainmaker's Hut | high-fantasy |
+| Raven | high-fantasy |
+| Raven's Road | high-fantasy |
+| Ring of {thingDomain} / Crown of {thingDomain} / the {thingDomain} Stone | high-fantasy |
+| Road of the {number} Gods | high-fantasy |
+| Salmon of Knowledge Fall | high-fantasy |
+| Scarab | high-fantasy |
+| Scarab Clearing | high-fantasy |
+| Scarab Dune | high-fantasy |
+| Scarab Field | high-fantasy |
+| Scarab Isle | high-fantasy |
+| Scarab King | high-fantasy |
+| Scarab Range | high-fantasy |
+| Scarab Stone | high-fantasy |
+| Scarab Valley | high-fantasy |
+| Sea Horse Channel | high-fantasy |
+| Sea Horse Inlet | high-fantasy |
+| Sea Horse Reef | high-fantasy |
+| Sea Horse Sound | high-fantasy |
+| Sea Palace | high-fantasy |
+| Sea Wife | high-fantasy |
+| Sea Wife's Reef | high-fantasy |
+| Sea Wife's Strait | high-fantasy |
+| Shades | high-fantasy |
+| Shades' | high-fantasy |
+| Shades' Alley | high-fantasy |
+| Shades' Mountains | high-fantasy |
+| Shades' Province | high-fantasy |
+| Shades' Tower | high-fantasy |
+| Skeleton Desert | high-fantasy |
+| Sky | high-fantasy |
+| Sky Father's Peak | high-fantasy |
+| Sky Palace | high-fantasy |
+| Sky Shrine | high-fantasy |
+| Sky Square | high-fantasy |
+| Sky Well | high-fantasy |
+| Sky's | high-fantasy |
+| Snow Woman | high-fantasy |
+| Spider Clearing | high-fantasy |
+| Spider Dune | high-fantasy |
+| Spider Field | high-fantasy |
+| Spider Pasture | high-fantasy |
+| Spider Ridge | high-fantasy |
+| Spider's Hill | high-fantasy |
+| Spunkie's Moss | high-fantasy |
+| Staff of {thingDomain} / Orb of {thingDomain} | high-fantasy |
+| Star Path | high-fantasy |
+| Star Path Halt | high-fantasy |
+| Starborn | high-fantasy |
+| Starlit Pilgrim Path | high-fantasy |
+| Statue of {deity} | high-fantasy |
+| Tall-Tale | high-fantasy |
+| Tall-Tale Desert | high-fantasy |
+| Tall-Tale Farm | high-fantasy |
+| Tall-Tale Forest | high-fantasy |
+| Tall-Tale Hill | high-fantasy |
+| Tall-Tale Inlet | high-fantasy |
+| Tall-Tale Island | high-fantasy |
+| Tall-Tale Isle | high-fantasy |
+| Tall-Tale Path | high-fantasy |
+| Tall-Tale Province | high-fantasy |
+| Tall-Tale Road | high-fantasy |
+| Tall-Tale Spur | high-fantasy |
+| Tall-Tale Stone | high-fantasy |
+| Tall-Tale Track | high-fantasy |
+| the {heraldicBeast:poss} Hoard | high-fantasy |
+| The {mythBeast:poss} Waste | high-fantasy |
+| The {mythBeast} Mountains | high-fantasy |
+| The {mythFuse} Tree | high-fantasy |
+| the {quality} Obelisk | high-fantasy |
+| The {seaMonster:poss} Deep | high-fantasy |
+| The Deep Halls of {town} | high-fantasy |
+| the Petrified {creature} | high-fantasy |
+| the Prancing {heraldicBeast} | high-fantasy |
+| the Stone Knight | high-fantasy |
+| Thunder Falls | high-fantasy |
+| Thunder Range | high-fantasy |
+| Thunder Ridge | high-fantasy |
+| Thunder Valley | high-fantasy |
+| Tiger's | high-fantasy |
+| Twin Hunter | high-fantasy |
+| Twin Hunter Clearing | high-fantasy |
+| Twin Hunter Headland | high-fantasy |
+| Twin Hunter Hill | high-fantasy |
+| Twin Hunter Lake | high-fantasy |
+| Twin Hunter Lands | high-fantasy |
+| Twin Hunter Marsh | high-fantasy |
+| Twin Hunter Pasture | high-fantasy |
+| Twin Hunter Path | high-fantasy |
+| Twin Hunter Reef | high-fantasy |
+| Twin Hunter Ridge | high-fantasy |
+| Twin Hunter Road | high-fantasy |
+| Twin Hunter Track | high-fantasy |
+| Twin Hunter's | high-fantasy |
+| Undying | high-fantasy |
+| War Band Hills | high-fantasy |
+| Water Jaguar | high-fantasy |
+| Water Mother | high-fantasy |
+| Water Mother Lake | high-fantasy |
+| Water Mother Range | high-fantasy |
+| Water Mother Ridge | high-fantasy |
+| Water Mother Spring | high-fantasy |
+| Water Mother Statue | high-fantasy |
+| Water Mother's | high-fantasy |
+| Water Mother's Marsh | high-fantasy |
+| Water Mother's Shrine | high-fantasy |
+| Water Palace | high-fantasy |
+| Water Puma | high-fantasy |
+| Water Sprite | high-fantasy |
+| Water Sprite's Inlet | high-fantasy |
+| Water Sprite's Marsh | high-fantasy |
+| Water Sprite's Strand | high-fantasy |
+| Wave Pillar | high-fantasy |
+| Well of the Seven Heads | high-fantasy |
+| Well of the Water Sprites | high-fantasy |
+| Well of Wisdom | high-fantasy |
+| Whale Rider | high-fantasy |
+| Whispering Stone | high-fantasy |
+| White Cattle Meadow | high-fantasy |
+| Wild Man | high-fantasy |
+| Wild Man's Grove | high-fantasy |
+| Wind | high-fantasy |
+| Wind Horse | high-fantasy |
+| Wind Horse Camp | high-fantasy |
+| Wind Horse Desert | high-fantasy |
+| Wind Horse Palace | high-fantasy |
+| Wind Horse Pole | high-fantasy |
+| Winged | high-fantasy |
+| Winged Horse | high-fantasy |
+| Wolf Clearing | high-fantasy |
+| Wolf Desert | high-fantasy |
+| Wolf Field | high-fantasy |
+| Wolf Forest | high-fantasy |
+| Wolf Grove | high-fantasy |
+| Wolf Lands | high-fantasy |
+| Wolf Moor | high-fantasy |
+| Wolf Mountain | high-fantasy |
+| Wolf Peak | high-fantasy |
+| Wolf Pen | high-fantasy |
+| Wolf Plain | high-fantasy |
+| Wolf Range | high-fantasy |
+| Wolf Realm | high-fantasy |
+| Wolf Ridge | high-fantasy |
+| Wolf Steppe | high-fantasy |
+| Wolf Stone | high-fantasy |
+| Wolf Stream | high-fantasy |
+| Wolf's | high-fantasy |
+
+### Real animals, now ordinary in streets, inns, buildings and monuments (53), with their eras
+
+Only mythic beings and animals named as spirits or gods stay fantastic there (Blue Wolf, Fox Spirit, Lightning Bird, Wind Horse, Great Serpent). The 5a lists of landscape, route and sacred-place words are unchanged.
+
+| Word | Eras |
+|---|---|
+| Bat Quarter | all eras |
+| Boar Post | all eras |
+| Boar Track | all eras |
+| Condor Pillar | all eras |
+| Condor Warriors' Hall | AN-EM |
+| Condor Way | all eras |
+| Condor's Rest | MD-IS |
+| Eagle Pillar | all eras |
+| Eagle Quarter | all eras |
+| Eagle Warriors' Hall | AN-EM |
+| Fox Inn | MD-IS |
+| Fox Lane | all eras |
+| Fox Square | all eras |
+| Fox Tavern | MD-IS |
+| Fox's Inn | MD-IS |
+| Hyena Lane | all eras |
+| Hyena Statue | all eras |
+| Hyena's Halt | MD-IS |
+| Jackal Statue | all eras |
+| Jackal Tower | AN-EM |
+| Jaguar Square | all eras |
+| Jaguar Statue | all eras |
+| Jaguar Warriors' Hall | AN-EM |
+| Jaguar Way | all eras |
+| Jaguar's Rest | MD-IS |
+| Lion Tower | AN-EM |
+| Monkey Tavern | MD-IS |
+| Puma Quarter | all eras |
+| Puma Statue | all eras |
+| Quetzal Pillar | all eras |
+| Quetzal's Rest | MD-IS |
+| Scarab Pillar | all eras |
+| Scarab Square | all eras |
+| Scarab Tavern | MD-IS |
+| Serpent Stone | all eras |
+| Serpent Tower | AN-EM |
+| Shark Tavern | MD-IS |
+| Shark Warriors' Hall | AN-EM |
+| Spider Pole | all eras |
+| Spider's Tavern | MD-IS |
+| Tiger Lane | all eras |
+| Tiger Quarter | all eras |
+| Tiger Statue | all eras |
+| Tiger Tower | AN-EM |
+| Tiger's Inn | MD-IS |
+| Turtle Rest | MD-IS |
+| Turtle Statue | all eras |
+| Wolf Lane | all eras |
+| Wolf Quarter | all eras |
+| Wolf Square | all eras |
+| Wolf Statue | all eras |
+| Wolf Tower | AN-EM |
+| Wolf's Wine House | MD-IS |
+
+### New folklore words, for review
+
+Added where the retagging left a culture with fewer than three fantastic words in a module it had three or more in. All are plain English or words the tables already use: no loanword was added, so none was looked up.
+
+| Culture | List | New words |
+|---|---|---|
+| american | nbBuildDefence | Jackalope Gate |
+| american | nbInnInn | Giant Lumberjack Lodge |
+| andean | nbBuildDefence | Talking Condor Tower, Golden Llama Tower |
+| andean | nbInnInn | Golden Llama Rest, Stone Giant Lodge |
+| andean | nbMonMemorial | Talking Condor Statue, Golden Llama Statue |
+| andean | nbStreetStreet | Golden Llama Way, Stone Giant Walk, Talking Condor Walk |
+| arabic | nRouteRoad | Roc Path |
+| arabic | nbBuildDefence | Roc Tower |
+| arabic-persian | nRouteRoad | Simurgh Road |
+| aztec | nbBuildDefence | Weeping Woman Tower |
+| aztec | nbInnInn | Water Dog Rest |
+| aztec | nbMonMemorial | Weeping Woman Statue, Water Dog Statue |
+| aztec | nbStreetStreet | Water Dog Way, Mountain Dwarf Way |
+| bantu | nRouteRoad | Water Python Path |
+| bantu | nSeaBay | Cloud Serpent Inlet |
+| bantu | nbBuildDefence | Water Python Tower, Forest Ogre Tower |
+| bantu | nbMonMemorial | Water Python Statue |
+| byzantine | nRouteRoad | Griffin Road |
+| byzantine | nbBuildDefence | Griffin Gate, Phoenix Gate |
+| celtic | nMoorMoor | Banshee Waste |
+| celtic | nWoodGrove | Fairy Spinney |
+| celtic | nbBuildDefence | Kelpie Tower, Fairy Tower, Banshee Gate |
+| celtic | nbInnInn | Banshee Lodge, Kelpie Lodge, Fairy Lodge |
+| celtic | nbMonMemorial | Kelpie Statue, Fairy Statue, Banshee Tablet |
+| celtic | nbStreetStreet | Fairy Way, Banshee Walk, Kelpie Walk |
+| chinese | nbBuildDefence | Immortal Tower |
+| chinese | nbInnInn | Jade Rabbit Lodge, Dragon King Lodge |
+| chinese | nbStreetStreet | Jade Rabbit Walk |
+| cornish | nChartReef | Giant Ledge |
+| dutch | nRouteRoad | Water Wolf Path |
+| dutch | nbBuildDefence | Water Wolf Tower |
+| egyptian | nbBuildDefence | Sphinx Gate, Griffin Gate |
+| egyptian | nbInnInn | Griffin Lodge |
+| egyptian | nbMonMemorial | Sphinx Memorial, Griffin Memorial |
+| egyptian | nbStreetStreet | Griffin Walk, Phoenix Walk |
+| ethiopian | nCoastCove | Forest Giant Beach |
+| ethiopian | nRouteRoad | Forest Giant Road |
+| ethiopian | nbBuildDefence | Forest Giant Gate, Dragon Gate |
+| ethiopian | nbInnInn | Dragon Lodge |
+| ethiopian | nbMonMemorial | Forest Giant Memorial |
+| ethiopian | nbStreetStreet | Dragon Walk |
+| french | nGrassPlain | Dragon Plain |
+| french | nRouteRoad | Dragon Path |
+| french | nbBuildDefence | Fairy Tower |
+| greek | nGrassPlain | Satyr Plain |
+| greek | nRouteRoad | Nymph Path |
+| greek | nbBuildDefence | Nymph Tower |
+| greek-byzantine | nGrassPlain | Griffin Flat |
+| greek-byzantine | nRouteRoad | Griffin Road |
+| iberian | nFarmField | Moorish Maiden Meadow |
+| iberian | nGrassPlain | Moorish Maiden Lea, Werewolf Lea |
+| iberian | nLandsShire | Moorish Maiden Lordship |
+| iberian | nRouteRoad | Giant Path |
+| iberian | nSacredWater | Werewolf Spring |
+| indian | nbBuildDefence | Rakshasa Gate |
+| italian | nGrassPlain | Werewolf Lea |
+| italian | nLandsShire | Werewolf Lordship |
+| italian | nRouteRoad | Witch Path |
+| italian | nbBuildDefence | Witch Tower |
+| japanese | nbBuildDefence | Water Goblin Gate |
+| japanese | nbInnInn | Mountain Goblin Lodge |
+| japanese | nbStreetStreet | Mountain Goblin Walk |
+| korean | nbBuildDefence | Nine-Tailed Fox Tower, Goblin Gate |
+| korean | nbInnInn | Dragon Rest |
+| korean | nbMonMemorial | Nine-Tailed Fox Statue, Goblin Memorial |
+| korean | nbStreetStreet | Dragon Way, Goblin Walk |
+| maya | nbBuildDefence | Cave Lord Fort, Forest Dwarf Tower |
+| maya | nbInnInn | Forest Dwarf Rest, Stone Giant Rest |
+| maya | nbMonMemorial | Cave Lord Tablet, Forest Dwarf Statue |
+| maya | nbStreetStreet | Forest Dwarf Way, Stone Giant Way, Cave Lord Way |
+| mongol | nGrassPlain | Iron Ogre Plain |
+| mongol | nRouteRoad | Wind Horse Path |
+| mongol | nbBuildDefence | Wind Horse Tower |
+| mongol | nbStreetStreet | Iron Ogre Way, Many-Headed Giant Walk |
+| norse | nChartReef | Kraken Rock |
+| norse | nSeaBay | Kraken Inlet |
+| persian | nRouteRoad | Demon Path |
+| persian | nbBuildDefence | Simurgh Gate |
+| polynesian | nbBuildDefence | Little People's Gate |
+| polynesian | nbInnInn | Giant Octopus Inn, Talking Shark Inn |
+| polynesian | nbMonMemorial | Little People's Memorial |
+| portuguese | nFarmField | Moorish Maiden Field |
+| portuguese | nGrassPlain | Moorish Maiden Flat, Mermaid Flat |
+| portuguese | nLandsShire | Moorish Maiden Territory |
+| portuguese | nRouteRoad | Werewolf Road |
+| portuguese | nSacredWater | Mermaid Well |
+| portuguese | nSeaBay | Werewolf Bay |
+| portuguese | nWetMarsh | Mermaid Fen |
+| portuguese | nbBuildDefence | Werewolf Gate, Moorish Maiden Fort |
+| portuguese | nbMonMemorial | Werewolf Memorial |
+| roman | nGrassPlain | Griffin Plain |
+| roman | nRouteRoad | Faun Path |
+| roman | nbBuildDefence | Faun Tower |
+| scandinavian | nChartReef | Water Horse Rock |
+| scandinavian | nSeaBay | Troll Inlet |
+| scandinavian | nbInnInn | Water Horse Rest |
+| scottish | nChartReef | Blue Men Ledge |
+| slavic | nRouteRoad | Wood Sprite Path |
+| slavic | nbBuildDefence | Wood Sprite Tower |
+| spanish | nFarmField | Werewolf Meadow |
+| spanish | nGrassPlain | Werewolf Lea, Moorish Maiden Lea |
+| spanish | nLandsShire | Werewolf Lordship |
+| spanish | nRouteRoad | Giant Path |
+| spanish | nSacredWater | Moorish Maiden Spring |
+| spanish | nbBuildDefence | Giant Tower, Werewolf Gate, Moorish Maiden Gate |
+| spanish | nbInnInn | Werewolf Lodge |
+| spanish | nbStreetStreet | Werewolf Walk |
+| steppe | nRouteRoad | Winged Horse Path |
+| turkic | nRouteRoad | Many-Headed Giant Path |
+| turkic | nbBuildDefence | Many-Headed Giant Tower, Phoenix Tower |
+| turkic | nbInnInn | Phoenix Rest |
+| turkic | nbMonMemorial | Many-Headed Giant Statue |
+| turkic | nbStreetStreet | Phoenix Way, Winged Horse Walk |
+| welsh | nFarmField | Water Monster Acre |
+| west-african | nRouteRoad | Spider Trickster Way |
+| west-african | nbBuildDefence | Spider Trickster Fort, Forest Dwarf Fort |
+| west-african | nbInnInn | Forest Dwarf Inn |
+| west-african | nbMonMemorial | Spider Trickster Tablet |
+
+**Italian lands:** Principality (ordinary, medieval to the steam age) takes the place of the removed Etruscan League. It is an English word, so no look-up was needed.
 
 ## Every row
 
@@ -800,9 +949,9 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Afrit Pen | high-fantasy | 2 | north5a |
 | Afrit Ridge | high-fantasy | 2 | north5a |
 | Afrit Rock | high-fantasy | 2 | north5a |
-| Afrit Stone | high-fantasy | 5 | north5a, north5b |
+| Afrit Stone | high-fantasy | 6 | north5a, north5b |
 | Afrit Wadi | high-fantasy | 2 | north5a |
-| Afrit's Halt | high-fantasy | 1 | north5b |
+| Afrit's Halt | high-fantasy | 2 | north5b |
 | Afrit's Ridge | high-fantasy | 2 | north5a |
 | Airship | steampunk | 1 | settlement-vocab |
 | Airship Docks | steampunk | 1 | street-names |
@@ -831,16 +980,18 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Apsara Stone | high-fantasy | 1 | north5a |
 | Apsara Track | high-fantasy | 1 | north5a |
 | Ark Guardian | high-fantasy | 1 | north5a |
-| Assembly House | high-fantasy | 1 | north5b |
-| Atlantic | high-fantasy | 1 | north5a |
 | Banshee | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Banshee Gate | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Banshee Inn | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Banshee Lane | high-fantasy, contemporary-fantasy | 1 | north5b |
+| Banshee Lodge | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Banshee Memorial | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Banshee Quarter | high-fantasy, contemporary-fantasy | 1 | north5b |
+| Banshee Tablet | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Banshee Tower | high-fantasy, contemporary-fantasy | 1 | north5b |
+| Banshee Walk | high-fantasy, contemporary-fantasy | 1 | north5b |
+| Banshee Waste | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Banshee's | high-fantasy, contemporary-fantasy | 2 | north5a |
-| Bar Strait | high-fantasy | 1 | north5a |
 | Barrow Dead Mound | high-fantasy | 1 | north5b |
 | Barrow Dead's | high-fantasy | 2 | north5a |
 | Barrow Dead's Howe | high-fantasy | 1 | north5a |
@@ -862,7 +1013,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Bat Lord Stone | high-fantasy | 1 | north5a |
 | Bat Lord Track | high-fantasy | 1 | north5a |
 | Bat Lord's | high-fantasy | 1 | north5a |
-| Bat Quarter | high-fantasy | 1 | north5b |
 | Bell Under the Sea | high-fantasy | 1 | north5a |
 | Bell Under the Sea Reef | high-fantasy | 1 | north5a |
 | Black Dog | high-fantasy, contemporary-fantasy | 2 | north5a |
@@ -871,6 +1021,7 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Black Shuck | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Black Shuck Head | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Blue Men | high-fantasy | 1 | north5a |
+| Blue Men Ledge | high-fantasy | 1 | north5a |
 | Blue Men's Loch | high-fantasy | 1 | north5a |
 | Blue Men's Reef | high-fantasy | 1 | north5a |
 | Blue Men's Sound | high-fantasy | 1 | north5a |
@@ -878,8 +1029,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Blue Wolf | high-fantasy | 1 | north5a |
 | Blue Wolf Statue | high-fantasy | 1 | north5b |
 | Blue Wolf Tavern | high-fantasy | 1 | north5b |
-| Boar Post | high-fantasy | 1 | north5b |
-| Boar Track | high-fantasy | 1 | north5b |
 | Bog Goddess's Bog | high-fantasy | 1 | north5a |
 | Bog Man's Bog | high-fantasy | 1 | north5a |
 | Bog Spirit's Bog | high-fantasy | 1 | north5a |
@@ -887,7 +1036,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Boggart | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Boggart Bog | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Boiler Yard | steampunk | 1 | settlement-vocab |
-| Bone Tower | high-fantasy | 1 | north5b |
 | Brass {emblem} | steampunk | 1 | money-names |
 | Brass Line | steampunk | 1 | route-names |
 | Brass Observatory | steampunk | 1 | settlement-vocab |
@@ -910,8 +1058,9 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Cailleach's Seat | high-fantasy | 1 | north5a |
 | Cailleach's Stone | high-fantasy | 1 | north5a |
 | Cave Crocodile | high-fantasy | 1 | north5a |
-| Cave Square | high-fantasy | 1 | north5b |
-| Cave Temple | high-fantasy | 1 | north5b |
+| Cave Lord Fort | high-fantasy | 1 | north5b |
+| Cave Lord Tablet | high-fantasy | 1 | north5b |
+| Cave Lord Way | high-fantasy | 1 | north5b |
 | Cenote Serpent | high-fantasy | 1 | north5a |
 | Centaur | high-fantasy | 2 | north5a |
 | Centaur's Ring | high-fantasy | 2 | north5a |
@@ -925,23 +1074,13 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Clockwork Crown | steampunk | 1 | settlement-vocab |
 | Clockwork Tower | steampunk | 1 | settlement-vocab |
 | Cloud Palace | high-fantasy | 1 | north5b |
-| Cocoa Board House | high-fantasy | 1 | north5b |
-| Coffee Exchange | high-fantasy | 1 | north5b |
+| Cloud Serpent Inlet | high-fantasy | 1 | north5a |
 | Cog | steampunk | 1 | settlement-vocab |
 | Cog Alley | steampunk | 1 | settlement-vocab |
-| Collector's Residence | high-fantasy | 1 | north5b |
 | Colossus of {deity} | high-fantasy | 1 | monument-names |
 | Combe of the Piskies | high-fantasy | 1 | north5a |
-| Comet | high-fantasy | 1 | settlement-vocab |
 | Condor Lord | high-fantasy | 1 | north5a |
-| Condor Pillar | high-fantasy | 1 | north5b |
-| Condor Warriors' Hall | high-fantasy | 1 | north5b |
-| Condor Way | high-fantasy | 1 | north5b |
-| Condor's Rest | high-fantasy | 1 | north5b |
-| Cork Vale | high-fantasy | 1 | north5a |
-| Corsair's Road | high-fantasy | 2 | north5a |
-| Council House | high-fantasy | 8 | north5b |
-| Crossroads Haunt | high-fantasy, contemporary-fantasy | 11 | north5b |
+| Crossroads Haunt | high-fantasy, contemporary-fantasy | 13 | north5b |
 | Crystal Ball | high-fantasy, contemporary-fantasy | 1 | settlement-vocab |
 | Cursed | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Cursed Lamp | high-fantasy, contemporary-fantasy | 1 | north5a |
@@ -955,6 +1094,7 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Demon Field | high-fantasy | 1 | north5a |
 | Demon Lands | high-fantasy | 1 | north5a |
 | Demon Moor | high-fantasy | 1 | north5a |
+| Demon Path | high-fantasy | 1 | north5a |
 | Demon Pen | high-fantasy | 1 | north5a |
 | Demon Plain | high-fantasy | 1 | north5a |
 | Demon Quarter | high-fantasy | 1 | north5b |
@@ -970,7 +1110,7 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Devil's Stone | high-fantasy | 1 | north5a |
 | Difference Engine Hall | steampunk | 1 | settlement-vocab |
 | Djinn | high-fantasy | 2 | north5a |
-| Djinn Alley | high-fantasy | 1 | north5b |
+| Djinn Alley | high-fantasy | 2 | north5b |
 | Djinn Desert | high-fantasy | 2 | north5a |
 | Djinn Farm | high-fantasy | 2 | north5a |
 | Djinn Grove | high-fantasy | 2 | north5a |
@@ -978,19 +1118,21 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Djinn Lake | high-fantasy | 2 | north5a |
 | Djinn Mountain | high-fantasy | 2 | north5a |
 | Djinn Pasture | high-fantasy | 2 | north5a |
-| Djinn Pillar | high-fantasy | 1 | north5b |
+| Djinn Pillar | high-fantasy | 2 | north5b |
 | Djinn Range | high-fantasy | 2 | north5a |
-| Djinn Shrine | high-fantasy | 1 | north5b |
+| Djinn Shrine | high-fantasy | 2 | north5b |
 | Djinn Spring | high-fantasy | 2 | north5a |
 | Djinn's | high-fantasy | 4 | north5a |
 | Djinn's Hill | high-fantasy | 4 | north5a |
-| Djinn's Inn | high-fantasy | 1 | north5b |
+| Djinn's Inn | high-fantasy | 2 | north5b |
 | Djinn's Isle | high-fantasy | 2 | north5a |
 | Dragon | high-fantasy | 14 | north5a, settlement-vocab |
 | Dragon Crown | high-fantasy | 1 | settlement-vocab |
+| Dragon Gate | high-fantasy | 1 | north5b |
 | Dragon Hall | high-fantasy | 1 | north5b |
 | Dragon Inn | high-fantasy | 1 | north5b |
 | Dragon King | high-fantasy | 2 | north5a |
+| Dragon King Lodge | high-fantasy | 1 | north5b |
 | Dragon King's | high-fantasy | 1 | north5a |
 | Dragon King's Bay | high-fantasy | 1 | north5a |
 | Dragon King's Bog | high-fantasy | 1 | north5a |
@@ -1008,14 +1150,20 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Dragon King's Valley | high-fantasy | 1 | north5a |
 | Dragon Lake | high-fantasy | 2 | north5a |
 | Dragon Lane | high-fantasy | 2 | north5b |
+| Dragon Lodge | high-fantasy | 1 | north5b |
 | Dragon Memorial | high-fantasy | 1 | north5b |
 | Dragon Moon / Witch Moon / Ghost Moon | high-fantasy, contemporary-fantasy | 1 | time-sky |
+| Dragon Path | high-fantasy | 1 | north5a |
+| Dragon Plain | high-fantasy | 1 | north5a |
 | Dragon Point | high-fantasy | 1 | north5a |
 | Dragon Quarter | high-fantasy | 2 | north5b |
+| Dragon Rest | high-fantasy | 1 | north5b |
 | Dragon Scale | high-fantasy | 1 | settlement-vocab |
 | Dragon Statue | high-fantasy | 1 | north5b |
 | Dragon Stone | high-fantasy | 1 | north5b |
 | Dragon Tower | high-fantasy | 4 | north5b |
+| Dragon Walk | high-fantasy | 1 | north5b |
+| Dragon Way | high-fantasy | 1 | north5b |
 | Dragon-Gold | high-fantasy | 1 | settlement-vocab |
 | Dragon's | high-fantasy | 13 | north5a |
 | Dragon's Back | high-fantasy | 22 | north5a |
@@ -1060,13 +1208,9 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Drowned Village | high-fantasy | 3 | north5a |
 | Druid | high-fantasy | 1 | settlement-vocab |
 | Druids' | high-fantasy | 1 | north5a |
-| Drummers' | high-fantasy | 1 | north5a |
-| Dungeon | high-fantasy | 1 | settlement-vocab |
 | Dwarf | high-fantasy | 2 | north5a, settlement-vocab |
 | Dwarf Castle | high-fantasy | 1 | north5b |
 | Dwarf-Mark | high-fantasy | 1 | settlement-vocab |
-| Eagle Pillar | high-fantasy | 1 | north5b |
-| Eagle Quarter | high-fantasy | 1 | north5b |
 | Eagle Warrior | high-fantasy | 1 | north5a |
 | Eagle Warrior Clearing | high-fantasy | 1 | north5a |
 | Eagle Warrior Headland | high-fantasy | 1 | north5a |
@@ -1080,7 +1224,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Eagle Warrior Ridge | high-fantasy | 1 | north5a |
 | Eagle Warrior Road | high-fantasy | 1 | north5a |
 | Eagle Warrior Track | high-fantasy | 1 | north5a |
-| Eagle Warriors' Hall | high-fantasy | 1 | north5b |
 | Elf | high-fantasy | 8 | north5a, settlement-vocab |
 | Elf Alley | high-fantasy | 1 | north5b |
 | Elf Chapel | high-fantasy | 2 | north5a, north5b |
@@ -1113,7 +1256,7 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Enchanted Farm | high-fantasy | 11 | north5a |
 | Enchanted Forest | high-fantasy | 8 | north5a |
 | Enchanted Grove | high-fantasy | 2 | north5a |
-| Enchanted Inn | high-fantasy | 3 | north5b |
+| Enchanted Inn | high-fantasy | 4 | north5b |
 | Enchanted Kingdom | high-fantasy | 1 | north5a |
 | Enchanted Lake | high-fantasy | 12 | north5a |
 | Enchanted Maid | high-fantasy | 1 | north5a |
@@ -1139,13 +1282,9 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Erlking's | high-fantasy | 2 | north5a |
 | Erlking's Grove | high-fantasy | 1 | north5a |
 | Erlking's Road | high-fantasy | 1 | north5a |
-| Etruscan | high-fantasy | 1 | north5a |
-| Etruscan League | high-fantasy | 1 | north5a |
-| Etruscan Plain | high-fantasy | 1 | north5a |
 | Exhibition Day / Engine Day / Aether Night | steampunk | 1 | time-sky |
 | Exhibition Quarter | steampunk | 1 | street-names |
 | Exhibition Square | steampunk | 1 | settlement-vocab |
-| Fair Field | high-fantasy | 1 | north5a |
 | Fair Folk | high-fantasy | 2 | north5a |
 | Fair Folk's Dairy | high-fantasy | 1 | north5a |
 | Fair Folk's Marsh | high-fantasy | 1 | north5a |
@@ -1175,6 +1314,7 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Fairy Knowe | high-fantasy | 2 | north5a |
 | Fairy Knowe Grove | high-fantasy | 1 | north5a |
 | Fairy Land | high-fantasy | 1 | north5a |
+| Fairy Lodge | high-fantasy | 1 | north5b |
 | Fairy Marsh | high-fantasy | 1 | north5a |
 | Fairy Mound | high-fantasy | 1 | north5a |
 | Fairy Pasture | high-fantasy | 1 | north5a |
@@ -1183,17 +1323,22 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Fairy Rest | high-fantasy | 1 | north5b |
 | Fairy Ring | high-fantasy | 8 | north5a, north5b |
 | Fairy Road | high-fantasy | 3 | north5a |
+| Fairy Spinney | high-fantasy | 1 | north5a |
+| Fairy Statue | high-fantasy | 1 | north5b |
 | Fairy Strath | high-fantasy | 1 | north5a |
 | Fairy Tavern | high-fantasy | 1 | north5b |
 | Fairy Territory | high-fantasy | 1 | north5a |
 | Fairy Thorn Grove | high-fantasy | 1 | north5a |
+| Fairy Tower | high-fantasy | 2 | north5b |
 | Fairy Vale | high-fantasy | 4 | north5a |
+| Fairy Way | high-fantasy | 1 | north5b |
 | Fairy Wood | high-fantasy | 1 | north5a |
+| Faun Path | high-fantasy | 1 | north5a |
+| Faun Tower | high-fantasy | 1 | north5b |
 | Faun's Ring | high-fantasy | 1 | north5a |
 | Fenrir's Fen | high-fantasy | 1 | north5a |
 | Fey | high-fantasy | 1 | settlement-vocab |
 | Fey Road | high-fantasy | 1 | route-names |
-| Fig Field | high-fantasy | 1 | north5a |
 | Fin Folk | high-fantasy | 1 | north5a |
 | Fionn's | high-fantasy | 1 | north5a |
 | Fire | high-fantasy | 1 | north5a |
@@ -1201,19 +1346,26 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Fire Spirit | high-fantasy | 1 | north5a |
 | Floating Island | high-fantasy | 1 | settlement-vocab |
 | Flying Dutchman's | high-fantasy | 1 | north5a |
-| Ford House | high-fantasy | 1 | north5b |
-| Forest | high-fantasy | 1 | north5a |
+| Forest Dwarf Fort | high-fantasy | 1 | north5b |
+| Forest Dwarf Inn | high-fantasy | 1 | north5b |
+| Forest Dwarf Rest | high-fantasy | 1 | north5b |
+| Forest Dwarf Statue | high-fantasy | 1 | north5b |
+| Forest Dwarf Tower | high-fantasy | 1 | north5b |
+| Forest Dwarf Way | high-fantasy | 1 | north5b |
+| Forest Giant Beach | high-fantasy | 1 | north5a |
+| Forest Giant Gate | high-fantasy | 1 | north5b |
+| Forest Giant Memorial | high-fantasy | 1 | north5b |
+| Forest Giant Road | high-fantasy | 1 | north5a |
 | Forest Maiden | high-fantasy | 1 | north5a |
 | Forest Maiden's | high-fantasy | 2 | north5a |
+| Forest Ogre Tower | high-fantasy | 1 | north5b |
 | Forest Spirit | high-fantasy | 3 | north5a |
 | Forest Spirit's | high-fantasy | 2 | north5a |
 | Fox Clearing | high-fantasy | 1 | north5a |
 | Fox Headland | high-fantasy | 1 | north5a |
 | Fox Hill | high-fantasy | 1 | north5a |
-| Fox Inn | high-fantasy | 1 | north5b |
 | Fox Lake | high-fantasy | 1 | north5a |
 | Fox Lands | high-fantasy | 1 | north5a |
-| Fox Lane | high-fantasy | 1 | north5b |
 | Fox Marsh | high-fantasy | 1 | north5a |
 | Fox Pasture | high-fantasy | 1 | north5a |
 | Fox Path | high-fantasy | 1 | north5a |
@@ -1236,14 +1388,10 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Fox Spirit Strait | high-fantasy | 1 | north5a |
 | Fox Spirit Stream | high-fantasy | 1 | north5a |
 | Fox Spirit Track | high-fantasy | 1 | north5a |
-| Fox Square | high-fantasy | 1 | north5b |
-| Fox Tavern | high-fantasy | 1 | north5b |
 | Fox Track | high-fantasy | 1 | north5a |
 | Fox's | high-fantasy | 5 | north5a |
-| Fox's Inn | high-fantasy | 1 | north5b |
 | Frost Giants' Realm | high-fantasy | 2 | north5a |
 | Frost Giants' Wall | high-fantasy | 1 | north5a |
-| Gallic Plain | high-fantasy | 1 | north5a |
 | Gaslight Arcade | steampunk | 1 | settlement-vocab |
 | Gaslight District | steampunk | 1 | street-names |
 | Gasometer | steampunk | 1 | settlement-vocab |
@@ -1261,13 +1409,13 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Ghost Grove | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Ghost Hound Moor | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Ghost Marker | high-fantasy, contemporary-fantasy | 1 | north5b |
-| Ghost Memorial | high-fantasy, contemporary-fantasy | 9 | north5b |
+| Ghost Memorial | high-fantasy, contemporary-fantasy | 11 | north5b |
 | Ghost Moor | high-fantasy, contemporary-fantasy | 12 | north5a |
 | Ghost Path | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Ghost Peak | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Ghost Plain | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Ghost Procession | high-fantasy, contemporary-fantasy | 2 | north5a |
-| Ghost Quarter | high-fantasy, contemporary-fantasy | 10 | north5b |
+| Ghost Quarter | high-fantasy, contemporary-fantasy | 12 | north5b |
 | Ghost Road | high-fantasy, contemporary-fantasy | 24 | north5a, north5b, route-names |
 | Ghost Ship | high-fantasy, contemporary-fantasy | 2 | north5a |
 | Ghost Ship Channel | high-fantasy, contemporary-fantasy | 1 | north5a |
@@ -1286,21 +1434,26 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Ghoul Forest | high-fantasy | 2 | north5a |
 | Ghoul Lands | high-fantasy | 2 | north5a |
 | Ghoul Plain | high-fantasy | 2 | north5a |
-| Ghoul Quarter | high-fantasy | 1 | north5b |
-| Ghoul Tower | high-fantasy | 1 | north5b |
+| Ghoul Quarter | high-fantasy | 2 | north5b |
+| Ghoul Tower | high-fantasy | 2 | north5b |
 | Ghoul Valley | high-fantasy | 2 | north5a |
 | Ghoul's | high-fantasy | 4 | north5a |
-| Ghoul's Cafe | high-fantasy | 1 | north5b |
+| Ghoul's Cafe | high-fantasy | 2 | north5b |
 | Giant | high-fantasy | 22 | north5a, settlement-vocab |
+| Giant Ledge | high-fantasy | 1 | north5a |
+| Giant Lumberjack Lodge | high-fantasy | 1 | north5b |
+| Giant Octopus Inn | high-fantasy | 1 | north5b |
+| Giant Path | high-fantasy | 2 | north5a |
 | Giant Snake | high-fantasy | 1 | north5a |
+| Giant Tower | high-fantasy | 1 | north5b |
 | Giant's | high-fantasy | 22 | north5a |
-| Giant's Altar | high-fantasy | 5 | north5a, north5b |
+| Giant's Altar | high-fantasy | 6 | north5a, north5b |
 | Giant's Back | high-fantasy | 8 | north5a |
 | Giant's Barrow | high-fantasy | 3 | north5a |
 | Giant's Bed | high-fantasy | 1 | north5a |
 | Giant's Cairn | high-fantasy | 2 | north5a, north5b |
 | Giant's Chair | high-fantasy | 1 | north5a |
-| Giant's Cross | high-fantasy | 13 | north5a, north5b |
+| Giant's Cross | high-fantasy | 14 | north5a, north5b |
 | Giant's Dune | high-fantasy | 1 | north5a |
 | Giant's Fall | high-fantasy | 2 | north5a |
 | Giant's Falls | high-fantasy | 1 | north5a |
@@ -1308,17 +1461,17 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Giant's Gorge | high-fantasy | 1 | north5a |
 | Giant's Grave | high-fantasy | 3 | north5a |
 | Giant's Green | high-fantasy | 1 | north5b |
-| Giant's Halt | high-fantasy | 1 | north5b |
+| Giant's Halt | high-fantasy | 2 | north5b |
 | Giant's Hill | high-fantasy | 30 | north5a |
 | Giant's Leap | high-fantasy | 2 | north5a |
 | Giant's Peak | high-fantasy | 10 | north5a |
-| Giant's Pillar | high-fantasy | 1 | north5b |
+| Giant's Pillar | high-fantasy | 2 | north5b |
 | Giant's Quoit | high-fantasy | 1 | north5a |
 | Giant's Ridge | high-fantasy | 2 | north5a |
 | Giant's Road | high-fantasy | 1 | route-names |
 | Giant's Rock | high-fantasy | 3 | north5a |
 | Giant's Seat | high-fantasy | 5 | north5a |
-| Giant's Stone | high-fantasy | 33 | north5a, north5b |
+| Giant's Stone | high-fantasy | 36 | north5a, north5b |
 | Giant's Tower | high-fantasy | 1 | north5b |
 | Giants' | high-fantasy | 20 | north5a |
 | Giants' Chain | high-fantasy | 1 | north5a |
@@ -1338,9 +1491,14 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Gnome Statue | high-fantasy | 1 | north5b |
 | Gnome's Garden | high-fantasy | 1 | north5a |
 | Goblin | high-fantasy | 1 | settlement-vocab |
+| Goblin Gate | high-fantasy | 1 | north5b |
+| Goblin Memorial | high-fantasy | 1 | north5b |
+| Goblin Walk | high-fantasy | 1 | north5b |
 | Goblin's | high-fantasy | 2 | north5a |
-| Governor's Mansion | high-fantasy | 1 | north5b |
-| Governor's Office | high-fantasy | 1 | north5b |
+| Golden Llama Rest | high-fantasy | 1 | north5b |
+| Golden Llama Statue | high-fantasy | 1 | north5b |
+| Golden Llama Tower | high-fantasy | 1 | north5b |
+| Golden Llama Way | high-fantasy | 1 | north5b |
 | Great Orrery | steampunk | 1 | settlement-vocab |
 | Great Serpent | high-fantasy | 2 | north5a |
 | Great Serpent Bank | high-fantasy | 1 | north5a |
@@ -1368,17 +1526,22 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Grendel-Kin | high-fantasy | 1 | north5a |
 | Grey Wolf | high-fantasy | 2 | north5a |
 | Griffin | high-fantasy | 1 | settlement-vocab |
+| Griffin Flat | high-fantasy | 1 | north5a |
+| Griffin Gate | high-fantasy | 2 | north5b |
+| Griffin Lodge | high-fantasy | 1 | north5b |
+| Griffin Memorial | high-fantasy | 1 | north5b |
 | Griffin Noble | high-fantasy | 1 | settlement-vocab |
+| Griffin Plain | high-fantasy | 1 | north5a |
+| Griffin Road | high-fantasy | 2 | north5a |
+| Griffin Walk | high-fantasy | 1 | north5b |
 | grimoire | high-fantasy | 1 | named-things |
 | Griot's Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
-| Grove Rest | high-fantasy | 1 | north5b |
 | Hag | high-fantasy, contemporary-fantasy | 2 | north5a |
 | Hag's | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Hairy Dwarf | high-fantasy | 1 | north5a |
 | Hall of the {tree:pl} | high-fantasy | 1 | wilds |
 | Halls of {town} | high-fantasy | 1 | wilds |
 | Hanging Stones of the Giants | high-fantasy | 1 | north5a |
-| Hanging Tree Fort | high-fantasy | 1 | north5b |
 | Haunt | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Haunted | high-fantasy, contemporary-fantasy | 3 | north5a |
 | Haunted Chapel | high-fantasy, contemporary-fantasy | 1 | north5b |
@@ -1401,14 +1564,11 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Haunted Ridge | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Haunted Road | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Haunted Rock | high-fantasy, contemporary-fantasy | 1 | north5a |
-| Haunted Square | high-fantasy, contemporary-fantasy | 13 | north5b |
+| Haunted Square | high-fantasy, contemporary-fantasy | 16 | north5b |
 | Haunted Track | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Haunted Village | high-fantasy, contemporary-fantasy | 1 | north5a |
-| Hearth Hall | high-fantasy | 1 | north5b |
 | Hellhound | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Hellhound's | high-fantasy, contemporary-fantasy | 1 | north5a |
-| Heroes' Plain | high-fantasy | 2 | north5a |
-| Heron Marsh | high-fantasy | 1 | north5a |
 | Hidden | high-fantasy | 3 | north5a |
 | Hidden Church | high-fantasy | 2 | north5a, north5b |
 | Hidden City | high-fantasy | 2 | north5a |
@@ -1443,8 +1603,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Hidden Valley | high-fantasy | 3 | north5a |
 | Hill Fairy Rest | high-fantasy | 1 | north5b |
 | Hill of the Sidhe Folk | high-fantasy | 1 | north5a |
-| Hippo Bay | high-fantasy | 1 | north5a |
-| Hippo Point | high-fantasy | 1 | north5a |
 | Hippo Queen | high-fantasy | 2 | north5a |
 | Hippo Queen's Channel | high-fantasy | 1 | north5a |
 | Hippo Queen's Marsh | high-fantasy | 2 | north5a |
@@ -1458,7 +1616,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Hobgoblin Green | high-fantasy | 1 | north5a |
 | Hobman | high-fantasy | 1 | north5a |
 | Hobman's Isle | high-fantasy | 1 | north5a |
-| Hog's Back | high-fantasy | 1 | north5a |
 | Horned God | high-fantasy | 1 | north5a |
 | Horned God's Back | high-fantasy | 1 | north5a |
 | Horned God's Ridge | high-fantasy | 1 | north5a |
@@ -1467,21 +1624,17 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Horse Goddess's Down | high-fantasy | 1 | north5a |
 | Horse Goddess's Farm | high-fantasy | 1 | north5a |
 | Horse Goddess's Road | high-fantasy | 1 | north5a |
-| Horse Stone | high-fantasy | 1 | north5b |
 | Hounds' | high-fantasy | 1 | north5a |
 | House Goblin | high-fantasy | 1 | north5a |
 | Hyena Amba | high-fantasy | 1 | north5a |
 | Hyena Clearing | high-fantasy | 1 | north5a |
 | Hyena Dune | high-fantasy | 1 | north5a |
 | Hyena Field | high-fantasy | 1 | north5a |
-| Hyena Lane | high-fantasy | 1 | north5b |
 | Hyena Moor | high-fantasy | 1 | north5a |
 | Hyena Plain | high-fantasy | 1 | north5a |
 | Hyena Ridge | high-fantasy | 1 | north5a |
 | Hyena Spirit | high-fantasy | 1 | north5a |
-| Hyena Statue | high-fantasy | 1 | north5b |
 | Hyena's | high-fantasy | 1 | north5a |
-| Hyena's Halt | high-fantasy | 1 | north5b |
 | Ice Phantom | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Immortal | high-fantasy | 1 | north5a |
 | Immortal Bank | high-fantasy | 1 | north5a |
@@ -1497,6 +1650,7 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Immortal Stone | high-fantasy | 1 | north5a |
 | Immortal Strait | high-fantasy | 1 | north5a |
 | Immortal Stream | high-fantasy | 1 | north5a |
+| Immortal Tower | high-fantasy | 1 | north5b |
 | Immortal Track | high-fantasy | 1 | north5a |
 | Immortal's | high-fantasy | 1 | north5a |
 | Immortal's Halt | high-fantasy | 1 | north5b |
@@ -1504,7 +1658,8 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Immortals' Shrine | high-fantasy | 1 | north5b |
 | Imperial Air Road | steampunk | 1 | route-names |
 | Iron Giant | high-fantasy | 1 | north5a |
-| Iron Tower | high-fantasy | 1 | north5b |
+| Iron Ogre Plain | high-fantasy | 1 | north5a |
+| Iron Ogre Way | high-fantasy | 1 | north5b |
 | Isle of the Blessed | high-fantasy | 2 | north5a |
 | Isle of the Dead | high-fantasy | 1 | north5a |
 | Isle of the Dead Kings | high-fantasy | 1 | north5a |
@@ -1515,14 +1670,13 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Jackal Pen | high-fantasy | 1 | north5a |
 | Jackal Ridge | high-fantasy | 2 | north5a |
 | Jackal Spirit | high-fantasy | 1 | north5a |
-| Jackal Statue | high-fantasy | 1 | north5b |
-| Jackal Tower | high-fantasy | 1 | north5b |
 | Jackal Valley | high-fantasy | 1 | north5a |
 | Jackal's | high-fantasy | 1 | north5a |
+| Jackalope Gate | high-fantasy | 1 | north5b |
 | Jade Maiden | high-fantasy | 1 | north5a |
+| Jade Rabbit Lodge | high-fantasy | 1 | north5b |
+| Jade Rabbit Walk | high-fantasy | 1 | north5b |
 | Jaguar | high-fantasy | 2 | north5a |
-| Jaguar Square | high-fantasy | 1 | north5b |
-| Jaguar Statue | high-fantasy | 2 | north5b |
 | Jaguar Warrior | high-fantasy | 1 | north5a |
 | Jaguar Warrior Bay | high-fantasy | 1 | north5a |
 | Jaguar Warrior Bog | high-fantasy | 1 | north5a |
@@ -1538,13 +1692,14 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Jaguar Warrior Track | high-fantasy | 1 | north5a |
 | Jaguar Warrior Vale | high-fantasy | 1 | north5a |
 | Jaguar Warrior Valley | high-fantasy | 1 | north5a |
-| Jaguar Warriors' Hall | high-fantasy | 1 | north5b |
-| Jaguar Way | high-fantasy | 1 | north5b |
-| Jaguar's Rest | high-fantasy | 1 | north5b |
 | Kelpie | high-fantasy | 2 | north5a |
 | Kelpie Hall | high-fantasy | 1 | north5b |
 | Kelpie Inn | high-fantasy | 1 | north5b |
+| Kelpie Lodge | high-fantasy | 1 | north5b |
+| Kelpie Statue | high-fantasy | 1 | north5b |
 | Kelpie Stone | high-fantasy | 1 | north5b |
+| Kelpie Tower | high-fantasy | 1 | north5b |
+| Kelpie Walk | high-fantasy | 1 | north5b |
 | Kelpie Wood | high-fantasy | 1 | north5a |
 | Kelpie Wynd | high-fantasy | 1 | north5b |
 | Kelpie's | high-fantasy | 2 | north5a |
@@ -1574,6 +1729,8 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Kobold's Clearing | high-fantasy | 1 | north5a |
 | Kobold's Path | high-fantasy | 1 | north5a |
 | Kraken | high-fantasy | 3 | north5a, settlement-vocab |
+| Kraken Inlet | high-fantasy | 1 | north5a |
+| Kraken Rock | high-fantasy | 1 | north5a |
 | Kraken's Bank | high-fantasy | 2 | north5a |
 | Kraken's Fjord | high-fantasy | 2 | north5a |
 | Kylin | high-fantasy | 1 | north5a |
@@ -1614,8 +1771,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Lantern Bog | high-fantasy | 17 | north5a |
 | Lantern Flat | high-fantasy | 4 | north5a |
 | Lantern Floodplain | high-fantasy | 1 | north5a |
-| Lantern Tower | high-fantasy | 1 | north5b |
-| Latin Plain | high-fantasy | 1 | north5a |
 | Leprechaun Hall | high-fantasy | 1 | north5b |
 | Leprechaun Tavern | high-fantasy | 1 | north5b |
 | Leprechaun's Farm | high-fantasy | 1 | north5a |
@@ -1629,7 +1784,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Lightning Ridge | high-fantasy | 1 | north5a |
 | Lightning Spire | steampunk | 1 | settlement-vocab |
 | Lion of the Hills | high-fantasy | 1 | north5a |
-| Lion Tower | high-fantasy | 1 | north5b |
 | Lion's | high-fantasy | 1 | north5a |
 | Little People | high-fantasy | 2 | north5a |
 | Little People Farm | high-fantasy | 1 | north5a |
@@ -1644,8 +1798,9 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Little People Stone | high-fantasy | 1 | north5a |
 | Little People Track | high-fantasy | 1 | north5a |
 | Little People's | high-fantasy | 1 | north5a |
+| Little People's Gate | high-fantasy | 1 | north5b |
+| Little People's Memorial | high-fantasy | 1 | north5b |
 | Loch Monster's Loch | high-fantasy | 1 | north5a |
-| Lonesome Road Halt | high-fantasy | 1 | north5b |
 | Lost | high-fantasy | 7 | north5a |
 | Lost Caliphate | high-fantasy | 2 | north5a |
 | Lost Caravan | high-fantasy | 1 | north5a |
@@ -1683,28 +1838,28 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Lyonnesse Isle | high-fantasy | 1 | north5a |
 | Lyonnesse Land | high-fantasy | 1 | north5a |
 | Lyonnesse Sound | high-fantasy | 1 | north5a |
-| Maelstrom Channel | high-fantasy | 2 | north5a |
-| Maelstrom Strait | high-fantasy | 2 | north5a |
-| Magistracy | high-fantasy | 1 | north5b |
-| Magistrate's Office | high-fantasy | 1 | north5b |
 | Maiden Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Many-Headed Giant Path | high-fantasy | 1 | north5a |
+| Many-Headed Giant Statue | high-fantasy | 1 | north5b |
+| Many-Headed Giant Tower | high-fantasy | 1 | north5b |
+| Many-Headed Giant Walk | high-fantasy | 1 | north5b |
 | Marid | high-fantasy | 2 | north5a |
 | Marid Bank | high-fantasy | 2 | north5a |
 | Marid Cape | high-fantasy | 2 | north5a |
 | Marid Stream | high-fantasy | 2 | north5a |
 | Marid's Bay | high-fantasy | 2 | north5a |
 | Marid's Marsh | high-fantasy | 2 | north5a |
-| Market Hall | high-fantasy | 1 | north5b |
 | Masked | high-fantasy | 1 | north5a |
-| Mayor's Parlour | high-fantasy | 1 | north5b |
-| Mead Tavern | high-fantasy | 1 | north5b |
 | Mermaid | high-fantasy | 9 | north5a |
 | Mermaid Bay | high-fantasy | 2 | north5a |
 | Mermaid Cape | high-fantasy | 4 | north5a |
 | Mermaid Channel | high-fantasy | 2 | north5a |
 | Mermaid Chapel | high-fantasy | 1 | north5b |
+| Mermaid Fen | high-fantasy | 1 | north5a |
+| Mermaid Flat | high-fantasy | 1 | north5a |
 | Mermaid Island | high-fantasy | 2 | north5a |
 | Mermaid Queen | high-fantasy | 1 | north5a |
+| Mermaid Well | high-fantasy | 1 | north5a |
 | Mermaid's | high-fantasy | 2 | north5a |
 | Mermaid's Alley | high-fantasy | 1 | north5b |
 | Mermaid's Bank | high-fantasy | 2 | north5a |
@@ -1718,29 +1873,25 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Mermaid's Strand | high-fantasy | 2 | north5a |
 | Mermaid's Stream | high-fantasy | 1 | north5a |
 | Merrow | high-fantasy | 1 | north5a |
-| Mine Offices | high-fantasy | 1 | north5b |
 | mirror | high-fantasy | 1 | named-things |
-| Mist Moor | high-fantasy | 1 | north5a |
-| Mistletoe Grove | high-fantasy | 1 | north5a |
-| Monkey Tavern | high-fantasy | 1 | north5b |
 | Moon | high-fantasy | 1 | settlement-vocab |
 | Moon Quarter | high-fantasy | 1 | north5b |
 | Moon-Dark Eve / Eclipse Feast | high-fantasy | 1 | time-sky |
 | Moonsilver | high-fantasy | 1 | settlement-vocab |
 | Moorish | high-fantasy | 4 | north5a |
-| Moorish Alley | high-fantasy | 1 | north5b |
-| Moorish Chapel | high-fantasy | 1 | north5b |
-| Moorish Emirate | high-fantasy | 2 | north5a |
-| Moorish Field | high-fantasy | 2 | north5a |
-| Moorish Fountain | high-fantasy | 2 | north5a |
-| Moorish Plain | high-fantasy | 2 | north5a |
+| Moorish Maiden Field | high-fantasy | 1 | north5a |
+| Moorish Maiden Flat | high-fantasy | 1 | north5a |
+| Moorish Maiden Fort | high-fantasy | 1 | north5b |
+| Moorish Maiden Gate | high-fantasy | 1 | north5b |
+| Moorish Maiden Lea | high-fantasy | 2 | north5a |
+| Moorish Maiden Lordship | high-fantasy | 1 | north5a |
+| Moorish Maiden Meadow | high-fantasy | 1 | north5a |
+| Moorish Maiden Spring | high-fantasy | 1 | north5a |
+| Moorish Maiden Territory | high-fantasy | 1 | north5a |
 | Moorish Queen | high-fantasy | 2 | north5a |
 | Moorish Queen's Marsh | high-fantasy | 2 | north5a |
 | Moorish Queen's Stream | high-fantasy | 2 | north5a |
-| Moorish Tavern | high-fantasy | 1 | north5b |
-| Moorish Tower | high-fantasy | 1 | north5b |
 | Moorish Treasure | high-fantasy | 2 | north5a |
-| Moorish Vale | high-fantasy | 2 | north5a |
 | Mother Goddess | high-fantasy | 1 | north5a |
 | Mother's | high-fantasy | 1 | north5a |
 | Mother's Acre | high-fantasy | 1 | north5a |
@@ -1749,14 +1900,15 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Mother's Path | high-fantasy | 1 | north5a |
 | Mother's Stone | high-fantasy | 1 | north5a |
 | Mother's Stream | high-fantasy | 1 | north5a |
-| Mound | high-fantasy | 1 | north5b |
 | Mound Spirit | high-fantasy | 1 | north5a |
+| Mountain Dwarf Way | high-fantasy | 1 | north5b |
 | Mountain Goblin | high-fantasy | 1 | north5a |
 | Mountain Goblin Clearing | high-fantasy | 1 | north5a |
 | Mountain Goblin Headland | high-fantasy | 1 | north5a |
 | Mountain Goblin Hill | high-fantasy | 1 | north5a |
 | Mountain Goblin Lake | high-fantasy | 1 | north5a |
 | Mountain Goblin Lands | high-fantasy | 1 | north5a |
+| Mountain Goblin Lodge | high-fantasy | 1 | north5b |
 | Mountain Goblin Marsh | high-fantasy | 1 | north5a |
 | Mountain Goblin Pasture | high-fantasy | 1 | north5a |
 | Mountain Goblin Path | high-fantasy | 1 | north5a |
@@ -1767,6 +1919,7 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Mountain Goblin Square | high-fantasy | 1 | north5b |
 | Mountain Goblin Tavern | high-fantasy | 1 | north5b |
 | Mountain Goblin Track | high-fantasy | 1 | north5a |
+| Mountain Goblin Walk | high-fantasy | 1 | north5b |
 | Mountain Goblin's | high-fantasy | 2 | north5a |
 | Mountain Spirit | high-fantasy | 3 | north5a |
 | Mountain Spirit Bank | high-fantasy | 1 | north5a |
@@ -1786,8 +1939,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Mountain Spirit Track | high-fantasy | 1 | north5a |
 | Mountain Spirit's | high-fantasy | 2 | north5a |
 | Mountain Spirit's Halt | high-fantasy | 1 | north5b |
-| Mountain Square | high-fantasy | 1 | north5b |
-| Mountain Temple | high-fantasy | 1 | north5b |
 | Mountain-Spirit Clearing | high-fantasy | 1 | north5a |
 | Mountain-Spirit Headland | high-fantasy | 1 | north5a |
 | Mountain-Spirit Hill | high-fantasy | 1 | north5a |
@@ -1809,7 +1960,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Mummy's Alley | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Mummy's Chapel | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Mummy's Rest | high-fantasy, contemporary-fantasy | 1 | north5b |
-| Museum of Antiquities | high-fantasy | 1 | north5b |
 | Naga | high-fantasy | 1 | north5a |
 | Naga Bank | high-fantasy | 1 | north5a |
 | Naga Domain | high-fantasy | 1 | north5a |
@@ -1830,7 +1980,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Naga's | high-fantasy | 2 | north5a |
 | Naga's Lane | high-fantasy | 1 | north5b |
 | Naga's Tavern | high-fantasy | 1 | north5b |
-| Navigator's Stone | high-fantasy | 1 | north5b |
 | Neraidas' Forest | high-fantasy | 1 | north5a |
 | Nicor | high-fantasy | 1 | north5a |
 | Night of the Fair Folk / Night of the Wild Hunt / Night of Ghosts | high-fantasy, contemporary-fantasy | 1 | time-sky |
@@ -1840,6 +1989,8 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Nine-Tailed Farm | high-fantasy | 1 | north5a |
 | Nine-Tailed Forest | high-fantasy | 1 | north5a |
 | Nine-Tailed Fox | high-fantasy | 1 | north5a |
+| Nine-Tailed Fox Statue | high-fantasy | 1 | north5b |
+| Nine-Tailed Fox Tower | high-fantasy | 1 | north5b |
 | Nine-Tailed Hill | high-fantasy | 1 | north5a |
 | Nine-Tailed Inlet | high-fantasy | 1 | north5a |
 | Nine-Tailed Island | high-fantasy | 1 | north5a |
@@ -1856,13 +2007,15 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Nixie's Stream | high-fantasy | 1 | north5a |
 | Nixie's Tarn | high-fantasy | 2 | north5a |
 | Nymph | high-fantasy | 2 | north5a |
+| Nymph Path | high-fantasy | 1 | north5a |
+| Nymph Tower | high-fantasy | 1 | north5b |
 | Nymph's | high-fantasy | 4 | north5a |
-| Nymph's Alley | high-fantasy | 1 | north5b |
+| Nymph's Alley | high-fantasy | 2 | north5b |
 | Nymph's Field | high-fantasy | 2 | north5a |
 | Nymph's Grove | high-fantasy | 2 | north5a |
-| Nymph's Inn | high-fantasy | 1 | north5b |
+| Nymph's Inn | high-fantasy | 2 | north5b |
 | Nymph's Marsh | high-fantasy | 2 | north5a |
-| Nymph's Shrine | high-fantasy | 1 | north5b |
+| Nymph's Shrine | high-fantasy | 2 | north5b |
 | Nymph's Stream | high-fantasy | 2 | north5a |
 | Nymph's Vale | high-fantasy | 2 | north5a |
 | Nymphs' Forest | high-fantasy | 2 | north5a |
@@ -1915,11 +2068,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Otherworld Road | high-fantasy | 1 | north5a |
 | Otherworld Vale | high-fantasy | 1 | north5a |
 | Otherworld Valley | high-fantasy | 1 | north5a |
-| Oubliette | high-fantasy | 1 | settlement-vocab |
-| Overseas Province | high-fantasy | 1 | north5a |
-| Palace of the Caliph | high-fantasy | 1 | north5b |
-| Palace of the Shah | high-fantasy | 1 | north5b |
-| Palisade | high-fantasy | 1 | north5b |
 | Parish of the Fair Folk | high-fantasy | 1 | north5a |
 | Paul Bunyan Statue | high-fantasy | 1 | north5b |
 | Pearl Maiden | high-fantasy | 4 | north5a |
@@ -1938,17 +2086,17 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Peri Lake | high-fantasy | 3 | north5a |
 | Peri Lane | high-fantasy | 1 | north5b |
 | Peri Pasture | high-fantasy | 3 | north5a |
-| Peri Shrine | high-fantasy | 2 | north5b |
+| Peri Shrine | high-fantasy | 3 | north5b |
 | Peri Spring | high-fantasy | 1 | north5a |
 | Peri Statue | high-fantasy | 1 | north5b |
 | Peri Valley | high-fantasy | 3 | north5a |
 | Peri's | high-fantasy | 2 | north5a |
-| Peri's Alley | high-fantasy | 1 | north5b |
+| Peri's Alley | high-fantasy | 2 | north5b |
 | Peri's Dune | high-fantasy | 2 | north5a |
 | Peri's Hill | high-fantasy | 1 | north5a |
 | Peri's Inn | high-fantasy | 1 | north5b |
 | Peri's Isle | high-fantasy | 2 | north5a |
-| Peri's Khan | high-fantasy | 1 | north5b |
+| Peri's Khan | high-fantasy | 2 | north5b |
 | Peri's Marsh | high-fantasy | 1 | north5a |
 | Peri's Rock | high-fantasy | 1 | north5a |
 | Phantom | high-fantasy, contemporary-fantasy | 63 | north5a |
@@ -1978,7 +2126,12 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Pharaoh's Phantom Realm | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Phoenix | high-fantasy | 1 | settlement-vocab |
 | Phoenix Feather | high-fantasy | 1 | settlement-vocab |
-| Phoenix Statue | high-fantasy | 1 | north5b |
+| Phoenix Gate | high-fantasy | 1 | north5b |
+| Phoenix Rest | high-fantasy | 1 | north5b |
+| Phoenix Statue | high-fantasy | 2 | north5b |
+| Phoenix Tower | high-fantasy | 1 | north5b |
+| Phoenix Walk | high-fantasy | 1 | north5b |
+| Phoenix Way | high-fantasy | 1 | north5b |
 | Pilgrim Stars | space-opera | 1 | route-names |
 | Pillars Strait | high-fantasy | 10 | north5a |
 | Pisky | high-fantasy | 3 | north5a |
@@ -2018,10 +2171,8 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Puma Isle | high-fantasy | 1 | north5a |
 | Puma Path | high-fantasy | 1 | north5a |
 | Puma Province | high-fantasy | 1 | north5a |
-| Puma Quarter | high-fantasy | 1 | north5b |
 | Puma Road | high-fantasy | 1 | north5a |
 | Puma Spur | high-fantasy | 1 | north5a |
-| Puma Statue | high-fantasy | 1 | north5b |
 | Puma Stone | high-fantasy | 1 | north5a |
 | Puma Track | high-fantasy | 1 | north5a |
 | Quetzal Bay | high-fantasy | 1 | north5a |
@@ -2033,14 +2184,12 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Quetzal King | high-fantasy | 1 | north5a |
 | Quetzal Moor | high-fantasy | 1 | north5a |
 | Quetzal Path | high-fantasy | 1 | north5a |
-| Quetzal Pillar | high-fantasy | 1 | north5b |
 | Quetzal Range | high-fantasy | 1 | north5a |
 | Quetzal Road | high-fantasy | 1 | north5a |
 | Quetzal Spring | high-fantasy | 1 | north5a |
 | Quetzal Track | high-fantasy | 1 | north5a |
 | Quetzal Vale | high-fantasy | 1 | north5a |
 | Quetzal Valley | high-fantasy | 1 | north5a |
-| Quetzal's Rest | high-fantasy | 1 | north5b |
 | Rain Queen | high-fantasy | 1 | north5a |
 | Rainmaker's Hut | high-fantasy | 1 | north5b |
 | Rakshasa | high-fantasy | 1 | north5a |
@@ -2050,6 +2199,7 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Rakshasa Cove | high-fantasy | 1 | north5a |
 | Rakshasa Falls | high-fantasy | 1 | north5a |
 | Rakshasa Field | high-fantasy | 1 | north5a |
+| Rakshasa Gate | high-fantasy | 1 | north5b |
 | Rakshasa Moor | high-fantasy | 1 | north5a |
 | Rakshasa Path | high-fantasy | 1 | north5a |
 | Rakshasa Quarter | high-fantasy | 1 | north5b |
@@ -2091,27 +2241,25 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Road of the {number} Gods | high-fantasy | 1 | route-names |
 | Road of the {number} Suns | space-opera | 1 | route-names |
 | Road Under the Hill | high-fantasy | 1 | route-names |
-| Robber Knight's | high-fantasy | 1 | north5a |
 | Roc | high-fantasy | 1 | settlement-vocab |
+| Roc Path | high-fantasy | 1 | north5a |
+| Roc Tower | high-fantasy | 1 | north5b |
 | Rose Queen | high-fantasy | 1 | north5a |
 | Rune | high-fantasy | 1 | settlement-vocab |
 | Rune Coin | high-fantasy | 1 | settlement-vocab |
-| Saint's Shrine | high-fantasy | 1 | north5b |
 | Salmon of Knowledge Fall | high-fantasy | 1 | north5a |
 | Sand Queen | high-fantasy | 2 | north5a |
 | Sand Troll's Dune | high-fantasy | 2 | north5a |
-| Satyr's Tavern | high-fantasy | 1 | north5b |
+| Satyr Plain | high-fantasy | 1 | north5a |
+| Satyr's Tavern | high-fantasy | 2 | north5b |
 | Scarab | high-fantasy | 1 | north5a |
 | Scarab Clearing | high-fantasy | 1 | north5a |
 | Scarab Dune | high-fantasy | 1 | north5a |
 | Scarab Field | high-fantasy | 1 | north5a |
 | Scarab Isle | high-fantasy | 1 | north5a |
 | Scarab King | high-fantasy | 1 | north5a |
-| Scarab Pillar | high-fantasy | 1 | north5b |
 | Scarab Range | high-fantasy | 1 | north5a |
-| Scarab Square | high-fantasy | 1 | north5b |
 | Scarab Stone | high-fantasy | 1 | north5a |
-| Scarab Tavern | high-fantasy | 1 | north5b |
 | Scarab Valley | high-fantasy | 1 | north5a |
 | Sea Demon | high-fantasy | 1 | north5a |
 | Sea Djinn | high-fantasy | 2 | north5a |
@@ -2192,9 +2340,8 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Serpent Road | high-fantasy | 1 | north5a |
 | Serpent Rock | high-fantasy | 1 | north5a |
 | Serpent Spring | high-fantasy | 1 | north5a |
-| Serpent Stone | high-fantasy | 3 | north5a, north5b |
+| Serpent Stone | high-fantasy | 2 | north5a |
 | Serpent Stream | high-fantasy | 2 | north5a |
-| Serpent Tower | high-fantasy | 1 | north5b |
 | Serpent Track | high-fantasy | 1 | north5a |
 | Serpent Vale | high-fantasy | 3 | north5a |
 | Serpent Valley | high-fantasy | 1 | north5a |
@@ -2219,16 +2366,16 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Shark Spirit Stream | high-fantasy | 1 | north5a |
 | Shark Spirit Track | high-fantasy | 1 | north5a |
 | Shark Spirit's | high-fantasy | 2 | north5a |
-| Shark Tavern | high-fantasy | 1 | north5b |
-| Shark Warriors' Hall | high-fantasy | 1 | north5b |
 | Shrine of Elves | high-fantasy | 1 | north5b |
 | Shrine of the Spark | steampunk | 1 | deity-names |
 | Silver Fish Queen | high-fantasy | 1 | north5a |
 | Simurgh | high-fantasy | 1 | north5a |
 | Simurgh Falls | high-fantasy | 1 | north5a |
+| Simurgh Gate | high-fantasy | 1 | north5b |
 | Simurgh Grove | high-fantasy | 1 | north5a |
 | Simurgh Pillar | high-fantasy | 1 | north5b |
 | Simurgh Ridge | high-fantasy | 1 | north5a |
+| Simurgh Road | high-fantasy | 1 | north5a |
 | Simurgh Vale | high-fantasy | 1 | north5a |
 | Simurgh's Dune | high-fantasy | 1 | north5a |
 | Simurgh's Halt | high-fantasy | 1 | north5b |
@@ -2268,15 +2415,14 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Smog Years | steampunk | 1 | event-names |
 | Smugglers' Ghost Cove | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Smugglers' Ghost Road | high-fantasy, contemporary-fantasy | 1 | north5a |
-| Smugglers' Road | high-fantasy | 12 | north5a |
-| Smugglers' Track | high-fantasy | 8 | north5a |
-| Snow Pass Halt | high-fantasy | 1 | north5b |
 | Snow Woman | high-fantasy | 1 | north5a |
 | Spell Shard | high-fantasy | 1 | settlement-vocab |
 | Sphinx | high-fantasy | 1 | north5a |
 | Sphinx Farm | high-fantasy | 1 | north5a |
+| Sphinx Gate | high-fantasy | 1 | north5b |
 | Sphinx Halt | high-fantasy | 1 | north5b |
 | Sphinx Hill | high-fantasy | 2 | north5a |
+| Sphinx Memorial | high-fantasy | 1 | north5b |
 | Sphinx Mountain | high-fantasy | 1 | north5a |
 | Sphinx Pasture | high-fantasy | 1 | north5a |
 | Sphinx Rock | high-fantasy | 1 | north5a |
@@ -2286,11 +2432,12 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Spider Dune | high-fantasy | 1 | north5a |
 | Spider Field | high-fantasy | 1 | north5a |
 | Spider Pasture | high-fantasy | 1 | north5a |
-| Spider Pole | high-fantasy | 1 | north5b |
 | Spider Ridge | high-fantasy | 1 | north5a |
 | Spider Trickster | high-fantasy | 1 | north5a |
+| Spider Trickster Fort | high-fantasy | 1 | north5b |
+| Spider Trickster Tablet | high-fantasy | 1 | north5b |
+| Spider Trickster Way | high-fantasy | 1 | north5a |
 | Spider's Hill | high-fantasy | 2 | north5a |
-| Spider's Tavern | high-fantasy | 1 | north5b |
 | Spirit | high-fantasy | 1 | north5a |
 | Spirit Arm | high-fantasy | 1 | north5a |
 | Spirit Bank | high-fantasy | 3 | north5a |
@@ -2326,10 +2473,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Spirit's | high-fantasy | 3 | north5a |
 | Spirit's Halt | high-fantasy | 2 | north5b |
 | Spirit's Rest | high-fantasy | 1 | north5b |
-| Spring Mound | high-fantasy | 1 | north5b |
-| Spring Quarter | high-fantasy | 1 | north5b |
-| Spring Shrine | high-fantasy | 1 | north5b |
-| Spring Tavern | high-fantasy | 1 | north5b |
 | Spunkie's Moss | high-fantasy | 1 | north5a |
 | Staff of {thingDomain} / Orb of {thingDomain} | high-fantasy | 1 | named-things |
 | Star Path | high-fantasy | 1 | north5b |
@@ -2341,6 +2484,10 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Statue of {deity} | high-fantasy | 1 | monument-names |
 | Steam Sovereign | steampunk | 1 | settlement-vocab |
 | steampunk | steampunk | 1 | deity-names |
+| Stone Giant Lodge | high-fantasy | 1 | north5b |
+| Stone Giant Rest | high-fantasy | 1 | north5b |
+| Stone Giant Walk | high-fantasy | 1 | north5b |
+| Stone Giant Way | high-fantasy | 1 | north5b |
 | Stone Guardian | high-fantasy | 1 | north5a |
 | Stone Guardian Bay | high-fantasy | 1 | north5a |
 | Stone Guardian Bog | high-fantasy | 1 | north5a |
@@ -2357,7 +2504,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Stone Guardian Vale | high-fantasy | 1 | north5a |
 | Stone Guardian Valley | high-fantasy | 1 | north5a |
 | Storm Giant | high-fantasy | 2 | north5a |
-| Summit Cairn | high-fantasy | 1 | north5a |
 | Sun Island Spirit | high-fantasy | 1 | north5a |
 | Sunken Bell | high-fantasy | 2 | north5a |
 | Sunken Bell Bank | high-fantasy | 1 | north5a |
@@ -2367,6 +2513,10 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Sunken Kingdom Bank | high-fantasy | 1 | north5a |
 | Sunken Town Bay | high-fantasy | 1 | north5a |
 | Sunken Town Isle | high-fantasy | 1 | north5a |
+| Talking Condor Statue | high-fantasy | 1 | north5b |
+| Talking Condor Tower | high-fantasy | 1 | north5b |
+| Talking Condor Walk | high-fantasy | 1 | north5b |
+| Talking Shark Inn | high-fantasy | 1 | north5b |
 | Tall-Tale | high-fantasy | 1 | north5a |
 | Tall-Tale Desert | high-fantasy | 1 | north5a |
 | Tall-Tale Farm | high-fantasy | 1 | north5a |
@@ -2416,24 +2566,16 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Thunder Range | high-fantasy | 1 | north5a |
 | Thunder Ridge | high-fantasy | 1 | north5a |
 | Thunder Valley | high-fantasy | 1 | north5a |
-| Tiger Lane | high-fantasy | 1 | north5b |
-| Tiger Quarter | high-fantasy | 1 | north5b |
-| Tiger Statue | high-fantasy | 1 | north5b |
-| Tiger Tower | high-fantasy | 1 | north5b |
 | Tiger's | high-fantasy | 2 | north5a |
-| Tiger's Inn | high-fantasy | 1 | north5b |
-| Tiled Fountain | high-fantasy | 1 | north5a |
 | Titan | high-fantasy | 2 | north5a |
 | Titan's | high-fantasy | 2 | north5a |
 | Titan's Back | high-fantasy | 4 | north5a |
 | Titan's Falls | high-fantasy | 2 | north5a |
 | Titan's Fountain | high-fantasy | 2 | north5a |
-| Titan's Tower | high-fantasy | 1 | north5b |
+| Titan's Tower | high-fantasy | 2 | north5b |
 | Titans' | high-fantasy | 2 | north5a |
 | Titans' Mountains | high-fantasy | 2 | north5a |
 | Titans' Realm | high-fantasy | 2 | north5a |
-| Tomb Quarter | high-fantasy | 1 | north5b |
-| Totem Post | high-fantasy | 1 | north5b |
 | Transactions of the {town} {society} / Proceedings of the {town} {society} | steampunk | 1 | named-things |
 | Treasure Guardian | high-fantasy | 3 | north5a |
 | Treasure Guardian Chapel | high-fantasy | 1 | north5a |
@@ -2482,6 +2624,7 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Troll Hall | high-fantasy | 2 | north5b |
 | Troll Hills | high-fantasy | 1 | north5a |
 | Troll Holm | high-fantasy | 2 | north5a |
+| Troll Inlet | high-fantasy | 1 | north5a |
 | Troll Land | high-fantasy | 2 | north5a |
 | Troll Lodge | high-fantasy | 1 | north5b |
 | Troll Moor | high-fantasy | 1 | north5a |
@@ -2500,8 +2643,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Troll's Copper | high-fantasy | 1 | settlement-vocab |
 | Troll's Glade | high-fantasy | 1 | north5a |
 | Troll's Waste | high-fantasy | 2 | north5a |
-| Turtle Rest | high-fantasy | 1 | north5b |
-| Turtle Statue | high-fantasy | 1 | north5b |
 | Twin Hunter | high-fantasy | 1 | north5a |
 | Twin Hunter Clearing | high-fantasy | 1 | north5a |
 | Twin Hunter Headland | high-fantasy | 1 | north5a |
@@ -2551,14 +2692,19 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Warrior's Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Warriors' | high-fantasy | 1 | north5a |
 | Washerwoman Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
-| Wassail House | high-fantasy | 1 | north5b |
 | Water Bull's Muir | high-fantasy | 1 | north5a |
+| Water Dog Rest | high-fantasy | 1 | north5b |
+| Water Dog Statue | high-fantasy | 1 | north5b |
+| Water Dog Way | high-fantasy | 1 | north5b |
+| Water Goblin Gate | high-fantasy | 1 | north5b |
 | Water Goddess | high-fantasy | 1 | north5a |
 | Water Goddess's Fall | high-fantasy | 1 | north5a |
 | Water Goddess's Spring | high-fantasy | 1 | north5a |
 | Water Horse | high-fantasy | 3 | north5a |
 | Water Horse Channel | high-fantasy | 1 | north5a |
 | Water Horse Inlet | high-fantasy | 1 | north5a |
+| Water Horse Rest | high-fantasy | 1 | north5b |
+| Water Horse Rock | high-fantasy | 1 | north5a |
 | Water Jaguar | high-fantasy | 1 | north5a |
 | Water Lily Maiden | high-fantasy | 1 | north5a |
 | Water Maiden | high-fantasy | 2 | north5a |
@@ -2570,6 +2716,7 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Water Maiden's Marsh | high-fantasy | 1 | north5a |
 | Water Maiden's Spring | high-fantasy | 1 | north5a |
 | Water Maiden's Stream | high-fantasy | 1 | north5a |
+| Water Monster Acre | high-fantasy | 1 | north5a |
 | Water Mother | high-fantasy | 2 | north5a |
 | Water Mother Lake | high-fantasy | 1 | north5a |
 | Water Mother Range | high-fantasy | 1 | north5a |
@@ -2589,6 +2736,9 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Water Nymph's Vale | high-fantasy | 1 | north5a |
 | Water Palace | high-fantasy | 1 | north5b |
 | Water Puma | high-fantasy | 1 | north5a |
+| Water Python Path | high-fantasy | 1 | north5a |
+| Water Python Statue | high-fantasy | 1 | north5b |
+| Water Python Tower | high-fantasy | 1 | north5b |
 | Water Spirit | high-fantasy | 5 | north5a |
 | Water Spirit Spring | high-fantasy | 1 | north5a |
 | Water Spirit Stream | high-fantasy | 1 | north5a |
@@ -2604,10 +2754,14 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Water Sprite's Strand | high-fantasy | 1 | north5a |
 | Water Wight | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Water Witch's Pool | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Water Wolf Path | high-fantasy | 1 | north5a |
+| Water Wolf Tower | high-fantasy | 1 | north5b |
 | Wave Giant | high-fantasy | 1 | north5a |
 | Wave Maiden | high-fantasy | 1 | north5a |
 | Wave Pillar | high-fantasy | 1 | north5b |
 | Weeping Woman | high-fantasy, contemporary-fantasy | 2 | north5a |
+| Weeping Woman Statue | high-fantasy, contemporary-fantasy | 1 | north5b |
+| Weeping Woman Tower | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Weeping Woman's | high-fantasy, contemporary-fantasy | 2 | north5a |
 | Well of the Fair Folk | high-fantasy | 2 | north5a |
 | Well of the Piskies | high-fantasy | 1 | north5a |
@@ -2615,8 +2769,17 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Well of the Water Sprites | high-fantasy | 1 | north5a |
 | Well of Wisdom | high-fantasy | 3 | north5a |
 | Werewolf | high-fantasy, contemporary-fantasy | 3 | north5a |
+| Werewolf Bay | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Werewolf Gate | high-fantasy, contemporary-fantasy | 2 | north5b |
+| Werewolf Lea | high-fantasy, contemporary-fantasy | 3 | north5a |
+| Werewolf Lodge | high-fantasy, contemporary-fantasy | 1 | north5b |
+| Werewolf Lordship | high-fantasy, contemporary-fantasy | 2 | north5a |
+| Werewolf Meadow | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Werewolf Memorial | high-fantasy, contemporary-fantasy | 1 | north5b |
+| Werewolf Road | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Werewolf Spring | high-fantasy, contemporary-fantasy | 1 | north5a |
+| Werewolf Walk | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Whale Rider | high-fantasy | 1 | north5a |
-| Whirlpool Channel | high-fantasy | 1 | north5a |
 | Whispering Stone | high-fantasy | 5 | north5b |
 | White Cattle Meadow | high-fantasy | 1 | north5a |
 | White Lady | high-fantasy, contemporary-fantasy | 2 | north5a |
@@ -2654,14 +2817,18 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Wind Horse Camp | high-fantasy | 1 | north5b |
 | Wind Horse Desert | high-fantasy | 1 | north5a |
 | Wind Horse Palace | high-fantasy | 1 | north5b |
+| Wind Horse Path | high-fantasy | 1 | north5a |
 | Wind Horse Pole | high-fantasy | 1 | north5b |
-| Wind Valley | high-fantasy | 1 | north5a |
-| Windmill Plain | high-fantasy | 1 | north5a |
+| Wind Horse Tower | high-fantasy | 1 | north5b |
 | Winged | high-fantasy | 6 | north5a |
 | Winged Horse | high-fantasy | 2 | north5a |
+| Winged Horse Path | high-fantasy | 1 | north5a |
+| Winged Horse Walk | high-fantasy | 1 | north5b |
 | Witch | high-fantasy, contemporary-fantasy | 3 | north5a, settlement-vocab |
 | Witch Month / Dragon Month / Fair Folk Month | high-fantasy, contemporary-fantasy | 1 | time-sky |
+| Witch Path | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Witch Penny | high-fantasy, contemporary-fantasy | 1 | settlement-vocab |
+| Witch Tower | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Witch Way | high-fantasy, contemporary-fantasy | 1 | route-names |
 | Witch's | high-fantasy, contemporary-fantasy | 4 | north5a |
 | Witch's Alley | high-fantasy, contemporary-fantasy | 2 | north5b |
@@ -2683,7 +2850,6 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Wolf Forest | high-fantasy | 2 | north5a |
 | Wolf Grove | high-fantasy | 1 | north5a |
 | Wolf Lands | high-fantasy | 2 | north5a |
-| Wolf Lane | high-fantasy | 1 | north5b |
 | Wolf Moor | high-fantasy | 3 | north5a |
 | Wolf Mother | high-fantasy | 1 | north5a |
 | Wolf Mother's | high-fantasy | 1 | north5a |
@@ -2691,24 +2857,19 @@ The rules match words, so a row can be wrong either way: a plain word that happe
 | Wolf Peak | high-fantasy | 1 | north5a |
 | Wolf Pen | high-fantasy | 3 | north5a |
 | Wolf Plain | high-fantasy | 2 | north5a |
-| Wolf Quarter | high-fantasy | 2 | north5b |
 | Wolf Range | high-fantasy | 3 | north5a |
 | Wolf Realm | high-fantasy | 1 | north5a |
 | Wolf Ridge | high-fantasy | 3 | north5a |
-| Wolf Square | high-fantasy | 1 | north5b |
-| Wolf Statue | high-fantasy | 1 | north5b |
 | Wolf Steppe | high-fantasy | 1 | north5a |
 | Wolf Stone | high-fantasy | 3 | north5a |
 | Wolf Stream | high-fantasy | 3 | north5a |
-| Wolf Tower | high-fantasy | 2 | north5b |
 | Wolf's | high-fantasy | 6 | north5a |
-| Wolf's Wine House | high-fantasy | 1 | north5b |
 | Wood Spirit | high-fantasy | 1 | north5a |
 | Wood Spirit's | high-fantasy | 1 | north5a |
+| Wood Sprite Path | high-fantasy | 1 | north5a |
+| Wood Sprite Tower | high-fantasy | 1 | north5b |
 | Wreck Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Wrecker's Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
-| Wreckers' | high-fantasy | 1 | north5a |
-| Wreckers' Reef | high-fantasy | 1 | north5a |
 | Wyrm | high-fantasy | 5 | north5a, settlement-vocab |
 | Wyrm Channel | high-fantasy | 1 | north5a |
 | Wyrm Down | high-fantasy | 1 | north5a |

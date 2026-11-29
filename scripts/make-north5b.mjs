@@ -31,7 +31,7 @@ for (const [id, c] of Object.entries(SETTLEMENT)) {
   md.push(`### ${c.label}\n`);
   md.push(`${c.guide}\n`);
   for (const e of c.eras) md.push(`- **${e.label}:** ${e.templates.map(([p, w, s]) => `\`${p}\` (${w}, ${s})`).join(", ")}`);
-  for (const [k, v] of Object.entries(c.lists)) md.push(`- **${k}:** ${v.replace(/\|/g, ", ")}`);
+  for (const [k, v] of Object.entries(c.lists)) md.push(`- **${k}:** ${v.replace(/!/g, "").replace(/\|/g, ", ")}`);
   for (const [r, v] of Object.entries(c.regions ?? {})) md.push(`- **${r}:** ${v.templates.map(([p, w, s]) => `\`${p}\` (${w}, ${s})`).join(", ")}; ${Object.entries(v.lists).map(([k, l]) => `${k}: ${l.replace(/\|/g, ", ")}`).join("; ")}`);
   md.push("");
 }

@@ -1461,7 +1461,7 @@
     "Saturday Market"
    ],
    [
-    "White Brewhouse",
+    "White Wassail House",
     "the Duke and Gate",
     "the Crown"
    ],
@@ -1603,7 +1603,7 @@
     "Market Place"
    ],
    [
-    "White Brewhouse"
+    "White Wassail House"
    ],
    [
     "Swift Gatehouse",
@@ -1662,14 +1662,14 @@
    ],
    [
     "Market Square",
-    "Drum Tower Square of [founder]",
-    "Temple Square of South of the Ru"
+    "Temple Square of [founder]",
+    "Fox Square of South of the Ru"
    ],
    [
     "[owner]'s Pilgrims' Lodge",
     "[owner]'s Tea House",
     "Halt of South of the Ru",
-    "Noodle Shop of [owner]",
+    "Fox Tavern of [owner]",
     "Wayhouse of the Fox"
    ],
    [
@@ -1746,17 +1746,17 @@
    [
     "Market Square",
     "Gate Square of [founder]",
-    "Drum Tower Square of [founder]"
+    "Temple Square of [founder]"
    ],
    [
     "Inn of Lasting Order",
     "Plum Tea House",
     "Tea House of the Junk Builders",
     "Eating House of Lasting Order",
-    "the Old Traveller's Inn"
+    "the Old Fox Inn"
    ],
    [
-    "Eternal House",
+    "Eternal Magistrate's Office",
     "the Golden Causeway",
     "Golden Crane Tower",
     "Great Hall",
@@ -1829,11 +1829,11 @@
    [
     "Market Square",
     "Drum Tower Square of Western Capital",
-    "Great Temple Square"
+    "Great Fox Square"
    ],
    [
-    "Imperial Yellow Noodle Shop",
-    "Tavern of the Junk Builders",
+    "Imperial Yellow Fox Tavern",
+    "Fox Tavern of the Junk Builders",
     "Tea House of Subdue the South",
     "the Eternal Halt",
     "Courier Inn of the Ox"
@@ -1841,7 +1841,7 @@
    [
     "Tower of the Falcon",
     "Hall of Hold the East",
-    "Eternal Examination Hall",
+    "Eternal Drum Tower",
     "Subdue the South Bridge",
     "Unicorn House of Learning",
     "Subdue the South Spring",
@@ -1902,15 +1902,15 @@
     "Long Street",
     "Shrine Steps to Deep Island",
     "Sacred Grove Street",
-    "[founder]'s Street",
+    "[founder]'s Fox Lane",
     "Weavers' Lane",
     "Old Street",
     "[founder]'s Lane",
-    "[founder]'s Shrine Steps",
     "[founder]'s Market Lane",
-    "Masons' Market Lane",
-    "Shrine Steps to Capital of Virtue and Tranquillity",
-    "Glovers' Shrine Steps",
+    "[founder]'s Shrine Steps",
+    "Masons' Street",
+    "Market Lane to Capital of Virtue and Tranquillity",
+    "Glovers' Fox Lane",
     "Street to Capital of Prosperity and Peace",
     "Market Lane to Capital of Tranquillity and Peace",
     "Dyers' Market Lane",
@@ -2002,20 +2002,20 @@
    [
     "Long Street",
     "Shrine Steps to Bright Slope",
-    "[founder]'s Shrine Steps",
-    "Tanners' Lane",
+    "[founder]'s Market Lane",
+    "Tanners' Shrine Steps",
     "[founder]'s Street",
     "Street to Capital of Peace and Tranquillity",
     "[founder]'s Lane",
     "Swordsmiths' Market Lane",
-    "[founder]'s Market Lane",
+    "[founder]'s Fox Lane",
     "Lane to Capital of Brightness and Prosperity",
-    "Old Lane",
-    "Old Shrine Steps",
+    "Old Fox Lane",
+    "Salt Road",
     "Fan Makers' Street",
-    "Silversmiths' Shrine Steps",
-    "Goldsmiths' Shrine Steps",
-    "Salt Road"
+    "[founder]'s Shrine Steps",
+    "Old Shrine Steps",
+    "Silversmiths' Shrine Steps"
    ],
    [
     "Market Square",
@@ -2028,7 +2028,7 @@
     "Moon-White Sake Shop",
     "Rice Merchants' Tavern",
     "Eating House of Capital of Virtue and Prosperity",
-    "the Old Roadside Inn",
+    "the Old Fox's Inn",
     "[owner]'s Tea House",
     "the Old Post Inn"
    ],
@@ -2105,18 +2105,18 @@
     "Old Street",
     "Old Shrine Steps",
     "Fish Track",
-    "Market Lane to Capital of Prosperity and Virtue",
+    "Fox Lane to Capital of Prosperity and Virtue",
     "Street to Narrow Island",
     "[founder]'s Market Lane",
     "Silk Reelers' Lane",
-    "Old Lane",
+    "Old Market Lane",
     "Milk Row",
     "Butchers' Lane",
     "[founder]'s Shrine Steps",
-    "Shoemakers' Market Lane",
+    "Shoemakers' Fox Lane",
     "[founder]'s Street",
-    "Weavers' Lane",
-    "Millers' Street"
+    "Weavers' Shrine Steps",
+    "Millers' Fox Lane"
    ],
    [
     "Market Square",
@@ -2143,7 +2143,7 @@
     "Small Slope Tannery",
     "Queen's Watch Tower",
     "the Old Great House",
-    "Adder Lock-Up",
+    "Adder Oubliette",
     "[owner]'s Merchant House",
     "Keep of Broad Slope"
    ],
