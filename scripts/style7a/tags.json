@@ -1,0 +1,6397 @@
+{
+ "{creature:poss} Cairn": [
+  "high-fantasy"
+ ],
+ "{directionAdj} Airship Road": [
+  "steampunk"
+ ],
+ "{element}-{edge}": [
+  "high-fantasy"
+ ],
+ "{fanTarget}-Bane": [
+  "high-fantasy"
+ ],
+ "{figure} of the Great Engine": [
+  "steampunk"
+ ],
+ "{fixed}": [
+  "steampunk"
+ ],
+ "{fstSprite} Glade": [
+  "high-fantasy"
+ ],
+ "{gearWord}-{coinWord}": [
+  "steampunk"
+ ],
+ "{goods} Panic of {year}": [
+  "steampunk"
+ ],
+ "{heraldicBeast:poss} Road": [
+  "high-fantasy"
+ ],
+ "{mythBeast:poss} Back": [
+  "high-fantasy"
+ ],
+ "{mythBeast:poss} Barrow": [
+  "high-fantasy"
+ ],
+ "{mythBeast:poss} Bones": [
+  "high-fantasy"
+ ],
+ "{mythBeast:poss} Gate": [
+  "high-fantasy"
+ ],
+ "{mythBeast:poss} Lair": [
+  "high-fantasy"
+ ],
+ "{mythBeast:poss} Tooth": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Belt": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Brook": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Country": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Falls": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Farm": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Field": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Fold": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Gorge": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Green": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Heath": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Hill": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Hollow": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Lake": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Land": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Manor": [
+  "high-fantasy"
+ ],
+ "{mythBeast} March": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Marsh": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Moor": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Nebula": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Pass": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Peak": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Plain": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Plains": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Pool": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Province": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Quarry": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Ravine": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Reach": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Ridge": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Rock": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Shire": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Spring": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Star": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Stone": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Swamp": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Terraces": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Vale": [
+  "high-fantasy"
+ ],
+ "{mythBeast} World": [
+  "high-fantasy"
+ ],
+ "{mythFuse} Grove": [
+  "high-fantasy"
+ ],
+ "{mythFuse} Road": [
+  "high-fantasy"
+ ],
+ "{mythFuse}hold": [
+  "high-fantasy"
+ ],
+ "{mythFuse}home": [
+  "high-fantasy"
+ ],
+ "{mythFuse}wood": [
+  "high-fantasy"
+ ],
+ "{nLandC} {nDesertDune}": [
+  "high-fantasy"
+ ],
+ "{nLandC} {nFarmFarm}": [
+  "high-fantasy"
+ ],
+ "{nLandC} {nGrassDown}": [
+  "high-fantasy"
+ ],
+ "{nLandC} {nHillValley}": [
+  "high-fantasy"
+ ],
+ "{nLandC} {nLandD}": [
+  "high-fantasy"
+ ],
+ "{nLandC} {nLandsShire}": [
+  "high-fantasy"
+ ],
+ "{nLandC} {nMoorHill}": [
+  "high-fantasy"
+ ],
+ "{nLandC} {nMountainRidge}": [
+  "high-fantasy"
+ ],
+ "{nLandC} {nRiverLake}": [
+  "high-fantasy"
+ ],
+ "{nLandC} {nWetBog}": [
+  "high-fantasy"
+ ],
+ "{nLandC} {nWoodGrove}": [
+  "high-fantasy"
+ ],
+ "{nRouteC} {nRouteRoad}": [
+  "high-fantasy"
+ ],
+ "{nSacredC} {nSacredD}": [
+  "high-fantasy"
+ ],
+ "{nSacredC} {nSacredWater}": [
+  "high-fantasy"
+ ],
+ "{nWaterC} {nChartReef}": [
+  "high-fantasy"
+ ],
+ "{nWaterC} {nCoastCove}": [
+  "high-fantasy"
+ ],
+ "{nWaterC} {nSeaInlet}": [
+  "high-fantasy"
+ ],
+ "{nWaterC} {nWaterD}": [
+  "high-fantasy"
+ ],
+ "{place} Exhibition of {year}": [
+  "steampunk"
+ ],
+ "{seaMonster} Bay": [
+  "high-fantasy"
+ ],
+ "{seaMonster} Reef": [
+  "high-fantasy"
+ ],
+ "{seaMonster} Sea": [
+  "high-fantasy"
+ ],
+ "{steampunkLandmark}": [
+  "steampunk"
+ ],
+ "{steampunkMonument}": [
+  "steampunk"
+ ],
+ "{streetSteampunk}": [
+  "steampunk"
+ ],
+ "{surname} {steampunkLandmark}": [
+  "steampunk"
+ ],
+ "{surname} {steampunkMonument}": [
+  "steampunk"
+ ],
+ "{town} {steampunkLandmark}": [
+  "steampunk"
+ ],
+ "{town} {steampunkMonument}": [
+  "steampunk"
+ ],
+ "{town} Hold": [
+  "high-fantasy"
+ ],
+ "{town} Overhead": [
+  "steampunk"
+ ],
+ "{town} Riders' Hall": [
+  "high-fantasy"
+ ],
+ "{town} Skyway": [
+  "steampunk"
+ ],
+ "{wildMetal} Hold": [
+  "high-fantasy"
+ ],
+ "Aether": [
+  "steampunk"
+ ],
+ "Aether Crash": [
+  "steampunk"
+ ],
+ "Aether Exchange": [
+  "steampunk"
+ ],
+ "Aether Lane {numberWord}": [
+  "steampunk"
+ ],
+ "Aether Note": [
+  "steampunk"
+ ],
+ "Aether Obelisk": [
+  "steampunk"
+ ],
+ "Aether Spire": [
+  "steampunk"
+ ],
+ "Aether Terrace": [
+  "steampunk"
+ ],
+ "Aether Works": [
+  "steampunk"
+ ],
+ "Aethersmiths": [
+  "steampunk"
+ ],
+ "Afrit": [
+  "high-fantasy"
+ ],
+ "Afrit Falls": [
+  "high-fantasy"
+ ],
+ "Afrit Pen": [
+  "high-fantasy"
+ ],
+ "Afrit Ridge": [
+  "high-fantasy"
+ ],
+ "Afrit Rock": [
+  "high-fantasy"
+ ],
+ "Afrit Stone": [
+  "high-fantasy"
+ ],
+ "Afrit Wadi": [
+  "high-fantasy"
+ ],
+ "Afrit's Halt": [
+  "high-fantasy"
+ ],
+ "Afrit's Ridge": [
+  "high-fantasy"
+ ],
+ "Airship": [
+  "steampunk"
+ ],
+ "Airship Docks": [
+  "steampunk"
+ ],
+ "Airship Mast": [
+  "steampunk"
+ ],
+ "Airship Scrip": [
+  "steampunk"
+ ],
+ "Alpine Fairy Meadow": [
+  "high-fantasy"
+ ],
+ "Ancestor": [
+  "high-fantasy"
+ ],
+ "Ancestor Lands": [
+  "high-fantasy"
+ ],
+ "Ancestor Pen": [
+  "high-fantasy"
+ ],
+ "Ancestor Quarter": [
+  "high-fantasy"
+ ],
+ "Ancestor Shrine": [
+  "high-fantasy"
+ ],
+ "Ancestors'": [
+  "high-fantasy"
+ ],
+ "Antlered": [
+  "high-fantasy"
+ ],
+ "Apsara": [
+  "high-fantasy"
+ ],
+ "Apsara Desert": [
+  "high-fantasy"
+ ],
+ "Apsara Farm": [
+  "high-fantasy"
+ ],
+ "Apsara Forest": [
+  "high-fantasy"
+ ],
+ "Apsara Hill": [
+  "high-fantasy"
+ ],
+ "Apsara Inlet": [
+  "high-fantasy"
+ ],
+ "Apsara Island": [
+  "high-fantasy"
+ ],
+ "Apsara Isle": [
+  "high-fantasy"
+ ],
+ "Apsara Path": [
+  "high-fantasy"
+ ],
+ "Apsara Province": [
+  "high-fantasy"
+ ],
+ "Apsara Road": [
+  "high-fantasy"
+ ],
+ "Apsara Spur": [
+  "high-fantasy"
+ ],
+ "Apsara Stone": [
+  "high-fantasy"
+ ],
+ "Apsara Track": [
+  "high-fantasy"
+ ],
+ "Ark Guardian": [
+  "high-fantasy"
+ ],
+ "Assembly House": [
+  "high-fantasy"
+ ],
+ "Atlantic": [
+  "high-fantasy"
+ ],
+ "Banshee": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Banshee Inn": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Banshee Lane": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Banshee Memorial": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Banshee Quarter": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Banshee Tower": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Banshee's": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Bar Strait": [
+  "high-fantasy"
+ ],
+ "Barrow Dead Mound": [
+  "high-fantasy"
+ ],
+ "Barrow Dead's": [
+  "high-fantasy"
+ ],
+ "Barrow Dead's Howe": [
+  "high-fantasy"
+ ],
+ "Barrow Ghost": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Barrow of the {figure}": [
+  "high-fantasy"
+ ],
+ "Basilisk": [
+  "high-fantasy"
+ ],
+ "Bat Lord": [
+  "high-fantasy"
+ ],
+ "Bat Lord Farm": [
+  "high-fantasy"
+ ],
+ "Bat Lord Forest": [
+  "high-fantasy"
+ ],
+ "Bat Lord Hill": [
+  "high-fantasy"
+ ],
+ "Bat Lord Inlet": [
+  "high-fantasy"
+ ],
+ "Bat Lord Island": [
+  "high-fantasy"
+ ],
+ "Bat Lord Isle": [
+  "high-fantasy"
+ ],
+ "Bat Lord Path": [
+  "high-fantasy"
+ ],
+ "Bat Lord Province": [
+  "high-fantasy"
+ ],
+ "Bat Lord Road": [
+  "high-fantasy"
+ ],
+ "Bat Lord Rock": [
+  "high-fantasy"
+ ],
+ "Bat Lord Spur": [
+  "high-fantasy"
+ ],
+ "Bat Lord Stone": [
+  "high-fantasy"
+ ],
+ "Bat Lord Track": [
+  "high-fantasy"
+ ],
+ "Bat Lord's": [
+  "high-fantasy"
+ ],
+ "Bat Quarter": [
+  "high-fantasy"
+ ],
+ "Bell Under the Sea": [
+  "high-fantasy"
+ ],
+ "Bell Under the Sea Reef": [
+  "high-fantasy"
+ ],
+ "Black Dog": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Black Dog Moor": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Black Dog's": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Black Shuck": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Black Shuck Head": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Blue Men": [
+  "high-fantasy"
+ ],
+ "Blue Men's Loch": [
+  "high-fantasy"
+ ],
+ "Blue Men's Reef": [
+  "high-fantasy"
+ ],
+ "Blue Men's Sound": [
+  "high-fantasy"
+ ],
+ "Blue Ox": [
+  "high-fantasy"
+ ],
+ "Blue Wolf": [
+  "high-fantasy"
+ ],
+ "Blue Wolf Statue": [
+  "high-fantasy"
+ ],
+ "Blue Wolf Tavern": [
+  "high-fantasy"
+ ],
+ "Boar Post": [
+  "high-fantasy"
+ ],
+ "Boar Track": [
+  "high-fantasy"
+ ],
+ "Bog Goddess's Bog": [
+  "high-fantasy"
+ ],
+ "Bog Man's Bog": [
+  "high-fantasy"
+ ],
+ "Bog Spirit's Bog": [
+  "high-fantasy"
+ ],
+ "Bog Troll's Bog": [
+  "high-fantasy"
+ ],
+ "Boggart": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Boggart Bog": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Boiler Yard": [
+  "steampunk"
+ ],
+ "Bone Tower": [
+  "high-fantasy"
+ ],
+ "Brass {emblem}": [
+  "steampunk"
+ ],
+ "Brass Line": [
+  "steampunk"
+ ],
+ "Brass Observatory": [
+  "steampunk"
+ ],
+ "Brass Parade": [
+  "steampunk"
+ ],
+ "Brass Quarter": [
+  "steampunk"
+ ],
+ "Brass Revolution": [
+  "steampunk"
+ ],
+ "Brass Titan": [
+  "steampunk"
+ ],
+ "Brownie": [
+  "high-fantasy"
+ ],
+ "Brownie Farm": [
+  "high-fantasy"
+ ],
+ "Brownie Tavern": [
+  "high-fantasy"
+ ],
+ "Brownie Tower": [
+  "high-fantasy"
+ ],
+ "Brownie's": [
+  "high-fantasy"
+ ],
+ "Brownie's Field": [
+  "high-fantasy"
+ ],
+ "Brownie's Glade": [
+  "high-fantasy"
+ ],
+ "Brownie's Shieling": [
+  "high-fantasy"
+ ],
+ "Brownie's Yard": [
+  "high-fantasy"
+ ],
+ "Buried": [
+  "high-fantasy"
+ ],
+ "Buried City": [
+  "high-fantasy"
+ ],
+ "Cailleach's Path": [
+  "high-fantasy"
+ ],
+ "Cailleach's Seat": [
+  "high-fantasy"
+ ],
+ "Cailleach's Stone": [
+  "high-fantasy"
+ ],
+ "Cave Crocodile": [
+  "high-fantasy"
+ ],
+ "Cave Square": [
+  "high-fantasy"
+ ],
+ "Cave Temple": [
+  "high-fantasy"
+ ],
+ "Cenote Serpent": [
+  "high-fantasy"
+ ],
+ "Centaur": [
+  "high-fantasy"
+ ],
+ "Centaur's Ring": [
+  "high-fantasy"
+ ],
+ "Centaurs'": [
+  "high-fantasy"
+ ],
+ "Chalk Giant's Down": [
+  "high-fantasy"
+ ],
+ "Christmas Goblin": [
+  "high-fantasy"
+ ],
+ "City of {wildMetal}": [
+  "high-fantasy"
+ ],
+ "Clock Tower": [
+  "steampunk"
+ ],
+ "Clockmakers' Row": [
+  "steampunk"
+ ],
+ "Clockwork Colossus": [
+  "steampunk"
+ ],
+ "Clockwork Crown": [
+  "steampunk"
+ ],
+ "Clockwork Tower": [
+  "steampunk"
+ ],
+ "Cloud Palace": [
+  "high-fantasy"
+ ],
+ "Cocoa Board House": [
+  "high-fantasy"
+ ],
+ "Coffee Exchange": [
+  "high-fantasy"
+ ],
+ "Cog": [
+  "steampunk"
+ ],
+ "Cog Alley": [
+  "steampunk"
+ ],
+ "Collector's Residence": [
+  "high-fantasy"
+ ],
+ "Colossus of {deity}": [
+  "high-fantasy"
+ ],
+ "Combe of the Piskies": [
+  "high-fantasy"
+ ],
+ "Comet": [
+  "high-fantasy"
+ ],
+ "Condor Lord": [
+  "high-fantasy"
+ ],
+ "Condor Pillar": [
+  "high-fantasy"
+ ],
+ "Condor Warriors' Hall": [
+  "high-fantasy"
+ ],
+ "Condor Way": [
+  "high-fantasy"
+ ],
+ "Condor's Rest": [
+  "high-fantasy"
+ ],
+ "Cork Vale": [
+  "high-fantasy"
+ ],
+ "Corsair's Road": [
+  "high-fantasy"
+ ],
+ "Council House": [
+  "high-fantasy"
+ ],
+ "Crossroads Haunt": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Crystal Ball": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Cursed": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Cursed Lamp": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Cursed Tomb": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Dancing Stone": [
+  "high-fantasy"
+ ],
+ "Dead Men's": [
+  "high-fantasy"
+ ],
+ "Death Worm": [
+  "high-fantasy"
+ ],
+ "Death Worm Rock": [
+  "high-fantasy"
+ ],
+ "Demon": [
+  "high-fantasy"
+ ],
+ "Demon Desert": [
+  "high-fantasy"
+ ],
+ "Demon Field": [
+  "high-fantasy"
+ ],
+ "Demon Lands": [
+  "high-fantasy"
+ ],
+ "Demon Moor": [
+  "high-fantasy"
+ ],
+ "Demon Pen": [
+  "high-fantasy"
+ ],
+ "Demon Plain": [
+  "high-fantasy"
+ ],
+ "Demon Quarter": [
+  "high-fantasy"
+ ],
+ "Demon Range": [
+  "high-fantasy"
+ ],
+ "Demon Stone": [
+  "high-fantasy"
+ ],
+ "Demon Stream": [
+  "high-fantasy"
+ ],
+ "Demon Tower": [
+  "high-fantasy"
+ ],
+ "Demon's": [
+  "high-fantasy"
+ ],
+ "Demon's Hill": [
+  "high-fantasy"
+ ],
+ "Demon's Isle": [
+  "high-fantasy"
+ ],
+ "Demon's Peak": [
+  "high-fantasy"
+ ],
+ "Demon's Tea House": [
+  "high-fantasy"
+ ],
+ "Devil's Stone": [
+  "high-fantasy"
+ ],
+ "Difference Engine Hall": [
+  "steampunk"
+ ],
+ "Djinn": [
+  "high-fantasy"
+ ],
+ "Djinn Alley": [
+  "high-fantasy"
+ ],
+ "Djinn Desert": [
+  "high-fantasy"
+ ],
+ "Djinn Farm": [
+  "high-fantasy"
+ ],
+ "Djinn Grove": [
+  "high-fantasy"
+ ],
+ "Djinn Kingdom": [
+  "high-fantasy"
+ ],
+ "Djinn Lake": [
+  "high-fantasy"
+ ],
+ "Djinn Mountain": [
+  "high-fantasy"
+ ],
+ "Djinn Pasture": [
+  "high-fantasy"
+ ],
+ "Djinn Pillar": [
+  "high-fantasy"
+ ],
+ "Djinn Range": [
+  "high-fantasy"
+ ],
+ "Djinn Shrine": [
+  "high-fantasy"
+ ],
+ "Djinn Spring": [
+  "high-fantasy"
+ ],
+ "Djinn's": [
+  "high-fantasy"
+ ],
+ "Djinn's Hill": [
+  "high-fantasy"
+ ],
+ "Djinn's Inn": [
+  "high-fantasy"
+ ],
+ "Djinn's Isle": [
+  "high-fantasy"
+ ],
+ "Dragon": [
+  "high-fantasy"
+ ],
+ "Dragon Crown": [
+  "high-fantasy"
+ ],
+ "Dragon Hall": [
+  "high-fantasy"
+ ],
+ "Dragon Inn": [
+  "high-fantasy"
+ ],
+ "Dragon King": [
+  "high-fantasy"
+ ],
+ "Dragon King's": [
+  "high-fantasy"
+ ],
+ "Dragon King's Bay": [
+  "high-fantasy"
+ ],
+ "Dragon King's Bog": [
+  "high-fantasy"
+ ],
+ "Dragon King's Channel": [
+  "high-fantasy"
+ ],
+ "Dragon King's Cove": [
+  "high-fantasy"
+ ],
+ "Dragon King's Falls": [
+  "high-fantasy"
+ ],
+ "Dragon King's Field": [
+  "high-fantasy"
+ ],
+ "Dragon King's Moor": [
+  "high-fantasy"
+ ],
+ "Dragon King's Path": [
+  "high-fantasy"
+ ],
+ "Dragon King's Range": [
+  "high-fantasy"
+ ],
+ "Dragon King's Road": [
+  "high-fantasy"
+ ],
+ "Dragon King's Spring": [
+  "high-fantasy"
+ ],
+ "Dragon King's Track": [
+  "high-fantasy"
+ ],
+ "Dragon King's Vale": [
+  "high-fantasy"
+ ],
+ "Dragon King's Valley": [
+  "high-fantasy"
+ ],
+ "Dragon Lake": [
+  "high-fantasy"
+ ],
+ "Dragon Lane": [
+  "high-fantasy"
+ ],
+ "Dragon Memorial": [
+  "high-fantasy"
+ ],
+ "Dragon Moon / Witch Moon / Ghost Moon": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Dragon Point": [
+  "high-fantasy"
+ ],
+ "Dragon Quarter": [
+  "high-fantasy"
+ ],
+ "Dragon Scale": [
+  "high-fantasy"
+ ],
+ "Dragon Statue": [
+  "high-fantasy"
+ ],
+ "Dragon Stone": [
+  "high-fantasy"
+ ],
+ "Dragon Tower": [
+  "high-fantasy"
+ ],
+ "Dragon-Gold": [
+  "high-fantasy"
+ ],
+ "Dragon's": [
+  "high-fantasy"
+ ],
+ "Dragon's Back": [
+  "high-fantasy"
+ ],
+ "Dragon's Falls": [
+  "high-fantasy"
+ ],
+ "Dragon's Grove": [
+  "high-fantasy"
+ ],
+ "Dragon's Hill": [
+  "high-fantasy"
+ ],
+ "Dragon's Road": [
+  "high-fantasy"
+ ],
+ "Dragon's Spine": [
+  "high-fantasy"
+ ],
+ "Dragon's Weir": [
+  "high-fantasy"
+ ],
+ "Drowned": [
+  "high-fantasy"
+ ],
+ "Drowned Bell": [
+  "high-fantasy"
+ ],
+ "Drowned Bell Head": [
+  "high-fantasy"
+ ],
+ "Drowned Camp": [
+  "high-fantasy"
+ ],
+ "Drowned Castle": [
+  "high-fantasy"
+ ],
+ "Drowned Church": [
+  "high-fantasy"
+ ],
+ "Drowned Church Creek": [
+  "high-fantasy"
+ ],
+ "Drowned City": [
+  "high-fantasy"
+ ],
+ "Drowned City of Ys": [
+  "high-fantasy"
+ ],
+ "Drowned Estuary": [
+  "high-fantasy"
+ ],
+ "Drowned Hall": [
+  "high-fantasy"
+ ],
+ "Drowned Hundred": [
+  "high-fantasy"
+ ],
+ "Drowned Inlet": [
+  "high-fantasy"
+ ],
+ "Drowned Isle": [
+  "high-fantasy"
+ ],
+ "Drowned Kingdom": [
+  "high-fantasy"
+ ],
+ "Drowned Kingdom Bay": [
+  "high-fantasy"
+ ],
+ "Drowned Land": [
+  "high-fantasy"
+ ],
+ "Drowned Land Bank": [
+  "high-fantasy"
+ ],
+ "Drowned Land Bay": [
+  "high-fantasy"
+ ],
+ "Drowned Land Inlet": [
+  "high-fantasy"
+ ],
+ "Drowned Plain": [
+  "high-fantasy"
+ ],
+ "Drowned Quarter": [
+  "high-fantasy"
+ ],
+ "Drowned Reef": [
+  "high-fantasy"
+ ],
+ "Drowned Road": [
+  "high-fantasy"
+ ],
+ "Drowned Rock": [
+  "high-fantasy"
+ ],
+ "Drowned Sailors' Cross": [
+  "high-fantasy"
+ ],
+ "Drowned Temple": [
+  "high-fantasy"
+ ],
+ "Drowned Tower": [
+  "high-fantasy"
+ ],
+ "Drowned Town": [
+  "high-fantasy"
+ ],
+ "Drowned Town Bank": [
+  "high-fantasy"
+ ],
+ "Drowned Town Dyke": [
+  "high-fantasy"
+ ],
+ "Drowned Valley": [
+  "high-fantasy"
+ ],
+ "Drowned Village": [
+  "high-fantasy"
+ ],
+ "Druid": [
+  "high-fantasy"
+ ],
+ "Druids'": [
+  "high-fantasy"
+ ],
+ "Drummers'": [
+  "high-fantasy"
+ ],
+ "Dungeon": [
+  "high-fantasy"
+ ],
+ "Dwarf": [
+  "high-fantasy"
+ ],
+ "Dwarf Castle": [
+  "high-fantasy"
+ ],
+ "Dwarf-Mark": [
+  "high-fantasy"
+ ],
+ "Eagle Pillar": [
+  "high-fantasy"
+ ],
+ "Eagle Quarter": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Clearing": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Headland": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Hill": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Lake": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Lands": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Marsh": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Pasture": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Path": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Reef": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Ridge": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Road": [
+  "high-fantasy"
+ ],
+ "Eagle Warrior Track": [
+  "high-fantasy"
+ ],
+ "Eagle Warriors' Hall": [
+  "high-fantasy"
+ ],
+ "Elf": [
+  "high-fantasy"
+ ],
+ "Elf Alley": [
+  "high-fantasy"
+ ],
+ "Elf Chapel": [
+  "high-fantasy"
+ ],
+ "Elf Cross": [
+  "high-fantasy"
+ ],
+ "Elf Dale": [
+  "high-fantasy"
+ ],
+ "Elf Dell": [
+  "high-fantasy"
+ ],
+ "Elf Field": [
+  "high-fantasy"
+ ],
+ "Elf Glade": [
+  "high-fantasy"
+ ],
+ "Elf Grove": [
+  "high-fantasy"
+ ],
+ "Elf Head": [
+  "high-fantasy"
+ ],
+ "Elf Hills": [
+  "high-fantasy"
+ ],
+ "Elf Hollow": [
+  "high-fantasy"
+ ],
+ "Elf Inn": [
+  "high-fantasy"
+ ],
+ "Elf Lane": [
+  "high-fantasy"
+ ],
+ "Elf Meadow": [
+  "high-fantasy"
+ ],
+ "Elf Mere": [
+  "high-fantasy"
+ ],
+ "Elf Pasture": [
+  "high-fantasy"
+ ],
+ "Elf Path": [
+  "high-fantasy"
+ ],
+ "Elf Ring": [
+  "high-fantasy"
+ ],
+ "Elf Stone": [
+  "high-fantasy"
+ ],
+ "Elf Tavern": [
+  "high-fantasy"
+ ],
+ "Elf Vale": [
+  "high-fantasy"
+ ],
+ "Elf Walk": [
+  "high-fantasy"
+ ],
+ "Elf-Leaf": [
+  "high-fantasy"
+ ],
+ "Elf-Silver": [
+  "high-fantasy"
+ ],
+ "Emperor Under the Mountain's Realm": [
+  "high-fantasy"
+ ],
+ "Enchanted": [
+  "high-fantasy"
+ ],
+ "Enchanted Church": [
+  "high-fantasy"
+ ],
+ "Enchanted Cove": [
+  "high-fantasy"
+ ],
+ "Enchanted Farm": [
+  "high-fantasy"
+ ],
+ "Enchanted Forest": [
+  "high-fantasy"
+ ],
+ "Enchanted Grove": [
+  "high-fantasy"
+ ],
+ "Enchanted Inn": [
+  "high-fantasy"
+ ],
+ "Enchanted Kingdom": [
+  "high-fantasy"
+ ],
+ "Enchanted Lake": [
+  "high-fantasy"
+ ],
+ "Enchanted Maid": [
+  "high-fantasy"
+ ],
+ "Enchanted Meadow": [
+  "high-fantasy"
+ ],
+ "Enchanted Moor": [
+  "high-fantasy"
+ ],
+ "Enchanted Mountains": [
+  "high-fantasy"
+ ],
+ "Enchanted Pasture": [
+  "high-fantasy"
+ ],
+ "Enchanted Shrine": [
+  "high-fantasy"
+ ],
+ "Enchanted Temple": [
+  "high-fantasy"
+ ],
+ "Enchanted Valley": [
+  "high-fantasy"
+ ],
+ "Enchanted Way": [
+  "high-fantasy"
+ ],
+ "Enchantress": [
+  "high-fantasy"
+ ],
+ "Engine Bond": [
+  "steampunk"
+ ],
+ "Engine Hall": [
+  "steampunk"
+ ],
+ "Engine Memorial": [
+  "steampunk"
+ ],
+ "Engine Quarter": [
+  "steampunk"
+ ],
+ "Engine Riots": [
+  "steampunk"
+ ],
+ "Erlking": [
+  "high-fantasy"
+ ],
+ "Erlking Hall": [
+  "high-fantasy"
+ ],
+ "Erlking Inn": [
+  "high-fantasy"
+ ],
+ "Erlking Lane": [
+  "high-fantasy"
+ ],
+ "Erlking Statue": [
+  "high-fantasy"
+ ],
+ "Erlking's": [
+  "high-fantasy"
+ ],
+ "Erlking's Grove": [
+  "high-fantasy"
+ ],
+ "Erlking's Road": [
+  "high-fantasy"
+ ],
+ "Etruscan": [
+  "high-fantasy"
+ ],
+ "Etruscan League": [
+  "high-fantasy"
+ ],
+ "Etruscan Plain": [
+  "high-fantasy"
+ ],
+ "Exhibition Day / Engine Day / Aether Night": [
+  "steampunk"
+ ],
+ "Exhibition Quarter": [
+  "steampunk"
+ ],
+ "Exhibition Square": [
+  "steampunk"
+ ],
+ "Fair Field": [
+  "high-fantasy"
+ ],
+ "Fair Folk": [
+  "high-fantasy"
+ ],
+ "Fair Folk's Dairy": [
+  "high-fantasy"
+ ],
+ "Fair Folk's Marsh": [
+  "high-fantasy"
+ ],
+ "Fair Folk's Pasture": [
+  "high-fantasy"
+ ],
+ "Fair Folk's Stream": [
+  "high-fantasy"
+ ],
+ "Fair Folk's Wood": [
+  "high-fantasy"
+ ],
+ "Fairy": [
+  "high-fantasy"
+ ],
+ "Fairy Alley": [
+  "high-fantasy"
+ ],
+ "Fairy Chapel": [
+  "high-fantasy"
+ ],
+ "Fairy Croft": [
+  "high-fantasy"
+ ],
+ "Fairy Cross": [
+  "high-fantasy"
+ ],
+ "Fairy Demesne": [
+  "high-fantasy"
+ ],
+ "Fairy Field": [
+  "high-fantasy"
+ ],
+ "Fairy Fold": [
+  "high-fantasy"
+ ],
+ "Fairy Fort": [
+  "high-fantasy"
+ ],
+ "Fairy Fort Green": [
+  "high-fantasy"
+ ],
+ "Fairy Fort Shrine": [
+  "high-fantasy"
+ ],
+ "Fairy Fountain": [
+  "high-fantasy"
+ ],
+ "Fairy Gold": [
+  "high-fantasy"
+ ],
+ "Fairy Head": [
+  "high-fantasy"
+ ],
+ "Fairy Hill": [
+  "high-fantasy"
+ ],
+ "Fairy Hill Rest": [
+  "high-fantasy"
+ ],
+ "Fairy Hound's Path": [
+  "high-fantasy"
+ ],
+ "Fairy Isle": [
+  "high-fantasy"
+ ],
+ "Fairy Kingdom": [
+  "high-fantasy"
+ ],
+ "Fairy Kirk": [
+  "high-fantasy"
+ ],
+ "Fairy Knowe": [
+  "high-fantasy"
+ ],
+ "Fairy Knowe Grove": [
+  "high-fantasy"
+ ],
+ "Fairy Land": [
+  "high-fantasy"
+ ],
+ "Fairy Marsh": [
+  "high-fantasy"
+ ],
+ "Fairy Mound": [
+  "high-fantasy"
+ ],
+ "Fairy Pasture": [
+  "high-fantasy"
+ ],
+ "Fairy Path": [
+  "high-fantasy"
+ ],
+ "Fairy Peak": [
+  "high-fantasy"
+ ],
+ "Fairy Rest": [
+  "high-fantasy"
+ ],
+ "Fairy Ring": [
+  "high-fantasy"
+ ],
+ "Fairy Road": [
+  "high-fantasy"
+ ],
+ "Fairy Strath": [
+  "high-fantasy"
+ ],
+ "Fairy Tavern": [
+  "high-fantasy"
+ ],
+ "Fairy Territory": [
+  "high-fantasy"
+ ],
+ "Fairy Thorn Grove": [
+  "high-fantasy"
+ ],
+ "Fairy Vale": [
+  "high-fantasy"
+ ],
+ "Fairy Wood": [
+  "high-fantasy"
+ ],
+ "Faun's Ring": [
+  "high-fantasy"
+ ],
+ "Fenrir's Fen": [
+  "high-fantasy"
+ ],
+ "Fey": [
+  "high-fantasy"
+ ],
+ "Fey Road": [
+  "high-fantasy"
+ ],
+ "Fig Field": [
+  "high-fantasy"
+ ],
+ "Fin Folk": [
+  "high-fantasy"
+ ],
+ "Fionn's": [
+  "high-fantasy"
+ ],
+ "Fire": [
+  "high-fantasy"
+ ],
+ "Fire Dance Court": [
+  "high-fantasy"
+ ],
+ "Fire Spirit": [
+  "high-fantasy"
+ ],
+ "Floating Island": [
+  "high-fantasy"
+ ],
+ "Flying Dutchman's": [
+  "high-fantasy"
+ ],
+ "Ford House": [
+  "high-fantasy"
+ ],
+ "Forest": [
+  "high-fantasy"
+ ],
+ "Forest Maiden": [
+  "high-fantasy"
+ ],
+ "Forest Maiden's": [
+  "high-fantasy"
+ ],
+ "Forest Spirit": [
+  "high-fantasy"
+ ],
+ "Forest Spirit's": [
+  "high-fantasy"
+ ],
+ "Fox Clearing": [
+  "high-fantasy"
+ ],
+ "Fox Headland": [
+  "high-fantasy"
+ ],
+ "Fox Hill": [
+  "high-fantasy"
+ ],
+ "Fox Inn": [
+  "high-fantasy"
+ ],
+ "Fox Lake": [
+  "high-fantasy"
+ ],
+ "Fox Lands": [
+  "high-fantasy"
+ ],
+ "Fox Lane": [
+  "high-fantasy"
+ ],
+ "Fox Marsh": [
+  "high-fantasy"
+ ],
+ "Fox Pasture": [
+  "high-fantasy"
+ ],
+ "Fox Path": [
+  "high-fantasy"
+ ],
+ "Fox Reef": [
+  "high-fantasy"
+ ],
+ "Fox Ridge": [
+  "high-fantasy"
+ ],
+ "Fox Road": [
+  "high-fantasy"
+ ],
+ "Fox Rock": [
+  "high-fantasy"
+ ],
+ "Fox Spirit": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Bank": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Domain": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Enclosure": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Grove": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Path": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Peak": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Plain": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Road": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Shrine": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Statue": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Stone": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Strait": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Stream": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Track": [
+  "high-fantasy"
+ ],
+ "Fox Square": [
+  "high-fantasy"
+ ],
+ "Fox Tavern": [
+  "high-fantasy"
+ ],
+ "Fox Track": [
+  "high-fantasy"
+ ],
+ "Fox's": [
+  "high-fantasy"
+ ],
+ "Fox's Inn": [
+  "high-fantasy"
+ ],
+ "Frost Giants' Realm": [
+  "high-fantasy"
+ ],
+ "Frost Giants' Wall": [
+  "high-fantasy"
+ ],
+ "Gallic Plain": [
+  "high-fantasy"
+ ],
+ "Gaslight Arcade": [
+  "steampunk"
+ ],
+ "Gaslight District": [
+  "steampunk"
+ ],
+ "Gasometer": [
+  "steampunk"
+ ],
+ "Gasometer Tower": [
+  "steampunk"
+ ],
+ "Gasworks Lane": [
+  "steampunk"
+ ],
+ "Gear": [
+  "steampunk"
+ ],
+ "Gear Day": [
+  "steampunk"
+ ],
+ "Gearwrights": [
+  "steampunk"
+ ],
+ "Ghost": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Bank": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Close": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Domain": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Dune": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Enclosure": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Grove": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Hound Moor": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Marker": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Memorial": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Moor": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Path": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Peak": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Plain": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Procession": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Quarter": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Road": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Ship": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Ship Channel": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Ship Memorial": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Shrine": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Stone": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Strait": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Stream": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Town Saloon": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghost Track": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ghoul": [
+  "high-fantasy"
+ ],
+ "Ghoul Clearing": [
+  "high-fantasy"
+ ],
+ "Ghoul Desert": [
+  "high-fantasy"
+ ],
+ "Ghoul Dune": [
+  "high-fantasy"
+ ],
+ "Ghoul Field": [
+  "high-fantasy"
+ ],
+ "Ghoul Forest": [
+  "high-fantasy"
+ ],
+ "Ghoul Lands": [
+  "high-fantasy"
+ ],
+ "Ghoul Plain": [
+  "high-fantasy"
+ ],
+ "Ghoul Quarter": [
+  "high-fantasy"
+ ],
+ "Ghoul Tower": [
+  "high-fantasy"
+ ],
+ "Ghoul Valley": [
+  "high-fantasy"
+ ],
+ "Ghoul's": [
+  "high-fantasy"
+ ],
+ "Ghoul's Cafe": [
+  "high-fantasy"
+ ],
+ "Giant": [
+  "high-fantasy"
+ ],
+ "Giant Snake": [
+  "high-fantasy"
+ ],
+ "Giant's": [
+  "high-fantasy"
+ ],
+ "Giant's Altar": [
+  "high-fantasy"
+ ],
+ "Giant's Back": [
+  "high-fantasy"
+ ],
+ "Giant's Barrow": [
+  "high-fantasy"
+ ],
+ "Giant's Bed": [
+  "high-fantasy"
+ ],
+ "Giant's Cairn": [
+  "high-fantasy"
+ ],
+ "Giant's Chair": [
+  "high-fantasy"
+ ],
+ "Giant's Cross": [
+  "high-fantasy"
+ ],
+ "Giant's Dune": [
+  "high-fantasy"
+ ],
+ "Giant's Fall": [
+  "high-fantasy"
+ ],
+ "Giant's Falls": [
+  "high-fantasy"
+ ],
+ "Giant's Fold": [
+  "high-fantasy"
+ ],
+ "Giant's Gorge": [
+  "high-fantasy"
+ ],
+ "Giant's Grave": [
+  "high-fantasy"
+ ],
+ "Giant's Green": [
+  "high-fantasy"
+ ],
+ "Giant's Halt": [
+  "high-fantasy"
+ ],
+ "Giant's Hill": [
+  "high-fantasy"
+ ],
+ "Giant's Leap": [
+  "high-fantasy"
+ ],
+ "Giant's Peak": [
+  "high-fantasy"
+ ],
+ "Giant's Pillar": [
+  "high-fantasy"
+ ],
+ "Giant's Quoit": [
+  "high-fantasy"
+ ],
+ "Giant's Ridge": [
+  "high-fantasy"
+ ],
+ "Giant's Road": [
+  "high-fantasy"
+ ],
+ "Giant's Rock": [
+  "high-fantasy"
+ ],
+ "Giant's Seat": [
+  "high-fantasy"
+ ],
+ "Giant's Stone": [
+  "high-fantasy"
+ ],
+ "Giant's Tower": [
+  "high-fantasy"
+ ],
+ "Giants'": [
+  "high-fantasy"
+ ],
+ "Giants' Chain": [
+  "high-fantasy"
+ ],
+ "Giants' Dunes": [
+  "high-fantasy"
+ ],
+ "Giants' Hills": [
+  "high-fantasy"
+ ],
+ "Giants' Mountains": [
+  "high-fantasy"
+ ],
+ "Giants' Range": [
+  "high-fantasy"
+ ],
+ "Giants' Square": [
+  "high-fantasy"
+ ],
+ "Glass Arcade": [
+  "steampunk"
+ ],
+ "Glass Exhibition Palace": [
+  "steampunk"
+ ],
+ "Glasshouse": [
+  "steampunk"
+ ],
+ "Glen of the Fair Folk": [
+  "high-fantasy"
+ ],
+ "Glimmer": [
+  "high-fantasy"
+ ],
+ "Gnome Inn": [
+  "high-fantasy"
+ ],
+ "Gnome Lane": [
+  "high-fantasy"
+ ],
+ "Gnome Shrine": [
+  "high-fantasy"
+ ],
+ "Gnome Statue": [
+  "high-fantasy"
+ ],
+ "Gnome's Garden": [
+  "high-fantasy"
+ ],
+ "Goblin": [
+  "high-fantasy"
+ ],
+ "Goblin's": [
+  "high-fantasy"
+ ],
+ "Governor's Mansion": [
+  "high-fantasy"
+ ],
+ "Governor's Office": [
+  "high-fantasy"
+ ],
+ "Great Orrery": [
+  "steampunk"
+ ],
+ "Great Serpent": [
+  "high-fantasy"
+ ],
+ "Great Serpent Bank": [
+  "high-fantasy"
+ ],
+ "Great Serpent Domain": [
+  "high-fantasy"
+ ],
+ "Great Serpent Dune": [
+  "high-fantasy"
+ ],
+ "Great Serpent Enclosure": [
+  "high-fantasy"
+ ],
+ "Great Serpent Grove": [
+  "high-fantasy"
+ ],
+ "Great Serpent Path": [
+  "high-fantasy"
+ ],
+ "Great Serpent Peak": [
+  "high-fantasy"
+ ],
+ "Great Serpent Plain": [
+  "high-fantasy"
+ ],
+ "Great Serpent Road": [
+  "high-fantasy"
+ ],
+ "Great Serpent Shrine": [
+  "high-fantasy"
+ ],
+ "Great Serpent Stone": [
+  "high-fantasy"
+ ],
+ "Great Serpent Strait": [
+  "high-fantasy"
+ ],
+ "Great Serpent Stream": [
+  "high-fantasy"
+ ],
+ "Great Serpent Tavern": [
+  "high-fantasy"
+ ],
+ "Great Serpent Temple": [
+  "high-fantasy"
+ ],
+ "Great Serpent Track": [
+  "high-fantasy"
+ ],
+ "Great Serpent Way": [
+  "high-fantasy"
+ ],
+ "Great Serpent's": [
+  "high-fantasy"
+ ],
+ "Green Man": [
+  "high-fantasy"
+ ],
+ "Green Man's": [
+  "high-fantasy"
+ ],
+ "Green Man's Path": [
+  "high-fantasy"
+ ],
+ "Green Man's Wood": [
+  "high-fantasy"
+ ],
+ "Grendel-Kin": [
+  "high-fantasy"
+ ],
+ "Grey Wolf": [
+  "high-fantasy"
+ ],
+ "Griffin": [
+  "high-fantasy"
+ ],
+ "Griffin Noble": [
+  "high-fantasy"
+ ],
+ "grimoire": [
+  "high-fantasy"
+ ],
+ "Griot's Ghost": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Grove Rest": [
+  "high-fantasy"
+ ],
+ "Hag": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Hag's": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Hairy Dwarf": [
+  "high-fantasy"
+ ],
+ "Hall of the {tree:pl}": [
+  "high-fantasy"
+ ],
+ "Halls of {town}": [
+  "high-fantasy"
+ ],
+ "Hanging Stones of the Giants": [
+  "high-fantasy"
+ ],
+ "Hanging Tree Fort": [
+  "high-fantasy"
+ ],
+ "Haunt": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Chapel": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Clearing": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Falls": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Green": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Headland": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Hill": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Hotel": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Inn": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Lake": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Lands": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Mansion": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Marsh": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Parish": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Pasture": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Path": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Pool": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Reef": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Ridge": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Road": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Rock": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Square": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Track": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Haunted Village": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Hearth Hall": [
+  "high-fantasy"
+ ],
+ "Hellhound": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Hellhound's": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Heroes' Plain": [
+  "high-fantasy"
+ ],
+ "Heron Marsh": [
+  "high-fantasy"
+ ],
+ "Hidden": [
+  "high-fantasy"
+ ],
+ "Hidden Church": [
+  "high-fantasy"
+ ],
+ "Hidden City": [
+  "high-fantasy"
+ ],
+ "Hidden City Clearing": [
+  "high-fantasy"
+ ],
+ "Hidden City Headland": [
+  "high-fantasy"
+ ],
+ "Hidden City Hill": [
+  "high-fantasy"
+ ],
+ "Hidden City Lake": [
+  "high-fantasy"
+ ],
+ "Hidden City Lands": [
+  "high-fantasy"
+ ],
+ "Hidden City Marsh": [
+  "high-fantasy"
+ ],
+ "Hidden City Pasture": [
+  "high-fantasy"
+ ],
+ "Hidden City Path": [
+  "high-fantasy"
+ ],
+ "Hidden City Reef": [
+  "high-fantasy"
+ ],
+ "Hidden City Ridge": [
+  "high-fantasy"
+ ],
+ "Hidden City Road": [
+  "high-fantasy"
+ ],
+ "Hidden City Track": [
+  "high-fantasy"
+ ],
+ "Hidden Combe": [
+  "high-fantasy"
+ ],
+ "Hidden Dale": [
+  "high-fantasy"
+ ],
+ "Hidden Empire": [
+  "high-fantasy"
+ ],
+ "Hidden Island": [
+  "high-fantasy"
+ ],
+ "Hidden Island Clearing": [
+  "high-fantasy"
+ ],
+ "Hidden Island Headland": [
+  "high-fantasy"
+ ],
+ "Hidden Island Hill": [
+  "high-fantasy"
+ ],
+ "Hidden Island Lake": [
+  "high-fantasy"
+ ],
+ "Hidden Island Lands": [
+  "high-fantasy"
+ ],
+ "Hidden Island Marsh": [
+  "high-fantasy"
+ ],
+ "Hidden Island Pasture": [
+  "high-fantasy"
+ ],
+ "Hidden Island Path": [
+  "high-fantasy"
+ ],
+ "Hidden Island Reef": [
+  "high-fantasy"
+ ],
+ "Hidden Island Ridge": [
+  "high-fantasy"
+ ],
+ "Hidden Island Road": [
+  "high-fantasy"
+ ],
+ "Hidden Island Track": [
+  "high-fantasy"
+ ],
+ "Hidden Valley": [
+  "high-fantasy"
+ ],
+ "Hill Fairy Rest": [
+  "high-fantasy"
+ ],
+ "Hill of the Sidhe Folk": [
+  "high-fantasy"
+ ],
+ "Hippo Bay": [
+  "high-fantasy"
+ ],
+ "Hippo Point": [
+  "high-fantasy"
+ ],
+ "Hippo Queen": [
+  "high-fantasy"
+ ],
+ "Hippo Queen's Channel": [
+  "high-fantasy"
+ ],
+ "Hippo Queen's Marsh": [
+  "high-fantasy"
+ ],
+ "Hob": [
+  "high-fantasy"
+ ],
+ "Hob's": [
+  "high-fantasy"
+ ],
+ "Hob's Acre": [
+  "high-fantasy"
+ ],
+ "Hob's Close": [
+  "high-fantasy"
+ ],
+ "Hob's Cove": [
+  "high-fantasy"
+ ],
+ "Hob's Fold": [
+  "high-fantasy"
+ ],
+ "Hob's Hollow": [
+  "high-fantasy"
+ ],
+ "Hobgoblin Green": [
+  "high-fantasy"
+ ],
+ "Hobman": [
+  "high-fantasy"
+ ],
+ "Hobman's Isle": [
+  "high-fantasy"
+ ],
+ "Hog's Back": [
+  "high-fantasy"
+ ],
+ "Horned God": [
+  "high-fantasy"
+ ],
+ "Horned God's Back": [
+  "high-fantasy"
+ ],
+ "Horned God's Ridge": [
+  "high-fantasy"
+ ],
+ "Horned God's Shrine": [
+  "high-fantasy"
+ ],
+ "Horned God's Wood": [
+  "high-fantasy"
+ ],
+ "Horse Goddess's Down": [
+  "high-fantasy"
+ ],
+ "Horse Goddess's Farm": [
+  "high-fantasy"
+ ],
+ "Horse Goddess's Road": [
+  "high-fantasy"
+ ],
+ "Horse Stone": [
+  "high-fantasy"
+ ],
+ "Hounds'": [
+  "high-fantasy"
+ ],
+ "House Goblin": [
+  "high-fantasy"
+ ],
+ "Hyena Amba": [
+  "high-fantasy"
+ ],
+ "Hyena Clearing": [
+  "high-fantasy"
+ ],
+ "Hyena Dune": [
+  "high-fantasy"
+ ],
+ "Hyena Field": [
+  "high-fantasy"
+ ],
+ "Hyena Lane": [
+  "high-fantasy"
+ ],
+ "Hyena Moor": [
+  "high-fantasy"
+ ],
+ "Hyena Plain": [
+  "high-fantasy"
+ ],
+ "Hyena Ridge": [
+  "high-fantasy"
+ ],
+ "Hyena Spirit": [
+  "high-fantasy"
+ ],
+ "Hyena Statue": [
+  "high-fantasy"
+ ],
+ "Hyena's": [
+  "high-fantasy"
+ ],
+ "Hyena's Halt": [
+  "high-fantasy"
+ ],
+ "Ice Phantom": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Immortal": [
+  "high-fantasy"
+ ],
+ "Immortal Bank": [
+  "high-fantasy"
+ ],
+ "Immortal Domain": [
+  "high-fantasy"
+ ],
+ "Immortal Dune": [
+  "high-fantasy"
+ ],
+ "Immortal Enclosure": [
+  "high-fantasy"
+ ],
+ "Immortal Grove": [
+  "high-fantasy"
+ ],
+ "Immortal Path": [
+  "high-fantasy"
+ ],
+ "Immortal Peak": [
+  "high-fantasy"
+ ],
+ "Immortal Plain": [
+  "high-fantasy"
+ ],
+ "Immortal Road": [
+  "high-fantasy"
+ ],
+ "Immortal Shrine": [
+  "high-fantasy"
+ ],
+ "Immortal Stone": [
+  "high-fantasy"
+ ],
+ "Immortal Strait": [
+  "high-fantasy"
+ ],
+ "Immortal Stream": [
+  "high-fantasy"
+ ],
+ "Immortal Track": [
+  "high-fantasy"
+ ],
+ "Immortal's": [
+  "high-fantasy"
+ ],
+ "Immortal's Halt": [
+  "high-fantasy"
+ ],
+ "Immortal's Pillar": [
+  "high-fantasy"
+ ],
+ "Immortals' Shrine": [
+  "high-fantasy"
+ ],
+ "Imperial Air Road": [
+  "steampunk"
+ ],
+ "Iron Giant": [
+  "high-fantasy"
+ ],
+ "Iron Tower": [
+  "high-fantasy"
+ ],
+ "Isle of the Blessed": [
+  "high-fantasy"
+ ],
+ "Isle of the Dead": [
+  "high-fantasy"
+ ],
+ "Isle of the Dead Kings": [
+  "high-fantasy"
+ ],
+ "Isle of the Drowned Bell": [
+  "high-fantasy"
+ ],
+ "Isle of the Ever Young": [
+  "high-fantasy"
+ ],
+ "Isle of the Selkies": [
+  "high-fantasy"
+ ],
+ "Jackal Grove": [
+  "high-fantasy"
+ ],
+ "Jackal Pen": [
+  "high-fantasy"
+ ],
+ "Jackal Ridge": [
+  "high-fantasy"
+ ],
+ "Jackal Spirit": [
+  "high-fantasy"
+ ],
+ "Jackal Statue": [
+  "high-fantasy"
+ ],
+ "Jackal Tower": [
+  "high-fantasy"
+ ],
+ "Jackal Valley": [
+  "high-fantasy"
+ ],
+ "Jackal's": [
+  "high-fantasy"
+ ],
+ "Jade Maiden": [
+  "high-fantasy"
+ ],
+ "Jaguar": [
+  "high-fantasy"
+ ],
+ "Jaguar Square": [
+  "high-fantasy"
+ ],
+ "Jaguar Statue": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Bay": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Bog": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Channel": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Cove": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Falls": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Field": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Moor": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Path": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Range": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Road": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Spring": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Track": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Vale": [
+  "high-fantasy"
+ ],
+ "Jaguar Warrior Valley": [
+  "high-fantasy"
+ ],
+ "Jaguar Warriors' Hall": [
+  "high-fantasy"
+ ],
+ "Jaguar Way": [
+  "high-fantasy"
+ ],
+ "Jaguar's Rest": [
+  "high-fantasy"
+ ],
+ "Kelpie": [
+  "high-fantasy"
+ ],
+ "Kelpie Hall": [
+  "high-fantasy"
+ ],
+ "Kelpie Inn": [
+  "high-fantasy"
+ ],
+ "Kelpie Stone": [
+  "high-fantasy"
+ ],
+ "Kelpie Wood": [
+  "high-fantasy"
+ ],
+ "Kelpie Wynd": [
+  "high-fantasy"
+ ],
+ "Kelpie's": [
+  "high-fantasy"
+ ],
+ "Kelpie's Burn": [
+  "high-fantasy"
+ ],
+ "Kelpie's Leap": [
+  "high-fantasy"
+ ],
+ "Kelpie's Marsh": [
+  "high-fantasy"
+ ],
+ "Kelpie's Road": [
+  "high-fantasy"
+ ],
+ "Kingdom Under the Hill": [
+  "high-fantasy"
+ ],
+ "Knocker": [
+  "high-fantasy"
+ ],
+ "Knocker Hall": [
+  "high-fantasy"
+ ],
+ "Knocker Memorial": [
+  "high-fantasy"
+ ],
+ "Knocker Row": [
+  "high-fantasy"
+ ],
+ "Knocker Tavern": [
+  "high-fantasy"
+ ],
+ "Knockers'": [
+  "high-fantasy"
+ ],
+ "Knockers' Farm": [
+  "high-fantasy"
+ ],
+ "Knockers' Glade": [
+  "high-fantasy"
+ ],
+ "Kobold": [
+  "high-fantasy"
+ ],
+ "Kobold Chapel": [
+  "high-fantasy"
+ ],
+ "Kobold Cross": [
+  "high-fantasy"
+ ],
+ "Kobold Farm": [
+  "high-fantasy"
+ ],
+ "Kobold Land": [
+  "high-fantasy"
+ ],
+ "Kobold Quarter": [
+  "high-fantasy"
+ ],
+ "Kobold Rest": [
+  "high-fantasy"
+ ],
+ "Kobold Shrine": [
+  "high-fantasy"
+ ],
+ "Kobold Square": [
+  "high-fantasy"
+ ],
+ "Kobold's": [
+  "high-fantasy"
+ ],
+ "Kobold's Clearing": [
+  "high-fantasy"
+ ],
+ "Kobold's Path": [
+  "high-fantasy"
+ ],
+ "Kraken": [
+  "high-fantasy"
+ ],
+ "Kraken's Bank": [
+  "high-fantasy"
+ ],
+ "Kraken's Fjord": [
+  "high-fantasy"
+ ],
+ "Kylin": [
+  "high-fantasy"
+ ],
+ "Kylin Desert": [
+  "high-fantasy"
+ ],
+ "Kylin Farm": [
+  "high-fantasy"
+ ],
+ "Kylin Forest": [
+  "high-fantasy"
+ ],
+ "Kylin Hill": [
+  "high-fantasy"
+ ],
+ "Kylin Inlet": [
+  "high-fantasy"
+ ],
+ "Kylin Island": [
+  "high-fantasy"
+ ],
+ "Kylin Isle": [
+  "high-fantasy"
+ ],
+ "Kylin Path": [
+  "high-fantasy"
+ ],
+ "Kylin Province": [
+  "high-fantasy"
+ ],
+ "Kylin Road": [
+  "high-fantasy"
+ ],
+ "Kylin Spur": [
+  "high-fantasy"
+ ],
+ "Kylin Stone": [
+  "high-fantasy"
+ ],
+ "Kylin Track": [
+  "high-fantasy"
+ ],
+ "Lady of the Lake's Isle": [
+  "high-fantasy"
+ ],
+ "Lady's Lake": [
+  "high-fantasy"
+ ],
+ "Lagoon Queen": [
+  "high-fantasy"
+ ],
+ "Lake Dragon": [
+  "high-fantasy"
+ ],
+ "Lake Giant": [
+  "high-fantasy"
+ ],
+ "Lake Monster": [
+  "high-fantasy"
+ ],
+ "Lake of the Dead": [
+  "high-fantasy"
+ ],
+ "Lake Serpent": [
+  "high-fantasy"
+ ],
+ "Lake Spirit": [
+  "high-fantasy"
+ ],
+ "Lamia": [
+  "high-fantasy"
+ ],
+ "Lamia's": [
+  "high-fantasy"
+ ],
+ "Lamia's Grove": [
+  "high-fantasy"
+ ],
+ "Lamia's Marsh": [
+  "high-fantasy"
+ ],
+ "Lamia's Shrine": [
+  "high-fantasy"
+ ],
+ "Lamia's Tavern": [
+  "high-fantasy"
+ ],
+ "Lamp Cove": [
+  "high-fantasy"
+ ],
+ "Lamplight Row": [
+  "steampunk"
+ ],
+ "Land of the Dead": [
+  "high-fantasy"
+ ],
+ "Land of the Ever Young": [
+  "high-fantasy"
+ ],
+ "Land of the Mother": [
+  "high-fantasy"
+ ],
+ "Land Under the Hill": [
+  "high-fantasy"
+ ],
+ "Lantern Bog": [
+  "high-fantasy"
+ ],
+ "Lantern Flat": [
+  "high-fantasy"
+ ],
+ "Lantern Floodplain": [
+  "high-fantasy"
+ ],
+ "Lantern Tower": [
+  "high-fantasy"
+ ],
+ "Latin Plain": [
+  "high-fantasy"
+ ],
+ "Leprechaun Hall": [
+  "high-fantasy"
+ ],
+ "Leprechaun Tavern": [
+  "high-fantasy"
+ ],
+ "Leprechaun's Farm": [
+  "high-fantasy"
+ ],
+ "Ley Line": [
+  "contemporary-fantasy"
+ ],
+ "Lightning": [
+  "high-fantasy"
+ ],
+ "Lightning Bird": [
+  "high-fantasy"
+ ],
+ "Lightning Bird Statue": [
+  "high-fantasy"
+ ],
+ "Lightning Desert": [
+  "high-fantasy"
+ ],
+ "Lightning Halt": [
+  "high-fantasy"
+ ],
+ "Lightning Hill": [
+  "high-fantasy"
+ ],
+ "Lightning Ridge": [
+  "high-fantasy"
+ ],
+ "Lightning Spire": [
+  "steampunk"
+ ],
+ "Lion of the Hills": [
+  "high-fantasy"
+ ],
+ "Lion Tower": [
+  "high-fantasy"
+ ],
+ "Lion's": [
+  "high-fantasy"
+ ],
+ "Little People": [
+  "high-fantasy"
+ ],
+ "Little People Farm": [
+  "high-fantasy"
+ ],
+ "Little People Forest": [
+  "high-fantasy"
+ ],
+ "Little People Inlet": [
+  "high-fantasy"
+ ],
+ "Little People Island": [
+  "high-fantasy"
+ ],
+ "Little People Isle": [
+  "high-fantasy"
+ ],
+ "Little People Path": [
+  "high-fantasy"
+ ],
+ "Little People Province": [
+  "high-fantasy"
+ ],
+ "Little People Road": [
+  "high-fantasy"
+ ],
+ "Little People Spur": [
+  "high-fantasy"
+ ],
+ "Little People Stone": [
+  "high-fantasy"
+ ],
+ "Little People Track": [
+  "high-fantasy"
+ ],
+ "Little People's": [
+  "high-fantasy"
+ ],
+ "Loch Monster's Loch": [
+  "high-fantasy"
+ ],
+ "Lonesome Road Halt": [
+  "high-fantasy"
+ ],
+ "Lost": [
+  "high-fantasy"
+ ],
+ "Lost Caliphate": [
+  "high-fantasy"
+ ],
+ "Lost Caravan": [
+  "high-fantasy"
+ ],
+ "Lost Caravan Rock": [
+  "high-fantasy"
+ ],
+ "Lost Empire": [
+  "high-fantasy"
+ ],
+ "Lost Fleet": [
+  "high-fantasy"
+ ],
+ "Lost Fleet Square": [
+  "high-fantasy"
+ ],
+ "Lost Fleet Tavern": [
+  "high-fantasy"
+ ],
+ "Lost Great Khanate": [
+  "high-fantasy"
+ ],
+ "Lost Khanate": [
+  "high-fantasy"
+ ],
+ "Lost Kingdom": [
+  "high-fantasy"
+ ],
+ "Lost Land": [
+  "high-fantasy"
+ ],
+ "Lost Llama": [
+  "high-fantasy"
+ ],
+ "Lost Mine": [
+  "high-fantasy"
+ ],
+ "Lost Plain": [
+  "high-fantasy"
+ ],
+ "Lost Province": [
+  "high-fantasy"
+ ],
+ "Lost Valley": [
+  "high-fantasy"
+ ],
+ "Lumber Giant": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Bay": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Bog": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Channel": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Cove": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Falls": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Field": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Moor": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Path": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Range": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Road": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Spring": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Track": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Vale": [
+  "high-fantasy"
+ ],
+ "Lumber Giant Valley": [
+  "high-fantasy"
+ ],
+ "Lumber Giant's": [
+  "high-fantasy"
+ ],
+ "Lyonnesse": [
+  "high-fantasy"
+ ],
+ "Lyonnesse Isle": [
+  "high-fantasy"
+ ],
+ "Lyonnesse Land": [
+  "high-fantasy"
+ ],
+ "Lyonnesse Sound": [
+  "high-fantasy"
+ ],
+ "Maelstrom Channel": [
+  "high-fantasy"
+ ],
+ "Maelstrom Strait": [
+  "high-fantasy"
+ ],
+ "Magistracy": [
+  "high-fantasy"
+ ],
+ "Magistrate's Office": [
+  "high-fantasy"
+ ],
+ "Maiden Ghost": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Marid": [
+  "high-fantasy"
+ ],
+ "Marid Bank": [
+  "high-fantasy"
+ ],
+ "Marid Cape": [
+  "high-fantasy"
+ ],
+ "Marid Stream": [
+  "high-fantasy"
+ ],
+ "Marid's Bay": [
+  "high-fantasy"
+ ],
+ "Marid's Marsh": [
+  "high-fantasy"
+ ],
+ "Market Hall": [
+  "high-fantasy"
+ ],
+ "Masked": [
+  "high-fantasy"
+ ],
+ "Mayor's Parlour": [
+  "high-fantasy"
+ ],
+ "Mead Tavern": [
+  "high-fantasy"
+ ],
+ "Mermaid": [
+  "high-fantasy"
+ ],
+ "Mermaid Bay": [
+  "high-fantasy"
+ ],
+ "Mermaid Cape": [
+  "high-fantasy"
+ ],
+ "Mermaid Channel": [
+  "high-fantasy"
+ ],
+ "Mermaid Chapel": [
+  "high-fantasy"
+ ],
+ "Mermaid Island": [
+  "high-fantasy"
+ ],
+ "Mermaid Queen": [
+  "high-fantasy"
+ ],
+ "Mermaid's": [
+  "high-fantasy"
+ ],
+ "Mermaid's Alley": [
+  "high-fantasy"
+ ],
+ "Mermaid's Bank": [
+  "high-fantasy"
+ ],
+ "Mermaid's Bay": [
+  "high-fantasy"
+ ],
+ "Mermaid's Channel": [
+  "high-fantasy"
+ ],
+ "Mermaid's Cove": [
+  "high-fantasy"
+ ],
+ "Mermaid's Creek": [
+  "high-fantasy"
+ ],
+ "Mermaid's Headland": [
+  "high-fantasy"
+ ],
+ "Mermaid's Inn": [
+  "high-fantasy"
+ ],
+ "Mermaid's Reach": [
+  "high-fantasy"
+ ],
+ "Mermaid's Strand": [
+  "high-fantasy"
+ ],
+ "Mermaid's Stream": [
+  "high-fantasy"
+ ],
+ "Merrow": [
+  "high-fantasy"
+ ],
+ "Mine Offices": [
+  "high-fantasy"
+ ],
+ "mirror": [
+  "high-fantasy"
+ ],
+ "Mist Moor": [
+  "high-fantasy"
+ ],
+ "Mistletoe Grove": [
+  "high-fantasy"
+ ],
+ "Monkey Tavern": [
+  "high-fantasy"
+ ],
+ "Moon": [
+  "high-fantasy"
+ ],
+ "Moon Quarter": [
+  "high-fantasy"
+ ],
+ "Moon-Dark Eve / Eclipse Feast": [
+  "high-fantasy"
+ ],
+ "Moonsilver": [
+  "high-fantasy"
+ ],
+ "Moorish": [
+  "high-fantasy"
+ ],
+ "Moorish Alley": [
+  "high-fantasy"
+ ],
+ "Moorish Chapel": [
+  "high-fantasy"
+ ],
+ "Moorish Emirate": [
+  "high-fantasy"
+ ],
+ "Moorish Field": [
+  "high-fantasy"
+ ],
+ "Moorish Fountain": [
+  "high-fantasy"
+ ],
+ "Moorish Plain": [
+  "high-fantasy"
+ ],
+ "Moorish Queen": [
+  "high-fantasy"
+ ],
+ "Moorish Queen's Marsh": [
+  "high-fantasy"
+ ],
+ "Moorish Queen's Stream": [
+  "high-fantasy"
+ ],
+ "Moorish Tavern": [
+  "high-fantasy"
+ ],
+ "Moorish Tower": [
+  "high-fantasy"
+ ],
+ "Moorish Treasure": [
+  "high-fantasy"
+ ],
+ "Moorish Vale": [
+  "high-fantasy"
+ ],
+ "Mother Goddess": [
+  "high-fantasy"
+ ],
+ "Mother's": [
+  "high-fantasy"
+ ],
+ "Mother's Acre": [
+  "high-fantasy"
+ ],
+ "Mother's Grove": [
+  "high-fantasy"
+ ],
+ "Mother's Meadow": [
+  "high-fantasy"
+ ],
+ "Mother's Path": [
+  "high-fantasy"
+ ],
+ "Mother's Stone": [
+  "high-fantasy"
+ ],
+ "Mother's Stream": [
+  "high-fantasy"
+ ],
+ "Mound": [
+  "high-fantasy"
+ ],
+ "Mound Spirit": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Clearing": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Headland": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Hill": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Lake": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Lands": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Marsh": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Pasture": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Path": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Pillar": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Reef": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Ridge": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Road": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Square": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Tavern": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin Track": [
+  "high-fantasy"
+ ],
+ "Mountain Goblin's": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Bank": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Domain": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Dune": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Enclosure": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Grove": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Path": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Peak": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Plain": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Road": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Shrine": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Stone": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Strait": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Stream": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Tavern": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Track": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit's": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit's Halt": [
+  "high-fantasy"
+ ],
+ "Mountain Square": [
+  "high-fantasy"
+ ],
+ "Mountain Temple": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Clearing": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Headland": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Hill": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Lake": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Lands": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Marsh": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Pasture": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Path": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Reef": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Ridge": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Road": [
+  "high-fantasy"
+ ],
+ "Mountain-Spirit Track": [
+  "high-fantasy"
+ ],
+ "Mummy": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Mummy Desert": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Mummy Forest": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Mummy Lands": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Mummy Plain": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Mummy's": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Mummy's Alley": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Mummy's Chapel": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Mummy's Rest": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Museum of Antiquities": [
+  "high-fantasy"
+ ],
+ "Naga": [
+  "high-fantasy"
+ ],
+ "Naga Bank": [
+  "high-fantasy"
+ ],
+ "Naga Domain": [
+  "high-fantasy"
+ ],
+ "Naga Dune": [
+  "high-fantasy"
+ ],
+ "Naga Enclosure": [
+  "high-fantasy"
+ ],
+ "Naga Grove": [
+  "high-fantasy"
+ ],
+ "Naga Path": [
+  "high-fantasy"
+ ],
+ "Naga Peak": [
+  "high-fantasy"
+ ],
+ "Naga Plain": [
+  "high-fantasy"
+ ],
+ "Naga Queen": [
+  "high-fantasy"
+ ],
+ "Naga Road": [
+  "high-fantasy"
+ ],
+ "Naga Shrine": [
+  "high-fantasy"
+ ],
+ "Naga Statue": [
+  "high-fantasy"
+ ],
+ "Naga Stone": [
+  "high-fantasy"
+ ],
+ "Naga Strait": [
+  "high-fantasy"
+ ],
+ "Naga Stream": [
+  "high-fantasy"
+ ],
+ "Naga Track": [
+  "high-fantasy"
+ ],
+ "Naga's": [
+  "high-fantasy"
+ ],
+ "Naga's Lane": [
+  "high-fantasy"
+ ],
+ "Naga's Tavern": [
+  "high-fantasy"
+ ],
+ "Navigator's Stone": [
+  "high-fantasy"
+ ],
+ "Neraidas' Forest": [
+  "high-fantasy"
+ ],
+ "Nicor": [
+  "high-fantasy"
+ ],
+ "Night of the Fair Folk / Night of the Wild Hunt / Night of Ghosts": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Nile Spirit": [
+  "high-fantasy"
+ ],
+ "Nile Spirit Lake": [
+  "high-fantasy"
+ ],
+ "Nile Spirit Spring": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Farm": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Forest": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Fox": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Hill": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Inlet": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Island": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Isle": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Path": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Province": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Road": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Spur": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Stone": [
+  "high-fantasy"
+ ],
+ "Nine-Tailed Track": [
+  "high-fantasy"
+ ],
+ "Nix's Lake": [
+  "high-fantasy"
+ ],
+ "Nixie's Beck": [
+  "high-fantasy"
+ ],
+ "Nixie's Brook": [
+  "high-fantasy"
+ ],
+ "Nixie's Stream": [
+  "high-fantasy"
+ ],
+ "Nixie's Tarn": [
+  "high-fantasy"
+ ],
+ "Nymph": [
+  "high-fantasy"
+ ],
+ "Nymph's": [
+  "high-fantasy"
+ ],
+ "Nymph's Alley": [
+  "high-fantasy"
+ ],
+ "Nymph's Field": [
+  "high-fantasy"
+ ],
+ "Nymph's Grove": [
+  "high-fantasy"
+ ],
+ "Nymph's Inn": [
+  "high-fantasy"
+ ],
+ "Nymph's Marsh": [
+  "high-fantasy"
+ ],
+ "Nymph's Shrine": [
+  "high-fantasy"
+ ],
+ "Nymph's Stream": [
+  "high-fantasy"
+ ],
+ "Nymph's Vale": [
+  "high-fantasy"
+ ],
+ "Nymphs' Forest": [
+  "high-fantasy"
+ ],
+ "Obsidian": [
+  "high-fantasy"
+ ],
+ "Obsidian Farm": [
+  "high-fantasy"
+ ],
+ "Obsidian Forest": [
+  "high-fantasy"
+ ],
+ "Obsidian Hill": [
+  "high-fantasy"
+ ],
+ "Obsidian Inlet": [
+  "high-fantasy"
+ ],
+ "Obsidian Island": [
+  "high-fantasy"
+ ],
+ "Obsidian Isle": [
+  "high-fantasy"
+ ],
+ "Obsidian Lord": [
+  "high-fantasy"
+ ],
+ "Obsidian Path": [
+  "high-fantasy"
+ ],
+ "Obsidian Province": [
+  "high-fantasy"
+ ],
+ "Obsidian Road": [
+  "high-fantasy"
+ ],
+ "Obsidian Rock": [
+  "high-fantasy"
+ ],
+ "Obsidian Spur": [
+  "high-fantasy"
+ ],
+ "Obsidian Stone": [
+  "high-fantasy"
+ ],
+ "Obsidian Track": [
+  "high-fantasy"
+ ],
+ "Old Gods": [
+  "high-fantasy"
+ ],
+ "Old Gods'": [
+  "high-fantasy"
+ ],
+ "Old Gods' Grove": [
+  "high-fantasy"
+ ],
+ "One-Eyed Giant": [
+  "high-fantasy"
+ ],
+ "Oni": [
+  "high-fantasy"
+ ],
+ "Oni Bay": [
+  "high-fantasy"
+ ],
+ "Oni Bog": [
+  "high-fantasy"
+ ],
+ "Oni Channel": [
+  "high-fantasy"
+ ],
+ "Oni Cove": [
+  "high-fantasy"
+ ],
+ "Oni Falls": [
+  "high-fantasy"
+ ],
+ "Oni Field": [
+  "high-fantasy"
+ ],
+ "Oni Moor": [
+  "high-fantasy"
+ ],
+ "Oni Path": [
+  "high-fantasy"
+ ],
+ "Oni Quarter": [
+  "high-fantasy"
+ ],
+ "Oni Range": [
+  "high-fantasy"
+ ],
+ "Oni Road": [
+  "high-fantasy"
+ ],
+ "Oni Spring": [
+  "high-fantasy"
+ ],
+ "Oni Tower": [
+  "high-fantasy"
+ ],
+ "Oni Track": [
+  "high-fantasy"
+ ],
+ "Oni Vale": [
+  "high-fantasy"
+ ],
+ "Oni Valley": [
+  "high-fantasy"
+ ],
+ "Oni's": [
+  "high-fantasy"
+ ],
+ "Orichalc": [
+  "high-fantasy"
+ ],
+ "Orrery Hall": [
+  "steampunk"
+ ],
+ "Otherworld": [
+  "high-fantasy"
+ ],
+ "Otherworld Channel": [
+  "high-fantasy"
+ ],
+ "Otherworld Glade": [
+  "high-fantasy"
+ ],
+ "Otherworld Isle": [
+  "high-fantasy"
+ ],
+ "Otherworld Marsh": [
+  "high-fantasy"
+ ],
+ "Otherworld Mountains": [
+  "high-fantasy"
+ ],
+ "Otherworld Realm": [
+  "high-fantasy"
+ ],
+ "Otherworld Road": [
+  "high-fantasy"
+ ],
+ "Otherworld Vale": [
+  "high-fantasy"
+ ],
+ "Otherworld Valley": [
+  "high-fantasy"
+ ],
+ "Oubliette": [
+  "high-fantasy"
+ ],
+ "Overseas Province": [
+  "high-fantasy"
+ ],
+ "Palace of the Caliph": [
+  "high-fantasy"
+ ],
+ "Palace of the Shah": [
+  "high-fantasy"
+ ],
+ "Palisade": [
+  "high-fantasy"
+ ],
+ "Parish of the Fair Folk": [
+  "high-fantasy"
+ ],
+ "Paul Bunyan Statue": [
+  "high-fantasy"
+ ],
+ "Pearl Maiden": [
+  "high-fantasy"
+ ],
+ "Pearl Queen": [
+  "high-fantasy"
+ ],
+ "Pentacle": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Peri": [
+  "high-fantasy"
+ ],
+ "Peri Bank": [
+  "high-fantasy"
+ ],
+ "Peri Bay": [
+  "high-fantasy"
+ ],
+ "Peri Cape": [
+  "high-fantasy"
+ ],
+ "Peri Clearing": [
+  "high-fantasy"
+ ],
+ "Peri Farm": [
+  "high-fantasy"
+ ],
+ "Peri Forest": [
+  "high-fantasy"
+ ],
+ "Peri Fountain": [
+  "high-fantasy"
+ ],
+ "Peri Grove": [
+  "high-fantasy"
+ ],
+ "Peri Kingdom": [
+  "high-fantasy"
+ ],
+ "Peri Lake": [
+  "high-fantasy"
+ ],
+ "Peri Lane": [
+  "high-fantasy"
+ ],
+ "Peri Pasture": [
+  "high-fantasy"
+ ],
+ "Peri Shrine": [
+  "high-fantasy"
+ ],
+ "Peri Spring": [
+  "high-fantasy"
+ ],
+ "Peri Statue": [
+  "high-fantasy"
+ ],
+ "Peri Valley": [
+  "high-fantasy"
+ ],
+ "Peri's": [
+  "high-fantasy"
+ ],
+ "Peri's Alley": [
+  "high-fantasy"
+ ],
+ "Peri's Dune": [
+  "high-fantasy"
+ ],
+ "Peri's Hill": [
+  "high-fantasy"
+ ],
+ "Peri's Inn": [
+  "high-fantasy"
+ ],
+ "Peri's Isle": [
+  "high-fantasy"
+ ],
+ "Peri's Khan": [
+  "high-fantasy"
+ ],
+ "Peri's Marsh": [
+  "high-fantasy"
+ ],
+ "Peri's Rock": [
+  "high-fantasy"
+ ],
+ "Phantom": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Barge": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Boat": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Canoe": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Caravel": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Channel": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Coach": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Dhow": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom District": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Dromon": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Dugout": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Fleet": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Galleon": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Galley": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Hound": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Island": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Junk": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Narrows": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Ship": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Steamboat": [
+  "steampunk"
+ ],
+ "Phantom Strait": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom Trireme": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom's Alley": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phantom's Inn": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Pharaoh's Phantom Realm": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Phoenix": [
+  "high-fantasy"
+ ],
+ "Phoenix Feather": [
+  "high-fantasy"
+ ],
+ "Phoenix Statue": [
+  "high-fantasy"
+ ],
+ "Pilgrim Stars": [
+  "space-opera"
+ ],
+ "Pillars Strait": [
+  "high-fantasy"
+ ],
+ "Pisky": [
+  "high-fantasy"
+ ],
+ "Pisky Croft": [
+  "high-fantasy"
+ ],
+ "Pisky Cross": [
+  "high-fantasy"
+ ],
+ "Pisky Field": [
+  "high-fantasy"
+ ],
+ "Pisky Green": [
+  "high-fantasy"
+ ],
+ "Pisky Inn": [
+  "high-fantasy"
+ ],
+ "Pisky Lane": [
+  "high-fantasy"
+ ],
+ "Pisky Pasture": [
+  "high-fantasy"
+ ],
+ "Pisky Path": [
+  "high-fantasy"
+ ],
+ "Pisky Rest": [
+  "high-fantasy"
+ ],
+ "Pisky Shrine": [
+  "high-fantasy"
+ ],
+ "Pisky Wood": [
+  "high-fantasy"
+ ],
+ "Pisky-led Path": [
+  "high-fantasy"
+ ],
+ "Pisky's Brook": [
+  "high-fantasy"
+ ],
+ "Pisky's Marsh": [
+  "high-fantasy"
+ ],
+ "Piston": [
+  "steampunk"
+ ],
+ "Piston Street": [
+  "steampunk"
+ ],
+ "Pixie Close": [
+  "high-fantasy"
+ ],
+ "Plain of Delight": [
+  "high-fantasy"
+ ],
+ "Pneumatic Exchange": [
+  "steampunk"
+ ],
+ "Pneumatic Line": [
+  "steampunk"
+ ],
+ "Pneumatic Row": [
+  "steampunk"
+ ],
+ "Pooka": [
+  "high-fantasy"
+ ],
+ "Pooka's": [
+  "high-fantasy"
+ ],
+ "Pooka's Glade": [
+  "high-fantasy"
+ ],
+ "Pooka's Moor": [
+  "high-fantasy"
+ ],
+ "Pooka's Road": [
+  "high-fantasy"
+ ],
+ "Pooka's Stream": [
+  "high-fantasy"
+ ],
+ "Puma": [
+  "high-fantasy"
+ ],
+ "Puma Farm": [
+  "high-fantasy"
+ ],
+ "Puma Forest": [
+  "high-fantasy"
+ ],
+ "Puma Hill": [
+  "high-fantasy"
+ ],
+ "Puma Inlet": [
+  "high-fantasy"
+ ],
+ "Puma Island": [
+  "high-fantasy"
+ ],
+ "Puma Isle": [
+  "high-fantasy"
+ ],
+ "Puma Path": [
+  "high-fantasy"
+ ],
+ "Puma Province": [
+  "high-fantasy"
+ ],
+ "Puma Quarter": [
+  "high-fantasy"
+ ],
+ "Puma Road": [
+  "high-fantasy"
+ ],
+ "Puma Spur": [
+  "high-fantasy"
+ ],
+ "Puma Statue": [
+  "high-fantasy"
+ ],
+ "Puma Stone": [
+  "high-fantasy"
+ ],
+ "Puma Track": [
+  "high-fantasy"
+ ],
+ "Quetzal Bay": [
+  "high-fantasy"
+ ],
+ "Quetzal Bog": [
+  "high-fantasy"
+ ],
+ "Quetzal Channel": [
+  "high-fantasy"
+ ],
+ "Quetzal Cove": [
+  "high-fantasy"
+ ],
+ "Quetzal Falls": [
+  "high-fantasy"
+ ],
+ "Quetzal Field": [
+  "high-fantasy"
+ ],
+ "Quetzal King": [
+  "high-fantasy"
+ ],
+ "Quetzal Moor": [
+  "high-fantasy"
+ ],
+ "Quetzal Path": [
+  "high-fantasy"
+ ],
+ "Quetzal Pillar": [
+  "high-fantasy"
+ ],
+ "Quetzal Range": [
+  "high-fantasy"
+ ],
+ "Quetzal Road": [
+  "high-fantasy"
+ ],
+ "Quetzal Spring": [
+  "high-fantasy"
+ ],
+ "Quetzal Track": [
+  "high-fantasy"
+ ],
+ "Quetzal Vale": [
+  "high-fantasy"
+ ],
+ "Quetzal Valley": [
+  "high-fantasy"
+ ],
+ "Quetzal's Rest": [
+  "high-fantasy"
+ ],
+ "Rain Queen": [
+  "high-fantasy"
+ ],
+ "Rainmaker's Hut": [
+  "high-fantasy"
+ ],
+ "Rakshasa": [
+  "high-fantasy"
+ ],
+ "Rakshasa Bay": [
+  "high-fantasy"
+ ],
+ "Rakshasa Bog": [
+  "high-fantasy"
+ ],
+ "Rakshasa Channel": [
+  "high-fantasy"
+ ],
+ "Rakshasa Cove": [
+  "high-fantasy"
+ ],
+ "Rakshasa Falls": [
+  "high-fantasy"
+ ],
+ "Rakshasa Field": [
+  "high-fantasy"
+ ],
+ "Rakshasa Moor": [
+  "high-fantasy"
+ ],
+ "Rakshasa Path": [
+  "high-fantasy"
+ ],
+ "Rakshasa Quarter": [
+  "high-fantasy"
+ ],
+ "Rakshasa Range": [
+  "high-fantasy"
+ ],
+ "Rakshasa Road": [
+  "high-fantasy"
+ ],
+ "Rakshasa Spring": [
+  "high-fantasy"
+ ],
+ "Rakshasa Tower": [
+  "high-fantasy"
+ ],
+ "Rakshasa Track": [
+  "high-fantasy"
+ ],
+ "Rakshasa Vale": [
+  "high-fantasy"
+ ],
+ "Rakshasa Valley": [
+  "high-fantasy"
+ ],
+ "Raven": [
+  "high-fantasy"
+ ],
+ "Raven's Road": [
+  "high-fantasy"
+ ],
+ "Reed Boat Ghost": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Revenant": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Revenant's": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Revenant's Ring": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Revenant's Tavern": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Revenant's Tower": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Revenants'": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Revenants' Realm": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Ring of {thingDomain} / Crown of {thingDomain} / the {thingDomain} Stone": [
+  "high-fantasy"
+ ],
+ "River Ghost": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "River Giant": [
+  "high-fantasy"
+ ],
+ "River Imp": [
+  "high-fantasy"
+ ],
+ "River Imp Farm": [
+  "high-fantasy"
+ ],
+ "River Imp Forest": [
+  "high-fantasy"
+ ],
+ "River Imp Hill": [
+  "high-fantasy"
+ ],
+ "River Imp Inlet": [
+  "high-fantasy"
+ ],
+ "River Imp Island": [
+  "high-fantasy"
+ ],
+ "River Imp Isle": [
+  "high-fantasy"
+ ],
+ "River Imp Path": [
+  "high-fantasy"
+ ],
+ "River Imp Province": [
+  "high-fantasy"
+ ],
+ "River Imp Road": [
+  "high-fantasy"
+ ],
+ "River Imp Spur": [
+  "high-fantasy"
+ ],
+ "River Imp Stone": [
+  "high-fantasy"
+ ],
+ "River Imp Track": [
+  "high-fantasy"
+ ],
+ "River Imp's Halt": [
+  "high-fantasy"
+ ],
+ "River Serpent": [
+  "high-fantasy"
+ ],
+ "Road of the {number} Gods": [
+  "high-fantasy"
+ ],
+ "Road of the {number} Suns": [
+  "space-opera"
+ ],
+ "Road Under the Hill": [
+  "high-fantasy"
+ ],
+ "Robber Knight's": [
+  "high-fantasy"
+ ],
+ "Roc": [
+  "high-fantasy"
+ ],
+ "Rose Queen": [
+  "high-fantasy"
+ ],
+ "Rune": [
+  "high-fantasy"
+ ],
+ "Rune Coin": [
+  "high-fantasy"
+ ],
+ "Saint's Shrine": [
+  "high-fantasy"
+ ],
+ "Salmon of Knowledge Fall": [
+  "high-fantasy"
+ ],
+ "Sand Queen": [
+  "high-fantasy"
+ ],
+ "Sand Troll's Dune": [
+  "high-fantasy"
+ ],
+ "Satyr's Tavern": [
+  "high-fantasy"
+ ],
+ "Scarab": [
+  "high-fantasy"
+ ],
+ "Scarab Clearing": [
+  "high-fantasy"
+ ],
+ "Scarab Dune": [
+  "high-fantasy"
+ ],
+ "Scarab Field": [
+  "high-fantasy"
+ ],
+ "Scarab Isle": [
+  "high-fantasy"
+ ],
+ "Scarab King": [
+  "high-fantasy"
+ ],
+ "Scarab Pillar": [
+  "high-fantasy"
+ ],
+ "Scarab Range": [
+  "high-fantasy"
+ ],
+ "Scarab Square": [
+  "high-fantasy"
+ ],
+ "Scarab Stone": [
+  "high-fantasy"
+ ],
+ "Scarab Tavern": [
+  "high-fantasy"
+ ],
+ "Scarab Valley": [
+  "high-fantasy"
+ ],
+ "Sea Demon": [
+  "high-fantasy"
+ ],
+ "Sea Djinn": [
+  "high-fantasy"
+ ],
+ "Sea Dragon": [
+  "high-fantasy"
+ ],
+ "Sea Dragon's Strait": [
+  "high-fantasy"
+ ],
+ "Sea Giant": [
+  "high-fantasy"
+ ],
+ "Sea God's Bay": [
+  "high-fantasy"
+ ],
+ "Sea God's Head": [
+  "high-fantasy"
+ ],
+ "Sea God's Reef": [
+  "high-fantasy"
+ ],
+ "Sea God's Strait": [
+  "high-fantasy"
+ ],
+ "Sea Hag": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Sea Hag's Reef": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Sea Hag's Strait": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Sea Horse Channel": [
+  "high-fantasy"
+ ],
+ "Sea Horse Inlet": [
+  "high-fantasy"
+ ],
+ "Sea Horse Reef": [
+  "high-fantasy"
+ ],
+ "Sea Horse Sound": [
+  "high-fantasy"
+ ],
+ "Sea Immortal": [
+  "high-fantasy"
+ ],
+ "Sea Maiden Island": [
+  "high-fantasy"
+ ],
+ "Sea Monster": [
+  "high-fantasy"
+ ],
+ "Sea Nymph": [
+  "high-fantasy"
+ ],
+ "Sea Oni": [
+  "high-fantasy"
+ ],
+ "Sea Palace": [
+  "high-fantasy"
+ ],
+ "Sea Peri": [
+  "high-fantasy"
+ ],
+ "Sea Rakshasa": [
+  "high-fantasy"
+ ],
+ "Sea Serpent": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Bay": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Bog": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Channel": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Cove": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Falls": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Field": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Path": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Range": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Road": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Spring": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Track": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Vale": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Valley": [
+  "high-fantasy"
+ ],
+ "Sea Serpent's": [
+  "high-fantasy"
+ ],
+ "Sea Serpent's Bay": [
+  "high-fantasy"
+ ],
+ "Sea Spirit": [
+  "high-fantasy"
+ ],
+ "Sea Trickster Goblin": [
+  "high-fantasy"
+ ],
+ "Sea Troll": [
+  "high-fantasy"
+ ],
+ "Sea Troll's Ness": [
+  "high-fantasy"
+ ],
+ "Sea Troll's Reef": [
+  "high-fantasy"
+ ],
+ "Sea Wife": [
+  "high-fantasy"
+ ],
+ "Sea Wife's Reef": [
+  "high-fantasy"
+ ],
+ "Sea Wife's Strait": [
+  "high-fantasy"
+ ],
+ "Sea Witch": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Sea Wyrm": [
+  "high-fantasy"
+ ],
+ "Sea Wyrm's Mouth": [
+  "high-fantasy"
+ ],
+ "Selkie": [
+  "high-fantasy"
+ ],
+ "Selkie Green": [
+  "high-fantasy"
+ ],
+ "Selkie Memorial": [
+  "high-fantasy"
+ ],
+ "Selkie Shrine": [
+  "high-fantasy"
+ ],
+ "Selkie's": [
+  "high-fantasy"
+ ],
+ "Selkie's Bay": [
+  "high-fantasy"
+ ],
+ "Selkie's Links": [
+  "high-fantasy"
+ ],
+ "Selkie's Mull": [
+  "high-fantasy"
+ ],
+ "Serpent": [
+  "high-fantasy"
+ ],
+ "Serpent Bay": [
+  "high-fantasy"
+ ],
+ "Serpent Bog": [
+  "high-fantasy"
+ ],
+ "Serpent Cataract": [
+  "high-fantasy"
+ ],
+ "Serpent Channel": [
+  "high-fantasy"
+ ],
+ "Serpent Cove": [
+  "high-fantasy"
+ ],
+ "Serpent Falls": [
+  "high-fantasy"
+ ],
+ "Serpent Field": [
+  "high-fantasy"
+ ],
+ "Serpent Grove": [
+  "high-fantasy"
+ ],
+ "Serpent King": [
+  "high-fantasy"
+ ],
+ "Serpent Lake": [
+  "high-fantasy"
+ ],
+ "Serpent Marsh": [
+  "high-fantasy"
+ ],
+ "Serpent Moor": [
+  "high-fantasy"
+ ],
+ "Serpent Pasture": [
+  "high-fantasy"
+ ],
+ "Serpent Path": [
+  "high-fantasy"
+ ],
+ "Serpent Queen": [
+  "high-fantasy"
+ ],
+ "Serpent Range": [
+  "high-fantasy"
+ ],
+ "Serpent Road": [
+  "high-fantasy"
+ ],
+ "Serpent Rock": [
+  "high-fantasy"
+ ],
+ "Serpent Spring": [
+  "high-fantasy"
+ ],
+ "Serpent Stone": [
+  "high-fantasy"
+ ],
+ "Serpent Stream": [
+  "high-fantasy"
+ ],
+ "Serpent Tower": [
+  "high-fantasy"
+ ],
+ "Serpent Track": [
+  "high-fantasy"
+ ],
+ "Serpent Vale": [
+  "high-fantasy"
+ ],
+ "Serpent Valley": [
+  "high-fantasy"
+ ],
+ "Serpent's": [
+  "high-fantasy"
+ ],
+ "Shades": [
+  "high-fantasy"
+ ],
+ "Shades'": [
+  "high-fantasy"
+ ],
+ "Shades' Alley": [
+  "high-fantasy"
+ ],
+ "Shades' Mountains": [
+  "high-fantasy"
+ ],
+ "Shades' Province": [
+  "high-fantasy"
+ ],
+ "Shades' Tower": [
+  "high-fantasy"
+ ],
+ "Shark Spirit": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Bank": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Domain": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Enclosure": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Grove": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Path": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Peak": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Plain": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Road": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Shrine": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Strait": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Stream": [
+  "high-fantasy"
+ ],
+ "Shark Spirit Track": [
+  "high-fantasy"
+ ],
+ "Shark Spirit's": [
+  "high-fantasy"
+ ],
+ "Shark Tavern": [
+  "high-fantasy"
+ ],
+ "Shark Warriors' Hall": [
+  "high-fantasy"
+ ],
+ "Shrine of Elves": [
+  "high-fantasy"
+ ],
+ "Shrine of the Spark": [
+  "steampunk"
+ ],
+ "Silver Fish Queen": [
+  "high-fantasy"
+ ],
+ "Simurgh": [
+  "high-fantasy"
+ ],
+ "Simurgh Falls": [
+  "high-fantasy"
+ ],
+ "Simurgh Grove": [
+  "high-fantasy"
+ ],
+ "Simurgh Pillar": [
+  "high-fantasy"
+ ],
+ "Simurgh Ridge": [
+  "high-fantasy"
+ ],
+ "Simurgh Vale": [
+  "high-fantasy"
+ ],
+ "Simurgh's Dune": [
+  "high-fantasy"
+ ],
+ "Simurgh's Halt": [
+  "high-fantasy"
+ ],
+ "Simurgh's Ridge": [
+  "high-fantasy"
+ ],
+ "Siren": [
+  "high-fantasy"
+ ],
+ "Siren Bank": [
+  "high-fantasy"
+ ],
+ "Siren Bay": [
+  "high-fantasy"
+ ],
+ "Siren Cape": [
+  "high-fantasy"
+ ],
+ "Siren Channel": [
+  "high-fantasy"
+ ],
+ "Siren Cove": [
+  "high-fantasy"
+ ],
+ "Siren Island": [
+  "high-fantasy"
+ ],
+ "Siren's Bank": [
+  "high-fantasy"
+ ],
+ "Siren's Bay": [
+  "high-fantasy"
+ ],
+ "Siren's Headland": [
+  "high-fantasy"
+ ],
+ "Skeleton Desert": [
+  "high-fantasy"
+ ],
+ "Sky": [
+  "high-fantasy"
+ ],
+ "Sky Father's Peak": [
+  "high-fantasy"
+ ],
+ "Sky Palace": [
+  "high-fantasy"
+ ],
+ "Sky Shrine": [
+  "high-fantasy"
+ ],
+ "Sky Spirit": [
+  "high-fantasy"
+ ],
+ "Sky Square": [
+  "high-fantasy"
+ ],
+ "Sky Well": [
+  "high-fantasy"
+ ],
+ "Sky's": [
+  "high-fantasy"
+ ],
+ "Sleeping General": [
+  "high-fantasy"
+ ],
+ "Sleeping Giant": [
+  "high-fantasy"
+ ],
+ "Sleeping Giant's Hill": [
+  "high-fantasy"
+ ],
+ "Sleeping Hero": [
+  "high-fantasy"
+ ],
+ "Sleeping Jaguar": [
+  "high-fantasy"
+ ],
+ "Sleeping Pharaoh": [
+  "high-fantasy"
+ ],
+ "Sleeping Puma": [
+  "high-fantasy"
+ ],
+ "Sleeping Sage": [
+  "high-fantasy"
+ ],
+ "Sleeping Samurai": [
+  "high-fantasy"
+ ],
+ "Sleeping Scholar": [
+  "high-fantasy"
+ ],
+ "Sleeping Volcano": [
+  "high-fantasy"
+ ],
+ "Smog End": [
+  "steampunk"
+ ],
+ "Smog Lane": [
+  "steampunk"
+ ],
+ "Smog Years": [
+  "steampunk"
+ ],
+ "Smugglers' Ghost Cove": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Smugglers' Ghost Road": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Smugglers' Road": [
+  "high-fantasy"
+ ],
+ "Smugglers' Track": [
+  "high-fantasy"
+ ],
+ "Snow Pass Halt": [
+  "high-fantasy"
+ ],
+ "Snow Woman": [
+  "high-fantasy"
+ ],
+ "Spell Shard": [
+  "high-fantasy"
+ ],
+ "Sphinx": [
+  "high-fantasy"
+ ],
+ "Sphinx Farm": [
+  "high-fantasy"
+ ],
+ "Sphinx Halt": [
+  "high-fantasy"
+ ],
+ "Sphinx Hill": [
+  "high-fantasy"
+ ],
+ "Sphinx Mountain": [
+  "high-fantasy"
+ ],
+ "Sphinx Pasture": [
+  "high-fantasy"
+ ],
+ "Sphinx Rock": [
+  "high-fantasy"
+ ],
+ "Sphinx Stone": [
+  "high-fantasy"
+ ],
+ "Sphinx's": [
+  "high-fantasy"
+ ],
+ "Spider Clearing": [
+  "high-fantasy"
+ ],
+ "Spider Dune": [
+  "high-fantasy"
+ ],
+ "Spider Field": [
+  "high-fantasy"
+ ],
+ "Spider Pasture": [
+  "high-fantasy"
+ ],
+ "Spider Pole": [
+  "high-fantasy"
+ ],
+ "Spider Ridge": [
+  "high-fantasy"
+ ],
+ "Spider Trickster": [
+  "high-fantasy"
+ ],
+ "Spider's Hill": [
+  "high-fantasy"
+ ],
+ "Spider's Tavern": [
+  "high-fantasy"
+ ],
+ "Spirit": [
+  "high-fantasy"
+ ],
+ "Spirit Arm": [
+  "high-fantasy"
+ ],
+ "Spirit Bank": [
+  "high-fantasy"
+ ],
+ "Spirit Bay": [
+  "high-fantasy"
+ ],
+ "Spirit Clearing": [
+  "high-fantasy"
+ ],
+ "Spirit Cove": [
+  "high-fantasy"
+ ],
+ "Spirit Desert": [
+  "high-fantasy"
+ ],
+ "Spirit Dune": [
+  "high-fantasy"
+ ],
+ "Spirit Falls": [
+  "high-fantasy"
+ ],
+ "Spirit Farm": [
+  "high-fantasy"
+ ],
+ "Spirit Forest": [
+  "high-fantasy"
+ ],
+ "Spirit Halt": [
+  "high-fantasy"
+ ],
+ "Spirit House": [
+  "high-fantasy"
+ ],
+ "Spirit Isle": [
+  "high-fantasy"
+ ],
+ "Spirit Kingdom": [
+  "high-fantasy"
+ ],
+ "Spirit Lake": [
+  "high-fantasy"
+ ],
+ "Spirit Lands": [
+  "high-fantasy"
+ ],
+ "Spirit Mountain": [
+  "high-fantasy"
+ ],
+ "Spirit Pasture": [
+  "high-fantasy"
+ ],
+ "Spirit Path": [
+  "high-fantasy"
+ ],
+ "Spirit Plain": [
+  "high-fantasy"
+ ],
+ "Spirit Plateau": [
+  "high-fantasy"
+ ],
+ "Spirit Pole": [
+  "high-fantasy"
+ ],
+ "Spirit Quarter": [
+  "high-fantasy"
+ ],
+ "Spirit Ridge": [
+  "high-fantasy"
+ ],
+ "Spirit Road": [
+  "high-fantasy"
+ ],
+ "Spirit Savanna": [
+  "high-fantasy"
+ ],
+ "Spirit Scrub": [
+  "high-fantasy"
+ ],
+ "Spirit Spring": [
+  "high-fantasy"
+ ],
+ "Spirit Tavern": [
+  "high-fantasy"
+ ],
+ "Spirit Trail Halt": [
+  "high-fantasy"
+ ],
+ "Spirit Valley": [
+  "high-fantasy"
+ ],
+ "Spirit's": [
+  "high-fantasy"
+ ],
+ "Spirit's Halt": [
+  "high-fantasy"
+ ],
+ "Spirit's Rest": [
+  "high-fantasy"
+ ],
+ "Spring Mound": [
+  "high-fantasy"
+ ],
+ "Spring Quarter": [
+  "high-fantasy"
+ ],
+ "Spring Shrine": [
+  "high-fantasy"
+ ],
+ "Spring Tavern": [
+  "high-fantasy"
+ ],
+ "Spunkie's Moss": [
+  "high-fantasy"
+ ],
+ "Staff of {thingDomain} / Orb of {thingDomain}": [
+  "high-fantasy"
+ ],
+ "Star Path": [
+  "high-fantasy"
+ ],
+ "Star Path Halt": [
+  "high-fantasy"
+ ],
+ "Star-Iron": [
+  "high-fantasy"
+ ],
+ "Starborn": [
+  "high-fantasy"
+ ],
+ "Starlit Pilgrim Path": [
+  "high-fantasy"
+ ],
+ "Starlit Way": [
+  "space-opera"
+ ],
+ "Statue of {deity}": [
+  "high-fantasy"
+ ],
+ "Steam Sovereign": [
+  "steampunk"
+ ],
+ "steampunk": [
+  "steampunk"
+ ],
+ "Stone Guardian": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Bay": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Bog": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Channel": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Cove": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Falls": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Field": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Moor": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Path": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Range": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Road": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Spring": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Track": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Vale": [
+  "high-fantasy"
+ ],
+ "Stone Guardian Valley": [
+  "high-fantasy"
+ ],
+ "Storm Giant": [
+  "high-fantasy"
+ ],
+ "Summit Cairn": [
+  "high-fantasy"
+ ],
+ "Sun Island Spirit": [
+  "high-fantasy"
+ ],
+ "Sunken Bell": [
+  "high-fantasy"
+ ],
+ "Sunken Bell Bank": [
+  "high-fantasy"
+ ],
+ "Sunken Isle": [
+  "high-fantasy"
+ ],
+ "Sunken Isle Bank": [
+  "high-fantasy"
+ ],
+ "Sunken Kingdom": [
+  "high-fantasy"
+ ],
+ "Sunken Kingdom Bank": [
+  "high-fantasy"
+ ],
+ "Sunken Town Bay": [
+  "high-fantasy"
+ ],
+ "Sunken Town Isle": [
+  "high-fantasy"
+ ],
+ "Tall-Tale": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Desert": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Farm": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Forest": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Giant": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Hill": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Inlet": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Island": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Isle": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Path": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Province": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Road": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Spur": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Stone": [
+  "high-fantasy"
+ ],
+ "Tall-Tale Track": [
+  "high-fantasy"
+ ],
+ "the {colour} Cog": [
+  "steampunk"
+ ],
+ "the {heraldicBeast:poss} Hoard": [
+  "high-fantasy"
+ ],
+ "The {mythBeast:poss} Waste": [
+  "high-fantasy"
+ ],
+ "The {mythBeast} Mountains": [
+  "high-fantasy"
+ ],
+ "The {mythFuse} Tree": [
+  "high-fantasy"
+ ],
+ "the {quality} Obelisk": [
+  "high-fantasy"
+ ],
+ "the {sacredQuality} Engine": [
+  "steampunk"
+ ],
+ "The {seaMonster:poss} Deep": [
+  "high-fantasy"
+ ],
+ "the Aether and Anchor": [
+  "steampunk"
+ ],
+ "the Brass {beast} / Aether {object}": [
+  "steampunk"
+ ],
+ "the Brass {creature}": [
+  "steampunk"
+ ],
+ "the Brass {pantheonNoun}": [
+  "steampunk"
+ ],
+ "the Clockwork {creature}": [
+  "steampunk"
+ ],
+ "the Clockwork {figure}": [
+  "steampunk"
+ ],
+ "the Clockwork {object}": [
+  "steampunk"
+ ],
+ "the Copper Kettle and Boiler": [
+  "steampunk"
+ ],
+ "The Deep Halls of {town}": [
+  "high-fantasy"
+ ],
+ "the Dragon's {skyBodyPart} / the Wyrm / the Unicorn / the Witch's {skyObject} / the Giant's {skyObject}": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "The Drowned Isle of {town}": [
+  "high-fantasy"
+ ],
+ "the Drowned King": [
+  "high-fantasy"
+ ],
+ "the Drunken Dragon": [
+  "high-fantasy"
+ ],
+ "the Gaslight Rooms": [
+  "steampunk"
+ ],
+ "the Goblin's Rest": [
+  "high-fantasy"
+ ],
+ "the Petrified {creature}": [
+  "high-fantasy"
+ ],
+ "the Prancing {heraldicBeast}": [
+  "high-fantasy"
+ ],
+ "the Sleeping Giant": [
+  "high-fantasy"
+ ],
+ "the Stone Knight": [
+  "high-fantasy"
+ ],
+ "the Troll and Toadstool": [
+  "high-fantasy"
+ ],
+ "the Witch's {object} / the Giant's {object}": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "the Wizard's {item}": [
+  "high-fantasy"
+ ],
+ "Thunder Falls": [
+  "high-fantasy"
+ ],
+ "Thunder Range": [
+  "high-fantasy"
+ ],
+ "Thunder Ridge": [
+  "high-fantasy"
+ ],
+ "Thunder Valley": [
+  "high-fantasy"
+ ],
+ "Tiger Lane": [
+  "high-fantasy"
+ ],
+ "Tiger Quarter": [
+  "high-fantasy"
+ ],
+ "Tiger Statue": [
+  "high-fantasy"
+ ],
+ "Tiger Tower": [
+  "high-fantasy"
+ ],
+ "Tiger's": [
+  "high-fantasy"
+ ],
+ "Tiger's Inn": [
+  "high-fantasy"
+ ],
+ "Tiled Fountain": [
+  "high-fantasy"
+ ],
+ "Titan": [
+  "high-fantasy"
+ ],
+ "Titan's": [
+  "high-fantasy"
+ ],
+ "Titan's Back": [
+  "high-fantasy"
+ ],
+ "Titan's Falls": [
+  "high-fantasy"
+ ],
+ "Titan's Fountain": [
+  "high-fantasy"
+ ],
+ "Titan's Tower": [
+  "high-fantasy"
+ ],
+ "Titans'": [
+  "high-fantasy"
+ ],
+ "Titans' Mountains": [
+  "high-fantasy"
+ ],
+ "Titans' Realm": [
+  "high-fantasy"
+ ],
+ "Tomb Quarter": [
+  "high-fantasy"
+ ],
+ "Totem Post": [
+  "high-fantasy"
+ ],
+ "Transactions of the {town} {society} / Proceedings of the {town} {society}": [
+  "steampunk"
+ ],
+ "Treasure Guardian": [
+  "high-fantasy"
+ ],
+ "Treasure Guardian Chapel": [
+  "high-fantasy"
+ ],
+ "Treasure Guardian Grove": [
+  "high-fantasy"
+ ],
+ "Treasure Guardian Moor": [
+  "high-fantasy"
+ ],
+ "Treasure Guardian's Bog": [
+  "high-fantasy"
+ ],
+ "Treasure Guardian's Road": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Bank": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Domain": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Enclosure": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Grove": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Path": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Peak": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Pillar": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Plain": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Road": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Shrine": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Square": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Stone": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Strait": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Stream": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Tavern": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin Track": [
+  "high-fantasy"
+ ],
+ "Trickster Goblin's": [
+  "high-fantasy"
+ ],
+ "Trickster Grove": [
+  "high-fantasy"
+ ],
+ "Trickster Pen": [
+  "high-fantasy"
+ ],
+ "Trickster Rock": [
+  "high-fantasy"
+ ],
+ "Trickster Stone": [
+  "high-fantasy"
+ ],
+ "Trickster Valley": [
+  "high-fantasy"
+ ],
+ "Trickster's": [
+  "high-fantasy"
+ ],
+ "Trickster's Alley": [
+  "high-fantasy"
+ ],
+ "Trickster's Mountain": [
+  "high-fantasy"
+ ],
+ "Trickster's Rest": [
+  "high-fantasy"
+ ],
+ "Triton": [
+  "high-fantasy"
+ ],
+ "Triton's Fountain": [
+  "high-fantasy"
+ ],
+ "Triton's Stream": [
+  "high-fantasy"
+ ],
+ "Troll": [
+  "high-fantasy"
+ ],
+ "Troll Castle": [
+  "high-fantasy"
+ ],
+ "Troll Cross": [
+  "high-fantasy"
+ ],
+ "Troll Fell": [
+  "high-fantasy"
+ ],
+ "Troll Fold": [
+  "high-fantasy"
+ ],
+ "Troll Forest": [
+  "high-fantasy"
+ ],
+ "Troll Fort": [
+  "high-fantasy"
+ ],
+ "Troll Green": [
+  "high-fantasy"
+ ],
+ "Troll Hall": [
+  "high-fantasy"
+ ],
+ "Troll Hills": [
+  "high-fantasy"
+ ],
+ "Troll Holm": [
+  "high-fantasy"
+ ],
+ "Troll Land": [
+  "high-fantasy"
+ ],
+ "Troll Lodge": [
+  "high-fantasy"
+ ],
+ "Troll Moor": [
+  "high-fantasy"
+ ],
+ "Troll Mountain": [
+  "high-fantasy"
+ ],
+ "Troll Pasture": [
+  "high-fantasy"
+ ],
+ "Troll Quarter": [
+  "high-fantasy"
+ ],
+ "Troll Rest": [
+  "high-fantasy"
+ ],
+ "Troll Road": [
+  "high-fantasy"
+ ],
+ "Troll Rock": [
+  "high-fantasy"
+ ],
+ "Troll Shrine": [
+  "high-fantasy"
+ ],
+ "Troll Skerry": [
+  "high-fantasy"
+ ],
+ "Troll Square": [
+  "high-fantasy"
+ ],
+ "Troll Stone": [
+  "high-fantasy"
+ ],
+ "Troll's": [
+  "high-fantasy"
+ ],
+ "Troll's Back": [
+  "high-fantasy"
+ ],
+ "Troll's Copper": [
+  "high-fantasy"
+ ],
+ "Troll's Glade": [
+  "high-fantasy"
+ ],
+ "Troll's Waste": [
+  "high-fantasy"
+ ],
+ "Turtle Rest": [
+  "high-fantasy"
+ ],
+ "Turtle Statue": [
+  "high-fantasy"
+ ],
+ "Twin Hunter": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Clearing": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Headland": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Hill": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Lake": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Lands": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Marsh": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Pasture": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Path": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Reef": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Ridge": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Road": [
+  "high-fantasy"
+ ],
+ "Twin Hunter Track": [
+  "high-fantasy"
+ ],
+ "Twin Hunter's": [
+  "high-fantasy"
+ ],
+ "Underworld": [
+  "high-fantasy"
+ ],
+ "Underworld Bank": [
+  "high-fantasy"
+ ],
+ "Underworld Canoe": [
+  "high-fantasy"
+ ],
+ "Underworld Domain": [
+  "high-fantasy"
+ ],
+ "Underworld Dune": [
+  "high-fantasy"
+ ],
+ "Underworld Enclosure": [
+  "high-fantasy"
+ ],
+ "Underworld Grove": [
+  "high-fantasy"
+ ],
+ "Underworld Path": [
+  "high-fantasy"
+ ],
+ "Underworld Peak": [
+  "high-fantasy"
+ ],
+ "Underworld Plain": [
+  "high-fantasy"
+ ],
+ "Underworld Road": [
+  "high-fantasy"
+ ],
+ "Underworld Road Halt": [
+  "high-fantasy"
+ ],
+ "Underworld Shrine": [
+  "high-fantasy"
+ ],
+ "Underworld Stone": [
+  "high-fantasy"
+ ],
+ "Underworld Strait": [
+  "high-fantasy"
+ ],
+ "Underworld Stream": [
+  "high-fantasy"
+ ],
+ "Underworld Track": [
+  "high-fantasy"
+ ],
+ "Undying": [
+  "high-fantasy"
+ ],
+ "Unicorn": [
+  "high-fantasy"
+ ],
+ "Unicorn Hair": [
+  "high-fantasy"
+ ],
+ "Valhalla Hall": [
+  "high-fantasy"
+ ],
+ "Valkyrie": [
+  "high-fantasy"
+ ],
+ "Valkyrie's": [
+  "high-fantasy"
+ ],
+ "Valkyrie's Hall": [
+  "high-fantasy"
+ ],
+ "Valkyrie's Path": [
+  "high-fantasy"
+ ],
+ "Valkyrie's Road": [
+  "high-fantasy"
+ ],
+ "Valley of the Elves": [
+  "high-fantasy"
+ ],
+ "Vanishing Lake": [
+  "high-fantasy"
+ ],
+ "Walking Dead": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Walking Dead Lane": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wand": [
+  "high-fantasy"
+ ],
+ "War Band Hills": [
+  "high-fantasy"
+ ],
+ "Warrior's Ghost": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Warriors'": [
+  "high-fantasy"
+ ],
+ "Washerwoman Ghost": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wassail House": [
+  "high-fantasy"
+ ],
+ "Water Bull's Muir": [
+  "high-fantasy"
+ ],
+ "Water Goddess": [
+  "high-fantasy"
+ ],
+ "Water Goddess's Fall": [
+  "high-fantasy"
+ ],
+ "Water Goddess's Spring": [
+  "high-fantasy"
+ ],
+ "Water Horse": [
+  "high-fantasy"
+ ],
+ "Water Horse Channel": [
+  "high-fantasy"
+ ],
+ "Water Horse Inlet": [
+  "high-fantasy"
+ ],
+ "Water Jaguar": [
+  "high-fantasy"
+ ],
+ "Water Lily Maiden": [
+  "high-fantasy"
+ ],
+ "Water Maiden": [
+  "high-fantasy"
+ ],
+ "Water Maiden's": [
+  "high-fantasy"
+ ],
+ "Water Maiden's Bank": [
+  "high-fantasy"
+ ],
+ "Water Maiden's Bay": [
+  "high-fantasy"
+ ],
+ "Water Maiden's Channel": [
+  "high-fantasy"
+ ],
+ "Water Maiden's Headland": [
+  "high-fantasy"
+ ],
+ "Water Maiden's Marsh": [
+  "high-fantasy"
+ ],
+ "Water Maiden's Spring": [
+  "high-fantasy"
+ ],
+ "Water Maiden's Stream": [
+  "high-fantasy"
+ ],
+ "Water Mother": [
+  "high-fantasy"
+ ],
+ "Water Mother Lake": [
+  "high-fantasy"
+ ],
+ "Water Mother Range": [
+  "high-fantasy"
+ ],
+ "Water Mother Ridge": [
+  "high-fantasy"
+ ],
+ "Water Mother Spring": [
+  "high-fantasy"
+ ],
+ "Water Mother Statue": [
+  "high-fantasy"
+ ],
+ "Water Mother's": [
+  "high-fantasy"
+ ],
+ "Water Mother's Marsh": [
+  "high-fantasy"
+ ],
+ "Water Mother's Shrine": [
+  "high-fantasy"
+ ],
+ "Water Nymph": [
+  "high-fantasy"
+ ],
+ "Water Nymph's": [
+  "high-fantasy"
+ ],
+ "Water Nymph's Field": [
+  "high-fantasy"
+ ],
+ "Water Nymph's Fountain": [
+  "high-fantasy"
+ ],
+ "Water Nymph's Grove": [
+  "high-fantasy"
+ ],
+ "Water Nymph's Marsh": [
+  "high-fantasy"
+ ],
+ "Water Nymph's Stream": [
+  "high-fantasy"
+ ],
+ "Water Nymph's Vale": [
+  "high-fantasy"
+ ],
+ "Water Palace": [
+  "high-fantasy"
+ ],
+ "Water Puma": [
+  "high-fantasy"
+ ],
+ "Water Spirit": [
+  "high-fantasy"
+ ],
+ "Water Spirit Spring": [
+  "high-fantasy"
+ ],
+ "Water Spirit Stream": [
+  "high-fantasy"
+ ],
+ "Water Spirit Tavern": [
+  "high-fantasy"
+ ],
+ "Water Spirit's": [
+  "high-fantasy"
+ ],
+ "Water Spirit's Fen": [
+  "high-fantasy"
+ ],
+ "Water Spirit's Fountain": [
+  "high-fantasy"
+ ],
+ "Water Spirit's Marsh": [
+  "high-fantasy"
+ ],
+ "Water Spirit's Swamp": [
+  "high-fantasy"
+ ],
+ "Water Sprite": [
+  "high-fantasy"
+ ],
+ "Water Sprite's Inlet": [
+  "high-fantasy"
+ ],
+ "Water Sprite's Marsh": [
+  "high-fantasy"
+ ],
+ "Water Sprite's Strand": [
+  "high-fantasy"
+ ],
+ "Water Wight": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Water Witch's Pool": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wave Giant": [
+  "high-fantasy"
+ ],
+ "Wave Maiden": [
+  "high-fantasy"
+ ],
+ "Wave Pillar": [
+  "high-fantasy"
+ ],
+ "Weeping Woman": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Weeping Woman's": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Well of the Fair Folk": [
+  "high-fantasy"
+ ],
+ "Well of the Piskies": [
+  "high-fantasy"
+ ],
+ "Well of the Seven Heads": [
+  "high-fantasy"
+ ],
+ "Well of the Water Sprites": [
+  "high-fantasy"
+ ],
+ "Well of Wisdom": [
+  "high-fantasy"
+ ],
+ "Werewolf": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Whale Rider": [
+  "high-fantasy"
+ ],
+ "Whirlpool Channel": [
+  "high-fantasy"
+ ],
+ "Whispering Stone": [
+  "high-fantasy"
+ ],
+ "White Cattle Meadow": [
+  "high-fantasy"
+ ],
+ "White Lady": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "White Lady's Grove": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "White Lady's Stream": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Bank": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Barrow": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Bay": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Brook": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Cross": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Farm": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Fen": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Inn": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Memorial": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Moor": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Road": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Shrine": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Well": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wight's Wood": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wild Hunt": [
+  "high-fantasy"
+ ],
+ "Wild Hunt Forest": [
+  "high-fantasy"
+ ],
+ "Wild Hunt Tavern": [
+  "high-fantasy"
+ ],
+ "Wild Hunt's": [
+  "high-fantasy"
+ ],
+ "Wild Hunt's Road": [
+  "high-fantasy"
+ ],
+ "Wild Man": [
+  "high-fantasy"
+ ],
+ "Wild Man's Grove": [
+  "high-fantasy"
+ ],
+ "Will-o'-the-Wisp": [
+  "high-fantasy"
+ ],
+ "Will-o'-the-Wisp Fen": [
+  "high-fantasy"
+ ],
+ "Will-o'-the-Wisp Marsh": [
+  "high-fantasy"
+ ],
+ "Will-o'-the-Wisp Mire": [
+  "high-fantasy"
+ ],
+ "Will-o'-the-Wisp Moor": [
+  "high-fantasy"
+ ],
+ "Wind": [
+  "high-fantasy"
+ ],
+ "Wind Horse": [
+  "high-fantasy"
+ ],
+ "Wind Horse Camp": [
+  "high-fantasy"
+ ],
+ "Wind Horse Desert": [
+  "high-fantasy"
+ ],
+ "Wind Horse Palace": [
+  "high-fantasy"
+ ],
+ "Wind Horse Pole": [
+  "high-fantasy"
+ ],
+ "Wind Valley": [
+  "high-fantasy"
+ ],
+ "Windmill Plain": [
+  "high-fantasy"
+ ],
+ "Winged": [
+  "high-fantasy"
+ ],
+ "Winged Horse": [
+  "high-fantasy"
+ ],
+ "Witch": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch Month / Dragon Month / Fair Folk Month": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch Penny": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch Way": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's Alley": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's Chapel": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's Fountain": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's Grove": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's Inn": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's Marsh": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's Ring": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's Stone": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's Stream": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's Tavern": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Witch's Tower": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wizard": [
+  "high-fantasy"
+ ],
+ "Wizard's Penny": [
+  "high-fantasy"
+ ],
+ "Wolf Clearing": [
+  "high-fantasy"
+ ],
+ "Wolf Desert": [
+  "high-fantasy"
+ ],
+ "Wolf Field": [
+  "high-fantasy"
+ ],
+ "Wolf Forest": [
+  "high-fantasy"
+ ],
+ "Wolf Grove": [
+  "high-fantasy"
+ ],
+ "Wolf Lands": [
+  "high-fantasy"
+ ],
+ "Wolf Lane": [
+  "high-fantasy"
+ ],
+ "Wolf Moor": [
+  "high-fantasy"
+ ],
+ "Wolf Mother": [
+  "high-fantasy"
+ ],
+ "Wolf Mother's": [
+  "high-fantasy"
+ ],
+ "Wolf Mountain": [
+  "high-fantasy"
+ ],
+ "Wolf Peak": [
+  "high-fantasy"
+ ],
+ "Wolf Pen": [
+  "high-fantasy"
+ ],
+ "Wolf Plain": [
+  "high-fantasy"
+ ],
+ "Wolf Quarter": [
+  "high-fantasy"
+ ],
+ "Wolf Range": [
+  "high-fantasy"
+ ],
+ "Wolf Realm": [
+  "high-fantasy"
+ ],
+ "Wolf Ridge": [
+  "high-fantasy"
+ ],
+ "Wolf Square": [
+  "high-fantasy"
+ ],
+ "Wolf Statue": [
+  "high-fantasy"
+ ],
+ "Wolf Steppe": [
+  "high-fantasy"
+ ],
+ "Wolf Stone": [
+  "high-fantasy"
+ ],
+ "Wolf Stream": [
+  "high-fantasy"
+ ],
+ "Wolf Tower": [
+  "high-fantasy"
+ ],
+ "Wolf's": [
+  "high-fantasy"
+ ],
+ "Wolf's Wine House": [
+  "high-fantasy"
+ ],
+ "Wood Spirit": [
+  "high-fantasy"
+ ],
+ "Wood Spirit's": [
+  "high-fantasy"
+ ],
+ "Wreck Ghost": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wrecker's Ghost": [
+  "high-fantasy",
+  "contemporary-fantasy"
+ ],
+ "Wreckers'": [
+  "high-fantasy"
+ ],
+ "Wreckers' Reef": [
+  "high-fantasy"
+ ],
+ "Wyrm": [
+  "high-fantasy"
+ ],
+ "Wyrm Channel": [
+  "high-fantasy"
+ ],
+ "Wyrm Down": [
+  "high-fantasy"
+ ],
+ "Wyrm Falls": [
+  "high-fantasy"
+ ],
+ "Wyrm Hill": [
+  "high-fantasy"
+ ],
+ "Wyrm Isle": [
+  "high-fantasy"
+ ],
+ "Wyrm Kingdom": [
+  "high-fantasy"
+ ],
+ "Wyrm Ridge": [
+  "high-fantasy"
+ ],
+ "Wyrm Strait": [
+  "high-fantasy"
+ ],
+ "Wyrm Tower": [
+  "high-fantasy"
+ ],
+ "Wyrm's": [
+  "high-fantasy"
+ ],
+ "Wyvern": [
+  "high-fantasy"
+ ],
+ "Yaksha": [
+  "high-fantasy"
+ ],
+ "Yaksha Clearing": [
+  "high-fantasy"
+ ],
+ "Yaksha Headland": [
+  "high-fantasy"
+ ],
+ "Yaksha Hill": [
+  "high-fantasy"
+ ],
+ "Yaksha Lake": [
+  "high-fantasy"
+ ],
+ "Yaksha Lands": [
+  "high-fantasy"
+ ],
+ "Yaksha Marsh": [
+  "high-fantasy"
+ ],
+ "Yaksha Pasture": [
+  "high-fantasy"
+ ],
+ "Yaksha Path": [
+  "high-fantasy"
+ ],
+ "Yaksha Pillar": [
+  "high-fantasy"
+ ],
+ "Yaksha Reef": [
+  "high-fantasy"
+ ],
+ "Yaksha Ridge": [
+  "high-fantasy"
+ ],
+ "Yaksha Road": [
+  "high-fantasy"
+ ],
+ "Yaksha Rock": [
+  "high-fantasy"
+ ],
+ "Yaksha Square": [
+  "high-fantasy"
+ ],
+ "Yaksha Track": [
+  "high-fantasy"
+ ],
+ "Yaksha's": [
+  "high-fantasy"
+ ],
+ "Yaksha's Rest": [
+  "high-fantasy"
+ ],
+ "Zar": [
+  "high-fantasy"
+ ],
+ "Zar Desert": [
+  "high-fantasy"
+ ],
+ "Zar Falls": [
+  "high-fantasy"
+ ],
+ "Zar Farm": [
+  "high-fantasy"
+ ],
+ "Zar Forest": [
+  "high-fantasy"
+ ],
+ "Zar Grove": [
+  "high-fantasy"
+ ],
+ "Zar Island": [
+  "high-fantasy"
+ ],
+ "Zar Kingdom": [
+  "high-fantasy"
+ ],
+ "Zar Lands": [
+  "high-fantasy"
+ ],
+ "Zar Pasture": [
+  "high-fantasy"
+ ],
+ "Zar Pen": [
+  "high-fantasy"
+ ],
+ "Zar Pillar": [
+  "high-fantasy"
+ ],
+ "Zar Quarter": [
+  "high-fantasy"
+ ],
+ "Zar Range": [
+  "high-fantasy"
+ ],
+ "Zar Ridge": [
+  "high-fantasy"
+ ],
+ "Zar Rock": [
+  "high-fantasy"
+ ],
+ "Zar Spirit": [
+  "high-fantasy"
+ ],
+ "Zar Spring": [
+  "high-fantasy"
+ ],
+ "Zar Square": [
+  "high-fantasy"
+ ],
+ "Zar Stone": [
+  "high-fantasy"
+ ],
+ "Zar Valley": [
+  "high-fantasy"
+ ],
+ "Zar's": [
+  "high-fantasy"
+ ],
+ "Zar's Hill": [
+  "high-fantasy"
+ ],
+ "Zar's House": [
+  "high-fantasy"
+ ],
+ "Zar's Isle": [
+  "high-fantasy"
+ ],
+ "Zar's Tavern": [
+  "high-fantasy"
+ ]
+}
