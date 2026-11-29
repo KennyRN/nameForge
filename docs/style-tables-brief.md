@@ -128,6 +128,10 @@ Retire `riverNames` into rivers and inland waters, as brief 3 retired the old pl
 
 At seeds 1–3, about 7,600 fixed names in ships, spacecraft, aircraft, land vehicles and arms appear in more than two cultures at once. They are mostly legacy names every culture draws. Extend the 6d A2 rule (no fixed name in more than two cultures at the same seed) to these modules: culture routes draw the culture's own, and legacy names fall to the style layers or to General.
 
+### 6.2a Peoples, tribes and supernatural courts by style (7b)
+
+After 7a-1, these three modules still draw every fantastic word whatever the style, so space-opera tribes can get dragons. In 7b, sort their fantastic words by style as 7a-1 did for the rest, and check that supernatural courts are offered only where a style gives them content.
+
 ### 6.3 Realms' steam age (7c)
 
 Realms has no steam age. Add ST forms (empires and their colonies, republics and federations, chartered companies, the Concert and the Convention as invented forms) with the steampunk layer.
@@ -146,7 +150,7 @@ Per batch:
 
 - **Coverage.** Every style cell at target or marked not offered, as a test reading the coverage report.
 - **Realistic unchanged.** Realistic output byte-identical outside the batch's intended changes, against an M0 baseline.
-- **The styles differ.** Over seeds 1–10, a style and realistic share at most 30% of names in any module and culture. Two styles on the same era share at most 25%.
+- **The styles differ.** Over seeds 1–10, a style and realistic share at most 30% of names in any module and culture. Two styles on the same era share at most 25%. Under one style, two cultures share at most 40% (`styleLimit`), looser than realistic's 30% because the style layer is shared by design.
 - **Fiction.** The fiction section of the real-names list is checked against every new fixed name and fill.
 - **Self-checks.** The sweep and the fresh-seed pairs check run clean, with patterns added for any new fault.
 
