@@ -157,10 +157,10 @@ Style (words/shapes; target 16 and 4). A style counts only the shared entries ta
 | monuments and statues | 133/18 | 0/0 (deferred: 7d) | 6/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | settlement names | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world |
 | settlement kit | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules |
-| events and eras | 0/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 3/6 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| money and coins | 25/2 (deferred: 7a-2) | 1/0 (deferred: 7d) | 9/5 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| calendars and festivals | 0/4 (deferred: 7a-2) | 0/3 (deferred: 7d) | 0/2 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| sky lore | 0/1 (deferred: 7a-2) | 0/1 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| events and eras | 24/9 | 0/0 (deferred: 7d) | 3/6 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| money and coins | 49/11 | 1/0 (deferred: 7d) | 9/5 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| calendars and festivals | 24/13 | 0/3 (deferred: 7d) | 0/2 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| sky lore | 16/7 | 0/1 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | mountains | 149/22 | 1/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | forests and woods | 149/16 | 1/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | deserts | 149/14 | 1/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
@@ -179,12 +179,12 @@ Style (words/shapes; target 16 and 4). A style counts only the shared entries ta
 | epithets and bynames | 107/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | titles and honourifics | 107/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | family names | 107/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| arms and armour | 6/16 (deferred: 7a-2) | 1/10 (deferred: 7d) | 0/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| treasures and regalia | 1/13 (deferred: 7a-2) | 0/11 (deferred: 7d) | 0/4 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| books and writings | 1/6 (deferred: 7a-2) | 0/6 (deferred: 7d) | 0/2 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| arms and armour | 30/25 | 1/10 (deferred: 7d) | 0/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| treasures and regalia | 25/22 | 0/11 (deferred: 7d) | 0/4 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| books and writings | 25/15 | 0/6 (deferred: 7d) | 0/2 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | realms and polities | 133/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | peoples and tongues | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world |
-| deities | 4/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 0/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| deities | 20/6 | 0/0 (deferred: 7d) | 0/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | sacred places | 129/4 | 0/0 (deferred: 7d) | 0/2 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | tribes and kin groups | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world |
 | faiths and mystic orders | 133/46 | 0/37 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
@@ -212,10 +212,10 @@ Tagged entries per tone (target 8 for grand, grim, light and strange; plain is t
 | monuments and statues | 81 | 17 | 44 | 40 | 53 |
 | settlement names | **0** | 0 | **0** | **0** | **0** |
 | settlement kit | **0** | 0 | **0** | **0** | **0** |
-| events and eras | **4** | 13 | 20 | 12 | 12 |
-| money and coins | **6** | 24 | 19 | 23 | **4** |
-| calendars and festivals | 9 | 13 | **6** | **6** | **6** |
-| sky lore | **3** | 1 | **3** | **0** | 9 |
+| events and eras | 10 | 13 | 26 | 18 | 18 |
+| money and coins | 12 | 24 | 25 | 29 | 10 |
+| calendars and festivals | 15 | 13 | 12 | 12 | 12 |
+| sky lore | **7** | 1 | **7** | **4** | 13 |
 | mountains | 50 | 0 | 67 | 53 | 59 |
 | forests and woods | 40 | 0 | 69 | 53 | 54 |
 | deserts | 39 | 0 | 71 | 51 | 53 |
@@ -234,12 +234,12 @@ Tagged entries per tone (target 8 for grand, grim, light and strange; plain is t
 | epithets and bynames | 82 | 34 | 71 | 70 | 52 |
 | titles and honourifics | 23 | 1 | 22 | 21 | 22 |
 | family names | 28 | 6 | 25 | 38 | 24 |
-| arms and armour | **0** | 0 | 16 | 8 | **4** |
-| treasures and regalia | **0** | 0 | 8 | **3** | **4** |
-| books and writings | **0** | 0 | **6** | **3** | **2** |
+| arms and armour | 16 | 3 | 25 | 18 | 20 |
+| treasures and regalia | 36 | 19 | 14 | 9 | 26 |
+| books and writings | 13 | 8 | 13 | 12 | 17 |
 | realms and polities | 34 | 14 | 35 | 28 | 34 |
 | peoples and tongues | **2** | 3 | **2** | **3** | **0** |
-| deities | **2** | 0 | **4** | **2** | 14 |
+| deities | **6** | 0 | 8 | **6** | 18 |
 | sacred places | 26 | 1 | 29 | 29 | 34 |
 | tribes and kin groups | **0** | 0 | **0** | **0** | **0** |
 | faiths and mystic orders | 108 | 62 | 65 | 50 | 119 |
@@ -289,10 +289,10 @@ Shapes open to every culture, per kind (target 6). A shape that names no kind co
 - **buildings and landmarks**: defence 24, residence 24, faith 20, civic 29, crossing 21, water 19, works 23, learning 23, confinement 21, maritime 21
 - **monuments and statues**: cross 10, column 13, obelisk 12, arch 12, statue 29, stone 19, tomb 18, memorial 22, folly 9, **figure 2**
 - **settlement names**: hamlet 0 (delegated), village 0 (delegated), town 0 (delegated), city 0 (delegated), great 0 (delegated)
-- **events and eras**: war 16, battle 7, rebellion 10, treaty 8, crisis 8, migration 8, disaster 9, collapse 6, era 13
-- **money and coins**: coin 25, early 7, goods 7, paper 13, scrip 13, currency 16, nickname 6
-- **calendars and festivals**: month 17, day 7, festival 25, moon 8
-- **sky lore**: constellation 13, sign 0 (closed), light 12
+- **events and eras**: war 19, battle 10, rebellion 10, treaty 8, crisis 8, migration 8, disaster 9, collapse 6, era 16
+- **money and coins**: coin 28, early 7, goods 7, paper 16, scrip 13, currency 19, nickname 6
+- **calendars and festivals**: month 20, day 10, festival 28, moon 8
+- **sky lore**: constellation 16, sign 0 (closed), light 15
 - **mountains**: range 26, peak 38, ridge 20, pass 26, gorge 17, valley 18, stream 22, river 8, tarn 16, ice 12, cave 18, settlement 28
 - **forests and woods**: forest 31, grove 27, clearing 27, ride 17, stream 15, river 9, pool 13, tree 10, walk 7, settlement 19
 - **deserts**: desert 23, dune 13, plain 15, rock 18, canyon 17, oasis 15, lake 11, route 11, landmark 18, settlement 19
@@ -311,11 +311,11 @@ Shapes open to every culture, per kind (target 6). A shape that names no kind co
 - **epithets and bynames**: character 6, **body 3**, **deeds 5**, **beast 5**, **mystic 5**, **place 2**, **compound 3**, **nickname 1**, **dayName 1**
 - **titles and honourifics**: **rank 4**, office 7, **style 4**
 - **family names**: patronymic 6, **occupational 4**, **place 5**, **descriptive 1**, **inherited 0**, **clan 1**
-- **arms and armour**: sword 24, axe 18, spear 19, bow 15, mace 13, knife 17, shield 12, armour 15, gun 20, cannon 22
-- **treasures and regalia**: crown 15, ring 16, jewel 17, torc 10, cup 13, instrument 13, sceptre 13, banner 17, seat 17, bell 16, **relic 5**, mirror 15
-- **books and writings**: chronicle 17, lay 11, law 13, holy 8, lore 12, **grimoire 5**, paper 9, **log 1**
+- **arms and armour**: sword 27, axe 21, spear 19, bow 18, mace 13, knife 17, shield 12, armour 15, gun 20, cannon 22
+- **treasures and regalia**: crown 18, ring 19, jewel 20, torc 10, cup 13, instrument 13, sceptre 13, banner 17, seat 17, bell 16, **relic 5**, mirror 15
+- **books and writings**: chronicle 20, lay 11, law 13, holy 8, lore 15, grimoire 8, paper 9, **log 1**
 - **realms and polities**: territorial 28, merchant 31, religious 33, military 34, colonial 33, outlaw 29, peoples 25, corporate 35
-- **deities**: deity 18, pantheon 12
+- **deities**: deity 21, pantheon 15
 - **sacred places**: place 16
 - **tribes and kin groups**: regional 18, settlement 18, kin 18, dynasty 18, confederation 18, warband 18, migrant 18, frontier 18, sanctuary 18, moiety 18, occupational 18
 - **faiths and mystic orders**: esoteric 22, arcane 26, holy 12, cult 17, coven 14, school 7
@@ -1064,7 +1064,7 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | style | words | shapes |
 | --- | --- | --- |
-| high or epic fantasy | 2295 | 610 |
+| high or epic fantasy | 2471 | 676 |
 | contemporary fantasy | 89 | 243 |
 | steampunk | 122 | 66 |
 | dieselpunk | 68 | 8 |
@@ -1074,11 +1074,11 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | tone | entries |
 | --- | --- |
-| grand | 1265 |
-| plain | 786 |
-| grim | 1123 |
-| light | 1031 |
-| strange | 1254 |
+| grand | 1356 |
+| plain | 816 |
+| grim | 1171 |
+| light | 1082 |
+| strange | 1333 |
 
 
 ## Shared tables

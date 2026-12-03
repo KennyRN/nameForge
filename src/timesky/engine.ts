@@ -3,6 +3,7 @@
 // settlement pools (with vocabulary packs); gods, saints, places, realms and events from the deities,
 // groups, routes and events engines; lands from biomes. One seeded stream a batch. No Obsidian imports.
 
+import { WordSpread } from "../styleFaults";
 import { markStyled, routePlans, styleAllows, styleWords, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
@@ -167,6 +168,8 @@ interface Plan {
 }
 
 interface Ctx {
+  /** Batch 7a-2: high fantasy's word spread for the batch. */
+  spread?: WordSpread;
   /** Style tables brief §2: the route this name takes. */
   route?: StyleRoute;
   rng: () => number;
@@ -612,7 +615,7 @@ function acceptable(ctx: Ctx, text: string, kind: TimeKind, culture = false): bo
   if (breaksTimeWords(text) || breaksSaintsOrStones(text, ctx.requested ?? ctx.culture, ctx.era)) return false;
   if (!culture && hasRealDivineName(text)) return false;
   if (isFutureEra(ctx.era) && hasSpaceBlock(text)) return false;
-  return true;
+  return !ctx.spread || ctx.spread.take(text);
 }
 
 function finish(ctx: Ctx, kind: TimeKind, raw: string): string {
@@ -1393,9 +1396,12 @@ function generateTimeSkyNamesUnmended(options: TimeSkyOptions): TimeBatch {
   const guards = options.safeguards ?? defaultTimeSafeguards();
   const block = timeBlockSet(guards, kind);
   const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(bare(text)) && !breaksTimeWords(text) && withinCap(text, TIME_SKY.cap) && (options.people !== "invented" || !text.includes("["));
+  // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, module, requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic, kind }, keep: (n) => !!n.real || !!n.loan || !!n.leap || !!n.extra, set: (n, text) => ({ ...n, text: timeCapitals(text), shape: "signature" }) }),
+    names: applySignature(batch.names, module, requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic, kind }, keep: (n) => !!n.real || !!n.loan || !!n.leap || !!n.extra, set: (n, text) => ({ ...n, text: timeCapitals(text), shape: "signature" }) }),
   };
 }
 
@@ -1423,6 +1429,7 @@ function generateTimeSkyNamesCore(options: TimeSkyOptions): TimeBatch {
   const tone = sensitive && (options.tone === "light" || options.tone === "grim") ? "any" : options.tone ?? "any";
   const count = Math.max(0, Math.floor(options.count));
   const ctx: Ctx = {
+    spread: new WordSpread(count, { era, fantastic }),
     rng,
     culture,
     requested: options.culture,

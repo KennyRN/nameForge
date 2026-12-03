@@ -4,6 +4,7 @@
 // vocabulary packs); places, realms and figures from the route engine, saints and companies from group
 // names, animals from bynames. No Obsidian imports.
 
+import { WordSpread } from "../styleFaults";
 import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
@@ -1077,9 +1078,12 @@ function generateMoneyNamesUnmended(options: MoneyOptions): MoneyBatch {
   const guards = options.safeguards ?? defaultMoneySafeguards();
   const block = new Set([...guards.block, ...(guards.flagListBlocks ? guards.flag : [])].map((w) => w.toLowerCase()));
   const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(text.toLowerCase()) && !breaksMoneyWords(text) && withinCap(text, MONEY_DATA.cap) && (options.people !== "invented" || noBracket(text));
+  // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, "moneyNames", requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: moneyCapitals(text), name: moneyCapitals(text), loan: false, shape: "signature" }), keep: (n) => !!n.loan || !!n.real || n.value !== undefined }),
+    names: applySignature(batch.names, "moneyNames", requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: moneyCapitals(text), name: moneyCapitals(text), loan: false, shape: "signature" }), keep: (n) => !!n.loan || !!n.real || n.value !== undefined }),
   };
 }
 
@@ -1136,6 +1140,7 @@ function generateMoneyNamesCore(options: MoneyOptions): MoneyBatch {
     .map((k): [MoneyKind, number] => [k.key, moneyKindWeight(k.key, culture.key, era) * (k.key === "nickname" ? nicknameToneFactor(tone) : 1)])
     .filter(([k]) => plansFor(k).length > 0);
 
+  const spread = new WordSpread(count, { era, fantastic });
   const acceptable = (text: string, kind: MoneyKind): boolean => {
     const counted = countedWords(text);
     if (counted.length === 0 || counted.length > MONEY_DATA.cap) return false;
@@ -1145,7 +1150,7 @@ function generateMoneyNamesCore(options: MoneyOptions): MoneyBatch {
     if (counted.length === 1 && /^(Sword|Spear|Axe|Bow|Arrow|Shield|Hammer|Mace|Dagger|Lance|Knife|Club)s?$/i.test(text)) return false;
     if (breaksMoneyWords(text, kind === "goods") || breaksSaintsOrStones(text, base.saintCulture, era)) return false;
     if ((era === "NF" || era === "IS") && hasSpaceBlock(text)) return false;
-    return true;
+    return spread.take(text);
   };
 
   const build = (kind: MoneyKind): MoneyName | undefined => {

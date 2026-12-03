@@ -540,9 +540,12 @@ function generateDeityNamesUnmended(options: DeityOptions): DeityBatch {
     }
     return out;
   };
+  // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  for (const n of batch.names) sigSpread.take(n.text);
   const signed = {
     ...batch,
-    names: applySignature(batch.names, "deityNames", requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic }, keep: (n) => n.kind !== "deity" && !mustChange(n), force: mustChange, set: (n, text) => ({ ...n, text: deityCapitals(text), title: deityCapitals(text), shape: "signature" }) }),
+    names: applySignature(batch.names, "deityNames", requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, keep: (n) => n.kind !== "deity" && !mustChange(n), force: mustChange, set: (n, text) => ({ ...n, text: deityCapitals(text), title: deityCapitals(text), shape: "signature" }) }),
   };
   return { ...signed, names: signed.names.map((n, i) => (/\[(place|holy person)\]/.test(n.text) ? { ...n, text: deityCapitals(placed(n.text, i)), title: deityCapitals(placed(n.title ?? n.text, i)) } : n)) };
 }

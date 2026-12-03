@@ -22060,7 +22060,15 @@ var lens_default = {
     epithets: ["character", "deeds", "mystic"],
     titles: ["rank", "office", "style"],
     familyNames: ["patronymic", "occupational", "place"],
-    realms: ["territorial", "religious", "military"]
+    realms: ["territorial", "religious", "military"],
+    eventNames: ["war", "battle", "era"],
+    moneyNames: ["coin", "paper", "currency"],
+    calendarNames: ["month", "day", "festival"],
+    skyNames: ["constellation", "light"],
+    armsNames: ["sword", "axe", "bow"],
+    treasureNames: ["crown", "ring", "jewel"],
+    bookNames: ["chronicle", "lore", "grimoire"],
+    deityNames: ["deity", "pantheon"]
   },
   styleKindless: ["ships", "aircraft", "landVehicles"],
   styleNotOffered: {
@@ -68718,7 +68726,40 @@ var money_names_default = {
     { kind: "nickname", p: "{metal:pl}", w: 10, t: ["light"] },
     { kind: "nickname", p: "Little {emblem:pl}", w: 5, t: ["light"] },
     { kind: "nickname", p: "{moneyNickname}", w: 10, t: ["light"] },
-    { kind: "nickname", p: "{fixed}", w: 20, e: ["NF", "IS"], t: ["light"], fx: "sf-nick" }
+    { kind: "nickname", p: "{fixed}", w: 20, e: ["NF", "IS"], t: ["light"], fx: "sf-nick" },
+    { kind: "coin", p: "{hfAdj} Crown", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "coin", p: "{hfMark} Mark", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "coin", p: "{hfOwner:poss} Penny", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "coin", p: "Dragon Sovereign", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "coin", p: "Starfire Crown", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "coin", p: "Hollow Penny", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "coin", p: "Wyrm Tithe", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "coin", p: "Merry Farthing", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "coin", p: "Teapot Groat", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "coin", p: "Mirror Mark", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { kind: "coin", p: "Echo Penny", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { kind: "paper", p: "{hfAdj} Note", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "paper", p: "{hfMark} Bond", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "paper", p: "Note of the {hfFolk}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "paper", p: "Star-Throne Note", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "paper", p: "Crown Bill of the Dawn", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "paper", p: "Ashen Debt Note", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "paper", p: "Hollow Bond", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "paper", p: "Teapot Promise", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "paper", p: "Merry IOU", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "paper", p: "Note of Unwritten Value", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { kind: "paper", p: "The Mirror Bond", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { kind: "currency", p: "The {hfAdj} Standard", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "currency", p: "Coinage of the {hfFolk}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "currency", p: "The {hfMark} Mint", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "currency", p: "The Dragon Standard", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "currency", p: "The Starlit Mint", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "currency", p: "The Hollow Tithe", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "currency", p: "The Black Treasury", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "currency", p: "The Cheerful Mint", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "currency", p: "The Teapot Standard", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "currency", p: "The Coin of Tomorrow's Weight", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { kind: "currency", p: "The Unweighed Standard", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
   ],
   lists: {
     numberWord: ["Two", "Three", "Four", "Five", "Six", "Ten", "Twenty"],
@@ -97518,6 +97559,7 @@ var settlement_vocab_default = {
 // src/styleFaults.ts
 var isHighFantasy = (where2) => styleFor(where2.era, where2.fantastic) === "high-fantasy";
 var PHRASE_AFTER_PREPOSITION = /\b(?:of|to|from|at|by|Above|Below|Near|Beyond|Under|Beside|Behind|Within|Among)(?: the)? (?:(?:North|South|East|West)(?:-(?:East|West))?|(?:Shady|Sunny) (?:Side|Bank)) of\b/;
+var UNFINISHED_FILL = /\bof the (?:Long|Short|Great|Old|New|Upper|Lower|High|Little)$/;
 var ENGLISH_LAND = /\b(?:Fens?|Burn|Beck|Wolds?|Weald|Dales?|Fells?|Tor|Shires?|Parish|Mere|Tarn|Combe|Howe)\b/;
 var NOT_BRITISH_ANIMALS = /\b(?:Elephant|Zebra|Lion|Saiga|Bison|Antelope|Gazelle|Buffalo|Marmot|Tiger|Leopard|Monkey|Crocodile|Hippo|Jaguar)\b/;
 var isBritish = (culture) => inCultureGroup("british", culture, "MD");
@@ -131479,9 +131521,11 @@ function generateMoneyNamesUnmended(options) {
   const guards = (_a10 = options.safeguards) != null ? _a10 : defaultMoneySafeguards();
   const block = new Set([...guards.block, ...guards.flagListBlocks ? guards.flag : []].map((w) => w.toLowerCase()));
   const ok = (text) => !breaksSaintsOrStones(text, requested, era) && !block.has(text.toLowerCase()) && !breaksMoneyWords(text) && withinCap(text, MONEY_DATA.cap) && (options.people !== "invented" || noBracket(text));
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, "moneyNames", requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: moneyCapitals(text), name: moneyCapitals(text), loan: false, shape: "signature" }), keep: (n) => !!n.loan || !!n.real || n.value !== void 0 })
+    names: applySignature(batch.names, "moneyNames", requested, batch.seed, { allowed: (text) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: moneyCapitals(text), name: moneyCapitals(text), loan: false, shape: "signature" }), keep: (n) => !!n.loan || !!n.real || n.value !== void 0 })
   };
 }
 function generateMoneyNamesCore(options) {
@@ -131530,6 +131574,7 @@ function generateMoneyNamesCore(options) {
     return p;
   };
   const kindWeights = offered.map((k) => [k.key, moneyKindWeight(k.key, culture.key, era) * (k.key === "nickname" ? nicknameToneFactor(tone) : 1)]).filter(([k]) => plansFor3(k).length > 0);
+  const spread = new WordSpread(count, { era, fantastic });
   const acceptable7 = (text, kind) => {
     const counted3 = countedWords2(text);
     if (counted3.length === 0 || counted3.length > MONEY_DATA.cap) return false;
@@ -131538,7 +131583,7 @@ function generateMoneyNamesCore(options) {
     if (counted3.length === 1 && /^(Sword|Spear|Axe|Bow|Arrow|Shield|Hammer|Mace|Dagger|Lance|Knife|Club)s?$/i.test(text)) return false;
     if (breaksMoneyWords(text, kind === "goods") || breaksSaintsOrStones(text, base.saintCulture, era)) return false;
     if ((era === "NF" || era === "IS") && hasSpaceBlock(text)) return false;
-    return true;
+    return spread.take(text);
   };
   const build = (kind) => {
     var _a11, _b5;
@@ -132320,7 +132365,29 @@ var deity_names_default = {
     { p: "the Shrine That Dreams", w: 2, kind: "place", form: "L2", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
     { p: "the Well of Unasked Questions", w: 2, kind: "place", form: "L2", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
     { p: "the Temple Seen Only by Moonlight", w: 2, kind: "place", form: "L2", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
-    { p: "the Stone That Remembers Tomorrow", w: 2, kind: "place", form: "L2", f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
+    { p: "the Stone That Remembers Tomorrow", w: 2, kind: "place", form: "L2", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { kind: "deity", p: "the {hfAdj} One", w: 6, f: "myth", form: "era", sty: ["high-fantasy"] },
+    { kind: "deity", p: "Lord of the {hfMark}", w: 6, f: "myth", form: "era", sty: ["high-fantasy"] },
+    { kind: "deity", p: "Keeper of the {hfFolk}", w: 6, f: "myth", form: "era", sty: ["high-fantasy"] },
+    { kind: "deity", p: "the Starfather", w: 1, f: "fixed", t: ["grand"], form: "era", sty: ["high-fantasy"] },
+    { kind: "deity", p: "the Dawn-Crowned Queen", w: 1, f: "fixed", t: ["grand"], form: "era", sty: ["high-fantasy"] },
+    { kind: "deity", p: "the Hollow Lord", w: 1, f: "fixed", t: ["grim"], form: "era", sty: ["high-fantasy"] },
+    { kind: "deity", p: "the Lady of Last Breaths", w: 1, f: "fixed", t: ["grim"], form: "era", sty: ["high-fantasy"] },
+    { kind: "deity", p: "the Laughing Hearth-Mother", w: 1, f: "fixed", t: ["light"], form: "era", sty: ["high-fantasy"] },
+    { kind: "deity", p: "the Jolly Lantern", w: 1, f: "fixed", t: ["light"], form: "era", sty: ["high-fantasy"] },
+    { kind: "deity", p: "the Unnamed Hour", w: 1, f: "fixed", t: ["strange"], form: "era", sty: ["high-fantasy"] },
+    { kind: "deity", p: "the God Who Walks Backward", w: 1, f: "fixed", t: ["strange"], form: "era", sty: ["high-fantasy"] },
+    { kind: "pantheon", p: "the {hfAdj} Court", w: 6, f: "myth", form: "era", sty: ["high-fantasy"] },
+    { kind: "pantheon", p: "the {hfFolk}", w: 6, f: "myth", form: "era", sty: ["high-fantasy"] },
+    { kind: "pantheon", p: "the Seven {hfFolk}", w: 6, f: "myth", form: "era", sty: ["high-fantasy"] },
+    { kind: "pantheon", p: "the Court of Stars", w: 1, f: "fixed", t: ["grand"], form: "era", sty: ["high-fantasy"] },
+    { kind: "pantheon", p: "the Elder Pantheon", w: 1, f: "fixed", t: ["grand"], form: "era", sty: ["high-fantasy"] },
+    { kind: "pantheon", p: "the Hollow Host", w: 1, f: "fixed", t: ["grim"], form: "era", sty: ["high-fantasy"] },
+    { kind: "pantheon", p: "the Gods of Ash", w: 1, f: "fixed", t: ["grim"], form: "era", sty: ["high-fantasy"] },
+    { kind: "pantheon", p: "the Merry Powers", w: 1, f: "fixed", t: ["light"], form: "era", sty: ["high-fantasy"] },
+    { kind: "pantheon", p: "the Hearth Council", w: 1, f: "fixed", t: ["light"], form: "era", sty: ["high-fantasy"] },
+    { kind: "pantheon", p: "the Gods Between", w: 1, f: "fixed", t: ["strange"], form: "era", sty: ["high-fantasy"] },
+    { kind: "pantheon", p: "the Unwritten Choir", w: 1, f: "fixed", t: ["strange"], form: "era", sty: ["high-fantasy"] }
   ],
   styles: {
     "anglo-saxon": {
@@ -133006,9 +133073,11 @@ function generateDeityNamesUnmended(options) {
     }
     return out;
   };
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  for (const n of batch.names) sigSpread.take(n.text);
   const signed = {
     ...batch,
-    names: applySignature(batch.names, "deityNames", requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic }, keep: (n) => n.kind !== "deity" && !mustChange(n), force: mustChange, set: (n, text) => ({ ...n, text: deityCapitals(text), title: deityCapitals(text), shape: "signature" }) })
+    names: applySignature(batch.names, "deityNames", requested, batch.seed, { allowed: (text) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, keep: (n) => n.kind !== "deity" && !mustChange(n), force: mustChange, set: (n, text) => ({ ...n, text: deityCapitals(text), title: deityCapitals(text), shape: "signature" }) })
   };
   return { ...signed, names: signed.names.map((n, i) => {
     var _a10;
@@ -136466,7 +136535,106 @@ var named_things_default = {
       ],
       e: "ST",
       sty: ["steampunk"]
-    }
+    },
+    { m: "arms", fam: "plain", w: 6, p: ["{hfAdj} Edge"], k: ["sword"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 6, p: ["{hfMark}-Bane"], k: ["sword"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 6, p: ["Blade of the {hfFolk}"], k: ["sword"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Sunfall Edge"], k: ["sword"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["The Crown-Cleaver"], k: ["sword"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Wyrm-Biter"], k: ["sword"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["The Last Oath"], k: ["sword"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Old Poky"], k: ["sword"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["The Cheerful Edge"], k: ["sword"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["The Blade That Hums"], k: ["sword"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Edge of Yesterday"], k: ["sword"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 6, p: ["{hfAdj} Axe"], k: ["axe"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 6, p: ["{hfMark}-Cleaver"], k: ["axe"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 6, p: ["Axe of the {hfFolk}"], k: ["axe"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Starfall Axe"], k: ["axe"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Giant-Splitter"], k: ["axe"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Barrow-Cleaver"], k: ["axe"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["The Headsman's Last"], k: ["axe"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Wood-Chopper Supreme"], k: ["axe"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Jolly Hewer"], k: ["axe"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["The Axe That Remembers"], k: ["axe"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Hewer of Echoes"], k: ["axe"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 6, p: ["{hfAdj} Bow"], k: ["bow"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 6, p: ["{hfMark}-String"], k: ["bow"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 6, p: ["Bow of the {hfFolk}"], k: ["bow"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Starshot"], k: ["bow"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Sunfire Bow"], k: ["bow"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Wyrm-Feather Bow"], k: ["bow"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["The Silent String"], k: ["bow"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Tipsy Archer's Bow"], k: ["bow"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["Lucky Twang"], k: ["bow"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["The Bow That Never Misses Twice"], k: ["bow"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "arms", fam: "plain", w: 1, p: ["String of Moonlight"], k: ["bow"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 6, p: ["Crown of the {hfFolk}"], k: ["crown"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 6, p: ["The {hfAdj} Crown"], k: ["crown"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 6, p: ["{hfMark}-Circlet"], k: ["crown"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["Crown of the Star Throne"], k: ["crown"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Dawn Circlet"], k: ["crown"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Hollow King's Crown"], k: ["crown"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["Circlet of Ashes"], k: ["crown"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Jolly Hat of Kings"], k: ["crown"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Crown of Cheese"], k: ["crown"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Crown No One Wears"], k: ["crown"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["Circlet of Unmade Kings"], k: ["crown"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 6, p: ["Ring of the {hfFolk}"], k: ["ring"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 6, p: ["The {hfAdj} Ring"], k: ["ring"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 6, p: ["{hfMark} Band"], k: ["ring"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["Ring of Dawn Fire"], k: ["ring"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Star Band"], k: ["ring"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Ring of Broken Oaths"], k: ["ring"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["Hollow Band"], k: ["ring"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Lucky Ring of Wishes"], k: ["ring"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["Ring of Cheerful Fortunes"], k: ["ring"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Ring That Is Always Cold"], k: ["ring"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["Band of Second Fingers"], k: ["ring"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 6, p: ["{hfAdj} Gem"], k: ["jewel"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 6, p: ["The {hfMark} Stone"], k: ["jewel"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 6, p: ["Jewel of the {hfFolk}"], k: ["jewel"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Dragon-Heart Gem"], k: ["jewel"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["Star of the Elder Throne"], k: ["jewel"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Wyrm's Blood Ruby"], k: ["jewel"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["Tear of the Hollow King"], k: ["jewel"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Giggling Opal"], k: ["jewel"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["Lucky Pebble of Kings"], k: ["jewel"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Gem That Dreams"], k: ["jewel"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "treasure", fam: "plain", w: 1, p: ["The Stone of Second Sight"], k: ["jewel"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 6, p: ["The {hfAdj} Chronicle"], k: ["chronicle"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 6, p: ["Annals of the {hfFolk}"], k: ["chronicle"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 6, p: ["The {hfMark} Annals"], k: ["chronicle"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Annals of the Dawn Throne"], k: ["chronicle"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The Starlit Chronicle"], k: ["chronicle"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The Chronicle of Hollow Crowns"], k: ["chronicle"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Annals of Ash"], k: ["chronicle"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The Merry Chronicle of Dumplings"], k: ["chronicle"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Annals of the Lucky Teapot"], k: ["chronicle"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The Book of Days Not Yet Lived"], k: ["chronicle"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Annals of Tomorrow"], k: ["chronicle"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 6, p: ["The {hfAdj} Lore"], k: ["lore"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 6, p: ["Lore of the {hfFolk}"], k: ["lore"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 6, p: ["{hfMark}-Lore"], k: ["lore"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The High Lore of Mages"], k: ["lore"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Star-Lore"], k: ["lore"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The Lore of the Barrow-Kings"], k: ["lore"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Grave-Lore"], k: ["lore"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The Lore of Good Soup"], k: ["lore"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Merry Lore"], k: ["lore"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The Lore That Rewrites Itself"], k: ["lore"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Lore of Backward Things"], k: ["lore"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 6, p: ["The {hfAdj} Grimoire"], k: ["grimoire"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 6, p: ["Grimoire of the {hfFolk}"], k: ["grimoire"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 6, p: ["The {hfMark} Codex"], k: ["grimoire"], e: "all", f: "myth", sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The Star-Spell Grimoire"], k: ["grimoire"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Codex of the Elder Flame"], k: ["grimoire"], e: "all", f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The Black Grimoire of Bones"], k: ["grimoire"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Codex of Hollow Names"], k: ["grimoire"], e: "all", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The Grimoire of Wobbly Wands"], k: ["grimoire"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Codex of Cheerful Hexes"], k: ["grimoire"], e: "all", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["The Grimoire That Reads You"], k: ["grimoire"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { m: "book", fam: "plain", w: 1, p: ["Codex of the Unwritten Spell"], k: ["grimoire"], e: "all", f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
   ],
   lists: {
     water: [
@@ -137614,8 +137782,9 @@ function acceptable5(ctx, name) {
   if (RULES2.block.has(squash(name))) return false;
   if (breaksThingWords(name, ctx.kind) || breaksSaintsOrStones(name, ctx.saintCulture, ctx.era)) return false;
   if (breaksDeityWords(name) || hasRealDivineName(name)) return false;
+  if (isHighFantasy({ era: ctx.era, fantastic: ctx.fantastic }) && (UNFINISHED_FILL.test(name) || PHRASE_AFTER_PREPOSITION.test(name))) return false;
   if ((ctx.era === "NF" || ctx.era === "IS") && hasSpaceBlock(name)) return false;
-  return true;
+  return !ctx.spread || ctx.spread.take(name);
 }
 var an = (word) => /^[aeiou]/i.test(word) ? "an" : "a";
 function describe(ctx, name) {
@@ -137647,9 +137816,12 @@ function generateThingNamesUnmended(options) {
   const module2 = options.module === "arms" ? "armsNames" : options.module === "treasure" ? "treasureNames" : "bookNames";
   const block = thingBlockSet(options.safeguards);
   const ok = (text) => !breaksSaintsOrStones(text, requested, era) && !block.has(squash(text)) && !breaksThingWords(text) && withinCap(text, THINGS_DATA.cap) && (options.people !== "invented" || noBracket(text));
+  const noFault = (text) => !(isHighFantasy({ era, fantastic: !!options.fantastic }) && (UNFINISHED_FILL.test(text) || PHRASE_AFTER_PREPOSITION.test(text)));
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, module2, requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: thingCapitals(text), name: thingCapitals(text), shape: "signature" }) })
+    names: applySignature(batch.names, module2, requested, batch.seed, { allowed: (text) => ok(text) && noFault(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: thingCapitals(text), name: thingCapitals(text), shape: "signature" }) })
   };
 }
 function generateThingNamesCore(options) {
@@ -137668,6 +137840,7 @@ function generateThingNamesCore(options) {
   RULES2 = { block: thingBlockSet(options.safeguards) };
   const notices = /* @__PURE__ */ new Set();
   const base = {
+    spread: new WordSpread(count, { era, fantastic }),
     saintCulture: options.culture && findThingCulture(options.culture) ? options.culture : "norman-british",
     rng,
     module: module2,
@@ -159575,7 +159748,40 @@ var event_names_default = {
     { p: "Time of {eraNoun}", w: 8, kind: "era", t: ["strange"] },
     { p: "Before the {collapseNoun}", w: 3, kind: "era", t: ["strange"] },
     { p: "After the {collapseNoun}", w: 3, kind: "era", t: ["strange"] },
-    { p: "{eraNoun} Age", w: 8, kind: "era", e: ["ST", "MO", "NF", "IS"] }
+    { p: "{eraNoun} Age", w: 8, kind: "era", e: ["ST", "MO", "NF", "IS"] },
+    { kind: "war", p: "The War of the {hfAdj} Crown", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "war", p: "The {hfFolk} War", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "war", p: "War of the {hfMark}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "war", p: "The War of the Dawn Throne", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "war", p: "The Dragon-Crown War", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "war", p: "The War of Hollow Kings", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "war", p: "The Ashen Siege Years", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "war", p: "The War of the Lost Teapot", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "war", p: "The Biscuit War", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "war", p: "The War That Was Never Declared", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { kind: "war", p: "The War of Sleeping Banners", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { kind: "battle", p: "The Battle of the {hfAdj} Ford", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "battle", p: "Battle of {hfOwner:poss} Hill", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "battle", p: "The Fall of the {hfMark} Gate", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "battle", p: "The Battle of the Silver Plain", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "battle", p: "The Siege of Starfall Keep", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "battle", p: "The Slaughter at Wyrm's Barrow", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "battle", p: "The Battle of Broken Oaths", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "battle", p: "The Battle of the Burnt Pies", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "battle", p: "The Skirmish of the Tipsy Giants", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "battle", p: "The Battle No One Remembers", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { kind: "battle", p: "The Battle at the Edge of Morning", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { kind: "era", p: "The Age of the {hfFolk}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "era", p: "The {hfAdj} Age", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "era", p: "Age of {hfMark}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { kind: "era", p: "The Age of Dragons", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "era", p: "The Golden Age of Mages", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { kind: "era", p: "The Age of Ashes", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "era", p: "The Long Night of Kings", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { kind: "era", p: "The Age of Good Soup", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "era", p: "The Merry Century", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { kind: "era", p: "The Age Between Ages", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { kind: "era", p: "The Backward Years", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
   ],
   cultureShapes: [
     { p: "{cycleElement} {cycleAnimal} Rising", w: 20, kind: "rebellion", c: ["chinese", "korean"] },
@@ -159838,9 +160044,11 @@ function generateEventNamesUnmended(options) {
   const era = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era : "MD";
   const block = eventBlockSet(options.safeguards);
   const ok = (text) => !breaksSaintsOrStones(text, requested, era) && !block.has(bare5(text)) && !breaksEventWords(text) && withinCap(text, EVENT_DATA.cap) && (options.people !== "invented" || noBracket(text));
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, "eventNames", requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: eventCapitals(text), shape: "signature" }) })
+    names: applySignature(batch.names, "eventNames", requested, batch.seed, { allowed: (text) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: eventCapitals(text), shape: "signature" }) })
   };
 }
 function generateEventNamesCore(options) {
@@ -159877,6 +160085,7 @@ function generateEventNamesCore(options) {
   };
   const newCtx4 = (extra = {}) => ({ ...base, drawn: /* @__PURE__ */ new Set(), words: [], ...extra });
   const kindWeights = offered.map((k) => [k.key, k.era[era]]).filter(([k]) => plans4(newCtx4(), k).length > 0);
+  const spread = new WordSpread(count, { era, fantastic });
   const acceptable7 = (text, s) => {
     const counted3 = countedWords2(text);
     if (counted3.length === 0 || counted3.length > EVENT_DATA.cap) return false;
@@ -159884,7 +160093,7 @@ function generateEventNamesCore(options) {
     if (block.has(bare5(text))) return false;
     if (breaksEventWords(text, !!s.purge) || breaksSaintsOrStones(text, base.saintCulture, era)) return false;
     if ((era === "NF" || era === "IS") && hasSpaceBlock(text)) return false;
-    return true;
+    return spread.take(text);
   };
   const build = (kind, extra = {}, only) => {
     var _a11;
@@ -166839,7 +167048,62 @@ var time_sky_default = {
       ],
       w: 15,
       e: "NF-IS"
-    }
+    },
+    { k: "month", p: "Month of the {hfFolk}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "month", p: "{hfAdj} Moon", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "month", p: "{hfMark}-tide", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "month", p: "Crownmoon", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { k: "month", p: "Starfall", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { k: "month", p: "Ashmonth", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { k: "month", p: "Hollow Moon", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { k: "month", p: "Teatime", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { k: "month", p: "Merrymoon", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { k: "month", p: "Mirrormonth", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { k: "month", p: "Backward Moon", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { k: "day", p: "{hfMark}day", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "day", p: "{hfAdj} Day", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "day", p: "Day of the {hfFolk}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "day", p: "Dragonday", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { k: "day", p: "Crownsday", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { k: "day", p: "Ashday", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { k: "day", p: "Gibbet Day", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { k: "day", p: "Feastday", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { k: "day", p: "Biscuit Day", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { k: "day", p: "Mirrorday", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { k: "day", p: "Echo Day", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { k: "festival", p: "Feast of the {hfFolk}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "festival", p: "The {hfAdj} Festival", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "festival", p: "{hfMark} Night", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "festival", p: "Starcrown Feast", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { k: "festival", p: "Dawnfire Festival", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { k: "festival", p: "Night of Hollow Kings", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { k: "festival", p: "Ashfall Vigil", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { k: "festival", p: "Teapot Fair", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { k: "festival", p: "The Merry Hat Parade", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { k: "festival", p: "The Night That Repeats", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { k: "festival", p: "Festival of Walking Mirrors", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { k: "constellation", p: "the {hfAdj} Crown", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "constellation", p: "the {hfOwner}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "constellation", p: "the {hfFolk}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "constellation", p: "the Dragon-Crown", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { k: "constellation", p: "the Star Throne", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { k: "constellation", p: "the Hollow King", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { k: "constellation", p: "the Barrow Lamp", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { k: "constellation", p: "the Tipsy Griffin", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { k: "constellation", p: "the Dancing Teapot", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { k: "constellation", p: "the Clock That Dreams", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { k: "constellation", p: "the Mirror Queen", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { k: "light", p: "the {hfAdj} Star", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "light", p: "{hfMark}-Comet", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "light", p: "the {hfFolk}'s Lantern", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { k: "light", p: "the Dawn Beacon", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { k: "light", p: "the Crown Star", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { k: "light", p: "the Wyrm's Eye", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { k: "light", p: "the Ashen Comet", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { k: "light", p: "the Merry Lantern", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { k: "light", p: "the Giggling Comet", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { k: "light", p: "the Star That Winks Back", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { k: "light", p: "the Moon That Walks", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
   ],
   themes: {
     month: [
@@ -170336,7 +170600,7 @@ function acceptable6(ctx, text, kind, culture = false) {
   if (breaksTimeWords(text) || breaksSaintsOrStones(text, (_b4 = ctx.requested) != null ? _b4 : ctx.culture, ctx.era)) return false;
   if (!culture && hasRealDivineName(text)) return false;
   if (isFutureEra(ctx.era) && hasSpaceBlock(text)) return false;
-  return true;
+  return !ctx.spread || ctx.spread.take(text);
 }
 function finish2(ctx, kind, raw) {
   let text = raw;
@@ -171023,9 +171287,11 @@ function generateTimeSkyNamesUnmended(options) {
   const guards = (_a10 = options.safeguards) != null ? _a10 : defaultTimeSafeguards();
   const block = timeBlockSet(guards, kind);
   const ok = (text) => !breaksSaintsOrStones(text, requested, era) && !block.has(bare6(text)) && !breaksTimeWords(text) && withinCap(text, TIME_SKY.cap) && (options.people !== "invented" || !text.includes("["));
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, module2, requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic, kind }, keep: (n) => !!n.real || !!n.loan || !!n.leap || !!n.extra, set: (n, text) => ({ ...n, text: timeCapitals(text), shape: "signature" }) })
+    names: applySignature(batch.names, module2, requested, batch.seed, { allowed: (text) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic, kind }, keep: (n) => !!n.real || !!n.loan || !!n.leap || !!n.extra, set: (n, text) => ({ ...n, text: timeCapitals(text), shape: "signature" }) })
   };
 }
 function generateTimeSkyNamesCore(options) {
@@ -171051,6 +171317,7 @@ function generateTimeSkyNamesCore(options) {
   const tone = sensitive && (options.tone === "light" || options.tone === "grim") ? "any" : (_g = options.tone) != null ? _g : "any";
   const count = Math.max(0, Math.floor(options.count));
   const ctx = {
+    spread: new WordSpread(count, { era, fantastic }),
     rng,
     culture,
     requested: options.culture,

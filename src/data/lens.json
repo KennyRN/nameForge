@@ -937,7 +937,15 @@
   "epithets": ["character", "deeds", "mystic"],
   "titles": ["rank", "office", "style"],
   "familyNames": ["patronymic", "occupational", "place"],
-  "realms": ["territorial", "religious", "military"]
+  "realms": ["territorial", "religious", "military"],
+  "eventNames": ["war", "battle", "era"],
+  "moneyNames": ["coin", "paper", "currency"],
+  "calendarNames": ["month", "day", "festival"],
+  "skyNames": ["constellation", "light"],
+  "armsNames": ["sword", "axe", "bow"],
+  "treasureNames": ["crown", "ring", "jewel"],
+  "bookNames": ["chronicle", "lore", "grimoire"],
+  "deityNames": ["deity", "pantheon"]
  },
  "styleKindless": ["ships", "aircraft", "landVehicles"],
  "styleNotOffered": {

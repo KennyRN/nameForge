@@ -4,6 +4,7 @@
 // vocabulary packs); places, peoples, realms, people and figures come from the route engine, dynasties
 // from realms, epithets from bynames, colours and numbers from group names. No Obsidian imports.
 
+import { WordSpread } from "../styleFaults";
 import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures } from "../saints";
@@ -419,9 +420,12 @@ function generateEventNamesUnmended(options: EventOptions): EventBatch {
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
   const block = eventBlockSet(options.safeguards);
   const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(bare(text)) && !breaksEventWords(text) && withinCap(text, EVENT_DATA.cap) && (options.people !== "invented" || noBracket(text));
+  // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, "eventNames", requested, batch.seed, { allowed: ok, ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: eventCapitals(text), shape: "signature" }) }),
+    names: applySignature(batch.names, "eventNames", requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: eventCapitals(text), shape: "signature" }) }),
   };
 }
 
@@ -462,6 +466,7 @@ function generateEventNamesCore(options: EventOptions): EventBatch {
   const newCtx = (extra: Partial<Ctx> = {}): Ctx => ({ ...base, drawn: new Set(), words: [], ...extra });
   const kindWeights = offered.map((k): [EventKind, number] => [k.key, k.era[era]]).filter(([k]) => plans(newCtx(), k).length > 0);
 
+  const spread = new WordSpread(count, { era, fantastic });
   const acceptable = (text: string, s: EventShape): boolean => {
     const counted = countedWords(text);
     if (counted.length === 0 || counted.length > EVENT_DATA.cap) return false;
@@ -469,7 +474,7 @@ function generateEventNamesCore(options: EventOptions): EventBatch {
     if (block.has(bare(text))) return false;
     if (breaksEventWords(text, !!s.purge) || breaksSaintsOrStones(text, base.saintCulture, era)) return false;
     if ((era === "NF" || era === "IS") && hasSpaceBlock(text)) return false;
-    return true;
+    return spread.take(text);
   };
 
   const build = (kind: EventKind, extra: Partial<Ctx> = {}, only?: string): EventName | undefined => {
