@@ -1,0 +1,298 @@
+# Single tables – brief
+
+**Status:** agreed with Kenny, 3 December 2026. Brief 8. Follows the storage audit (`docs/place-tables-storage-audit.md`, Project copy `claude/place-tables-storage-audit.md`). Starts once 7a-2 Part A is finished (§12). Implement in the milestones of §11, one prompt per milestone.
+
+## 1. What changes
+
+The place and urban modules stop reading per-module and per-batch JSON files. They read three tables instead, tagged so that any mix of culture, land, era and style can be asked for.
+
+| # | Change | Agreed |
+|---|---|---|
+| 1 | **One shapes table:** every place and urban shape, tagged (§3) | Kenny's plan, point 1 |
+| 2 | **One words table:** every word except names, held as a concept with its forms (§4) | Point 2 |
+| 3 | **Names as roles:** every person, holy, group and place reference is a placeholder role, filled from a **name sources** registry (§5) | Points 2b and 3 |
+| 4 | **Feature and setting:** *what* is named and *where*, as two tags; one main setting, up to two extras (§6) | Option D |
+| 5 | **Separate dials** for naming style, people, holy and land, each defaulting to the culture (§7) | Agreed |
+| 6 | **A place and its contents:** name a place, then the things inside it, grouped by kind, each one regenerable on its own (§8) | Agreed |
+| 7 | **Holy names across cultures**, with Polynesian and Andean described rather than named (§7.3) | Option c |
+
+### 1.1 Scope
+
+- **In:** the 14 focused place modules (the six wild lands; seas and bays, coasts and islands, sea charts; lands and territories, rivers and inland waters, hills and valleys, farmland and countryside, stars and space); route names; sacred places; the urban group (settlement names, streets and districts, inns and taverns, buildings and landmarks, monuments and statues, the settlement kit); hyperspace charts.
+- **Borrowed engines:** the British shapes (`src/names/`, `place-shapes.json`), the colonial patterns (`colonial-shapes.json`) and the world settlement names (`world-place-names.json`, `north5b.json`, `tier6a–d.json`). They are converted too, as rows tagged with their source, so that §4.1 of the place modules split brief keeps its meaning.
+- **Out:** every other module (groups, bynames, realms, vehicles, money, time and sky, named things, events, deities, peoples and tongues, tribes). They keep their own tables until a later brief. People tables (`people.json`) and Markov packs are read, not moved.
+
+### 1.2 Hard rules
+
+1. **Convert before changing anything.** Milestones 1 to 3 change storage only. The full baseline must stay byte-identical, proven by `baseline-diff.mjs` showing nothing.
+2. **Every output change is deliberate and listed.** Only milestones 0, 4, 5 and 6 may change output. Each lists its changes by culture and module in the commit, as `CLAUDE.md` requires.
+3. **Defaults don't move.** With every dial on the culture and no extra settings, a state draws what it drew before the milestone (§7.5).
+4. **Stored state keeps working.** Presets, history rows, sentence states and recipe packs keep today's keys. A module becomes an entry point into the new sentence (§9). Nothing in the vault is rewritten.
+5. **Generated, not hand-edited.** Tables are built from sources under `scripts/tables/` by `npm run tables`. The built files are pretty-printed, one row per line.
+6. **Closed tag lists.** Every tag value comes from `src/data/tables/tags.json`, and a test fails on any other value (§10).
+7. Conventions as before: Obsidian-free engines, one seeded `mulberry32` stream per batch, British English with OUP punctuation in anything user-facing, and English output with loanwords checked as `CLAUDE.md` says.
+
+## 2. Files
+
+| File | Holds | Built from |
+|---|---|---|
+| `src/data/tables/tags.json` | every tag and its allowed values: features, settings, biomes, region tags, eras, styles, tones, roles, naming styles, sources | hand, `scripts/tables/tags.mjs` |
+| `src/data/tables/shapes.json` | the shapes table (§3) | `scripts/tables/shapes/` |
+| `src/data/tables/words.json` | the words table (§4) | `scripts/tables/words/` |
+| `src/data/tables/names.json` | the roles and the name sources registry (§5) | `scripts/tables/names/` |
+| `src/data/tables/regions.json` | region and biome weight rows, keyed by unique tag (§3.3) | `scripts/tables/regions/` |
+
+Sources are split by feature and by culture so that each file stays readable. The batch folders (`scripts/north5a/`, `scripts/tier6*/`, `scripts/style7a/`) become inputs that the table build reads. From milestone 2 they no longer write runtime files of their own.
+
+## 3. Shapes
+
+### 3.1 A row
+
+```json
+{ "id": "mtn-ridge-beast-crag", "p": "{beast} Crag", "feature": ["ridge"], "setting": { "mountain": 1 }, "w": 7, "f": "crt", "src": "own" }
+{ "id": "n5a-land-town-D", "p": "{town} {nLandD}", "feature": ["*"], "setting": { "mountain": 1, "forest": 1 }, "c": ["norman-british", "welsh"], "w": 4, "f": "twn", "grp": true, "sig": true }
+```
+
+| Key | Meaning | From today's data |
+|---|---|---|
+| `id` | stable id, unique | new; built from origin |
+| `p` | pattern | `p` |
+| `feature` | features it names (`*` is any) | `kind` |
+| `setting` | settings it fits, with weights | the module it came from, at 1 |
+| `c` | cultures (absent is any); `!key` excludes | `culture` (one copy per culture becomes one row with a list) |
+| `style` | naming style (`first`, `last`, `firstB`, `lastB`) where a row is a style frame and not a culture's own | the north5a frame sets |
+| `w`, `f`, `e`, `t`, `sty`, `of`, `nx`, `sz`, `st`, `cx`, `nb`, `sig`, `grp`, `h` | as today | unchanged |
+| `rt`, `bt` | a region tag and a biome tag, by their unique keys in `regions.json` | `rt`, `bt`, renamed where they clash (§3.3) |
+| `src` | origin: `own`, `british`, `colonial2`, `colonial2a`, `world`, `river`, `settlement` | the engine the row came from |
+| `in` | anchor shapes for contents only (§8.4) | new |
+
+Weights stay as stored. Multipliers (era, region, tone, setting, share) apply at draw time and are never baked in.
+
+### 3.2 Features and settings
+
+- **Features** are the union of today's kinds (range, peak, ridge, pass, gorge, … settlement, street, inn, monument), with a parent where one is a narrower form of another (combe → valley; tarn → lake). Each feature has a **default main setting** (falls → river; pass → mountain) and a **contains** list (§8.2).
+- **Settings** are the land types: mountain, forest, desert, moor, wetland, grassland, sea, coast, chart, lands, river, hill, farmland, space, hyperspace, urban.
+- **Milestone 1 tags each row with its origin module's setting alone**, so the drawn set is unchanged. Rows gain extra settings in milestone 5's tagging pass, which is listed (§6.3).
+
+### 3.3 Region and biome tags
+
+- **Keys are unique across the tables.** The German `crag` tag is renamed in milestone 0. Today's land and sea tags that share a name but not their weights (`scar`, `dry`, `sand`) become separate keys (`scar` and `seaScar`, and so on) and are listed for Kenny's review.
+- **`regionTagFor` becomes a field on the tag** (`only: ["german"]`), not a separate map.
+- **A row may leave regions out, and a missing region reads as 1, as today.** The built file writes only non-default values. The test checks that every region code in `lens.json` is known to every tag that limits by region.
+
+## 4. Words
+
+### 4.1 A row
+
+```json
+{ "id": "oak", "cat": "tree", "forms": { "sg": "Oak", "pl": "Oaks", "adj": "Oaken" }, "biome": ["temperate", "boreal"], "setting": { "forest": 2 }, "x": 2 }
+{ "id": "tor", "cat": "generic", "feature": ["peak", "hill"], "forms": { "sg": "Tor", "pl": "Tors" }, "setting": { "moor": 2, "mountain": 1 }, "rx": { "WCY": 3, "COR": 2 } }
+```
+
+- **`cat`** is a category from a hierarchy in `tags.json` (animal → wild → bird; generic → water generic). A slot names a category: `{beast}`, `{tree}`, `{generic}`.
+- **`forms`** holds every form: singular, plural, adjective, possessive where irregular, prefix form, and traditional or dialect forms (`brock`, `aller`). This replaces the `pl` field, `Ox|Oxen`, `irregularPlurals`, `name-words.json` forms and `place-shape-words.json` plurals.
+- **The other keys** keep the meanings of today's `VocabEntry` (`x`, `t`, `e`, `c`, `sty`, `h`, `r`, `rx`, `rt`, `bt`, `th`, `sc`, `g`, `loan`) and add `feature`, `setting` and `biome`.
+
+### 4.2 Pools become queries
+
+A pool name in a shape (`{mtBeast}`, `{wildColour}`, `{nMountainPeak}`) becomes a **query**: a category plus filters. Milestone 1 keeps every old pool name working through an alias table in `tags.json` (`mtBeast` → `{ cat: "beast", pool: "mtBeast" }`). Each word keeps a `pool` list, so the draw is unchanged. The aliases retire as shapes are rewritten in milestone 5.
+
+### 4.3 What moves in
+
+These all become rows:
+
+- `settlement-vocab.json` pools;
+- `north5a` and `north5b` noun pools;
+- the `tier6b–d` own fills (`Oak@ft` becomes a row with `c` and `biome`, marked `own: true` until milestone 4);
+- `biomes.json` word lists (lower-case words become Title Case forms);
+- `name-words.json` categories;
+- `place-shape-words.json`;
+- the world settlement lists.
+
+A user's biome packs and vocabulary packs add rows at load with the same tags. Their note format doesn't change.
+
+### 4.4 The shared lexicon
+
+The place colour, direction and number pools (`wildColour`, `seaColour`, `hyperColour`, `directionAdj` and the rest) move into the same `cat` as the shared lexicon kinds in milestone 1, unchanged. Joining them to the shared lexicon's words changes output, so it waits for Kenny's decision (§13).
+
+## 5. Names
+
+### 5.1 Roles
+
+Every person, holy, group and place reference in a shape or word is a **role** placeholder. The roles come from `fill.json`'s 59 labels, grouped:
+
+| Group | Roles |
+|---|---|
+| people | person, founder, owner, lord, ruler, monarch, explorer, official, patron, commander, hero, historical figure, family, old personal name |
+| holy | holy person, saint, deity, local deity |
+| groups | folk, people, tribe, kingdom, realm, company |
+| places | town, place, older place, earlier or district name, homeland place, native place, river |
+
+A role carries context: gender, era, the culture asked for, and the grammatical form wanted (plain, possessive, `of`).
+
+### 5.2 The filler returns the whole phrase
+
+**The filler returns the whole phrase, including its title.** A shape writes `{holy}`, not `Saint {saint}`, and the filler returns "Saint Francis", "the Rain Spirit", "Liberty" or "[holy person]". Shapes that carry a title today ("Saint {saint}", "Mount Saint {saint}") are rewritten to role form in milestone 4.
+
+### 5.3 Name sources
+
+`names.json` lists, for each role group, the sources that can fill it:
+
+- built-in lists;
+- people tables (real or generated);
+- Markov packs;
+- another module (tribes, realms, settlement names);
+- user packs;
+- placeholders.
+
+The people, real/generated/placeholders and invented modes of today keep their meaning.
+
+## 6. Feature and setting
+
+### 6.1 Mode 1: name a feature
+
+> a **pass** in **mountain** country, by **forest** and **river**
+
+- **The main setting is a hard filter.** Only rows that fit it, or are tagged for any setting, are drawn.
+- **Each extra setting** a row also fits multiplies its weight by `lens.json` → `settings.extraBoost` (2 to start). There are up to two extras.
+- **Slot words get the same boost**, so `{tree}` leans to woodland trees when forest is an extra.
+- **Picking a feature selects its default main setting**, which the user can change.
+
+### 6.2 In the sentence
+
+The "by …" part is optional and offers only settings with rows for the chosen feature. The existing culture, era, world, where, class and region links stay as they are.
+
+### 6.3 The tagging pass
+
+Milestone 5 gives rows the extra settings they truly fit: `{tree} Gap` gains forest, and falls shapes gain mountain. Each added setting is listed in `docs/single-tables-tagging.md` for review. A state with no extras draws exactly as before, because the main filter already admitted those rows.
+
+## 7. Dials
+
+### 7.1 The four dials
+
+| Dial | Decides | Default |
+|---|---|---|
+| **Naming style** | whose shapes, generic words, word order and fault rules (`hasEnglishRank`, the sixD town forms) | the culture |
+| **People** | which culture fills the people roles | the culture |
+| **Holy** | who fills the holy roles: a culture's saints or gods, spirits, non-religious names, or placeholders | the culture |
+| **Land** | setting and biome: animals, trees, crops, terrain words, region | the culture's homeland, as `wilds.json` → `homeland` gives today |
+
+### 7.2 What changes when the dials are split
+
+- **Land words follow the land dial.** A culture's own fills (`own: true`) are drawn only while the land dial follows the culture. Once a land is chosen, the land's words are drawn instead. This undoes the 6b override for mixed states only.
+- **Culture-keyed rules move to the dial they concern.** Grammar and form faults follow naming style. Person forms follow people.
+- **Distinctness and coverage measure default states only.** A mixed state is allowed to resemble another culture.
+
+### 7.3 Holy names across cultures (option c)
+
+- **By default the holy dial follows the culture.** It never crosses to another culture at random.
+- **The user may point it at another culture's saints or gods.** It may also point at **spirits** (descriptive and culture-neutral, such as "the Green Spirit"), **non-religious** names ("Liberty", "Concord") or **placeholders**.
+- **Polynesian and Andean give descriptions, never names.** Holy set to either reads a table of English descriptions built from a role and a domain ("the Sea Ancestor", "the Mountain Mother"). No real deity, sacred place or holy person is named, and no entry translates a particular real sacred name. The table is checked against `real-places.json` and listed for Kenny's review.
+- **Every other sensitive gate stays closed.** That covers deities, sacred places, pilgrim roads, faith kinds, calendars and sky lore, and the vehicles' sensitive roles.
+
+### 7.4 `CLAUDE.md` wording (milestone 4 replaces the two rules)
+
+> **Real gods.** Deity names in the deities module stay invented. In place and urban names, the holy dial decides whose holy names appear: by default the culture's own, never another culture's at random. The user may point the dial at any culture, at spirits, at non-religious names or at placeholders. Polynesian and Andean, set on the holy dial, give English descriptions only (role and domain), never a real or translated sacred name. Their other sensitive gates stay closed.
+>
+> **Saints.** A culture draws saints from its own list in its Christian eras by default. The holy dial may point at another culture's list.
+
+### 7.5 Defaults
+
+With every dial on the culture, no extras and no contents, every state draws exactly as before milestone 4. The test is the full baseline at the default state.
+
+## 8. A place and its contents (mode 2)
+
+### 8.1 The sentence
+
+> **everything in** a **pass** in **mountain** country, by **forest** and **river**
+
+The result is the anchor's name, then its contents, grouped by kind. One level only: a pass and what is in it. Deeper chains come later.
+
+> **Alder Gap** (pass)
+> - Falls: Gapwater Force, the White Spout
+> - Tracks: the Drovers' Ride, Alder Gap Road
+> - Crossings: Beck Bridge
+> - Built: the Gap Inn, the Watch Tower above Alder Gap
+> - Settlement: Gapfoot
+
+### 8.2 What can be inside
+
+- **Each feature has a `contains` list of child features with weights** (pass: track, falls, crossing, fort, inn, hamlet, shrine, crag, …). Children may come from any setting, not only the main one.
+- **A child feature is drawn by its contains weight times its fit to any chosen setting** (option C). Then its name is drawn as in mode 1, with the child's own default setting as main.
+- **Default count:** 10 contents, between 8 and 12 by the quantity pill. Contents spread across kinds before any kind repeats.
+
+### 8.3 Grouping
+
+Contents are grouped by kind under the kind's plural heading (`plural` in today's kinds). Groups follow the `contains` order.
+
+### 8.4 Referring to the anchor
+
+- **Some shapes refer to the anchor** through `{anchor}`: "{anchor} Inn", "the Watch Tower above {anchor}". They are tagged `in: [features]`.
+- **At most a third of a batch's contents mention the anchor** (`lens.json` → `contents.anchorShare`).
+- **Contents are stored as patterns with `{anchor}` unfilled**, so a new anchor name re-renders them.
+
+### 8.5 Regenerating
+
+| Action | Effect |
+|---|---|
+| **Choose the anchor** | shows 5 candidates (`contents.candidates`); picking one re-renders the contents that mention it |
+| **Regenerate the anchor** | new candidates; contents kept |
+| **Regenerate one item** | that item only, same kind |
+| **Keep** (pin) an item | it survives "regenerate the rest" and "regenerate all" |
+| **Regenerate the rest** | every unpinned item |
+| **Regenerate all** | anchor and every unpinned item |
+
+- **Each item has its own seed**, derived from the batch seed, its index and its reroll count. Rerolling one item never changes another.
+- **Insert into a note** writes the grouped list as markdown: the anchor as a bold line, and each kind as a list item with its names.
+- **Saved as a preset**, the state keeps the anchor, the pins and the seeds.
+- **The settlement kit already works this way for towns,** and its UI patterns are reused where they fit.
+
+## 9. Modules and menus
+
+- **The module menu keeps its entries.** Each place and urban module opens the new sentence with its setting as the main one and its kinds as the features offered.
+- **Old presets, history rows and sentence states** map to feature, main setting and no extras, and draw as before.
+- **Class** (natural, managed, constructed) becomes a tag on features and keeps its link.
+- **Where** (home, new, settled) keeps choosing between sources.
+
+## 10. Tests
+
+1. **Schema:** every row of every table has only keys its type allows, and every tag value is in `tags.json`.
+2. **Unique keys:** ids, region tags, biome tags and pool aliases are unique, and no batch tag shares a name with a base tag. This catches the `crag` fault.
+3. **Parity:** milestone 1 adds a test that rebuilds each old table from the new ones and compares them row for row. It is retired with the old files in milestone 7.
+4. **Baselines:** byte-identical after milestones 1 to 3, and at default states after 4 and 5.
+5. **Dials:** a mixed state draws land words from the land, holy names from the holy dial, and nothing named for Polynesian or Andean.
+6. **Contents:** rerolling one item changes only that item; pins survive "regenerate the rest"; a new anchor re-renders every mention of it; the anchor share holds over seeds 1–40.
+7. **The existing suite** stays green, along with the sweep and the pairs check on fresh seeds.
+
+## 11. Milestones
+
+| M | Work | Output |
+|---|---|---|
+| **0** | Audit quick fixes: rename the German `crag` tag; remove the noun-list duplicates (English "Lea", Italian and Roman "Great Range", Irish "Meadow"); delete `GERMAN_GENERICS`; add 6c to the `eraMap` merge; regenerate and commit the four stale review docs | British mountain ridge shapes with "Crag" return, listed; nothing else |
+| **1** | `tags.json`, the build (`npm run tables`), the three tables and `regions.json` from today's data; schema, unique-key and parity tests. Engines untouched | none |
+| **2** | The 14 place modules, route names, sacred places and hyperspace charts read the new tables. Their old JSON stops being imported | none |
+| **3** | The urban modules and the borrowed engines read the new tables | none |
+| **4** | Roles and name sources; the four dials; holy option c; `CLAUDE.md` rules rewritten | mixed states only |
+| **5** | Mode 1 sentence with main and extra settings; the tagging pass; pool aliases retire as shapes are rewritten to categories | states with extras; tagging listed |
+| **6** | Mode 2: contents, grouping, anchor, regeneration, insert, presets | new mode only |
+| **7** | Retire the old data files and the parity test; update `docs/vocabulary-pools.md`, the coverage readers and the review docs; summary for Kenny | none |
+
+Each milestone ends with the full suite, the build, the sweep and the pairs check, and is committed and synced as `CLAUDE.md` says.
+
+## 12. Handover from 7a-2
+
+7a-2 finishes Part A (group 3 session 2, then group 4). Parts B and C then run **only for modules outside §1.1**. For the place and urban modules they are held and done on the new tables after milestone 5, where they measure default states. Batches 7b to 7d wait until milestone 5. Their content then goes straight in as tagged rows.
+
+## 13. Left for Kenny
+
+1. **Shared lexicon:** whether the place colour, direction and number words join the shared lexicon's lists, which changes output (§4.4).
+2. **Land and sea tags that share a name:** whether `scar`, `dry` and `sand` should keep different weights for land and sea (§3.3).
+3. **Extra-setting boost** (×2), **contents count** (10) and **anchor candidates** (5): starting values, to tune after samples.
+4. **The icons:** none are needed for milestones 0 to 5. Mode 2 may need one for "everything in", and the agent lists it in milestone 6.
+
+## 14. Out of scope
+
+- Nesting deeper than one level.
+- Modules outside §1.1.
+- New culture content beyond what the tagging pass and the holy descriptions need.
+- storyForge screens, though the tables are written so that the headless core can read them unchanged.
