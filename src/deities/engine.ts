@@ -4,6 +4,7 @@
 // Words come from the shared settlement pools (settlement/vocab.ts, with vocabulary packs); colours
 // from group names, saints from group names, places from the route engine. No Obsidian imports.
 
+import { WordSpread, isHighFantasy, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import lensData from "../data/lens.json";
@@ -595,6 +596,7 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
       if (!raw) continue;
       const title = deityCapitals(raw);
       if (!titleOk(title, ctx) || breaksSaintsOrStones(title, ctx.culture, ctx.era)) continue;
+      if (isHighFantasy(ctx) && PHRASE_AFTER_PREPOSITION.test(title)) continue;
       // Brief §16: where no frame of its own stands in for it, a core-depth culture draws again rather than give a shared legacy fixed name. The tests' shapes and forms are left to draw.
       if (CORE_DEPTH.has(ctx.culture) && !takesFrames(options) && !options.shape && !options.forms && options.signature !== false && isLegacyName(title, s.p)) continue;
       let text = title;
@@ -624,8 +626,9 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
 
   const seen = new Set<string>();
   const out: DeityName[] = [];
+  const spread = new WordSpread(count, { era, fantastic });
   const add = (n: DeityName | undefined): boolean => {
-    if (!n || seen.has(n.text.toLowerCase())) return false;
+    if (!n || seen.has(n.text.toLowerCase()) || !spread.take(n.title)) return false;
     // §8 rule 5: with a pack, names don't repeat.
     if (names === "pack" && n.text !== n.title && out.some((x) => x.text.split(", ")[0] === n.text.split(", ")[0])) return false;
     seen.add(n.text.toLowerCase());

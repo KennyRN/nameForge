@@ -2,6 +2,7 @@
 // its engine with `people: placeholders` when the link is `real` or `generated`, then passes the batch here.
 // The filler draws from a stream seeded from the batch's seed, so a seed still gives one batch.
 
+import { isBritish, isHighFantasy } from "../styleFaults";
 import { mulberry32 } from "../markov";
 import { fillSlots, type FillMode } from "./index";
 import { registerPeopleResolvers } from "./people";
@@ -28,6 +29,8 @@ export interface FillWhere {
   onlyLabels?: ReadonlySet<string>;
   /** Brief 5d §14.1 item 3: a `[place]` is filled from settlement names only (never a person's name). */
   settlementPlaces?: boolean;
+  /** The state's fantastic switch, for the fills high fantasy treats differently. */
+  fantastic?: boolean;
   /** §17: no saint and no sacred word in any fill. */
   noSacred?: boolean;
 }
@@ -45,7 +48,7 @@ export function fillPeopleBatch<T extends { names: { text: string }[]; seed: num
   const batchSeen = series ? undefined : new Map<string, Set<string>>();
   return {
     ...batch,
-    names: batch.names.map((n) => ({ ...n, text: fillSlots(n.text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, biome: where.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where.personAsFounder, onlyLabels: where.onlyLabels, settlementPlaces: where.settlementPlaces, saintCulture: where.saintCulture, saintEra: where.saintEra, noSacred: where.noSacred }) })),
+    names: batch.names.map((n) => ({ ...n, text: fillSlots(n.text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, biome: where.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where.personAsFounder, onlyLabels: where.onlyLabels, settlementPlaces: where.settlementPlaces, saintCulture: where.saintCulture, saintEra: where.saintEra, noSacred: where.noSacred, neutralFolk: isHighFantasy(where) && !isBritish(where.culture ?? "general") }) })),
   };
 }
 

@@ -6,6 +6,7 @@ import "../../src/lensRosterSources";
 import "../../src/fill/batch";
 import "../../src/places/sources";
 import { PHRASE_IN_NAME, PLURAL_GIVEN_S, PLURAL_THEN_SINGULAR, STACKED_POSSESSIVES, UNFINISHED_POSSESSIVE } from "../../src/grammarFix";
+import { ENGLISH_LAND, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL, isBritish } from "../../src/styleFaults";
 import { probeOfferedCultures, probeSpecs } from "../../tests/fixtures/lensOffersProbe";
 
 const args = process.argv.slice(2);
@@ -30,6 +31,19 @@ const patterns: [string, RegExp][] = [
   ["missing article after 'of' (check by eye: Year of Frost is right)", /\bof (Lake|Sky|Coast|Forest|Flood|Mountain|Sea|River|Hearth|Frost|Market|Moon|Sun)$/],
   ["capitalised 'The' mid-name", /. The /],
   ["empty or spaced", /^\s|\s$|\s{2,}|^$/],
+  // Batch 7a-2: faults of the shared style layer. The last three apply by culture (below), and every pattern also runs on high fantasy.
+  ["phrase name after a preposition", PHRASE_AFTER_PREPOSITION],
+  ["name ending on an unfinished fill (of the Long)", UNFINISHED_FILL],
+];
+/** Faults that depend on the culture: English land words outside Britain, and other lands' animals inside it. Reported only for the high-fantasy pass, where the layer owns the fix. */
+const byCulture: [string, (culture: string, name: string) => boolean][] = [
+  ["English land word outside Britain and the Norse lands (high fantasy; check by eye)", (c, n) => !isBritish(c) && !["norse", "scandinavian"].includes(c) && ENGLISH_LAND.test(n)],
+  ["English folklore being outside Britain and the Norse lands (high fantasy)", (c, n) => !isBritish(c) && !["norse", "scandinavian"].includes(c) && /\b(?:Pixi?e[sd]?|Brownie|Boggart|Hobgoblin|Kelpie|Selkie|Merrow)s?\b/.test(n)],
+  ["other lands' animals in a British culture (high fantasy)", (c, n) => isBritish(c) && NOT_BRITISH_ANIMALS.test(n) && /Elephant|Zebra|Saiga|Antelope|Gazelle|Buffalo/.test(n)],
+];
+const variants: { label: string; extra: Record<string, unknown> }[] = [
+  { label: "", extra: {} },
+  { label: " (high fantasy)", extra: { era: "MD", fantastic: true } },
 ];
 // settlementKit prints markdown (headings, list items, blank lines): only the name patterns apply to it.
 const markdownSafe = new Set(["capitalised 'The' mid-name", "empty or spaced"]);
@@ -42,28 +56,32 @@ const fixed: Record<string, Set<string>> = {};
 for (const spec of probeSpecs()) {
   for (const culture of probeOfferedCultures(spec)) {
     for (const people of ["real", "generated"]) {
-      const base: Record<string, unknown> = { ...spec.state(), [spec.culture]: culture };
+      for (const variant of variants) {
+      const base: Record<string, unknown> = { ...spec.state(), [spec.culture]: culture, ...(variant.label && spec.family !== "B" && spec.key !== "realms" ? variant.extra : {}) };
       const state = "people" in base ? { ...base, people } : base;
       if (!("people" in base) && people === "generated") continue;
+      if (variant.label && (spec.family === "B" || spec.key === "realms")) continue;
       for (const seed of seeds) {
         let names: string[] = [];
         try { names = spec.run(state, seed); } catch (error) { (found["run threw"] ??= []).push(`${spec.key}/${culture}: ${String(error).slice(0, 80)}`); continue; }
         for (const name of names) {
+          if (variant.label) for (const [label, test] of byCulture) if (test(culture, name)) (found[label] ??= []).push(`${spec.key}/${culture}/s${seed}: ${name}`);
           for (const [label, re] of patterns) {
             const match = name.match(re);
             if (!match) continue;
             if (spec.key === "settlementKit" && markdownSafe.has(label)) continue;
             if (label === "bracket label" && staysBracketed.has(culture)) continue;
             if (label === "words run together" && ignoreRunTogether.test(match[0])) continue;
-            (found[label] ??= []).push(`${spec.key}/${culture}/s${seed}: ${name}`);
+            (found[`${label}${variant.label}`] ??= []).push(`${spec.key}/${culture}/s${seed}: ${name}`);
           }
-          if (people === "real") (fixed[`${spec.key}|${seed}|${name}`] ??= new Set()).add(culture);
+          if (people === "real" && !variant.label) (fixed[`${spec.key}|${seed}|${name}`] ??= new Set()).add(culture);
         }
+      }
       }
     }
   }
 }
-for (const [label] of patterns) {
+for (const label of [...patterns.map(([l]) => l), ...patterns.map(([l]) => `${l} (high fantasy)`), ...byCulture.map(([l]) => l)]) {
   const list = [...new Set(found[label] ?? [])];
   console.log(`${label}: ${list.length}`);
   for (const line of list.slice(0, samples)) console.log(`  ${line}`);

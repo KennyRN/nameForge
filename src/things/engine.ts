@@ -7,7 +7,7 @@ import { creatureAllowed, markStyled, routePlans, styleAllows, styleFor, styleWo
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
-import { creaturesFor } from "../creatures";
+import { creatureWord, creaturesFor } from "../creatures";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { hasSpaceBlock } from "../space/safeguards";
 import { biomeTitleCase, type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
@@ -358,7 +358,7 @@ function beastItems(ctx: Ctx): [string, number][] {
   for (const w of cultureAnimals(ctx.culture)) if (!w.includes("{")) merged.set(biomeTitleCase(w), (merged.get(biomeTitleCase(w)) ?? 0) + 3);
   for (const w of worldAnimals(ctx.culture)) if (!w.includes("{")) merged.set(biomeTitleCase(w), (merged.get(biomeTitleCase(w)) ?? 0) + 1);
   // Shared tables brief §8: in a fantastic world the culture's mythic creatures join the beasts.
-  for (const c of creaturesFor(ctx.culture)) if (creatureAllowed(c.name, styleFor(ctx.era, ctx.fantastic)) && !merged.has(biomeTitleCase(c.name))) merged.set(biomeTitleCase(c.name), 1);
+  for (const c of creaturesFor(ctx.culture)) if (creatureAllowed(c.name, styleFor(ctx.era, ctx.fantastic)) && !merged.has(biomeTitleCase(creatureWord(c.name, styleFor(ctx.era, ctx.fantastic))))) merged.set(biomeTitleCase(creatureWord(c.name, styleFor(ctx.era, ctx.fantastic))), 1);
   return [...merged.entries()];
 }
 

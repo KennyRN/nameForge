@@ -1,0 +1,64 @@
+// Batch 7a-2 (owner's correction after group 1): the faults high fantasy must not show, kept together so the engines, the sweep and the tests read the same patterns.
+// Every rule here applies to high fantasy only. No Obsidian imports.
+
+import { inCultureGroup } from "./lens";
+import { styleFor } from "./styleLayer";
+import vocabData from "./data/settlement-vocab.json";
+
+export const isHighFantasy = (where: { era?: string; fantastic?: boolean }): boolean => styleFor(where.era, where.fantastic) === "high-fantasy";
+
+/** A phrase name after a preposition ("Spring Above West of the Fen", "Shrine Near Shady Side of Mount Dan"). */
+export const PHRASE_AFTER_PREPOSITION = /\b(?:of|to|from|at|by|Above|Below|Near|Beyond|Under|Beside|Behind|Within|Among)(?: the)? (?:(?:North|South|East|West)(?:-(?:East|West))?|(?:Shady|Sunny) (?:Side|Bank)) of\b/;
+
+/** A name that ends on a describing word with nothing to describe ("Fox Lands of the Long"). */
+export const UNFINISHED_FILL = /\bof the (?:Long|Short|Great|Old|New|Upper|Lower|High|Little)$/;
+
+/** English words for land and its divisions, which a biome's list of peoples may carry ("Fen Ploughmen"). */
+export const ENGLISH_LAND = /\b(?:Fens?|Burn|Beck|Wolds?|Weald|Dales?|Fells?|Tor|Shires?|Parish|Mere|Tarn|Combe|Howe)\b/;
+
+/** Animals of other lands that the shared beast pools hold; none lives wild in Britain. */
+export const NOT_BRITISH_ANIMALS = /\b(?:Elephant|Zebra|Lion|Saiga|Bison|Antelope|Gazelle|Buffalo|Marmot|Tiger|Leopard|Monkey|Crocodile|Hippo|Jaguar)\b/;
+
+export const isBritish = (culture: string): boolean => inCultureGroup("british", culture, "MD");
+
+/** A people for `{folk}`: in high fantasy, a culture outside Britain draws again rather than take one named with an English land word. */
+export function neutralFolk(draw: () => string | undefined, where: { culture: string; era?: string; fantastic?: boolean }): string | undefined {
+  let folk = draw();
+  if (!isHighFantasy(where) || isBritish(where.culture)) return folk;
+  for (let i = 0; i < 10 && folk && ENGLISH_LAND.test(folk); i++) folk = draw();
+  return folk && ENGLISH_LAND.test(folk) ? undefined : folk;
+}
+
+// ── Word spread ──────────────────────────────────────────────────────────────
+
+let STYLE_WORDS: RegExp | undefined;
+/** Every word of the shared high-fantasy lists (the entries tagged for the style and open to every culture). */
+function styleWords(): RegExp {
+  if (!STYLE_WORDS) {
+    const words = new Set<string>();
+    for (const pool of Object.values((vocabData as unknown as { pools: Record<string, { entries: { w: string; sty?: string[]; c?: string[] }[] }> }).pools)) for (const e of pool.entries) if (e.sty?.includes("high-fantasy") && !e.c && e.w) words.add(e.w);
+    const escaped = [...words].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    STYLE_WORDS = new RegExp(`(?<![\\p{L}-])(?:${escaped.join("|")})(?![\\p{L}])`, "gu");
+  }
+  return STYLE_WORDS;
+}
+
+/**
+ * Over a batch of high fantasy, no style word appears in more than one name in ten (at least once): a name that would repeat one beyond that is drawn again. A batch
+ * of twelve takes each word once, so over any seeds a word is at most 1 name in 12. Nothing here draws from a random stream, and other styles are never touched.
+ */
+export class WordSpread {
+  private readonly used = new Map<string, number>();
+  private readonly allowed: number;
+  constructor(count: number, private readonly where: { era?: string; fantastic?: boolean }) {
+    this.allowed = Math.max(1, Math.floor(count / 10));
+  }
+  /** Whether the name may join the batch; if so its words are counted. */
+  take(text: string): boolean {
+    if (!isHighFantasy(this.where)) return true;
+    const found = new Set((text.match(styleWords()) ?? []).map((w) => w.toLowerCase()));
+    for (const w of found) if ((this.used.get(w) ?? 0) >= this.allowed) return false;
+    for (const w of found) this.used.set(w, (this.used.get(w) ?? 0) + 1);
+    return true;
+  }
+}

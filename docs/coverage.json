@@ -5,7 +5,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2705,
+   "rowCount": 2708,
    "cultures": {
     "general": {
      "words": 0,
@@ -14,7 +14,7 @@
      "below": false
     },
     "english": {
-     "words": 84,
+     "words": 87,
      "shapes": 60,
      "target": {
       "words": 30,
@@ -24,7 +24,7 @@
      "below": false
     },
     "welsh": {
-     "words": 45,
+     "words": 48,
      "shapes": 22,
      "target": {
       "words": 30,
@@ -34,7 +34,7 @@
      "below": false
     },
     "scottish": {
-     "words": 45,
+     "words": 48,
      "shapes": 32,
      "target": {
       "words": 30,
@@ -44,7 +44,7 @@
      "below": false
     },
     "irish": {
-     "words": 45,
+     "words": 48,
      "shapes": 22,
      "target": {
       "words": 30,
@@ -54,7 +54,7 @@
      "below": false
     },
     "cornish": {
-     "words": 45,
+     "words": 48,
      "shapes": 22,
      "target": {
       "words": 30,
@@ -64,7 +64,7 @@
      "below": false
     },
     "celtic": {
-     "words": 35,
+     "words": 38,
      "shapes": 17,
      "target": {
       "words": 12,
@@ -493,7 +493,7 @@
     "grand": 40,
     "plain": 25,
     "grim": 35,
-    "light": 31,
+    "light": 34,
     "strange": 33
    },
    "regions": {
@@ -5231,7 +5231,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3250,
+   "rowCount": 3253,
    "cultures": {
     "general": {
      "words": 0,
@@ -5240,7 +5240,7 @@
      "below": false
     },
     "english": {
-     "words": 64,
+     "words": 67,
      "shapes": 118,
      "target": {
       "words": 30,
@@ -5250,7 +5250,7 @@
      "below": false
     },
     "welsh": {
-     "words": 34,
+     "words": 37,
      "shapes": 36,
      "target": {
       "words": 30,
@@ -5260,7 +5260,7 @@
      "below": false
     },
     "scottish": {
-     "words": 34,
+     "words": 37,
      "shapes": 12,
      "target": {
       "words": 30,
@@ -5270,7 +5270,7 @@
      "below": false
     },
     "irish": {
-     "words": 34,
+     "words": 37,
      "shapes": 12,
      "target": {
       "words": 30,
@@ -5280,7 +5280,7 @@
      "below": false
     },
     "cornish": {
-     "words": 34,
+     "words": 37,
      "shapes": 12,
      "target": {
       "words": 30,
@@ -5290,7 +5290,7 @@
      "below": false
     },
     "celtic": {
-     "words": 17,
+     "words": 20,
      "shapes": 6,
      "target": {
       "words": 12,
@@ -5701,7 +5701,7 @@
     "grand": 50,
     "plain": 0,
     "grim": 67,
-    "light": 50,
+    "light": 53,
     "strange": 59
    },
    "regions": {
@@ -5768,7 +5768,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3380,
+   "rowCount": 3384,
    "cultures": {
     "general": {
      "words": 0,
@@ -5777,7 +5777,7 @@
      "below": false
     },
     "english": {
-     "words": 64,
+     "words": 68,
      "shapes": 75,
      "target": {
       "words": 30,
@@ -5787,7 +5787,7 @@
      "below": false
     },
     "welsh": {
-     "words": 34,
+     "words": 38,
      "shapes": 36,
      "target": {
       "words": 30,
@@ -5797,7 +5797,7 @@
      "below": false
     },
     "scottish": {
-     "words": 34,
+     "words": 38,
      "shapes": 84,
      "target": {
       "words": 30,
@@ -5807,7 +5807,7 @@
      "below": false
     },
     "irish": {
-     "words": 34,
+     "words": 38,
      "shapes": 12,
      "target": {
       "words": 30,
@@ -5817,7 +5817,7 @@
      "below": false
     },
     "cornish": {
-     "words": 34,
+     "words": 38,
      "shapes": 36,
      "target": {
       "words": 30,
@@ -5827,7 +5827,7 @@
      "below": false
     },
     "celtic": {
-     "words": 18,
+     "words": 22,
      "shapes": 6,
      "target": {
       "words": 12,
@@ -6236,8 +6236,8 @@
    "tones": {
     "grand": 40,
     "plain": 0,
-    "grim": 68,
-    "light": 50,
+    "grim": 69,
+    "light": 53,
     "strange": 54
    },
    "regions": {
@@ -6302,7 +6302,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 1585,
+   "rowCount": 1587,
    "cultures": {
     "general": {
      "words": 0,
@@ -6311,7 +6311,7 @@
      "below": false
     },
     "english": {
-     "words": 4,
+     "words": 6,
      "shapes": 0,
      "target": {
       "words": 30,
@@ -6321,7 +6321,7 @@
      "below": true
     },
     "welsh": {
-     "words": 4,
+     "words": 6,
      "shapes": 0,
      "target": {
       "words": 30,
@@ -6331,7 +6331,7 @@
      "below": true
     },
     "scottish": {
-     "words": 4,
+     "words": 6,
      "shapes": 0,
      "target": {
       "words": 30,
@@ -6341,7 +6341,7 @@
      "below": true
     },
     "irish": {
-     "words": 4,
+     "words": 6,
      "shapes": 0,
      "target": {
       "words": 30,
@@ -6351,7 +6351,7 @@
      "below": true
     },
     "cornish": {
-     "words": 4,
+     "words": 6,
      "shapes": 0,
      "target": {
       "words": 30,
@@ -6361,7 +6361,7 @@
      "below": true
     },
     "celtic": {
-     "words": 5,
+     "words": 7,
      "shapes": 0,
      "target": {
       "words": 12,
@@ -6784,7 +6784,7 @@
     "grand": 39,
     "plain": 0,
     "grim": 71,
-    "light": 49,
+    "light": 51,
     "strange": 53
    },
    "kinds": {
@@ -6826,7 +6826,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3029,
+   "rowCount": 3038,
    "cultures": {
     "general": {
      "words": 0,
@@ -6835,8 +6835,8 @@
      "below": false
     },
     "english": {
-     "words": 64,
-     "shapes": 22,
+     "words": 72,
+     "shapes": 23,
      "target": {
       "words": 30,
       "shapes": 10
@@ -6845,8 +6845,8 @@
      "below": false
     },
     "welsh": {
-     "words": 34,
-     "shapes": 12,
+     "words": 42,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -6855,8 +6855,8 @@
      "below": false
     },
     "scottish": {
-     "words": 34,
-     "shapes": 12,
+     "words": 42,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -6865,8 +6865,8 @@
      "below": false
     },
     "irish": {
-     "words": 34,
-     "shapes": 12,
+     "words": 42,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -6875,8 +6875,8 @@
      "below": false
     },
     "cornish": {
-     "words": 34,
-     "shapes": 12,
+     "words": 42,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -6885,8 +6885,8 @@
      "below": false
     },
     "celtic": {
-     "words": 18,
-     "shapes": 6,
+     "words": 26,
+     "shapes": 7,
      "target": {
       "words": 12,
       "shapes": 4
@@ -7292,10 +7292,10 @@
     }
    },
    "tones": {
-    "grand": 34,
+    "grand": 35,
     "plain": 0,
-    "grim": 68,
-    "light": 49,
+    "grim": 70,
+    "light": 54,
     "strange": 51
    },
    "regions": {
@@ -7359,7 +7359,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3231,
+   "rowCount": 3245,
    "cultures": {
     "general": {
      "words": 0,
@@ -7368,8 +7368,8 @@
      "below": false
     },
     "english": {
-     "words": 65,
-     "shapes": 69,
+     "words": 76,
+     "shapes": 72,
      "target": {
       "words": 30,
       "shapes": 10
@@ -7378,8 +7378,8 @@
      "below": false
     },
     "welsh": {
-     "words": 34,
-     "shapes": 11,
+     "words": 45,
+     "shapes": 14,
      "target": {
       "words": 30,
       "shapes": 10
@@ -7388,8 +7388,8 @@
      "below": false
     },
     "scottish": {
-     "words": 34,
-     "shapes": 107,
+     "words": 45,
+     "shapes": 110,
      "target": {
       "words": 30,
       "shapes": 10
@@ -7398,8 +7398,8 @@
      "below": false
     },
     "irish": {
-     "words": 34,
-     "shapes": 11,
+     "words": 45,
+     "shapes": 14,
      "target": {
       "words": 30,
       "shapes": 10
@@ -7408,8 +7408,8 @@
      "below": false
     },
     "cornish": {
-     "words": 34,
-     "shapes": 35,
+     "words": 45,
+     "shapes": 38,
      "target": {
       "words": 30,
       "shapes": 10
@@ -7418,8 +7418,8 @@
      "below": false
     },
     "celtic": {
-     "words": 17,
-     "shapes": 5,
+     "words": 28,
+     "shapes": 8,
      "target": {
       "words": 12,
       "shapes": 4
@@ -7825,11 +7825,11 @@
     }
    },
    "tones": {
-    "grand": 35,
+    "grand": 38,
     "plain": 0,
-    "grim": 68,
-    "light": 49,
-    "strange": 51
+    "grim": 69,
+    "light": 54,
+    "strange": 53
    },
    "regions": {
     "COR": 34,
@@ -7893,7 +7893,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3377,
+   "rowCount": 3393,
    "cultures": {
     "general": {
      "words": 0,
@@ -7902,8 +7902,8 @@
      "below": false
     },
     "english": {
-     "words": 64,
-     "shapes": 71,
+     "words": 76,
+     "shapes": 75,
      "target": {
       "words": 30,
       "shapes": 10
@@ -7912,8 +7912,8 @@
      "below": false
     },
     "welsh": {
-     "words": 35,
-     "shapes": 37,
+     "words": 47,
+     "shapes": 41,
      "target": {
       "words": 30,
       "shapes": 10
@@ -7922,8 +7922,8 @@
      "below": false
     },
     "scottish": {
-     "words": 34,
-     "shapes": 85,
+     "words": 46,
+     "shapes": 89,
      "target": {
       "words": 30,
       "shapes": 10
@@ -7932,8 +7932,8 @@
      "below": false
     },
     "irish": {
-     "words": 34,
-     "shapes": 13,
+     "words": 46,
+     "shapes": 17,
      "target": {
       "words": 30,
       "shapes": 10
@@ -7942,8 +7942,8 @@
      "below": false
     },
     "cornish": {
-     "words": 34,
-     "shapes": 37,
+     "words": 46,
+     "shapes": 41,
      "target": {
       "words": 30,
       "shapes": 10
@@ -7952,8 +7952,8 @@
      "below": false
     },
     "celtic": {
-     "words": 17,
-     "shapes": 7,
+     "words": 29,
+     "shapes": 11,
      "target": {
       "words": 12,
       "shapes": 4
@@ -8359,11 +8359,11 @@
     }
    },
    "tones": {
-    "grand": 36,
+    "grand": 39,
     "plain": 0,
-    "grim": 68,
-    "light": 49,
-    "strange": 49
+    "grim": 71,
+    "light": 53,
+    "strange": 51
    },
    "regions": {
     "COR": 34,
@@ -8427,7 +8427,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3163,
+   "rowCount": 3186,
    "cultures": {
     "general": {
      "words": 0,
@@ -8436,8 +8436,8 @@
      "below": false
     },
     "english": {
-     "words": 61,
-     "shapes": 356,
+     "words": 77,
+     "shapes": 363,
      "target": {
       "words": 30,
       "shapes": 10
@@ -8446,8 +8446,8 @@
      "below": false
     },
     "welsh": {
-     "words": 31,
-     "shapes": 34,
+     "words": 47,
+     "shapes": 41,
      "target": {
       "words": 30,
       "shapes": 10
@@ -8456,8 +8456,8 @@
      "below": false
     },
     "scottish": {
-     "words": 31,
-     "shapes": 106,
+     "words": 47,
+     "shapes": 113,
      "target": {
       "words": 30,
       "shapes": 10
@@ -8466,8 +8466,8 @@
      "below": false
     },
     "irish": {
-     "words": 31,
-     "shapes": 10,
+     "words": 47,
+     "shapes": 17,
      "target": {
       "words": 30,
       "shapes": 10
@@ -8476,8 +8476,8 @@
      "below": false
     },
     "cornish": {
-     "words": 31,
-     "shapes": 34,
+     "words": 47,
+     "shapes": 41,
      "target": {
       "words": 30,
       "shapes": 10
@@ -8486,8 +8486,8 @@
      "below": false
     },
     "celtic": {
-     "words": 13,
-     "shapes": 4,
+     "words": 29,
+     "shapes": 11,
      "target": {
       "words": 12,
       "shapes": 4
@@ -8894,11 +8894,11 @@
     }
    },
    "tones": {
-    "grand": 33,
+    "grand": 36,
     "plain": 0,
-    "grim": 32,
-    "light": 28,
-    "strange": 33
+    "grim": 36,
+    "light": 34,
+    "strange": 36
    },
    "regions": {
     "COR": 34,
@@ -8958,7 +8958,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3033,
+   "rowCount": 3047,
    "cultures": {
     "general": {
      "words": 0,
@@ -8967,8 +8967,8 @@
      "below": false
     },
     "english": {
-     "words": 61,
-     "shapes": 181,
+     "words": 71,
+     "shapes": 185,
      "target": {
       "words": 30,
       "shapes": 10
@@ -8977,8 +8977,8 @@
      "below": false
     },
     "welsh": {
-     "words": 31,
-     "shapes": 51,
+     "words": 41,
+     "shapes": 55,
      "target": {
       "words": 30,
       "shapes": 10
@@ -8987,8 +8987,8 @@
      "below": false
     },
     "scottish": {
-     "words": 31,
-     "shapes": 123,
+     "words": 41,
+     "shapes": 127,
      "target": {
       "words": 30,
       "shapes": 10
@@ -8997,8 +8997,8 @@
      "below": false
     },
     "irish": {
-     "words": 31,
-     "shapes": 27,
+     "words": 41,
+     "shapes": 31,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9007,8 +9007,8 @@
      "below": false
     },
     "cornish": {
-     "words": 31,
-     "shapes": 51,
+     "words": 41,
+     "shapes": 55,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9017,8 +9017,8 @@
      "below": false
     },
     "celtic": {
-     "words": 13,
-     "shapes": 21,
+     "words": 23,
+     "shapes": 25,
      "target": {
       "words": 12,
       "shapes": 4
@@ -9427,9 +9427,9 @@
    "tones": {
     "grand": 37,
     "plain": 2,
-    "grim": 42,
-    "light": 36,
-    "strange": 37
+    "grim": 47,
+    "light": 40,
+    "strange": 38
    },
    "regions": {
     "COR": 34,
@@ -9494,7 +9494,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3220,
+   "rowCount": 3231,
    "cultures": {
     "general": {
      "words": 0,
@@ -9503,8 +9503,8 @@
      "below": false
     },
     "english": {
-     "words": 62,
-     "shapes": 273,
+     "words": 71,
+     "shapes": 275,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9513,8 +9513,8 @@
      "below": false
     },
     "welsh": {
-     "words": 32,
-     "shapes": 47,
+     "words": 41,
+     "shapes": 49,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9523,8 +9523,8 @@
      "below": false
     },
     "scottish": {
-     "words": 32,
-     "shapes": 95,
+     "words": 41,
+     "shapes": 97,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9533,8 +9533,8 @@
      "below": false
     },
     "irish": {
-     "words": 32,
-     "shapes": 23,
+     "words": 41,
+     "shapes": 25,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9543,8 +9543,8 @@
      "below": false
     },
     "cornish": {
-     "words": 32,
-     "shapes": 47,
+     "words": 41,
+     "shapes": 49,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9553,8 +9553,8 @@
      "below": false
     },
     "celtic": {
-     "words": 14,
-     "shapes": 17,
+     "words": 23,
+     "shapes": 19,
      "target": {
       "words": 12,
       "shapes": 4
@@ -9961,11 +9961,11 @@
     }
    },
    "tones": {
-    "grand": 33,
+    "grand": 35,
     "plain": 0,
-    "grim": 42,
-    "light": 34,
-    "strange": 34
+    "grim": 44,
+    "light": 38,
+    "strange": 35
    },
    "regions": {
     "COR": 34,
@@ -10029,7 +10029,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3277,
+   "rowCount": 3288,
    "cultures": {
     "general": {
      "words": 0,
@@ -10038,8 +10038,8 @@
      "below": false
     },
     "english": {
-     "words": 61,
-     "shapes": 359,
+     "words": 69,
+     "shapes": 362,
      "target": {
       "words": 30,
       "shapes": 10
@@ -10048,8 +10048,8 @@
      "below": false
     },
     "welsh": {
-     "words": 32,
-     "shapes": 37,
+     "words": 40,
+     "shapes": 40,
      "target": {
       "words": 30,
       "shapes": 10
@@ -10058,8 +10058,8 @@
      "below": false
     },
     "scottish": {
-     "words": 31,
-     "shapes": 109,
+     "words": 39,
+     "shapes": 112,
      "target": {
       "words": 30,
       "shapes": 10
@@ -10068,8 +10068,8 @@
      "below": false
     },
     "irish": {
-     "words": 31,
-     "shapes": 13,
+     "words": 39,
+     "shapes": 16,
      "target": {
       "words": 30,
       "shapes": 10
@@ -10078,8 +10078,8 @@
      "below": false
     },
     "cornish": {
-     "words": 31,
-     "shapes": 37,
+     "words": 39,
+     "shapes": 40,
      "target": {
       "words": 30,
       "shapes": 10
@@ -10088,8 +10088,8 @@
      "below": false
     },
     "celtic": {
-     "words": 13,
-     "shapes": 7,
+     "words": 21,
+     "shapes": 10,
      "target": {
       "words": 12,
       "shapes": 4
@@ -10496,11 +10496,11 @@
     }
    },
    "tones": {
-    "grand": 31,
+    "grand": 33,
     "plain": 0,
-    "grim": 38,
-    "light": 32,
-    "strange": 35
+    "grim": 39,
+    "light": 36,
+    "strange": 36
    },
    "regions": {
     "COR": 34,
@@ -11116,7 +11116,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2465,
+   "rowCount": 2470,
    "cultures": {
     "general": {
      "words": 0,
@@ -11125,8 +11125,8 @@
      "below": false
     },
     "english": {
-     "words": 67,
-     "shapes": 185,
+     "words": 71,
+     "shapes": 186,
      "target": {
       "words": 30,
       "shapes": 10
@@ -11135,8 +11135,8 @@
      "below": false
     },
     "welsh": {
-     "words": 30,
-     "shapes": 51,
+     "words": 34,
+     "shapes": 52,
      "target": {
       "words": 30,
       "shapes": 10
@@ -11145,8 +11145,8 @@
      "below": false
     },
     "scottish": {
-     "words": 30,
-     "shapes": 27,
+     "words": 34,
+     "shapes": 28,
      "target": {
       "words": 30,
       "shapes": 10
@@ -11155,8 +11155,8 @@
      "below": false
     },
     "irish": {
-     "words": 32,
-     "shapes": 27,
+     "words": 36,
+     "shapes": 28,
      "target": {
       "words": 30,
       "shapes": 10
@@ -11165,8 +11165,8 @@
      "below": false
     },
     "cornish": {
-     "words": 30,
-     "shapes": 51,
+     "words": 34,
+     "shapes": 52,
      "target": {
       "words": 30,
       "shapes": 10
@@ -11175,8 +11175,8 @@
      "below": false
     },
     "celtic": {
-     "words": 14,
-     "shapes": 21,
+     "words": 18,
+     "shapes": 22,
      "target": {
       "words": 12,
       "shapes": 4
@@ -11584,7 +11584,7 @@
     "grand": 46,
     "plain": 13,
     "grim": 50,
-    "light": 37,
+    "light": 41,
     "strange": 45
    },
    "regions": {
@@ -11645,7 +11645,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2149,
+   "rowCount": 2155,
    "cultures": {
     "general": {
      "words": 0,
@@ -11654,8 +11654,8 @@
      "below": false
     },
     "english": {
-     "words": 61,
-     "shapes": 54,
+     "words": 66,
+     "shapes": 55,
      "target": {
       "words": 30,
       "shapes": 10
@@ -11664,8 +11664,8 @@
      "below": false
     },
     "welsh": {
-     "words": 31,
-     "shapes": 42,
+     "words": 36,
+     "shapes": 43,
      "target": {
       "words": 30,
       "shapes": 10
@@ -11674,8 +11674,8 @@
      "below": false
     },
     "scottish": {
-     "words": 31,
-     "shapes": 42,
+     "words": 36,
+     "shapes": 43,
      "target": {
       "words": 30,
       "shapes": 10
@@ -11684,8 +11684,8 @@
      "below": false
     },
     "irish": {
-     "words": 31,
-     "shapes": 42,
+     "words": 36,
+     "shapes": 43,
      "target": {
       "words": 30,
       "shapes": 10
@@ -11694,8 +11694,8 @@
      "below": false
     },
     "cornish": {
-     "words": 31,
-     "shapes": 42,
+     "words": 36,
+     "shapes": 43,
      "target": {
       "words": 30,
       "shapes": 10
@@ -11704,8 +11704,8 @@
      "below": false
     },
     "celtic": {
-     "words": 13,
-     "shapes": 36,
+     "words": 18,
+     "shapes": 37,
      "target": {
       "words": 12,
       "shapes": 4
@@ -12115,7 +12115,7 @@
     "grand": 34,
     "plain": 14,
     "grim": 48,
-    "light": 40,
+    "light": 45,
     "strange": 31
    },
    "regions": {
@@ -12176,7 +12176,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2498,
+   "rowCount": 2501,
    "cultures": {
     "general": {
      "words": 0,
@@ -12185,7 +12185,7 @@
      "below": false
     },
     "english": {
-     "words": 60,
+     "words": 63,
      "shapes": 181,
      "target": {
       "words": 30,
@@ -12195,7 +12195,7 @@
      "below": false
     },
     "welsh": {
-     "words": 30,
+     "words": 33,
      "shapes": 51,
      "target": {
       "words": 30,
@@ -12205,7 +12205,7 @@
      "below": false
     },
     "scottish": {
-     "words": 31,
+     "words": 34,
      "shapes": 99,
      "target": {
       "words": 30,
@@ -12215,7 +12215,7 @@
      "below": false
     },
     "irish": {
-     "words": 32,
+     "words": 35,
      "shapes": 27,
      "target": {
       "words": 30,
@@ -12225,7 +12225,7 @@
      "below": false
     },
     "cornish": {
-     "words": 31,
+     "words": 34,
      "shapes": 51,
      "target": {
       "words": 30,
@@ -12235,7 +12235,7 @@
      "below": false
     },
     "celtic": {
-     "words": 14,
+     "words": 17,
      "shapes": 21,
      "target": {
       "words": 12,
@@ -12646,7 +12646,7 @@
     "grand": 31,
     "plain": 18,
     "grim": 38,
-    "light": 34,
+    "light": 37,
     "strange": 34
    },
    "regions": {
@@ -17681,7 +17681,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 1928,
+   "rowCount": 1931,
    "cultures": {
     "general": {
      "words": 0,
@@ -17690,7 +17690,7 @@
      "below": false
     },
     "english": {
-     "words": 90,
+     "words": 93,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -17700,7 +17700,7 @@
      "below": false
     },
     "welsh": {
-     "words": 30,
+     "words": 33,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -17710,7 +17710,7 @@
      "below": false
     },
     "scottish": {
-     "words": 30,
+     "words": 33,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -17720,7 +17720,7 @@
      "below": false
     },
     "irish": {
-     "words": 30,
+     "words": 33,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -17730,7 +17730,7 @@
      "below": false
     },
     "cornish": {
-     "words": 30,
+     "words": 33,
      "shapes": 10,
      "target": {
       "words": 30,
@@ -17740,7 +17740,7 @@
      "below": false
     },
     "celtic": {
-     "words": 28,
+     "words": 31,
      "shapes": 4,
      "target": {
       "words": 12,
@@ -18139,7 +18139,7 @@
     "grand": 26,
     "plain": 1,
     "grim": 29,
-    "light": 26,
+    "light": 29,
     "strange": 34
    },
    "kinds": {
@@ -25089,28 +25089,28 @@
  "totals": {
   "cultures": {
    "english": {
-    "words": 2927,
-    "shapes": 2475
+    "words": 3000,
+    "shapes": 2501
    },
    "celtic": {
-    "words": 902,
-    "shapes": 433
+    "words": 975,
+    "shapes": 459
    },
    "welsh": {
-    "words": 2132,
-    "shapes": 902
+    "words": 2205,
+    "shapes": 928
    },
    "scottish": {
-    "words": 2258,
-    "shapes": 1489
+    "words": 2331,
+    "shapes": 1515
    },
    "irish": {
-    "words": 2060,
-    "shapes": 687
+    "words": 2133,
+    "shapes": 713
    },
    "cornish": {
-    "words": 2101,
-    "shapes": 891
+    "words": 2174,
+    "shapes": 917
    },
    "roman": {
     "words": 2071,
@@ -25301,11 +25301,11 @@
    }
   },
   "tones": {
-   "grand": 737,
+   "grand": 751,
    "plain": 672,
-   "grim": 612,
-   "light": 507,
-   "strange": 621
+   "grim": 631,
+   "light": 537,
+   "strange": 631
   }
  },
  "thinPools": [

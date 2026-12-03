@@ -5,6 +5,7 @@
 // tone factor, and the river engine. The helpers are mirrored from the waters engine so that its
 // fixtures can't move. No Obsidian imports.
 
+import { WordSpread, isHighFantasy, neutralFolk, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures, saintsAllowed } from "../saints";
@@ -526,6 +527,7 @@ function vocabPool(ctx: Ctx, pool: string): [VocabEntry, number][] {
 function vocabPoolAll(ctx: Ctx, pool: string): [VocabEntry, number][] {
   return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, biome: MODULE_BIOME[ctx.module] })
     .filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t)))
+    .filter(([e]) => !(ctx.homeBritish && isHighFantasy(ctx) && NOT_BRITISH_ANIMALS.test(e.w) && /Beast$/.test(pool)))
     .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone) * regionMult(ctx, e.rt) * biomeMult(ctx, e.bt)])
     .filter(([, n]) => n > 0);
 }
@@ -679,7 +681,7 @@ function token(ctx: Ctx, name: string): VocabEntry | string | undefined {
     case "number":
       return listWord(ctx, "number");
     case "folk":
-      return placeholders ? PLACEHOLDER("folk") : routeFolk(ctx.culture.key, rng, ctx.catalogue);
+      return placeholders ? PLACEHOLDER("folk") : neutralFolk(() => routeFolk(ctx.culture.key, rng, ctx.catalogue), { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic });
     case "person": {
       if (placeholders) return PLACEHOLDER("person");
       const names = personNames(ctx.culture.key);
@@ -877,7 +879,7 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
   if (options.culture === "celtic" && options.region && options.region !== "all") options = { ...options, ...readCelticView("celtic", options.region) };
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateWildsNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: placePersonsAsFounders(options.module, options.era) });
+  if (fillMode) return fillPeopleBatch(generateWildsNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: placePersonsAsFounders(options.module, options.era) });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   let rng = mulberry32(seed);
   const notices: string[] = [];
@@ -1012,6 +1014,7 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
     // Brief 5b §12.3: a name that is a real town ("South Bath") is drawn again.
     if (isRealTownName(text)) return false;
     if (OWN_FILL_CULTURES.includes(newCtx().culture.key) && hasEnglishRank(text)) return false;
+    if (isHighFantasy({ era, fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)) return false;
     return true;
   };
 
@@ -1126,6 +1129,7 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
   };
 
   const seen = new Set<string>();
+  const spread = new WordSpread(count, { era, fantastic });
   const names: WildsName[] = [];
   for (let attempt = 0; attempt < count * 50 && names.length < count; attempt++) {
     const name = oneName();
@@ -1135,7 +1139,7 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
     }
     name.text = combeFor(name.text, culture.key, region);
     const key = name.text.toLowerCase();
-    if (seen.has(key)) continue;
+    if (seen.has(key) || !spread.take(name.text)) continue;
     seen.add(key);
     names.push(name);
     first = false;

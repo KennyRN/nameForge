@@ -9,7 +9,7 @@ import { CELTIC_MIX, CELTIC_MIX_WEIGHT, NORTH } from "../northData";
 import { NORTH5B } from "../northData5b";
 import { FILL_KIND, FILL_POOLS, splitFill, MIX_HALF_WEIGHT, MIX_HALVES, OWN_FILL_CULTURES } from "../tier6a";
 import { TIER6B_FILLS } from "../tier6aData";
-import { creaturesFor, type Habitat } from "../creatures";
+import { creatureWord, creaturesFor, type Habitat } from "../creatures";
 import { inCultureGroup, LENS_REGIONS, regionsOfCulture } from "../lens";
 import { GROUP_TONES, type GroupTone, hasBannedWord } from "../groups/engine";
 import { scaleAllows, type ScaleChoice, type SpaceScale } from "../space/scale";
@@ -197,7 +197,7 @@ function mythicEntries(name: string, where: VocabWhere): VocabEntry[] {
   const out: VocabEntry[] = [];
   for (const h of habitats) {
     for (const c of creaturesFor(where.culture, h)) {
-      const w = c.name.replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+      const w = creatureWord(c.name, styleFor(where.era, where.fantastic)).replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
       if (seen.has(w) || !creatureAllowed(c.name, styleFor(where.era, where.fantastic))) continue;
       seen.add(w);
       out.push({ w, t: c.tones } as unknown as VocabEntry);

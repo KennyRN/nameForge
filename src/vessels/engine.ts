@@ -6,7 +6,7 @@
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
-import { creaturesFor, type Habitat } from "../creatures";
+import { creatureWord, creaturesFor, type Habitat } from "../creatures";
 import "../lexiconWiring";
 import { drawSeed, fillGenre, registerResolver } from "../fill";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -561,7 +561,7 @@ function pool(ctx: Ctx, name: string): [{ w: string; t: GroupTone[] }, number][]
       const habitats: Habitat[] = airLand ? (ctx.module === "landVehicles" ? ["home", "mountain", "forest"] : ["sky"]) : space ? ["sky", "underground"] : ["sea", "water"];
       const have = new Set([...weights.keys()].map((w) => w.toLowerCase()));
       for (const h of habitats) for (const c of creaturesFor(ctx.culture.key, h)) {
-        const w = c.name.replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+        const w = creatureWord(c.name, ctx.setting === "FH" ? "high-fantasy" : undefined).replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
         if (!have.has(w.toLowerCase())) {
           have.add(w.toLowerCase());
           add(w, 1, c.tones as GroupTone[]);

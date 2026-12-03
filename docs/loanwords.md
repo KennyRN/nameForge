@@ -561,3 +561,141 @@ Every loanword new in the 6d lists, looked up on collinsdictionary.com and oed.c
 ### Totals for batch 6d
 
 Looked up: 56 words. Found: 48. Not found and replaced by an English sense: 8, each swap listed above. Replaced without a lookup at first, looked up afterwards, and both replacements confirmed: 2. The names of people, which are in the people tables, are not words and were not looked up.
+
+## Batch 7a-2, group 1: land and sea (owner's correction, 3 December 2026)
+
+Every non-English word the high-fantasy land and sea modules can print, looked up on collinsdictionary.com and oed.com by a search restricted to those two sites, sending only the word. A word counts as found when an English entry exists in the sense the tables use; a word found only in a translation dictionary, only as a user submission, or only in another sense counts as not found. For each word not found, high fantasy writes its English sense instead (`src/data/creature-english.json`, read through `creatureWord` in `src/creatures.ts`); no other style reads the table.
+
+**Scope.** The words printed in the 15 land and sea modules (mountains, forests, deserts, moors, wetlands, grasslands, lands, farmland, hills and valleys, rivers, seas, coasts, sea charts, routes and sacred places) at seeds 1 to 10, in every culture and the three high-fantasy eras, plus the loanwords in the group's new content. Words already recorded above (Selkie, Rusalka, Simurgh, Djinn, Oni, Duende and the rest) are not repeated. Words replaced in earlier batches (Piskie, Spriggan, Draugr, Lutin, Xana, Trasgu, Santa Compana, Folletto, Leshy, Qilin, Kitsune, Vetala) kept their English sense in the culture lists but still printed as creature names; the table now carries them too.
+
+### Found (kept)
+
+Menhir (Collins; OED 1819), Afrit (Collins, OED 1712), Kylin (Collins; OED 1857), Lindworm (Collins; OED 1814), Skerry and Skerries (Collins; OED), Wyvern (Collins; OED 1610), Afanc (OED 1573), Fomorian (Collins; OED 1763), Korrigan (OED 1855), Befana (Collins), Tarasque (Collins, as an alternative spelling of "tarrasque"), Bennu (Collins, an alternative spelling of "benu"), Tokoloshe (Collins; OED 1833), Impundulu (Collins), Makara (OED 1873), Mamlambo (OED 1919), Wendigo (Collins; OED "windigo" 1714), Bigfoot (Collins; OED 1833), Ongon (OED 1789), Kraken (Collins; OED 1755), Cenote (Collins), Baba Yaga (OED 1857).
+
+Wyrm has no entry of its own: Collins and the OED list it under "worm", of which it is the Old English form. It is English, not a loanword, and the brief names it, so it stays.
+
+### Not found, so the English sense stands (119 words)
+
+| Word | Replaced by |
+|---|---|
+| Rukh | Roc |
+| Anqa | Great Bird |
+| Wulver | Wolf-Man |
+| Nicor | Water Monster |
+| Knucker | Water Dragon |
+| Gwyllgi | Dark Hound |
+| Tylwyth Teg | Fair Folk |
+| Gwrach Y Rhibyn | Mist Hag |
+| Each-Uisge | Water Horse |
+| Bean Nighe | Washer at the Ford |
+| Cu Sith | Fairy Hound |
+| Nuckelavee | Horse Fiend |
+| Dullahan | Headless Rider |
+| Duffy | Ghost |
+| Morgawr | Sea Serpent |
+| Huldra | Huldre |
+| Gargouille | Gargoyle |
+| Farfadet | Elf |
+| Dame Blanche | White Lady |
+| Kludde | Spectral Hound |
+| Moura Encantada | Enchanted Maiden |
+| Nuberu | Storm Spirit |
+| Basajaun | Wild Man |
+| Cuca | Hag |
+| Sereia | Mermaid |
+| Lupo Mannaro | Werewolf |
+| Monachicchio | House Sprite |
+| Mazzamurello | Imp |
+| Gello | Child-Stealer |
+| Likho | Ill-Luck Spirit |
+| Mokele-Mbembe | River Beast |
+| Fenghuang | Phoenix |
+| Jiangshi | Hopping Corpse |
+| Pixiu | Winged Lion |
+| Yurei | Ghost |
+| Bulgasari | Iron Eater |
+| Imugi | Serpent |
+| Ahuizotl | Water Beast |
+| Nahual | Nagual |
+| Skinwalker | Shapeshifter |
+| Mothman | Winged Man |
+| Hodag | Horned Beast |
+| Qareen | Companion Spirit |
+| Medjed | Veiled Spirit |
+| Inkanyamba | Storm Serpent |
+| Kongamato | Winged Reptile |
+| Abatwa | Tiny Folk |
+| Popobawa | Night Spirit |
+| Chipfalamfula | River Beast |
+| Mngwa | Strange Beast |
+| Mami Wata | Mammy Water |
+| Asanbosam | Forest Ghoul |
+| Sasabonsam | Tree Monster |
+| Ninki Nanka | Swamp Dragon |
+| Mmoatia | Forest Sprite |
+| Obayifo | Witch |
+| Mmuo | Spirit |
+| Simha | Lion |
+| Jangseung | Village Totem |
+| Cipactli | Crocodile Monster |
+| Tzitzimitl | Star Demon |
+| Bozkurt | Grey Wolf |
+| Tulpar | Winged Horse |
+| Su Anasi | Water Mother |
+| Karakoncolos | Night Ghoul |
+| Ejderha | Dragon |
+| Hortlak | Revenant |
+| Zumrud Anka | Emerald Phoenix |
+| Khangarid | Great Bird |
+| Mangus | Monster |
+| Chotgor | Demon |
+| Khiimori | Wind Horse |
+| Olgoi Khorkhoi | Giant Worm |
+| Tsagaan Ebugen | White Elder |
+| Shulmus | Demon |
+| Bahamut | Great Fish |
+| Qilin | Kylin |
+| Nasu | Corpse Demon |
+| Gandarewa | Water Monster |
+| Shirdal | Griffin |
+| Div-E Sefid | White Demon |
+| Nahang | Water Beast |
+| Mardkhora | Manticore |
+| Karshipta | Holy Bird |
+| Druj | Demon of Lies |
+| Hamah | Ghost Bird |
+| Burkut | Golden Eagle |
+| Yuyu | Spirit |
+| Abba Gedam | Hermit Ghost |
+| Tolla | Spirit |
+| Wukro | Spirit |
+| Cheonyeo Gwishin | Maiden Ghost |
+| Samjoko | Three-Legged Crow |
+| Kukulkan | Feathered Serpent |
+| Alux | Sprite |
+| Cin | Djinn |
+| Drac | Water Spirit |
+| Nian | Year Beast |
+| Dokkaebi | Goblin |
+| Gumiho | Nine-Tailed Fox |
+| Haetae | Guardian Lion |
+| Jinniyah | Jinni |
+| Ifrit | Afrit |
+| Pairika | Peri |
+| Debtera'S Spirit | Scholar's Spirit |
+| Ent | Giant |
+| Piskie | Pisky |
+| Spriggan | Treasure Guardian |
+| Draugr | Walking Dead |
+| Lutin | Imp |
+| Xana | Spring Maiden |
+| Trasgu | Hearth Goblin |
+| Santa Compana | Procession of Souls |
+| Folletto | Elf |
+| Leshy | Wood Spirit |
+| Kitsune | Fox Spirit |
+| Vetala | Corpse Spirit |
+| Lich | Corpse-King |
+| Long | Dragon |
+
+Notes. Huldra became Huldre, the spelling Collins has. Ifrit became Afrit, Pairika became Peri and Cin became Djinn, all found. Mardkhora became Manticore (Collins gives it only as the word's source). Lich is found only as the old word for a corpse, so "Lich" in the new entries is now "Corpse-King". Ent (Tolkien's tree-giants) and Bahamut (a famous game dragon) are replaced for being too near fiction as well. **For the owner:** Wendigo (Algonquian) and Skinwalker (Navajo) are other peoples' beings; Wendigo is in Collins and the OED, so it stays in the American list, and Skinwalker was found only as a user submission, so it is replaced. Whether Wendigo should stay is your decision.

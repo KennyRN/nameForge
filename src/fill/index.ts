@@ -6,6 +6,7 @@
 // folk, realms and rivers at M6). Until a source has a resolver the bracket is left as the engine made it,
 // so the filler can be wired in module by module without changing any output on the way.
 
+import { ENGLISH_LAND } from "../styleFaults";
 import FILL from "../data/fill.json";
 import { breaksSaintsOrStones, SACRED_WORDS, SAINT_WORDING } from "../saints";
 
@@ -48,6 +49,8 @@ export interface FillContext {
   onlyLabels?: ReadonlySet<string>;
   /** Brief 5d §14.1 item 3: a `[place]` is filled from settlement names only, never a person's name (the group, bynames, realms and craft modules). */
   settlementPlaces?: boolean;
+  /** Batch 7a-2: high fantasy outside Britain: a people named with an English land word is drawn again. */
+  neutralFolk?: boolean;
   /** Brief 6a Part A §2: set on the second pass over a fill that holds a bracket of its own. */
   nested?: boolean;
   /** The sources' resolvers; the registered ones when absent. */
@@ -214,6 +217,8 @@ const breaksFill = (fill: string, ctx: FillContext, era: FillEra): boolean =>
  * - within one name two brackets with the same label get different fills;
  * - labels with no source, no resolver, or on the stay-bracketed list are left as they are.
  */
+const englishFolk = (ctx: FillContext, source: string, fill: string) => !!ctx.neutralFolk && source === "folk" && ENGLISH_LAND.test(fill);
+
 export function fillSlots(name: string, ctx: FillContext): string {
   const resolvers = ctx.resolvers ?? REGISTERED;
   const era = fillEra(ctx.era);
@@ -253,9 +258,9 @@ export function fillSlots(name: string, ctx: FillContext): string {
       for (let attempt = 0; attempt < tries; attempt++) {
         standIn = false;
         fill = resolver({ standsIn: () => { standIn = true; }, label: key, source: info.source, slot, culture: ctx.culture, saintCulture: ctx.saintCulture, saintEra: ctx.saintEra, era, period, region: ctx.region, biome: ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...(plain ? { plain } : {}), ...(place ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...(placeBefore ? { placeBefore } : {}), ...(ctx.settlementPlaces ? { settlementPlaces: true } : {}) } : {}), avoid });
-        if (fill === undefined || (!avoid.has(fill) && !/\[/.test(fill) && !breaksFill(fill, ctx, era) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive && READS_AS_WORD.has(fill.toLowerCase())))) break;
+        if (fill === undefined || (!avoid.has(fill) && !/\[/.test(fill) && !breaksFill(fill, ctx, era) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive && READS_AS_WORD.has(fill.toLowerCase())) && !englishFolk(ctx, info.source, fill))) break;
       }
-      if (fill === undefined || breaksFill(fill, ctx, era)) return whole;
+      if (fill === undefined || breaksFill(fill, ctx, era) || englishFolk(ctx, info.source, fill)) return whole;
       fill = fill.trim();
       standInFill = standIn;
       // Brief 6a Part A §2: a fill that is itself a drawn name with a bracket of its own (a realm "of [dynasty]") has that bracket filled once; one that still has a bracket leaves the label as it was.

@@ -38,7 +38,13 @@
  "{hfMark} Beck": [
   "high-fantasy"
  ],
+ "{hfMark} Cascade": [
+  "high-fantasy"
+ ],
  "{hfMark} Clearing": [
+  "high-fantasy"
+ ],
+ "{hfMark} County": [
   "high-fantasy"
  ],
  "{hfMark} Cove": [
@@ -89,10 +95,16 @@
  "{hfMark} Passage": [
   "high-fantasy"
  ],
+ "{hfMark} Pasture": [
+  "high-fantasy"
+ ],
  "{hfMark} Path": [
   "high-fantasy"
  ],
  "{hfMark} Ridge": [
+  "high-fantasy"
+ ],
+ "{hfMark} Rise": [
   "high-fantasy"
  ],
  "{hfMark} Road": [
@@ -110,6 +122,18 @@
  "{hfMark} Stones": [
   "high-fantasy"
  ],
+ "{hfMark} Stream": [
+  "high-fantasy"
+ ],
+ "{hfMark} Swamp": [
+  "high-fantasy"
+ ],
+ "{hfMark} Township": [
+  "high-fantasy"
+ ],
+ "{hfMark} Valley": [
+  "high-fantasy"
+ ],
  "{hfMark} Water": [
   "high-fantasy"
  ],
@@ -120,6 +144,9 @@
   "high-fantasy"
  ],
  "{hfOwner:poss} Cove": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Crest": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Down": [
@@ -155,6 +182,9 @@
  "{hfOwner:poss} Holm": [
   "high-fantasy"
  ],
+ "{hfOwner:poss} Homestead": [
+  "high-fantasy"
+ ],
  "{hfOwner:poss} Horn": [
   "high-fantasy"
  ],
@@ -164,10 +194,16 @@
  "{hfOwner:poss} Isle": [
   "high-fantasy"
  ],
+ "{hfOwner:poss} Islet": [
+  "high-fantasy"
+ ],
  "{hfOwner:poss} Leap": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Menhir": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Mound": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Ness": [
@@ -180,6 +216,12 @@
   "high-fantasy"
  ],
  "{hfOwner:poss} Pillar": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Plot": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Point": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Quag": [
@@ -198,6 +240,15 @@
   "high-fantasy"
  ],
  "{hfOwner:poss} Tor": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Upland": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Village": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Water": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Way": [
@@ -228,6 +279,9 @@
   "high-fantasy"
  ],
  "{mythBeast} Country": [
+  "high-fantasy"
+ ],
+ "{mythBeast} County": [
   "high-fantasy"
  ],
  "{mythBeast} Falls": [
@@ -330,6 +384,9 @@
   "high-fantasy"
  ],
  "{mythBeast} Vale": [
+  "high-fantasy"
+ ],
+ "{mythBeast} Village": [
   "high-fantasy"
  ],
  "{mythBeast} World": [
@@ -740,6 +797,9 @@
   "high-fantasy",
   "contemporary-fantasy"
  ],
+ "Blackrune Homestead": [
+  "high-fantasy"
+ ],
  "Blackrune Steading": [
   "high-fantasy"
  ],
@@ -940,6 +1000,12 @@
  "Combe of the Piskies": [
   "high-fantasy"
  ],
+ "Corpse-King Hill": [
+  "high-fantasy"
+ ],
+ "Corpse-King Tor": [
+  "high-fantasy"
+ ],
  "Corpse-Light Creek": [
   "high-fantasy"
  ],
@@ -1117,7 +1183,13 @@
  "Djinn's Isle": [
   "high-fantasy"
  ],
+ "Dolphin Frolic Bay": [
+  "high-fantasy"
+ ],
  "Doom Wyrm Howe": [
+  "high-fantasy"
+ ],
+ "Doom Wyrm Mound": [
   "high-fantasy"
  ],
  "Doomrune": [
@@ -1289,6 +1361,9 @@
  "Dragonwatch Howe": [
   "high-fantasy"
  ],
+ "Dragonwatch Mound": [
+  "high-fantasy"
+ ],
  "Dream-Reader": [
   "high-fantasy"
  ],
@@ -1341,6 +1416,9 @@
   "high-fantasy"
  ],
  "Drowned Isle": [
+  "high-fantasy"
+ ],
+ "Drowned King's Lake": [
   "high-fantasy"
  ],
  "Drowned King's Mere": [
@@ -2315,6 +2393,9 @@
  "Graveghast Parish": [
   "high-fantasy"
  ],
+ "Graveghast Village": [
+  "high-fantasy"
+ ],
  "Great Orrery": [
   "steampunk"
  ],
@@ -2693,7 +2774,13 @@
  "Honeymead Holm": [
   "high-fantasy"
  ],
+ "Honeymead Island": [
+  "high-fantasy"
+ ],
  "Honeyspell Dale": [
+  "high-fantasy"
+ ],
+ "Honeyspell Vale": [
   "high-fantasy"
  ],
  "Horned God": [
@@ -2794,6 +2881,9 @@
   "high-fantasy"
  ],
  "Immortals' Shrine": [
+  "high-fantasy"
+ ],
+ "Imp's Turnip Patch": [
   "high-fantasy"
  ],
  "Imperial Air Road": [
@@ -3138,9 +3228,6 @@
  "Ley Line": [
   "contemporary-fantasy"
  ],
- "Lich Tor": [
-  "high-fantasy"
- ],
  "Lightning": [
   "high-fantasy"
  ],
@@ -3164,6 +3251,9 @@
  ],
  "Lightning Spire": [
   "steampunk"
+ ],
+ "Little Spellbinding": [
+  "high-fantasy"
  ],
  "Little Spellbinding-in-the-Wold": [
   "high-fantasy"
@@ -3439,10 +3529,16 @@
  "Merry": [
   "high-fantasy"
  ],
+ "Merry Mermaid Passage": [
+  "high-fantasy"
+ ],
  "Merry Merrow Gut": [
   "high-fantasy"
  ],
  "Merry Pixies": [
+  "high-fantasy"
+ ],
+ "Merry Revellers": [
   "high-fantasy"
  ],
  "mirror": [
@@ -3473,6 +3569,9 @@
   "high-fantasy"
  ],
  "Moonbarley Acre": [
+  "high-fantasy"
+ ],
+ "Moonmilk": [
   "high-fantasy"
  ],
  "Moonshell Hollow Cove": [
@@ -3817,6 +3916,9 @@
  "Night of the Fair Folk / Night of the Wild Hunt / Night of Ghosts": [
   "high-fantasy",
   "contemporary-fantasy"
+ ],
+ "Nightharvest Farmstead": [
+  "high-fantasy"
  ],
  "Nightharvest Grange": [
   "high-fantasy"
@@ -4376,6 +4478,9 @@
  "Pirate Pixie Cove": [
   "high-fantasy"
  ],
+ "Pirate Sprite Cove": [
+  "high-fantasy"
+ ],
  "Pisky": [
   "high-fantasy"
  ],
@@ -4744,6 +4849,9 @@
  "Sea Maiden Island": [
   "high-fantasy"
  ],
+ "Sea Maiden's Cradle": [
+  "high-fantasy"
+ ],
  "Sea Monster": [
   "high-fantasy"
  ],
@@ -5026,6 +5134,9 @@
   "high-fantasy",
   "contemporary-fantasy"
  ],
+ "Snoring-under-Thatch": [
+  "high-fantasy"
+ ],
  "Snow Woman": [
   "high-fantasy"
  ],
@@ -5218,6 +5329,9 @@
  "Star-Iron": [
   "high-fantasy"
  ],
+ "Star-Orchard Farm": [
+  "high-fantasy"
+ ],
  "Star-Orchard Grange": [
   "high-fantasy"
  ],
@@ -5332,6 +5446,9 @@
  "Sunfire Gold Shallows": [
   "high-fantasy"
  ],
+ "Sunfire Valley": [
+  "high-fantasy"
+ ],
  "Sunken Bell": [
   "high-fantasy"
  ],
@@ -5431,6 +5548,9 @@
  "The {hfAdj} Close": [
   "high-fantasy"
  ],
+ "The {hfAdj} Counties": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Cove": [
   "high-fantasy"
  ],
@@ -5447,6 +5567,9 @@
   "high-fantasy"
  ],
  "The {hfAdj} Falls": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Farmstead": [
   "high-fantasy"
  ],
  "The {hfAdj} Field": [
@@ -5467,6 +5590,9 @@
  "The {hfAdj} Grove": [
   "high-fantasy"
  ],
+ "The {hfAdj} Gulf": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Head": [
   "high-fantasy"
  ],
@@ -5474,6 +5600,12 @@
   "high-fantasy"
  ],
  "The {hfAdj} Isle": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Islet": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Lake": [
   "high-fantasy"
  ],
  "The {hfAdj} Marsh": [
@@ -5528,6 +5660,9 @@
   "high-fantasy"
  ],
  "The {hfAdj} Trade Road": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Uplands": [
   "high-fantasy"
  ],
  "The {hfAdj} Vale": [
@@ -5638,6 +5773,9 @@
  "The Bone Blossom Lea": [
   "high-fantasy"
  ],
+ "The Bone Blossom Pasture": [
+  "high-fantasy"
+ ],
  "The Bone Wyrm Desert": [
   "high-fantasy"
  ],
@@ -5725,6 +5863,9 @@
  "The Country That Is Not Mapped": [
   "high-fantasy"
  ],
+ "The County of Odd Doors": [
+  "high-fantasy"
+ ],
  "The Cove Beneath the Waves": [
   "high-fantasy"
  ],
@@ -5758,6 +5899,9 @@
  "The Dancing Pixie Edge": [
   "high-fantasy"
  ],
+ "The Dancing Sprite Edge": [
+  "high-fantasy"
+ ],
  "The Dancing Toadstool Ring": [
   "high-fantasy"
  ],
@@ -5767,6 +5911,9 @@
  "The Desert That Sings at Dusk": [
   "high-fantasy"
  ],
+ "The District That Moves at Midsummer": [
+  "high-fantasy"
+ ],
  "The Djinn's Footstool": [
   "high-fantasy"
  ],
@@ -5774,6 +5921,9 @@
   "high-fantasy"
  ],
  "The Dolphin Bard's Run": [
+  "high-fantasy"
+ ],
+ "The Domain of the High Mages": [
   "high-fantasy"
  ],
  "The Downs of the Chalk Dragon": [
@@ -5811,6 +5961,9 @@
   "high-fantasy"
  ],
  "the Drowned King": [
+  "high-fantasy"
+ ],
+ "The Dumpling Wizard's County": [
   "high-fantasy"
  ],
  "The Dumpling Wizard's Hundred": [
@@ -5891,7 +6044,13 @@
  "The Frog Prince's Fen": [
   "high-fantasy"
  ],
+ "The Frog Prince's Marsh": [
+  "high-fantasy"
+ ],
  "The Gallows Wyrm Downs": [
+  "high-fantasy"
+ ],
+ "The Gallows Wyrm Heights": [
   "high-fantasy"
  ],
  "the Gaslight Rooms": [
@@ -5903,16 +6062,28 @@
  "The Giant's Picnic Downs": [
   "high-fantasy"
  ],
+ "The Giant's Picnic Uplands": [
+  "high-fantasy"
+ ],
  "The Giant's Smallholding": [
   "high-fantasy"
  ],
- "The Gibbet Road of the Lich": [
+ "The Gibbet Road of the Corpse-King": [
+  "high-fantasy"
+ ],
+ "The Gibbet Wyrm District": [
   "high-fantasy"
  ],
  "The Gibbet Wyrm Edge": [
   "high-fantasy"
  ],
  "The Gibbet Wyrm Riding": [
+  "high-fantasy"
+ ],
+ "The Giggling Giant's Humpback": [
+  "high-fantasy"
+ ],
+ "The Giggling Giants' District": [
   "high-fantasy"
  ],
  "The Giggling Wood": [
@@ -5930,16 +6101,25 @@
  "The Glass-Still Ocean of Voices": [
   "high-fantasy"
  ],
+ "The Gnome Pedlars' Run": [
+  "high-fantasy"
+ ],
  "the Goblin's Rest": [
   "high-fantasy"
  ],
  "The Golden Dragon Dunes": [
   "high-fantasy"
  ],
+ "The Golden Hen Farm": [
+  "high-fantasy"
+ ],
  "The Golden Hen Manor Farm": [
   "high-fantasy"
  ],
  "The Grass That Walks by Night": [
+  "high-fantasy"
+ ],
+ "The Grave-Wraith Uplands": [
   "high-fantasy"
  ],
  "The Grave-Wraith Wolds": [
@@ -5963,10 +6143,19 @@
  "The Grove of the Star Throne": [
   "high-fantasy"
  ],
+ "The Grumbling Ogre's Pen": [
+  "high-fantasy"
+ ],
  "The Gullet of the Deep Wyrm": [
   "high-fantasy"
  ],
  "The Hag Queen's Eyot": [
+  "high-fantasy"
+ ],
+ "The Hag Queen's Islet": [
+  "high-fantasy"
+ ],
+ "The Hanged Giant's Cascade": [
   "high-fantasy"
  ],
  "The Hanged Giant's Force": [
@@ -5978,10 +6167,16 @@
  "The Heath of Second Sight": [
   "high-fantasy"
  ],
+ "The Heath of Wrong Turnings": [
+  "high-fantasy"
+ ],
  "the Hermit Wizard's Kettle Stone": [
   "high-fantasy"
  ],
  "The Heron Wizard's Holm": [
+  "high-fantasy"
+ ],
+ "The Heron Wizard's Islet": [
   "high-fantasy"
  ],
  "The High King's Rampart": [
@@ -6011,6 +6206,9 @@
  "The Hobgoblin's Pinfold": [
   "high-fantasy"
  ],
+ "The Hollow County": [
+  "high-fantasy"
+ ],
  "The Hollow Hill of Echoes": [
   "high-fantasy"
  ],
@@ -6023,7 +6221,13 @@
  "The Hollow King's Spire": [
   "high-fantasy"
  ],
+ "The Hollow Where Yesterday Lingers": [
+  "high-fantasy"
+ ],
  "The Honeyed Fey Bower": [
+  "high-fantasy"
+ ],
+ "The House Spirit's Back Garden": [
   "high-fantasy"
  ],
  "The Hundred of Odd Doors": [
@@ -6059,6 +6263,12 @@
  "The Isle That Is a Shell": [
   "high-fantasy"
  ],
+ "The Islet That Drifts Upstream": [
+  "high-fantasy"
+ ],
+ "The Jolly Frog King's Lake": [
+  "high-fantasy"
+ ],
  "The Jolly Kelpie Mere": [
   "high-fantasy"
  ],
@@ -6068,6 +6278,9 @@
  "The Kraken Tarn": [
   "high-fantasy"
  ],
+ "The Kraken's Pool": [
+  "high-fantasy"
+ ],
  "The Kraken's Throat": [
   "high-fantasy"
  ],
@@ -6075,6 +6288,9 @@
   "high-fantasy"
  ],
  "The Lake That Dreams of the Sea": [
+  "high-fantasy"
+ ],
+ "The Lake with No Bottom": [
   "high-fantasy"
  ],
  "The Land of Plentiful Pies": [
@@ -6095,7 +6311,16 @@
  "The Market Way of Shadows": [
   "high-fantasy"
  ],
+ "The Marsh of the Sunken Crown": [
+  "high-fantasy"
+ ],
+ "The Marsh of Upturned Stars": [
+  "high-fantasy"
+ ],
  "The Marsh That Dreams": [
+  "high-fantasy"
+ ],
+ "The Marsh-Light Dancing Ground": [
   "high-fantasy"
  ],
  "The Meadow Always at Noon": [
@@ -6131,6 +6356,9 @@
  "The Mirror of the Star Throne": [
   "high-fantasy"
  ],
+ "The Moon Queen's Marshlands": [
+  "high-fantasy"
+ ],
  "The Moon Queen's Mere-Lands": [
   "high-fantasy"
  ],
@@ -6150,6 +6378,9 @@
   "high-fantasy"
  ],
  "The Mountains That Walk": [
+  "high-fantasy"
+ ],
+ "The Napping Seal Strand": [
   "high-fantasy"
  ],
  "The Napping Selkie Strand": [
@@ -6179,6 +6410,9 @@
  "The Passage of the Drowned Oath": [
   "high-fantasy"
  ],
+ "The Pasture of Talking Flowers": [
+  "high-fantasy"
+ ],
  "The Path Walked Only Backward": [
   "high-fantasy"
  ],
@@ -6204,6 +6438,9 @@
   "high-fantasy"
  ],
  "The Phoenix Lea": [
+  "high-fantasy"
+ ],
+ "The Phoenix Pasture": [
   "high-fantasy"
  ],
  "The Phoenix Spice Road": [
@@ -6236,6 +6473,9 @@
  "The Plain Where Echoes Graze": [
   "high-fantasy"
  ],
+ "The Plum Pudding Hill": [
+  "high-fantasy"
+ ],
  "The Processional of the Dragon Throne": [
   "high-fantasy"
  ],
@@ -6245,13 +6485,16 @@
  "The Rainbow Pixie Force": [
   "high-fantasy"
  ],
+ "The Rainbow Sprite Cascade": [
+  "high-fantasy"
+ ],
  "The Rampart of the Star Queen": [
   "high-fantasy"
  ],
  "The Realm Behind the Mist": [
   "high-fantasy"
  ],
- "The Realm of the Lich Lord": [
+ "The Realm of the Corpse Lord": [
   "high-fantasy"
  ],
  "The Reef That Shifts at Night": [
@@ -6320,6 +6563,9 @@
  "The Skipping Pixie Wolds": [
   "high-fantasy"
  ],
+ "The Skipping Sprite Uplands": [
+  "high-fantasy"
+ ],
  "The Skull of the Last Giant": [
   "high-fantasy"
  ],
@@ -6338,6 +6584,9 @@
  "The Snoring Giant": [
   "high-fantasy"
  ],
+ "The Sprites' Tangle": [
+  "high-fantasy"
+ ],
  "The Stair to the Throne of Stars": [
   "high-fantasy"
  ],
@@ -6354,6 +6603,9 @@
   "high-fantasy"
  ],
  "The Starlit Sanctuary Holm": [
+  "high-fantasy"
+ ],
+ "The Starlit Sanctuary Islet": [
   "high-fantasy"
  ],
  "the Stone Knight": [
@@ -6377,10 +6629,13 @@
  "The Sunfire Crests": [
   "high-fantasy"
  ],
+ "The Sunfire Uplands": [
+  "high-fantasy"
+ ],
  "The Sunfire Wolds": [
   "high-fantasy"
  ],
- "The Swallowing Lich Mire": [
+ "The Swallowing Corpse-King Mire": [
   "high-fantasy"
  ],
  "The Teeth of Yesterday": [
@@ -6390,6 +6645,9 @@
   "high-fantasy"
  ],
  "the Temple Seen Only by Moonlight": [
+  "high-fantasy"
+ ],
+ "The Throne Hill of the Elf Kings": [
   "high-fantasy"
  ],
  "The Throne of Stars": [
@@ -6413,6 +6671,12 @@
  "The Tipsy Dryad's Copse": [
   "high-fantasy"
  ],
+ "The Township of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "The Township of the Star Spire": [
+  "high-fantasy"
+ ],
  "the Troll and Toadstool": [
   "high-fantasy"
  ],
@@ -6431,16 +6695,34 @@
  "The Unicorns' Nursery": [
   "high-fantasy"
  ],
+ "The Uplands of the Chalk Dragon": [
+  "high-fantasy"
+ ],
+ "The Uplands That Turn Over": [
+  "high-fantasy"
+ ],
  "The Vale of Everlasting Kings": [
   "high-fantasy"
  ],
  "The Vale of Long Naps": [
   "high-fantasy"
  ],
+ "The Valley of Dry Bones": [
+  "high-fantasy"
+ ],
  "The Valley Without Echoes": [
   "high-fantasy"
  ],
  "The Vanishing Moon Shoals": [
+  "high-fantasy"
+ ],
+ "The Village of Empty Cradles": [
+  "high-fantasy"
+ ],
+ "The Village of the Dragon Bell": [
+  "high-fantasy"
+ ],
+ "The Village with Two Midnights": [
   "high-fantasy"
  ],
  "The Walrus Wizard's Wallow": [
@@ -6456,6 +6738,12 @@
   "high-fantasy"
  ],
  "The Weeping Oath Burn": [
+  "high-fantasy"
+ ],
+ "The Weeping Oath River": [
+  "high-fantasy"
+ ],
+ "The Weeping Wyrm Moorland": [
   "high-fantasy"
  ],
  "The Weeping Wyrm Moss": [
@@ -6479,6 +6767,9 @@
  "The Wishing Troll": [
   "high-fantasy"
  ],
+ "the Wishing Well of the Laughing Maidens": [
+  "high-fantasy"
+ ],
  "the Wishing Well of the Pixies": [
   "high-fantasy"
  ],
@@ -6496,6 +6787,9 @@
   "high-fantasy"
  ],
  "The Wyrm-Blighted Weald": [
+  "high-fantasy"
+ ],
+ "The Wyrm-Blighted Woods": [
   "high-fantasy"
  ],
  "The Wyrm-Blood Altar": [
@@ -7646,6 +7940,9 @@
   "high-fantasy"
  ],
  "Wyrmblood Beck": [
+  "high-fantasy"
+ ],
+ "Wyrmblood Stream": [
   "high-fantasy"
  ],
  "Wyrmbone Ridge": [

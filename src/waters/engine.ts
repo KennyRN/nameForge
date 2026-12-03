@@ -4,6 +4,7 @@
 // and reuses its places, peoples, kingdoms and capitals, the group engine's weighted draws and tone
 // factor, the river and vessel engines, the star draw and the space safeguards. No Obsidian imports.
 
+import { WordSpread, isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures, saintsAllowed } from "../saints";
@@ -479,7 +480,7 @@ function token(ctx: Ctx, name: string): VocabEntry | string | undefined {
     case "number":
       return listWord(ctx, "number");
     case "folk":
-      return placeholders ? PLACEHOLDER("folk") : routeFolk(ctx.culture.key, rng, ctx.catalogue);
+      return placeholders ? PLACEHOLDER("folk") : neutralFolk(() => routeFolk(ctx.culture.key, rng, ctx.catalogue), { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic });
     case "person": {
       if (placeholders) return PLACEHOLDER("person");
       const names = personNames(ctx.culture.key);
@@ -642,7 +643,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
   if (options.culture === "celtic" && options.region && options.region !== "all") options = { ...options, ...readCelticView("celtic", options.region) };
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateWatersNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: !!options.era && ["ST", "MO", "NF", "IS"].includes(options.era) });
+  if (fillMode) return fillPeopleBatch(generateWatersNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: !!options.era && ["ST", "MO", "NF", "IS"].includes(options.era) });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   let rng = mulberry32(seed);
   const notices: string[] = [];
@@ -794,6 +795,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
     // Brief 5b §12.3: a name that is a real town ("South Bath") is drawn again.
     if (!hyper && isRealTownName(text)) return false;
     if (OWN_FILL_CULTURES.includes(culture.key) && hasEnglishRank(text)) return false;
+    if (isHighFantasy({ era, fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)) return false;
     return true;
   };
 
@@ -906,6 +908,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
   };
 
   const seen = new Set<string>();
+  const spread = new WordSpread(count, { era, fantastic });
   const names: WatersName[] = [];
   for (let attempt = 0; attempt < count * 50 && names.length < count; attempt++) {
     const name = oneName();
@@ -916,7 +919,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
     }
     name.text = combeFor(name.text, culture.key, region);
     const key = name.text.toLowerCase();
-    if (seen.has(key)) continue;
+    if (seen.has(key) || !spread.take(name.text)) continue;
     seen.add(key);
     names.push(name);
   }

@@ -1,5 +1,6 @@
 // Shared tables brief §8: mythic creatures per culture. Obsidian-free; reads its own JSON.
 import data from "./data/creatures.json";
+import english from "./data/creature-english.json";
 
 export type Habitat = "mountain" | "forest" | "water" | "sea" | "moor" | "desert" | "sky" | "underground" | "home";
 export interface Creature {
@@ -20,3 +21,7 @@ export function mergeCreatures<T extends { w: string }>(pool: T[], culture = "ge
   const have = new Set(pool.map((e) => e.w.toLowerCase()));
   for (const c of creaturesFor(culture)) if (!have.has(title(c.name).toLowerCase())) pool.push({ w: title(c.name), t: c.tones } as unknown as T);
 }
+
+const ENGLISH = (english as unknown as { highFantasy: Record<string, string> }).highFantasy;
+/** A creature's name as high fantasy writes it: where Collins and the OED don't have the word, its English sense (docs/loanwords.md); otherwise the name itself. Other styles read it unchanged. */
+export const creatureWord = (name: string, style: string | undefined): string => (style === "high-fantasy" ? ENGLISH[name] ?? name : name);

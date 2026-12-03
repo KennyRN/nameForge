@@ -90561,6 +90561,6387 @@ var people_default = {
   saints: { _about: "Brief \xA716: one list of real saints for each culture that names saints, written by scripts/make-saints.mjs (content: scripts/saints/data.mjs). A row is [name, weight, first era, '?' when not confirmed]. Which eras a culture names saints in is lens.json saintEras. Drafts.", universal: ["Mary", "Joseph", "Anne", "Hanna", "Mary Magdalene", "John the Baptist", "Michael", "Gabriel", "Raphael", "Peter", "Paul", "James", "Andrew", "Matthew", "Bartholomew", "Thomas", "Philip", "Simon", "Jude", "Matthias", "Mark", "Luke", "Stephen", "Lawrence", "Sebastian", "George", "Nicholas", "Martin", "Francis", "Anthony", "Benedict", "Dominic", "Christopher", "Catherine", "Margaret", "Agnes", "Cecilia", "Lucy", "Barbara", "Helena"], colonialUniversal: ["Mary", "John the Baptist", "Michael", "Gabriel", "Raphael", "Peter", "Paul", "James", "Andrew", "Matthew", "Bartholomew", "Thomas", "Philip", "Simon", "Jude", "Matthias"], claims: { "norman-british": ["George"], scottish: ["Andrew", "Margaret"], french: ["Martin"], spanish: ["James"], portuguese: ["Anthony"], italian: ["Francis", "Benedict", "Anthony", "Lucy"], slavic: ["Nicholas"], egyptian: ["Mark"], ethiopian: ["George"] }, mixes: { general: ["norman-british"], english: ["norman-british"], celtic: ["welsh", "scottish", "irish", "cornish"], iberian: ["spanish", "portuguese"], "greek-byzantine": ["byzantine"], germanic: ["anglo-saxon", "norman-british", "scandinavian", "german", "dutch"], mediterranean: ["byzantine", "italian"] }, lists: { welsh: [["David", 10, "MD"], ["Teilo", 10, "MD"], ["Dyfrig", 10, "MD"], ["Illtyd", 10, "MD"], ["Padarn", 10, "MD"], ["Beuno", 7, "MD"], ["Deiniol", 7, "MD"], ["Cadog", 7, "MD"], ["Winifred", 7, "MD"], ["Dwynwen", 7, "MD"], ["Melangell", 5, "MD"], ["Non", 5, "MD"], ["Cybi", 5, "MD"], ["Seiriol", 5, "MD"], ["Tydfil", 5, "MD"], ["Asaph", 5, "MD"], ["Dyfnog", 3, "MD"], ["Elian", 3, "MD"], ["Collen", 3, "MD"], ["Brynach", 3, "MD"], ["Cynog", 3, "MD"], ["Tysilio", 3, "MD"], ["Cadfan", 3, "MD"], ["Mary", 5, "MD"]], scottish: [["Columba", 10, "MD"], ["Kentigern", 10, "MD"], ["Ninian", 10, "MD"], ["Moluag", 10, "MD"], ["Adomnan", 10, "MD"], ["Margaret", 10, "MD"], ["Machar", 7, "MD"], ["Serf", 7, "MD"], ["Cuthbert", 7, "MD"], ["Drostan", 7, "MD"], ["Fillan", 5, "MD"], ["Maelrubha", 5, "MD"], ["Brendan", 5, "MD"], ["Donnan", 5, "MD"], ["Bride", 5, "MD"], ["Ethernan", 3, "MD"], ["Kessog", 3, "MD"], ["Blane", 3, "MD"], ["Comgall", 3, "MD"], ["Magnus", 3, "MD"], ["Duthac", 3, "MD"], ["Baithene", 3, "MD"], ["Bega", 3, "MD"], ["Andrew", 10, "MD"]], irish: [["Patrick", 10, "MD"], ["Brigid", 10, "MD"], ["Columba", 10, "MD"], ["Brendan", 10, "MD"], ["Kevin", 10, "MD"], ["Declan", 7, "MD"], ["Finbar", 7, "MD"], ["Malachy", 7, "MD"], ["Laurence O'Toole", 7, "MD"], ["Comgall", 7, "MD"], ["Aidan", 5, "MD"], ["Senan", 5, "MD"], ["Enda", 5, "MD"], ["Ita", 5, "MD"], ["Dympna", 5, "MD"], ["Gobnait", 5, "MD"], ["Attracta", 3, "MD"], ["Fintan", 3, "MD"], ["Colman", 3, "MD"], ["Kieran", 3, "MD"], ["Molaise", 3, "MD"], ["Mochua", 3, "MD"], ["Canice", 3, "MD"], ["Fursey", 3, "MD"], ["Fiacre", 3, "MD"]], cornish: [["Piran", 10, "MD"], ["Petroc", 10, "MD"], ["Constantine", 10, "MD"], ["Mawgan", 10, "MD"], ["Ruan", 10, "MD"], ["Tudy", 7, "MD"], ["Budoc", 7, "MD"], ["Cadoc", 7, "MD"], ["Kea", 7, "MD"], ["Germoe", 7, "MD"], ["Gluvias", 5, "MD"], ["Neot", 5, "MD"], ["Samson", 5, "MD"], ["Winnoc", 5, "MD"], ["Cleer", 5, "MD"], ["Morwenna", 5, "MD"], ["Wenna", 3, "MD"], ["Newlina", 3, "MD"], ["Ia", 3, "MD"], ["Keyne", 3, "MD"], ["Breaca", 3, "MD"], ["Endelienta", 3, "MD"], ["Elwyn", 3, "MD"], ["Mabena", 3, "MD"], ["Meriadoc", 3, "MD"]], "anglo-saxon": [["Aidan", 10, "MD"], ["Bede", 10, "MD"], ["Cuthbert", 10, "MD"], ["Wilfrid", 10, "MD"], ["Oswald", 10, "MD"], ["Chad", 7, "MD"], ["Dunstan", 7, "MD"], ["Swithun", 7, "MD"], ["Aldhelm", 7, "MD"], ["Botolph", 7, "MD"], ["Guthlac", 5, "MD"], ["Edmund", 5, "MD"], ["Alphege", 5, "MD"], ["Cedd", 5, "MD"], ["Etheldreda", 5, "MD"], ["Hilda", 5, "MD"], ["Ebba", 3, "MD"], ["Frideswide", 3, "MD"], ["Ethelburga", 3, "MD"], ["Werburga", 3, "MD"], ["Mildred", 3, "MD"], ["Kenelm", 3, "MD"], ["Birinus", 3, "MD"], ["Edith", 3, "MD"]], "norman-british": [["Thomas Becket", 10, "MD"], ["Edmund", 10, "MD"], ["Dunstan", 10, "MD"], ["Cuthbert", 10, "MD"], ["Alban", 10, "MD"], ["Botolph", 7, "MD"], ["Swithun", 7, "MD"], ["Chad", 7, "MD"], ["Aidan", 7, "MD"], ["Hugh", 7, "MD"], ["Anselm", 5, "MD"], ["Wilfrid", 5, "MD"], ["Oswald", 5, "MD"], ["Edward", 5, "MD"], ["Etheldreda", 5, "MD"], ["Frideswide", 5, "MD"], ["Hilda", 3, "MD"], ["Mildred", 3, "MD"], ["Werburga", 3, "MD"], ["Bede", 3, "MD"], ["Columba", 3, "MD"], ["Margaret", 5, "MD"], ["Katherine", 3, "MD"], ["Agnes", 5, "MD"], ["Ursula", 3, "MD"], ["George", 10, "MD"], ["Cecilia", 5, "MD"], ["Helena", 5, "MD"], ["John the Baptist", 5, "MD"]], french: [["Martin", 10, "MD"], ["Denis", 10, "MD"], ["Hilaire", 10, "MD"], ["Genevieve", 10, "MD"], ["Radegonde", 10, "MD"], ["Louis", 7, "MD"], ["Remi", 7, "MD"], ["Germain", 7, "MD"], ["Bernard", 7, "MD"], ["Eloi", 7, "MD"], ["Medard", 5, "MD"], ["Aignan", 5, "MD"], ["Loup", 5, "MD"], ["Honorat", 5, "MD"], ["Cesaire", 5, "MD"], ["Yves", 5, "MD"], ["Maclou", 3, "MD"], ["Wandrille", 3, "MD"], ["Philibert", 3, "MD"], ["Leger", 3, "MD"], ["Odile", 3, "MD"], ["Foy", 3, "MD"], ["Quentin", 3, "MD"], ["Sernin", 3, "MD"], ["Joan", 3, "ST"], ["Therese", 3, "MO"], ["Bernadette", 3, "MO"], ["Francis", 5, "MD"], ["Vincent", 3, "MD"], ["Benedict", 5, "MD"], ["Dominic", 5, "MD"], ["Joseph", 5, "MD"], ["John the Baptist", 5, "MD"]], german: [["Boniface", 10, "MD"], ["Elisabeth", 10, "MD"], ["Hildegard", 10, "MD"], ["Ulrich", 10, "MD"], ["Willibald", 10, "MD"], ["Kilian", 7, "MD"], ["Gall", 7, "MD"], ["Otmar", 7, "MD"], ["Wolfgang", 7, "MD"], ["Bruno", 7, "MD"], ["Norbert", 5, "MD"], ["Konrad", 5, "MD"], ["Bernward", 5, "MD"], ["Adalbert", 5, "MD"], ["Ansgar", 5, "MD"], ["Lambert", 5, "MD"], ["Gertrud", 3, "MD"], ["Hedwig", 3, "MD"], ["Kunigunde", 3, "MD"], ["Walburga", 3, "MD"], ["Ottilie", 3, "MD"], ["Corbinian", 3, "MD"], ["Emmeram", 3, "MD"], ["Liborius", 3, "MD"], ["Sebaldus", 3, "MD"], ["Heribert", 3, "MD"], ["Albert", 3, "MD"], ["Edith Stein", 3, "MO"]], dutch: [["Willibrord", 10, "MD"], ["Servatius", 10, "MD"], ["Lebuin", 10, "MD"], ["Ludger", 10, "MD"], ["Bavo", 10, "MD"], ["Lambert", 7, "MD"], ["Gertrude", 7, "MD"], ["Amand", 7, "MD"], ["Remaclus", 7, "MD"], ["Odulf", 7, "MD"], ["Boniface", 5, "MD"], ["Plechelm", 5, "MD"], ["Wiro", 5, "MD"], ["Otger", 5, "MD"], ["Adalbert", 5, "MD"], ["Jeron", 5, "MD"], ["Werenfried", 3, "MD"], ["Engelmund", 3, "MD"], ["Radboud", 3, "MD"], ["Frederick", 3, "MD"], ["Wulfram", 3, "MD"], ["Hubert", 3, "MD"], ["Marchelm", 3, "MD"], ["Liduina", 3, "MD"], ["Titus", 3, "MO"], ["Ursula", 3, "MD"], ["Peter", 5, "MD"]], italian: [["Catherine of Siena", 10, "MD"], ["Clare", 10, "MD"], ["Ambrose", 10, "MD"], ["Januarius", 10, "MD"], ["Rosalia", 10, "EM"], ["Zeno", 7, "MD"], ["Petronius", 7, "MD"], ["Gaudentius", 7, "MD"], ["Frediano", 7, "MD"], ["Geminianus", 7, "MD"], ["Ubaldus", 5, "MD"], ["Agatha", 5, "MD"], ["Syrus", 5, "MD"], ["Prosdocimus", 5, "MD"], ["Romuald", 5, "MD"], ["John Gualbert", 5, "MD"], ["Ranieri", 3, "MD"], ["Bernardine", 3, "MD"], ["Apollinaris", 3, "MD"], ["Vigilius", 3, "MD"], ["Ansanus", 3, "MD"], ["Charles Borromeo", 3, "EM"], ["Philip Neri", 3, "EM"], ["Frances of Rome", 3, "MD"], ["Rita", 3, "MD"], ["John Bosco", 3, "MO"], ["Gianna", 3, "MO"], ["Pio", 3, "MO"], ["Francis", 10, "MD"], ["Benedict", 10, "MD"], ["Anthony", 10, "MD"], ["Bernard", 3, "MD"], ["Dominic", 5, "MD"], ["Bonaventure", 3, "MD"], ["Thomas Aquinas", 3, "MD"], ["Lucy", 10, "MD"], ["Joseph", 5, "MD"]], spanish: [["Isidore", 10, "MD"], ["Ildefonsus", 10, "MD"], ["Vincent", 10, "MD"], ["Eulalia", 10, "MD"], ["Leander", 10, "MD"], ["Fructuosus", 7, "MD"], ["Millan", 7, "MD"], ["Braulio", 7, "MD"], ["Eugene", 7, "MD"], ["Justa", 7, "MD"], ["Rufina", 5, "MD"], ["Emeterius", 5, "MD"], ["Celedonius", 5, "MD"], ["Casilda", 5, "MD"], ["Dominic of Silos", 5, "MD"], ["Orosia", 5, "MD"], ["Leocadia", 3, "MD"], ["Torquatus", 3, "MD"], ["Pelagius", 3, "MD"], ["Eulogius", 3, "MD"], ["Froilan", 3, "MD"], ["Atilanus", 3, "MD"], ["Julian", 3, "MD"], ["Teresa", 3, "EM"], ["Ignatius", 3, "EM"], ["Ferdinand", 3, "EM"], ["Peter of Alcantara", 3, "EM"], ["Thomas of Villanova", 3, "EM"], ["Josemaria", 3, "MO"], ["Dominic", 5, "MD"], ["Francis", 5, "MD"], ["Joseph", 5, "MD"], ["Anthony", 5, "MD"], ["John the Baptist", 5, "MD"], ["James", 10, "MD"], ["Mary", 5, "MD"]], portuguese: [["Vincent", 10, "MD"], ["Teotonius", 10, "MD"], ["Fructuosus", 10, "MD"], ["Martin", 5, "MD"], ["Rudesind", 10, "MD"], ["Mamede", 10, "MD"], ["Gerald", 7, "MD"], ["Victor", 7, "MD"], ["Iria", 7, "MD"], ["Quiteria", 7, "MD"], ["Senhorinha", 7, "MD"], ["Verissimus", 5, "MD"], ["Maxima", 5, "MD"], ["Julia", 5, "MD"], ["Peter of Rates", 5, "MD"], ["Ovidius", 5, "MD"], ["Torpes", 5, "MD"], ["Mantius", 3, "MD"], ["Sisenandus", 3, "MD"], ["Isabel", 3, "MD"], ["John of God", 3, "EM"], ["Nuno", 3, "MD"], ["Beatriz", 3, "MO"], ["John de Brito", 3, "ST"], ["Anthony", 10, "MD"], ["Francis", 5, "MD"], ["Teresa", 3, "EM"], ["Joseph", 5, "MD"], ["Mary", 5, "MD"]], slavic: [["Cyril", 10, "MD"], ["Methodius", 10, "MD"], ["Wenceslas", 10, "MD"], ["Vladimir", 10, "MD"], ["Stanislaus", 10, "MD"], ["Adalbert", 7, "MD"], ["Sava", 7, "MD"], ["Olga", 7, "MD"], ["Sergius", 7, "MD"], ["Boris", 7, "MD"], ["Gleb", 5, "MD"], ["Ludmila", 5, "MD"], ["Theodosius", 5, "MD"], ["Anthony of the Caves", 5, "MD"], ["Clement of Ohrid", 5, "MD"], ["Naum", 5, "MD"], ["John of Rila", 3, "MD"], ["Procopius", 3, "MD"], ["Gorazd", 3, "MD"], ["Simeon", 3, "MD"], ["Cyril of Turov", 3, "MD"], ["Alexander Nevsky", 3, "MD"], ["Stephen of Perm", 3, "MD"], ["Parascheva", 3, "MD"], ["Casimir", 3, "MD"], ["Hyacinth", 3, "MD"], ["Dmitry", 3, "ST"], ["Josaphat", 3, "EM"], ["Seraphim", 3, "ST"], ["Maximilian", 3, "MO"], ["Faustina", 3, "MO"], ["John of Kronstadt", 3, "MO"], ["Matrona", 3, "MO"], ["Jadwiga", 3, "MD"], ["Nicholas", 10, "MD"], ["Barbara", 5, "MD"]], scandinavian: [["Olaf", 10, "MD"], ["Knut", 10, "MD"], ["Erik", 10, "MD"], ["Magnus", 10, "MD"], ["Sunniva", 10, "MD"], ["Anskar", 7, "MD"], ["Birgitta", 7, "MD"], ["Henrik", 7, "MD"], ["Sigfrid", 7, "MD"], ["Thorlak", 7, "MD"], ["Hallvard", 5, "MD"], ["Eskil", 5, "MD"], ["Rimbert", 5, "MD"], ["Willibrord", 5, "MD"], ["Elin", 5, "MD"], ["Gudmund", 5, "MD"], ["Thorfinn", 3, "MD"], ["Botolph", 3, "MD"], ["Ragnhild", 3, "MD"], ["Kjeld", 3, "MD"], ["Katarina of Vadstena", 3, "MD"], ["Nicholas", 5, "MD"], ["Lucy", 5, "MD"]], byzantine: [["Basil", 10, "AN"], ["Gregory", 10, "MD"], ["Athanasius", 10, "MD"], ["Demetrius", 10, "AN"], ["Spyridon", 10, "AN"], ["Helena", 5, "AN"], ["John Chrysostom", 7, "AN"], ["Eleftherios", 7, "MD"], ["Paraskevi", 7, "MD"], ["Marina", 7, "MD"], ["Theodore", 7, "AN"], ["Panteleimon", 5, "MD"], ["Charalambos", 5, "MD"], ["Tryphon", 5, "MD"], ["Cosmas", 5, "AN"], ["Damian", 5, "AN"], ["Euphemia", 5, "AN"], ["Symeon Stylites", 3, "AN"], ["Euthymius", 3, "AN"], ["Polycarp", 3, "AN"], ["Eustathius", 3, "MD"], ["Sabbas", 3, "MD"], ["Romanos", 3, "MD"], ["Maximus", 3, "MD"], ["John of Damascus", 3, "MD"], ["Andrew of Crete", 3, "MD"], ["Phanourios", 3, "EM"], ["Gerasimus", 3, "EM"], ["Dionysios", 3, "EM"], ["Nektarios", 3, "MO"], ["Porphyrios", 3, "MO"], ["Paisios", 3, "MO"], ["Silouan", 3, "MO"], ["Ignatius", 3, "AN"], ["Thekla", 3, "AN"], ["Menas", 3, "AN"], ["Sergius", 3, "AN"], ["Mamas", 3, "AN"], ["Phocas", 3, "AN"], ["Babylas", 3, "AN"], ["Anthony", 5, "AN"], ["Nicholas", 5, "MD"], ["George", 5, "AN"], ["Catherine", 5, "MD"], ["Barbara", 5, "MD"], ["Photini", 3, "MD"]], ethiopian: [["Frumentius", 10, "MD"], ["Aregawi", 10, "MD"], ["Pantelewon", 10, "MD"], ["Garima", 10, "MD"], ["Aftse", 10, "MD"], ["Alef", 7, "MD"], ["Sehma", 7, "MD"], ["Guba", 7, "MD"], ["Liqanos", 7, "MD"], ["Yimata", 7, "MD"], ["Abreha", 5, "MD", "?"], ["Atsbeha", 5, "MD", "?"], ["Yared", 5, "MD"], ["Kaleb", 5, "MD"], ["Tekle Haymanot", 5, "MD"], ["Gebre Menfes Kidus", 3, "MD"], ["Ewostatewos", 3, "MD"], ["Iyasus Moa", 3, "MD"], ["Samuel of Waldebba", 3, "MD"], ["Zena Marqos", 3, "MD"], ["Kristos Samra", 3, "MD"], ["Walatta Petros", 3, "EM"], ["George", 10, "MD"], ["Hanna", 5, "MD"], ["Mary", 5, "MD"], ["Michael", 5, "MD"], ["Gabriel", 5, "MD"], ["John the Baptist", 5, "MD"], ["Peter", 5, "MD"], ["Paul", 5, "MD"]], egyptian: [["Pachomius", 10, "MD"], ["Shenouda", 10, "MD"], ["Antony", 10, "MD"], ["Macarius", 10, "MD"], ["Athanasius", 10, "MD"], ["Paul the Hermit", 7, "MD"], ["Cyril", 7, "MD"], ["Dioscorus", 7, "MD"], ["Menas", 7, "MD"], ["Peter of Alexandria", 7, "MD"], ["Demiana", 5, "MD"], ["Bishoy", 5, "MD"], ["John the Short", 5, "MD"], ["Moses the Black", 5, "MD"], ["Arsenius", 5, "MD"], ["Sisoes", 5, "MD"], ["Poemen", 3, "MD"], ["Barsum", 3, "MD"], ["Verena", 3, "MD"], ["Maurice", 3, "MD"], ["Abanoub", 3, "MD"], ["Mark", 10, "MD"], ["George", 5, "MD"], ["Mary", 5, "MD"], ["Michael", 5, "MD"]] }, colonialBase: [["Mary", 5, "EM"], ["John the Baptist", 5, "EM"], ["Michael", 5, "EM"], ["Gabriel", 5, "EM"], ["Peter", 5, "EM"], ["Paul", 5, "EM"], ["James", 5, "EM"], ["Andrew", 5, "EM"], ["Matthew", 5, "EM"], ["Bartholomew", 5, "EM"], ["Thomas", 5, "EM"], ["Philip", 5, "EM"], ["Sebastian", 7, "EM"], ["Lawrence", 7, "EM"], ["Louis", 7, "EM"], ["Anthony of Padua", 7, "EM"], ["Francis", 7, "EM"], ["Dominic", 7, "EM"], ["Augustine", 7, "EM"], ["Bernardino", 7, "EM"], ["Joseph", 4, "EM"], ["Anne", 4, "EM"], ["Catherine", 4, "EM"], ["Barbara", 4, "EM"], ["Nicholas", 4, "EM"], ["Martin", 4, "EM"], ["Christopher", 4, "EM"], ["Jerome", 4, "EM"], ["Clare", 4, "EM"], ["Lucy", 4, "EM"], ["Monica", 4, "EM"], ["Isidore the Farmer", 4, "EM"], ["Teresa", 4, "EM"], ["Ignatius", 4, "EM"], ["Francis Xavier", 4, "EM"]], colonialRegional: { aztec: [["Hippolytus", 10, "EM"], ["Philip of Jesus", 10, "EM"], ["Juan Diego", 10, "MO"]], maya: [["Ildefonsus", 10, "EM"], ["Peter of Betancur", 10, "MO"]], andean: [["Rose of Lima", 10, "EM"], ["Francis Solano", 10, "EM"], ["Toribius", 10, "EM"], ["Martin de Porres", 10, "ST"], ["Juan Macias", 10, "ST"]] }, notOtherCultures: ["Peter", "Paul", "Sebastian", "Lawrence", "Clement", "Cyprian", "Ambrose", "Jerome", "Benedict", "Gregory", "Cecilia", "Agnes", "Nicholas", "Basil", "Athanasius", "Demetrius", "George", "Spyridon", "Helena", "Catherine", "Barbara", "Photini", "Chrysostom", "Nektarios", "Porphyrios", "Paisios", "Silouan", "Charles Lwanga", "Kizito", "Joseph Mukasa", "Matthias Mulumba", "Noe Mawaggali", "Anatoli Kiriggwajjo", "Andrew Kaggwa", "Damien", "Marianne", "Elizabeth Seton", "Katharine Drexel", "Frances Cabrini", "John Neumann"], sources: [["Catherine of Siena", "MD", "venerated in her lifetime; canonised 1461", "https://britannica.com/biography/Saint-Catherine-of-Siena"], ["Rita", "MD", "called blessed locally after her death in 1457, before her beatification", "https://en.wikipedia.org/wiki/Rita_of_Cascia"], ["Isabel", "MD", "popular cult soon after 1336; beatified 1516", "https://www.mdpi.com/2077-1444/16/11/1454"], ["John of God", "EM", "died 1550; beatified 1630", "https://en.wikipedia.org/wiki/John_of_God"], ["Casimir", "MD", "cult soon after his death in 1484", "https://en.wikipedia.org/wiki/Saint_Casimir"], ["Alexander Nevsky", "MD", "local saint in Vladimir by 1381; canonised 1547", "https://www.britannica.com/biography/Saint-Alexander-Nevsky"], ["Frances of Rome", "MD", "venerated from her death in 1440", "https://en.wikipedia.org/wiki/Frances_of_Rome"], ["Albert", "MD", "venerated in Cologne soon after 1280; beatified 1622", "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/albert-great-st"], ["Hyacinth", "MD", "unofficial local cult before its approval in 1527", "https://www.academia.edu/36708332/"], ["Jadwiga", "MD", "venerated soon after her death in 1399", "https://encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/jadwiga-1374-1399"], ["Kristos Samra", "MD", "fifteenth century; life written about 1508", "https://en.wikipedia.org/wiki/Kristos_Samra"], ["Therese", "MO", "cause opened 1914; beatified 1923", "https://en.wikipedia.com/wiki/St_Therese"], ["Bernadette", "MO", "beatified 1925", "https://www.lourdes-france.com/en/centenary-of-the-beatification-of-bernadette-soubirous/"], ["John Bosco", "MO", "beatified 1929", "https://www.sdb.org/en/Salesian_Holiness/Saints/John_Bosco"], ["Nektarios", "MO", "died 1920; glorified 1961", "https://orthodoxwiki.org/Nectarios_of_Aegina"], ["John of Kronstadt", "MO", "glorified 1964 and 1990", "https://orthodoxwiki.org/John_of_Kronstadt"], ["Seraphim", "ST", "glorified 1903", "https://en.wikipedia.org/wiki/Seraphim_of_Sarov"], ["Peter of Betancur", "MO", "beatified 1980", "https://www.vatican.va/content/john-paul-ii/pt/homilies/1980/documents/hf_jp-ii_hom_19800622_proclamazione-beati.html"], ["Philip of Jesus", "EM", "beatified 1627", "https://en.wikipedia.org/wiki/Philip_of_Jesus"], ["Rose of Lima", "EM", "beatified 1668", "https://www.britannica.com/print/article/509805"], ["Francis Solano", "EM", "beatified 1675 (one source)", "https://www.catholic.com/encyclopedia/francis-solanus-saint"], ["Toribius", "EM", "beatified 1679", "https://en.wikipedia-on-ipfs.org/wiki/Turibius_of_Mogrovejo"], ["Martin de Porres", "ST", "beatified 1837", "https://en.wikipedia.org/wiki/Martin_de_Porres"], ["Juan Macias", "ST", "beatified 1837", "https://es.catholic.net/imprimir.php?id=31925"], ["Josaphat", "EM", "beatified 1643", "https://www.catholic.com/encyclopedia/josaphat-kuncevyc-saint"], ["Nuno", "MD", "cult from his death, recognised 1918", "https://www.vatican.va/news_services/liturgy/saints/2009/ns_lit_doc_20090426_nuno_en.html"], ["Joan", "ST", "beatified 1909", "https://www.vaticanstate.va/"], ["Liduina", "MD", "local cult soon after her death in 1433", "https://en.wikipedia.org/wiki/Lidwina"], ["Francis Xavier", "EM", "beatified 1619", "https://en.wikipedia.org/wiki/Francis_Xavier"], ["Ildefonsus (Maya regional)", "EM", "patron of the cathedral of M\xE9rida, built 1561 to 1598", "https://gcatholic.org/churches/northamerica/2714"], ["Hippolytus (Aztec regional)", "EM", "patron of colonial Mexico City", "https://mexicocity.cdmx.gob.mx/venues/san-hipolito-church"], ["The Nine Saints (Aregawi, Pantelewon, Garima, Aftse, Alef, Sehma, Guba, Liqanos, Yimata)", "MD", "arrived about 450 to 500; Ethiopian saints start in the medieval era by the owner's ruling. Some lists give another name for Sehma", "https://en.wikipedia.com/wiki/Nine_Saints"], ["Dmitry", "ST", "Dmitry of Rostov, glorified 1757", "https://www.oca.org/saints/lives/"], ["Catherine (Byzantine)", "MD", "earliest evidence of a cult in the eighth century", "https://www.britannica.com/biography/Saint-Catherine-of-Alexandria"], ["Barbara (Byzantine)", "MD", "cult from the seventh century", "https://www.newadvent.org/cathen/02284d.htm"], ["Dyfnog", "MD", "early Welsh saint with a holy well at Llanrhaeadr", "https://en.wikipedia.org/wiki/Saint_Dyfnog"], ["Mabena", "MD", "church dedication; named in a twelfth-century life", "https://en.wikipedia.org/wiki/Mabyn"], ["Elwyn", "MD", "chapel at Porthleven recorded by 1270", "https://en.wikipedia.org/wiki/Elwen"], ["Mantius", "MD", "venerated at \xC9vora; written record 1195", "https://en.wikipedia.org/wiki/Mantius_of_%C3%89vora"], ["Sisenandus", "MD", "deacon of Beja, died 851", "https://en.wikipedia.org/wiki/Sisenandus_of_Beja"], ["Torpes", "MD", "early martyr venerated at Sines", "https://wikipedia.com/wiki/Saint_Torpes"], ["Jeron", "MD", "pilgrimage to Noordwijk recognised 1429", "https://anastpaul.com/tag/st-jeroen-of-noordwijk/"], ["Engelmund", "MD", "patron of Velsen, died about 739", "https://en.wikipedia.org/wiki/Engelmund_of_Velsen"], ["Marchelm", "MD", "venerated at Deventer", "https://www.wikipedia.org/wiki/Lebuin"], ["Werenfried", "MD", "tomb at Elst drew pilgrims", "https://en.wikipedia.org/wiki/Werenfried_of_Elst"], ["Ragnhild", "MD", "cult at S\xF6dert\xE4lje known from the fifteenth century", "https://medieval.wiki.uib.no/Sancta_Ragnilde"], ["Zena Marqos", "MD", "disciple of Tekle Haymanot", "https://dacb.org/stories/ethiopia/zena-marqos/"], ["Iyasus Moa, Samuel of Waldebba", "MD", "thirteenth to fifteenth centuries", "https://dacb.org/stories/ethiopia/iyasus-moa/"], ["Abanoub, Barsum", "MD", "Coptic synaxarium saints", "https://copticchurch.net/synaxarium/saints/abanoub.html"], ["Ethernan", "MD", "cult on the Isle of May", "https://en.wikipedia.org/wiki/Ethernan"], ["George (Ethiopian)", "MD", "venerated in Ethiopia by about 1400", "https://www.vam.ac.uk/blog/medieval-and-renaissance/st-georges-day"], ["Basil", "AN", "cult before about 500", "encyclopedia.com/religion/.../basil-st"], ["Demetrius", "AN", "cult before about 500", "en.wikipedia.org/wiki/Hagios_Demetrios"], ["Spyridon", "AN", "cult before about 500", "ibcc.dighum.kcl.ac.uk/entries/b0104.html"], ["Helena", "AN", "cult before about 500", "worldhistory.org/Helena_of_Constantinople"], ["John Chrysostom", "AN", "cult before about 500", "oca.org/saints/id/lives/100327"], ["Cosmas, Damian", "AN", "cult before about 500", "britannica.com/biography/Saint-Cosmas"], ["Euphemia", "AN", "cult before about 500", "portal.sds.ox.ac.uk E07876"], ["Symeon Stylites", "AN", "cult before about 500", "portal.sds.ox.ac.uk E05721"], ["Euthymius", "AN", "cult before about 500", "portal.sds.ox.ac.uk E06470"], ["Polycarp", "AN", "cult before about 500", "portal.sds.ox.ac.uk E00087"], ["George", "AN", "cult before about 500", "portal.sds.ox.ac.uk E07916"], ["Theodore", "AN", "cult before about 500", "portal.sds.ox.ac.uk E01747"], ["Ignatius", "AN", "cult before about 500", "portal.sds.ox.ac.uk E02261"], ["Thekla", "AN", "cult before about 500", "chs.harvard.edu/chapter/introduction-38"], ["Menas", "AN", "cult before about 500", "en.wikipedia.com/wiki/Abu_Mena"], ["Sergius", "AN", "cult before about 500", "portal.sds.ox.ac.uk E02791"], ["Mamas", "AN", "cult before about 500", "portal.sds.ox.ac.uk E00719"], ["Phocas", "AN", "cult before about 500", "portal.sds.ox.ac.uk E01961"], ["Babylas", "AN", "cult before about 500", "portal.sds.ox.ac.uk E00095"], ["Anthony", "AN", "cult before about 500", "portal.sds.ox.ac.uk E00631"]] }
 };
 
+// src/lens.ts
+var LENS = lens_default;
+var LENS_CULTURES = LENS.cultures;
+var LENS_MENU = LENS.menu;
+var LENS_ERAS = LENS.eras;
+var LENS_STYLES = LENS.styles;
+var LENS_TONES = LENS.tones.map((t) => t.key);
+var LENS_REGIONS = LENS.regions;
+var LENS_LEGACY = LENS.legacy;
+var LENS_LAND_BAND = LENS.landBand;
+var LENS_TARGETS = LENS.targets;
+var LENS_MODULES = Object.keys(LENS.modules);
+var LENS_RETIRED_MODULES = LENS.retiredModules;
+var COVERAGE_MODULES = LENS_MODULES.filter((m) => !LENS_RETIRED_MODULES.includes(m));
+var CULTURE_BY_KEY = new Map(LENS.cultures.map((c) => [c.key, c]));
+function cultureMapping(name) {
+  var _a10;
+  const raw = LENS.mappings.cultures[name];
+  if (!raw) return {};
+  if ("entries" in raw || "extends" in raw) {
+    const m = raw;
+    return { ...m.extends ? cultureMapping(m.extends) : {}, ...(_a10 = m.entries) != null ? _a10 : {} };
+  }
+  return raw;
+}
+function tribalCultureWeights(tradition) {
+  var _a10;
+  return (_a10 = cultureMapping("tribal")[tradition]) == null ? void 0 : _a10.weights;
+}
+var ERA_CODES = LENS.eras.map((e) => e.code);
+function lensErasFor(moduleKey, moduleEraKey, culture) {
+  var _a10;
+  const mod = LENS.modules[moduleKey];
+  if (!mod) return [];
+  if (mod.eras === "none") return [];
+  if (mod.eras === "codes") return ERA_CODES.includes(moduleEraKey) ? [moduleEraKey] : [];
+  const table = LENS.mappings.eras[mod.eras];
+  if (!table) return [];
+  if (mod.eras === "world") return (_a10 = table[`${culture != null ? culture : ""}:${moduleEraKey}`]) != null ? _a10 : [];
+  return table[moduleEraKey] ? [...table[moduleEraKey]] : [];
+}
+var STEAMPUNK_NAMES = LENS.mappings.styles.steampunkNames;
+function lensCultureLabel(key2, own) {
+  if (!key2) return own;
+  for (const block of LENS.menu) {
+    for (const e of block.entries) if (e.key === key2 && e.label) return e.label;
+  }
+  return own;
+}
+var readsBritishRegionWords = (culture, era) => inCultureGroup("nordic", culture, era) || inCultureGroup("british", culture, era);
+function inCultureGroup(group, culture, era) {
+  var _a10;
+  const g = LENS.cultureGroups[group];
+  if (!g) return false;
+  if (g.cultures.includes(culture)) return true;
+  const from = (_a10 = g.from) == null ? void 0 : _a10[culture];
+  return !!from && ERA_CODES.indexOf(era) >= ERA_CODES.indexOf(from);
+}
+var LENS_CULTURE_GROUPS = LENS.cultureGroups;
+function cultureSet(name) {
+  const found = LENS.cultureSets[name];
+  if (!found) throw new Error(`lens: no culture set \u201C${name}\u201D`);
+  let set = SET_CACHE.get(name);
+  if (!set) SET_CACHE.set(name, set = new Set(found.cultures));
+  return set;
+}
+var SET_CACHE = /* @__PURE__ */ new Map();
+var cultureSetKeys = (name) => {
+  var _a10, _b4;
+  return [...(_b4 = (_a10 = LENS.cultureSets[name]) == null ? void 0 : _a10.cultures) != null ? _b4 : []];
+};
+var LENS_CULTURE_SET_NAMES = Object.keys(LENS.cultureSets);
+var ENGINE_ALIAS = Object.fromEntries(
+  Object.entries(LENS.engineAlias).filter(([k]) => !k.startsWith("$"))
+);
+var ENGINE_OWN = LENS.engineOwn;
+function engineCulture(key2, module2) {
+  var _a10;
+  let k = key2;
+  for (let guard = 0; ENGINE_ALIAS[k] !== void 0 && guard < 4; guard++) {
+    if (module2 && ((_a10 = ENGINE_OWN[k]) == null ? void 0 : _a10.includes(module2))) break;
+    k = ENGINE_ALIAS[k];
+  }
+  return k;
+}
+var CULTURE_REGIONS = Object.fromEntries(
+  Object.entries(LENS.cultureRegions).filter(([k]) => k !== "$comment")
+);
+var regionsOfCulture = (key2) => {
+  var _a10, _b4;
+  return (_b4 = (_a10 = CULTURE_REGIONS[key2]) == null ? void 0 : _a10.regions) != null ? _b4 : [];
+};
+var cultureRegionInfo = (key2) => CULTURE_REGIONS[key2];
+var cultureReadsRegion = (culture, region) => !!region && regionsOfCulture(culture).includes(region);
+var REGION_CULTURES = Object.keys(CULTURE_REGIONS);
+function readCelticView(culture, region) {
+  if (culture !== "celtic" || !region) return { culture, region };
+  if (region === "WAL") return { culture: "welsh", region };
+  if (region === "COR") return { culture: "cornish", region };
+  if (["SBL", "SLO", "SHH", "NSI"].includes(region)) return { culture: "scottish", region };
+  return { culture, region };
+}
+
+// src/styleLayer.ts
+var LENS2 = lens_default;
+var STYLE_LAYER = LENS2.styleLayer;
+var BY_ERA = new Map(LENS2.worlds.rows.flatMap((r) => r.eras.map((e) => [e, r.fantastic.style])));
+var styleFor = (era, fantastic) => fantastic && era ? BY_ERA.get(era) : void 0;
+function styleForEras(eras) {
+  if (!eras || eras.length === 0) return void 0;
+  return styleFor(eras.includes("MO") ? "MO" : eras[0], true);
+}
+function styleAllows(e, where2) {
+  if (e.h === false && where2.fantastic) return false;
+  if (!e.sty) return true;
+  const style = styleFor(where2.era, where2.fantastic);
+  return !!style && e.sty.includes(style);
+}
+var isOwnStyle = (e, style) => {
+  var _a10;
+  return !!style && !!((_a10 = e.sty) == null ? void 0 : _a10.includes(style));
+};
+var rule = (words) => new RegExp(`(?<![\\p{L}])(?:${words})`, "iu");
+var STEAM = rule(STYLE_LAYER.marks.steam);
+var URBAN = rule(STYLE_LAYER.marks.urban);
+var MARKS = /* @__PURE__ */ new Map();
+function markedStyles(text, eras) {
+  var _a10;
+  const key2 = `${text}|${(_a10 = eras == null ? void 0 : eras.join()) != null ? _a10 : ""}`;
+  let found = MARKS.get(key2);
+  if (!found) {
+    const only = (list) => !!eras && eras.length > 0 && eras.every((e) => list.includes(e));
+    found = only(["ST"]) || STEAM.test(text) ? ["steampunk"] : only(["NF", "IS"]) ? ["space-opera"] : URBAN.test(text) ? ["high-fantasy", "contemporary-fantasy"] : ["high-fantasy"];
+    MARKS.set(key2, found);
+  }
+  return found;
+}
+function creatureAllowed(name, style) {
+  return !!style && markedStyles(name).includes(style);
+}
+function styleWords(items, where2) {
+  const style = styleFor(where2.era, where2.fantastic);
+  if (!style) return items;
+  const own = items.filter(([e]) => isOwnStyle(e, style));
+  if (own.length === 0) return items;
+  if (where2.route === "style" && own.length >= STYLE_LAYER.wordsToFill) return own;
+  return items.map(([e, w]) => [e, isOwnStyle(e, style) ? w * STYLE_LAYER.wordBoost : w]);
+}
+var STYLED = /* @__PURE__ */ new WeakSet();
+var markStyled = (name) => (STYLED.add(name), name);
+var isStyled = (name) => STYLED.has(name);
+function rollStyle(plans5, tagOf, where2, rng) {
+  const style = styleFor(where2.era, where2.fantastic);
+  if (!style) return { list: plans5 };
+  const own = plans5.filter(([p]) => isOwnStyle(tagOf(p), style));
+  if (own.length === 0) return { route: "culture", list: plans5 };
+  const shapes = new Set(own.map(([p]) => JSON.stringify(tagOf(p)))).size;
+  const share2 = (where2.culture === "general" ? STYLE_LAYER.share.general : STYLE_LAYER.share.default) * Math.min(1, shapes / STYLE_LAYER.fullAt);
+  return rng() < share2 ? { route: "style", list: own } : { route: "culture", list: plans5.filter(([p]) => !isOwnStyle(tagOf(p), style)) };
+}
+function routePlans(plans5, tagOf, where2, rng) {
+  const found = rollStyle(plans5, tagOf, where2, rng);
+  return found.list.length === 0 && plans5.length > 0 ? { route: "style", list: plans5 } : found;
+}
+function withoutStyle(plans5, tagOf, where2) {
+  const style = styleFor(where2.era, where2.fantastic);
+  if (!style) return plans5;
+  return plans5.filter(([p]) => !isOwnStyle(tagOf(p), style));
+}
+
+// src/data/settlement-vocab.json
+var settlement_vocab_default = {
+  $comment: "Shared settlement vocabulary (docs/route-names-brief.md \xA73, \xA76). Read through src/settlement/vocab.ts; vocabulary packs add to these pools. Every pool is listed in docs/vocabulary-pools.md.",
+  version: 1,
+  eras: ["AN", "MD", "EM", "ST", "MO", "NF", "IS"],
+  cultures: ["general", "anglo-saxon", "norse", "celtic", "norman-british", "roman", "greek-byzantine", "slavic", "steppe", "arabic-persian", "indian", "chinese", "japanese", "korean", "egyptian", "ethiopian", "bantu", "west-african", "aztec", "maya", "polynesian", "andean", "french", "dutch", "iberian", "american", "italian", "spanish", "portuguese", "greek", "byzantine", "turkic", "mongol", "arabic", "persian"],
+  moneyOnly: ["french", "dutch", "iberian", "american", "italian", "spanish", "portuguese", "greek", "byzantine", "turkic", "mongol", "arabic", "persian"],
+  cultureGroups: {
+    british: {
+      cultures: ["anglo-saxon", "celtic", "norman-british", "welsh", "scottish", "irish", "cornish"]
+    },
+    christian: {
+      cultures: ["anglo-saxon", "celtic", "norman-british", "welsh", "scottish", "irish", "cornish", "slavic", "french", "iberian", "spanish", "portuguese"],
+      from: { "greek-byzantine": "MD", roman: "MD", greek: "MD", byzantine: "MD" }
+    },
+    nordic: {
+      cultures: ["norse", "scandinavian"]
+    }
+  },
+  regionTags: ["roman", "drove", "causeway", "corpse", "salt", "ridge", "packhorse", "army", "pedlar", "militaryRoad", "peat", "scar"],
+  pools: {
+    direction: {
+      entries: [
+        { w: "North" },
+        { w: "South" },
+        { w: "East" },
+        { w: "West" },
+        { w: "North-East", x: 0.2 },
+        { w: "North-West", x: 0.2 },
+        { w: "South-East", x: 0.2 },
+        { w: "South-West", x: 0.2 }
+      ]
+    },
+    directionAdj: {
+      entries: [
+        { w: "Northern" },
+        { w: "Southern" },
+        { w: "Eastern" },
+        { w: "Western" }
+      ]
+    },
+    travellers: {
+      entries: [
+        { w: "Pedlars", x: 2, t: ["light"] },
+        { w: "Drovers", x: 2 },
+        { w: "Pilgrims", x: 2 },
+        { w: "Carriers" },
+        { w: "Saltmen" },
+        { w: "Packmen" },
+        { w: "Merchants", x: 2 },
+        { w: "Smugglers", t: ["light"] },
+        { w: "Soldiers" },
+        { w: "Tinkers", t: ["light"] },
+        { w: "Shepherds" },
+        { w: "Miners" },
+        { w: "Monks", c: ["christian"] },
+        { w: "Colliers", e: ["ST"] },
+        { w: "Navvies", e: ["ST"] }
+      ]
+    },
+    routeFeature: {
+      entries: [
+        { w: "Ditch", x: 2 },
+        { w: "Dyke" },
+        { w: "Bank" },
+        { w: "Mound" },
+        { w: "Barrow" },
+        { w: "Wall" },
+        { w: "Stone" },
+        { w: "Cross" },
+        { w: "Thorn" },
+        { w: "Beacon" }
+      ]
+    },
+    routeMaterial: {
+      entries: [
+        { w: "Stone", x: 2 },
+        { w: "Flint" },
+        { w: "Chalk" },
+        { w: "Gravel" },
+        { w: "Sand" },
+        { w: "Timber" },
+        { w: "Plank" },
+        { w: "Cobble", e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Brick", e: ["ST", "MO", "NF", "IS"] }
+      ]
+    },
+    routeLandform: {
+      entries: [
+        { w: "Downs" },
+        { w: "Fen" },
+        { w: "Moor" },
+        { w: "Heath" },
+        { w: "Wold" },
+        { w: "Fell" },
+        { w: "Dale" },
+        { w: "Vale" },
+        { w: "Marsh" },
+        { w: "Hill" },
+        { w: "Cliff" },
+        { w: "Shore" },
+        { w: "Forest" },
+        { w: "Desert", c: ["arabic-persian", "egyptian", "west-african", "steppe"] },
+        { w: "Steppe", c: ["steppe"] },
+        { w: "Highland" }
+      ]
+    },
+    routeGoods: {
+      entries: [
+        { w: "Salt", x: 3 },
+        { w: "Wool", x: 2 },
+        { w: "Amber" },
+        { w: "Tin" },
+        { w: "Lead" },
+        { w: "Iron" },
+        { w: "Copper" },
+        { w: "Grain" },
+        { w: "Corn" },
+        { w: "Timber" },
+        { w: "Fish" },
+        { w: "Cloth" },
+        { w: "Silk" },
+        { w: "Spice" },
+        { w: "Gold" },
+        { w: "Silver" },
+        { w: "Furs" },
+        { w: "Horses" },
+        { w: "Coal", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Cotton", e: ["ST", "MO", "NF", "IS"] }
+      ],
+      cultureExtra: {
+        "anglo-saxon": [
+          { w: "Wool" },
+          { w: "Salt" },
+          { w: "Tin" },
+          { w: "Lead" }
+        ],
+        "norman-british": [
+          { w: "Wool" },
+          { w: "Salt" },
+          { w: "Tin" },
+          { w: "Lead" }
+        ],
+        celtic: [
+          { w: "Wool" },
+          { w: "Salt" },
+          { w: "Tin" },
+          { w: "Lead" }
+        ],
+        norse: [
+          { w: "Furs" },
+          { w: "Amber" },
+          { w: "Fish" }
+        ],
+        roman: [
+          { w: "Salt" },
+          { w: "Wine" },
+          { w: "Olive Oil" }
+        ],
+        "greek-byzantine": [
+          { w: "Wine" },
+          { w: "Silk" },
+          { w: "Olive Oil" }
+        ],
+        slavic: [
+          { w: "Furs" },
+          { w: "Amber" },
+          { w: "Wax" },
+          { w: "Honey" }
+        ],
+        steppe: [
+          { w: "Horses" },
+          { w: "Felt" },
+          { w: "Tea" }
+        ],
+        "arabic-persian": [
+          { w: "Incense" },
+          { w: "Spice" },
+          { w: "Pearls" },
+          { w: "Dates" }
+        ],
+        indian: [
+          { w: "Pepper" },
+          { w: "Cotton" },
+          { w: "Spice" }
+        ],
+        chinese: [
+          { w: "Silk" },
+          { w: "Tea" },
+          { w: "Porcelain" },
+          { w: "Jade" }
+        ],
+        japanese: [
+          { w: "Rice" },
+          { w: "Salt" },
+          { w: "Silk" }
+        ],
+        korean: [
+          { w: "Ginseng" },
+          { w: "Paper" },
+          { w: "Silk" }
+        ],
+        egyptian: [
+          { w: "Gold" },
+          { w: "Grain" },
+          { w: "Linen" }
+        ],
+        ethiopian: [
+          { w: "Salt" },
+          { w: "Incense" },
+          { w: "Coffee" }
+        ],
+        bantu: [
+          { w: "Copper" },
+          { w: "Gold" },
+          { w: "Cattle" }
+        ],
+        "west-african": [
+          { w: "Salt" },
+          { w: "Gold" },
+          { w: "Kola" }
+        ],
+        aztec: [
+          { w: "Cacao" },
+          { w: "Jade" },
+          { w: "Obsidian" },
+          { w: "Salt" }
+        ],
+        maya: [
+          { w: "Cacao" },
+          { w: "Jade" },
+          { w: "Obsidian" },
+          { w: "Salt" }
+        ],
+        polynesian: [
+          { w: "Stone" },
+          { w: "Feather" }
+        ],
+        andean: [
+          { w: "Salt" },
+          { w: "Wool" },
+          { w: "Silver" }
+        ]
+      }
+    },
+    holySite: {
+      entries: [
+        { w: "Holy Well", x: 2 },
+        { w: "Shrine", x: 2 },
+        { w: "Oracle" },
+        { w: "Holy Mountain" },
+        { w: "Sacred Spring" },
+        { w: "Standing Stones" },
+        { w: "Sacred Grove" },
+        { w: "Temple" },
+        { w: "Holy Isle" },
+        { w: "Abbey", c: ["christian"] },
+        { w: "Minster", c: ["christian"] }
+      ]
+    },
+    holySitePl: {
+      entries: [
+        { w: "Shrines" },
+        { w: "Temples" },
+        { w: "Wells" },
+        { w: "Springs" },
+        { w: "Stones" },
+        { w: "Monasteries", c: ["christian", "greek-byzantine", "korean", "japanese"] }
+      ]
+    },
+    dayNumber: {
+      entries: [
+        { w: "Seven" },
+        { w: "Ten" },
+        { w: "Twelve" },
+        { w: "Twenty" },
+        { w: "Thirty" }
+      ]
+    },
+    jFeature: {
+      entries: [
+        { w: "Sea", x: 2, c: ["japanese"] },
+        { w: "Mountain", x: 2, c: ["japanese"] },
+        { w: "Province", c: ["japanese"] },
+        { w: "Coast", c: ["japanese"] },
+        { w: "River", c: ["japanese"] },
+        { w: "Pine", c: ["japanese"] }
+      ]
+    },
+    romanRoadNomen: {
+      entries: [
+        { w: "Fabian", c: ["roman"] },
+        { w: "Junian", c: ["roman"] },
+        { w: "Licinian", c: ["roman"] },
+        { w: "Sempronian", c: ["roman"] },
+        { w: "Tullian", c: ["roman"] },
+        { w: "Sulpician", c: ["roman"] },
+        { w: "Caecilian", c: ["roman"] },
+        { w: "Calpurnian", c: ["roman"] },
+        { w: "Antonian", c: ["roman"] },
+        { w: "Octavian", c: ["roman"] },
+        { w: "Livian", c: ["roman"] },
+        { w: "Servilian", c: ["roman"] },
+        { w: "Manlian", c: ["roman"] },
+        { w: "Furian", c: ["roman"] },
+        { w: "Horatian", c: ["roman"] }
+      ]
+    },
+    spaceGoods: {
+      entries: [
+        { w: "Ice", x: 2 },
+        { w: "Helium" },
+        { w: "Ore", x: 2 },
+        { w: "Water" },
+        { w: "Data" },
+        { w: "Salvage" },
+        { w: "Fuel" },
+        { w: "Nickel" },
+        { w: "Platinum" },
+        { w: "Deuterium" }
+      ]
+    },
+    skyPath: {
+      entries: [
+        { w: "Morning Star", c: ["polynesian"] },
+        { w: "Evening Star", c: ["polynesian"] },
+        { w: "Rising Swell", c: ["polynesian"] },
+        { w: "Trade Wind", c: ["polynesian"] }
+      ]
+    },
+    "routeFixed:road": {
+      entries: [
+        { w: "Ridgeway", e: ["AN", "MD"], c: ["british"], rt: "ridge" },
+        { w: "Hollow Way", e: ["MD", "EM", "ST"], c: ["british"] },
+        { w: "Green Lane", e: ["MD", "EM", "ST"], c: ["british"] },
+        { w: "Old Road", x: 0.5 },
+        { w: "High Road", e: ["EM", "ST"] },
+        { w: "Great Road", e: ["AN", "MD"], c: ["celtic", "indian"] }
+      ]
+    },
+    "routeFixed:trade": {
+      entries: [
+        { w: "Market Way", e: ["MD"], c: ["british"] },
+        { w: "Silk Road", x: 0.2 },
+        { w: "Incense Road", e: ["AN", "MD", "EM"], c: ["arabic-persian", "ethiopian"] }
+      ]
+    },
+    "routeFixed:pilgrim": {
+      entries: [
+        { w: "Pilgrims' Way", e: ["MD", "EM", "ST", "MO"] },
+        { w: "Sacred Way", e: ["AN"], c: ["roman", "greek-byzantine"] },
+        { w: "Corpse Road", t: ["grim"], e: ["MD", "EM"], c: ["british"], rt: "corpse" },
+        { w: "Coffin Way", t: ["grim"], e: ["MD", "EM"], c: ["british"], rt: "corpse" }
+      ]
+    },
+    "routeFixed:military": {
+      entries: [
+        { w: "Army Way", e: ["MD"], c: ["british"], rt: "army" },
+        { w: "Straight Road", e: ["AN"], c: ["chinese", "roman"] },
+        { w: "Wall Road", e: ["AN", "MD"], c: ["roman", "chinese"] },
+        { w: "Post Road", e: ["AN", "MD", "EM", "ST"], c: ["steppe", "chinese", "slavic"] },
+        { w: "Frontier Road" }
+      ]
+    },
+    "routeFixed:drove": {
+      entries: [
+        { w: "Drove Road", e: ["MD", "EM", "ST"] },
+        { w: "Packhorse Road", e: ["MD", "EM"], c: ["british"], rt: "packhorse" },
+        { w: "Hollow Way", e: ["MD", "EM", "ST"], c: ["british"] },
+        { w: "Green Lane", e: ["MD", "EM", "ST"], c: ["british"] },
+        { w: "Old Track" },
+        { w: "Cattle Road", c: ["bantu", "celtic", "steppe"] },
+        { w: "Corpse Road", t: ["grim"], e: ["MD", "EM"], c: ["british"], rt: "corpse" },
+        { w: "Peat Road", c: ["celtic", "norse"], rt: "peat" },
+        { w: "Summer Pasture Path", c: ["celtic", "norse"], rt: "peat" },
+        { w: "Winter Road", e: ["EM", "ST"], c: ["slavic"] }
+      ]
+    },
+    "routeFixed:sea": {
+      entries: [
+        { w: "Island Passage" },
+        { w: "Sea Lane", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Monsoon Road", c: ["arabic-persian", "indian", "chinese"] },
+        { w: "Whale-Road", t: ["strange"], e: ["AN", "MD"], c: ["anglo-saxon", "norse"] },
+        { w: "Ship-Way", e: ["AN", "MD"], c: ["norse"] }
+      ]
+    },
+    "routeFixed:rail": {
+      entries: []
+    },
+    "routeFixed:motor": {
+      entries: []
+    },
+    "routeFixed:space": {
+      entries: [
+        { w: "The Long Haul", sc: ["Sy"] },
+        { w: "The Dark Lane", t: ["grim"], sc: ["Nb", "Se"] },
+        { w: "The Pilgrim Road", sc: ["Nb", "Se"] },
+        { w: "The Quiet Lane", t: ["strange"], sc: ["Nb", "Se"] },
+        { w: "The Narrows", sc: ["Sy", "Se"] },
+        { w: "The Ladder", sc: ["Pl"] },
+        { w: "The Long Fall", t: ["grim"], sc: ["Pl"] },
+        { w: "The Shuttle", t: ["plain"], sc: ["Pl"] },
+        { w: "The Ice Road", sc: ["Sy"] },
+        { w: "The Crossing", sc: ["Nb"] },
+        { w: "The Thread", t: ["strange"], sc: ["Se"] },
+        { w: "The Spine", sc: ["Se", "Ga"] },
+        { w: "The Long Run", sc: ["Ga"] },
+        { w: "The Great Road", t: ["grand"], sc: ["Ga"] },
+        { w: "The Coreward Road", sc: ["Ga"] }
+      ]
+    },
+    compWater: {
+      entries: [
+        { w: "Well", x: 3 },
+        { w: "Spring", x: 3 },
+        { w: "Conduit" },
+        { w: "Cistern", e: ["AN", "MD", "EM"] },
+        { w: "Fountain" },
+        { w: "Pump", e: ["EM", "ST"] },
+        { w: "Aqueduct", e: ["AN"], c: ["roman", "greek-byzantine", "arabic-persian", "aztec"] },
+        { w: "Step Well", c: ["indian"] },
+        { w: "Water Channel", c: ["arabic-persian"] },
+        { w: "Waterworks", e: ["ST"] },
+        { w: "Reservoir", e: ["ST", "MO"] }
+      ]
+    },
+    compCrossing: {
+      entries: [
+        { w: "Bridge", x: 3 },
+        { w: "Ford", x: 3 },
+        { w: "Ferry" },
+        { w: "Causeway" },
+        { w: "Stepping Stones", t: ["light"] },
+        { w: "Viaduct", e: ["ST"] },
+        { w: "Swing Bridge", e: ["ST"] }
+      ]
+    },
+    compMill: {
+      entries: [
+        { w: "Mill", x: 3 },
+        { w: "Kiln" },
+        { w: "Forge" },
+        { w: "Smithy" },
+        { w: "Quarry" },
+        { w: "Tannery" },
+        { w: "Ropewalk", e: ["EM", "ST"] },
+        { w: "Salt Pans" },
+        { w: "Works", e: ["ST", "MO"] },
+        { w: "Foundry", e: ["ST"] },
+        { w: "Gasworks", e: ["ST"] },
+        { w: "Engine House", e: ["ST"] },
+        { w: "Brickworks", e: ["ST"] }
+      ]
+    },
+    compStorage: {
+      entries: [
+        { w: "Granary" },
+        { w: "Storehouse" },
+        { w: "Barn" },
+        { w: "Tithe Barn", c: ["christian"] },
+        { w: "Warehouse" },
+        { w: "Bonded Store", e: ["ST"] },
+        { w: "Coal Yard", e: ["ST"] }
+      ]
+    },
+    compMarket: {
+      entries: [
+        { w: "Market", x: 3 },
+        { w: "Cross", x: 3, c: ["british"] },
+        { w: "Exchange" },
+        { w: "Hall" },
+        { w: "Guildhall", e: ["MD", "EM"] },
+        { w: "Arcade", e: ["ST"] },
+        { w: "Corn Exchange", e: ["ST"] }
+      ]
+    },
+    compDefence: {
+      entries: [
+        { w: "Gate", x: 2 },
+        { w: "Wall" },
+        { w: "Tower" },
+        { w: "Castle" },
+        { w: "Keep" },
+        { w: "Citadel" },
+        { w: "Bastion" },
+        { w: "Barbican", e: ["MD", "EM"] },
+        { w: "Barracks", e: ["EM", "ST", "MO"] },
+        { w: "Battery", e: ["EM", "ST"] },
+        { w: "Drill Hall", e: ["ST"] }
+      ]
+    },
+    compFaith: {
+      entries: [
+        { w: "Temple" },
+        { w: "Shrine" },
+        { w: "Sanctuary" },
+        { w: "Monastery" },
+        { w: "Holy Well" },
+        { w: "Church", x: 2, c: ["christian"] },
+        { w: "Chapel", x: 2, c: ["christian"] },
+        { w: "Minster", c: ["christian"] },
+        { w: "Abbey", c: ["christian"] },
+        { w: "Priory", c: ["christian"] },
+        { w: "Friary", c: ["christian"] }
+      ]
+    },
+    compRule: {
+      entries: [
+        { w: "Court" },
+        { w: "Hall" },
+        { w: "Treasury" },
+        { w: "Mint" },
+        { w: "Custom House" },
+        { w: "Toll House" },
+        { w: "Moot Hill", c: ["anglo-saxon", "norse"] },
+        { w: "Town Hall", e: ["ST", "MO"] },
+        { w: "Courthouse", e: ["ST", "MO"] }
+      ]
+    },
+    compWaterside: {
+      entries: [
+        { w: "Dock" },
+        { w: "Wharf" },
+        { w: "Quay" },
+        { w: "Harbour" },
+        { w: "Landing" },
+        { w: "Strand" },
+        { w: "Staithe", r: ["EAN", "NTH"] },
+        { w: "Basin", e: ["ST"] },
+        { w: "Pier", e: ["ST", "MO"] },
+        { w: "Lock", e: ["EM", "ST"] }
+      ]
+    },
+    compTravel: {
+      entries: [
+        { w: "Post House" },
+        { w: "Inn" },
+        { w: "Caravan Court", c: ["arabic-persian", "steppe", "indian"] },
+        { w: "Toll Gate", e: ["EM", "ST"] },
+        { w: "Station", x: 2, e: ["ST", "MO"] },
+        { w: "Terminus", e: ["ST"] }
+      ]
+    },
+    compLearning: {
+      entries: [
+        { w: "Library" },
+        { w: "School" },
+        { w: "Academy" },
+        { w: "College" },
+        { w: "Institute", e: ["ST"] },
+        { w: "Museum", e: ["ST", "MO"] }
+      ]
+    },
+    compDeath: {
+      entries: [
+        { w: "Burial Ground" },
+        { w: "Barrow", e: ["AN", "MD"] },
+        { w: "Charnel House", t: ["grim"] },
+        { w: "Cemetery", e: ["ST", "MO"] },
+        { w: "Gallows", t: ["grim"] }
+      ]
+    },
+    compPublic: {
+      entries: [
+        { w: "Green", x: 2, c: ["british"] },
+        { w: "Common", c: ["british"] },
+        { w: "Gardens" },
+        { w: "Bath House" },
+        { w: "Baths", e: ["ST"] },
+        { w: "Park", e: ["ST", "MO"] },
+        { w: "Pleasure Gardens", e: ["ST"] }
+      ]
+    },
+    compSteampunk: {
+      entries: [
+        { w: "Aether Works", e: ["ST"], sty: ["steampunk"] },
+        { w: "Clock Tower", e: ["ST"], sty: ["steampunk"] },
+        { w: "Glasshouse", e: ["ST"], sty: ["steampunk"] },
+        { w: "Airship Mast", e: ["ST"], sty: ["steampunk"] },
+        { w: "Pneumatic Exchange", e: ["ST"], sty: ["steampunk"] },
+        { w: "Engine Hall", e: ["ST"], sty: ["steampunk"] },
+        { w: "Gasometer", e: ["ST"], sty: ["steampunk"] }
+      ]
+    },
+    compSciFi: {
+      entries: [
+        { w: "Hub", e: ["NF", "IS"] },
+        { w: "Spoke", e: ["NF", "IS"] },
+        { w: "Dock Arm", e: ["NF", "IS"] },
+        { w: "Hydroponics", e: ["NF", "IS"] },
+        { w: "Reactor", e: ["NF", "IS"] },
+        { w: "Airlock", e: ["NF", "IS"] },
+        { w: "Lift", e: ["NF", "IS"] },
+        { w: "Observation Deck", e: ["NF", "IS"] },
+        { w: "Cargo Bay", e: ["NF", "IS"] },
+        { w: "Recycler", t: ["grim"], e: ["NF", "IS"] }
+      ]
+    },
+    streetWord: {
+      entries: [
+        { w: "Street", x: 4 },
+        { w: "Lane", x: 4 },
+        { w: "Road", x: 2 },
+        { w: "Row", x: 2 },
+        { w: "Way" },
+        { w: "Close" },
+        { w: "Walk", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Hill" },
+        { w: "Gate", x: 3, e: ["MD", "EM"], c: ["anglo-saxon", "norse", "norman-british"], rx: { NTH: 3, EMD: 3, EAN: 1.5 } }
+      ]
+    },
+    alleyWord: {
+      entries: [
+        { w: "Alley", x: 2 },
+        { w: "Passage" },
+        { w: "Court" },
+        { w: "Yard" },
+        { w: "Entry" }
+      ]
+    },
+    planned: {
+      entries: [
+        { w: "Terrace", x: 2, e: ["ST", "MO", "NF", "IS"] },
+        { w: "Crescent", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Place", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Avenue", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Gardens", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Grove", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Mews", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Parade", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Drive", e: ["MO", "NF", "IS"] }
+      ]
+    },
+    alleyDialect: {
+      entries: [
+        { w: "Wynd", r: ["SLO", "SBL", "NTH"] },
+        { w: "Vennel", r: ["SLO", "SBL"] },
+        { w: "Close", r: ["SLO"] },
+        { w: "Chare", r: ["NTH", "SBL"] },
+        { w: "Snicket", r: ["NTH"] },
+        { w: "Ginnel", r: ["NTH"] },
+        { w: "Twitten", r: ["SEA"] },
+        { w: "Jitty", r: ["EMD"] },
+        { w: "Entry", r: ["WMM"] },
+        { w: "Gully", r: ["NTH"] },
+        { w: "Opening", r: ["NTH"] },
+        { w: "Ope", r: ["WCY", "COR"] },
+        { w: "Lonning", r: ["NTH", "SBL"] }
+      ]
+    },
+    mainStreet: {
+      entries: [
+        { w: "High Street", x: 3, c: ["british"] },
+        { w: "Main Street", e: ["MO"], c: ["general"] },
+        { w: "Main Street", c: ["celtic"] },
+        { w: "Main Street", c: ["british"], r: ["SLO", "SHH"] },
+        { w: "Broad Street" },
+        { w: "Long Street" },
+        { w: "Middle Street", c: ["greek-byzantine"] },
+        { w: "Great Street", c: ["slavic", "norse"] },
+        { w: "Bell Street", c: ["korean"] }
+      ]
+    },
+    streetTrades: {
+      entries: [
+        { w: "Butchers", x: 2 },
+        { w: "Bakers" },
+        { w: "Coopers" },
+        { w: "Tanners" },
+        { w: "Weavers" },
+        { w: "Dyers" },
+        { w: "Smiths", x: 2 },
+        { w: "Fishers" },
+        { w: "Chandlers" },
+        { w: "Cutlers" },
+        { w: "Glovers" },
+        { w: "Potters" },
+        { w: "Masons" },
+        { w: "Millers" },
+        { w: "Ropemakers" },
+        { w: "Saddlers" },
+        { w: "Shoemakers" },
+        { w: "Tailors" },
+        { w: "Goldsmiths" },
+        { w: "Silversmiths" },
+        { w: "Brewers" },
+        { w: "Vintners" },
+        { w: "Drapers" },
+        { w: "Mercers" },
+        { w: "Fullers" },
+        { w: "Silk Reelers", c: ["chinese", "japanese", "korean"] },
+        { w: "Lacquerers", c: ["chinese", "japanese", "korean"] },
+        { w: "Paper Makers", c: ["chinese", "japanese", "korean"] },
+        { w: "Fan Makers", c: ["chinese", "japanese", "korean"] },
+        { w: "Swordsmiths", c: ["chinese", "japanese", "korean"] },
+        { w: "Sake Brewers", c: ["japanese"] },
+        { w: "Coppersmiths", c: ["arabic-persian"] },
+        { w: "Perfumers", c: ["arabic-persian"] },
+        { w: "Booksellers", c: ["arabic-persian"] },
+        { w: "Carpet Weavers", c: ["arabic-persian"] },
+        { w: "Spice Sellers", c: ["arabic-persian"] },
+        { w: "Featherworkers", c: ["aztec", "maya"] },
+        { w: "Jade Carvers", c: ["aztec", "maya"] },
+        { w: "Mat Makers", c: ["aztec", "maya"] },
+        { w: "Clockmakers", e: ["ST"] },
+        { w: "Printers", e: ["ST"] },
+        { w: "Engine Makers", e: ["ST"] },
+        { w: "Aethersmiths", e: ["ST"], sty: ["steampunk"] },
+        { w: "Gearwrights", e: ["ST"], sty: ["steampunk"] }
+      ]
+    },
+    streetGoods: {
+      entries: [
+        { w: "Silver" },
+        { w: "Corn", x: 2 },
+        { w: "Wool" },
+        { w: "Hay" },
+        { w: "Salt" },
+        { w: "Fish" },
+        { w: "Butter" },
+        { w: "Cheese" },
+        { w: "Milk" },
+        { w: "Bread" },
+        { w: "Leather" },
+        { w: "Cloth" },
+        { w: "Silk" },
+        { w: "Horse" },
+        { w: "Cattle" },
+        { w: "Coal", e: ["ST"] }
+      ]
+    },
+    streetFigure: {
+      entries: [
+        { w: "King", x: 2 },
+        { w: "Queen", x: 2 },
+        { w: "Prince" },
+        { w: "Duke" },
+        { w: "Bishop", c: ["christian"] },
+        { w: "Abbot", c: ["christian"] },
+        { w: "Friar", c: ["christian"] },
+        { w: "Mayor", e: ["ST", "MO"] },
+        { w: "Earl", c: ["british"] },
+        { w: "Lord" }
+      ]
+    },
+    streetTree: {
+      entries: [
+        { w: "Elm", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Ash", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Lime", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Cherry", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Oak", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Chestnut", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Willow", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Poplar", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Plane", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Holly", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Laburnum", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Acacia", e: ["ST", "MO", "NF", "IS"] }
+      ]
+    },
+    commemorative: {
+      entries: [
+        { w: "Jubilee", e: ["ST", "MO"] },
+        { w: "Victory", e: ["ST", "MO"] },
+        { w: "Coronation", e: ["ST", "MO"] },
+        { w: "Station", x: 2, e: ["ST", "MO"] },
+        { w: "Railway", e: ["ST", "MO"] },
+        { w: "Peace", e: ["ST", "MO"] },
+        { w: "Exhibition", e: ["ST", "MO"] },
+        { w: "Empire", t: ["grim"], e: ["ST", "MO"] },
+        { w: "Albion", x: 0.3, e: ["ST", "MO"] }
+      ]
+    },
+    streetSteampunk: {
+      entries: [
+        { w: "Piston Street", e: ["ST"], sty: ["steampunk"] },
+        { w: "Lamplight Row", e: ["ST"], sty: ["steampunk"] },
+        { w: "Gasworks Lane", e: ["ST"], sty: ["steampunk"] },
+        { w: "Cog Alley", e: ["ST"], sty: ["steampunk"] },
+        { w: "Aether Terrace", e: ["ST"], sty: ["steampunk"] },
+        { w: "Brass Parade", e: ["ST"], sty: ["steampunk"] },
+        { w: "Gaslight Arcade", e: ["ST"], sty: ["steampunk"] },
+        { w: "Smog Lane", t: ["grim"], e: ["ST"], sty: ["steampunk"] },
+        { w: "Pneumatic Row", e: ["ST"], sty: ["steampunk"] },
+        { w: "Boiler Yard", e: ["ST"], sty: ["steampunk"] }
+      ]
+    },
+    streetFixed: {
+      entries: [
+        { w: "Back Lane", x: 2 },
+        { w: "Shambles", e: ["MD", "EM"], c: ["british"] },
+        { w: "Market Place", c: ["british"] },
+        { w: "Church Street", c: ["christian"] },
+        { w: "Station Road", e: ["ST", "MO"] },
+        { w: "Water Lane" },
+        { w: "Love Lane", t: ["light"], c: ["british"] },
+        { w: "Cheap Street", e: ["MD"], c: ["british"] },
+        { w: "Friar Street", c: ["christian"] }
+      ]
+    },
+    squareWord: {
+      entries: [
+        { w: "Square", x: 3 },
+        { w: "Place" },
+        { w: "Green", c: ["british"] },
+        { w: "Cross", c: ["british"] },
+        { w: "Plaza", c: ["aztec", "maya"] },
+        { w: "Plaza", e: ["MO"], c: ["general"] },
+        { w: "Court" },
+        { w: "Circus", e: ["ST"], c: ["british"] }
+      ]
+    },
+    marketWord: {
+      entries: [
+        { w: "Market", x: 4 },
+        { w: "Exchange" },
+        { w: "Hall" },
+        { w: "Lanes", c: ["arabic-persian"] },
+        { w: "Court" }
+      ]
+    },
+    squareFixed: {
+      entries: [
+        { w: "Market Square", x: 3 },
+        { w: "Market Place", c: ["british"] },
+        { w: "Old Market" },
+        { w: "New Market" },
+        { w: "Market Cross", c: ["british"] },
+        { w: "Corn Exchange", e: ["ST"] },
+        { w: "Covered Market", c: ["arabic-persian"] },
+        { w: "Caravan Court", c: ["arabic-persian", "steppe"] },
+        { w: "Great Market", c: ["aztec"] },
+        { w: "Great Plaza", c: ["maya"] },
+        { w: "Drum Tower Square", c: ["chinese"] },
+        { w: "Clock Tower Square", e: ["ST"], c: ["indian", "general"] },
+        { w: "Horse Fair", c: ["british"] },
+        { w: "Exhibition Square", e: ["ST"], sty: ["steampunk"] },
+        { w: "Aether Exchange", e: ["ST"], sty: ["steampunk"] },
+        { w: "Hub", e: ["NF", "IS"] },
+        { w: "Exchange Deck", e: ["NF", "IS"] }
+      ]
+    },
+    districtWord: {
+      entries: [
+        { w: "Quarter", x: 3 },
+        { w: "Ward", x: 2 },
+        { w: "District" },
+        { w: "Precinct" },
+        { w: "End" },
+        { w: "Side" },
+        { w: "Town" },
+        { w: "Borough", e: ["EM", "ST", "MO", "NF", "IS"], c: ["british"] },
+        { w: "Liberty", e: ["MD", "EM"], c: ["british"] },
+        { w: "Rookery", t: ["grim"], e: ["ST"] },
+        { w: "Estate", e: ["MO"] },
+        { w: "Sector", e: ["NF", "IS"] },
+        { w: "Deck", e: ["NF", "IS"] },
+        { w: "Ring", e: ["NF", "IS"] },
+        { w: "Level", e: ["NF", "IS"] }
+      ]
+    },
+    districtFixed: {
+      entries: [
+        { w: "Old Town", x: 2, fn: ["commercial"] },
+        { w: "New Town", fn: ["commercial"] },
+        { w: "High Town", fn: ["elite"] },
+        { w: "Lower Town", fn: ["any"] },
+        { w: "Below the Wall", t: ["grim"], fn: ["poor"] },
+        { w: "Outer Town", fn: ["poor"] },
+        { w: "Inner City", c: ["chinese"], fn: ["any"] },
+        { w: "Citadel Ward", fn: ["rule"] },
+        { w: "Castle Town", c: ["japanese"], fn: ["rule"] },
+        { w: "Temple Town", c: ["japanese", "indian"], fn: ["religious"] },
+        { w: "Post Town", c: ["japanese"], fn: ["any"] },
+        { w: "Trading Town", c: ["slavic"], fn: ["commercial"] },
+        { w: "Free Settlement", c: ["slavic"], fn: ["commercial"] },
+        { w: "Strangers' Quarter", c: ["west-african", "general"], fn: ["foreign"] },
+        { w: "Golden Camp", c: ["steppe"], fn: ["any"] },
+        { w: "Floating Gardens", c: ["aztec"], fn: ["any"] },
+        { w: "Workers' Village", c: ["egyptian"], fn: ["poor"] },
+        { w: "City of the Dead", t: ["grim"], c: ["egyptian"], fn: ["poor"] },
+        { w: "Royal Enclosure", c: ["bantu"], fn: ["rule"] },
+        { w: "Palace Compound", c: ["ethiopian"], fn: ["rule"] },
+        { w: "Cantonment", e: ["ST"], c: ["indian", "british"], fn: ["military"] }
+      ]
+    },
+    innCreature: {
+      entries: [
+        { w: "Goose", th: ["rural"] },
+        { w: "Duck", th: ["rural"] },
+        { w: "Drake" },
+        { w: "Lamprey", th: ["maritime"] },
+        { w: "Minnow" },
+        { w: "Roebuck" },
+        { w: "Hind", th: ["rural"] },
+        { w: "Hedgehog" },
+        { w: "Mole" },
+        { w: "Coot" },
+        { w: "Cormorant", th: ["maritime"] },
+        { w: "Herring", th: ["maritime"] },
+        { w: "Pelican", th: ["maritime"] },
+        { w: "Sea-Lion", th: ["maritime"] },
+        { w: "Mermaid", th: ["maritime"] },
+        { w: "Talbot" },
+        { w: "Greyhound" },
+        { w: "Ox" },
+        { w: "Sheep", th: ["rural"] },
+        { w: "Pig", t: ["light"] }
+      ]
+    },
+    innPerson: {
+      entries: [
+        { w: "Hero" },
+        { w: "Hunter", th: ["rural"] },
+        { w: "King", x: 2 },
+        { w: "Knight" },
+        { w: "Maid" },
+        { w: "Queen", x: 2 },
+        { w: "Sailor", th: ["maritime"] },
+        { w: "Shepherd", th: ["rural"] },
+        { w: "Traveller", th: ["road"] },
+        { w: "Baron" },
+        { w: "Duke" },
+        { w: "Earl" },
+        { w: "Lord" },
+        { w: "Lady" },
+        { w: "Prince" },
+        { w: "Princess" },
+        { w: "Archer" },
+        { w: "Bowman" },
+        { w: "Squire" },
+        { w: "Soldier" },
+        { w: "Drover", th: ["rural", "road"] },
+        { w: "Fisher", th: ["maritime"] },
+        { w: "Forester" },
+        { w: "Ploughman", th: ["rural"] },
+        { w: "Goose Girl", t: ["light"], th: ["rural"] },
+        { w: "Goat Boy", t: ["light"], th: ["rural"] },
+        { w: "Constable" },
+        { w: "Judge" },
+        { w: "Champion" },
+        { w: "Executioner", t: ["grim"] },
+        { w: "Blacksmith" },
+        { w: "Cooper" },
+        { w: "Fletcher" },
+        { w: "Mason" },
+        { w: "Weaver" },
+        { w: "Sage" },
+        { w: "Scholar" },
+        { w: "Scribe" },
+        { w: "Doctor" },
+        { w: "Pilgrim", th: ["road"] },
+        { w: "Fiddler", t: ["light"] },
+        { w: "Harper" },
+        { w: "Jester", t: ["light"] },
+        { w: "Minstrel" },
+        { w: "Piper" },
+        { w: "Highwayman", t: ["grim"], th: ["road"] },
+        { w: "Pirate", th: ["maritime"] },
+        { w: "Rogue", t: ["light"] },
+        { w: "Beggar" },
+        { w: "Brewer" },
+        { w: "Cook" },
+        { w: "Ferryman", th: ["maritime"] },
+        { w: "Fishwife", t: ["light"], th: ["maritime"] },
+        { w: "Gardener" },
+        { w: "Greybeard" },
+        { w: "Merchant" },
+        { w: "Miller" },
+        { w: "Miner" },
+        { w: "Tinker", t: ["light"], th: ["road"] },
+        { w: "Vintner" },
+        { w: "Wanderer" },
+        { w: "Old Woman" },
+        { w: "Crone", t: ["light"] },
+        { w: "Lad" },
+        { w: "Abbot", c: ["christian"] },
+        { w: "Bishop", c: ["christian"] },
+        { w: "Friar", c: ["christian"] },
+        { w: "Monk", c: ["christian"] },
+        { w: "Nun", c: ["christian"] },
+        { w: "Prior", c: ["christian"] },
+        { w: "Wizard", sty: ["high-fantasy"], th: ["magical"] },
+        { w: "Enchantress", sty: ["high-fantasy"], th: ["magical"] },
+        { w: "Druid", sty: ["high-fantasy"], th: ["magical"] },
+        { w: "Giant", sty: ["high-fantasy"] },
+        { w: "Troll", sty: ["high-fantasy"] },
+        { w: "Goblin", sty: ["high-fantasy"] }
+      ]
+    },
+    innItem: {
+      entries: [
+        { w: "Cask", th: ["urban"] },
+        { w: "Barrel" },
+        { w: "Firkin" },
+        { w: "Hogshead" },
+        { w: "Tun" },
+        { w: "Cup", th: ["urban"] },
+        { w: "Goblet" },
+        { w: "Horn" },
+        { w: "Tankard" },
+        { w: "Jug" },
+        { w: "Flagon" },
+        { w: "Bottle" },
+        { w: "Crooked Billet" },
+        { w: "Wheatsheaf", th: ["rural"] },
+        { w: "Hops", th: ["rural"] },
+        { w: "Barley Mow", th: ["rural"] },
+        { w: "Plough", th: ["rural"] },
+        { w: "Harrow", th: ["rural"] },
+        { w: "Scythe", th: ["rural"] },
+        { w: "Shears", th: ["rural"] },
+        { w: "Bush", th: ["rural"] },
+        { w: "Stump", th: ["rural"] },
+        { w: "Coach", e: ["EM", "ST", "MO", "NF", "IS"], th: ["road"] },
+        { w: "Wagon", th: ["road"] },
+        { w: "Saddle", th: ["road"] },
+        { w: "Horseshoe", th: ["road"] },
+        { w: "Lantern", th: ["road"] },
+        { w: "Bell", th: ["urban"] },
+        { w: "Portcullis", th: ["urban"] },
+        { w: "Torch", th: ["urban"] },
+        { w: "Gate", th: ["urban"] },
+        { w: "Castle", th: ["urban"] },
+        { w: "Crown", th: ["urban"] },
+        { w: "Anchor", th: ["maritime"] },
+        { w: "Net", th: ["maritime"] },
+        { w: "Shell", th: ["maritime"] },
+        { w: "Ship", th: ["maritime"] },
+        { w: "Oar", th: ["maritime"] },
+        { w: "Compass", th: ["maritime"] },
+        { w: "Book", th: ["magical"] },
+        { w: "Crystal Ball", sty: ["high-fantasy", "contemporary-fantasy"], th: ["magical"] },
+        { w: "Mandrake", th: ["magical"] },
+        { w: "Pentacle", sty: ["high-fantasy", "contemporary-fantasy"], th: ["magical"] },
+        { w: "Scroll", th: ["magical"] },
+        { w: "Staff", th: ["magical"] },
+        { w: "Talisman", th: ["magical"] },
+        { w: "Wand", sty: ["high-fantasy"], th: ["magical"] },
+        { w: "Zodiac", th: ["magical"] }
+      ]
+    },
+    innDescription: {
+      entries: [
+        { w: "Black", x: 2 },
+        { w: "White", x: 2 },
+        { w: "Red", x: 2 },
+        { w: "Blue" },
+        { w: "Green" },
+        { w: "Golden", x: 2 },
+        { w: "Grey" },
+        { w: "Royal" },
+        { w: "Jolly", x: 2, t: ["light"] },
+        { w: "Old" },
+        { w: "New" },
+        { w: "Silver" },
+        { w: "Brazen" },
+        { w: "Iron" },
+        { w: "Copper" },
+        { w: "Crystal" },
+        { w: "Pied" },
+        { w: "Spotted" },
+        { w: "Chequered" },
+        { w: "Laughing", t: ["light"] },
+        { w: "Dancing", t: ["light"] },
+        { w: "Drunken", t: ["light"] },
+        { w: "Sleepy", t: ["light"] },
+        { w: "Roaring" },
+        { w: "Leaping" },
+        { w: "Prancing" },
+        { w: "Flying" },
+        { w: "Fighting" },
+        { w: "Hungry" },
+        { w: "Lazy", t: ["light"] },
+        { w: "Little" },
+        { w: "Lucky", t: ["light"] },
+        { w: "Merry", t: ["light"] },
+        { w: "Crooked" },
+        { w: "Mucky", t: ["light"] },
+        { w: "Ragged" },
+        { w: "Rising" },
+        { w: "Running" },
+        { w: "Singing" },
+        { w: "Smiling" },
+        { w: "Wild" },
+        { w: "Wise" },
+        { w: "Blind" },
+        { w: "Broken", t: ["grim"] },
+        { w: "Howling", t: ["grim"] },
+        { w: "Hooded" },
+        { w: "Lone" },
+        { w: "Weeping", t: ["strange"] },
+        { w: "Silent", t: ["strange"] },
+        { w: "Pale", t: ["strange"] }
+      ]
+    },
+    innNumber: {
+      entries: [
+        { w: "Two", x: 5 },
+        { w: "Three", x: 4 },
+        { w: "Four", x: 3 },
+        { w: "Five", x: 3 },
+        { w: "Six" },
+        { w: "Seven", x: 2 },
+        { w: "Eight" },
+        { w: "Nine" }
+      ]
+    },
+    innFeature: {
+      entries: [
+        { w: "Head", x: 10 },
+        { w: "Antlers" },
+        { w: "Paw" },
+        { w: "Talon" },
+        { w: "Tail" },
+        { w: "Foot" }
+      ]
+    },
+    innHome: {
+      entries: [
+        { w: "Den" },
+        { w: "Nest" },
+        { w: "Lair" },
+        { w: "Burrow" },
+        { w: "Sett" },
+        { w: "Rest" },
+        { w: "Haunt" },
+        { w: "Roost" }
+      ]
+    },
+    innWorn: {
+      entries: [
+        { w: "in Armour" },
+        { w: "in Boots" },
+        { w: "in a Doublet" },
+        { w: "in a Hat" },
+        { w: "in a Cloak" }
+      ]
+    },
+    innLocation: {
+      entries: [
+        { w: "Arbour" },
+        { w: "Archway" },
+        { w: "Baths" },
+        { w: "Blasted Oak" },
+        { w: "Boundary Stone" },
+        { w: "Bridge" },
+        { w: "Brook" },
+        { w: "Castle" },
+        { w: "Cave" },
+        { w: "Cellar" },
+        { w: "Cliff" },
+        { w: "Crag" },
+        { w: "Crossroads", th: ["road"] },
+        { w: "Cross" },
+        { w: "Dock", th: ["maritime"] },
+        { w: "Dyke" },
+        { w: "Ferry", th: ["maritime"] },
+        { w: "Forge" },
+        { w: "Fork" },
+        { w: "Gallows", t: ["grim"] },
+        { w: "Gardens" },
+        { w: "Gate" },
+        { w: "Grove" },
+        { w: "Hill" },
+        { w: "Island" },
+        { w: "Lakeshore" },
+        { w: "Market" },
+        { w: "Mill", th: ["rural"] },
+        { w: "Pier", th: ["maritime"] },
+        { w: "Pool" },
+        { w: "Pump" },
+        { w: "Quarry" },
+        { w: "Riverside" },
+        { w: "Ruins" },
+        { w: "Shore", th: ["maritime"] },
+        { w: "Spring" },
+        { w: "Stables", th: ["road"] },
+        { w: "Standing Stone" },
+        { w: "Stocks", t: ["light"] },
+        { w: "Tollgate", th: ["road"] },
+        { w: "Tower" },
+        { w: "Wall" },
+        { w: "Waterfall" },
+        { w: "Wayside", th: ["road"] },
+        { w: "Weir" },
+        { w: "Well" },
+        { w: "Wood" }
+      ]
+    },
+    innFable: {
+      entries: [
+        { w: "Fox and Grapes" },
+        { w: "Hare and Tortoise" },
+        { w: "Bird in Hand" },
+        { w: "Cat and Fiddle", t: ["light"] },
+        { w: "Coach and Horses", e: ["EM", "ST", "MO", "NF", "IS"], th: ["road"] },
+        { w: "Rose and Crown" },
+        { w: "Crown and Anchor", th: ["maritime"] },
+        { w: "Lion and Unicorn" },
+        { w: "Swan with Two Necks" },
+        { w: "Hen and Chickens", th: ["rural"] },
+        { w: "Pig and Whistle", t: ["light"] },
+        { w: "Goat and Compasses" },
+        { w: "Eight Bells", th: ["maritime"] },
+        { w: "Jolly Sailor", th: ["maritime"] },
+        { w: "Crooked Billet" },
+        { w: "Rising Sun" },
+        { w: "Royal Oak" },
+        { w: "Wheatsheaf", th: ["rural"] },
+        { w: "Mucky Duck", t: ["light"] },
+        { w: "Barley Mow", th: ["rural"] },
+        { w: "Plough and Harrow", th: ["rural"] },
+        { w: "Ship and Shovel", th: ["maritime"] },
+        { w: "Bull and Butcher" },
+        { w: "Fleece", th: ["rural"], rx: { NTH: 3 } },
+        { w: "Black Bull", rx: { SLO: 3, SBL: 3, NTH: 3 } },
+        { w: "Red Dragon", rx: { WAL: 4 } },
+        { w: "Cross Keys", c: ["christian"] },
+        { w: "Lamb and Flag", c: ["christian"] },
+        { w: "Angel", c: ["christian"] },
+        { w: "George and Dragon", c: ["christian"] },
+        { w: "Jolly Tinner", rx: { COR: 4 } },
+        { w: "Wherry", th: ["maritime"], rx: { EAN: 3 } }
+      ]
+    },
+    "houseWord:inn": {
+      entries: [
+        { w: "Inn", x: 4 },
+        { w: "Hostelry", e: ["MD", "EM"], c: ["british"] },
+        { w: "Lodging House", e: ["ST"] },
+        { w: "Hotel", e: ["ST", "MO"] },
+        { w: "Guest House", c: ["celtic", "greek-byzantine", "bantu", "polynesian"] },
+        { w: "Guest House", e: ["MO"] },
+        { w: "Guest Hall", c: ["norse"] },
+        { w: "Station Inn", c: ["roman", "korean"] },
+        { w: "Lords' Inn", e: ["EM"], c: ["japanese"] },
+        { w: "Clachan", e: ["MD", "EM", "ST"], c: ["british"], r: ["SHH"] }
+      ]
+    },
+    "houseWord:tavern": {
+      entries: [
+        { w: "Tavern", x: 3 },
+        { w: "Alehouse", e: ["MD", "EM"], c: ["british"] },
+        { w: "Mead Hall", c: ["anglo-saxon", "norse"] },
+        { w: "Wine House", c: ["greek-byzantine", "chinese", "roman"] },
+        { w: "Beer House", c: ["egyptian"] },
+        { w: "Beer House", e: ["ST"], c: ["british"] },
+        { w: "Mead House", c: ["ethiopian"] },
+        { w: "Public House", e: ["EM", "ST", "MO"], c: ["british"] },
+        { w: "Pub", e: ["MO"], c: ["british"] },
+        { w: "Gin Shop", e: ["ST"], c: ["british"] },
+        { w: "Howff", e: ["EM", "ST"], c: ["british"], r: ["SLO", "SBL"] }
+      ]
+    },
+    "houseWord:eating": {
+      entries: [
+        { w: "Cookshop", e: ["MD", "EM"], c: ["british"] },
+        { w: "Chop House", e: ["EM", "ST"] },
+        { w: "Eating House" },
+        { w: "Tea House", c: ["chinese", "japanese", "korean"] },
+        { w: "Tea House", e: ["ST", "MO", "NF", "IS"], c: ["indian", "british"] },
+        { w: "Coffee House", e: ["EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"] },
+        { w: "Coffee House", e: ["EM", "ST"], c: ["british"] },
+        { w: "Coffee House", e: ["ST"], c: ["slavic"] },
+        { w: "Caf\xE9", e: ["MO"] },
+        { w: "Dining Rooms", e: ["ST"] }
+      ]
+    },
+    "houseWord:wayhouse": {
+      entries: [
+        { w: "Post House", e: ["MD", "EM", "ST"] },
+        { w: "Post Station", c: ["steppe", "chinese", "slavic"] },
+        { w: "Caravan Court", c: ["arabic-persian", "steppe", "indian"] },
+        { w: "Change Station", c: ["roman"] },
+        { w: "Station Inn", c: ["roman"] },
+        { w: "Coaching Inn", e: ["EM", "ST"], c: ["british"] },
+        { w: "Way Station" },
+        { w: "Royal Station", c: ["andean"] }
+      ]
+    },
+    "houseWord:rest": {
+      entries: [
+        { w: "Rest House" },
+        { w: "Pilgrims' Lodge" },
+        { w: "Hostel" },
+        { w: "Hospice", e: ["MD"], c: ["christian"] },
+        { w: "Guest House", c: ["greek-byzantine"] },
+        { w: "Strangers' Lodge", c: ["west-african"] },
+        { w: "Landlord's House", c: ["west-african"] },
+        { w: "Merchants' House", c: ["aztec", "maya"] },
+        { w: "Temperance Hotel", e: ["ST"], c: ["british"] }
+      ]
+    },
+    "houseWord:club": {
+      entries: [
+        { w: "Club", x: 2 },
+        { w: "Rooms" },
+        { w: "Hall" },
+        { w: "Hotel" },
+        { w: "Assembly Rooms", e: ["EM", "ST"], c: ["british"] },
+        { w: "Music Hall", e: ["ST"] },
+        { w: "Gin Palace", e: ["ST"], c: ["british"] },
+        { w: "Railway Hotel", e: ["ST"] }
+      ]
+    },
+    "houseWord:bar": {
+      entries: [
+        { w: "Bar", x: 3 },
+        { w: "Lounge" },
+        { w: "Diner", e: ["MO"], c: ["general"] },
+        { w: "Motel", e: ["MO"], c: ["general"] },
+        { w: "Canteen", e: ["NF", "IS"] },
+        { w: "Rest", e: ["NF", "IS"] }
+      ]
+    },
+    auspicious: {
+      entries: [
+        { w: "Lasting Peace", x: 2, c: ["chinese", "korean"] },
+        { w: "Ten Thousand Blessings", c: ["chinese", "korean"] },
+        { w: "Peace and Plenty", c: ["chinese", "korean"] },
+        { w: "Eternal Spring", c: ["chinese", "korean"] },
+        { w: "Clear Brightness", c: ["chinese", "korean"] },
+        { w: "Harmony", c: ["chinese", "korean"] },
+        { w: "Abundance", c: ["chinese", "korean"] },
+        { w: "Good Fortune", c: ["chinese", "korean"] },
+        { w: "Joyful Arrival", c: ["chinese", "korean"] }
+      ]
+    },
+    welcomePhrase: {
+      entries: [
+        { w: "Welcome Guests", x: 2, c: ["chinese"] },
+        { w: "Guests Return", c: ["chinese"] },
+        { w: "Joyful Arrival", c: ["chinese"] },
+        { w: "Gathered Friends", c: ["chinese"] },
+        { w: "Long Road's End", c: ["chinese"] }
+      ]
+    },
+    eastNature: {
+      entries: [
+        { w: "Jade River", c: ["chinese", "korean", "japanese"] },
+        { w: "Willow Bank", c: ["chinese", "korean", "japanese"] },
+        { w: "Plum Blossom", c: ["chinese", "korean", "japanese"] },
+        { w: "Bamboo Grove", c: ["chinese", "korean", "japanese"] },
+        { w: "Moon Pavilion", c: ["chinese", "korean", "japanese"] },
+        { w: "Golden Crane", c: ["chinese", "korean", "japanese"] },
+        { w: "Pine Wind", c: ["chinese", "korean", "japanese"] },
+        { w: "Maple", c: ["chinese", "korean", "japanese"] },
+        { w: "Cherry Blossom", c: ["chinese", "korean", "japanese"] },
+        { w: "Snow Country", c: ["chinese", "korean", "japanese"] },
+        { w: "Crane", c: ["chinese", "korean", "japanese"] },
+        { w: "Magpie", c: ["chinese", "korean", "japanese"] },
+        { w: "Autumn Moon", c: ["chinese", "korean", "japanese"] },
+        { w: "Spring Rain", c: ["chinese", "korean", "japanese"] },
+        { w: "Mountain Mist", c: ["chinese", "korean", "japanese"] }
+      ]
+    },
+    oasisAnchor: {
+      entries: [
+        { w: "Rose", c: ["arabic-persian"] },
+        { w: "Garden", c: ["arabic-persian"] },
+        { w: "Fountain", c: ["arabic-persian"] },
+        { w: "Cypress", c: ["arabic-persian"] },
+        { w: "Nightingale", c: ["arabic-persian"] },
+        { w: "Pomegranate", c: ["arabic-persian"] },
+        { w: "Crescent", c: ["arabic-persian"] },
+        { w: "Date Palm", c: ["arabic-persian"] },
+        { w: "Two Stars", c: ["arabic-persian"] },
+        { w: "Seven Wells", c: ["arabic-persian"] }
+      ]
+    },
+    indianAnchor: {
+      entries: [
+        { w: "Lotus", x: 2, c: ["indian"] },
+        { w: "Garden", c: ["indian"] },
+        { w: "River", c: ["indian"] },
+        { w: "Peacock", c: ["indian"] },
+        { w: "Mango Grove", c: ["indian"] },
+        { w: "Banyan", c: ["indian"] },
+        { w: "Moonlight", c: ["indian"] },
+        { w: "Jasmine", c: ["indian"] },
+        { w: "Monsoon", c: ["indian"] }
+      ]
+    },
+    "buildingWord:defence": {
+      entries: [
+        { w: "Castle", x: 3 },
+        { w: "Tower", x: 3 },
+        { w: "Keep" },
+        { w: "Fort" },
+        { w: "Fortress" },
+        { w: "Citadel" },
+        { w: "Bastion" },
+        { w: "Hold" },
+        { w: "Watchtower" },
+        { w: "Gatehouse" },
+        { w: "Barbican", e: ["MD", "EM"] },
+        { w: "Motte", e: ["MD"], c: ["british"] },
+        { w: "Ring Fort", e: ["AN", "MD"], c: ["celtic"] },
+        { w: "Hill Fort", e: ["AN"] },
+        { w: "Tower House", e: ["MD", "EM"], c: ["british"], r: ["SBL", "SLO", "NTH"] },
+        { w: "Peel Tower", e: ["MD", "EM"], c: ["british"], r: ["SBL", "NTH"] },
+        { w: "Broch", e: ["AN"], c: ["british"], r: ["SHH", "NSI"] },
+        { w: "Battery", e: ["EM", "ST"] },
+        { w: "Redoubt", e: ["EM", "ST"] },
+        { w: "Bunker", e: ["MO"] }
+      ]
+    },
+    "buildingWord:residence": {
+      entries: [
+        { w: "Hall", x: 3 },
+        { w: "Manor", x: 2 },
+        { w: "House", x: 2 },
+        { w: "Palace" },
+        { w: "Court" },
+        { w: "Grange", th: ["rural"] },
+        { w: "Lodge" },
+        { w: "Villa", c: ["roman"] },
+        { w: "Longhouse", c: ["norse"] },
+        { w: "Great House" },
+        { w: "Mead Hall", e: ["AN", "MD"], c: ["anglo-saxon", "norse"] },
+        { w: "Pavilion", c: ["chinese", "japanese", "korean", "indian"] },
+        { w: "Courtyard Palace", c: ["chinese", "arabic-persian"] },
+        { w: "Palace Compound", c: ["ethiopian", "west-african"] },
+        { w: "Royal Enclosure", c: ["bantu"] },
+        { w: "Felt Palace", c: ["steppe"] },
+        { w: "Mansion", e: ["EM", "ST", "MO"] },
+        { w: "Villa", e: ["MO"] }
+      ]
+    },
+    "buildingWord:faith": {
+      entries: [
+        { w: "Temple", x: 2 },
+        { w: "Shrine", x: 2 },
+        { w: "Sanctuary" },
+        { w: "Monastery" },
+        { w: "Hermitage" },
+        { w: "Church", x: 3, c: ["christian"] },
+        { w: "Chapel", x: 2, c: ["christian"] },
+        { w: "Minster", c: ["christian"] },
+        { w: "Abbey", c: ["christian"] },
+        { w: "Priory", c: ["christian"] },
+        { w: "Cathedral", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["christian"] },
+        { w: "Friary", c: ["christian"] },
+        { w: "Pyramid Temple", c: ["aztec", "maya"] },
+        { w: "Relic Mound", c: ["indian", "chinese", "japanese", "korean"] },
+        { w: "Sky Platform", c: ["aztec", "maya"] }
+      ]
+    },
+    "buildingWord:civic": {
+      entries: [
+        { w: "Hall", x: 2 },
+        { w: "Guildhall", e: ["MD", "EM"] },
+        { w: "Moot Hall", e: ["MD"], c: ["british"] },
+        { w: "Market Hall" },
+        { w: "Exchange" },
+        { w: "Court House" },
+        { w: "Customs House", th: ["maritime"] },
+        { w: "Toll House", th: ["road"] },
+        { w: "Mint" },
+        { w: "Treasury" },
+        { w: "Town Hall", e: ["ST", "MO"] },
+        { w: "Corn Exchange", e: ["ST"] },
+        { w: "Assembly Rooms", e: ["EM", "ST"] },
+        { w: "Civic Centre", e: ["MO"] },
+        { w: "Forum", c: ["roman"] },
+        { w: "Basilica", c: ["roman"] },
+        { w: "Council House", c: ["maya", "aztec"] },
+        { w: "Meeting House", e: ["MO"], c: ["polynesian"] }
+      ]
+    },
+    "buildingWord:crossing": {
+      entries: [
+        { w: "Bridge", x: 4 },
+        { w: "Ford" },
+        { w: "Ferry" },
+        { w: "Causeway" },
+        { w: "Viaduct", e: ["ST"] },
+        { w: "Aqueduct Bridge", c: ["roman"] },
+        { w: "Packhorse Bridge", e: ["MD", "EM"], c: ["british"] },
+        { w: "Swing Bridge", e: ["ST"] },
+        { w: "Stepping Stones", t: ["light"] }
+      ]
+    },
+    "buildingWord:water": {
+      entries: [
+        { w: "Well", x: 4 },
+        { w: "Spring", x: 2 },
+        { w: "Fountain", x: 2 },
+        { w: "Conduit" },
+        { w: "Cistern" },
+        { w: "Pump", e: ["EM", "ST"] },
+        { w: "Step Well", c: ["indian"] },
+        { w: "Water Tank", c: ["indian"] },
+        { w: "Water Channel", c: ["arabic-persian"] },
+        { w: "Aqueduct", c: ["roman", "greek-byzantine", "aztec"] },
+        { w: "Reservoir", e: ["ST", "MO"] },
+        { w: "Waterworks", e: ["ST"] },
+        { w: "Baths", c: ["roman", "arabic-persian"] },
+        { w: "Baths", e: ["ST"], c: ["!roman", "!arabic-persian"] }
+      ]
+    },
+    "buildingWord:works": {
+      entries: [
+        { w: "Mill", x: 4 },
+        { w: "Watermill" },
+        { w: "Windmill", e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Forge" },
+        { w: "Kiln" },
+        { w: "Quarry" },
+        { w: "Mine" },
+        { w: "Saltworks" },
+        { w: "Tannery" },
+        { w: "Ropewalk", e: ["EM", "ST"] },
+        { w: "Brewery" },
+        { w: "Foundry", e: ["ST"] },
+        { w: "Works", e: ["ST", "MO"] },
+        { w: "Engine House", e: ["ST"] },
+        { w: "Pithead", e: ["ST"] },
+        { w: "Gasworks", e: ["ST"] },
+        { w: "Factory", e: ["MO"] }
+      ]
+    },
+    "buildingWord:learning": {
+      entries: [
+        { w: "School", x: 2 },
+        { w: "College" },
+        { w: "Academy" },
+        { w: "Library", x: 2 },
+        { w: "Scriptorium", e: ["MD"] },
+        { w: "House of Learning" },
+        { w: "Observatory", e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Institute", e: ["ST"] },
+        { w: "Museum", e: ["ST", "MO"] },
+        { w: "Infirmary", e: ["EM", "ST"] },
+        { w: "Hospital", e: ["ST", "MO"] },
+        { w: "Almshouse", e: ["MD", "EM", "ST"], c: ["christian"] },
+        { w: "Hospice", e: ["MD"], c: ["christian"] },
+        { w: "House of Life", c: ["egyptian"] },
+        { w: "Hall of Learning", c: ["indian"] }
+      ]
+    },
+    "buildingWord:confinement": {
+      entries: [
+        { w: "Gaol", x: 2 },
+        { w: "Prison" },
+        { w: "Lock-up" },
+        { w: "Tolbooth", c: ["british"], rx: { SLO: 3, SBL: 3, SHH: 3 } },
+        { w: "Bridewell", e: ["EM", "ST"], c: ["british"] },
+        { w: "Workhouse", t: ["grim"], e: ["ST"] },
+        { w: "Dungeon", e: ["MD", "EM"] },
+        { w: "Oubliette", e: ["MD", "EM"] }
+      ]
+    },
+    "buildingWord:maritime": {
+      entries: [
+        { w: "Lighthouse", x: 3 },
+        { w: "Light", x: 3 },
+        { w: "Beacon", x: 2 },
+        { w: "Harbour Light" },
+        { w: "Lantern" },
+        { w: "Watch Tower" },
+        { w: "Daymark" },
+        { w: "Lightship", e: ["ST", "MO"] }
+      ]
+    },
+    buildingQual: {
+      entries: [
+        { w: "Old", x: 3 },
+        { w: "New", x: 2 },
+        { w: "Great", x: 2 },
+        { w: "Little" },
+        { w: "High" },
+        { w: "Round" },
+        { w: "Long" },
+        { w: "White", x: 2 },
+        { w: "Black" },
+        { w: "Red", x: 2 },
+        { w: "Grey", x: 2 },
+        { w: "Golden" },
+        { w: "Silver" },
+        { w: "Green" },
+        { w: "Upper" },
+        { w: "Lower" },
+        { w: "Broken", t: ["grim"] },
+        { w: "Ruined", t: ["grim"] },
+        { w: "Crooked", t: ["light"] },
+        { w: "Leaning", t: ["light"] },
+        { w: "Hollow", t: ["strange"] },
+        { w: "Burnt", t: ["grim"] },
+        { w: "Drowned", t: ["strange"] },
+        { w: "King's" },
+        { w: "Queen's" }
+      ]
+    },
+    follyOwner: {
+      entries: [
+        { w: "Sir {surname}", x: 2 },
+        { w: "Lady {surname}" },
+        { w: "Lord {surname}" },
+        { w: "Squire {surname}" },
+        { w: "Old {surname}" },
+        { w: "Mad {surname}", t: ["light"] },
+        { w: "Captain {surname}" }
+      ]
+    },
+    holyWellPrefix: {
+      entries: [
+        { w: "Lady", x: 2, c: ["christian"] },
+        { w: "Saint {holy}", c: ["christian"] },
+        { w: "Holy", c: ["christian"] },
+        { w: "Priest's", c: ["christian"] },
+        { w: "Monk's", c: ["christian"] },
+        { w: "Hermit's", c: ["christian"] }
+      ]
+    },
+    steampunkLandmark: {
+      entries: [
+        { w: "Aether Spire", e: ["ST"], sty: ["steampunk"] },
+        { w: "Clockwork Tower", e: ["ST"], sty: ["steampunk"] },
+        { w: "Difference Engine Hall", e: ["ST"], sty: ["steampunk"] },
+        { w: "Airship Mast", e: ["ST"], sty: ["steampunk"] },
+        { w: "Orrery Hall", e: ["ST"], sty: ["steampunk"] },
+        { w: "Brass Observatory", e: ["ST"], sty: ["steampunk"] },
+        { w: "Pneumatic Exchange", e: ["ST"], sty: ["steampunk"] },
+        { w: "Glass Exhibition Palace", e: ["ST"], sty: ["steampunk"] },
+        { w: "Gasometer Tower", e: ["ST"], sty: ["steampunk"] }
+      ]
+    },
+    sciFiLandmark: {
+      entries: [
+        { w: "Spire", e: ["NF", "IS"] },
+        { w: "Arcology", e: ["NF", "IS"] },
+        { w: "Dome", e: ["NF", "IS"] },
+        { w: "Hab Module", e: ["NF", "IS"] },
+        { w: "Hydroponic Bay", e: ["NF", "IS"] },
+        { w: "Sky Elevator", e: ["NF", "IS"] },
+        { w: "Landing Tower", e: ["NF", "IS"] },
+        { w: "Reactor Hall", e: ["NF", "IS"] },
+        { w: "Observation Ring", e: ["NF", "IS"] },
+        { w: "Archive Core", e: ["NF", "IS"] },
+        { w: "Relay Mast", e: ["NF", "IS"] },
+        { w: "Beacon", e: ["NF", "IS"] },
+        { w: "Dock Ring", e: ["NF", "IS"] },
+        { w: "Ice Works", e: ["NF", "IS"] },
+        { w: "Refinery", e: ["NF", "IS"] },
+        { w: "Shipyard", e: ["NF", "IS"] },
+        { w: "Array", e: ["NF", "IS"] },
+        { w: "Tether Head", e: ["NF", "IS"] },
+        { w: "Ladder Foot", e: ["NF", "IS"] }
+      ]
+    },
+    eastVirtue: {
+      entries: [
+        { w: "Lasting Peace", c: ["chinese", "korean", "japanese"] },
+        { w: "Clear Brightness", c: ["chinese", "korean", "japanese"] },
+        { w: "Heavenly Calm", c: ["chinese", "korean", "japanese"] },
+        { w: "Eternal Spring", c: ["chinese", "korean", "japanese"] },
+        { w: "Serene Light", c: ["chinese", "korean", "japanese"] },
+        { w: "Pure Harmony", c: ["chinese", "korean", "japanese"] },
+        { w: "Gathered Virtue", c: ["chinese", "korean", "japanese"] },
+        { w: "Distant Mountains", c: ["chinese", "korean", "japanese"] },
+        { w: "Listening Pines", c: ["chinese", "korean", "japanese"] },
+        { w: "Silver Moon", c: ["chinese", "korean", "japanese"] }
+      ]
+    },
+    castleBird: {
+      entries: [
+        { w: "Egret", c: ["japanese"] },
+        { w: "Crane", c: ["japanese"] },
+        { w: "Heron", c: ["japanese"] },
+        { w: "Swallow", c: ["japanese"] },
+        { w: "Kite", c: ["japanese"] },
+        { w: "Hawk", c: ["japanese"] }
+      ]
+    },
+    indianPalaceWord: {
+      entries: [
+        { w: "Mirrors", c: ["indian"] },
+        { w: "Lotus", c: ["indian"] },
+        { w: "Moon", c: ["indian"] },
+        { w: "Clouds", c: ["indian"] },
+        { w: "Peacock", c: ["indian"] },
+        { w: "Pearl", c: ["indian"] },
+        { w: "Sun", c: ["indian"] },
+        { w: "Jasmine", c: ["indian"] }
+      ]
+    },
+    oasisNoun: {
+      entries: [
+        { w: "Fountains", c: ["arabic-persian"] },
+        { w: "Roses", c: ["arabic-persian"] },
+        { w: "Cypresses", c: ["arabic-persian"] },
+        { w: "Pomegranates", c: ["arabic-persian"] },
+        { w: "Nightingales", c: ["arabic-persian"] },
+        { w: "Stars", c: ["arabic-persian"] },
+        { w: "Mirrors", c: ["arabic-persian"] },
+        { w: "Gardens", c: ["arabic-persian"] }
+      ]
+    },
+    "buildingFixed:defence": {
+      entries: [
+        { w: "Drum Tower", x: 15, c: ["chinese"] },
+        { w: "Bell Tower", x: 15, c: ["chinese"] }
+      ]
+    },
+    "buildingFixed:residence": {
+      entries: [
+        { w: "Hill Enclosure", x: 15, c: ["bantu"] }
+      ]
+    },
+    "buildingFixed:faith": {
+      entries: []
+    },
+    "buildingFixed:civic": {
+      entries: [
+        { w: "Exhibition Palace", x: 15, e: ["ST"] }
+      ]
+    },
+    "buildingFixed:crossing": {
+      entries: [
+        { w: "Devil's Bridge", x: 2, t: ["strange"], e: ["MD", "EM"], c: ["british"] }
+      ]
+    },
+    "buildingFixed:water": {
+      entries: [
+        { w: "Wishing Well", x: 2, t: ["light"], e: ["EM", "ST", "MO", "NF", "IS"], c: ["british", "general"] }
+      ]
+    },
+    "buildingFixed:works": {
+      entries: []
+    },
+    "buildingFixed:learning": {
+      entries: []
+    },
+    "buildingFixed:confinement": {
+      entries: []
+    },
+    "buildingFixed:maritime": {
+      entries: []
+    },
+    "monumentWord:cross": {
+      entries: [
+        { w: "Cross", x: 5, c: ["christian"] },
+        { w: "High Cross", x: 2, e: ["MD", "EM"], c: ["christian"] },
+        { w: "Preaching Cross", e: ["MD", "EM"], c: ["british"] },
+        { w: "Market Cross", x: 2, e: ["MD", "EM"], c: ["british"] },
+        { w: "Butter Cross", e: ["EM"], c: ["british"] },
+        { w: "Mercat Cross", x: 3, c: ["british"], r: ["SBL", "SLO", "SHH", "NSI"] },
+        { w: "Wayside Cross", c: ["christian"] },
+        { w: "Wheel Cross", c: ["british"], rx: { COR: 3 } },
+        { w: "Stump Cross", t: ["plain"], c: ["british"] },
+        { w: "Churchyard Cross", e: ["MD", "EM"], c: ["christian"] },
+        { w: "Memorial Cross", e: ["ST", "MO"], c: ["christian"] }
+      ]
+    },
+    "monumentWord:column": {
+      entries: [
+        { w: "Column", x: 4 },
+        { w: "Pillar", x: 2 },
+        { w: "Monument", x: 2, e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Victory Column", t: ["grand"], e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Memorial Column", e: ["ST", "MO"] },
+        { w: "Plinth", t: ["plain"], e: ["MO", "NF", "IS"] }
+      ]
+    },
+    "monumentWord:obelisk": {
+      entries: [
+        { w: "Obelisk", x: 5 },
+        { w: "Needle", x: 2 },
+        { w: "Memorial Spire", e: ["ST", "MO"] }
+      ]
+    },
+    "monumentWord:arch": {
+      entries: [
+        { w: "Arch", x: 4 },
+        { w: "Gateway", x: 2 },
+        { w: "Triumphal Arch", x: 3, t: ["grand"], e: ["AN"], c: ["roman"] },
+        { w: "Triumphal Arch", t: ["grand"], e: ["EM", "ST", "MO", "NF", "IS"], c: ["!roman"] },
+        { w: "Memorial Arch", e: ["ST", "MO"] },
+        { w: "Memorial Archway", x: 3, c: ["chinese", "korean"] },
+        { w: "Victory Gate", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian", "arabic-persian"] }
+      ]
+    },
+    "monumentWord:statue": {
+      entries: [
+        { w: "Statue", x: 5 },
+        { w: "Equestrian Statue", x: 2, t: ["grand"], e: ["AN", "EM", "ST", "MO", "NF", "IS"] },
+        { w: "Bust", e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Colossus", x: 2, t: ["grand"], e: ["AN"] },
+        { w: "Colossus", x: 0.3, t: ["grand"], e: ["MD", "EM", "ST", "MO", "NF", "IS"] },
+        { w: "Figure" }
+      ]
+    },
+    "monumentWord:stone": {
+      entries: [
+        { w: "Stone", x: 5 },
+        { w: "Standing Stone", x: 3, e: ["AN", "MD"] },
+        { w: "Stones", x: 2, e: ["AN", "MD"] },
+        { w: "Stone Circle", e: ["AN"] },
+        { w: "Stone Row", e: ["AN"], c: ["british"] },
+        { w: "Rune Stone", x: 2, e: ["MD"], c: ["norse"] },
+        { w: "Picture Stone", e: ["AN", "MD"], c: ["norse"] },
+        { w: "Cross-Slab", e: ["MD"], c: ["celtic"] },
+        { w: "Ogham Stone", e: ["AN", "MD"], c: ["celtic"] },
+        { w: "Stele", c: ["egyptian", "maya", "ethiopian", "chinese", "korean", "greek-byzantine"] },
+        { w: "Boundary Stone", t: ["plain"], e: ["AN", "MD", "EM", "ST"] },
+        { w: "Marker Stone", t: ["plain"] },
+        { w: "Hoar Stone", e: ["AN", "MD"], c: ["british"] },
+        { w: "Logan Stone", t: ["strange"], c: ["british"], rx: { COR: 3 } }
+      ]
+    },
+    "monumentWord:tomb": {
+      entries: [
+        { w: "Barrow", x: 3, e: ["AN", "MD"], c: ["british", "norse", "general"] },
+        { w: "Long Barrow", e: ["AN"], c: ["british"] },
+        { w: "Cairn", x: 2, e: ["AN", "MD"] },
+        { w: "Mound", x: 2 },
+        { w: "Burial Mound", x: 2, c: ["chinese", "japanese", "korean", "slavic", "steppe"] },
+        { w: "Tumulus", e: ["EM", "ST"] },
+        { w: "Howe", c: ["norse"], rx: { NTH: 2, NSI: 2 } },
+        { w: "Low", c: ["anglo-saxon"], rx: { NTH: 2, EMD: 2, WMM: 2 } },
+        { w: "Grave", e: ["AN", "MD"], c: ["british"] },
+        { w: "Quoit", e: ["AN"], c: ["british"], rx: { COR: 3 } },
+        { w: "Tomb", x: 2 },
+        { w: "Mausoleum", x: 2, e: ["EM", "ST", "MO"] },
+        { w: "Mausoleum", x: 2, e: ["AN"], c: ["roman", "greek-byzantine", "egyptian"] },
+        { w: "Pyramid", e: ["AN"], c: ["egyptian"] },
+        { w: "Pyramid", x: 0.5, e: ["EM", "ST"], c: ["british"] }
+      ]
+    },
+    "monumentWord:memorial": {
+      entries: [
+        { w: "Memorial", x: 5 },
+        { w: "War Memorial", x: 3, e: ["MO"] },
+        { w: "Cenotaph", x: 2, e: ["MO"] },
+        { w: "Memorial Fountain", e: ["ST", "MO"] },
+        { w: "Drinking Fountain", e: ["ST"] },
+        { w: "Clock Tower", x: 2, e: ["ST", "MO"] },
+        { w: "Jubilee Clock", e: ["ST"], c: ["british"] },
+        { w: "Memorial Wall", e: ["MO", "NF", "IS"] },
+        { w: "Eternal Flame", t: ["grand"], e: ["MO", "NF", "IS"] }
+      ]
+    },
+    "monumentWord:folly": {
+      entries: [
+        { w: "Folly", x: 5, c: ["british", "general"] },
+        { w: "Tower", x: 3 },
+        { w: "Temple", x: 2 },
+        { w: "Ruin" },
+        { w: "Grotto" },
+        { w: "Rotunda" },
+        { w: "Prospect Tower" },
+        { w: "Hermitage", x: 0.5 },
+        { w: "Eyecatcher", x: 0.5 },
+        { w: "Belvedere", x: 0.5 }
+      ]
+    },
+    "monumentFixed:cross": {
+      entries: [
+        { w: "Market Cross", x: 5, e: ["MD", "EM"], c: ["british"] },
+        { w: "High Cross", x: 2, e: ["MD", "EM"], c: ["christian"] },
+        { w: "Butter Cross", e: ["EM"], c: ["british"] },
+        { w: "Mercat Cross", x: 4, c: ["british"], r: ["SBL", "SLO", "SHH", "NSI"] },
+        { w: "Weeping Cross", t: ["strange"], c: ["british"] },
+        { w: "Stump Cross", c: ["british"] },
+        { w: "White Cross" },
+        { w: "Queen's Cross", t: ["grand"], e: ["MD"], c: ["british"] }
+      ]
+    },
+    "monumentFixed:column": {
+      entries: [
+        { w: "the Monument", e: ["EM", "ST"] },
+        { w: "Jubilee Column", e: ["ST"] }
+      ]
+    },
+    "monumentFixed:statue": {
+      entries: [
+        { w: "the Fisherman", t: ["light"], th: ["maritime"] },
+        { w: "the Miner", e: ["ST", "MO"] },
+        { w: "the Drover", th: ["rural"] },
+        { w: "the Soldier", t: ["grim"], e: ["MO"] },
+        { w: "the Shepherd", th: ["rural"] },
+        { w: "the Watcher", t: ["strange"] },
+        { w: "the Weeping Woman", t: ["grim"] },
+        { w: "the Sentinel", t: ["grand"] },
+        { w: "the Old Man", t: ["light"] }
+      ]
+    },
+    "monumentFixed:stone": {
+      entries: [
+        { w: "Standing Stone", x: 3, e: ["AN", "MD"] },
+        { w: "Long Stone", x: 2 },
+        { w: "Grey Stone" },
+        { w: "Hoar Stone", e: ["AN", "MD"], c: ["british"] },
+        { w: "Logan Stone", t: ["strange"], c: ["british"], rx: { COR: 3 } },
+        { w: "Boundary Stone", t: ["plain"] },
+        { w: "Wishing Stone", t: ["strange"] },
+        { w: "Oath Stone", e: ["AN", "MD"] }
+      ]
+    },
+    "monumentFixed:folly": {
+      entries: [
+        { w: "Sham Castle", t: ["light"], e: ["EM", "ST"], c: ["british"] },
+        { w: "Sham Ruin", e: ["EM", "ST"] },
+        { w: "Sham Abbey", t: ["light"], e: ["EM", "ST"], c: ["british"] },
+        { w: "the Eyecatcher", e: ["EM", "ST"] },
+        { w: "the Pepperpot", t: ["light"], c: ["british"] },
+        { w: "the Grotto" },
+        { w: "Shell House", t: ["light"] },
+        { w: "the Hermitage" },
+        { w: "Prospect Tower" }
+      ]
+    },
+    "monumentFixed:figure": {
+      entries: [
+        { w: "the Long Man", x: 2 },
+        { w: "the Giant", x: 2 },
+        { w: "the Old Man" },
+        { w: "the Hill Man" },
+        { w: "the Chalk Giant" },
+        { w: "Troy Town", x: 3 },
+        { w: "Mizmaze", x: 2 },
+        { w: "Turf Maze", x: 2 },
+        { w: "Walls of Troy" },
+        { w: "Shepherd's Race", t: ["light"] }
+      ]
+    },
+    monumentQual: {
+      entries: [
+        { w: "Old", x: 3 },
+        { w: "Great", x: 2 },
+        { w: "High", x: 2 },
+        { w: "White", x: 2 },
+        { w: "Grey", x: 2 },
+        { w: "Black" },
+        { w: "Red" },
+        { w: "Golden" },
+        { w: "Marble" },
+        { w: "Bronze", e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Iron", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Long" },
+        { w: "Tall" },
+        { w: "Little" },
+        { w: "King's" },
+        { w: "Queen's" },
+        { w: "Hoar", e: ["AN", "MD"], c: ["british"] },
+        { w: "Broken", t: ["grim"] },
+        { w: "Fallen", t: ["grim"] },
+        { w: "Leaning", t: ["light"] },
+        { w: "Crooked", t: ["light"] },
+        { w: "Lonely", t: ["strange"] },
+        { w: "Weeping", t: ["strange"] },
+        { w: "Whispering", t: ["strange"] }
+      ]
+    },
+    monumentEvent: {
+      entries: [
+        { w: "Victory", x: 3, t: ["grand"] },
+        { w: "Peace", x: 2 },
+        { w: "Jubilee", x: 2, e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Coronation", t: ["grand"], e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Union", e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Deliverance", e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Liberty", e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Reform", e: ["ST"] },
+        { w: "Founding", x: 2 },
+        { w: "Armistice", e: ["MO"] },
+        { w: "Flood", t: ["grim"] },
+        { w: "Great Fire", t: ["grim"] },
+        { w: "Plague", t: ["grim"] },
+        { w: "Famine", t: ["grim"] },
+        { w: "Siege", t: ["grim"] },
+        { w: "Storm", t: ["grim"], th: ["maritime"] },
+        { w: "Lifeboat", e: ["ST", "MO"], th: ["maritime"] }
+      ]
+    },
+    monumentFallen: {
+      entries: [
+        { w: "Fallen", x: 3, t: ["grim"] },
+        { w: "Drowned", t: ["grim"], th: ["maritime"] },
+        { w: "Lost", t: ["strange"] },
+        { w: "Miners", e: ["ST", "MO"] },
+        { w: "Fishermen", th: ["maritime"] },
+        { w: "Lifeboatmen", e: ["ST", "MO"], th: ["maritime"] },
+        { w: "Volunteers", e: ["ST", "MO"] }
+      ]
+    },
+    monumentVirtue: {
+      entries: [
+        { w: "Concord", x: 2 },
+        { w: "Friendship", x: 2 },
+        { w: "Harmony" },
+        { w: "Liberty" },
+        { w: "Fame" },
+        { w: "Victory" },
+        { w: "Philosophy" },
+        { w: "Piety" },
+        { w: "Peace" },
+        { w: "the Muses" }
+      ]
+    },
+    statueMaterial: {
+      entries: [
+        { w: "Stone", x: 3 },
+        { w: "Bronze", x: 2, e: ["AN", "EM", "ST", "MO", "NF", "IS"] },
+        { w: "Marble", e: ["AN", "EM", "ST", "MO", "NF", "IS"] },
+        { w: "Iron", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Golden", t: ["grand"] },
+        { w: "Brass", t: ["light"], e: ["ST", "MO", "NF", "IS"] }
+      ]
+    },
+    stoneFolk: {
+      entries: [
+        { w: "Maidens", x: 2, t: ["strange"], e: ["AN", "MD"], c: ["british"] },
+        { w: "Sisters", x: 2, t: ["strange"], e: ["AN", "MD"], c: ["british"] },
+        { w: "Brothers", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
+        { w: "Pipers", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
+        { w: "Dancers", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
+        { w: "Ladies", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
+        { w: "Men", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
+        { w: "Kings", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
+        { w: "Sentinels", t: ["strange"], e: ["AN", "MD"], c: ["british"] }
+      ]
+    },
+    figureColour: {
+      entries: [
+        { w: "White", x: 6 },
+        { w: "Red" },
+        { w: "Black", x: 0.5, t: ["strange"] }
+      ]
+    },
+    figureBeast: {
+      entries: [
+        { w: "Horse", x: 6 },
+        { w: "Stag" },
+        { w: "Lion" },
+        { w: "Bull" },
+        { w: "Hound" },
+        { w: "Dragon", x: 0.5 }
+      ]
+    },
+    junctionWord: {
+      entries: [
+        { w: "Cross", x: 2, e: ["MD", "EM"] },
+        { w: "Corner", x: 2, e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Place", e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Square", x: 2, e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Green", e: ["MD", "EM", "ST"], th: ["rural"] },
+        { w: "Circus", x: 1.5, e: ["ST", "MO"] },
+        { w: "Junction", e: ["ST", "MO", "NF"] },
+        { w: "Roundabout", x: 3, e: ["MO", "NF"] },
+        { w: "Plaza", e: ["NF", "IS"] },
+        { w: "Concourse", e: ["NF", "IS"] }
+      ]
+    },
+    steampunkMonument: {
+      entries: [
+        { w: "Clockwork Colossus", x: 2, e: ["ST"], sty: ["steampunk"] },
+        { w: "Brass Titan", e: ["ST"], sty: ["steampunk"] },
+        { w: "Aether Obelisk", e: ["ST"], sty: ["steampunk"] },
+        { w: "Great Orrery", e: ["ST"], sty: ["steampunk"] },
+        { w: "Lightning Spire", e: ["ST"], sty: ["steampunk"] },
+        { w: "Engine Memorial", e: ["ST"], sty: ["steampunk"] }
+      ]
+    },
+    sfMonumentWord: {
+      entries: [
+        { w: "Monument", x: 2 },
+        { w: "Stone" },
+        { w: "Obelisk" },
+        { w: "Marker" }
+      ]
+    },
+    sfRelic: {
+      entries: [
+        { w: "Old Lander", x: 2 },
+        { w: "First Rover" },
+        { w: "Last Rocket" },
+        { w: "Colony Bell" }
+      ]
+    },
+    warObject: {
+      entries: [
+        { w: "Salt Wells" },
+        { w: "Crown" },
+        { w: "Bridges" },
+        { w: "Ford" },
+        { w: "Bells" },
+        { w: "Silver Mines" },
+        { w: "Three Rivers" },
+        { w: "Succession" },
+        { w: "Marches" },
+        { w: "Grain" },
+        { w: "Wool" },
+        { w: "Two Queens" },
+        { w: "Broken Oath" },
+        { w: "Stolen Bride", t: ["light"] },
+        { w: "Red Banner" },
+        { w: "Seven Towers" },
+        { w: "Black Ships" },
+        { w: "Lost Heir" },
+        { w: "Mill", t: ["light"] },
+        { w: "Ferry", t: ["light"] },
+        { w: "Pig", t: ["light"] }
+      ]
+    },
+    warAnimal: {
+      entries: [
+        { w: "Pig", t: ["light"] },
+        { w: "Goose", t: ["light"] },
+        { w: "Cow", t: ["light"] },
+        { w: "Goat", t: ["light"] },
+        { w: "Cat", t: ["light"] },
+        { w: "Dog", t: ["light"] },
+        { w: "Pigeon", t: ["light"] }
+      ]
+    },
+    battleSite: {
+      entries: [
+        { w: "Ford", x: 2 },
+        { w: "Bridge", x: 2 },
+        { w: "Hill" },
+        { w: "Field", x: 2 },
+        { w: "Moor" },
+        { w: "Heath" },
+        { w: "Marsh" },
+        { w: "Pass" },
+        { w: "Crossroads" },
+        { w: "Wood" },
+        { w: "Wall" },
+        { w: "Gate" },
+        { w: "Shore" },
+        { w: "Mill" },
+        { w: "Stones" }
+      ]
+    },
+    rebelGarment: {
+      entries: [
+        { w: "Ribbon" },
+        { w: "Cap" },
+        { w: "Sash" },
+        { w: "Scarf" },
+        { w: "Cockade" },
+        { w: "Feather" },
+        { w: "Hood" },
+        { w: "Glove" },
+        { w: "Apron" }
+      ]
+    },
+    disaster: {
+      entries: [
+        { w: "Fire", x: 2 },
+        { w: "Plague", x: 2 },
+        { w: "Flood", x: 2 },
+        { w: "Famine", x: 2 },
+        { w: "Frost" },
+        { w: "Drought" },
+        { w: "Storm" },
+        { w: "Pestilence" },
+        { w: "Hunger" },
+        { w: "Sickness" },
+        { w: "Quake" },
+        { w: "Blight" },
+        { w: "Ash" },
+        { w: "Locusts", c: ["arabic-persian", "egyptian", "west-african", "ethiopian", "indian"] }
+      ]
+    },
+    collapseNoun: {
+      entries: [
+        { w: "Fall" },
+        { w: "Sundering" },
+        { w: "Breaking" },
+        { w: "Burning" },
+        { w: "Sack" },
+        { w: "Ruin" },
+        { w: "Unmaking" },
+        { w: "Scattering" },
+        { w: "Silence" },
+        { w: "Drowning", t: ["strange"] }
+      ]
+    },
+    crisisNoun: {
+      entries: [
+        { w: "Troubles" },
+        { w: "Disturbance" },
+        { w: "Interregnum" },
+        { w: "Anarchy", t: ["grim"] },
+        { w: "Schism" },
+        { w: "Regency" },
+        { w: "Long Winter" },
+        { w: "Hard Years" }
+      ]
+    },
+    migrationNoun: {
+      entries: [
+        { w: "Great Migration" },
+        { w: "Long Walk", t: ["grim"] },
+        { w: "Crossing" },
+        { w: "Exodus" },
+        { w: "Wandering" },
+        { w: "Landing" },
+        { w: "Coming" },
+        { w: "Return" }
+      ]
+    },
+    eraNoun: {
+      entries: [
+        { w: "Gold", x: 2 },
+        { w: "Plenty" },
+        { w: "Peace" },
+        { w: "Commerce" },
+        { w: "Learning" },
+        { w: "Ash" },
+        { w: "Iron", x: 2 },
+        { w: "Storm" },
+        { w: "Silence" },
+        { w: "Hunger" },
+        { w: "Ruin" },
+        { w: "Night" },
+        { w: "Return" },
+        { w: "Rebuilding" },
+        { w: "Thaw" },
+        { w: "Second Dawn" },
+        { w: "Rekindling" },
+        { w: "Origins" },
+        { w: "Dawn" },
+        { w: "Heroes" },
+        { w: "Legends" },
+        { w: "Ancestors" },
+        { w: "First Fire" },
+        { w: "Emergence" },
+        { w: "Flood" },
+        { w: "Crowns" },
+        { w: "Thrones" },
+        { w: "Empire" },
+        { w: "Kings" },
+        { w: "Faith" },
+        { w: "Oaths" },
+        { w: "Revelation" },
+        { w: "Frontier" },
+        { w: "Settlement" },
+        { w: "Roads" },
+        { w: "Crossing" },
+        { w: "Salt" },
+        { w: "Steel" },
+        { w: "Grain" },
+        { w: "Steam", e: ["ST"] },
+        { w: "Smoke", e: ["ST"] },
+        { w: "Progress", e: ["ST"] },
+        { w: "Invention", e: ["ST"] },
+        { w: "Gaslight", e: ["ST"] },
+        { w: "Brass", e: ["ST"] },
+        { w: "Aether", e: ["ST"], sty: ["steampunk"] },
+        { w: "Machine", e: ["MO"] },
+        { w: "Information", e: ["MO"] },
+        { w: "Reconstruction", e: ["MO"] },
+        { w: "Expansion", e: ["NF", "IS"] },
+        { w: "Contact", e: ["NF", "IS"] },
+        { w: "Diaspora", e: ["NF", "IS"] },
+        { w: "Uplift", e: ["NF", "IS"] },
+        { w: "Long Night", e: ["NF", "IS"] }
+      ]
+    },
+    metalAge: {
+      entries: [
+        { w: "Gold" },
+        { w: "Silver" },
+        { w: "Bronze" },
+        { w: "Iron" },
+        { w: "Copper" },
+        { w: "Lead", t: ["grim"] },
+        { w: "Glass", t: ["strange"] },
+        { w: "Steel", e: ["ST", "MO", "NF", "IS"] }
+      ]
+    },
+    eastEraWord: {
+      entries: [
+        { w: "Great Peace", x: 2, c: ["chinese", "japanese", "korean"] },
+        { w: "Lasting Peace", c: ["chinese", "japanese", "korean"] },
+        { w: "Bright Rule", c: ["chinese", "japanese", "korean"] },
+        { w: "Enlightened Rule", c: ["chinese", "japanese", "korean"] },
+        { w: "Heavenly Harmony", c: ["chinese", "japanese", "korean"] },
+        { w: "Eternal Prosperity", c: ["chinese", "japanese", "korean"] },
+        { w: "Celebrated Peace", c: ["chinese", "japanese", "korean"] },
+        { w: "Shining Virtue", c: ["chinese", "japanese", "korean"] },
+        { w: "Abundant Harvest", c: ["chinese", "japanese", "korean"] },
+        { w: "Restored Order", c: ["chinese", "japanese", "korean"] },
+        { w: "Clear Peace", c: ["chinese", "japanese", "korean"] },
+        { w: "Long Peace", c: ["chinese", "japanese", "korean"] }
+      ]
+    },
+    cycleElement: {
+      entries: [
+        { w: "Wood", c: ["chinese", "japanese", "korean"] },
+        { w: "Fire", c: ["chinese", "japanese", "korean"] },
+        { w: "Earth", c: ["chinese", "japanese", "korean"] },
+        { w: "Metal", c: ["chinese", "japanese", "korean"] },
+        { w: "Water", c: ["chinese", "japanese", "korean"] }
+      ]
+    },
+    cycleAnimal: {
+      entries: [
+        { w: "Rat", c: ["chinese", "japanese", "korean"] },
+        { w: "Ox", c: ["chinese", "japanese", "korean"] },
+        { w: "Tiger", c: ["chinese", "japanese", "korean"] },
+        { w: "Rabbit", c: ["chinese", "japanese", "korean"] },
+        { w: "Dragon", c: ["chinese", "japanese", "korean"] },
+        { w: "Snake", c: ["chinese", "japanese", "korean"] },
+        { w: "Horse", c: ["chinese", "japanese", "korean"] },
+        { w: "Goat", c: ["chinese", "japanese", "korean"] },
+        { w: "Monkey", c: ["chinese", "japanese", "korean"] },
+        { w: "Rooster", c: ["chinese", "japanese", "korean"] },
+        { w: "Dog", c: ["chinese", "japanese", "korean"] },
+        { w: "Pig", c: ["chinese", "japanese", "korean"] }
+      ]
+    },
+    yearThing: {
+      entries: [
+        { w: "Locusts", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
+        { w: "Comet", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
+        { w: "Flood", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
+        { w: "Sandstorm", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
+        { w: "Camels", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
+        { w: "Two Moons", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
+        { w: "Silence", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
+        { w: "Black Rain", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
+        { w: "Falling Stars", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
+        { w: "Salt", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] }
+      ]
+    },
+    sunOrdinal: {
+      entries: [
+        { w: "Fifth", x: 0.3, c: ["aztec", "maya"] },
+        { w: "Sixth", x: 2, c: ["aztec", "maya"] },
+        { w: "Seventh", c: ["aztec", "maya"] },
+        { w: "Eighth", c: ["aztec", "maya"] },
+        { w: "Ninth", c: ["aztec", "maya"] },
+        { w: "Thirteenth", c: ["aztec", "maya"] }
+      ]
+    },
+    chronicleSeason: {
+      entries: [
+        { w: "Spring" },
+        { w: "Summer" },
+        { w: "Autumn" },
+        { w: "Winter" },
+        { w: "Harvest" },
+        { w: "Midwinter" }
+      ]
+    },
+    "eventFixed:war": {
+      entries: [
+        { w: "Gate Wars", e: ["IS"] },
+        { w: "War of the Long Night", e: ["NF", "IS"] },
+        { w: "Brothers' War" },
+        { w: "Belt War", e: ["NF", "IS"] },
+        { w: "Ring War", e: ["NF", "IS"] }
+      ]
+    },
+    "eventFixed:battle": {
+      entries: []
+    },
+    "eventFixed:rebellion": {
+      entries: []
+    },
+    "eventFixed:treaty": {
+      entries: []
+    },
+    "eventFixed:crisis": {
+      entries: []
+    },
+    "eventFixed:migration": {
+      entries: [
+        { w: "First Contact", t: ["strange"], e: ["NF", "IS"] },
+        { w: "Great Crossing", e: ["IS"] }
+      ]
+    },
+    "eventFixed:disaster": {
+      entries: [
+        { w: "Quarantine Years", t: ["grim"], e: ["NF", "IS"] }
+      ]
+    },
+    "eventFixed:collapse": {
+      entries: [
+        { w: "Collapse", t: ["strange"], e: ["NF", "IS"] },
+        { w: "Long Night", t: ["strange"], e: ["NF", "IS"] },
+        { w: "Silence", t: ["strange"], e: ["NF", "IS"] },
+        { w: "Gate Fall", t: ["strange"], e: ["IS"] }
+      ]
+    },
+    "eventFixed:era": {
+      entries: [
+        { w: "New Fire", c: ["aztec", "maya"] }
+      ]
+    },
+    divineFigure: {
+      entries: [
+        { w: "Lord", x: 3, g: "m" },
+        { w: "King", g: "m" },
+        { w: "Father", x: 2, g: "m" },
+        { w: "Master", g: "m" },
+        { w: "Prince", g: "m" },
+        { w: "Old Man", t: ["light"], g: "m" },
+        { w: "Lady", x: 3, g: "f" },
+        { w: "Queen", g: "f" },
+        { w: "Mother", x: 2, g: "f" },
+        { w: "Mistress", g: "f" },
+        { w: "Princess", g: "f" },
+        { w: "Old Woman", t: ["light"], g: "f" },
+        { w: "One", x: 2, g: "n" },
+        { w: "Keeper", x: 2, g: "n" },
+        { w: "Guardian", g: "n" },
+        { w: "Voice", g: "n" },
+        { w: "Eye", g: "n" },
+        { w: "Hand", g: "n" },
+        { w: "Watcher", g: "n" }
+      ]
+    },
+    divineQuality: {
+      entries: [
+        { w: "Hidden", x: 2 },
+        { w: "Silent" },
+        { w: "Wise" },
+        { w: "Shining" },
+        { w: "Burning" },
+        { w: "Patient" },
+        { w: "Sleeping" },
+        { w: "Laughing" },
+        { w: "Weeping" },
+        { w: "Hungry", t: ["grim"] },
+        { w: "Nameless", t: ["strange"] },
+        { w: "Faceless", t: ["strange"] },
+        { w: "Ancient" },
+        { w: "First" },
+        { w: "Last" },
+        { w: "Wandering" },
+        { w: "Blind", t: ["strange"] },
+        { w: "Golden" },
+        { w: "Pale" },
+        { w: "Smiling" },
+        { w: "Watching" },
+        { w: "Twice-Born", t: ["strange"] },
+        { w: "Unsleeping" },
+        { w: "Starborn", sty: ["high-fantasy"] },
+        { w: "Undying", sty: ["high-fantasy"] }
+      ]
+    },
+    divineVerb: {
+      entries: [
+        { w: "Waits", x: 2 },
+        { w: "Remembers", x: 2 },
+        { w: "Watches" },
+        { w: "Weaves" },
+        { w: "Hungers", t: ["grim"] },
+        { w: "Sings" },
+        { w: "Listens" },
+        { w: "Walks Beneath" },
+        { w: "Keeps the Flame" },
+        { w: "Counts the Dead" },
+        { w: "Opens Doors" },
+        { w: "Sleeps Below" },
+        { w: "Speaks Twice" },
+        { w: "Wears the Sun" },
+        { w: "Carries the Moon" },
+        { w: "Drowns the Proud", t: ["grim"] }
+      ]
+    },
+    bodyNumber: {
+      entries: [
+        { w: "Thousand", x: 2 },
+        { w: "Hundred" },
+        { w: "Seven" },
+        { w: "Nine" },
+        { w: "Four" },
+        { w: "Three" },
+        { w: "Many" }
+      ]
+    },
+    bodyPart: {
+      entries: [
+        { w: "Eyed", x: 2 },
+        { w: "Handed" },
+        { w: "Faced", x: 2 },
+        { w: "Armed" },
+        { w: "Headed" },
+        { w: "Tongued", t: ["strange"] },
+        { w: "Winged" }
+      ]
+    },
+    divineKin: {
+      entries: [
+        { w: "Father", x: 2, g: "m" },
+        { w: "Brother", g: "m" },
+        { w: "Son", g: "m" },
+        { w: "Grandfather", g: "m" },
+        { w: "Mother", x: 2, g: "f" },
+        { w: "Sister", g: "f" },
+        { w: "Daughter", g: "f" },
+        { w: "Grandmother", g: "f" },
+        { w: "Kin", g: "n" },
+        { w: "Child", g: "n" },
+        { w: "Elder", g: "n" }
+      ]
+    },
+    pantheonNoun: {
+      entries: [
+        { w: "Gods", x: 2 },
+        { w: "Powers" },
+        { w: "Host", x: 2 },
+        { w: "Court" },
+        { w: "Circle" },
+        { w: "Kindred" },
+        { w: "Children" },
+        { w: "Elders" },
+        { w: "Thrones" },
+        { w: "Choir" }
+      ]
+    },
+    pantheonQuality: {
+      entries: [
+        { w: "Old", x: 2 },
+        { w: "Bright" },
+        { w: "Hidden" },
+        { w: "Elder" },
+        { w: "Silent" },
+        { w: "Shining" },
+        { w: "Deep" },
+        { w: "Wild" },
+        { w: "High" },
+        { w: "Low" },
+        { w: "First" },
+        { w: "Sleeping" },
+        { w: "Nameless" }
+      ]
+    },
+    sacredLand: {
+      entries: [
+        { w: "Mountain", x: 3 },
+        { w: "Hill" },
+        { w: "Grove", x: 2 },
+        { w: "Spring", x: 2 },
+        { w: "Well" },
+        { w: "Lake" },
+        { w: "Cave" },
+        { w: "Island" },
+        { w: "Stone" },
+        { w: "Stones" },
+        { w: "Tree" },
+        { w: "Peak" },
+        { w: "Valley" },
+        { w: "Cliff" },
+        { w: "Waterfall" },
+        { w: "Forest" },
+        { w: "Desert", c: ["arabic-persian", "egyptian", "west-african", "steppe"] },
+        { w: "Steppe", c: ["steppe"] },
+        { w: "Moon", e: ["NF", "IS"] },
+        { w: "Asteroid", e: ["NF", "IS"] },
+        { w: "Derelict", e: ["NF", "IS"] },
+        { w: "Station Shrine", e: ["NF", "IS"] },
+        { w: "Comet", e: ["NF", "IS"] },
+        { w: "Star", e: ["NF", "IS"] },
+        { w: "Ring", e: ["NF", "IS"] },
+        { w: "Wreck", e: ["NF", "IS"] },
+        { w: "Beacon", e: ["NF", "IS"] },
+        { w: "Floating Island", sty: ["high-fantasy"] },
+        { w: "Sky Well", sty: ["high-fantasy"] }
+      ]
+    },
+    sacredQuality: {
+      entries: [
+        { w: "Holy", x: 2 },
+        { w: "Sacred", x: 2 },
+        { w: "Silent" },
+        { w: "Shining" },
+        { w: "Blessed" },
+        { w: "Weeping" },
+        { w: "Singing" },
+        { w: "Hidden" },
+        { w: "Burning" },
+        { w: "Dreaming" },
+        { w: "Forbidden", t: ["grim"] },
+        { w: "Whispering" }
+      ]
+    },
+    oracleWord: {
+      entries: [
+        { w: "Oracle", x: 2 },
+        { w: "Seat" },
+        { w: "Voice" },
+        { w: "Mouth", t: ["strange"] },
+        { w: "Eye" },
+        { w: "Pool of Seeing" },
+        { w: "Speaking Stone" }
+      ]
+    },
+    sacredVirtue: {
+      entries: [
+        { w: "Mercy" },
+        { w: "Healing" },
+        { w: "Plenty" },
+        { w: "Truth" },
+        { w: "Wisdom" },
+        { w: "Peace" },
+        { w: "Victory" },
+        { w: "Return" },
+        { w: "Seeing" },
+        { w: "Forgetting", t: ["strange"] },
+        { w: "Dreams" }
+      ]
+    },
+    cultureDivineAnimal: {
+      entries: [
+        { w: "Wolf", c: ["general", "anglo-saxon", "norse", "celtic", "norman-british", "roman", "slavic", "steppe", "arabic-persian", "ethiopian"] },
+        { w: "Raven", c: ["general", "norse", "celtic"] },
+        { w: "Serpent", c: ["general", "greek-byzantine", "aztec"] },
+        { w: "Bear", c: ["general", "norse", "celtic", "norman-british", "roman", "slavic", "steppe", "japanese", "korean"] },
+        { w: "Stag", c: ["general", "roman"] },
+        { w: "Owl", c: ["general", "greek-byzantine", "aztec", "maya"] },
+        { w: "Eagle", c: ["general", "norse", "celtic", "roman", "greek-byzantine", "steppe", "arabic-persian", "ethiopian", "aztec"] },
+        { w: "Bull", c: ["general", "anglo-saxon", "celtic", "roman", "greek-byzantine", "indian"] },
+        { w: "Hare", c: ["general", "anglo-saxon"] },
+        { w: "Swan", c: ["general", "norse", "celtic", "norman-british", "slavic", "indian"] },
+        { w: "Ox", c: ["anglo-saxon", "norse", "celtic", "roman", "chinese", "ethiopian"] },
+        { w: "Cow", c: ["anglo-saxon"] },
+        { w: "Swine", c: ["anglo-saxon"] },
+        { w: "Sheep", c: ["anglo-saxon", "norse"] },
+        { w: "Goat", c: ["anglo-saxon", "norse"] },
+        { w: "Horse", c: ["anglo-saxon", "norse", "celtic", "roman", "slavic", "steppe", "arabic-persian", "japanese", "korean"] },
+        { w: "Colt", c: ["anglo-saxon"] },
+        { w: "Calf", c: ["anglo-saxon"] },
+        { w: "Lamb", c: ["anglo-saxon"] },
+        { w: "Hound", c: ["anglo-saxon", "celtic", "norman-british"] },
+        { w: "Hen", c: ["anglo-saxon"] },
+        { w: "Goose", c: ["anglo-saxon"] },
+        { w: "Ewe", c: ["anglo-saxon"] },
+        { w: "Hart", c: ["anglo-saxon", "norse", "norman-british"] },
+        { w: "Hind", c: ["anglo-saxon"] },
+        { w: "Fox", c: ["anglo-saxon", "roman", "slavic", "japanese"] },
+        { w: "Badger", c: ["anglo-saxon"] },
+        { w: "Beaver", c: ["anglo-saxon", "slavic"] },
+        { w: "Otter", c: ["anglo-saxon", "norse"] },
+        { w: "Boar", c: ["anglo-saxon", "norse", "celtic", "norman-british", "roman", "greek-byzantine", "slavic", "indian", "japanese", "korean"] },
+        { w: "Deer", c: ["anglo-saxon", "celtic", "indian", "chinese", "japanese", "korean", "aztec", "maya"] },
+        { w: "Roe", c: ["anglo-saxon"] },
+        { w: "Buck", c: ["anglo-saxon"] },
+        { w: "Seal", c: ["norse"] },
+        { w: "Whale", c: ["norse"] },
+        { w: "Salmon", c: ["norse", "celtic"] },
+        { w: "Elk", c: ["norse", "slavic"] },
+        { w: "Gull", c: ["norse"] },
+        { w: "Crane", c: ["celtic", "slavic", "chinese", "japanese", "korean", "ethiopian"] },
+        { w: "Hawk", c: ["celtic", "arabic-persian", "japanese"] },
+        { w: "Pig", c: ["celtic"] },
+        { w: "Cat", c: ["celtic", "egyptian"] },
+        { w: "Lion", c: ["norman-british", "roman", "greek-byzantine", "arabic-persian", "indian", "ethiopian", "bantu", "west-african"] },
+        { w: "Falcon", c: ["norman-british", "roman", "slavic", "steppe", "arabic-persian", "egyptian"] },
+        { w: "Crow", c: ["roman"] },
+        { w: "Dolphin", c: ["greek-byzantine"] },
+        { w: "Sable", c: ["slavic"] },
+        { w: "Aurochs", c: ["slavic"] },
+        { w: "Grey Wolf", c: ["steppe"] },
+        { w: "Snow Leopard", c: ["steppe"] },
+        { w: "Camel", c: ["steppe", "arabic-persian"] },
+        { w: "Gazelle", c: ["arabic-persian"] },
+        { w: "Oryx", c: ["arabic-persian"] },
+        { w: "Ostrich", c: ["arabic-persian"] },
+        { w: "Leopard", c: ["arabic-persian", "ethiopian", "bantu", "west-african"] },
+        { w: "Ibex", c: ["arabic-persian", "ethiopian"] },
+        { w: "Elephant", c: ["indian", "ethiopian", "bantu", "west-african"] },
+        { w: "Tiger", c: ["indian", "chinese", "korean"] },
+        { w: "Peacock", c: ["indian"] },
+        { w: "Snake", c: ["indian", "maya"] },
+        { w: "Cobra", c: ["indian", "egyptian"] },
+        { w: "Monkey", c: ["indian", "chinese", "japanese", "maya"] },
+        { w: "Parrot", c: ["indian"] },
+        { w: "Crocodile", c: ["indian", "egyptian", "bantu", "west-african"] },
+        { w: "Dragon", c: ["chinese", "japanese", "korean"] },
+        { w: "Phoenix", c: ["chinese"] },
+        { w: "Carp", c: ["chinese", "japanese", "korean"] },
+        { w: "Tortoise", c: ["chinese", "japanese"] },
+        { w: "White Horse", c: ["chinese"] },
+        { w: "Golden Rooster", c: ["chinese"] },
+        { w: "Qilin", c: ["chinese"] },
+        { w: "Heron", c: ["japanese", "aztec", "maya"] },
+        { w: "Pheasant", c: ["japanese", "korean"] },
+        { w: "Cormorant", c: ["japanese"] },
+        { w: "Magpie", c: ["korean"] },
+        { w: "Swallow", c: ["korean"] },
+        { w: "Jackal", c: ["egyptian"] },
+        { w: "Ibis", c: ["egyptian"] },
+        { w: "Scarab", c: ["egyptian"] },
+        { w: "Ram", c: ["egyptian"] },
+        { w: "Lioness", c: ["egyptian"] },
+        { w: "Vulture", c: ["egyptian", "west-african"] },
+        { w: "Hyena", c: ["ethiopian", "bantu", "west-african"] },
+        { w: "Gelada", c: ["ethiopian"] },
+        { w: "Buffalo", c: ["bantu", "west-african"] },
+        { w: "Hippopotamus", c: ["bantu", "west-african"] },
+        { w: "Impala", c: ["bantu"] },
+        { w: "Eland", c: ["bantu"] },
+        { w: "Python", c: ["bantu", "west-african"] },
+        { w: "Zebra", c: ["bantu"] },
+        { w: "Giraffe", c: ["bantu"] },
+        { w: "Kudu", c: ["bantu"] },
+        { w: "Rhinoceros", c: ["bantu"] },
+        { w: "Baboon", c: ["bantu"] },
+        { w: "Fish Eagle", c: ["bantu"] },
+        { w: "Antelope", c: ["bantu", "west-african"] },
+        { w: "Hornbill", c: ["bantu", "west-african"] },
+        { w: "Monitor Lizard", c: ["west-african"] },
+        { w: "Catfish", c: ["west-african"] },
+        { w: "Ant", c: ["west-african"] },
+        { w: "Coyote", c: ["aztec"] },
+        { w: "Jaguar", c: ["aztec", "maya"] },
+        { w: "Rabbit", c: ["aztec"] },
+        { w: "Grasshopper", c: ["aztec"] },
+        { w: "Hummingbird", c: ["aztec", "maya"] },
+        { w: "Turkey", c: ["aztec"] },
+        { w: "Ocelot", c: ["aztec"] },
+        { w: "Dog", c: ["aztec"] },
+        { w: "Butterfly", c: ["aztec"] },
+        { w: "Fish", c: ["aztec"] },
+        { w: "Frog", c: ["aztec"] },
+        { w: "Duck", c: ["aztec"] },
+        { w: "Quail", c: ["aztec"] },
+        { w: "Snail", c: ["aztec"] },
+        { w: "Quetzal", c: ["maya"] },
+        { w: "Turtle", c: ["maya"] },
+        { w: "Peccary", c: ["maya"] },
+        { w: "Macaw", c: ["maya"] },
+        { w: "Bat", c: ["maya"] },
+        { w: "Caiman", c: ["maya"] },
+        { w: "Tapir", c: ["maya"] }
+      ]
+    },
+    "deityFixed:deity": {
+      entries: []
+    },
+    "deityFixed:pantheon": {
+      entries: [
+        { w: "the Twins" },
+        { w: "the Makers" },
+        { w: "the Elder Kin" }
+      ]
+    },
+    "deityFixed:place": {
+      entries: []
+    },
+    seaColour: {
+      entries: [
+        { w: "Black", x: 3 },
+        { w: "White", x: 2 },
+        { w: "Red", x: 2 },
+        { w: "Green", x: 2 },
+        { w: "Grey", x: 2 },
+        { w: "Blue" },
+        { w: "Yellow" },
+        { w: "Silver", t: ["grand"] },
+        { w: "Golden", t: ["grand"] }
+      ],
+      cultureExtra: {
+        "greek-byzantine": [
+          { w: "Wine-Dark", t: ["grand", "strange"], e: ["AN"] }
+        ]
+      }
+    },
+    seaQuality: {
+      entries: [
+        { w: "Great", x: 3 },
+        { w: "Narrow", x: 2 },
+        { w: "Inner", x: 2 },
+        { w: "Outer", x: 2 },
+        { w: "Middle" },
+        { w: "Long" },
+        { w: "Broad" },
+        { w: "Still" },
+        { w: "Shallow" },
+        { w: "Quiet" },
+        { w: "Restless", t: ["strange"] },
+        { w: "Hidden", t: ["strange"] },
+        { w: "Lonely", t: ["grim"] },
+        { w: "Bitter", t: ["grim"], bt: "dry" },
+        { w: "Dead", x: 0.5, t: ["grim"] },
+        { w: "Frozen", bt: "ice" },
+        { w: "Warm", bt: "warm" },
+        { w: "Peaceful", t: ["light"] },
+        { w: "Endless", t: ["grand"] }
+      ]
+    },
+    oceanQuality: {
+      entries: [
+        { w: "Great", x: 3 },
+        { w: "Outer", x: 2 },
+        { w: "Encircling", t: ["grand", "strange"], e: ["AN", "MD"] },
+        { w: "Endless", t: ["grand"] },
+        { w: "Boundless", t: ["grand"] },
+        { w: "Peaceful" },
+        { w: "Silent", t: ["strange"] },
+        { w: "Grey" },
+        { w: "Dark", t: ["grim"] }
+      ]
+    },
+    oceanOf: {
+      entries: [
+        { w: "Storms", x: 2 },
+        { w: "Darkness", t: ["grim"] },
+        { w: "Mists" },
+        { w: "Winds" },
+        { w: "Fogs" },
+        { w: "the World" },
+        { w: "the Sunset" },
+        { w: "Ice", bt: "ice" },
+        { w: "the Dead", x: 0.3, t: ["grim"] }
+      ]
+    },
+    seaCreature: {
+      entries: [
+        { w: "Seal", x: 3 },
+        { w: "Whale", x: 3 },
+        { w: "Gull", x: 2 },
+        { w: "Cormorant" },
+        { w: "Gannet" },
+        { w: "Puffin", t: ["light"], bt: "cliff" },
+        { w: "Otter" },
+        { w: "Herring", pl: "Herring" },
+        { w: "Cod", pl: "Cod" },
+        { w: "Salmon", pl: "Salmon" },
+        { w: "Mackerel", pl: "Mackerel" },
+        { w: "Crab" },
+        { w: "Lobster" },
+        { w: "Oyster" },
+        { w: "Eel" },
+        { w: "Dolphin" },
+        { w: "Porpoise" },
+        { w: "Tern" },
+        { w: "Kittiwake" },
+        { w: "Heron" },
+        { w: "Skua", t: ["grim"] },
+        { w: "Eider", bt: "ice" },
+        { w: "Walrus", bt: "ice" },
+        { w: "Shark", t: ["grim"], bt: "warm" },
+        { w: "Turtle", bt: "warm" },
+        { w: "Pelican", bt: "warm" }
+      ]
+    },
+    lakeCreature: {
+      entries: [
+        { w: "Swan", x: 3 },
+        { w: "Heron", x: 2 },
+        { w: "Pike", pl: "Pike" },
+        { w: "Trout", pl: "Trout" },
+        { w: "Char", pl: "Char", bt: "upland" },
+        { w: "Otter" },
+        { w: "Crane" },
+        { w: "Duck" },
+        { w: "Goose", pl: "Geese" },
+        { w: "Grebe" },
+        { w: "Coot" },
+        { w: "Kingfisher" },
+        { w: "Eel" },
+        { w: "Diver", bt: "ice" },
+        { w: "Beaver", e: ["AN", "MD"] },
+        { w: "Frog", t: ["light"] },
+        { w: "Crocodile", t: ["grim"], bt: "warm" },
+        { w: "Hippo", bt: "warm" },
+        { w: "Flamingo", bt: "dry" },
+        { w: "Pelican", bt: "warm" }
+      ]
+    },
+    shoreShape: {
+      entries: [
+        { w: "Horn", x: 2 },
+        { w: "Hook", x: 2 },
+        { w: "Nose" },
+        { w: "Tongue" },
+        { w: "Elbow" },
+        { w: "Knuckle" },
+        { w: "Thumb" },
+        { w: "Tooth" },
+        { w: "Comb" },
+        { w: "Saddle" },
+        { w: "Anvil" },
+        { w: "Arrow" },
+        { w: "Crescent" },
+        { w: "Sleeve" }
+      ]
+    },
+    lakeShape: {
+      entries: [
+        { w: "Moon", x: 2 },
+        { w: "Crescent" },
+        { w: "Horseshoe" },
+        { w: "Mirror" },
+        { w: "Eye" },
+        { w: "Harp" },
+        { w: "Sleeve" }
+      ],
+      cultureExtra: {
+        japanese: [
+          { w: "Lute" },
+          { w: "Fan" }
+        ],
+        chinese: [
+          { w: "Ear" },
+          { w: "Fan" }
+        ],
+        korean: [
+          { w: "Ear" }
+        ]
+      }
+    },
+    explorerMood: {
+      entries: [
+        { w: "Plenty", x: 2 },
+        { w: "Hope", x: 2 },
+        { w: "Good Hope" },
+        { w: "Disappointment", x: 2 },
+        { w: "Desolation", x: 2, t: ["grim"] },
+        { w: "Farewell", x: 2 },
+        { w: "Turnagain" },
+        { w: "Deliverance" },
+        { w: "Providence" },
+        { w: "Mercy" },
+        { w: "Fortune" },
+        { w: "Patience" },
+        { w: "Welcome" },
+        { w: "Refuge" },
+        { w: "Rescue" },
+        { w: "Foulweather" },
+        { w: "Repulse", t: ["grim"] },
+        { w: "Despair", t: ["grim"] },
+        { w: "Tribulation", t: ["grim"] },
+        { w: "Poverty", t: ["grim"] },
+        { w: "Flattery", t: ["light"] },
+        { w: "Contentment", t: ["light"] },
+        { w: "Doubtful", t: ["light"] }
+      ]
+    },
+    coastGoods: {
+      entries: [
+        { w: "Gold", x: 3 },
+        { w: "Ivory", x: 2 },
+        { w: "Pepper" },
+        { w: "Grain" },
+        { w: "Spice" },
+        { w: "Amber" },
+        { w: "Pearl", bt: "warm" },
+        { w: "Coral", bt: "tropic" },
+        { w: "Salt" },
+        { w: "Tin" },
+        { w: "Silver" }
+      ]
+    },
+    grimCoast: {
+      entries: [
+        { w: "Skeleton", x: 2, t: ["grim"], bt: "dry" },
+        { w: "Wreckers'", t: ["grim"] },
+        { w: "Widow's", t: ["grim"] },
+        { w: "Bone", t: ["grim"] },
+        { w: "Storm", t: ["grim"] },
+        { w: "Shipwreck", t: ["grim"] },
+        { w: "Gallows", t: ["grim"] },
+        { w: "Drowned", t: ["grim"] },
+        { w: "Ghost", t: ["grim"] }
+      ]
+    },
+    endWord: {
+      entries: [
+        { w: "Island's", x: 3 },
+        { w: "World's" },
+        { w: "Earth's" }
+      ]
+    },
+    stackGroup: {
+      entries: [
+        { w: "Needles", x: 2 },
+        { w: "Maidens", x: 2 },
+        { w: "Sisters", x: 2 },
+        { w: "Brothers" },
+        { w: "Monks" },
+        { w: "Friars" },
+        { w: "Bishops" },
+        { w: "Teeth" },
+        { w: "Fingers" },
+        { w: "Sentinels" },
+        { w: "Giants" },
+        { w: "Old Women", t: ["light"] }
+      ]
+    },
+    coveFolk: {
+      entries: [
+        { w: "Smugglers", x: 2, t: ["light"] },
+        { w: "Fishermen", x: 2 },
+        { w: "Pirates", t: ["light"] },
+        { w: "Wreckers", t: ["grim"] },
+        { w: "Monks" },
+        { w: "Pilgrims" }
+      ]
+    },
+    folkUncanny: {
+      entries: [
+        { w: "Devil's", x: 3 },
+        { w: "Giant's", x: 2 },
+        { w: "Witch's" },
+        { w: "Mermaid's" },
+        { w: "Dead Man's", t: ["grim"] },
+        { w: "Hag's", t: ["grim"] },
+        { w: "Fiddler's", t: ["light"] },
+        { w: "Piper's", t: ["light"] },
+        { w: "Wizard's", t: ["strange"] }
+      ]
+    },
+    devilFeature: {
+      entries: [
+        { w: "Rock", x: 2 },
+        { w: "Bellows" },
+        { w: "Frying Pan", t: ["light"] },
+        { w: "Chimney" },
+        { w: "Kitchen" },
+        { w: "Throat" },
+        { w: "Punchbowl" },
+        { w: "Cauldron" },
+        { w: "Hole" }
+      ]
+    },
+    narrowsWord: {
+      entries: [
+        { w: "Iron", x: 2 },
+        { w: "Stone" },
+        { w: "Long" },
+        { w: "Black" },
+        { w: "Grey" },
+        { w: "Crooked" },
+        { w: "Twin" },
+        { w: "Upper" },
+        { w: "Lower" },
+        { w: "Bitter", t: ["grim"] },
+        { w: "Golden", t: ["grand"] }
+      ]
+    },
+    gateWord: {
+      entries: [
+        { w: "Golden", x: 2 },
+        { w: "Iron", x: 2 },
+        { w: "Narrow" },
+        { w: "Western" },
+        { w: "Eastern" },
+        { w: "Brass" },
+        { w: "Silver" },
+        { w: "Stone" }
+      ]
+    },
+    fordBeast: {
+      entries: [
+        { w: "Ox", x: 2 },
+        { w: "Cow" },
+        { w: "Heifer" },
+        { w: "Horse" },
+        { w: "Goat" },
+        { w: "Ram" }
+      ]
+    },
+    bayQuality: {
+      entries: [
+        { w: "Long", x: 2 },
+        { w: "Broad", x: 2 },
+        { w: "Deep" },
+        { w: "Sandy", x: 2 },
+        { w: "Stony" },
+        { w: "Fair" },
+        { w: "Calm" },
+        { w: "Shingle" },
+        { w: "Crooked" },
+        { w: "Round" },
+        { w: "Hidden" },
+        { w: "Quiet" },
+        { w: "Wide" },
+        { w: "Little" },
+        { w: "Shell" },
+        { w: "Smooth" }
+      ]
+    },
+    islandQuality: {
+      entries: [
+        { w: "Long", x: 2 },
+        { w: "Flat", x: 2 },
+        { w: "Green", x: 2 },
+        { w: "Steep" },
+        { w: "High" },
+        { w: "Low" },
+        { w: "Fair" },
+        { w: "Burnt" },
+        { w: "Bare" },
+        { w: "Rough" },
+        { w: "Black" },
+        { w: "White" },
+        { w: "Round" },
+        { w: "Little" },
+        { w: "Great" },
+        { w: "Holy", c: ["christian"] },
+        { w: "Lonely", t: ["grim"] }
+      ]
+    },
+    shoreQuality: {
+      entries: [
+        { w: "Long", x: 2 },
+        { w: "Broad" },
+        { w: "Black" },
+        { w: "White" },
+        { w: "Red" },
+        { w: "Golden" },
+        { w: "Silver" },
+        { w: "Shell" },
+        { w: "Shingle" },
+        { w: "Pebble" },
+        { w: "Stony" },
+        { w: "Sandy" },
+        { w: "High" },
+        { w: "Low" },
+        { w: "Steep" },
+        { w: "Crooked" },
+        { w: "Wide" }
+      ]
+    },
+    lakeQuality: {
+      entries: [
+        { w: "Long", x: 2 },
+        { w: "Round" },
+        { w: "Still" },
+        { w: "Deep" },
+        { w: "Great" },
+        { w: "Little" },
+        { w: "Upper" },
+        { w: "Lower" },
+        { w: "Silver" },
+        { w: "Hidden", t: ["strange"] },
+        { w: "Glass", t: ["strange"] },
+        { w: "Bitter", bt: "dry" },
+        { w: "Salt", bt: "dry" }
+      ]
+    },
+    lakeFuse: {
+      entries: [
+        { w: "Grass" },
+        { w: "Butter" },
+        { w: "Reed" },
+        { w: "Rush" },
+        { w: "Ash" },
+        { w: "Alder" },
+        { w: "Swan" },
+        { w: "Hern" },
+        { w: "Crane" },
+        { w: "Pike" },
+        { w: "Eel" },
+        { w: "Mill" },
+        { w: "Black" },
+        { w: "Brad" },
+        { w: "Cold" },
+        { w: "Thorn" }
+      ]
+    },
+    boatWord: {
+      entries: [
+        { w: "Dogger", e: ["MD", "EM"] },
+        { w: "Buss", e: ["MD", "EM"] },
+        { w: "Cog", e: ["MD"] },
+        { w: "Smack", e: ["EM", "ST"] },
+        { w: "Lugger", e: ["EM", "ST"] },
+        { w: "Hooker", e: ["EM", "ST"] },
+        { w: "Collier", e: ["EM", "ST"] },
+        { w: "Coble", e: ["EM", "ST"], rt: "scar" },
+        { w: "Drifter", e: ["ST", "MO"] },
+        { w: "Trawler", e: ["ST", "MO"] }
+      ]
+    },
+    pitWord: {
+      entries: [
+        { w: "Silver", x: 2 },
+        { w: "Sole" },
+        { w: "Herring" },
+        { w: "Ling" },
+        { w: "Cod" },
+        { w: "Black" }
+      ]
+    },
+    depthNumber: {
+      entries: [
+        { w: "Fourteens", x: 2 },
+        { w: "Forties", x: 2 },
+        { w: "Eighteens" },
+        { w: "Twenties" },
+        { w: "Thirties" },
+        { w: "Fifties" },
+        { w: "Sixties" }
+      ]
+    },
+    lengthAdj: {
+      entries: [
+        { w: "Broad", x: 2 },
+        { w: "Long", x: 2 },
+        { w: "Narrow" },
+        { w: "Great" },
+        { w: "Little" },
+        { w: "Outer" },
+        { w: "Inner" }
+      ]
+    },
+    gatTrade: {
+      entries: [
+        { w: "Fisherman's", x: 2 },
+        { w: "Pilot's" },
+        { w: "Smuggler's", t: ["light"] },
+        { w: "Wherryman's" },
+        { w: "Bargeman's" },
+        { w: "Oysterman's" },
+        { w: "Shrimper's", t: ["light"] }
+      ]
+    },
+    swallowWord: {
+      entries: [
+        { w: "Swallower", x: 2 },
+        { w: "Grinder" },
+        { w: "Churn" },
+        { w: "Cauldron" },
+        { w: "Boil" },
+        { w: "Gullet", t: ["grim"] }
+      ]
+    },
+    kinCurrent: {
+      entries: [
+        { w: "Parent", x: 2, c: ["japanese"] },
+        { w: "Mother", c: ["japanese"] },
+        { w: "Child", c: ["japanese"] }
+      ]
+    },
+    seaKenning: {
+      entries: [
+        { w: "Whale Road", x: 3, c: ["anglo-saxon", "norse"] },
+        { w: "Swan Road", x: 2, c: ["anglo-saxon", "norse"] },
+        { w: "Gannet's Bath", x: 2, c: ["anglo-saxon", "norse"] },
+        { w: "Sail Road", c: ["anglo-saxon", "norse"] },
+        { w: "Seal's Bath", c: ["anglo-saxon", "norse"] },
+        { w: "Wave Field", c: ["anglo-saxon", "norse"] },
+        { w: "Fish Home", t: ["strange"], c: ["anglo-saxon", "norse"] }
+      ]
+    },
+    mariaWord: {
+      entries: [
+        { w: "Tranquillity", x: 2 },
+        { w: "Serenity", x: 2 },
+        { w: "Storms", x: 2 },
+        { w: "Clouds" },
+        { w: "Rains" },
+        { w: "Showers" },
+        { w: "Crises" },
+        { w: "Vapours" },
+        { w: "Cold" },
+        { w: "Nectar" },
+        { w: "Fertility" },
+        { w: "Moisture" },
+        { w: "Islands" },
+        { w: "Waves" },
+        { w: "Foam" },
+        { w: "Dreams" },
+        { w: "Hope" },
+        { w: "Time", t: ["strange"] },
+        { w: "Forgetting", t: ["strange"] },
+        { w: "Joy", t: ["light"] },
+        { w: "Decay", t: ["grim"] },
+        { w: "Fear", t: ["grim"] },
+        { w: "Sorrow", t: ["grim"] },
+        { w: "Death", x: 0.5, t: ["grim"] },
+        { w: "Winter" },
+        { w: "Summer" },
+        { w: "Autumn" },
+        { w: "Spring" }
+      ]
+    },
+    seaMonster: {
+      entries: [
+        { w: "Kraken", x: 3 },
+        { w: "Leviathan", x: 2 },
+        { w: "Serpent", x: 2 },
+        { w: "Siren" },
+        { w: "Dragon" }
+      ],
+      cultureExtra: {
+        celtic: [
+          { w: "Merrow" },
+          { w: "Selkie" }
+        ],
+        norse: [
+          { w: "Selkie" }
+        ]
+      }
+    },
+    cosmoSubstance: {
+      entries: [
+        { w: "Milk", x: 2, c: ["indian"] },
+        { w: "Salt", x: 2, c: ["indian"] },
+        { w: "Wine", c: ["indian"] },
+        { w: "Ghee", c: ["indian"] },
+        { w: "Curds", c: ["indian"] },
+        { w: "Sugar Cane", c: ["indian"] },
+        { w: "Sweet Water", c: ["indian"] }
+      ]
+    },
+    euphemism: {
+      entries: [
+        { w: "Hospitable", x: 2, c: ["greek-byzantine"] },
+        { w: "Kindly", c: ["greek-byzantine"] },
+        { w: "Gentle", c: ["greek-byzantine"] },
+        { w: "Friendly", c: ["greek-byzantine"] },
+        { w: "Fair", c: ["greek-byzantine"] },
+        { w: "Welcoming", t: ["light"], c: ["greek-byzantine"] }
+      ]
+    },
+    hyperColour: {
+      entries: [
+        { w: "Black", x: 2 },
+        { w: "Grey", x: 2 },
+        { w: "Silver", x: 2 },
+        { w: "Amber", x: 2 },
+        { w: "White" },
+        { w: "Red" },
+        { w: "Blue" },
+        { w: "Green" },
+        { w: "Violet" },
+        { w: "Gold" },
+        { w: "Pale" },
+        { w: "Brass", t: ["light"] }
+      ]
+    },
+    hyperAdj: {
+      entries: [
+        { w: "Blind", x: 2 },
+        { w: "Silent", x: 2 },
+        { w: "Broken", x: 2 },
+        { w: "Shifting", x: 2 },
+        { w: "False", x: 2 },
+        { w: "Long", x: 2 },
+        { w: "Hollow" },
+        { w: "Still" },
+        { w: "Restless", t: ["strange"] },
+        { w: "Bitter" },
+        { w: "Dead", t: ["grim"] },
+        { w: "Ghost", t: ["grim", "strange"] },
+        { w: "Drowned", t: ["grim"] },
+        { w: "Glass", t: ["strange"] }
+      ]
+    },
+    hyperPhysical: {
+      entries: [
+        { w: "Gravity", x: 3 },
+        { w: "Phase", x: 2 },
+        { w: "Time", x: 2 },
+        { w: "Echo", x: 2 },
+        { w: "Mirror" },
+        { w: "Mass" },
+        { w: "Causality", t: ["strange"] }
+      ]
+    },
+    weatherAdj: {
+      entries: [
+        { w: "Howling", x: 2 },
+        { w: "Wailing" },
+        { w: "Grinding" },
+        { w: "Hissing" },
+        { w: "Weeping", t: ["grim"] },
+        { w: "Shrieking", t: ["grim"] },
+        { w: "Singing", t: ["strange"] },
+        { w: "Whispering", t: ["strange"] }
+      ]
+    },
+    depthBand: {
+      entries: [
+        { w: "Forties", x: 2 },
+        { w: "Twenties" },
+        { w: "Thirties" },
+        { w: "Fifties" },
+        { w: "Sixties" },
+        { w: "Seventies" }
+      ]
+    },
+    "watersFixed:seas": {
+      entries: []
+    },
+    "watersFixed:coasts": {
+      entries: []
+    },
+    "watersFixed:charts": {
+      entries: []
+    },
+    "watersFixed:hyperspace": {
+      entries: []
+    },
+    coinMetal: {
+      entries: [
+        { w: "Gold", x: 3, v: ["h"] },
+        { w: "Silver", x: 3, c: ["!anglo-saxon", "!norse", "!slavic", "!steppe", "!arabic-persian", "!indian"], v: ["m"] },
+        { w: "Silver", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["anglo-saxon", "norse", "slavic", "steppe", "arabic-persian", "indian"], v: ["m"] },
+        { w: "Silver", x: 3, e: ["AN", "MD"], c: ["anglo-saxon", "norse", "slavic", "steppe", "arabic-persian", "indian"], v: ["h"] },
+        { w: "Electrum", e: ["AN"], c: ["greek-byzantine", "celtic", "arabic-persian"], v: ["h"] },
+        { w: "Copper", x: 2, v: ["l"] },
+        { w: "Bronze", x: 2, e: ["AN", "MD", "EM"], v: ["l"] },
+        { w: "Brass", e: ["AN"], c: ["roman"], v: ["l"] },
+        { w: "Brass", e: ["ST", "MO"], v: ["l"] },
+        { w: "Billon", e: ["MD", "EM"], v: ["l"] },
+        { w: "Iron", e: ["AN"], c: ["greek-byzantine"], v: ["l"] },
+        { w: "Iron", e: ["MD"], c: ["chinese"], v: ["l"] },
+        { w: "Iron", e: ["MO"], v: ["l"] },
+        { w: "Tin", e: ["EM", "ST"], v: ["l"] },
+        { w: "Nickel", e: ["ST", "MO"], v: ["l"] },
+        { w: "Platinum", e: ["ST"], c: ["slavic"], v: ["h"] },
+        { w: "Platinum", e: ["MO"], v: ["h"] },
+        { w: "Aluminium", e: ["MO"], v: ["l"] },
+        { w: "Moonsilver", sty: ["high-fantasy"], v: ["m"] },
+        { w: "Dragon-Gold", sty: ["high-fantasy"], v: ["h"] },
+        { w: "Star-Iron", sty: ["high-fantasy"], v: ["l"] },
+        { w: "Orichalc", sty: ["high-fantasy"], v: ["h"] },
+        { w: "Elf-Silver", sty: ["high-fantasy"], v: ["m"] },
+        { w: "Iridium", e: ["NF", "IS"], v: ["h"] },
+        { w: "Palladium", e: ["NF", "IS"], v: ["h"] },
+        { w: "Titanium", e: ["NF", "IS"], v: ["m"] },
+        { w: "Polymer", e: ["NF", "IS"], v: ["l"] }
+      ]
+    },
+    coinWord: {
+      entries: [
+        { w: "Piece", x: 3 },
+        { w: "Coin", x: 2 },
+        { w: "Penny", x: 3, c: ["british", "general", "norse"], v: ["l"] },
+        { w: "Mark", x: 2, c: ["general", "norse", "anglo-saxon", "norman-british"], v: ["m"] },
+        { w: "Crown", x: 2, c: ["general", "norman-british", "norse"], v: ["h", "m"] },
+        { w: "Noble", c: ["general", "norman-british"], v: ["h"] },
+        { w: "Royal", c: ["general", "norman-british", "iberian"], v: ["h", "m"] },
+        { w: "Sovereign", e: ["EM", "ST", "MO", "NF", "IS"], c: ["general", "norman-british"], v: ["h"] },
+        { w: "Bit", v: ["l"] },
+        { w: "Round", c: ["chinese", "japanese", "korean", "general"], v: ["m", "l"] },
+        { w: "Weight", c: ["arabic-persian", "greek-byzantine", "egyptian", "iberian"], v: ["m"] },
+        { w: "Shield", c: ["french", "iberian", "roman"], v: ["h", "m"] },
+        { w: "Solid", c: ["roman", "greek-byzantine", "french"], v: ["h", "m"] },
+        { w: "Groat", c: ["norman-british", "slavic", "roman"], v: ["m"] },
+        { w: "Treasure", c: ["chinese", "korean", "anglo-saxon"], v: ["m", "l"] },
+        { w: "Oval", c: ["japanese"], v: ["h"] },
+        { w: "Seal", c: ["indian"], v: ["h"] },
+        { w: "Golden", c: ["dutch", "slavic", "roman"], v: ["h"] },
+        { w: "Dollar", c: ["american"], v: ["m"] },
+        { w: "Dollar", e: ["ST", "MO", "NF", "IS"], c: ["general"], v: ["m"] },
+        { w: "Cent", c: ["american"], v: ["l"] },
+        { w: "Cent", e: ["MO", "NF", "IS"], c: ["general"], v: ["l"] },
+        { w: "Credit", e: ["NF", "IS"], v: ["m"] }
+      ]
+    },
+    coinEmblem: {
+      entries: [
+        { w: "Lion", x: 2 },
+        { w: "Eagle", x: 2 },
+        { w: "Hart" },
+        { w: "Boar" },
+        { w: "Horse" },
+        { w: "Bull", c: ["!indian"] },
+        { w: "Owl" },
+        { w: "Dolphin" },
+        { w: "Griffin" },
+        { w: "Ship", x: 2 },
+        { w: "Rose", x: 3, c: ["norman-british"] },
+        { w: "Lily", x: 3, c: ["french"] },
+        { w: "Thistle", c: ["norman-british"] },
+        { w: "Harp", c: ["celtic", "norman-british"] },
+        { w: "Star", c: ["!arabic-persian"] },
+        { w: "Sun" },
+        { w: "Moon", c: ["!arabic-persian"] },
+        { w: "Crown" },
+        { w: "Tower" },
+        { w: "Key" },
+        { w: "Sword" },
+        { w: "Shield" },
+        { w: "Wheel", c: ["!chinese", "!japanese", "!korean"] },
+        { w: "Wheat Ear" },
+        { w: "Oak" },
+        { w: "Laurel" },
+        { w: "Portcullis", c: ["norman-british"] },
+        { w: "Rider", x: 2 },
+        { w: "Archer", x: 3, c: ["arabic-persian"] },
+        { w: "Spearman" },
+        { w: "Elephant", c: ["indian", "west-african", "bantu"] },
+        { w: "Tiger", c: ["indian", "korean"] },
+        { w: "Dragon", x: 2, c: ["chinese", "japanese", "korean"] },
+        { w: "Phoenix", c: ["chinese"] },
+        { w: "Crane", c: ["japanese", "korean"] },
+        { w: "Turtle", c: ["greek-byzantine", "korean"] },
+        { w: "Bee", c: ["greek-byzantine"] },
+        { w: "Crab", c: ["greek-byzantine"] },
+        { w: "Ox", c: ["!indian"] },
+        { w: "Cross", x: 2, c: ["christian"] },
+        { w: "Angel", c: ["christian"] },
+        { w: "Lamb", c: ["christian"] },
+        { w: "Liberty", x: 3, c: ["american"] },
+        { w: "Bison", c: ["american"] },
+        { w: "Wyvern", sty: ["high-fantasy"] },
+        { w: "Unicorn", sty: ["high-fantasy"] },
+        { w: "Basilisk", sty: ["high-fantasy"] },
+        { w: "Wizard", sty: ["high-fantasy"] },
+        { w: "Rune", sty: ["high-fantasy"] },
+        { w: "Comet" },
+        { w: "Kraken", sty: ["high-fantasy"] },
+        { w: "Gear", e: ["ST"], sty: ["steampunk"] },
+        { w: "Cog", e: ["ST"], sty: ["steampunk"] },
+        { w: "Piston", e: ["ST"], sty: ["steampunk"] },
+        { w: "Airship", e: ["ST"], sty: ["steampunk"] }
+      ]
+    },
+    coinFraction: {
+      entries: [
+        { w: "Half", x: 3, ts: 1 },
+        { w: "Quarter", x: 2, ts: 1 },
+        { w: "Double", x: 2, ts: -1 },
+        { w: "Third", e: ["AN", "MD"], ts: 1 }
+      ]
+    },
+    coinShapeWord: {
+      entries: [
+        { w: "Round", c: ["chinese", "korean", "japanese"] },
+        { w: "Square", c: ["indian", "general"] },
+        { w: "Oval", c: ["japanese"] },
+        { w: "Ring", c: ["general"] },
+        { w: "Cup", e: ["MD"], c: ["greek-byzantine"] }
+      ]
+    },
+    earlyMoney: {
+      entries: [
+        { w: "Ingot" },
+        { w: "Bar" },
+        { w: "Ring" },
+        { w: "Wire" },
+        { w: "Rod" }
+      ]
+    },
+    goodsMoney: {
+      entries: [
+        { w: "Cake of Salt" },
+        { w: "Salt Bar" },
+        { w: "Head of Cattle" }
+      ]
+    },
+    paperWord: {
+      entries: [
+        { w: "Note", x: 3 },
+        { w: "Bill", x: 2 },
+        { w: "Bond" },
+        { w: "Certificate", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Draft" },
+        { w: "Warrant" },
+        { w: "Promise", e: ["EM", "ST", "MO", "NF", "IS"] }
+      ]
+    },
+    tokenWord: {
+      entries: [
+        { w: "Token", x: 3 },
+        { w: "Scrip", x: 2, e: ["ST", "MO", "NF", "IS"] },
+        { w: "Check" },
+        { w: "Chit" },
+        { w: "Ticket" },
+        { w: "Credit", x: 3, e: ["NF", "IS"] }
+      ]
+    },
+    unitWord: {
+      entries: [
+        { w: "Standard", x: 2 },
+        { w: "Mark" },
+        { w: "Crown" },
+        { w: "Silver" },
+        { w: "Gold" },
+        { w: "Weight" },
+        { w: "Piece" },
+        { w: "Credit", x: 3, e: ["NF", "IS"] },
+        { w: "Unit", e: ["NF", "IS"] }
+      ]
+    },
+    moneyNickname: {
+      entries: [
+        { w: "Rounds" },
+        { w: "Bits" },
+        { w: "Chips" },
+        { w: "Shells", c: ["american", "anglo-saxon", "aztec", "bantu", "celtic", "chinese", "egyptian", "ethiopian", "indian", "japanese", "korean", "maya", "norse", "slavic", "steppe", "west-african"] },
+        { w: "Heads" },
+        { w: "Tails" },
+        { w: "Brass" },
+        { w: "Rocks" },
+        { w: "Beans", x: 3, c: ["aztec", "maya"] }
+      ]
+    },
+    sfMoney: {
+      entries: [
+        { w: "Credit", x: 4, e: ["NF", "IS"] },
+        { w: "Unit", x: 2, e: ["NF", "IS"] },
+        { w: "Chit", e: ["NF", "IS"] },
+        { w: "Token", e: ["NF", "IS"] },
+        { w: "Mark", e: ["NF", "IS"] },
+        { w: "Crown", e: ["NF", "IS"] },
+        { w: "Erg", e: ["NF", "IS"] },
+        { w: "Share", e: ["NF", "IS"] },
+        { w: "Bond", e: ["NF", "IS"] }
+      ]
+    },
+    "moneyFixed:coin": {
+      entries: [
+        { w: "Penny", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["l"] },
+        { w: "Halfpenny", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["l"] },
+        { w: "Farthing", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["l"] },
+        { w: "Groat", x: 2, e: ["MD", "EM"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Half-Groat", e: ["MD", "EM"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Noble", x: 2, e: ["MD"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Rose Noble", e: ["MD"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Half-Noble", e: ["MD"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Royal", e: ["MD", "EM"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Angel", x: 2, e: ["MD", "EM"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Angelet", e: ["MD", "EM"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Sovereign", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Shilling", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Sixpence", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Threepence", e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Crown", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Half-Crown", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Unite", e: ["EM"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Laurel", e: ["EM"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Guinea", x: 2, e: ["EM", "ST"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Half-Guinea", e: ["EM", "ST"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Florin", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Double Florin", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Penny", x: 3, c: ["anglo-saxon"], v: ["l"] },
+        { w: "Halfpenny", c: ["anglo-saxon"], v: ["l"] },
+        { w: "Treasure", x: 2, e: ["AN", "MD"], c: ["anglo-saxon"], v: ["l"] },
+        { w: "Third", e: ["AN", "MD"], c: ["anglo-saxon"], v: ["h"] },
+        { w: "Engraved Piece", e: ["MD"], c: ["anglo-saxon"], v: ["h"] },
+        { w: "Bit", e: ["MD"], c: ["anglo-saxon"], v: ["l"] },
+        { w: "Dollar", x: 3, e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["m"] },
+        { w: "Half Dollar", e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["m"] },
+        { w: "Trade Dollar", e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["m"] },
+        { w: "Cent", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
+        { w: "Half Cent", e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
+        { w: "Nickel", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
+        { w: "Dime", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
+        { w: "Half Dime", e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
+        { w: "Quarter", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
+        { w: "Eagle", x: 2, e: ["ST", "MO"], c: ["american"], v: ["h"] },
+        { w: "Half Eagle", e: ["ST", "MO"], c: ["american"], v: ["h"] },
+        { w: "Quarter Eagle", e: ["ST", "MO"], c: ["american"], v: ["h"] },
+        { w: "Double Eagle", e: ["ST", "MO"], c: ["american"], v: ["h"] },
+        { w: "Piece of Eight", e: ["EM"], c: ["american"], v: ["m"] },
+        { w: "Royal", e: ["EM"], c: ["american"], v: ["m"] },
+        { w: "Penny", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norse"], v: ["l"] },
+        { w: "Ounce", e: ["MD", "EM"], c: ["norse"], v: ["m"], loan: "Ore" },
+        { w: "Third", e: ["MD"], c: ["norse"], v: ["l"] },
+        { w: "Crown", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["norse"], v: ["m"], loan: "Krone" },
+        { w: "Realm Piece", e: ["EM", "ST"], c: ["norse"], v: ["h"], loan: "Rix-Dollar" },
+        { w: "Weight", x: 2, e: ["AN"], c: ["celtic"], v: ["h"], loan: "Stater" },
+        { w: "Quarter-Weight", e: ["AN"], c: ["celtic"], v: ["h"] },
+        { w: "Cast Bronze", e: ["AN"], c: ["celtic"], v: ["l"], loan: "Potin" },
+        { w: "Penny", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["celtic"], v: ["l"] },
+        { w: "Golden", x: 2, e: ["AN"], c: ["roman"], v: ["h"], loan: "Aureus" },
+        { w: "Ten-Piece", x: 3, e: ["AN"], c: ["roman"], v: ["m"], loan: "Denarius" },
+        { w: "Five-Piece", e: ["AN"], c: ["roman"], v: ["m"], loan: "Quinarius" },
+        { w: "Two-and-a-Half", x: 2, e: ["AN"], c: ["roman"], v: ["l"], loan: "Sesterce" },
+        { w: "Two-Pound", e: ["AN"], c: ["roman"], v: ["l"], loan: "Dupondius" },
+        { w: "Unit", x: 2, e: ["AN"], c: ["roman"], v: ["l"], loan: "As" },
+        { w: "Half", e: ["AN"], c: ["roman"], v: ["l"] },
+        { w: "Quarter", e: ["AN"], c: ["roman"], v: ["l"] },
+        { w: "Solid", x: 2, e: ["AN", "MD"], c: ["roman"], v: ["h"], loan: "Solidus" },
+        { w: "Third", e: ["AN", "MD"], c: ["roman"], v: ["h"], loan: "Tremissis" },
+        { w: "Carob Seed", e: ["AN"], c: ["roman"], v: ["m"], loan: "Siliqua" },
+        { w: "Purse", e: ["AN"], c: ["roman"], v: ["l"], loan: "Follis" },
+        { w: "Little Flower", x: 3, e: ["MD", "EM"], c: ["roman"], v: ["h"], loan: "Florin" },
+        { w: "Duchy Piece", x: 2, e: ["MD", "EM"], c: ["roman"], v: ["h"], loan: "Ducat" },
+        { w: "Mint Piece", e: ["MD", "EM"], c: ["roman"], v: ["h"], loan: "Sequin" },
+        { w: "Pound", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["roman"], v: ["m"], loan: "Lira" },
+        { w: "Solid", e: ["MD", "EM", "ST"], c: ["roman"], v: ["l"], loan: "Soldo" },
+        { w: "Penny", e: ["MD", "EM"], c: ["roman"], v: ["l"] },
+        { w: "Groat", e: ["MD", "EM"], c: ["roman"], v: ["m"] },
+        { w: "Shield", e: ["EM", "ST"], c: ["roman"], v: ["h"], loan: "Scudo" },
+        { w: "Big Head", e: ["EM"], c: ["roman"], v: ["m"], loan: "Testoon" },
+        { w: "Plate", e: ["EM"], c: ["roman"], v: ["m"], loan: "Piastre" },
+        { w: "Little Four", e: ["MD", "EM"], c: ["roman"], v: ["l"] },
+        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["roman"], v: ["l"], loan: "Centesimo" },
+        { w: "Spit", x: 2, e: ["AN"], c: ["greek-byzantine"], v: ["l"], loan: "Obol" },
+        { w: "Half-Spit", e: ["AN"], c: ["greek-byzantine"], v: ["l"] },
+        { w: "Handful", x: 3, e: ["AN", "ST", "MO", "NF", "IS"], c: ["greek-byzantine"], v: ["m"], loan: "Drachma" },
+        { w: "Four-Handful", e: ["AN"], c: ["greek-byzantine"], v: ["h"], loan: "Tetradrachm" },
+        { w: "Two-Handful", e: ["AN"], c: ["greek-byzantine"], v: ["m"] },
+        { w: "Weight", e: ["AN"], c: ["greek-byzantine"], v: ["h"], loan: "Stater" },
+        { w: "Copper", e: ["AN"], c: ["greek-byzantine"], v: ["l"] },
+        { w: "Solid", e: ["AN", "MD"], c: ["greek-byzantine"], v: ["h"], loan: "Solidus" },
+        { w: "Coin", x: 2, e: ["MD"], c: ["greek-byzantine"], v: ["h"], loan: "Bezant" },
+        { w: "Fire-Refined", e: ["MD"], c: ["greek-byzantine"], v: ["h"] },
+        { w: "Full Weight", e: ["MD"], c: ["greek-byzantine"], v: ["h"] },
+        { w: "Thousandth", e: ["MD"], c: ["greek-byzantine"], v: ["m"] },
+        { w: "Purse", e: ["MD"], c: ["greek-byzantine"], v: ["l"], loan: "Follis" },
+        { w: "Cup Coin", e: ["MD"], c: ["greek-byzantine"], v: ["m"] },
+        { w: "Mite", e: ["ST", "MO", "NF", "IS"], c: ["greek-byzantine"], v: ["l"], loan: "Lepton" },
+        { w: "Marten", x: 2, e: ["MD", "MO"], c: ["slavic"], v: ["m"] },
+        { w: "Cut Piece", e: ["MD"], c: ["slavic"], v: ["l"] },
+        { w: "Stamp", e: ["MD", "EM"], c: ["slavic"], v: ["l"], loan: "Denga" },
+        { w: "Spear Penny", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["slavic"], v: ["l"], loan: "Kopek" },
+        { w: "Chopped Bar", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["slavic"], v: ["m"], loan: "Rouble" },
+        { w: "Half", e: ["EM", "ST"], c: ["slavic"], v: ["m"], loan: "Poltina" },
+        { w: "Gold", e: ["EM"], c: ["slavic"], v: ["l"], loan: "Altyn" },
+        { w: "Red Piece", e: ["EM", "ST", "MO"], c: ["slavic"], v: ["h"], loan: "Chervonets" },
+        { w: "Imperial", e: ["EM", "ST"], c: ["slavic"], v: ["h"] },
+        { w: "Groat", e: ["MD", "EM", "ST"], c: ["slavic"], v: ["m"], loan: "Grosz" },
+        { w: "Golden", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["slavic"], v: ["m"], loan: "Zloty" },
+        { w: "Lion", e: ["ST", "MO", "NF", "IS"], c: ["slavic"], v: ["m"], loan: "Lev" },
+        { w: "Lime Tree", e: ["MO"], c: ["slavic"], v: ["l"] },
+        { w: "Stamp", x: 2, e: ["MD", "EM"], c: ["steppe"], v: ["m"], loan: "Tanga" },
+        { w: "Gold", e: ["MD", "EM"], c: ["steppe"], v: ["l"] },
+        { w: "Pure", e: ["MO", "NF", "IS"], c: ["steppe"], v: ["m"], loan: "Som" },
+        { w: "Round", e: ["MO", "NF", "IS"], c: ["steppe"], v: ["m"] },
+        { w: "Silver", e: ["MO", "NF", "IS"], c: ["steppe"], v: ["l"] },
+        { w: "Archer", x: 2, e: ["AN"], c: ["arabic-persian"], v: ["h"], loan: "Daric" },
+        { w: "Weight", x: 2, e: ["AN"], c: ["arabic-persian"], v: ["m"], loan: "Siglos" },
+        { w: "Ten-Piece", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], v: ["h"], loan: "Dinar" },
+        { w: "Handful", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], v: ["m"], loan: "Dirham" },
+        { w: "Purse", x: 2, e: ["MD", "EM"], c: ["arabic-persian"], v: ["l"], loan: "Fals" },
+        { w: "Share", e: ["MD"], c: ["arabic-persian"], v: ["l"] },
+        { w: "Noble", e: ["MD", "EM"], c: ["arabic-persian"], v: ["h"], loan: "Ashrafi" },
+        { w: "Royal", e: ["EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], v: ["m"], loan: "Rial" },
+        { w: "Ten Thousand", e: ["EM", "ST"], c: ["arabic-persian"], v: ["h"], loan: "Toman" },
+        { w: "Conjunction", e: ["ST"], c: ["arabic-persian"], v: ["m"], loan: "Kran" },
+        { w: "Little White", x: 2, e: ["MD", "EM"], c: ["arabic-persian"], v: ["l"], loan: "Asper" },
+        { w: "Piece", x: 2, e: ["EM", "ST"], c: ["arabic-persian"], v: ["l"], loan: "Para" },
+        { w: "Great Piece", x: 2, e: ["EM", "ST"], c: ["arabic-persian"], v: ["m"], loan: "Piastre" },
+        { w: "Sultan's Gold", e: ["EM"], c: ["arabic-persian"], v: ["h"], loan: "Sultani" },
+        { w: "Beloved Gold", e: ["EM"], c: ["arabic-persian"], v: ["h"] },
+        { w: "Punch-Marked Coin", x: 2, e: ["AN"], c: ["indian"], v: ["m"] },
+        { w: "Weight Piece", e: ["AN"], c: ["indian"], v: ["m"] },
+        { w: "Good Gold", e: ["AN", "MD"], c: ["indian"], v: ["h"] },
+        { w: "Ten-Piece", e: ["AN", "MD"], c: ["indian"], v: ["h"], loan: "Dinar" },
+        { w: "Stamp", x: 2, e: ["MD", "EM", "MO"], c: ["indian"], v: ["m"], loan: "Tanka" },
+        { w: "Wrought Silver", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian"], v: ["m"], loan: "Rupee" },
+        { w: "Seal", x: 2, e: ["EM", "ST"], c: ["indian"], v: ["h"], loan: "Mohur" },
+        { w: "Temple", e: ["EM", "ST"], c: ["indian"], v: ["h"], loan: "Pagoda" },
+        { w: "Coin", e: ["EM", "ST"], c: ["indian"], v: ["l"], loan: "Fanam" },
+        { w: "Sixteenth", x: 2, e: ["EM", "ST", "MO"], c: ["indian"], v: ["l"], loan: "Anna" },
+        { w: "Quarter Part", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian"], v: ["l"], loan: "Pice" },
+        { w: "Cash", x: 3, c: ["chinese"], v: ["l"] },
+        { w: "Circulating Treasure", x: 2, e: ["MD", "EM", "ST"], c: ["chinese"], v: ["l"] },
+        { w: "Original Treasure", e: ["MD", "EM", "ST"], c: ["chinese"], v: ["l"] },
+        { w: "Half-Ounce", e: ["AN"], c: ["chinese"], v: ["l"] },
+        { w: "Five Grains", e: ["AN"], c: ["chinese"], v: ["l"] },
+        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["chinese"], v: ["m"], loan: "Yuan" },
+        { w: "Horn", e: ["ST", "MO", "NF", "IS"], c: ["chinese"], v: ["l"] },
+        { w: "Part", e: ["ST", "MO", "NF", "IS"], c: ["chinese"], v: ["l"] },
+        { w: "Pattern", x: 2, e: ["MD", "EM"], c: ["japanese"], v: ["l"], loan: "Mon" },
+        { w: "Small Oval", x: 2, e: ["EM"], c: ["japanese"], v: ["h"], loan: "Koban" },
+        { w: "Great Oval", e: ["EM"], c: ["japanese"], v: ["h"], loan: "Oban" },
+        { w: "Part", e: ["EM"], c: ["japanese"], v: ["h"] },
+        { w: "Vermilion", e: ["EM"], c: ["japanese"], v: ["m"] },
+        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["japanese"], v: ["m"], loan: "Yen" },
+        { w: "Coin", e: ["ST", "MO"], c: ["japanese"], v: ["l"], loan: "Sen" },
+        { w: "Fraction", e: ["ST", "MO"], c: ["japanese"], v: ["l"], loan: "Rin" },
+        { w: "Eastern Sea Treasure", e: ["MD"], c: ["korean"], v: ["l"] },
+        { w: "Ever-Level Treasure", x: 3, e: ["EM", "ST"], c: ["korean"], v: ["l"] },
+        { w: "Hundred-Worth", e: ["ST"], c: ["korean"], v: ["m"] },
+        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["korean"], v: ["m"], loan: "Won" },
+        { w: "Coin", e: ["ST", "MO", "NF", "IS"], c: ["korean"], v: ["l"] },
+        { w: "Fine Gold", e: ["AN"], c: ["egyptian"], v: ["h"] },
+        { w: "Pound", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["egyptian"], v: ["m"] },
+        { w: "Plate", e: ["ST", "MO", "NF", "IS"], c: ["egyptian"], v: ["m"], loan: "Piastre" },
+        { w: "Thousandth", e: ["ST", "MO", "NF", "IS"], c: ["egyptian"], v: ["l"], loan: "Millieme" },
+        { w: "Valley Piece", e: ["ST"], c: ["ethiopian"], v: ["m"], loan: "Thaler" },
+        { w: "Silver", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["ethiopian"], v: ["m"], loan: "Birr" },
+        { w: "Hundredth", e: ["MO", "NF", "IS"], c: ["ethiopian"], v: ["l"], loan: "Santim" },
+        { w: "{town} Copper", e: ["MD", "EM"], c: ["bantu"], v: ["l"] },
+        { w: "Shilling", e: ["ST", "MO"], c: ["bantu"], v: ["m"] },
+        { w: "Dawn", x: 2, e: ["MO", "NF", "IS"], c: ["bantu"], v: ["m"], loan: "Kwacha" },
+        { w: "Bright", e: ["MO", "NF", "IS"], c: ["bantu"], v: ["l"], loan: "Ngwee" },
+        { w: "Rain", e: ["MO", "NF", "IS"], c: ["bantu"], v: ["m"], loan: "Pula" },
+        { w: "Shield", e: ["MO", "NF", "IS"], c: ["bantu"], v: ["l"], loan: "Thebe" },
+        { w: "Cowrie", x: 2, e: ["MO", "NF", "IS"], c: ["west-african"], v: ["m"], loan: "Cedi" },
+        { w: "Gold-Weight", e: ["MO", "NF", "IS"], c: ["west-african"], v: ["l"], loan: "Pesewa" },
+        { w: "Copper", e: ["MO", "NF", "IS"], c: ["west-african"], v: ["l"], loan: "Kobo" },
+        { w: "Lion", e: ["MO", "NF", "IS"], c: ["west-african"], v: ["m"], loan: "Leone" },
+        { w: "Ounce", e: ["MO", "NF", "IS"], c: ["west-african"], v: ["m", "l"] },
+        { w: "Fifth", e: ["MO", "NF", "IS"], c: ["west-african"], v: ["m", "l"] },
+        { w: "Free Piece", e: ["ST", "MO", "NF", "IS"], c: ["west-african"], v: ["m"], loan: "Franc" },
+        { w: "Royal", e: ["EM", "ST"], c: ["aztec"], v: ["m"], loan: "Real" },
+        { w: "Piece of Eight", e: ["EM", "ST"], c: ["aztec"], v: ["m"] },
+        { w: "Weight", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["aztec"], v: ["m", "l"], loan: "Peso" },
+        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["aztec"], v: ["m", "l"] },
+        { w: "Royal", e: ["EM", "ST"], c: ["maya"], v: ["m"], loan: "Real" },
+        { w: "Quetzal", x: 2, e: ["MO", "NF", "IS"], c: ["maya"], v: ["m"] },
+        { w: "Weight", e: ["ST", "MO", "NF", "IS"], c: ["maya"], v: ["m", "l"], loan: "Peso" },
+        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["maya"], v: ["m", "l"] },
+        { w: "Penny", x: 2, e: ["MD", "EM"], c: ["french"], v: ["l"], loan: "Denier" },
+        { w: "Double", e: ["MD", "EM"], c: ["french"], v: ["l"] },
+        { w: "Solid", x: 2, e: ["MD", "EM", "ST"], c: ["french"], v: ["l"], loan: "Sou" },
+        { w: "Groat of {town}", e: ["MD"], c: ["french"], v: ["m"] },
+        { w: "Lamb", e: ["MD"], c: ["french"], v: ["h"] },
+        { w: "Golden Sheep", e: ["MD"], c: ["french"], v: ["h"] },
+        { w: "Golden Chair", e: ["MD"], c: ["french"], v: ["h"] },
+        { w: "Crown", e: ["MD"], c: ["french"], v: ["h"] },
+        { w: "Angel", e: ["MD"], c: ["french"], v: ["h"] },
+        { w: "Shield", x: 3, e: ["MD", "EM", "ST"], c: ["french"], v: ["h", "m"], loan: "\xC9cu" },
+        { w: "King's Gold", x: 2, e: ["EM"], c: ["french"], v: ["h"], loan: "Louis" },
+        { w: "Big Head", e: ["EM"], c: ["french"], v: ["m"], loan: "Teston" },
+        { w: "Free Piece", x: 3, e: ["MD", "ST", "MO", "NF", "IS"], c: ["french"], v: ["m"], loan: "Franc" },
+        { w: "Gold Twenty", e: ["ST"], c: ["french"], v: ["h"], loan: "Napoleon" },
+        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["french"], v: ["l"], loan: "Centime" },
+        { w: "Golden", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["dutch"], v: ["m"], loan: "Guilder" },
+        { w: "Stiver", x: 2, e: ["EM", "ST"], c: ["dutch"], v: ["l"] },
+        { w: "Cut Piece", e: ["EM", "ST"], c: ["dutch"], v: ["l"], loan: "Doit" },
+        { w: "Valley Piece", e: ["EM"], c: ["dutch"], v: ["m"], loan: "Daalder" },
+        { w: "Realm Piece", e: ["EM", "ST"], c: ["dutch"], v: ["m"], loan: "Rix-Dollar" },
+        { w: "Lion Piece", e: ["EM"], c: ["dutch"], v: ["m"], loan: "Lion Dollar" },
+        { w: "Silver Rider", x: 2, e: ["EM"], c: ["dutch"], v: ["h"] },
+        { w: "Gold Rider", e: ["EM"], c: ["dutch"], v: ["h"] },
+        { w: "Shilling", e: ["EM"], c: ["dutch"], v: ["m"] },
+        { w: "Little Double", e: ["ST", "MO", "NF", "IS"], c: ["dutch"], v: ["l"] },
+        { w: "Little Quarter", e: ["ST", "MO", "NF", "IS"], c: ["dutch"], v: ["l"] },
+        { w: "Trade Coin", e: ["EM", "ST"], c: ["dutch"], v: ["h"] },
+        { w: "Royal", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["iberian"], v: ["m"], loan: "Real" },
+        { w: "Piece of Eight", x: 3, e: ["EM", "ST"], c: ["iberian"], v: ["m"] },
+        { w: "Shield", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["iberian"], v: ["h"], loan: "Escudo" },
+        { w: "Double", x: 2, e: ["EM", "ST"], c: ["iberian"], v: ["h"], loan: "Doubloon" },
+        { w: "Weight", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["iberian"], v: ["m"], loan: "Peso" },
+        { w: "Hard Piece", e: ["EM", "ST"], c: ["iberian"], v: ["m"] },
+        { w: "Cross Piece", e: ["MD", "EM"], c: ["iberian"], v: ["h"], loan: "Cruzado" },
+        { w: "Twenty", e: ["EM"], c: ["iberian"], v: ["l"] },
+        { w: "Big Head", e: ["EM"], c: ["iberian"], v: ["m"], loan: "Testoon" },
+        { w: "Little Quarter", e: ["EM"], c: ["iberian"], v: ["l"] },
+        { w: "Eighth", e: ["EM"], c: ["iberian"], v: ["l"] },
+        { w: "Garrison Piece", e: ["MD", "EM"], c: ["iberian"], v: ["l"], loan: "Maravedi" },
+        { w: "Gold Coin", e: ["EM"], c: ["iberian"], v: ["h"], loan: "Moidore" },
+        { w: "Little Piece", e: ["ST", "MO"], c: ["iberian"], v: ["m"], loan: "Peseta" },
+        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["iberian"], v: ["l"], loan: "Centavo" },
+        { w: "Wizard's Penny", sty: ["high-fantasy"], fx: "fantasy-coin" },
+        { w: "Dragon Crown", sty: ["high-fantasy"], fx: "fantasy-coin" },
+        { w: "Fairy Gold", t: ["strange"], sty: ["high-fantasy"], fx: "fantasy-coin" },
+        { w: "Witch Penny", sty: ["high-fantasy", "contemporary-fantasy"], fx: "fantasy-coin" },
+        { w: "Troll's Copper", t: ["light"], sty: ["high-fantasy"], fx: "fantasy-coin" },
+        { w: "Dwarf-Mark", sty: ["high-fantasy"], fx: "fantasy-coin" },
+        { w: "Rune Coin", t: ["strange"], sty: ["high-fantasy"], fx: "fantasy-coin" },
+        { w: "Glimmer", t: ["strange"], sty: ["high-fantasy"], fx: "fantasy-coin" },
+        { w: "Elf-Leaf", sty: ["high-fantasy"], fx: "fantasy-coin" },
+        { w: "Griffin Noble", sty: ["high-fantasy"], fx: "fantasy-coin" },
+        { w: "Clockwork Crown", e: ["ST"], sty: ["steampunk"], fx: "steam-coin" },
+        { w: "Steam Sovereign", e: ["ST"], sty: ["steampunk"], fx: "steam-coin" },
+        { w: "Carbon Credit", e: ["NF"], fx: "nf-coin" },
+        { w: "Data Credit", e: ["NF"], fx: "nf-coin" },
+        { w: "Standard Unit", e: ["IS"], fx: "is-coin" },
+        { w: "Hard Credit", e: ["IS"], fx: "is-coin" }
+      ]
+    },
+    "moneyFixed:early": {
+      entries: [
+        { w: "Cut Silver", x: 2, e: ["AN", "MD"], c: ["anglo-saxon"], v: ["m"] },
+        { w: "Arm Ring", e: ["AN", "MD"], c: ["anglo-saxon"], v: ["m"] },
+        { w: "Ring Money", e: ["AN", "MD"], c: ["anglo-saxon"], v: ["m"] },
+        { w: "Cut Silver", x: 3, e: ["AN", "MD"], c: ["norse"], v: ["m"] },
+        { w: "Arm Ring", x: 2, e: ["AN", "MD"], c: ["norse"], v: ["m"] },
+        { w: "Ring Money", e: ["AN", "MD"], c: ["norse"], v: ["m"] },
+        { w: "Weight of Silver", e: ["AN", "MD"], c: ["norse"], v: ["h"] },
+        { w: "Ring Money", x: 2, e: ["AN", "MD"], c: ["celtic"], v: ["m"] },
+        { w: "Ounce of Silver", e: ["AN", "MD"], c: ["celtic"], v: ["m"] },
+        { w: "Rough Bronze", e: ["AN"], c: ["roman"], v: ["l"] },
+        { w: "Marked Bronze", e: ["AN"], c: ["roman"], v: ["l"] },
+        { w: "Heavy Bronze", e: ["AN"], c: ["roman"], v: ["l"] },
+        { w: "Neck-Ring", x: 2, e: ["MD"], c: ["slavic"], v: ["h"] },
+        { w: "Axe", x: 2, e: ["MD"], c: ["steppe"], v: ["h"] },
+        { w: "Pillow", e: ["MD"], c: ["steppe"], v: ["h"] },
+        { w: "Neck Ornament", e: ["AN"], c: ["indian"], v: ["h"] },
+        { w: "Spade", x: 2, e: ["AN"], c: ["chinese"], v: ["l"] },
+        { w: "Knife", x: 2, e: ["AN"], c: ["chinese"], v: ["l"] },
+        { w: "Ant Nose", e: ["AN"], c: ["chinese"], v: ["l"] },
+        { w: "Silver Shoe", x: 2, e: ["MD", "EM", "ST"], c: ["chinese"], v: ["h"], loan: "Sycee" },
+        { w: "Bar Silver", e: ["EM"], c: ["japanese"], v: ["m"] },
+        { w: "Bean Silver", e: ["EM"], c: ["japanese"], v: ["m"] },
+        { w: "Silver Vase", x: 2, e: ["MD"], c: ["korean"], v: ["h"] },
+        { w: "Weight", x: 2, e: ["AN"], c: ["egyptian"], v: ["m", "l"], loan: "Deben" },
+        { w: "Tenth", e: ["AN"], c: ["egyptian"], v: ["m", "l"] },
+        { w: "Sack of Grain", x: 2, e: ["AN"], c: ["egyptian"], v: ["m"] },
+        { w: "Copper Ring", e: ["AN"], c: ["egyptian"], v: ["m"] },
+        { w: "Iron Bar", e: ["AN", "MD"], c: ["ethiopian"], v: ["l"] },
+        { w: "Copper Cross", x: 3, e: ["AN", "MD", "EM"], c: ["bantu"], v: ["m"] },
+        { w: "Copper Ingot", x: 2, e: ["AN", "MD", "EM"], c: ["bantu"], v: ["m"] },
+        { w: "Iron Bar", e: ["AN", "MD", "EM"], c: ["bantu"], v: ["m"] },
+        { w: "Bracelet", x: 2, e: ["EM", "ST"], c: ["west-african"], v: ["l"], loan: "Manilla" },
+        { w: "Iron Rod", x: 2, e: ["MD", "EM", "ST"], c: ["west-african"], v: ["l"] },
+        { w: "Brass Rod", e: ["MD", "EM", "ST"], c: ["west-african"], v: ["l"] },
+        { w: "Copper Rod", e: ["MD", "EM", "ST"], c: ["west-african"], v: ["l"] },
+        { w: "Gold Dust", x: 2, e: ["MD", "EM", "ST"], c: ["west-african"], v: ["h"] },
+        { w: "Gold Weight", e: ["MD", "EM", "ST"], c: ["west-african"], v: ["h"] },
+        { w: "Copper Axe", x: 2, e: ["AN", "MD", "EM"], c: ["aztec"], v: ["l"] },
+        { w: "Tin Piece", e: ["AN", "MD", "EM"], c: ["aztec"], v: ["l"] },
+        { w: "Quill of Gold Dust", x: 2, e: ["AN", "MD", "EM"], c: ["aztec"], v: ["h"] },
+        { w: "Ring Money", e: ["AN", "MD"], c: ["general"], fx: "general-early" },
+        { w: "Cut Silver", e: ["AN", "MD"], c: ["general"], fx: "general-early" },
+        { w: "Arm Ring", e: ["AN", "MD"], c: ["general"], fx: "general-early" }
+      ]
+    },
+    "moneyFixed:goods": {
+      entries: [
+        { w: "Cattle", e: ["AN"], c: ["anglo-saxon"], v: ["m"] },
+        { w: "Made Beaver", x: 2, e: ["EM"], c: ["american"], v: ["m"] },
+        { w: "Cow-Value", x: 2, e: ["AN", "MD", "EM"], c: ["norse"], v: ["m", "l"] },
+        { w: "Ell of Homespun", x: 2, e: ["AN", "MD", "EM"], c: ["norse"], v: ["m", "l"] },
+        { w: "Stockfish", e: ["AN", "MD", "EM"], c: ["norse"], v: ["m", "l"] },
+        { w: "Milch Cow", x: 2, e: ["AN", "MD"], c: ["celtic"], v: ["m"] },
+        { w: "Treasure", e: ["AN", "MD"], c: ["celtic"], v: ["m"] },
+        { w: "Marten", x: 2, e: ["MD", "MO"], c: ["slavic"], v: ["m"] },
+        { w: "Squirrel", e: ["MD"], c: ["slavic"], v: ["l"] },
+        { w: "Marten Pelt", x: 2, e: ["MD"], c: ["slavic"], v: ["l"] },
+        { w: "Squirrel Pelt", e: ["MD"], c: ["slavic"], v: ["l"] },
+        { w: "Tea Brick", x: 3, e: ["MD", "EM", "ST"], c: ["steppe"], v: ["m"] },
+        { w: "Bolt of Silk", e: ["MD", "EM", "ST"], c: ["steppe"], v: ["m"] },
+        { w: "Sable Pelt", e: ["MD", "EM", "ST"], c: ["steppe"], v: ["m"] },
+        { w: "Horse", e: ["AN", "MD", "EM"], c: ["steppe"], v: ["m"] },
+        { w: "Sheep", e: ["AN", "MD", "EM"], c: ["steppe"], v: ["m"] },
+        { w: "Cowrie", x: 2, e: ["AN", "MD", "EM"], c: ["indian"], v: ["l"] },
+        { w: "Bolt of Silk", x: 2, e: ["AN", "MD"], c: ["chinese"], v: ["m"] },
+        { w: "Cowrie", e: ["AN"], c: ["chinese"], v: ["l"] },
+        { w: "Rice Measure", x: 3, e: ["MD", "EM"], c: ["japanese"], v: ["m"], loan: "Koku" },
+        { w: "Hemp Cloth", x: 2, e: ["AN", "MD", "EM"], c: ["korean"], v: ["m"] },
+        { w: "Rice", x: 2, e: ["AN", "MD", "EM"], c: ["korean"], v: ["m"] },
+        { w: "Sack of Grain", x: 2, e: ["AN"], c: ["egyptian"], v: ["m"] },
+        { w: "Copper Ring", e: ["AN"], c: ["egyptian"], v: ["m"] },
+        { w: "Salt Bar", x: 3, e: ["MD", "EM", "ST"], c: ["ethiopian"], v: ["l"] },
+        { w: "Cotton Cloth", e: ["MD", "EM", "ST"], c: ["ethiopian"], v: ["m"] },
+        { w: "Cartridge", e: ["ST"], c: ["ethiopian"], v: ["l"] },
+        { w: "Iron Hoe", x: 2, e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
+        { w: "Raffia Square", x: 2, e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
+        { w: "Shell", x: 2, e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
+        { w: "Cowrie", e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
+        { w: "Glass Bead", e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
+        { w: "Head of Cattle", x: 2, e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
+        { w: "Cowrie", x: 4, c: ["west-african"], v: ["l"] },
+        { w: "Cloth Strip", x: 2, e: ["MD", "EM", "ST"], c: ["west-african"], v: ["m"] },
+        { w: "Salt Slab", e: ["MD", "EM", "ST"], c: ["west-african"], v: ["m"] },
+        { w: "Cacao Bean", x: 4, c: ["aztec"], v: ["l"] },
+        { w: "Cotton Cloak", x: 2, e: ["AN", "MD", "EM"], c: ["aztec"], v: ["m", "h"] },
+        { w: "Great Cloak", e: ["AN", "MD", "EM"], c: ["aztec"], v: ["m", "h"] },
+        { w: "Cacao Bean", x: 4, c: ["maya"], v: ["l"] },
+        { w: "Cotton Mantle", x: 2, e: ["AN", "MD", "EM"], c: ["maya"], v: ["m", "h"] },
+        { w: "Jade Bead", x: 2, e: ["AN", "MD", "EM"], c: ["maya"], v: ["m", "h"] },
+        { w: "Red Shell", x: 2, e: ["AN", "MD", "EM"], c: ["maya"], v: ["m", "h"] },
+        { w: "Copper Bell", e: ["AN", "MD", "EM"], c: ["maya"], v: ["m", "h"] },
+        { w: "Ration Book", t: ["grim"], e: ["MO"], c: ["general", "norman-british", "american", "french", "slavic"], fx: "mo-grim" },
+        { w: "Water Ration", e: ["NF", "IS"], fx: "sf-goods" },
+        { w: "Oxygen Ration", e: ["NF", "IS"], fx: "sf-goods" },
+        { w: "Fuel Cell", e: ["NF", "IS"], fx: "sf-goods" },
+        { w: "Ration Point", e: ["NF", "IS"], fx: "sf-goods" },
+        { w: "Dragon Scale", sty: ["high-fantasy"], fx: "fantasy-goods" },
+        { w: "Spell Shard", t: ["strange"], sty: ["high-fantasy"], fx: "fantasy-goods" },
+        { w: "Phoenix Feather", sty: ["high-fantasy"], fx: "fantasy-goods" },
+        { w: "Unicorn Hair", sty: ["high-fantasy"], fx: "fantasy-goods" }
+      ]
+    },
+    "moneyFixed:paper": {
+      entries: [
+        { w: "Tally", x: 2, e: ["MD", "EM"], c: ["norman-british"], v: ["h"] },
+        { w: "Exchequer Tally", e: ["MD", "EM"], c: ["norman-british"], v: ["h"] },
+        { w: "Exchequer Bill", e: ["EM", "ST"], c: ["norman-british"], v: ["h"] },
+        { w: "Promissory Note", e: ["EM", "ST"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Bill of Exchange", e: ["EM", "ST"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Bank Note", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Five-Pound Note", e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Continental", e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
+        { w: "Greenback", x: 2, e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
+        { w: "Greyback", e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
+        { w: "Shinplaster", e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
+        { w: "Gold Certificate", e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
+        { w: "Silver Certificate", e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
+        { w: "Bill of Exchange", x: 2, e: ["MD", "EM"], c: ["roman"], v: ["h"] },
+        { w: "Letter of Credit", e: ["MD", "EM"], c: ["roman"], v: ["h"] },
+        { w: "Assignation Note", e: ["EM", "ST"], c: ["slavic"], v: ["h"], loan: "Assignat" },
+        { w: "Note", e: ["MD"], c: ["steppe"], v: ["h"] },
+        { w: "Draft", x: 2, e: ["MD", "EM"], c: ["arabic-persian"], v: ["h"] },
+        { w: "Sealed Note", e: ["MD", "EM"], c: ["arabic-persian"], v: ["h"] },
+        { w: "Transfer", e: ["MD", "EM"], c: ["arabic-persian"], v: ["h"] },
+        { w: "Stand-In Note", e: ["ST"], c: ["arabic-persian"], v: ["h"] },
+        { w: "Draft", e: ["MD", "EM", "ST"], c: ["indian"], v: ["h"], loan: "Hundi" },
+        { w: "Flying Money", x: 2, e: ["MD", "EM"], c: ["chinese"], v: ["h"] },
+        { w: "Exchange Note", x: 2, e: ["MD", "EM"], c: ["chinese"], v: ["h"] },
+        { w: "Treasure Note", e: ["MD", "EM"], c: ["chinese"], v: ["h"] },
+        { w: "Domain Note", x: 2, e: ["EM"], c: ["japanese"], v: ["h"] },
+        { w: "Assignation Note", x: 2, e: ["EM", "ST"], c: ["french"], v: ["h"], loan: "Assignat" },
+        { w: "Bank Money", x: 2, e: ["EM"], c: ["dutch"] },
+        { w: "Royal Voucher", e: ["EM"], c: ["iberian"], v: ["h"] },
+        { w: "Bill of Exchange", e: ["MD", "EM", "ST"], fx: "std-paper" },
+        { w: "Letter of Credit", e: ["MD", "EM", "ST"], fx: "std-paper" },
+        { w: "Promissory Note", e: ["MD", "EM", "ST"], fx: "std-paper" },
+        { w: "Data Bond", t: ["grim"], e: ["NF", "IS"], fx: "sf-paper" },
+        { w: "Credit Chit", t: ["grim"], e: ["NF", "IS"], fx: "sf-paper" },
+        { w: "Debt Token", t: ["grim"], e: ["NF", "IS"], fx: "sf-paper" },
+        { w: "Aether Note", e: ["ST"], sty: ["steampunk"], fx: "steam-paper" },
+        { w: "Engine Bond", e: ["ST"], sty: ["steampunk"], fx: "steam-paper" }
+      ]
+    },
+    "moneyFixed:scrip": {
+      entries: [
+        { w: "Trade Token", x: 2, e: ["EM"], c: ["norman-british", "general"], v: ["l"] },
+        { w: "Tradesman's Token", e: ["EM"], c: ["norman-british", "general"], v: ["l"] },
+        { w: "Truck Token", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["l"] },
+        { w: "Hop Token", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["l"] },
+        { w: "Mill Check", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["l"] },
+        { w: "Pit Token", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["l"] },
+        { w: "Siege Piece", t: ["grim"], e: ["EM"], c: ["norman-british"], v: ["m"] },
+        { w: "Company Scrip", x: 2, e: ["ST", "MO"], c: ["american"], v: ["l"] },
+        { w: "Wooden Nickel", t: ["light"], e: ["ST", "MO"], c: ["american"], v: ["l"] },
+        { w: "Commissary Check", e: ["ST", "MO"], c: ["american"], v: ["l"] },
+        { w: "Company Store Credit", t: ["grim"], e: ["ST", "MO"], fx: "grim-scrip" },
+        { w: "Commissary Token", t: ["grim"], e: ["ST", "MO"], fx: "grim-scrip" },
+        { w: "Truck Ticket", t: ["grim"], e: ["ST", "MO"], fx: "grim-scrip" },
+        { w: "Tin Money", t: ["grim"], e: ["ST", "MO"], fx: "grim-scrip" },
+        { w: "Pluck-Me Scrip", t: ["grim"], e: ["ST", "MO"], fx: "grim-scrip" },
+        { w: "Ferry Token", t: ["light"], e: ["EM", "ST", "MO"], fx: "light-scrip" },
+        { w: "Toll Token", t: ["light"], e: ["EM", "ST", "MO"], fx: "light-scrip" },
+        { w: "Tavern Token", t: ["light"], e: ["EM", "ST", "MO"], fx: "light-scrip" },
+        { w: "Harvest Token", t: ["light"], e: ["EM", "ST", "MO"], fx: "light-scrip" },
+        { w: "Work Ticket", t: ["light"], e: ["EM", "ST", "MO"], fx: "light-scrip" },
+        { w: "Siege Piece", t: ["grim"], e: ["EM", "ST", "MO"], fx: "siege" },
+        { w: "Emergency Note", t: ["grim"], e: ["EM", "ST", "MO"], fx: "siege" },
+        { w: "Need Money", t: ["grim"], e: ["EM", "ST", "MO"], fx: "siege" },
+        { w: "Arcade Token", t: ["light"], e: ["MO"], fx: "arcade" },
+        { w: "Casino Chip", t: ["light"], e: ["MO"], fx: "arcade" },
+        { w: "{company} Credit", e: ["NF", "IS"], fx: "sf-scrip" },
+        { w: "Payroll Chit", e: ["NF", "IS"], fx: "sf-scrip" },
+        { w: "Colony Scrip", e: ["NF", "IS"], fx: "sf-scrip" },
+        { w: "Station Chit", e: ["NF", "IS"], fx: "sf-scrip" },
+        { w: "Habitat Token", e: ["NF", "IS"], fx: "sf-scrip" },
+        { w: "Labour Credit", e: ["NF", "IS"], fx: "sf-scrip" },
+        { w: "Ration Credit", e: ["NF", "IS"], fx: "sf-scrip" },
+        { w: "Airship Scrip", e: ["ST"], sty: ["steampunk"], fx: "steam-scrip" },
+        { w: "Jump Scrip", e: ["IS"], fx: "is-scrip" }
+      ]
+    },
+    "moneyFixed:currency": {
+      entries: [
+        { w: "Pound", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
+        { w: "Mark", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
+        { w: "Sterling", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
+        { w: "Shilling", e: ["AN", "MD"], c: ["anglo-saxon"] },
+        { w: "Ounce", e: ["MD"], c: ["anglo-saxon"] },
+        { w: "Mark", e: ["MD"], c: ["anglo-saxon"] },
+        { w: "Pound", e: ["MD"], c: ["anglo-saxon"] },
+        { w: "Dollar", e: ["EM", "ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Continental Dollar", e: ["EM", "ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Ounce", e: ["MD", "EM"], c: ["norse"], loan: "Ore" },
+        { w: "Mark", e: ["MD", "EM"], c: ["norse"] },
+        { w: "Crown", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["norse"], loan: "Krone" },
+        { w: "Pound", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["roman"], loan: "Lira" },
+        { w: "Handful", x: 3, e: ["AN", "ST", "MO", "NF", "IS"], c: ["greek-byzantine"], loan: "Drachma" },
+        { w: "Balance", e: ["AN"], c: ["greek-byzantine"], loan: "Talent" },
+        { w: "Measure", e: ["AN"], c: ["greek-byzantine"], loan: "Mina" },
+        { w: "Neck-Ring", x: 2, e: ["MD"], c: ["slavic"] },
+        { w: "Chopped Bar", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["slavic"], loan: "Rouble" },
+        { w: "Golden", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["slavic"], loan: "Zloty" },
+        { w: "Lion", e: ["ST", "MO", "NF", "IS"], c: ["slavic"], loan: "Lev" },
+        { w: "Crown", e: ["MO"], c: ["slavic"], loan: "Koruna" },
+        { w: "Pure", e: ["MO", "NF", "IS"], c: ["steppe"], loan: "Som" },
+        { w: "Round", e: ["MO", "NF", "IS"], c: ["steppe"] },
+        { w: "Balance", e: ["AN"], c: ["arabic-persian"], loan: "Talent" },
+        { w: "Measure", e: ["AN"], c: ["arabic-persian"], loan: "Mina" },
+        { w: "Ten-Piece", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], loan: "Dinar" },
+        { w: "Handful", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], loan: "Dirham" },
+        { w: "Royal", e: ["EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], loan: "Rial" },
+        { w: "Ten Thousand", e: ["EM", "ST"], c: ["arabic-persian"], loan: "Toman" },
+        { w: "Great Piece", x: 2, e: ["EM", "ST"], c: ["arabic-persian"], loan: "Piastre" },
+        { w: "Wrought Silver", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian"], loan: "Rupee" },
+        { w: "Ounce", x: 2, e: ["MD", "EM", "ST"], c: ["chinese"], loan: "Tael" },
+        { w: "Coin Weight", e: ["EM", "ST"], c: ["chinese"], loan: "Mace" },
+        { w: "Part", e: ["EM", "ST"], c: ["chinese"], loan: "Candareen" },
+        { w: "String", e: ["MD", "EM", "ST"], c: ["chinese"] },
+        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["chinese"], loan: "Yuan" },
+        { w: "People's Money", e: ["MO", "NF", "IS"], c: ["chinese"] },
+        { w: "Ounce", e: ["EM"], c: ["japanese"], loan: "Ryo" },
+        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["japanese"], loan: "Yen" },
+        { w: "Ounce", e: ["EM", "ST"], c: ["korean"] },
+        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["korean"], loan: "Won" },
+        { w: "Weight", x: 2, e: ["AN"], c: ["egyptian"], loan: "Deben" },
+        { w: "Tenth", e: ["AN"], c: ["egyptian"] },
+        { w: "Pound", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["egyptian"] },
+        { w: "Silver", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["ethiopian"], loan: "Birr" },
+        { w: "Shilling", e: ["ST", "MO"], c: ["bantu"] },
+        { w: "Dawn", x: 2, e: ["MO", "NF", "IS"], c: ["bantu"], loan: "Kwacha" },
+        { w: "Rain", e: ["MO", "NF", "IS"], c: ["bantu"], loan: "Pula" },
+        { w: "Mountain", e: ["MO", "NF", "IS"], c: ["bantu"] },
+        { w: "River", e: ["MO", "NF", "IS"], c: ["bantu"] },
+        { w: "Cowrie", x: 2, e: ["MO", "NF", "IS"], c: ["west-african"], loan: "Cedi" },
+        { w: "Lion", e: ["MO", "NF", "IS"], c: ["west-african"], loan: "Leone" },
+        { w: "Ounce", e: ["MO", "NF", "IS"], c: ["west-african"] },
+        { w: "Fifth", e: ["MO", "NF", "IS"], c: ["west-african"] },
+        { w: "Free Piece", e: ["ST", "MO", "NF", "IS"], c: ["west-african"], loan: "Franc" },
+        { w: "Count", e: ["AN", "MD", "EM"], c: ["aztec"] },
+        { w: "Bag", e: ["AN", "MD", "EM"], c: ["aztec"] },
+        { w: "Load", e: ["AN", "MD", "EM"], c: ["aztec"] },
+        { w: "Weight", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["aztec"], loan: "Peso" },
+        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["aztec"] },
+        { w: "Quetzal", x: 2, e: ["MO", "NF", "IS"], c: ["maya"] },
+        { w: "Pound", x: 2, e: ["MD", "EM"], c: ["french"], loan: "Livre" },
+        { w: "Free Piece", x: 3, e: ["MD", "ST", "MO", "NF", "IS"], c: ["french"], loan: "Franc" },
+        { w: "Golden", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["dutch"], loan: "Guilder" },
+        { w: "Bank Money", x: 2, e: ["EM"], c: ["dutch"] },
+        { w: "Royal", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["iberian"], loan: "Real" },
+        { w: "Shield", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["iberian"], loan: "Escudo" },
+        { w: "Weight", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["iberian"], loan: "Peso" },
+        { w: "Little Piece", e: ["ST", "MO"], c: ["iberian"], loan: "Peseta" },
+        { w: "Standard Credit", e: ["NF", "IS"], fx: "std-credit" }
+      ]
+    },
+    "moneyFixed:nickname": {
+      entries: [
+        { w: "Bob", x: 2, e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Tanner", x: 2, e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Joey", e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Tosheroon", e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Thrupenny Bit", e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
+        { w: "Yellow Boy", e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Quid", x: 3, e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Nicker", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Fiver", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Tenner", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Score", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Pony", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Monkey", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Ton", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Grand", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
+        { w: "Brass", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
+        { w: "Coppers", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
+        { w: "Shrapnel", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
+        { w: "Dosh", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
+        { w: "Readies", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
+        { w: "Lolly", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
+        { w: "Dough", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
+        { w: "Wonga", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
+        { w: "Buck", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Two Bits", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Sawbuck", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Fin", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "C-Note", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Grand", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Clams", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Bones", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Simoleons", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Smackers", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Moolah", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
+        { w: "Two-Horse", e: ["AN"], c: ["roman"], v: ["m"] },
+        { w: "Saw-Edge", e: ["AN"], c: ["roman"], v: ["m"] },
+        { w: "Radiate", e: ["AN"], c: ["roman"], v: ["m"] },
+        { w: "Owls", x: 2, e: ["AN"], c: ["greek-byzantine"], v: ["h"] },
+        { w: "Colts", e: ["AN"], c: ["greek-byzantine"], v: ["h"] },
+        { w: "Turtles", e: ["AN"], c: ["greek-byzantine"], v: ["m"] },
+        { w: "Grannies", x: 2, e: ["MO", "NF", "IS"], c: ["slavic"] },
+        { w: "Cabbage", e: ["MO", "NF", "IS"], c: ["slavic"] },
+        { w: "Lemon", e: ["MO", "NF", "IS"], c: ["slavic"] },
+        { w: "Hundred Thousand", e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian"], v: ["h"], loan: "Lakh" },
+        { w: "Ten Million", e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian"], v: ["h"], loan: "Crore" },
+        { w: "Eagle Silver", e: ["ST"], c: ["chinese"], v: ["m"] },
+        { w: "Flower Silver", e: ["ST"], c: ["chinese"], v: ["m"] },
+        { w: "Wheat", e: ["MO", "NF", "IS"], c: ["french"] },
+        { w: "Sorrel", e: ["MO", "NF", "IS"], c: ["french"] },
+        { w: "Radish", e: ["MO", "NF", "IS"], c: ["french"] },
+        { w: "Ball", e: ["MO", "NF", "IS"], c: ["french"] },
+        { w: "Red Back", e: ["MO"], c: ["dutch"], v: ["h"] },
+        { w: "Turkey", e: ["MO"], c: ["iberian"] },
+        { w: "Sack", e: ["MO"], c: ["iberian"] },
+        { w: "Paste", e: ["MO"], c: ["iberian"] },
+        { w: "Creds", t: ["light"], e: ["NF", "IS"], fx: "sf-nick" },
+        { w: "Chits", t: ["light"], e: ["NF", "IS"], fx: "sf-nick" },
+        { w: "Units", t: ["light"], e: ["NF", "IS"], fx: "sf-nick" },
+        { w: "Scrap", t: ["light"], e: ["NF", "IS"], fx: "sf-nick" }
+      ]
+    },
+    seasonWord: {
+      entries: [
+        { w: "Sowing", x: 2, s: ["spring"] },
+        { w: "Lambing", x: 2, s: ["spring"] },
+        { w: "Blossom", x: 2, s: ["spring"] },
+        { w: "Budding", s: ["spring"] },
+        { w: "Ploughing", x: 2, s: ["spring"] },
+        { w: "Cuckoo", s: ["spring"] },
+        { w: "Swallow", s: ["spring"] },
+        { w: "Birch", s: ["spring"] },
+        { w: "Green", s: ["spring"] },
+        { w: "Mud", s: ["spring"] },
+        { w: "Planting", s: ["spring"] },
+        { w: "Seed", s: ["spring"] },
+        { w: "Hare", s: ["spring"] },
+        { w: "Grass", s: ["spring"] },
+        { w: "Calving", s: ["spring"] },
+        { w: "Nesting", s: ["spring"] },
+        { w: "Hay", x: 2, s: ["summer"] },
+        { w: "Haymaking", s: ["summer"] },
+        { w: "Sun", x: 2, s: ["summer"] },
+        { w: "Rose", s: ["summer"] },
+        { w: "Honey", s: ["summer"] },
+        { w: "Shearing", x: 2, s: ["summer"] },
+        { w: "Long-Day", s: ["summer"] },
+        { w: "Heat", x: 2, s: ["summer"] },
+        { w: "Lime", s: ["summer"] },
+        { w: "Midsummer", s: ["summer"] },
+        { w: "Weeding", s: ["summer"] },
+        { w: "Swarming", s: ["summer"] },
+        { w: "Bright", s: ["summer"] },
+        { w: "Harvest", x: 3, s: ["autumn"] },
+        { w: "Reaping", x: 2, s: ["autumn"] },
+        { w: "Leaf-Fall", x: 2, s: ["autumn"] },
+        { w: "Yellowing", s: ["autumn"] },
+        { w: "Slaughter", x: 2, s: ["autumn"] },
+        { w: "Rut", s: ["autumn"] },
+        { w: "Apple", s: ["autumn"] },
+        { w: "Nut", s: ["autumn"] },
+        { w: "Gathering", s: ["autumn"] },
+        { w: "Mist", s: ["autumn"] },
+        { w: "Fog", s: ["autumn"] },
+        { w: "Acorn", s: ["autumn"] },
+        { w: "Threshing", s: ["autumn"] },
+        { w: "Brewing", s: ["autumn"] },
+        { w: "Wine", s: ["autumn", "harvest"] },
+        { w: "Frost", x: 2, s: ["winter"] },
+        { w: "Snow", x: 2, s: ["winter"] },
+        { w: "Ice", x: 2, s: ["winter"] },
+        { w: "Wolf", x: 2, s: ["winter"] },
+        { w: "Dark", x: 2, s: ["winter"] },
+        { w: "Hearth", s: ["winter"] },
+        { w: "Yule", c: ["anglo-saxon", "norse", "norman-british", "celtic", "general"], s: ["winter"] },
+        { w: "Long-Night", s: ["winter"] },
+        { w: "Cold", x: 2, s: ["winter"] },
+        { w: "Hunger", t: ["grim"], s: ["winter"] },
+        { w: "Suet", s: ["winter"] },
+        { w: "Fasting", s: ["winter"] },
+        { w: "Storytelling", s: ["winter"] },
+        { w: "Clod", s: ["winter"] },
+        { w: "Thaw", x: 3, s: ["thaw"] },
+        { w: "Meltwater", x: 2, s: ["thaw"] },
+        { w: "Break-Up", s: ["thaw"] },
+        { w: "Slush", s: ["thaw"] },
+        { w: "Return", s: ["thaw"] },
+        { w: "Mud", s: ["thaw"] },
+        { w: "Rain", x: 3, s: ["rain"] },
+        { w: "Cloud", s: ["rain"] },
+        { w: "Frog", x: 2, s: ["rain"] },
+        { w: "Green", x: 2, s: ["rain"] },
+        { w: "Downpour", s: ["rain"] },
+        { w: "Mushroom", s: ["rain"] },
+        { w: "Sprouting", s: ["rain"] },
+        { w: "Thunder", s: ["rain"] },
+        { w: "Monsoon", x: 3, s: ["monsoon"] },
+        { w: "Storm", x: 2, s: ["monsoon"] },
+        { w: "Downpour", s: ["monsoon"] },
+        { w: "Deluge", s: ["monsoon"] },
+        { w: "Thunder", s: ["monsoon"] },
+        { w: "Peacock", c: ["indian"], s: ["monsoon"] },
+        { w: "Cloud", s: ["monsoon"] },
+        { w: "Flood", x: 3, s: ["flood"] },
+        { w: "Inundation", x: 2, s: ["flood"] },
+        { w: "Silt", x: 2, s: ["flood"] },
+        { w: "Rising Water", s: ["flood"] },
+        { w: "High Water", s: ["flood"] },
+        { w: "Black Earth", s: ["flood"] },
+        { w: "Dust", x: 2, s: ["drought"] },
+        { w: "Dry", x: 2, s: ["drought"] },
+        { w: "Thirst", s: ["drought"] },
+        { w: "Burning", t: ["grim"], s: ["drought"] },
+        { w: "Cracked Earth", s: ["drought"] },
+        { w: "Fire", x: 2, s: ["drought"] },
+        { w: "Bare", s: ["drought"] },
+        { w: "Smoke", s: ["drought"] },
+        { w: "Harvest", x: 3, s: ["harvest"] },
+        { w: "Threshing", x: 2, s: ["harvest"] },
+        { w: "Granary", s: ["harvest"] },
+        { w: "Winnowing", s: ["harvest"] },
+        { w: "Gleaning", s: ["harvest"] },
+        { w: "Plenty", s: ["harvest"] },
+        { w: "First Fruits", s: ["harvest"] },
+        { w: "Yam", x: 3, c: ["west-african", "bantu"], s: ["harvest"] },
+        { w: "Maize", x: 3, c: ["aztec", "maya"], s: ["harvest"] },
+        { w: "Rice", x: 3, c: ["chinese", "japanese", "korean", "indian"], s: ["harvest"] },
+        { w: "Gale", x: 2, s: ["storm"] },
+        { w: "Storm", x: 3, s: ["storm"] },
+        { w: "Wreck", t: ["grim"], s: ["storm"] },
+        { w: "Spray", s: ["storm"] },
+        { w: "Squall", s: ["storm"] },
+        { w: "Frost", x: 3, s: ["frost"] },
+        { w: "Rime", x: 2, s: ["frost"] },
+        { w: "Hard Frost", s: ["frost"] },
+        { w: "Hail", s: ["frost"] },
+        { w: "White", s: ["frost"] }
+      ]
+    },
+    workWord: {
+      entries: [
+        { w: "Ploughing", s: ["spring"], wk: true },
+        { w: "Sowing", s: ["spring"], wk: true },
+        { w: "Planting", s: ["spring"], wk: true },
+        { w: "Lambing", s: ["spring"], wk: true },
+        { w: "Calving", s: ["spring"], wk: true },
+        { w: "Shearing", s: ["summer"], wk: true },
+        { w: "Hay", s: ["summer"], wk: true },
+        { w: "Haymaking", s: ["summer"], wk: true },
+        { w: "Weeding", s: ["summer"], wk: true },
+        { w: "Reaping", s: ["autumn"], wk: true },
+        { w: "Harvest", s: ["autumn", "harvest"], wk: true },
+        { w: "Threshing", s: ["autumn", "harvest"], wk: true },
+        { w: "Winnowing", s: ["harvest"], wk: true },
+        { w: "Gleaning", s: ["harvest"], wk: true },
+        { w: "Slaughter", s: ["autumn"], wk: true },
+        { w: "Brewing", s: ["autumn"], wk: true },
+        { w: "Wine", s: ["autumn", "harvest"], wk: true }
+      ]
+    },
+    dayWork: {
+      entries: [
+        { w: "Market", x: 3 },
+        { w: "Wash", x: 2 },
+        { w: "Baking" },
+        { w: "Rest", x: 2 },
+        { w: "Fast" },
+        { w: "Hunting" },
+        { w: "Bath" },
+        { w: "Moot", c: ["anglo-saxon", "norse", "norman-british"] },
+        { w: "Assembly" },
+        { w: "Pay", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Mending" },
+        { w: "Spinning" },
+        { w: "Fishing" },
+        { w: "Prayer", x: 0.5 },
+        { w: "Court" },
+        { w: "Dancing", t: ["light"] }
+      ]
+    },
+    dayElement: {
+      entries: [
+        { w: "Fire", c: ["chinese", "japanese", "korean", "steppe"] },
+        { w: "Water", c: ["chinese", "japanese", "korean", "steppe"] },
+        { w: "Wood", c: ["chinese", "japanese", "korean", "steppe"] },
+        { w: "Metal", c: ["chinese", "japanese", "korean", "steppe"] },
+        { w: "Earth", c: ["chinese", "japanese", "korean", "steppe"] }
+      ]
+    },
+    skyFigure: {
+      entries: [
+        { w: "Hunter", x: 2 },
+        { w: "Herdsman" },
+        { w: "Weaver", x: 2 },
+        { w: "Ploughman" },
+        { w: "Fisherman" },
+        { w: "Archer" },
+        { w: "Maiden" },
+        { w: "Twins" },
+        { w: "Smith" },
+        { w: "Warrior" },
+        { w: "King" },
+        { w: "Queen" },
+        { w: "Old Woman" },
+        { w: "Wanderer" },
+        { w: "Shepherd" },
+        { w: "Ferryman" },
+        { w: "Drummer" },
+        { w: "Sleeper", t: ["strange"] },
+        { w: "Dancer" },
+        { w: "Mourner", t: ["grim"] },
+        { w: "Thief" },
+        { w: "Rider" },
+        { w: "Giant" }
+      ]
+    },
+    skyObject: {
+      entries: [
+        { w: "Plough", x: 2 },
+        { w: "Sickle" },
+        { w: "Wain", x: 2 },
+        { w: "Ship" },
+        { w: "Canoe", x: 3, c: ["polynesian"] },
+        { w: "Canoe", c: ["maya", "aztec"] },
+        { w: "Harp" },
+        { w: "Crown" },
+        { w: "Spear" },
+        { w: "Ladle" },
+        { w: "Net" },
+        { w: "Hearth" },
+        { w: "Loom" },
+        { w: "Drum" },
+        { w: "Bow" },
+        { w: "Arrow" },
+        { w: "Sword" },
+        { w: "Shield" },
+        { w: "Fishhook", x: 2, c: ["polynesian"] },
+        { w: "Fire Drill", x: 3, c: ["aztec"] },
+        { w: "Scales" },
+        { w: "Cup" },
+        { w: "Key" },
+        { w: "Gate" },
+        { w: "Chair" },
+        { w: "Bowl" },
+        { w: "Basket" },
+        { w: "Kite" },
+        { w: "Kettle" },
+        { w: "Comb" },
+        { w: "Spindle" },
+        { w: "Distaff" },
+        { w: "Anvil" },
+        { w: "Tent", x: 2, c: ["steppe", "arabic-persian"] },
+        { w: "Stake", x: 2, c: ["steppe"] },
+        { w: "Bier", c: ["arabic-persian"] },
+        { w: "Ball Court", c: ["aztec", "maya"] }
+      ]
+    },
+    skyBodyPart: {
+      entries: [
+        { w: "Eye", x: 2 },
+        { w: "Eyes" },
+        { w: "Tail" },
+        { w: "Horn" },
+        { w: "Heart" },
+        { w: "Belt" },
+        { w: "Head" },
+        { w: "Hand" },
+        { w: "Foot" },
+        { w: "Mane" },
+        { w: "Claw" },
+        { w: "Wing" },
+        { w: "Jaw" },
+        { w: "Spine" },
+        { w: "Tongue", t: ["strange"] }
+      ]
+    },
+    skyQuality: {
+      entries: [
+        { w: "Pale", x: 2 },
+        { w: "Red", x: 2 },
+        { w: "Slow" },
+        { w: "Swift" },
+        { w: "Bright", x: 2 },
+        { w: "Dim" },
+        { w: "Restless" },
+        { w: "Lonely" },
+        { w: "Faithful" },
+        { w: "Fierce" },
+        { w: "Gentle" },
+        { w: "Hidden" },
+        { w: "Weeping", t: ["strange"] },
+        { w: "Smoking", t: ["strange"] },
+        { w: "Silver" },
+        { w: "Golden" }
+      ]
+    },
+    skyKin: {
+      entries: [
+        { w: "Sister", x: 2 },
+        { w: "Brother", x: 2 },
+        { w: "Mother" },
+        { w: "Father" },
+        { w: "Child" },
+        { w: "Twin" },
+        { w: "Bride" },
+        { w: "Widow", t: ["grim"] },
+        { w: "Guest" },
+        { w: "Stranger" }
+      ]
+    },
+    skyRiver: {
+      entries: [
+        { w: "River" },
+        { w: "Road", x: 2 },
+        { w: "Path" },
+        { w: "Way" },
+        { w: "Seam" },
+        { w: "Stream" },
+        { w: "Bridge" },
+        { w: "Trail" },
+        { w: "Spine", t: ["strange"] }
+      ]
+    },
+    skyHeaven: {
+      entries: [
+        { w: "Heaven", x: 2 },
+        { w: "the Sky", x: 2 },
+        { w: "the Night" },
+        { w: "Souls", t: ["strange"] },
+        { w: "the Dead", t: ["grim"] },
+        { w: "Birds" },
+        { w: "Straw" },
+        { w: "Milk" },
+        { w: "the Gods", c: ["!polynesian", "!andean"] }
+      ]
+    },
+    festNoun: {
+      entries: [
+        { w: "Lanterns", x: 2 },
+        { w: "Masks" },
+        { w: "Bonfires", x: 2 },
+        { w: "Bells" },
+        { w: "Candles" },
+        { w: "Mirrors" },
+        { w: "Wolves" },
+        { w: "Ancestors", x: 2 },
+        { w: "Stars" },
+        { w: "Kites" },
+        { w: "Drums" },
+        { w: "Boats" },
+        { w: "Flowers" },
+        { w: "Ribbons" },
+        { w: "Torches" },
+        { w: "Ashes", t: ["grim"] },
+        { w: "Fools", t: ["light"] },
+        { w: "Kings" },
+        { w: "Queens" },
+        { w: "Spirits", t: ["strange"] }
+      ]
+    },
+    festBlessing: {
+      entries: [
+        { w: "the Boats" },
+        { w: "the Ploughs" },
+        { w: "the Herds" },
+        { w: "the Waters" },
+        { w: "the Fields" },
+        { w: "the Nets" },
+        { w: "the Hives" },
+        { w: "the Wells" },
+        { w: "the Bread" },
+        { w: "the Looms" }
+      ]
+    },
+    extraDays: {
+      entries: [
+        { w: "Empty", x: 2 },
+        { w: "Lost" },
+        { w: "Spare", t: ["light"] },
+        { w: "Nameless", x: 2 },
+        { w: "Dark", t: ["grim"] },
+        { w: "Waiting" },
+        { w: "Short" },
+        { w: "Idle" }
+      ]
+    },
+    thingObject: {
+      entries: [
+        { w: "Sword", k: ["sword"], x: 3 },
+        { w: "Blade", k: ["sword"], x: 3 },
+        { w: "Brand", k: ["sword"], e: ["AN", "MD"] },
+        { w: "Broadsword", k: ["sword"], e: ["MD", "EM"] },
+        { w: "Longsword", k: ["sword"], e: ["MD"] },
+        { w: "Falchion", k: ["sword"], e: ["MD"] },
+        { w: "Sabre", k: ["sword"], e: ["EM", "ST"], c: ["steppe", "arabic-persian", "slavic"], x: 2 },
+        { w: "Rapier", k: ["sword"], e: ["EM"] },
+        { w: "Smallsword", k: ["sword"], e: ["EM"] },
+        { w: "Axe", k: ["axe"], x: 3 },
+        { w: "Battleaxe", k: ["axe"] },
+        { w: "Hatchet", k: ["axe"] },
+        { w: "Bill", k: ["axe"], e: ["MD", "EM"] },
+        { w: "Halberd", k: ["axe"], e: ["MD", "EM"] },
+        { w: "Spear", k: ["spear"], x: 3 },
+        { w: "Lance", k: ["spear"], e: ["MD", "EM"] },
+        { w: "Pike", k: ["spear"], e: ["MD", "EM"] },
+        { w: "Javelin", k: ["spear"] },
+        { w: "Glaive", k: ["spear"], e: ["MD", "EM"] },
+        { w: "Bow", k: ["bow"], x: 3 },
+        { w: "Longbow", k: ["bow"], c: ["norman-british", "celtic"] },
+        { w: "Crossbow", k: ["bow"], e: ["MD", "EM"] },
+        { w: "Crossbow", k: ["bow"], e: ["AN"], c: ["chinese"] },
+        { w: "Sling", k: ["bow"], e: ["AN", "MD"] },
+        { w: "Hammer", k: ["mace"], x: 2 },
+        { w: "Mace", k: ["mace"], x: 2 },
+        { w: "Club", k: ["mace"], c: ["aztec", "maya", "bantu", "west-african"], x: 3 },
+        { w: "Maul", k: ["mace"] },
+        { w: "Flail", k: ["mace"], e: ["MD"] },
+        { w: "Warhammer", k: ["mace"], e: ["MD", "EM"] },
+        { w: "Knife", k: ["knife"], x: 2 },
+        { w: "Dagger", k: ["knife"], x: 2 },
+        { w: "Dirk", k: ["knife"], c: ["celtic", "norman-british"] },
+        { w: "Stiletto", k: ["knife"], e: ["EM"] },
+        { w: "Bayonet", k: ["knife"], e: ["EM", "ST"] },
+        { w: "Blade", k: ["knife"], e: ["NF", "IS"] },
+        { w: "Shield", k: ["shield"], x: 3 },
+        { w: "Buckler", k: ["shield"], e: ["MD", "EM"] },
+        { w: "Targe", k: ["shield"], c: ["celtic"], x: 2 },
+        { w: "Board", k: ["shield"] },
+        { w: "Helm", k: ["armour"], x: 3 },
+        { w: "Helmet", k: ["armour"] },
+        { w: "Mail", k: ["armour"], x: 2 },
+        { w: "Hauberk", k: ["armour"], e: ["MD"] },
+        { w: "Breastplate", k: ["armour"], e: ["EM"] },
+        { w: "Coat", k: ["armour"] },
+        { w: "Harness", k: ["armour"], e: ["MD", "EM"] },
+        { w: "Armour", k: ["armour"] },
+        { w: "Suit", k: ["armour"], e: ["NF", "IS"], x: 3 },
+        { w: "Shell", k: ["armour"], e: ["NF", "IS"] },
+        { w: "Gun", k: ["gun"], x: 2 },
+        { w: "Musket", k: ["gun"], e: ["EM", "ST"], x: 2 },
+        { w: "Rifle", k: ["gun"], e: ["ST", "MO", "NF", "IS"], x: 2 },
+        { w: "Pistol", k: ["gun"] },
+        { w: "Carbine", k: ["gun"], e: ["ST", "MO"] },
+        { w: "Fowler", k: ["gun"], e: ["EM"] },
+        { w: "Blunderbuss", k: ["gun"], t: ["light"], e: ["EM"] },
+        { w: "Revolver", k: ["gun"], e: ["ST"] },
+        { w: "Sidearm", k: ["gun"], e: ["NF", "IS"], x: 2 },
+        { w: "Gun", k: ["cannon"], x: 3 },
+        { w: "Cannon", k: ["cannon"], x: 2 },
+        { w: "Bombard", k: ["cannon"], e: ["MD", "EM"], x: 2 },
+        { w: "Culverin", k: ["cannon"], e: ["EM"] },
+        { w: "Mortar", k: ["cannon"] },
+        { w: "Great Gun", k: ["cannon"] },
+        { w: "Howitzer", k: ["cannon"], e: ["ST", "MO"] },
+        { w: "Battery", k: ["cannon"], e: ["NF", "IS"] },
+        { w: "Crown", k: ["crown"], x: 4 },
+        { w: "Circlet", k: ["crown"] },
+        { w: "Diadem", k: ["crown"] },
+        { w: "Cap", k: ["crown"], c: ["slavic"], x: 3 },
+        { w: "Cap", k: ["crown"], c: ["steppe"] },
+        { w: "Coronet", k: ["crown"], e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Ring", k: ["ring"], x: 4 },
+        { w: "Signet", k: ["ring"] },
+        { w: "Seal Ring", k: ["ring"] },
+        { w: "Band", k: ["ring"] },
+        { w: "Jewel", k: ["jewel"], x: 2 },
+        { w: "Stone", k: ["jewel"] },
+        { w: "Gem", k: ["jewel"] },
+        { w: "Pearl", k: ["jewel"], x: 2 },
+        { w: "Ruby", k: ["jewel"] },
+        { w: "Emerald", k: ["jewel"] },
+        { w: "Sapphire", k: ["jewel"] },
+        { w: "Diamond", k: ["jewel"], e: ["EM", "ST", "MO", "NF", "IS"], c: ["!indian"] },
+        { w: "Diamond", k: ["jewel"], e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["indian"] },
+        { w: "Opal", k: ["jewel"] },
+        { w: "Jade", k: ["jewel"], c: ["chinese", "korean", "aztec", "maya"], x: 3 },
+        { w: "Turquoise", k: ["jewel"], c: ["aztec", "arabic-persian"], x: 2 },
+        { w: "Amber", k: ["jewel"], c: ["norse", "slavic", "anglo-saxon"], x: 2 },
+        { w: "Torc", k: ["torc"], e: ["AN", "MD"], c: ["celtic"], x: 3 },
+        { w: "Necklace", k: ["torc"] },
+        { w: "Brooch", k: ["torc"], x: 2 },
+        { w: "Collar", k: ["torc"] },
+        { w: "Chain", k: ["torc"] },
+        { w: "Pendant", k: ["torc"] },
+        { w: "Arm-Ring", k: ["torc"], c: ["norse", "anglo-saxon"] },
+        { w: "Cup", k: ["cup"], x: 3 },
+        { w: "Horn", k: ["cup"], c: ["!norse", "!anglo-saxon", "!celtic"], x: 2 },
+        { w: "Horn", k: ["cup"], c: ["norse", "anglo-saxon", "celtic"], x: 4 },
+        { w: "Cauldron", k: ["cup"], c: ["celtic"], x: 2 },
+        { w: "Bowl", k: ["cup"] },
+        { w: "Goblet", k: ["cup"] },
+        { w: "Chalice", k: ["cup"], c: ["christian"] },
+        { w: "Mazer", k: ["cup"], e: ["MD"], c: ["norman-british"] },
+        { w: "Ewer", k: ["cup"] },
+        { w: "Harp", k: ["instrument"], c: ["!celtic"], x: 2 },
+        { w: "Harp", k: ["instrument"], c: ["celtic"], x: 4 },
+        { w: "Horn", k: ["instrument"], x: 2 },
+        { w: "Drum", k: ["instrument"], c: ["!bantu", "!west-african"], x: 2 },
+        { w: "Drum", k: ["instrument"], c: ["bantu", "west-african"], x: 6 },
+        { w: "Lyre", k: ["instrument"], c: ["greek-byzantine", "roman", "anglo-saxon"] },
+        { w: "Trumpet", k: ["instrument"] },
+        { w: "Gong", k: ["instrument"], c: ["chinese", "korean"], x: 2 },
+        { w: "Flute", k: ["instrument"] },
+        { w: "Sceptre", k: ["sceptre"], x: 3 },
+        { w: "Rod", k: ["sceptre"], x: 2 },
+        { w: "Staff", k: ["sceptre"], x: 2 },
+        { w: "Mace", k: ["sceptre"] },
+        { w: "Orb", k: ["sceptre"] },
+        { w: "Banner", k: ["banner"], x: 3 },
+        { w: "Standard", k: ["banner"], x: 2 },
+        { w: "Flag", k: ["banner"], e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Pennant", k: ["banner"] },
+        { w: "Ensign", k: ["banner"], e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Tail Standard", k: ["banner"], c: ["steppe"], x: 2 },
+        { w: "Throne", k: ["seat"], x: 3 },
+        { w: "Stone", k: ["seat"], c: ["!celtic", "!norman-british", "!anglo-saxon"], x: 2 },
+        { w: "Stone", k: ["seat"], c: ["celtic", "norman-british", "anglo-saxon"], x: 4 },
+        { w: "Seat", k: ["seat"] },
+        { w: "Chair", k: ["seat"] },
+        { w: "High Seat", k: ["seat"], c: ["norse"], x: 2 },
+        { w: "Stool", k: ["seat"], c: ["bantu", "west-african"], x: 3 },
+        { w: "Bell", k: ["bell"], x: 4 },
+        { w: "Great Bell", k: ["bell"] },
+        { w: "Chime", k: ["bell"] },
+        { w: "Gong", k: ["bell"], c: ["chinese", "korean", "japanese"] },
+        { w: "Mirror", k: ["mirror"], x: 3 },
+        { w: "Glass", k: ["mirror"] },
+        { w: "Orb", k: ["mirror"], x: 2 },
+        { w: "Eye", k: ["mirror"] },
+        { w: "Sphere", k: ["mirror"] },
+        { w: "Bowl", k: ["mirror"] },
+        { w: "Annals", k: ["chronicle"], x: 2 },
+        { w: "Chronicle", k: ["chronicle"], x: 3 },
+        { w: "History", k: ["chronicle"], x: 2 },
+        { w: "Book", k: ["chronicle"] },
+        { w: "Records", k: ["chronicle"] },
+        { w: "Roll", k: ["chronicle"] },
+        { w: "Lay", k: ["lay"], x: 2 },
+        { w: "Song", k: ["lay"], x: 3 },
+        { w: "Saga", k: ["lay"], c: ["norse"], x: 4 },
+        { w: "Tale", k: ["lay"], x: 2 },
+        { w: "Ballad", k: ["lay"], e: ["EM", "ST", "MO", "NF", "IS"], x: 2 },
+        { w: "Cycle", k: ["lay"] },
+        { w: "Deeds", k: ["lay"] },
+        { w: "Lament", k: ["lay"] },
+        { w: "Laws", k: ["law"], x: 3 },
+        { w: "Dooms", k: ["law"], c: ["anglo-saxon"], x: 4 },
+        { w: "Code", k: ["law"], x: 2 },
+        { w: "Charter", k: ["law"], x: 2 },
+        { w: "Statute", k: ["law"] },
+        { w: "Assize", k: ["law"], e: ["MD"] },
+        { w: "Customs", k: ["law"] },
+        { w: "Edict", k: ["law"] },
+        { w: "Ordinances", k: ["law"] },
+        { w: "Roll", k: ["law"] },
+        { w: "Book", k: ["holy"], x: 3 },
+        { w: "Scrolls", k: ["holy"] },
+        { w: "Sayings", k: ["holy"] },
+        { w: "Hymns", k: ["holy"] },
+        { w: "Songs", k: ["holy"] },
+        { w: "Teachings", k: ["holy"] },
+        { w: "Testament", k: ["holy"] },
+        { w: "Herbal", k: ["lore"] },
+        { w: "Bestiary", k: ["lore"] },
+        { w: "Almanac", k: ["lore"], e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Tables", k: ["lore"] },
+        { w: "Atlas", k: ["lore"], e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Map", k: ["lore"] },
+        { w: "Canon", k: ["lore"] },
+        { w: "Compendium", k: ["lore"], e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Treasury", k: ["lore"] },
+        { w: "Mirror", k: ["lore"] },
+        { w: "Garden", k: ["lore"] },
+        { w: "Key", k: ["lore"] },
+        { w: "Classic", k: ["lore"], c: ["chinese", "korean"], x: 3 },
+        { w: "Book", k: ["lore"] },
+        { w: "Grimoire", k: ["grimoire"], x: 2 },
+        { w: "Book", k: ["grimoire"], x: 2 },
+        { w: "Key", k: ["grimoire"] },
+        { w: "Codex", k: ["grimoire"] },
+        { w: "Pages", k: ["grimoire"] },
+        { w: "Gazette", k: ["paper"], x: 2 },
+        { w: "Courier", k: ["paper"], x: 2 },
+        { w: "Herald", k: ["paper"], x: 2 },
+        { w: "Chronicle", k: ["paper"] },
+        { w: "Post", k: ["paper"], x: 2 },
+        { w: "Echo", k: ["paper"] },
+        { w: "Clarion", k: ["paper"] },
+        { w: "Sentinel", k: ["paper"] },
+        { w: "Observer", k: ["paper"] },
+        { w: "Advertiser", k: ["paper"] },
+        { w: "Intelligencer", k: ["paper"], e: ["EM", "ST"] },
+        { w: "Argus", k: ["paper"] },
+        { w: "Messenger", k: ["paper"] },
+        { w: "Register", k: ["paper"] },
+        { w: "Bulletin", k: ["paper"] },
+        { w: "Mercury", k: ["paper"] },
+        { w: "Logs", k: ["log"], x: 2 },
+        { w: "Archive", k: ["log"] },
+        { w: "Records", k: ["log"] },
+        { w: "Manifest", k: ["log"] },
+        { w: "Databank", k: ["log"] }
+      ]
+    },
+    deedTarget: {
+      entries: [
+        { w: "Leg" },
+        { w: "Foot" },
+        { w: "Knee" },
+        { w: "Beard" },
+        { w: "Helm", x: 2 },
+        { w: "Shield", x: 2 },
+        { w: "Mail" },
+        { w: "Bone", x: 2 },
+        { w: "Skull" },
+        { w: "Neck" },
+        { w: "Quern" },
+        { w: "Oak" },
+        { w: "Iron" },
+        { w: "Stone" },
+        { w: "Wolf" },
+        { w: "Boar" },
+        { w: "Gate", k: ["cannon", "mace"] },
+        { w: "Wall", k: ["cannon"] },
+        { w: "Castle", k: ["cannon"] },
+        { w: "Province", k: ["cannon"], c: ["japanese"], x: 3 },
+        { w: "Tower", k: ["cannon"] },
+        { w: "Ship", k: ["cannon", "bow"] },
+        { w: "Troll", sty: ["high-fantasy"] },
+        { w: "Giant", sty: ["high-fantasy"] },
+        { w: "Dragon", sty: ["high-fantasy"] },
+        { w: "Demon", sty: ["high-fantasy"] },
+        { w: "Ghost", sty: ["high-fantasy", "contemporary-fantasy"] },
+        { w: "Wyrm", sty: ["high-fantasy"] }
+      ]
+    },
+    deedVerb: {
+      entries: [
+        { w: "Biter", k: ["sword", "axe", "knife"], x: 3 },
+        { w: "Cutter", k: ["sword", "knife"], x: 3 },
+        { w: "Splitter", k: ["axe", "sword"], x: 2 },
+        { w: "Breaker", k: ["mace", "axe", "cannon"], x: 3 },
+        { w: "Cleaver", k: ["axe", "sword"] },
+        { w: "Piercer", k: ["spear", "bow", "knife"] },
+        { w: "Crusher", k: ["mace", "cannon"] },
+        { w: "Render", t: ["grim"] },
+        { w: "Feeder", k: [] },
+        { w: "Taker" },
+        { w: "Ender", t: ["grim"] }
+      ]
+    },
+    thingAgent: {
+      entries: [
+        { w: "Answerer" },
+        { w: "Cleaver" },
+        { w: "Piercer" },
+        { w: "Thruster" },
+        { w: "Nailer" },
+        { w: "Sharp" },
+        { w: "Avenger", t: ["grim"] },
+        { w: "Reaver", t: ["grim"] },
+        { w: "Thunderer", k: ["cannon", "gun"], x: 2 },
+        { w: "Roarer", k: ["cannon"] },
+        { w: "Persuader", t: ["light"] },
+        { w: "Peacekeeper", k: ["gun"], t: ["light"] },
+        { w: "Widowmaker", t: ["grim"] },
+        { w: "Harvester", t: ["grim"] },
+        { w: "Watcher", k: ["shield", "armour"] },
+        { w: "Warder", k: ["shield", "armour"] },
+        { w: "Keeper", k: ["shield"] },
+        { w: "Singer", k: ["bow", "sword"] },
+        { w: "Whisperer", k: ["knife"], t: ["strange"] },
+        { w: "Trusty", t: ["light"] }
+      ]
+    },
+    thingMood: {
+      entries: [
+        { w: "Joyous", x: 2 },
+        { w: "Precious", x: 2 },
+        { w: "Wrath", x: 2 },
+        { w: "Faithful", x: 2 },
+        { w: "Wakeful" },
+        { w: "Patience", t: ["light"] },
+        { w: "Mercy" },
+        { w: "Sorrow", t: ["grim"] },
+        { w: "Hope" },
+        { w: "Pride" },
+        { w: "Vengeance", t: ["grim"] },
+        { w: "Doubt", t: ["strange"] },
+        { w: "Delight" },
+        { w: "Fury" },
+        { w: "Grief", t: ["grim"] },
+        { w: "Constant" },
+        { w: "Merry", t: ["light"] }
+      ]
+    },
+    kenningFirst: {
+      entries: [
+        { w: "Battle", x: 3 },
+        { w: "War", x: 3 },
+        { w: "Wound", t: ["grim"], x: 2 },
+        { w: "Slaughter", t: ["grim"] },
+        { w: "Sword" },
+        { w: "Spear" },
+        { w: "Storm" },
+        { w: "Blood", t: ["grim"] },
+        { w: "Raven" },
+        { w: "Wolf" },
+        { w: "Sea" },
+        { w: "Shield" }
+      ]
+    },
+    kenningSecond: {
+      entries: [
+        { w: "Flame", k: ["sword"] },
+        { w: "Snake", k: ["sword"] },
+        { w: "Icicle", k: ["sword"] },
+        { w: "Fire", k: ["sword"] },
+        { w: "Tongue", k: ["sword"] },
+        { w: "Ogress", k: ["axe"] },
+        { w: "Troll", k: ["axe"] },
+        { w: "Witch", k: ["axe"] },
+        { w: "Hag", k: ["axe"] },
+        { w: "Snake", k: ["spear"] },
+        { w: "Fish", k: ["spear"] },
+        { w: "Ash", k: ["spear"] },
+        { w: "Moon", k: ["shield"], x: 2 },
+        { w: "Board", k: ["shield"] },
+        { w: "Wall", k: ["shield"] },
+        { w: "Roof", k: ["shield"] },
+        { w: "Sun", k: ["shield"] },
+        { w: "Boar", k: ["armour"], x: 2 },
+        { w: "Swine", k: ["armour"] },
+        { w: "Hood", k: ["armour"] },
+        { w: "Shirt", k: ["armour"] },
+        { w: "Net", k: ["armour"] },
+        { w: "Bough", k: ["bow"] },
+        { w: "Elm", k: ["bow"] },
+        { w: "Thorn", k: ["knife"] },
+        { w: "Tooth", k: ["knife"] }
+      ]
+    },
+    thingBodyPart: {
+      entries: [
+        { w: "Tooth", x: 2 },
+        { w: "Fang" },
+        { w: "Claw" },
+        { w: "Talon" },
+        { w: "Sting" },
+        { w: "Tongue" },
+        { w: "Horn" },
+        { w: "Tusk" },
+        { w: "Beak" },
+        { w: "Wing", k: ["bow"] },
+        { w: "Scale", k: ["shield", "armour"] },
+        { w: "Hide", k: ["armour"] },
+        { w: "Shell", k: ["shield"] },
+        { w: "Eye", k: ["jewel", "mirror"] },
+        { w: "Heart", k: ["jewel"] },
+        { w: "Tear", k: ["jewel"], t: ["strange"] }
+      ]
+    },
+    thingQuality: {
+      entries: [
+        { w: "Long" },
+        { w: "Black", x: 2 },
+        { w: "Red" },
+        { w: "Grey" },
+        { w: "White" },
+        { w: "Old" },
+        { w: "Broken", t: ["grim"] },
+        { w: "Bright" },
+        { w: "Short" },
+        { w: "Iron" },
+        { w: "Silver" },
+        { w: "Golden" },
+        { w: "Cold" },
+        { w: "Patient" },
+        { w: "Hungry", t: ["grim"] },
+        { w: "Lucky", t: ["light"] }
+      ]
+    },
+    thingVirtue: {
+      entries: [
+        { w: "Mercy", x: 2 },
+        { w: "Justice", x: 2 },
+        { w: "State" },
+        { w: "Law" },
+        { w: "Peace" },
+        { w: "Honour" },
+        { w: "Kings" },
+        { w: "Equity" },
+        { w: "Oaths" },
+        { w: "Fate" },
+        { w: "Judgement" },
+        { w: "Vengeance", t: ["grim"] }
+      ]
+    },
+    lightPlace: {
+      entries: [
+        { w: "River" },
+        { w: "Lake" },
+        { w: "Crown" },
+        { w: "Eye" },
+        { w: "Moon" },
+        { w: "Glory" },
+        { w: "Fountain" },
+        { w: "Garden" },
+        { w: "Star" },
+        { w: "Sun" },
+        { w: "Flame" },
+        { w: "Mountain" },
+        { w: "Sea" }
+      ]
+    },
+    thingSound: {
+      entries: [
+        { w: "Calling" },
+        { w: "Ringing" },
+        { w: "Roaring" },
+        { w: "Waking" },
+        { w: "Weeping", t: ["grim"] },
+        { w: "Singing" },
+        { w: "Thundering" },
+        { w: "Whispering", t: ["strange"] },
+        { w: "Laughing", t: ["light"] }
+      ]
+    },
+    thingFate: {
+      entries: [
+        { w: "Kings" },
+        { w: "Fate" },
+        { w: "Oaths" },
+        { w: "Crowning" },
+        { w: "Judgement" },
+        { w: "Speaking", t: ["strange"] },
+        { w: "Choosing" }
+      ]
+    },
+    thingPlenty: {
+      entries: [
+        { w: "Plenty" },
+        { w: "Rebirth" },
+        { w: "Wisdom" },
+        { w: "Hunger", t: ["grim"] },
+        { w: "Feasting" },
+        { w: "Plenty and Want" }
+      ]
+    },
+    thingFlower: {
+      entries: [
+        { w: "Rose" },
+        { w: "Lily" },
+        { w: "Plum" },
+        { w: "Peony" },
+        { w: "Orchid" },
+        { w: "Thistle", c: ["norman-british", "celtic"] },
+        { w: "Poppy" }
+      ]
+    },
+    thingGiven: {
+      entries: [
+        { w: "Bess", g: "f" },
+        { w: "Meg", g: "f" },
+        { w: "Mag", g: "f" },
+        { w: "Nell", g: "f" },
+        { w: "Kate", g: "f" },
+        { w: "Moll", g: "f" },
+        { w: "Bet", g: "f" },
+        { w: "Sal", g: "f" },
+        { w: "Peg", g: "f" },
+        { w: "Madge", g: "f" },
+        { w: "Bertha", g: "f" },
+        { w: "Martha", g: "f" },
+        { w: "Mary", g: "f" },
+        { w: "Joan", g: "f" },
+        { w: "Agnes", g: "f" },
+        { w: "Tom", g: "m", x: 2 },
+        { w: "Jack", g: "m" },
+        { w: "Ned", g: "m" },
+        { w: "Will", g: "m" },
+        { w: "Dick", g: "m" },
+        { w: "Hal", g: "m" },
+        { w: "Bill", g: "m" },
+        { w: "Harry", g: "m" },
+        { w: "George", g: "m" },
+        { w: "Kit", g: "m" }
+      ]
+    },
+    thingTemper: {
+      entries: [
+        { w: "Mad", x: 2 },
+        { w: "Lazy" },
+        { w: "Fat" },
+        { w: "Roaring" },
+        { w: "Grumbling" },
+        { w: "Sulky", t: ["light"] },
+        { w: "Black" },
+        { w: "Red" },
+        { w: "Brown" },
+        { w: "Old", x: 2 },
+        { w: "Big" },
+        { w: "Long", g: "m" }
+      ]
+    },
+    thingDomain: {
+      entries: [
+        { w: "Storms" },
+        { w: "Fire" },
+        { w: "Frost" },
+        { w: "Stars" },
+        { w: "the Sea" },
+        { w: "the Dead", t: ["grim"] },
+        { w: "Dreams" },
+        { w: "Wisdom" },
+        { w: "Night" },
+        { w: "the Moon" },
+        { w: "the Sun" },
+        { w: "Shadows" },
+        { w: "Healing" },
+        { w: "Secrets" },
+        { w: "Ash" },
+        { w: "Bones", t: ["grim"] },
+        { w: "Thunder" },
+        { w: "Winds" }
+      ]
+    },
+    scholarGroup: {
+      entries: [
+        { w: "Masters" },
+        { w: "Monks" },
+        { w: "Scholars" },
+        { w: "Clerks" },
+        { w: "Sages" },
+        { w: "Elders" },
+        { w: "Brothers" }
+      ]
+    },
+    bookSubject: {
+      entries: [
+        { w: "Princes", x: 2 },
+        { w: "Kings" },
+        { w: "the World" },
+        { w: "the Stars" },
+        { w: "Herbs" },
+        { w: "Beasts" },
+        { w: "the Seas" },
+        { w: "Healing" },
+        { w: "Ladies" },
+        { w: "Fools", t: ["light"] },
+        { w: "Husbandry" },
+        { w: "the Hunt" },
+        { w: "War" },
+        { w: "Trade" },
+        { w: "Weights and Measures" },
+        { w: "Wonders" }
+      ]
+    },
+    bookPlace: {
+      entries: [
+        { w: "Meadows" },
+        { w: "Mines" },
+        { w: "Gardens" },
+        { w: "Rivers" },
+        { w: "Seas" },
+        { w: "Fountains" }
+      ]
+    },
+    bookTreasure: {
+      entries: [
+        { w: "Gold" },
+        { w: "Gems" },
+        { w: "Pearls" },
+        { w: "Silver" },
+        { w: "Coral" },
+        { w: "Musk" },
+        { w: "Amber" }
+      ]
+    },
+    bookOpening: {
+      entries: [
+        { w: "Hear Me" },
+        { w: "Long Ago" },
+        { w: "In the Old Days" },
+        { w: "When the World Was Young" },
+        { w: "Listen" },
+        { w: "In Those Days" },
+        { w: "Of Kings and Kin" },
+        { w: "Before the Ice", t: ["strange"] }
+      ]
+    },
+    sageWord: {
+      entries: [
+        { w: "Teacher" },
+        { w: "Sage" },
+        { w: "Master" },
+        { w: "Elder" },
+        { w: "Seer" },
+        { w: "Hermit" },
+        { w: "Pilgrim" }
+      ]
+    },
+    bookSecret: {
+      entries: [
+        { w: "Night" },
+        { w: "Ash" },
+        { w: "Bones", t: ["grim"] },
+        { w: "Ashes" },
+        { w: "Stars" },
+        { w: "Keys" },
+        { w: "Names" },
+        { w: "Tides" },
+        { w: "Whispers", t: ["strange"] }
+      ]
+    },
+    officeWord: {
+      entries: [
+        { w: "Exchequer" },
+        { w: "Treasury" },
+        { w: "Admiralty" },
+        { w: "Chancery" },
+        { w: "Council" },
+        { w: "Court" },
+        { w: "Wardrobe" },
+        { w: "Household" }
+      ]
+    },
+    moodOf: {
+      entries: [
+        { w: "Plenty", x: 2 },
+        { w: "Hope", x: 2 },
+        { w: "Good Hope" },
+        { w: "Disappointment", x: 2 },
+        { w: "Desolation", x: 2, t: ["grim"] },
+        { w: "Farewell", x: 2 },
+        { w: "Deliverance" },
+        { w: "Providence" },
+        { w: "Mercy" },
+        { w: "Fortune" },
+        { w: "Patience" },
+        { w: "Welcome" },
+        { w: "Refuge" },
+        { w: "Rescue" },
+        { w: "Despair", t: ["grim"] },
+        { w: "Tribulation", t: ["grim"] },
+        { w: "Poverty", t: ["grim"] },
+        { w: "Flattery", t: ["light"] },
+        { w: "Contentment", t: ["light"] }
+      ]
+    },
+    wildColour: {
+      entries: [
+        { w: "Black", x: 3 },
+        { w: "White", x: 2 },
+        { w: "Red", x: 2 },
+        { w: "Grey", x: 2 },
+        { w: "Green", x: 2 },
+        { w: "Blue" },
+        { w: "Yellow" },
+        { w: "Brown" },
+        { w: "Dun" },
+        { w: "Pale" },
+        { w: "Golden", t: ["grand"] },
+        { w: "Silver", t: ["grand"] }
+      ]
+    },
+    wildQuality: {
+      entries: [
+        { w: "Great", x: 3 },
+        { w: "Little", x: 2 },
+        { w: "High", x: 2 },
+        { w: "Long", x: 2 },
+        { w: "Old", x: 2 },
+        { w: "Broad" },
+        { w: "Low" },
+        { w: "Lone" },
+        { w: "Bare" },
+        { w: "Wild" },
+        { w: "Fair" },
+        { w: "Cold" },
+        { w: "Quiet" },
+        { w: "Lonely", t: ["grim"] },
+        { w: "Bleak", t: ["grim"] },
+        { w: "Hidden", t: ["strange"] },
+        { w: "Holy", c: ["christian"] }
+      ]
+    },
+    wildFuse: {
+      entries: [
+        { w: "Ash" },
+        { w: "Black" },
+        { w: "Dark" },
+        { w: "Deep" },
+        { w: "Long" },
+        { w: "Grey" },
+        { w: "Hart" },
+        { w: "Raven" },
+        { w: "Wolf" },
+        { w: "Hawk" },
+        { w: "Oak" },
+        { w: "Thorn" },
+        { w: "Cold" },
+        { w: "Stone" },
+        { w: "Green" },
+        { w: "Red" },
+        { w: "White" },
+        { w: "Holly" },
+        { w: "Elder" },
+        { w: "Brock" },
+        { w: "Fox" },
+        { w: "Swin" },
+        { w: "Birk" },
+        { w: "Hazel" },
+        { w: "Elm" },
+        { w: "Crow" },
+        { w: "Wether" },
+        { w: "Kettle" }
+      ]
+    },
+    wildWeather: {
+      entries: [
+        { w: "Wind", x: 2 },
+        { w: "Storm", x: 2 },
+        { w: "Thunder" },
+        { w: "Snow" },
+        { w: "Mist" },
+        { w: "Cloud" },
+        { w: "Rain" },
+        { w: "Frost", bt: "cold" },
+        { w: "Ice", bt: "cold" },
+        { w: "Sun" },
+        { w: "Moon" },
+        { w: "Dawn" },
+        { w: "Echo" },
+        { w: "Lightning", t: ["grand"] }
+      ]
+    },
+    wildShape: {
+      entries: [
+        { w: "Saddle", x: 2 },
+        { w: "Anvil", x: 2 },
+        { w: "Horn" },
+        { w: "Tooth" },
+        { w: "Needle" },
+        { w: "Fang" },
+        { w: "Crown" },
+        { w: "Throne" },
+        { w: "Chair" },
+        { w: "Helm" },
+        { w: "Comb" },
+        { w: "Cockscomb" },
+        { w: "Sugarloaf" },
+        { w: "Haystack" },
+        { w: "Pulpit" },
+        { w: "Pillar" },
+        { w: "Table" },
+        { w: "Thumb" },
+        { w: "Castle" },
+        { w: "Steeple" },
+        { w: "Crescent" },
+        { w: "Bishop", c: ["christian"] },
+        { w: "Nose", t: ["light"] }
+      ]
+    },
+    rangeBody: {
+      entries: [
+        { w: "Spine", x: 2 },
+        { w: "Backbone" },
+        { w: "Teeth" },
+        { w: "Wall" },
+        { w: "Shoulders" },
+        { w: "Crown" },
+        { w: "Saw" },
+        { w: "Fence" },
+        { w: "Roof" }
+      ]
+    },
+    wildMetal: {
+      entries: [
+        { w: "Silver", x: 2 },
+        { w: "Copper", x: 2 },
+        { w: "Gold", x: 2 },
+        { w: "Lead", x: 2 },
+        { w: "Tin" },
+        { w: "Iron" },
+        { w: "Coal" },
+        { w: "Salt", bt: "dry" },
+        { w: "Jet" },
+        { w: "Flint" },
+        { w: "Slate" },
+        { w: "Marble" },
+        { w: "Garnet" },
+        { w: "Brass" },
+        { w: "Turquoise", bt: "dry" },
+        { w: "Jade", c: ["chinese", "korean", "japanese", "aztec", "maya"] },
+        { w: "Obsidian", bt: "volcanic" }
+      ]
+    },
+    mythBeast: {
+      entries: [
+        { w: "Dragon", x: 3, sty: ["high-fantasy"] },
+        { w: "Wyrm", sty: ["high-fantasy"] },
+        { w: "Griffin", sty: ["high-fantasy"] },
+        { w: "Giant", sty: ["high-fantasy"] },
+        { w: "Troll", sty: ["high-fantasy"] },
+        { w: "Roc", sty: ["high-fantasy"] },
+        { w: "Wyvern", sty: ["high-fantasy"] },
+        { w: "Basilisk", t: ["grim"], sty: ["high-fantasy"] },
+        { w: "Phoenix", t: ["grand"], sty: ["high-fantasy"] }
+      ]
+    },
+    mythFuse: {
+      entries: [
+        { w: "Elf", x: 2, sty: ["high-fantasy"] },
+        { w: "Fey", sty: ["high-fantasy"] },
+        { w: "Witch", sty: ["high-fantasy", "contemporary-fantasy"] },
+        { w: "Wyrm", sty: ["high-fantasy"] },
+        { w: "Troll", sty: ["high-fantasy"] },
+        { w: "Dwarf", sty: ["high-fantasy"] },
+        { w: "Moon", sty: ["high-fantasy"] }
+      ]
+    },
+    leapWho: {
+      entries: [
+        { w: "Maiden's", x: 2 },
+        { w: "Lover's" },
+        { w: "Giant's" },
+        { w: "Hunter's" },
+        { w: "Shepherd's" },
+        { w: "Hart's" },
+        { w: "Stag's" },
+        { w: "Devil's" },
+        { w: "Soldier's", e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Robber's", t: ["light"] }
+      ]
+    },
+    iceWord: {
+      entries: [
+        { w: "River" },
+        { w: "Stair" },
+        { w: "Tongue" },
+        { w: "Wall" },
+        { w: "Road" },
+        { w: "Sea" }
+      ]
+    },
+    mtWork: {
+      entries: [
+        { w: "Shepherds'", x: 2 },
+        { w: "Drovers'", x: 2 },
+        { w: "Miners'" },
+        { w: "Hunters'" },
+        { w: "Herdsmen's" },
+        { w: "Packmen's" },
+        { w: "Smugglers'", t: ["light"] },
+        { w: "Guides'", e: ["ST", "MO", "NF", "IS"] },
+        { w: "Robbers'", t: ["grim"] },
+        { w: "Pilgrims'", x: 1 }
+      ]
+    },
+    mtRiverWord: {
+      entries: [
+        { w: "Swift", x: 2 },
+        { w: "Rush" },
+        { w: "Roar" },
+        { w: "Tumble" },
+        { w: "Foam" },
+        { w: "Leap" },
+        { w: "Spate" },
+        { w: "Brawl" },
+        { w: "Clatter" },
+        { w: "Thunder" }
+      ]
+    },
+    mtRiverAdj: {
+      entries: [
+        { w: "Roaring", x: 2 },
+        { w: "Rushing", x: 2 },
+        { w: "Tumbling" },
+        { w: "Foaming" },
+        { w: "Leaping" },
+        { w: "Singing" },
+        { w: "Thundering" },
+        { w: "White" },
+        { w: "Cold" }
+      ]
+    },
+    mtBeast: {
+      entries: [
+        { w: "Eagle", x: 3 },
+        { w: "Raven", x: 3 },
+        { w: "Hawk", x: 2 },
+        { w: "Goat", x: 2 },
+        { w: "Wolf", x: 2 },
+        { w: "Bear", bt: "cold" },
+        { w: "Crow" },
+        { w: "Chough" },
+        { w: "Buzzard" },
+        { w: "Falcon" },
+        { w: "Kite" },
+        { w: "Ptarmigan", bt: "cold" },
+        { w: "Ibex", bt: "alpine" },
+        { w: "Lynx" },
+        { w: "Stag" },
+        { w: "Hart" },
+        { w: "Ram" },
+        { w: "Fox" },
+        { w: "Wildcat" },
+        { w: "Marmot", bt: "alpine" },
+        { w: "Chamois", bt: "alpine" },
+        { w: "Snow Leopard", t: ["grand"], bt: "alpine" },
+        { w: "Condor", c: ["andean"] },
+        { w: "Vulture", t: ["grim"] },
+        { w: "Yak", bt: "alpine" },
+        { w: "Llama", c: ["andean"] }
+      ]
+    },
+    fstQuality: {
+      entries: [
+        { w: "Dark", x: 3 },
+        { w: "Deep", x: 2 },
+        { w: "Green", x: 2 },
+        { w: "Old", x: 2 },
+        { w: "Wild" },
+        { w: "Great" },
+        { w: "Little" },
+        { w: "Tangled" },
+        { w: "Shady" },
+        { w: "Hidden" },
+        { w: "Black" },
+        { w: "Silent", t: ["strange"] },
+        { w: "Whispering", t: ["strange"] },
+        { w: "Bright", t: ["light"] },
+        { w: "Merry", t: ["light"] },
+        { w: "Haunted", t: ["grim", "strange"] }
+      ]
+    },
+    fstNoun: {
+      entries: [
+        { w: "Shadows", t: ["grim"] },
+        { w: "Whispers", t: ["strange"] },
+        { w: "Dreams", t: ["strange"] },
+        { w: "Echoes", t: ["strange"] },
+        { w: "Silence", t: ["strange"] },
+        { w: "Thorns" },
+        { w: "Night", t: ["grim"] },
+        { w: "Songs", t: ["light"] },
+        { w: "Sorrows", t: ["grim"] }
+      ]
+    },
+    fstOwner: {
+      entries: [
+        { w: "King's", x: 3 },
+        { w: "Queen's", x: 2 },
+        { w: "Bishop's" },
+        { w: "Abbot's" },
+        { w: "Earl's" },
+        { w: "Lord's" },
+        { w: "Prince's" },
+        { w: "Duke's", e: ["MD", "EM", "ST"] }
+      ]
+    },
+    fstWork: {
+      entries: [
+        { w: "Charcoal Burners'", x: 2 },
+        { w: "Woodcutters'", x: 2 },
+        { w: "Foresters'" },
+        { w: "Verderers'" },
+        { w: "Keepers'" },
+        { w: "Poachers'", t: ["light"] },
+        { w: "Outlaws'", t: ["grim"] },
+        { w: "Hunters'" },
+        { w: "Bodgers'" },
+        { w: "Swineherds'" },
+        { w: "Colliers'" }
+      ]
+    },
+    fstKeeper: {
+      entries: [
+        { w: "Keeper's", x: 2 },
+        { w: "Verderer's" },
+        { w: "Ranger's" },
+        { w: "Forester's" },
+        { w: "Woodward's" },
+        { w: "Hunter's" }
+      ]
+    },
+    fstFlora: {
+      entries: [
+        { w: "Bluebell", x: 2 },
+        { w: "Primrose" },
+        { w: "Bracken" },
+        { w: "Fern" },
+        { w: "Bramble" },
+        { w: "Ivy" },
+        { w: "Foxglove" },
+        { w: "Violet" },
+        { w: "Mistletoe" },
+        { w: "Moss" },
+        { w: "Hazel" },
+        { w: "Orchid", bt: "jungle" },
+        { w: "Liana", bt: "jungle" },
+        { w: "Bamboo", c: ["chinese", "japanese", "korean", "indian"] }
+      ]
+    },
+    fstFestival: {
+      entries: [
+        { w: "Midsummer", x: 2 },
+        { w: "May" },
+        { w: "Midwinter" },
+        { w: "Harvest" },
+        { w: "Beltane", c: ["celtic"] },
+        { w: "Lammas", c: ["christian"] },
+        { w: "Moonlight", t: ["strange"] }
+      ]
+    },
+    fstSprite: {
+      entries: [
+        { w: "Fairy", x: 2 },
+        { w: "Pixie" },
+        { w: "Elf" },
+        { w: "Goblin" },
+        { w: "Hob" },
+        { w: "Puck" },
+        { w: "Brownie", t: ["light"] }
+      ]
+    },
+    fstRiverWord: {
+      entries: [
+        { w: "Shade", x: 2 },
+        { w: "Shadow" },
+        { w: "Leaf" },
+        { w: "Green" },
+        { w: "Hush" },
+        { w: "Still" },
+        { w: "Slow" },
+        { w: "Dark" },
+        { w: "Fern" },
+        { w: "Moss" },
+        { w: "Dapple" }
+      ]
+    },
+    fstPond: {
+      entries: [
+        { w: "Hammer", x: 2 },
+        { w: "Mill", x: 2 },
+        { w: "Furnace" },
+        { w: "Fish" },
+        { w: "Stew" },
+        { w: "Decoy" },
+        { w: "Dew" },
+        { w: "Ice", e: ["EM", "ST", "MO", "NF", "IS"] }
+      ]
+    },
+    treeFunc: {
+      entries: [
+        { w: "Gospel", x: 2, c: ["christian"] },
+        { w: "Hanging", t: ["grim"] },
+        { w: "Gallows", t: ["grim"] },
+        { w: "Moot" },
+        { w: "Meeting" },
+        { w: "Boundary" },
+        { w: "Mark" },
+        { w: "Parliament", e: ["EM", "ST", "MO", "NF", "IS"] },
+        { w: "Wishing", t: ["light"] },
+        { w: "Kissing", t: ["light"] },
+        { w: "Lightning" },
+        { w: "Lone" },
+        { w: "Hollow" },
+        { w: "Crooked" },
+        { w: "Great" },
+        { w: "Old", x: 2 },
+        { w: "Fairy", t: ["strange"] },
+        { w: "Witch", t: ["strange"] },
+        { w: "Lovers'", t: ["light"] },
+        { w: "Cuckoo", t: ["light"] }
+      ]
+    },
+    fstBeast: {
+      entries: [
+        { w: "Deer", x: 3 },
+        { w: "Boar", x: 2 },
+        { w: "Wolf", x: 2 },
+        { w: "Fox" },
+        { w: "Badger" },
+        { w: "Owl" },
+        { w: "Woodpecker" },
+        { w: "Squirrel" },
+        { w: "Hare" },
+        { w: "Hart" },
+        { w: "Stag" },
+        { w: "Roe" },
+        { w: "Jay" },
+        { w: "Nightingale" },
+        { w: "Bear", bt: "cold" },
+        { w: "Lynx", bt: "conifer" },
+        { w: "Elk", bt: "cold" },
+        { w: "Marten", bt: "conifer" },
+        { w: "Tiger", bt: "jungle" },
+        { w: "Monkey", bt: "jungle" },
+        { w: "Parrot", bt: "jungle" },
+        { w: "Jaguar", bt: "jungle" },
+        { w: "Leopard", bt: "hot" },
+        { w: "Peacock", c: ["indian"] },
+        { w: "Cuckoo", t: ["light"] }
+      ]
+    },
+    wildTree: {
+      entries: [
+        { w: "Oak", x: 3 },
+        { w: "Ash", x: 2 },
+        { w: "Beech", x: 2, bt: "broadleaf" },
+        { w: "Elm" },
+        { w: "Hazel" },
+        { w: "Holly" },
+        { w: "Yew" },
+        { w: "Birch" },
+        { w: "Alder" },
+        { w: "Willow" },
+        { w: "Lime", bt: "broadleaf" },
+        { w: "Maple", bt: "broadleaf" },
+        { w: "Hornbeam", bt: "broadleaf" },
+        { w: "Rowan" },
+        { w: "Elder" },
+        { w: "Thorn" },
+        { w: "Chestnut", bt: "broadleaf" },
+        { w: "Pine", bt: "conifer" },
+        { w: "Fir", bt: "conifer" },
+        { w: "Spruce", bt: "conifer" },
+        { w: "Larch", bt: "conifer" },
+        { w: "Cedar", bt: "conifer" },
+        { w: "Teak", bt: "jungle" },
+        { w: "Mahogany", bt: "jungle" },
+        { w: "Kapok", bt: "jungle" },
+        { w: "Ebony", bt: "jungle" },
+        { w: "Palm", bt: "hot" },
+        { w: "Fig", bt: "hot" },
+        { w: "Banyan", c: ["indian"] },
+        { w: "Cork", bt: "dry" },
+        { w: "Bamboo", c: ["chinese", "japanese", "korean"] }
+      ]
+    },
+    dsrQuality: {
+      entries: [
+        { w: "Empty", x: 2 },
+        { w: "Great", x: 2 },
+        { w: "Burning" },
+        { w: "Red" },
+        { w: "White" },
+        { w: "Black" },
+        { w: "Thirsty" },
+        { w: "Dry" },
+        { w: "Golden" },
+        { w: "Shifting" },
+        { w: "Endless", t: ["grand"] },
+        { w: "Silent", t: ["strange"] },
+        { w: "Singing", t: ["strange"] },
+        { w: "Bitter", t: ["grim"] },
+        { w: "Howling", t: ["grim"] },
+        { w: "Forbidden", t: ["grim", "strange"] }
+      ]
+    },
+    dsrStuff: {
+      entries: [
+        { w: "Sand", x: 2 },
+        { w: "Stones" },
+        { w: "Gravel" },
+        { w: "Salt" },
+        { w: "Dunes" },
+        { w: "Thirst", t: ["grim"] },
+        { w: "Silence", t: ["strange"] }
+      ]
+    },
+    dsrStone: {
+      entries: [
+        { w: "Flint" },
+        { w: "Gravel" },
+        { w: "Pebble" },
+        { w: "Stone" },
+        { w: "Iron" },
+        { w: "Glass", t: ["strange"] },
+        { w: "Black Stone" }
+      ]
+    },
+    dsrOasisWord: {
+      entries: [
+        { w: "Palm", x: 2 },
+        { w: "Date", x: 2 },
+        { w: "Green" },
+        { w: "Twin" },
+        { w: "Lone" },
+        { w: "Golden" },
+        { w: "Sweet", t: ["light"] },
+        { w: "Hidden", t: ["strange"] },
+        { w: "Bitter", t: ["grim"] },
+        { w: "Last", t: ["grim"] }
+      ]
+    },
+    dsrGoods: {
+      entries: [
+        { w: "Salt", x: 3 },
+        { w: "Gold", x: 2 },
+        { w: "Incense", x: 2 },
+        { w: "Spice" },
+        { w: "Ivory" },
+        { w: "Copper" },
+        { w: "Turquoise" },
+        { w: "Dates" }
+      ]
+    },
+    dsrDays: {
+      entries: [
+        { w: "Forty", x: 2 },
+        { w: "Ten" },
+        { w: "Seven" },
+        { w: "Twenty" },
+        { w: "Three" }
+      ]
+    },
+    dsrWork: {
+      entries: [
+        { w: "Caravan", x: 3 },
+        { w: "Pilgrims'" },
+        { w: "Salt Traders'" },
+        { w: "Herders'" },
+        { w: "Raiders'", t: ["grim"] },
+        { w: "Smugglers'", t: ["light"] }
+      ]
+    },
+    dsrBeast: {
+      entries: [
+        { w: "Camel", x: 3 },
+        { w: "Jackal", x: 2 },
+        { w: "Scorpion", t: ["grim"] },
+        { w: "Vulture", t: ["grim"] },
+        { w: "Lizard" },
+        { w: "Snake" },
+        { w: "Gazelle" },
+        { w: "Oryx" },
+        { w: "Ostrich" },
+        { w: "Hyena", t: ["grim"] },
+        { w: "Lion" },
+        { w: "Fox" },
+        { w: "Hawk" },
+        { w: "Falcon" },
+        { w: "Coyote", c: ["general", "aztec", "maya"] },
+        { w: "Wild Ass", bt: "dry" },
+        { w: "Locust", t: ["grim"] }
+      ]
+    },
+    mrQuality: {
+      entries: [
+        { w: "Bleak", x: 2, t: ["grim"] },
+        { w: "Black", x: 2 },
+        { w: "Wild" },
+        { w: "High" },
+        { w: "Long" },
+        { w: "Bare" },
+        { w: "Cold" },
+        { w: "Grey" },
+        { w: "Brown" },
+        { w: "Broad" },
+        { w: "Wet" },
+        { w: "Lonely", t: ["grim"] },
+        { w: "Lost", t: ["grim"] },
+        { w: "Windy", t: ["light"] }
+      ]
+    },
+    mrFlora: {
+      entries: [
+        { w: "Heather", x: 3 },
+        { w: "Gorse", x: 2 },
+        { w: "Bracken" },
+        { w: "Bilberry" },
+        { w: "Cotton Grass" },
+        { w: "Rush" },
+        { w: "Ling" },
+        { w: "Broom" },
+        { w: "Juniper" },
+        { w: "Cloudberry", bt: "cold" },
+        { w: "Crowberry", bt: "cold" }
+      ]
+    },
+    mrWork: {
+      entries: [
+        { w: "Peat Cutters'", x: 2 },
+        { w: "Shepherds'", x: 2 },
+        { w: "Miners'" },
+        { w: "Drovers'" },
+        { w: "Packmen's" },
+        { w: "Tinners'" },
+        { w: "Quarrymen's" },
+        { w: "Smugglers'", t: ["light"] }
+      ]
+    },
+    mrBeast: {
+      entries: [
+        { w: "Grouse", x: 3, pl: "Grouse" },
+        { w: "Curlew", x: 2 },
+        { w: "Lapwing" },
+        { w: "Plover" },
+        { w: "Snipe", pl: "Snipe" },
+        { w: "Merlin" },
+        { w: "Raven" },
+        { w: "Hare" },
+        { w: "Fox" },
+        { w: "Adder", t: ["grim"] },
+        { w: "Pony" },
+        { w: "Skylark" },
+        { w: "Stag" },
+        { w: "Wolf", x: 0.5 }
+      ]
+    },
+    wetQuality: {
+      entries: [
+        { w: "Black", x: 2 },
+        { w: "Still" },
+        { w: "Wide" },
+        { w: "Grey" },
+        { w: "Green" },
+        { w: "Sour" },
+        { w: "Misty" },
+        { w: "Sunken" },
+        { w: "Hollow" },
+        { w: "Lost" },
+        { w: "Drowned", t: ["grim"] },
+        { w: "Rotten", t: ["grim"] },
+        { w: "Treacherous", t: ["grim"] },
+        { w: "Whispering", t: ["strange"] }
+      ]
+    },
+    wetNoun: {
+      entries: [
+        { w: "Mists" },
+        { w: "Reeds" },
+        { w: "Shadows", t: ["grim"] },
+        { w: "Whispers", t: ["strange"] },
+        { w: "Lost Souls", t: ["grim"] },
+        { w: "Fevers", t: ["grim"] },
+        { w: "Ghosts", t: ["grim", "strange"] },
+        { w: "Frogs", t: ["light"] },
+        { w: "Lights", t: ["strange"] }
+      ]
+    },
+    wetFlora: {
+      entries: [
+        { w: "Reed", x: 3 },
+        { w: "Rush", x: 2 },
+        { w: "Sedge" },
+        { w: "Willow" },
+        { w: "Alder" },
+        { w: "Osier" },
+        { w: "Bulrush" },
+        { w: "Iris" },
+        { w: "Flag" },
+        { w: "Myrtle" },
+        { w: "Cotton Grass", bt: "peat" },
+        { w: "Cypress", bt: "swamp" },
+        { w: "Mangrove", bt: "mangrove" },
+        { w: "Papyrus", bt: "hot" },
+        { w: "Lotus", bt: "hot" }
+      ]
+    },
+    wetWork: {
+      entries: [
+        { w: "Reed Cutters'", x: 2 },
+        { w: "Eelers'", x: 2 },
+        { w: "Fowlers'" },
+        { w: "Wildfowlers'" },
+        { w: "Fishers'" },
+        { w: "Salters'" },
+        { w: "Turf Cutters'" },
+        { w: "Ferrymen's" },
+        { w: "Smugglers'", t: ["light"] }
+      ]
+    },
+    wetBeast: {
+      entries: [
+        { w: "Heron", x: 3 },
+        { w: "Bittern", x: 2 },
+        { w: "Crane" },
+        { w: "Duck" },
+        { w: "Goose", pl: "Geese" },
+        { w: "Swan" },
+        { w: "Eel" },
+        { w: "Pike", pl: "Pike" },
+        { w: "Frog" },
+        { w: "Toad" },
+        { w: "Otter" },
+        { w: "Snipe", pl: "Snipe" },
+        { w: "Teal", pl: "Teal" },
+        { w: "Coot" },
+        { w: "Moorhen" },
+        { w: "Kingfisher" },
+        { w: "Dragonfly" },
+        { w: "Midge", t: ["light"] },
+        { w: "Leech", t: ["grim"] },
+        { w: "Crocodile", t: ["grim"], bt: "hot" },
+        { w: "Alligator", bt: "swamp" },
+        { w: "Hippo", bt: "hot" },
+        { w: "Flamingo", bt: "salt" },
+        { w: "Ibis", bt: "hot" },
+        { w: "Beaver", e: ["AN", "MD"] }
+      ]
+    },
+    drainFeet: {
+      entries: [
+        { w: "Forty", x: 2 },
+        { w: "Twenty" },
+        { w: "Sixteen" },
+        { w: "Thirty" },
+        { w: "Hundred" }
+      ]
+    },
+    grsQuality: {
+      entries: [
+        { w: "Wide", x: 2 },
+        { w: "Open", x: 2 },
+        { w: "Green" },
+        { w: "Golden" },
+        { w: "Great" },
+        { w: "Long" },
+        { w: "High" },
+        { w: "Rolling" },
+        { w: "Windy" },
+        { w: "Empty" },
+        { w: "Bare" },
+        { w: "Endless", t: ["grand"] },
+        { w: "Sweet", t: ["light"] },
+        { w: "Red", bt: "hot" }
+      ]
+    },
+    grsFlora: {
+      entries: [
+        { w: "Grass", x: 2 },
+        { w: "Clover", x: 2 },
+        { w: "Cowslip" },
+        { w: "Poppy" },
+        { w: "Thistle" },
+        { w: "Gorse" },
+        { w: "Broom" },
+        { w: "Thyme" },
+        { w: "Flax" },
+        { w: "Cornflower" },
+        { w: "Buttercup" },
+        { w: "Harebell" },
+        { w: "Feather Grass", bt: "steppe" },
+        { w: "Wormwood", bt: "dry" },
+        { w: "Sage", bt: "dry" },
+        { w: "Acacia", bt: "hot" },
+        { w: "Baobab", bt: "hot" },
+        { w: "Tussock", bt: "cold" }
+      ]
+    },
+    grsWork: {
+      entries: [
+        { w: "Drovers'", x: 3 },
+        { w: "Shepherds'", x: 2 },
+        { w: "Herders'" },
+        { w: "Horsemen's" },
+        { w: "Cowherds'" },
+        { w: "Riders'" },
+        { w: "Reapers'" },
+        { w: "Mowers'" }
+      ]
+    },
+    grsBeast: {
+      entries: [
+        { w: "Horse", x: 3 },
+        { w: "Hare" },
+        { w: "Lark" },
+        { w: "Skylark" },
+        { w: "Bustard" },
+        { w: "Partridge" },
+        { w: "Quail", pl: "Quail" },
+        { w: "Kite" },
+        { w: "Hawk" },
+        { w: "Falcon" },
+        { w: "Crane" },
+        { w: "Wolf" },
+        { w: "Fox" },
+        { w: "Wild Horse", bt: "steppe" },
+        { w: "Saiga", pl: "Saiga", bt: "steppe" },
+        { w: "Marmot", bt: "steppe" },
+        { w: "Bison", pl: "Bison", bt: "grass" },
+        { w: "Antelope", bt: "hot" },
+        { w: "Gazelle", bt: "hot" },
+        { w: "Zebra", bt: "hot" },
+        { w: "Lion", bt: "hot" },
+        { w: "Elephant", bt: "hot" },
+        { w: "Buffalo", pl: "Buffalo", bt: "hot" }
+      ]
+    },
+    hfAdj: { entries: [
+      { w: "Elder", sty: ["high-fantasy"] },
+      { w: "Runed", sty: ["high-fantasy"] },
+      { w: "Oathbound", sty: ["high-fantasy"] },
+      { w: "Warded", sty: ["high-fantasy"] },
+      { w: "Spellbound", sty: ["high-fantasy"] },
+      { w: "Enchanted", sty: ["high-fantasy"] },
+      { w: "Charmed", sty: ["high-fantasy"] },
+      { w: "Ageless", sty: ["high-fantasy"] },
+      { w: "Starlit", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Crowned", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Everburning", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Undying", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Gleaming", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Hallowed", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Hollow", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Fallen", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Forsaken", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Shadowed", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Crownless", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Wyrm-Scarred", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Merry", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Lucky", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Singing", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Honeyed", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Laughing", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Dreaming", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Whispering", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Sleepless", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Moon-Mad", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Wandering", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Backward", t: ["strange"], sty: ["high-fantasy"] }
+    ] },
+    hfOwner: { entries: [
+      { w: "Rune-Smith", sty: ["high-fantasy"] },
+      { w: "Old Seer", sty: ["high-fantasy"] },
+      { w: "Last Mage", sty: ["high-fantasy"] },
+      { w: "Elf-Lord", sty: ["high-fantasy"] },
+      { w: "Wand-Wright", sty: ["high-fantasy"] },
+      { w: "Oath-Keeper", sty: ["high-fantasy"] },
+      { w: "Star Queen", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Dragon-Slayer", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Griffin Knight", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Sun King", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Phoenix Queen", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Hollow King", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Barrow Lord", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Oathbreaker", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Pale Enchantress", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Crownless Queen", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Hedge Wizard", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Muddled Mage", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Sleepy Giant", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Jolly Troll", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Lucky Squire", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Glass Witch", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Dream-Reader", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Moon Hermit", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Clockless Sage", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Mirror Queen", t: ["strange"], sty: ["high-fantasy"] }
+    ] },
+    hfFolk: { entries: [
+      { w: "Fair Folk", sty: ["high-fantasy"] },
+      { w: "Deep Delvers", sty: ["high-fantasy"] },
+      { w: "Old Ones", sty: ["high-fantasy"] },
+      { w: "Rune-Wrights", sty: ["high-fantasy"] },
+      { w: "Wand-Wrights", sty: ["high-fantasy"] },
+      { w: "Hidden People", sty: ["high-fantasy"] },
+      { w: "Elder Kings", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Star-Seers", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "First Mages", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Giant-Kings", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "High Wardens", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Oathbreakers", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Hollow Host", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Drowned Kings", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Unforgiven", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Wyrm-Cult", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Merry Revellers", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Merry Pixies", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
+      { w: "Hearth Sprites", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Wandering Bards", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Kindly Giants", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Lantern Imps", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Moon-Singers", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Dream-Walkers", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Stone-Singers", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Mirror Folk", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Unremembered", t: ["strange"], sty: ["high-fantasy"] }
+    ] },
+    hfMark: { entries: [
+      { w: "Rune", sty: ["high-fantasy"] },
+      { w: "Oath", sty: ["high-fantasy"] },
+      { w: "Spell", sty: ["high-fantasy"] },
+      { w: "Wand", sty: ["high-fantasy"] },
+      { w: "Elfstone", sty: ["high-fantasy"] },
+      { w: "Wardstone", sty: ["high-fantasy"] },
+      { w: "Star-Crown", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Dragon-Crown", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Phoenix", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Sunfire", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Griffin-Wing", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Wyrm-Bane", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Doomrune", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Oathbreak", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Kingsfall", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Ashen Crown", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Lucky Rune", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Moonmilk", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Pixie", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
+      { w: "Wishing-Stone", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Honey-Spell", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Toadstool", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Dreamglass", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Moonspell", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Echo-Rune", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Mirrormist", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Sleeping Rune", t: ["strange"], sty: ["high-fantasy"] }
+    ] }
+  },
+  regions: ["COR", "WCY", "SEA", "EAN", "WMM", "WAL", "EMD", "NTH", "SBL", "SLO", "SHH", "NSI"],
+  themes: ["rural", "urban", "maritime", "road", "magical"]
+};
+
+// src/styleFaults.ts
+var isHighFantasy = (where2) => styleFor(where2.era, where2.fantastic) === "high-fantasy";
+var PHRASE_AFTER_PREPOSITION = /\b(?:of|to|from|at|by|Above|Below|Near|Beyond|Under|Beside|Behind|Within|Among)(?: the)? (?:(?:North|South|East|West)(?:-(?:East|West))?|(?:Shady|Sunny) (?:Side|Bank)) of\b/;
+var ENGLISH_LAND = /\b(?:Fens?|Burn|Beck|Wolds?|Weald|Dales?|Fells?|Tor|Shires?|Parish|Mere|Tarn|Combe|Howe)\b/;
+var NOT_BRITISH_ANIMALS = /\b(?:Elephant|Zebra|Lion|Saiga|Bison|Antelope|Gazelle|Buffalo|Marmot|Tiger|Leopard|Monkey|Crocodile|Hippo|Jaguar)\b/;
+var isBritish = (culture) => inCultureGroup("british", culture, "MD");
+function neutralFolk(draw3, where2) {
+  let folk = draw3();
+  if (!isHighFantasy(where2) || isBritish(where2.culture)) return folk;
+  for (let i = 0; i < 10 && folk && ENGLISH_LAND.test(folk); i++) folk = draw3();
+  return folk && ENGLISH_LAND.test(folk) ? void 0 : folk;
+}
+var STYLE_WORDS;
+function styleWords2() {
+  var _a10;
+  if (!STYLE_WORDS) {
+    const words = /* @__PURE__ */ new Set();
+    for (const pool3 of Object.values(settlement_vocab_default.pools)) for (const e of pool3.entries) if (((_a10 = e.sty) == null ? void 0 : _a10.includes("high-fantasy")) && !e.c && e.w) words.add(e.w);
+    const escaped = [...words].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    STYLE_WORDS = new RegExp(`(?<![\\p{L}-])(?:${escaped.join("|")})(?![\\p{L}])`, "gu");
+  }
+  return STYLE_WORDS;
+}
+var WordSpread = class {
+  constructor(count, where2) {
+    this.where = where2;
+    this.used = /* @__PURE__ */ new Map();
+    this.allowed = Math.max(1, Math.floor(count / 10));
+  }
+  /** Whether the name may join the batch; if so its words are counted. */
+  take(text) {
+    var _a10, _b4, _c4;
+    if (!isHighFantasy(this.where)) return true;
+    const found = new Set(((_a10 = text.match(styleWords2())) != null ? _a10 : []).map((w) => w.toLowerCase()));
+    for (const w of found) if (((_b4 = this.used.get(w)) != null ? _b4 : 0) >= this.allowed) return false;
+    for (const w of found) this.used.set(w, ((_c4 = this.used.get(w)) != null ? _c4 : 0) + 1);
+    return true;
+  }
+};
+
 // src/data/fill.json
 var fill_default = {
   _about: "Shared tables brief \xA75.2: every bracket label an engine produces, and where its fill comes from. Labels are matched ignoring case. `source` names a resolver in src/fill/; `slot` is the form it is said in (people.json \xA73.4). Labels not listed here and not under `stayBracketed` fail the label sweep test.",
@@ -90762,6 +97143,7 @@ var breaksFill = (fill, ctx, era) => {
   var _a10, _b4;
   return !!ctx.noSacred && (SACRED_WORDS.test(fill) || SAINT_WORDING.test(fill)) || ctx.culture !== "american" && breaksSaintsOrStones(fill, (_a10 = ctx.saintCulture) != null ? _a10 : ctx.culture, (_b4 = ctx.saintEra) != null ? _b4 : era);
 };
+var englishFolk = (ctx, source, fill) => !!ctx.neutralFolk && source === "folk" && ENGLISH_LAND.test(fill);
 function fillSlots(name, ctx) {
   var _a10;
   const resolvers = (_a10 = ctx.resolvers) != null ? _a10 : REGISTERED;
@@ -90800,9 +97182,9 @@ function fillSlots(name, ctx) {
         fill = resolver({ standsIn: () => {
           standIn = true;
         }, label: key2, source: info.source, slot, culture: ctx.culture, saintCulture: ctx.saintCulture, saintEra: ctx.saintEra, era, period, region: ctx.region, biome: ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...plain ? { plain } : {}, ...place4 ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...placeBefore ? { placeBefore } : {}, ...ctx.settlementPlaces ? { settlementPlaces: true } : {} } : {}, avoid });
-        if (fill === void 0 || !avoid.has(fill) && !/\[/.test(fill) && !breaksFill(fill, ctx, era) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive3 && READS_AS_WORD.has(fill.toLowerCase()))) break;
+        if (fill === void 0 || !avoid.has(fill) && !/\[/.test(fill) && !breaksFill(fill, ctx, era) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive3 && READS_AS_WORD.has(fill.toLowerCase())) && !englishFolk(ctx, info.source, fill)) break;
       }
-      if (fill === void 0 || breaksFill(fill, ctx, era)) return whole;
+      if (fill === void 0 || breaksFill(fill, ctx, era) || englishFolk(ctx, info.source, fill)) return whole;
       fill = fill.trim();
       standInFill = standIn;
       if (/\[/.test(fill)) {
@@ -91076,176 +97458,6 @@ function mendBatch(batch) {
     return next != null ? next : n;
   });
   return changed ? { ...batch, names } : batch;
-}
-
-// src/lens.ts
-var LENS = lens_default;
-var LENS_CULTURES = LENS.cultures;
-var LENS_MENU = LENS.menu;
-var LENS_ERAS = LENS.eras;
-var LENS_STYLES = LENS.styles;
-var LENS_TONES = LENS.tones.map((t) => t.key);
-var LENS_REGIONS = LENS.regions;
-var LENS_LEGACY = LENS.legacy;
-var LENS_LAND_BAND = LENS.landBand;
-var LENS_TARGETS = LENS.targets;
-var LENS_MODULES = Object.keys(LENS.modules);
-var LENS_RETIRED_MODULES = LENS.retiredModules;
-var COVERAGE_MODULES = LENS_MODULES.filter((m) => !LENS_RETIRED_MODULES.includes(m));
-var CULTURE_BY_KEY = new Map(LENS.cultures.map((c) => [c.key, c]));
-function cultureMapping(name) {
-  var _a10;
-  const raw = LENS.mappings.cultures[name];
-  if (!raw) return {};
-  if ("entries" in raw || "extends" in raw) {
-    const m = raw;
-    return { ...m.extends ? cultureMapping(m.extends) : {}, ...(_a10 = m.entries) != null ? _a10 : {} };
-  }
-  return raw;
-}
-function tribalCultureWeights(tradition) {
-  var _a10;
-  return (_a10 = cultureMapping("tribal")[tradition]) == null ? void 0 : _a10.weights;
-}
-var ERA_CODES = LENS.eras.map((e) => e.code);
-function lensErasFor(moduleKey, moduleEraKey, culture) {
-  var _a10;
-  const mod = LENS.modules[moduleKey];
-  if (!mod) return [];
-  if (mod.eras === "none") return [];
-  if (mod.eras === "codes") return ERA_CODES.includes(moduleEraKey) ? [moduleEraKey] : [];
-  const table = LENS.mappings.eras[mod.eras];
-  if (!table) return [];
-  if (mod.eras === "world") return (_a10 = table[`${culture != null ? culture : ""}:${moduleEraKey}`]) != null ? _a10 : [];
-  return table[moduleEraKey] ? [...table[moduleEraKey]] : [];
-}
-var STEAMPUNK_NAMES = LENS.mappings.styles.steampunkNames;
-function lensCultureLabel(key2, own) {
-  if (!key2) return own;
-  for (const block of LENS.menu) {
-    for (const e of block.entries) if (e.key === key2 && e.label) return e.label;
-  }
-  return own;
-}
-var readsBritishRegionWords = (culture, era) => inCultureGroup("nordic", culture, era) || inCultureGroup("british", culture, era);
-function inCultureGroup(group, culture, era) {
-  var _a10;
-  const g = LENS.cultureGroups[group];
-  if (!g) return false;
-  if (g.cultures.includes(culture)) return true;
-  const from = (_a10 = g.from) == null ? void 0 : _a10[culture];
-  return !!from && ERA_CODES.indexOf(era) >= ERA_CODES.indexOf(from);
-}
-var LENS_CULTURE_GROUPS = LENS.cultureGroups;
-function cultureSet(name) {
-  const found = LENS.cultureSets[name];
-  if (!found) throw new Error(`lens: no culture set \u201C${name}\u201D`);
-  let set = SET_CACHE.get(name);
-  if (!set) SET_CACHE.set(name, set = new Set(found.cultures));
-  return set;
-}
-var SET_CACHE = /* @__PURE__ */ new Map();
-var cultureSetKeys = (name) => {
-  var _a10, _b4;
-  return [...(_b4 = (_a10 = LENS.cultureSets[name]) == null ? void 0 : _a10.cultures) != null ? _b4 : []];
-};
-var LENS_CULTURE_SET_NAMES = Object.keys(LENS.cultureSets);
-var ENGINE_ALIAS = Object.fromEntries(
-  Object.entries(LENS.engineAlias).filter(([k]) => !k.startsWith("$"))
-);
-var ENGINE_OWN = LENS.engineOwn;
-function engineCulture(key2, module2) {
-  var _a10;
-  let k = key2;
-  for (let guard = 0; ENGINE_ALIAS[k] !== void 0 && guard < 4; guard++) {
-    if (module2 && ((_a10 = ENGINE_OWN[k]) == null ? void 0 : _a10.includes(module2))) break;
-    k = ENGINE_ALIAS[k];
-  }
-  return k;
-}
-var CULTURE_REGIONS = Object.fromEntries(
-  Object.entries(LENS.cultureRegions).filter(([k]) => k !== "$comment")
-);
-var regionsOfCulture = (key2) => {
-  var _a10, _b4;
-  return (_b4 = (_a10 = CULTURE_REGIONS[key2]) == null ? void 0 : _a10.regions) != null ? _b4 : [];
-};
-var cultureRegionInfo = (key2) => CULTURE_REGIONS[key2];
-var cultureReadsRegion = (culture, region) => !!region && regionsOfCulture(culture).includes(region);
-var REGION_CULTURES = Object.keys(CULTURE_REGIONS);
-function readCelticView(culture, region) {
-  if (culture !== "celtic" || !region) return { culture, region };
-  if (region === "WAL") return { culture: "welsh", region };
-  if (region === "COR") return { culture: "cornish", region };
-  if (["SBL", "SLO", "SHH", "NSI"].includes(region)) return { culture: "scottish", region };
-  return { culture, region };
-}
-
-// src/styleLayer.ts
-var LENS2 = lens_default;
-var STYLE_LAYER = LENS2.styleLayer;
-var BY_ERA = new Map(LENS2.worlds.rows.flatMap((r) => r.eras.map((e) => [e, r.fantastic.style])));
-var styleFor = (era, fantastic) => fantastic && era ? BY_ERA.get(era) : void 0;
-function styleForEras(eras) {
-  if (!eras || eras.length === 0) return void 0;
-  return styleFor(eras.includes("MO") ? "MO" : eras[0], true);
-}
-function styleAllows(e, where2) {
-  if (e.h === false && where2.fantastic) return false;
-  if (!e.sty) return true;
-  const style = styleFor(where2.era, where2.fantastic);
-  return !!style && e.sty.includes(style);
-}
-var isOwnStyle = (e, style) => {
-  var _a10;
-  return !!style && !!((_a10 = e.sty) == null ? void 0 : _a10.includes(style));
-};
-var rule = (words) => new RegExp(`(?<![\\p{L}])(?:${words})`, "iu");
-var STEAM = rule(STYLE_LAYER.marks.steam);
-var URBAN = rule(STYLE_LAYER.marks.urban);
-var MARKS = /* @__PURE__ */ new Map();
-function markedStyles(text, eras) {
-  var _a10;
-  const key2 = `${text}|${(_a10 = eras == null ? void 0 : eras.join()) != null ? _a10 : ""}`;
-  let found = MARKS.get(key2);
-  if (!found) {
-    const only = (list) => !!eras && eras.length > 0 && eras.every((e) => list.includes(e));
-    found = only(["ST"]) || STEAM.test(text) ? ["steampunk"] : only(["NF", "IS"]) ? ["space-opera"] : URBAN.test(text) ? ["high-fantasy", "contemporary-fantasy"] : ["high-fantasy"];
-    MARKS.set(key2, found);
-  }
-  return found;
-}
-function creatureAllowed(name, style) {
-  return !!style && markedStyles(name).includes(style);
-}
-function styleWords(items, where2) {
-  const style = styleFor(where2.era, where2.fantastic);
-  if (!style) return items;
-  const own = items.filter(([e]) => isOwnStyle(e, style));
-  if (own.length === 0) return items;
-  if (where2.route === "style" && own.length >= STYLE_LAYER.wordsToFill) return own;
-  return items.map(([e, w]) => [e, isOwnStyle(e, style) ? w * STYLE_LAYER.wordBoost : w]);
-}
-var STYLED = /* @__PURE__ */ new WeakSet();
-var markStyled = (name) => (STYLED.add(name), name);
-var isStyled = (name) => STYLED.has(name);
-function rollStyle(plans5, tagOf, where2, rng) {
-  const style = styleFor(where2.era, where2.fantastic);
-  if (!style) return { list: plans5 };
-  const own = plans5.filter(([p]) => isOwnStyle(tagOf(p), style));
-  if (own.length === 0) return { route: "culture", list: plans5 };
-  const shapes = new Set(own.map(([p]) => JSON.stringify(tagOf(p)))).size;
-  const share2 = (where2.culture === "general" ? STYLE_LAYER.share.general : STYLE_LAYER.share.default) * Math.min(1, shapes / STYLE_LAYER.fullAt);
-  return rng() < share2 ? { route: "style", list: own } : { route: "culture", list: plans5.filter(([p]) => !isOwnStyle(tagOf(p), style)) };
-}
-function routePlans(plans5, tagOf, where2, rng) {
-  const found = rollStyle(plans5, tagOf, where2, rng);
-  return found.list.length === 0 && plans5.length > 0 ? { route: "style", list: plans5 } : found;
-}
-function withoutStyle(plans5, tagOf, where2) {
-  const style = styleFor(where2.era, where2.fantastic);
-  if (!style) return plans5;
-  return plans5.filter(([p]) => !isOwnStyle(tagOf(p), style));
 }
 
 // src/sixD.ts
@@ -106555,8 +112767,8 @@ function fillPeopleBatch(batch, mode, where2) {
   return {
     ...batch,
     names: batch.names.map((n) => {
-      var _a10, _b4;
-      return { ...n, text: fillSlots(n.text, { culture: (_a10 = where2.culture) != null ? _a10 : "general", era: (_b4 = where2.era) != null ? _b4 : "MD", region: where2.region, biome: where2.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where2.personAsFounder, onlyLabels: where2.onlyLabels, settlementPlaces: where2.settlementPlaces, saintCulture: where2.saintCulture, saintEra: where2.saintEra, noSacred: where2.noSacred }) };
+      var _a10, _b4, _c4;
+      return { ...n, text: fillSlots(n.text, { culture: (_a10 = where2.culture) != null ? _a10 : "general", era: (_b4 = where2.era) != null ? _b4 : "MD", region: where2.region, biome: where2.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where2.personAsFounder, onlyLabels: where2.onlyLabels, settlementPlaces: where2.settlementPlaces, saintCulture: where2.saintCulture, saintEra: where2.saintEra, noSacred: where2.noSacred, neutralFolk: isHighFantasy(where2) && !isBritish((_c4 = where2.culture) != null ? _c4 : "general") }) };
     })
   };
 }
@@ -120473,6 +126685,132 @@ var creatures_default = {
   }
 };
 
+// src/data/creature-english.json
+var creature_english_default = {
+  _about: "Batch 7a-2: the English sense that replaces a creature's name in high fantasy, because Collins and the OED have no entry for it in the sense the tables use (see docs/loanwords.md, group 1). Only high fantasy reads it.",
+  highFantasy: {
+    rukh: "Roc",
+    anqa: "Great Bird",
+    wulver: "Wolf-Man",
+    nicor: "Water Monster",
+    knucker: "Water Dragon",
+    gwyllgi: "Dark Hound",
+    "tylwyth teg": "Fair Folk",
+    "gwrach y rhibyn": "Mist Hag",
+    "each-uisge": "Water Horse",
+    "bean nighe": "Washer at the Ford",
+    "cu sith": "Fairy Hound",
+    nuckelavee: "Horse Fiend",
+    dullahan: "Headless Rider",
+    duffy: "Ghost",
+    morgawr: "Sea Serpent",
+    huldra: "Huldre",
+    gargouille: "Gargoyle",
+    farfadet: "Elf",
+    "dame blanche": "White Lady",
+    kludde: "Spectral Hound",
+    "moura encantada": "Enchanted Maiden",
+    nuberu: "Storm Spirit",
+    basajaun: "Wild Man",
+    cuca: "Hag",
+    sereia: "Mermaid",
+    "lupo mannaro": "Werewolf",
+    monachicchio: "House Sprite",
+    mazzamurello: "Imp",
+    gello: "Child-Stealer",
+    likho: "Ill-Luck Spirit",
+    "mokele-mbembe": "River Beast",
+    fenghuang: "Phoenix",
+    jiangshi: "Hopping Corpse",
+    pixiu: "Winged Lion",
+    yurei: "Ghost",
+    bulgasari: "Iron Eater",
+    imugi: "Serpent",
+    ahuizotl: "Water Beast",
+    nahual: "Nagual",
+    skinwalker: "Shapeshifter",
+    mothman: "Winged Man",
+    hodag: "Horned Beast",
+    qareen: "Companion Spirit",
+    medjed: "Veiled Spirit",
+    inkanyamba: "Storm Serpent",
+    kongamato: "Winged Reptile",
+    abatwa: "Tiny Folk",
+    popobawa: "Night Spirit",
+    chipfalamfula: "River Beast",
+    mngwa: "Strange Beast",
+    "mami wata": "Mammy Water",
+    asanbosam: "Forest Ghoul",
+    sasabonsam: "Tree Monster",
+    "ninki nanka": "Swamp Dragon",
+    mmoatia: "Forest Sprite",
+    obayifo: "Witch",
+    mmuo: "Spirit",
+    simha: "Lion",
+    jangseung: "Village Totem",
+    cipactli: "Crocodile Monster",
+    tzitzimitl: "Star Demon",
+    bozkurt: "Grey Wolf",
+    tulpar: "Winged Horse",
+    "su anasi": "Water Mother",
+    karakoncolos: "Night Ghoul",
+    ejderha: "Dragon",
+    hortlak: "Revenant",
+    "zumrud anka": "Emerald Phoenix",
+    khangarid: "Great Bird",
+    mangus: "Monster",
+    chotgor: "Demon",
+    khiimori: "Wind Horse",
+    "olgoi khorkhoi": "Giant Worm",
+    "tsagaan ebugen": "White Elder",
+    shulmus: "Demon",
+    bahamut: "Great Fish",
+    qilin: "Kylin",
+    nasu: "Corpse Demon",
+    gandarewa: "Water Monster",
+    shirdal: "Griffin",
+    "div-e sefid": "White Demon",
+    nahang: "Water Beast",
+    mardkhora: "Manticore",
+    karshipta: "Holy Bird",
+    druj: "Demon of Lies",
+    hamah: "Ghost Bird",
+    burkut: "Golden Eagle",
+    yuyu: "Spirit",
+    "abba gedam": "Hermit Ghost",
+    tolla: "Spirit",
+    wukro: "Spirit",
+    "cheonyeo gwishin": "Maiden Ghost",
+    samjoko: "Three-Legged Crow",
+    kukulkan: "Feathered Serpent",
+    alux: "Sprite",
+    cin: "Djinn",
+    drac: "Water Spirit",
+    nian: "Year Beast",
+    dokkaebi: "Goblin",
+    gumiho: "Nine-Tailed Fox",
+    haetae: "Guardian Lion",
+    jinniyah: "Jinni",
+    ifrit: "Afrit",
+    pairika: "Peri",
+    "debtera's spirit": "Scholar's Spirit",
+    ent: "Giant",
+    piskie: "Pisky",
+    spriggan: "Treasure Guardian",
+    draugr: "Walking Dead",
+    lutin: "Imp",
+    xana: "Spring Maiden",
+    trasgu: "Hearth Goblin",
+    "santa compana": "Procession of Souls",
+    folletto: "Elf",
+    leshy: "Wood Spirit",
+    kitsune: "Fox Spirit",
+    vetala: "Corpse Spirit",
+    lich: "Corpse-King",
+    long: "Dragon"
+  }
+};
+
 // src/creatures.ts
 var CULTURES2 = creatures_default.cultures;
 function creaturesFor(culture, habitat) {
@@ -120480,6 +126818,11 @@ function creaturesFor(culture, habitat) {
   return ((_a10 = CULTURES2[culture]) != null ? _a10 : CULTURES2.general).filter((c) => !habitat || c.habitats.includes(habitat));
 }
 var CREATURE_CULTURES = Object.keys(CULTURES2);
+var ENGLISH2 = creature_english_default.highFantasy;
+var creatureWord = (name, style) => {
+  var _a10;
+  return style === "high-fantasy" ? (_a10 = ENGLISH2[name]) != null ? _a10 : name : name;
+};
 
 // src/vessels/engine.ts
 var isAirLand = (module2) => module2 === "aircraft" || module2 === "landVehicles";
@@ -120675,7 +127018,7 @@ function pool2(ctx, name) {
       const habitats = airLand ? ctx.module === "landVehicles" ? ["home", "mountain", "forest"] : ["sky"] : space ? ["sky", "underground"] : ["sea", "water"];
       const have = new Set([...weights.keys()].map((w) => w.toLowerCase()));
       for (const h of habitats) for (const c of creaturesFor(ctx.culture.key, h)) {
-        const w = c.name.replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+        const w = creatureWord(c.name, ctx.setting === "FH" ? "high-fantasy" : void 0).replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
         if (!have.has(w.toLowerCase())) {
           have.add(w.toLowerCase());
           add2(w, 1, c.tones);
@@ -122537,7 +128880,7 @@ var route_names_default = {
       { p: "Road of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
       { p: "The Processional of the Dragon Throne", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
       { p: "The High King's Starway", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-      { p: "The Gibbet Road of the Lich", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Gibbet Road of the Corpse-King", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
       { p: "Wyrm-Scorched Way", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
       { p: "The Tinker Wizard's Cart Track", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
       { p: "Toadstool Lane", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
@@ -122561,7 +128904,8 @@ var route_names_default = {
       { p: "The Phoenix Spice Road", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
       { p: "The Bone-Merchants' Road", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
       { p: "The Cursed Coin Way", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-      { p: "The Pixie Pedlars' Run", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Gnome Pedlars' Run", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Pixie Pedlars' Run", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
       { p: "The Cheese Wizard's Road", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
       { p: "The Dream-Traders' Road", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
       { p: "The Market Way of Shadows", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
@@ -122745,6175 +129089,6 @@ var route_names_default = {
   }
 };
 
-// src/data/settlement-vocab.json
-var settlement_vocab_default = {
-  $comment: "Shared settlement vocabulary (docs/route-names-brief.md \xA73, \xA76). Read through src/settlement/vocab.ts; vocabulary packs add to these pools. Every pool is listed in docs/vocabulary-pools.md.",
-  version: 1,
-  eras: ["AN", "MD", "EM", "ST", "MO", "NF", "IS"],
-  cultures: ["general", "anglo-saxon", "norse", "celtic", "norman-british", "roman", "greek-byzantine", "slavic", "steppe", "arabic-persian", "indian", "chinese", "japanese", "korean", "egyptian", "ethiopian", "bantu", "west-african", "aztec", "maya", "polynesian", "andean", "french", "dutch", "iberian", "american", "italian", "spanish", "portuguese", "greek", "byzantine", "turkic", "mongol", "arabic", "persian"],
-  moneyOnly: ["french", "dutch", "iberian", "american", "italian", "spanish", "portuguese", "greek", "byzantine", "turkic", "mongol", "arabic", "persian"],
-  cultureGroups: {
-    british: {
-      cultures: ["anglo-saxon", "celtic", "norman-british", "welsh", "scottish", "irish", "cornish"]
-    },
-    christian: {
-      cultures: ["anglo-saxon", "celtic", "norman-british", "welsh", "scottish", "irish", "cornish", "slavic", "french", "iberian", "spanish", "portuguese"],
-      from: { "greek-byzantine": "MD", roman: "MD", greek: "MD", byzantine: "MD" }
-    },
-    nordic: {
-      cultures: ["norse", "scandinavian"]
-    }
-  },
-  regionTags: ["roman", "drove", "causeway", "corpse", "salt", "ridge", "packhorse", "army", "pedlar", "militaryRoad", "peat", "scar"],
-  pools: {
-    direction: {
-      entries: [
-        { w: "North" },
-        { w: "South" },
-        { w: "East" },
-        { w: "West" },
-        { w: "North-East", x: 0.2 },
-        { w: "North-West", x: 0.2 },
-        { w: "South-East", x: 0.2 },
-        { w: "South-West", x: 0.2 }
-      ]
-    },
-    directionAdj: {
-      entries: [
-        { w: "Northern" },
-        { w: "Southern" },
-        { w: "Eastern" },
-        { w: "Western" }
-      ]
-    },
-    travellers: {
-      entries: [
-        { w: "Pedlars", x: 2, t: ["light"] },
-        { w: "Drovers", x: 2 },
-        { w: "Pilgrims", x: 2 },
-        { w: "Carriers" },
-        { w: "Saltmen" },
-        { w: "Packmen" },
-        { w: "Merchants", x: 2 },
-        { w: "Smugglers", t: ["light"] },
-        { w: "Soldiers" },
-        { w: "Tinkers", t: ["light"] },
-        { w: "Shepherds" },
-        { w: "Miners" },
-        { w: "Monks", c: ["christian"] },
-        { w: "Colliers", e: ["ST"] },
-        { w: "Navvies", e: ["ST"] }
-      ]
-    },
-    routeFeature: {
-      entries: [
-        { w: "Ditch", x: 2 },
-        { w: "Dyke" },
-        { w: "Bank" },
-        { w: "Mound" },
-        { w: "Barrow" },
-        { w: "Wall" },
-        { w: "Stone" },
-        { w: "Cross" },
-        { w: "Thorn" },
-        { w: "Beacon" }
-      ]
-    },
-    routeMaterial: {
-      entries: [
-        { w: "Stone", x: 2 },
-        { w: "Flint" },
-        { w: "Chalk" },
-        { w: "Gravel" },
-        { w: "Sand" },
-        { w: "Timber" },
-        { w: "Plank" },
-        { w: "Cobble", e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Brick", e: ["ST", "MO", "NF", "IS"] }
-      ]
-    },
-    routeLandform: {
-      entries: [
-        { w: "Downs" },
-        { w: "Fen" },
-        { w: "Moor" },
-        { w: "Heath" },
-        { w: "Wold" },
-        { w: "Fell" },
-        { w: "Dale" },
-        { w: "Vale" },
-        { w: "Marsh" },
-        { w: "Hill" },
-        { w: "Cliff" },
-        { w: "Shore" },
-        { w: "Forest" },
-        { w: "Desert", c: ["arabic-persian", "egyptian", "west-african", "steppe"] },
-        { w: "Steppe", c: ["steppe"] },
-        { w: "Highland" }
-      ]
-    },
-    routeGoods: {
-      entries: [
-        { w: "Salt", x: 3 },
-        { w: "Wool", x: 2 },
-        { w: "Amber" },
-        { w: "Tin" },
-        { w: "Lead" },
-        { w: "Iron" },
-        { w: "Copper" },
-        { w: "Grain" },
-        { w: "Corn" },
-        { w: "Timber" },
-        { w: "Fish" },
-        { w: "Cloth" },
-        { w: "Silk" },
-        { w: "Spice" },
-        { w: "Gold" },
-        { w: "Silver" },
-        { w: "Furs" },
-        { w: "Horses" },
-        { w: "Coal", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Cotton", e: ["ST", "MO", "NF", "IS"] }
-      ],
-      cultureExtra: {
-        "anglo-saxon": [
-          { w: "Wool" },
-          { w: "Salt" },
-          { w: "Tin" },
-          { w: "Lead" }
-        ],
-        "norman-british": [
-          { w: "Wool" },
-          { w: "Salt" },
-          { w: "Tin" },
-          { w: "Lead" }
-        ],
-        celtic: [
-          { w: "Wool" },
-          { w: "Salt" },
-          { w: "Tin" },
-          { w: "Lead" }
-        ],
-        norse: [
-          { w: "Furs" },
-          { w: "Amber" },
-          { w: "Fish" }
-        ],
-        roman: [
-          { w: "Salt" },
-          { w: "Wine" },
-          { w: "Olive Oil" }
-        ],
-        "greek-byzantine": [
-          { w: "Wine" },
-          { w: "Silk" },
-          { w: "Olive Oil" }
-        ],
-        slavic: [
-          { w: "Furs" },
-          { w: "Amber" },
-          { w: "Wax" },
-          { w: "Honey" }
-        ],
-        steppe: [
-          { w: "Horses" },
-          { w: "Felt" },
-          { w: "Tea" }
-        ],
-        "arabic-persian": [
-          { w: "Incense" },
-          { w: "Spice" },
-          { w: "Pearls" },
-          { w: "Dates" }
-        ],
-        indian: [
-          { w: "Pepper" },
-          { w: "Cotton" },
-          { w: "Spice" }
-        ],
-        chinese: [
-          { w: "Silk" },
-          { w: "Tea" },
-          { w: "Porcelain" },
-          { w: "Jade" }
-        ],
-        japanese: [
-          { w: "Rice" },
-          { w: "Salt" },
-          { w: "Silk" }
-        ],
-        korean: [
-          { w: "Ginseng" },
-          { w: "Paper" },
-          { w: "Silk" }
-        ],
-        egyptian: [
-          { w: "Gold" },
-          { w: "Grain" },
-          { w: "Linen" }
-        ],
-        ethiopian: [
-          { w: "Salt" },
-          { w: "Incense" },
-          { w: "Coffee" }
-        ],
-        bantu: [
-          { w: "Copper" },
-          { w: "Gold" },
-          { w: "Cattle" }
-        ],
-        "west-african": [
-          { w: "Salt" },
-          { w: "Gold" },
-          { w: "Kola" }
-        ],
-        aztec: [
-          { w: "Cacao" },
-          { w: "Jade" },
-          { w: "Obsidian" },
-          { w: "Salt" }
-        ],
-        maya: [
-          { w: "Cacao" },
-          { w: "Jade" },
-          { w: "Obsidian" },
-          { w: "Salt" }
-        ],
-        polynesian: [
-          { w: "Stone" },
-          { w: "Feather" }
-        ],
-        andean: [
-          { w: "Salt" },
-          { w: "Wool" },
-          { w: "Silver" }
-        ]
-      }
-    },
-    holySite: {
-      entries: [
-        { w: "Holy Well", x: 2 },
-        { w: "Shrine", x: 2 },
-        { w: "Oracle" },
-        { w: "Holy Mountain" },
-        { w: "Sacred Spring" },
-        { w: "Standing Stones" },
-        { w: "Sacred Grove" },
-        { w: "Temple" },
-        { w: "Holy Isle" },
-        { w: "Abbey", c: ["christian"] },
-        { w: "Minster", c: ["christian"] }
-      ]
-    },
-    holySitePl: {
-      entries: [
-        { w: "Shrines" },
-        { w: "Temples" },
-        { w: "Wells" },
-        { w: "Springs" },
-        { w: "Stones" },
-        { w: "Monasteries", c: ["christian", "greek-byzantine", "korean", "japanese"] }
-      ]
-    },
-    dayNumber: {
-      entries: [
-        { w: "Seven" },
-        { w: "Ten" },
-        { w: "Twelve" },
-        { w: "Twenty" },
-        { w: "Thirty" }
-      ]
-    },
-    jFeature: {
-      entries: [
-        { w: "Sea", x: 2, c: ["japanese"] },
-        { w: "Mountain", x: 2, c: ["japanese"] },
-        { w: "Province", c: ["japanese"] },
-        { w: "Coast", c: ["japanese"] },
-        { w: "River", c: ["japanese"] },
-        { w: "Pine", c: ["japanese"] }
-      ]
-    },
-    romanRoadNomen: {
-      entries: [
-        { w: "Fabian", c: ["roman"] },
-        { w: "Junian", c: ["roman"] },
-        { w: "Licinian", c: ["roman"] },
-        { w: "Sempronian", c: ["roman"] },
-        { w: "Tullian", c: ["roman"] },
-        { w: "Sulpician", c: ["roman"] },
-        { w: "Caecilian", c: ["roman"] },
-        { w: "Calpurnian", c: ["roman"] },
-        { w: "Antonian", c: ["roman"] },
-        { w: "Octavian", c: ["roman"] },
-        { w: "Livian", c: ["roman"] },
-        { w: "Servilian", c: ["roman"] },
-        { w: "Manlian", c: ["roman"] },
-        { w: "Furian", c: ["roman"] },
-        { w: "Horatian", c: ["roman"] }
-      ]
-    },
-    spaceGoods: {
-      entries: [
-        { w: "Ice", x: 2 },
-        { w: "Helium" },
-        { w: "Ore", x: 2 },
-        { w: "Water" },
-        { w: "Data" },
-        { w: "Salvage" },
-        { w: "Fuel" },
-        { w: "Nickel" },
-        { w: "Platinum" },
-        { w: "Deuterium" }
-      ]
-    },
-    skyPath: {
-      entries: [
-        { w: "Morning Star", c: ["polynesian"] },
-        { w: "Evening Star", c: ["polynesian"] },
-        { w: "Rising Swell", c: ["polynesian"] },
-        { w: "Trade Wind", c: ["polynesian"] }
-      ]
-    },
-    "routeFixed:road": {
-      entries: [
-        { w: "Ridgeway", e: ["AN", "MD"], c: ["british"], rt: "ridge" },
-        { w: "Hollow Way", e: ["MD", "EM", "ST"], c: ["british"] },
-        { w: "Green Lane", e: ["MD", "EM", "ST"], c: ["british"] },
-        { w: "Old Road", x: 0.5 },
-        { w: "High Road", e: ["EM", "ST"] },
-        { w: "Great Road", e: ["AN", "MD"], c: ["celtic", "indian"] }
-      ]
-    },
-    "routeFixed:trade": {
-      entries: [
-        { w: "Market Way", e: ["MD"], c: ["british"] },
-        { w: "Silk Road", x: 0.2 },
-        { w: "Incense Road", e: ["AN", "MD", "EM"], c: ["arabic-persian", "ethiopian"] }
-      ]
-    },
-    "routeFixed:pilgrim": {
-      entries: [
-        { w: "Pilgrims' Way", e: ["MD", "EM", "ST", "MO"] },
-        { w: "Sacred Way", e: ["AN"], c: ["roman", "greek-byzantine"] },
-        { w: "Corpse Road", t: ["grim"], e: ["MD", "EM"], c: ["british"], rt: "corpse" },
-        { w: "Coffin Way", t: ["grim"], e: ["MD", "EM"], c: ["british"], rt: "corpse" }
-      ]
-    },
-    "routeFixed:military": {
-      entries: [
-        { w: "Army Way", e: ["MD"], c: ["british"], rt: "army" },
-        { w: "Straight Road", e: ["AN"], c: ["chinese", "roman"] },
-        { w: "Wall Road", e: ["AN", "MD"], c: ["roman", "chinese"] },
-        { w: "Post Road", e: ["AN", "MD", "EM", "ST"], c: ["steppe", "chinese", "slavic"] },
-        { w: "Frontier Road" }
-      ]
-    },
-    "routeFixed:drove": {
-      entries: [
-        { w: "Drove Road", e: ["MD", "EM", "ST"] },
-        { w: "Packhorse Road", e: ["MD", "EM"], c: ["british"], rt: "packhorse" },
-        { w: "Hollow Way", e: ["MD", "EM", "ST"], c: ["british"] },
-        { w: "Green Lane", e: ["MD", "EM", "ST"], c: ["british"] },
-        { w: "Old Track" },
-        { w: "Cattle Road", c: ["bantu", "celtic", "steppe"] },
-        { w: "Corpse Road", t: ["grim"], e: ["MD", "EM"], c: ["british"], rt: "corpse" },
-        { w: "Peat Road", c: ["celtic", "norse"], rt: "peat" },
-        { w: "Summer Pasture Path", c: ["celtic", "norse"], rt: "peat" },
-        { w: "Winter Road", e: ["EM", "ST"], c: ["slavic"] }
-      ]
-    },
-    "routeFixed:sea": {
-      entries: [
-        { w: "Island Passage" },
-        { w: "Sea Lane", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Monsoon Road", c: ["arabic-persian", "indian", "chinese"] },
-        { w: "Whale-Road", t: ["strange"], e: ["AN", "MD"], c: ["anglo-saxon", "norse"] },
-        { w: "Ship-Way", e: ["AN", "MD"], c: ["norse"] }
-      ]
-    },
-    "routeFixed:rail": {
-      entries: []
-    },
-    "routeFixed:motor": {
-      entries: []
-    },
-    "routeFixed:space": {
-      entries: [
-        { w: "The Long Haul", sc: ["Sy"] },
-        { w: "The Dark Lane", t: ["grim"], sc: ["Nb", "Se"] },
-        { w: "The Pilgrim Road", sc: ["Nb", "Se"] },
-        { w: "The Quiet Lane", t: ["strange"], sc: ["Nb", "Se"] },
-        { w: "The Narrows", sc: ["Sy", "Se"] },
-        { w: "The Ladder", sc: ["Pl"] },
-        { w: "The Long Fall", t: ["grim"], sc: ["Pl"] },
-        { w: "The Shuttle", t: ["plain"], sc: ["Pl"] },
-        { w: "The Ice Road", sc: ["Sy"] },
-        { w: "The Crossing", sc: ["Nb"] },
-        { w: "The Thread", t: ["strange"], sc: ["Se"] },
-        { w: "The Spine", sc: ["Se", "Ga"] },
-        { w: "The Long Run", sc: ["Ga"] },
-        { w: "The Great Road", t: ["grand"], sc: ["Ga"] },
-        { w: "The Coreward Road", sc: ["Ga"] }
-      ]
-    },
-    compWater: {
-      entries: [
-        { w: "Well", x: 3 },
-        { w: "Spring", x: 3 },
-        { w: "Conduit" },
-        { w: "Cistern", e: ["AN", "MD", "EM"] },
-        { w: "Fountain" },
-        { w: "Pump", e: ["EM", "ST"] },
-        { w: "Aqueduct", e: ["AN"], c: ["roman", "greek-byzantine", "arabic-persian", "aztec"] },
-        { w: "Step Well", c: ["indian"] },
-        { w: "Water Channel", c: ["arabic-persian"] },
-        { w: "Waterworks", e: ["ST"] },
-        { w: "Reservoir", e: ["ST", "MO"] }
-      ]
-    },
-    compCrossing: {
-      entries: [
-        { w: "Bridge", x: 3 },
-        { w: "Ford", x: 3 },
-        { w: "Ferry" },
-        { w: "Causeway" },
-        { w: "Stepping Stones", t: ["light"] },
-        { w: "Viaduct", e: ["ST"] },
-        { w: "Swing Bridge", e: ["ST"] }
-      ]
-    },
-    compMill: {
-      entries: [
-        { w: "Mill", x: 3 },
-        { w: "Kiln" },
-        { w: "Forge" },
-        { w: "Smithy" },
-        { w: "Quarry" },
-        { w: "Tannery" },
-        { w: "Ropewalk", e: ["EM", "ST"] },
-        { w: "Salt Pans" },
-        { w: "Works", e: ["ST", "MO"] },
-        { w: "Foundry", e: ["ST"] },
-        { w: "Gasworks", e: ["ST"] },
-        { w: "Engine House", e: ["ST"] },
-        { w: "Brickworks", e: ["ST"] }
-      ]
-    },
-    compStorage: {
-      entries: [
-        { w: "Granary" },
-        { w: "Storehouse" },
-        { w: "Barn" },
-        { w: "Tithe Barn", c: ["christian"] },
-        { w: "Warehouse" },
-        { w: "Bonded Store", e: ["ST"] },
-        { w: "Coal Yard", e: ["ST"] }
-      ]
-    },
-    compMarket: {
-      entries: [
-        { w: "Market", x: 3 },
-        { w: "Cross", x: 3, c: ["british"] },
-        { w: "Exchange" },
-        { w: "Hall" },
-        { w: "Guildhall", e: ["MD", "EM"] },
-        { w: "Arcade", e: ["ST"] },
-        { w: "Corn Exchange", e: ["ST"] }
-      ]
-    },
-    compDefence: {
-      entries: [
-        { w: "Gate", x: 2 },
-        { w: "Wall" },
-        { w: "Tower" },
-        { w: "Castle" },
-        { w: "Keep" },
-        { w: "Citadel" },
-        { w: "Bastion" },
-        { w: "Barbican", e: ["MD", "EM"] },
-        { w: "Barracks", e: ["EM", "ST", "MO"] },
-        { w: "Battery", e: ["EM", "ST"] },
-        { w: "Drill Hall", e: ["ST"] }
-      ]
-    },
-    compFaith: {
-      entries: [
-        { w: "Temple" },
-        { w: "Shrine" },
-        { w: "Sanctuary" },
-        { w: "Monastery" },
-        { w: "Holy Well" },
-        { w: "Church", x: 2, c: ["christian"] },
-        { w: "Chapel", x: 2, c: ["christian"] },
-        { w: "Minster", c: ["christian"] },
-        { w: "Abbey", c: ["christian"] },
-        { w: "Priory", c: ["christian"] },
-        { w: "Friary", c: ["christian"] }
-      ]
-    },
-    compRule: {
-      entries: [
-        { w: "Court" },
-        { w: "Hall" },
-        { w: "Treasury" },
-        { w: "Mint" },
-        { w: "Custom House" },
-        { w: "Toll House" },
-        { w: "Moot Hill", c: ["anglo-saxon", "norse"] },
-        { w: "Town Hall", e: ["ST", "MO"] },
-        { w: "Courthouse", e: ["ST", "MO"] }
-      ]
-    },
-    compWaterside: {
-      entries: [
-        { w: "Dock" },
-        { w: "Wharf" },
-        { w: "Quay" },
-        { w: "Harbour" },
-        { w: "Landing" },
-        { w: "Strand" },
-        { w: "Staithe", r: ["EAN", "NTH"] },
-        { w: "Basin", e: ["ST"] },
-        { w: "Pier", e: ["ST", "MO"] },
-        { w: "Lock", e: ["EM", "ST"] }
-      ]
-    },
-    compTravel: {
-      entries: [
-        { w: "Post House" },
-        { w: "Inn" },
-        { w: "Caravan Court", c: ["arabic-persian", "steppe", "indian"] },
-        { w: "Toll Gate", e: ["EM", "ST"] },
-        { w: "Station", x: 2, e: ["ST", "MO"] },
-        { w: "Terminus", e: ["ST"] }
-      ]
-    },
-    compLearning: {
-      entries: [
-        { w: "Library" },
-        { w: "School" },
-        { w: "Academy" },
-        { w: "College" },
-        { w: "Institute", e: ["ST"] },
-        { w: "Museum", e: ["ST", "MO"] }
-      ]
-    },
-    compDeath: {
-      entries: [
-        { w: "Burial Ground" },
-        { w: "Barrow", e: ["AN", "MD"] },
-        { w: "Charnel House", t: ["grim"] },
-        { w: "Cemetery", e: ["ST", "MO"] },
-        { w: "Gallows", t: ["grim"] }
-      ]
-    },
-    compPublic: {
-      entries: [
-        { w: "Green", x: 2, c: ["british"] },
-        { w: "Common", c: ["british"] },
-        { w: "Gardens" },
-        { w: "Bath House" },
-        { w: "Baths", e: ["ST"] },
-        { w: "Park", e: ["ST", "MO"] },
-        { w: "Pleasure Gardens", e: ["ST"] }
-      ]
-    },
-    compSteampunk: {
-      entries: [
-        { w: "Aether Works", e: ["ST"], sty: ["steampunk"] },
-        { w: "Clock Tower", e: ["ST"], sty: ["steampunk"] },
-        { w: "Glasshouse", e: ["ST"], sty: ["steampunk"] },
-        { w: "Airship Mast", e: ["ST"], sty: ["steampunk"] },
-        { w: "Pneumatic Exchange", e: ["ST"], sty: ["steampunk"] },
-        { w: "Engine Hall", e: ["ST"], sty: ["steampunk"] },
-        { w: "Gasometer", e: ["ST"], sty: ["steampunk"] }
-      ]
-    },
-    compSciFi: {
-      entries: [
-        { w: "Hub", e: ["NF", "IS"] },
-        { w: "Spoke", e: ["NF", "IS"] },
-        { w: "Dock Arm", e: ["NF", "IS"] },
-        { w: "Hydroponics", e: ["NF", "IS"] },
-        { w: "Reactor", e: ["NF", "IS"] },
-        { w: "Airlock", e: ["NF", "IS"] },
-        { w: "Lift", e: ["NF", "IS"] },
-        { w: "Observation Deck", e: ["NF", "IS"] },
-        { w: "Cargo Bay", e: ["NF", "IS"] },
-        { w: "Recycler", t: ["grim"], e: ["NF", "IS"] }
-      ]
-    },
-    streetWord: {
-      entries: [
-        { w: "Street", x: 4 },
-        { w: "Lane", x: 4 },
-        { w: "Road", x: 2 },
-        { w: "Row", x: 2 },
-        { w: "Way" },
-        { w: "Close" },
-        { w: "Walk", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Hill" },
-        { w: "Gate", x: 3, e: ["MD", "EM"], c: ["anglo-saxon", "norse", "norman-british"], rx: { NTH: 3, EMD: 3, EAN: 1.5 } }
-      ]
-    },
-    alleyWord: {
-      entries: [
-        { w: "Alley", x: 2 },
-        { w: "Passage" },
-        { w: "Court" },
-        { w: "Yard" },
-        { w: "Entry" }
-      ]
-    },
-    planned: {
-      entries: [
-        { w: "Terrace", x: 2, e: ["ST", "MO", "NF", "IS"] },
-        { w: "Crescent", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Place", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Avenue", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Gardens", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Grove", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Mews", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Parade", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Drive", e: ["MO", "NF", "IS"] }
-      ]
-    },
-    alleyDialect: {
-      entries: [
-        { w: "Wynd", r: ["SLO", "SBL", "NTH"] },
-        { w: "Vennel", r: ["SLO", "SBL"] },
-        { w: "Close", r: ["SLO"] },
-        { w: "Chare", r: ["NTH", "SBL"] },
-        { w: "Snicket", r: ["NTH"] },
-        { w: "Ginnel", r: ["NTH"] },
-        { w: "Twitten", r: ["SEA"] },
-        { w: "Jitty", r: ["EMD"] },
-        { w: "Entry", r: ["WMM"] },
-        { w: "Gully", r: ["NTH"] },
-        { w: "Opening", r: ["NTH"] },
-        { w: "Ope", r: ["WCY", "COR"] },
-        { w: "Lonning", r: ["NTH", "SBL"] }
-      ]
-    },
-    mainStreet: {
-      entries: [
-        { w: "High Street", x: 3, c: ["british"] },
-        { w: "Main Street", e: ["MO"], c: ["general"] },
-        { w: "Main Street", c: ["celtic"] },
-        { w: "Main Street", c: ["british"], r: ["SLO", "SHH"] },
-        { w: "Broad Street" },
-        { w: "Long Street" },
-        { w: "Middle Street", c: ["greek-byzantine"] },
-        { w: "Great Street", c: ["slavic", "norse"] },
-        { w: "Bell Street", c: ["korean"] }
-      ]
-    },
-    streetTrades: {
-      entries: [
-        { w: "Butchers", x: 2 },
-        { w: "Bakers" },
-        { w: "Coopers" },
-        { w: "Tanners" },
-        { w: "Weavers" },
-        { w: "Dyers" },
-        { w: "Smiths", x: 2 },
-        { w: "Fishers" },
-        { w: "Chandlers" },
-        { w: "Cutlers" },
-        { w: "Glovers" },
-        { w: "Potters" },
-        { w: "Masons" },
-        { w: "Millers" },
-        { w: "Ropemakers" },
-        { w: "Saddlers" },
-        { w: "Shoemakers" },
-        { w: "Tailors" },
-        { w: "Goldsmiths" },
-        { w: "Silversmiths" },
-        { w: "Brewers" },
-        { w: "Vintners" },
-        { w: "Drapers" },
-        { w: "Mercers" },
-        { w: "Fullers" },
-        { w: "Silk Reelers", c: ["chinese", "japanese", "korean"] },
-        { w: "Lacquerers", c: ["chinese", "japanese", "korean"] },
-        { w: "Paper Makers", c: ["chinese", "japanese", "korean"] },
-        { w: "Fan Makers", c: ["chinese", "japanese", "korean"] },
-        { w: "Swordsmiths", c: ["chinese", "japanese", "korean"] },
-        { w: "Sake Brewers", c: ["japanese"] },
-        { w: "Coppersmiths", c: ["arabic-persian"] },
-        { w: "Perfumers", c: ["arabic-persian"] },
-        { w: "Booksellers", c: ["arabic-persian"] },
-        { w: "Carpet Weavers", c: ["arabic-persian"] },
-        { w: "Spice Sellers", c: ["arabic-persian"] },
-        { w: "Featherworkers", c: ["aztec", "maya"] },
-        { w: "Jade Carvers", c: ["aztec", "maya"] },
-        { w: "Mat Makers", c: ["aztec", "maya"] },
-        { w: "Clockmakers", e: ["ST"] },
-        { w: "Printers", e: ["ST"] },
-        { w: "Engine Makers", e: ["ST"] },
-        { w: "Aethersmiths", e: ["ST"], sty: ["steampunk"] },
-        { w: "Gearwrights", e: ["ST"], sty: ["steampunk"] }
-      ]
-    },
-    streetGoods: {
-      entries: [
-        { w: "Silver" },
-        { w: "Corn", x: 2 },
-        { w: "Wool" },
-        { w: "Hay" },
-        { w: "Salt" },
-        { w: "Fish" },
-        { w: "Butter" },
-        { w: "Cheese" },
-        { w: "Milk" },
-        { w: "Bread" },
-        { w: "Leather" },
-        { w: "Cloth" },
-        { w: "Silk" },
-        { w: "Horse" },
-        { w: "Cattle" },
-        { w: "Coal", e: ["ST"] }
-      ]
-    },
-    streetFigure: {
-      entries: [
-        { w: "King", x: 2 },
-        { w: "Queen", x: 2 },
-        { w: "Prince" },
-        { w: "Duke" },
-        { w: "Bishop", c: ["christian"] },
-        { w: "Abbot", c: ["christian"] },
-        { w: "Friar", c: ["christian"] },
-        { w: "Mayor", e: ["ST", "MO"] },
-        { w: "Earl", c: ["british"] },
-        { w: "Lord" }
-      ]
-    },
-    streetTree: {
-      entries: [
-        { w: "Elm", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Ash", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Lime", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Cherry", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Oak", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Chestnut", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Willow", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Poplar", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Plane", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Holly", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Laburnum", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Acacia", e: ["ST", "MO", "NF", "IS"] }
-      ]
-    },
-    commemorative: {
-      entries: [
-        { w: "Jubilee", e: ["ST", "MO"] },
-        { w: "Victory", e: ["ST", "MO"] },
-        { w: "Coronation", e: ["ST", "MO"] },
-        { w: "Station", x: 2, e: ["ST", "MO"] },
-        { w: "Railway", e: ["ST", "MO"] },
-        { w: "Peace", e: ["ST", "MO"] },
-        { w: "Exhibition", e: ["ST", "MO"] },
-        { w: "Empire", t: ["grim"], e: ["ST", "MO"] },
-        { w: "Albion", x: 0.3, e: ["ST", "MO"] }
-      ]
-    },
-    streetSteampunk: {
-      entries: [
-        { w: "Piston Street", e: ["ST"], sty: ["steampunk"] },
-        { w: "Lamplight Row", e: ["ST"], sty: ["steampunk"] },
-        { w: "Gasworks Lane", e: ["ST"], sty: ["steampunk"] },
-        { w: "Cog Alley", e: ["ST"], sty: ["steampunk"] },
-        { w: "Aether Terrace", e: ["ST"], sty: ["steampunk"] },
-        { w: "Brass Parade", e: ["ST"], sty: ["steampunk"] },
-        { w: "Gaslight Arcade", e: ["ST"], sty: ["steampunk"] },
-        { w: "Smog Lane", t: ["grim"], e: ["ST"], sty: ["steampunk"] },
-        { w: "Pneumatic Row", e: ["ST"], sty: ["steampunk"] },
-        { w: "Boiler Yard", e: ["ST"], sty: ["steampunk"] }
-      ]
-    },
-    streetFixed: {
-      entries: [
-        { w: "Back Lane", x: 2 },
-        { w: "Shambles", e: ["MD", "EM"], c: ["british"] },
-        { w: "Market Place", c: ["british"] },
-        { w: "Church Street", c: ["christian"] },
-        { w: "Station Road", e: ["ST", "MO"] },
-        { w: "Water Lane" },
-        { w: "Love Lane", t: ["light"], c: ["british"] },
-        { w: "Cheap Street", e: ["MD"], c: ["british"] },
-        { w: "Friar Street", c: ["christian"] }
-      ]
-    },
-    squareWord: {
-      entries: [
-        { w: "Square", x: 3 },
-        { w: "Place" },
-        { w: "Green", c: ["british"] },
-        { w: "Cross", c: ["british"] },
-        { w: "Plaza", c: ["aztec", "maya"] },
-        { w: "Plaza", e: ["MO"], c: ["general"] },
-        { w: "Court" },
-        { w: "Circus", e: ["ST"], c: ["british"] }
-      ]
-    },
-    marketWord: {
-      entries: [
-        { w: "Market", x: 4 },
-        { w: "Exchange" },
-        { w: "Hall" },
-        { w: "Lanes", c: ["arabic-persian"] },
-        { w: "Court" }
-      ]
-    },
-    squareFixed: {
-      entries: [
-        { w: "Market Square", x: 3 },
-        { w: "Market Place", c: ["british"] },
-        { w: "Old Market" },
-        { w: "New Market" },
-        { w: "Market Cross", c: ["british"] },
-        { w: "Corn Exchange", e: ["ST"] },
-        { w: "Covered Market", c: ["arabic-persian"] },
-        { w: "Caravan Court", c: ["arabic-persian", "steppe"] },
-        { w: "Great Market", c: ["aztec"] },
-        { w: "Great Plaza", c: ["maya"] },
-        { w: "Drum Tower Square", c: ["chinese"] },
-        { w: "Clock Tower Square", e: ["ST"], c: ["indian", "general"] },
-        { w: "Horse Fair", c: ["british"] },
-        { w: "Exhibition Square", e: ["ST"], sty: ["steampunk"] },
-        { w: "Aether Exchange", e: ["ST"], sty: ["steampunk"] },
-        { w: "Hub", e: ["NF", "IS"] },
-        { w: "Exchange Deck", e: ["NF", "IS"] }
-      ]
-    },
-    districtWord: {
-      entries: [
-        { w: "Quarter", x: 3 },
-        { w: "Ward", x: 2 },
-        { w: "District" },
-        { w: "Precinct" },
-        { w: "End" },
-        { w: "Side" },
-        { w: "Town" },
-        { w: "Borough", e: ["EM", "ST", "MO", "NF", "IS"], c: ["british"] },
-        { w: "Liberty", e: ["MD", "EM"], c: ["british"] },
-        { w: "Rookery", t: ["grim"], e: ["ST"] },
-        { w: "Estate", e: ["MO"] },
-        { w: "Sector", e: ["NF", "IS"] },
-        { w: "Deck", e: ["NF", "IS"] },
-        { w: "Ring", e: ["NF", "IS"] },
-        { w: "Level", e: ["NF", "IS"] }
-      ]
-    },
-    districtFixed: {
-      entries: [
-        { w: "Old Town", x: 2, fn: ["commercial"] },
-        { w: "New Town", fn: ["commercial"] },
-        { w: "High Town", fn: ["elite"] },
-        { w: "Lower Town", fn: ["any"] },
-        { w: "Below the Wall", t: ["grim"], fn: ["poor"] },
-        { w: "Outer Town", fn: ["poor"] },
-        { w: "Inner City", c: ["chinese"], fn: ["any"] },
-        { w: "Citadel Ward", fn: ["rule"] },
-        { w: "Castle Town", c: ["japanese"], fn: ["rule"] },
-        { w: "Temple Town", c: ["japanese", "indian"], fn: ["religious"] },
-        { w: "Post Town", c: ["japanese"], fn: ["any"] },
-        { w: "Trading Town", c: ["slavic"], fn: ["commercial"] },
-        { w: "Free Settlement", c: ["slavic"], fn: ["commercial"] },
-        { w: "Strangers' Quarter", c: ["west-african", "general"], fn: ["foreign"] },
-        { w: "Golden Camp", c: ["steppe"], fn: ["any"] },
-        { w: "Floating Gardens", c: ["aztec"], fn: ["any"] },
-        { w: "Workers' Village", c: ["egyptian"], fn: ["poor"] },
-        { w: "City of the Dead", t: ["grim"], c: ["egyptian"], fn: ["poor"] },
-        { w: "Royal Enclosure", c: ["bantu"], fn: ["rule"] },
-        { w: "Palace Compound", c: ["ethiopian"], fn: ["rule"] },
-        { w: "Cantonment", e: ["ST"], c: ["indian", "british"], fn: ["military"] }
-      ]
-    },
-    innCreature: {
-      entries: [
-        { w: "Goose", th: ["rural"] },
-        { w: "Duck", th: ["rural"] },
-        { w: "Drake" },
-        { w: "Lamprey", th: ["maritime"] },
-        { w: "Minnow" },
-        { w: "Roebuck" },
-        { w: "Hind", th: ["rural"] },
-        { w: "Hedgehog" },
-        { w: "Mole" },
-        { w: "Coot" },
-        { w: "Cormorant", th: ["maritime"] },
-        { w: "Herring", th: ["maritime"] },
-        { w: "Pelican", th: ["maritime"] },
-        { w: "Sea-Lion", th: ["maritime"] },
-        { w: "Mermaid", th: ["maritime"] },
-        { w: "Talbot" },
-        { w: "Greyhound" },
-        { w: "Ox" },
-        { w: "Sheep", th: ["rural"] },
-        { w: "Pig", t: ["light"] }
-      ]
-    },
-    innPerson: {
-      entries: [
-        { w: "Hero" },
-        { w: "Hunter", th: ["rural"] },
-        { w: "King", x: 2 },
-        { w: "Knight" },
-        { w: "Maid" },
-        { w: "Queen", x: 2 },
-        { w: "Sailor", th: ["maritime"] },
-        { w: "Shepherd", th: ["rural"] },
-        { w: "Traveller", th: ["road"] },
-        { w: "Baron" },
-        { w: "Duke" },
-        { w: "Earl" },
-        { w: "Lord" },
-        { w: "Lady" },
-        { w: "Prince" },
-        { w: "Princess" },
-        { w: "Archer" },
-        { w: "Bowman" },
-        { w: "Squire" },
-        { w: "Soldier" },
-        { w: "Drover", th: ["rural", "road"] },
-        { w: "Fisher", th: ["maritime"] },
-        { w: "Forester" },
-        { w: "Ploughman", th: ["rural"] },
-        { w: "Goose Girl", t: ["light"], th: ["rural"] },
-        { w: "Goat Boy", t: ["light"], th: ["rural"] },
-        { w: "Constable" },
-        { w: "Judge" },
-        { w: "Champion" },
-        { w: "Executioner", t: ["grim"] },
-        { w: "Blacksmith" },
-        { w: "Cooper" },
-        { w: "Fletcher" },
-        { w: "Mason" },
-        { w: "Weaver" },
-        { w: "Sage" },
-        { w: "Scholar" },
-        { w: "Scribe" },
-        { w: "Doctor" },
-        { w: "Pilgrim", th: ["road"] },
-        { w: "Fiddler", t: ["light"] },
-        { w: "Harper" },
-        { w: "Jester", t: ["light"] },
-        { w: "Minstrel" },
-        { w: "Piper" },
-        { w: "Highwayman", t: ["grim"], th: ["road"] },
-        { w: "Pirate", th: ["maritime"] },
-        { w: "Rogue", t: ["light"] },
-        { w: "Beggar" },
-        { w: "Brewer" },
-        { w: "Cook" },
-        { w: "Ferryman", th: ["maritime"] },
-        { w: "Fishwife", t: ["light"], th: ["maritime"] },
-        { w: "Gardener" },
-        { w: "Greybeard" },
-        { w: "Merchant" },
-        { w: "Miller" },
-        { w: "Miner" },
-        { w: "Tinker", t: ["light"], th: ["road"] },
-        { w: "Vintner" },
-        { w: "Wanderer" },
-        { w: "Old Woman" },
-        { w: "Crone", t: ["light"] },
-        { w: "Lad" },
-        { w: "Abbot", c: ["christian"] },
-        { w: "Bishop", c: ["christian"] },
-        { w: "Friar", c: ["christian"] },
-        { w: "Monk", c: ["christian"] },
-        { w: "Nun", c: ["christian"] },
-        { w: "Prior", c: ["christian"] },
-        { w: "Wizard", sty: ["high-fantasy"], th: ["magical"] },
-        { w: "Enchantress", sty: ["high-fantasy"], th: ["magical"] },
-        { w: "Druid", sty: ["high-fantasy"], th: ["magical"] },
-        { w: "Giant", sty: ["high-fantasy"] },
-        { w: "Troll", sty: ["high-fantasy"] },
-        { w: "Goblin", sty: ["high-fantasy"] }
-      ]
-    },
-    innItem: {
-      entries: [
-        { w: "Cask", th: ["urban"] },
-        { w: "Barrel" },
-        { w: "Firkin" },
-        { w: "Hogshead" },
-        { w: "Tun" },
-        { w: "Cup", th: ["urban"] },
-        { w: "Goblet" },
-        { w: "Horn" },
-        { w: "Tankard" },
-        { w: "Jug" },
-        { w: "Flagon" },
-        { w: "Bottle" },
-        { w: "Crooked Billet" },
-        { w: "Wheatsheaf", th: ["rural"] },
-        { w: "Hops", th: ["rural"] },
-        { w: "Barley Mow", th: ["rural"] },
-        { w: "Plough", th: ["rural"] },
-        { w: "Harrow", th: ["rural"] },
-        { w: "Scythe", th: ["rural"] },
-        { w: "Shears", th: ["rural"] },
-        { w: "Bush", th: ["rural"] },
-        { w: "Stump", th: ["rural"] },
-        { w: "Coach", e: ["EM", "ST", "MO", "NF", "IS"], th: ["road"] },
-        { w: "Wagon", th: ["road"] },
-        { w: "Saddle", th: ["road"] },
-        { w: "Horseshoe", th: ["road"] },
-        { w: "Lantern", th: ["road"] },
-        { w: "Bell", th: ["urban"] },
-        { w: "Portcullis", th: ["urban"] },
-        { w: "Torch", th: ["urban"] },
-        { w: "Gate", th: ["urban"] },
-        { w: "Castle", th: ["urban"] },
-        { w: "Crown", th: ["urban"] },
-        { w: "Anchor", th: ["maritime"] },
-        { w: "Net", th: ["maritime"] },
-        { w: "Shell", th: ["maritime"] },
-        { w: "Ship", th: ["maritime"] },
-        { w: "Oar", th: ["maritime"] },
-        { w: "Compass", th: ["maritime"] },
-        { w: "Book", th: ["magical"] },
-        { w: "Crystal Ball", sty: ["high-fantasy", "contemporary-fantasy"], th: ["magical"] },
-        { w: "Mandrake", th: ["magical"] },
-        { w: "Pentacle", sty: ["high-fantasy", "contemporary-fantasy"], th: ["magical"] },
-        { w: "Scroll", th: ["magical"] },
-        { w: "Staff", th: ["magical"] },
-        { w: "Talisman", th: ["magical"] },
-        { w: "Wand", sty: ["high-fantasy"], th: ["magical"] },
-        { w: "Zodiac", th: ["magical"] }
-      ]
-    },
-    innDescription: {
-      entries: [
-        { w: "Black", x: 2 },
-        { w: "White", x: 2 },
-        { w: "Red", x: 2 },
-        { w: "Blue" },
-        { w: "Green" },
-        { w: "Golden", x: 2 },
-        { w: "Grey" },
-        { w: "Royal" },
-        { w: "Jolly", x: 2, t: ["light"] },
-        { w: "Old" },
-        { w: "New" },
-        { w: "Silver" },
-        { w: "Brazen" },
-        { w: "Iron" },
-        { w: "Copper" },
-        { w: "Crystal" },
-        { w: "Pied" },
-        { w: "Spotted" },
-        { w: "Chequered" },
-        { w: "Laughing", t: ["light"] },
-        { w: "Dancing", t: ["light"] },
-        { w: "Drunken", t: ["light"] },
-        { w: "Sleepy", t: ["light"] },
-        { w: "Roaring" },
-        { w: "Leaping" },
-        { w: "Prancing" },
-        { w: "Flying" },
-        { w: "Fighting" },
-        { w: "Hungry" },
-        { w: "Lazy", t: ["light"] },
-        { w: "Little" },
-        { w: "Lucky", t: ["light"] },
-        { w: "Merry", t: ["light"] },
-        { w: "Crooked" },
-        { w: "Mucky", t: ["light"] },
-        { w: "Ragged" },
-        { w: "Rising" },
-        { w: "Running" },
-        { w: "Singing" },
-        { w: "Smiling" },
-        { w: "Wild" },
-        { w: "Wise" },
-        { w: "Blind" },
-        { w: "Broken", t: ["grim"] },
-        { w: "Howling", t: ["grim"] },
-        { w: "Hooded" },
-        { w: "Lone" },
-        { w: "Weeping", t: ["strange"] },
-        { w: "Silent", t: ["strange"] },
-        { w: "Pale", t: ["strange"] }
-      ]
-    },
-    innNumber: {
-      entries: [
-        { w: "Two", x: 5 },
-        { w: "Three", x: 4 },
-        { w: "Four", x: 3 },
-        { w: "Five", x: 3 },
-        { w: "Six" },
-        { w: "Seven", x: 2 },
-        { w: "Eight" },
-        { w: "Nine" }
-      ]
-    },
-    innFeature: {
-      entries: [
-        { w: "Head", x: 10 },
-        { w: "Antlers" },
-        { w: "Paw" },
-        { w: "Talon" },
-        { w: "Tail" },
-        { w: "Foot" }
-      ]
-    },
-    innHome: {
-      entries: [
-        { w: "Den" },
-        { w: "Nest" },
-        { w: "Lair" },
-        { w: "Burrow" },
-        { w: "Sett" },
-        { w: "Rest" },
-        { w: "Haunt" },
-        { w: "Roost" }
-      ]
-    },
-    innWorn: {
-      entries: [
-        { w: "in Armour" },
-        { w: "in Boots" },
-        { w: "in a Doublet" },
-        { w: "in a Hat" },
-        { w: "in a Cloak" }
-      ]
-    },
-    innLocation: {
-      entries: [
-        { w: "Arbour" },
-        { w: "Archway" },
-        { w: "Baths" },
-        { w: "Blasted Oak" },
-        { w: "Boundary Stone" },
-        { w: "Bridge" },
-        { w: "Brook" },
-        { w: "Castle" },
-        { w: "Cave" },
-        { w: "Cellar" },
-        { w: "Cliff" },
-        { w: "Crag" },
-        { w: "Crossroads", th: ["road"] },
-        { w: "Cross" },
-        { w: "Dock", th: ["maritime"] },
-        { w: "Dyke" },
-        { w: "Ferry", th: ["maritime"] },
-        { w: "Forge" },
-        { w: "Fork" },
-        { w: "Gallows", t: ["grim"] },
-        { w: "Gardens" },
-        { w: "Gate" },
-        { w: "Grove" },
-        { w: "Hill" },
-        { w: "Island" },
-        { w: "Lakeshore" },
-        { w: "Market" },
-        { w: "Mill", th: ["rural"] },
-        { w: "Pier", th: ["maritime"] },
-        { w: "Pool" },
-        { w: "Pump" },
-        { w: "Quarry" },
-        { w: "Riverside" },
-        { w: "Ruins" },
-        { w: "Shore", th: ["maritime"] },
-        { w: "Spring" },
-        { w: "Stables", th: ["road"] },
-        { w: "Standing Stone" },
-        { w: "Stocks", t: ["light"] },
-        { w: "Tollgate", th: ["road"] },
-        { w: "Tower" },
-        { w: "Wall" },
-        { w: "Waterfall" },
-        { w: "Wayside", th: ["road"] },
-        { w: "Weir" },
-        { w: "Well" },
-        { w: "Wood" }
-      ]
-    },
-    innFable: {
-      entries: [
-        { w: "Fox and Grapes" },
-        { w: "Hare and Tortoise" },
-        { w: "Bird in Hand" },
-        { w: "Cat and Fiddle", t: ["light"] },
-        { w: "Coach and Horses", e: ["EM", "ST", "MO", "NF", "IS"], th: ["road"] },
-        { w: "Rose and Crown" },
-        { w: "Crown and Anchor", th: ["maritime"] },
-        { w: "Lion and Unicorn" },
-        { w: "Swan with Two Necks" },
-        { w: "Hen and Chickens", th: ["rural"] },
-        { w: "Pig and Whistle", t: ["light"] },
-        { w: "Goat and Compasses" },
-        { w: "Eight Bells", th: ["maritime"] },
-        { w: "Jolly Sailor", th: ["maritime"] },
-        { w: "Crooked Billet" },
-        { w: "Rising Sun" },
-        { w: "Royal Oak" },
-        { w: "Wheatsheaf", th: ["rural"] },
-        { w: "Mucky Duck", t: ["light"] },
-        { w: "Barley Mow", th: ["rural"] },
-        { w: "Plough and Harrow", th: ["rural"] },
-        { w: "Ship and Shovel", th: ["maritime"] },
-        { w: "Bull and Butcher" },
-        { w: "Fleece", th: ["rural"], rx: { NTH: 3 } },
-        { w: "Black Bull", rx: { SLO: 3, SBL: 3, NTH: 3 } },
-        { w: "Red Dragon", rx: { WAL: 4 } },
-        { w: "Cross Keys", c: ["christian"] },
-        { w: "Lamb and Flag", c: ["christian"] },
-        { w: "Angel", c: ["christian"] },
-        { w: "George and Dragon", c: ["christian"] },
-        { w: "Jolly Tinner", rx: { COR: 4 } },
-        { w: "Wherry", th: ["maritime"], rx: { EAN: 3 } }
-      ]
-    },
-    "houseWord:inn": {
-      entries: [
-        { w: "Inn", x: 4 },
-        { w: "Hostelry", e: ["MD", "EM"], c: ["british"] },
-        { w: "Lodging House", e: ["ST"] },
-        { w: "Hotel", e: ["ST", "MO"] },
-        { w: "Guest House", c: ["celtic", "greek-byzantine", "bantu", "polynesian"] },
-        { w: "Guest House", e: ["MO"] },
-        { w: "Guest Hall", c: ["norse"] },
-        { w: "Station Inn", c: ["roman", "korean"] },
-        { w: "Lords' Inn", e: ["EM"], c: ["japanese"] },
-        { w: "Clachan", e: ["MD", "EM", "ST"], c: ["british"], r: ["SHH"] }
-      ]
-    },
-    "houseWord:tavern": {
-      entries: [
-        { w: "Tavern", x: 3 },
-        { w: "Alehouse", e: ["MD", "EM"], c: ["british"] },
-        { w: "Mead Hall", c: ["anglo-saxon", "norse"] },
-        { w: "Wine House", c: ["greek-byzantine", "chinese", "roman"] },
-        { w: "Beer House", c: ["egyptian"] },
-        { w: "Beer House", e: ["ST"], c: ["british"] },
-        { w: "Mead House", c: ["ethiopian"] },
-        { w: "Public House", e: ["EM", "ST", "MO"], c: ["british"] },
-        { w: "Pub", e: ["MO"], c: ["british"] },
-        { w: "Gin Shop", e: ["ST"], c: ["british"] },
-        { w: "Howff", e: ["EM", "ST"], c: ["british"], r: ["SLO", "SBL"] }
-      ]
-    },
-    "houseWord:eating": {
-      entries: [
-        { w: "Cookshop", e: ["MD", "EM"], c: ["british"] },
-        { w: "Chop House", e: ["EM", "ST"] },
-        { w: "Eating House" },
-        { w: "Tea House", c: ["chinese", "japanese", "korean"] },
-        { w: "Tea House", e: ["ST", "MO", "NF", "IS"], c: ["indian", "british"] },
-        { w: "Coffee House", e: ["EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"] },
-        { w: "Coffee House", e: ["EM", "ST"], c: ["british"] },
-        { w: "Coffee House", e: ["ST"], c: ["slavic"] },
-        { w: "Caf\xE9", e: ["MO"] },
-        { w: "Dining Rooms", e: ["ST"] }
-      ]
-    },
-    "houseWord:wayhouse": {
-      entries: [
-        { w: "Post House", e: ["MD", "EM", "ST"] },
-        { w: "Post Station", c: ["steppe", "chinese", "slavic"] },
-        { w: "Caravan Court", c: ["arabic-persian", "steppe", "indian"] },
-        { w: "Change Station", c: ["roman"] },
-        { w: "Station Inn", c: ["roman"] },
-        { w: "Coaching Inn", e: ["EM", "ST"], c: ["british"] },
-        { w: "Way Station" },
-        { w: "Royal Station", c: ["andean"] }
-      ]
-    },
-    "houseWord:rest": {
-      entries: [
-        { w: "Rest House" },
-        { w: "Pilgrims' Lodge" },
-        { w: "Hostel" },
-        { w: "Hospice", e: ["MD"], c: ["christian"] },
-        { w: "Guest House", c: ["greek-byzantine"] },
-        { w: "Strangers' Lodge", c: ["west-african"] },
-        { w: "Landlord's House", c: ["west-african"] },
-        { w: "Merchants' House", c: ["aztec", "maya"] },
-        { w: "Temperance Hotel", e: ["ST"], c: ["british"] }
-      ]
-    },
-    "houseWord:club": {
-      entries: [
-        { w: "Club", x: 2 },
-        { w: "Rooms" },
-        { w: "Hall" },
-        { w: "Hotel" },
-        { w: "Assembly Rooms", e: ["EM", "ST"], c: ["british"] },
-        { w: "Music Hall", e: ["ST"] },
-        { w: "Gin Palace", e: ["ST"], c: ["british"] },
-        { w: "Railway Hotel", e: ["ST"] }
-      ]
-    },
-    "houseWord:bar": {
-      entries: [
-        { w: "Bar", x: 3 },
-        { w: "Lounge" },
-        { w: "Diner", e: ["MO"], c: ["general"] },
-        { w: "Motel", e: ["MO"], c: ["general"] },
-        { w: "Canteen", e: ["NF", "IS"] },
-        { w: "Rest", e: ["NF", "IS"] }
-      ]
-    },
-    auspicious: {
-      entries: [
-        { w: "Lasting Peace", x: 2, c: ["chinese", "korean"] },
-        { w: "Ten Thousand Blessings", c: ["chinese", "korean"] },
-        { w: "Peace and Plenty", c: ["chinese", "korean"] },
-        { w: "Eternal Spring", c: ["chinese", "korean"] },
-        { w: "Clear Brightness", c: ["chinese", "korean"] },
-        { w: "Harmony", c: ["chinese", "korean"] },
-        { w: "Abundance", c: ["chinese", "korean"] },
-        { w: "Good Fortune", c: ["chinese", "korean"] },
-        { w: "Joyful Arrival", c: ["chinese", "korean"] }
-      ]
-    },
-    welcomePhrase: {
-      entries: [
-        { w: "Welcome Guests", x: 2, c: ["chinese"] },
-        { w: "Guests Return", c: ["chinese"] },
-        { w: "Joyful Arrival", c: ["chinese"] },
-        { w: "Gathered Friends", c: ["chinese"] },
-        { w: "Long Road's End", c: ["chinese"] }
-      ]
-    },
-    eastNature: {
-      entries: [
-        { w: "Jade River", c: ["chinese", "korean", "japanese"] },
-        { w: "Willow Bank", c: ["chinese", "korean", "japanese"] },
-        { w: "Plum Blossom", c: ["chinese", "korean", "japanese"] },
-        { w: "Bamboo Grove", c: ["chinese", "korean", "japanese"] },
-        { w: "Moon Pavilion", c: ["chinese", "korean", "japanese"] },
-        { w: "Golden Crane", c: ["chinese", "korean", "japanese"] },
-        { w: "Pine Wind", c: ["chinese", "korean", "japanese"] },
-        { w: "Maple", c: ["chinese", "korean", "japanese"] },
-        { w: "Cherry Blossom", c: ["chinese", "korean", "japanese"] },
-        { w: "Snow Country", c: ["chinese", "korean", "japanese"] },
-        { w: "Crane", c: ["chinese", "korean", "japanese"] },
-        { w: "Magpie", c: ["chinese", "korean", "japanese"] },
-        { w: "Autumn Moon", c: ["chinese", "korean", "japanese"] },
-        { w: "Spring Rain", c: ["chinese", "korean", "japanese"] },
-        { w: "Mountain Mist", c: ["chinese", "korean", "japanese"] }
-      ]
-    },
-    oasisAnchor: {
-      entries: [
-        { w: "Rose", c: ["arabic-persian"] },
-        { w: "Garden", c: ["arabic-persian"] },
-        { w: "Fountain", c: ["arabic-persian"] },
-        { w: "Cypress", c: ["arabic-persian"] },
-        { w: "Nightingale", c: ["arabic-persian"] },
-        { w: "Pomegranate", c: ["arabic-persian"] },
-        { w: "Crescent", c: ["arabic-persian"] },
-        { w: "Date Palm", c: ["arabic-persian"] },
-        { w: "Two Stars", c: ["arabic-persian"] },
-        { w: "Seven Wells", c: ["arabic-persian"] }
-      ]
-    },
-    indianAnchor: {
-      entries: [
-        { w: "Lotus", x: 2, c: ["indian"] },
-        { w: "Garden", c: ["indian"] },
-        { w: "River", c: ["indian"] },
-        { w: "Peacock", c: ["indian"] },
-        { w: "Mango Grove", c: ["indian"] },
-        { w: "Banyan", c: ["indian"] },
-        { w: "Moonlight", c: ["indian"] },
-        { w: "Jasmine", c: ["indian"] },
-        { w: "Monsoon", c: ["indian"] }
-      ]
-    },
-    "buildingWord:defence": {
-      entries: [
-        { w: "Castle", x: 3 },
-        { w: "Tower", x: 3 },
-        { w: "Keep" },
-        { w: "Fort" },
-        { w: "Fortress" },
-        { w: "Citadel" },
-        { w: "Bastion" },
-        { w: "Hold" },
-        { w: "Watchtower" },
-        { w: "Gatehouse" },
-        { w: "Barbican", e: ["MD", "EM"] },
-        { w: "Motte", e: ["MD"], c: ["british"] },
-        { w: "Ring Fort", e: ["AN", "MD"], c: ["celtic"] },
-        { w: "Hill Fort", e: ["AN"] },
-        { w: "Tower House", e: ["MD", "EM"], c: ["british"], r: ["SBL", "SLO", "NTH"] },
-        { w: "Peel Tower", e: ["MD", "EM"], c: ["british"], r: ["SBL", "NTH"] },
-        { w: "Broch", e: ["AN"], c: ["british"], r: ["SHH", "NSI"] },
-        { w: "Battery", e: ["EM", "ST"] },
-        { w: "Redoubt", e: ["EM", "ST"] },
-        { w: "Bunker", e: ["MO"] }
-      ]
-    },
-    "buildingWord:residence": {
-      entries: [
-        { w: "Hall", x: 3 },
-        { w: "Manor", x: 2 },
-        { w: "House", x: 2 },
-        { w: "Palace" },
-        { w: "Court" },
-        { w: "Grange", th: ["rural"] },
-        { w: "Lodge" },
-        { w: "Villa", c: ["roman"] },
-        { w: "Longhouse", c: ["norse"] },
-        { w: "Great House" },
-        { w: "Mead Hall", e: ["AN", "MD"], c: ["anglo-saxon", "norse"] },
-        { w: "Pavilion", c: ["chinese", "japanese", "korean", "indian"] },
-        { w: "Courtyard Palace", c: ["chinese", "arabic-persian"] },
-        { w: "Palace Compound", c: ["ethiopian", "west-african"] },
-        { w: "Royal Enclosure", c: ["bantu"] },
-        { w: "Felt Palace", c: ["steppe"] },
-        { w: "Mansion", e: ["EM", "ST", "MO"] },
-        { w: "Villa", e: ["MO"] }
-      ]
-    },
-    "buildingWord:faith": {
-      entries: [
-        { w: "Temple", x: 2 },
-        { w: "Shrine", x: 2 },
-        { w: "Sanctuary" },
-        { w: "Monastery" },
-        { w: "Hermitage" },
-        { w: "Church", x: 3, c: ["christian"] },
-        { w: "Chapel", x: 2, c: ["christian"] },
-        { w: "Minster", c: ["christian"] },
-        { w: "Abbey", c: ["christian"] },
-        { w: "Priory", c: ["christian"] },
-        { w: "Cathedral", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["christian"] },
-        { w: "Friary", c: ["christian"] },
-        { w: "Pyramid Temple", c: ["aztec", "maya"] },
-        { w: "Relic Mound", c: ["indian", "chinese", "japanese", "korean"] },
-        { w: "Sky Platform", c: ["aztec", "maya"] }
-      ]
-    },
-    "buildingWord:civic": {
-      entries: [
-        { w: "Hall", x: 2 },
-        { w: "Guildhall", e: ["MD", "EM"] },
-        { w: "Moot Hall", e: ["MD"], c: ["british"] },
-        { w: "Market Hall" },
-        { w: "Exchange" },
-        { w: "Court House" },
-        { w: "Customs House", th: ["maritime"] },
-        { w: "Toll House", th: ["road"] },
-        { w: "Mint" },
-        { w: "Treasury" },
-        { w: "Town Hall", e: ["ST", "MO"] },
-        { w: "Corn Exchange", e: ["ST"] },
-        { w: "Assembly Rooms", e: ["EM", "ST"] },
-        { w: "Civic Centre", e: ["MO"] },
-        { w: "Forum", c: ["roman"] },
-        { w: "Basilica", c: ["roman"] },
-        { w: "Council House", c: ["maya", "aztec"] },
-        { w: "Meeting House", e: ["MO"], c: ["polynesian"] }
-      ]
-    },
-    "buildingWord:crossing": {
-      entries: [
-        { w: "Bridge", x: 4 },
-        { w: "Ford" },
-        { w: "Ferry" },
-        { w: "Causeway" },
-        { w: "Viaduct", e: ["ST"] },
-        { w: "Aqueduct Bridge", c: ["roman"] },
-        { w: "Packhorse Bridge", e: ["MD", "EM"], c: ["british"] },
-        { w: "Swing Bridge", e: ["ST"] },
-        { w: "Stepping Stones", t: ["light"] }
-      ]
-    },
-    "buildingWord:water": {
-      entries: [
-        { w: "Well", x: 4 },
-        { w: "Spring", x: 2 },
-        { w: "Fountain", x: 2 },
-        { w: "Conduit" },
-        { w: "Cistern" },
-        { w: "Pump", e: ["EM", "ST"] },
-        { w: "Step Well", c: ["indian"] },
-        { w: "Water Tank", c: ["indian"] },
-        { w: "Water Channel", c: ["arabic-persian"] },
-        { w: "Aqueduct", c: ["roman", "greek-byzantine", "aztec"] },
-        { w: "Reservoir", e: ["ST", "MO"] },
-        { w: "Waterworks", e: ["ST"] },
-        { w: "Baths", c: ["roman", "arabic-persian"] },
-        { w: "Baths", e: ["ST"], c: ["!roman", "!arabic-persian"] }
-      ]
-    },
-    "buildingWord:works": {
-      entries: [
-        { w: "Mill", x: 4 },
-        { w: "Watermill" },
-        { w: "Windmill", e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Forge" },
-        { w: "Kiln" },
-        { w: "Quarry" },
-        { w: "Mine" },
-        { w: "Saltworks" },
-        { w: "Tannery" },
-        { w: "Ropewalk", e: ["EM", "ST"] },
-        { w: "Brewery" },
-        { w: "Foundry", e: ["ST"] },
-        { w: "Works", e: ["ST", "MO"] },
-        { w: "Engine House", e: ["ST"] },
-        { w: "Pithead", e: ["ST"] },
-        { w: "Gasworks", e: ["ST"] },
-        { w: "Factory", e: ["MO"] }
-      ]
-    },
-    "buildingWord:learning": {
-      entries: [
-        { w: "School", x: 2 },
-        { w: "College" },
-        { w: "Academy" },
-        { w: "Library", x: 2 },
-        { w: "Scriptorium", e: ["MD"] },
-        { w: "House of Learning" },
-        { w: "Observatory", e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Institute", e: ["ST"] },
-        { w: "Museum", e: ["ST", "MO"] },
-        { w: "Infirmary", e: ["EM", "ST"] },
-        { w: "Hospital", e: ["ST", "MO"] },
-        { w: "Almshouse", e: ["MD", "EM", "ST"], c: ["christian"] },
-        { w: "Hospice", e: ["MD"], c: ["christian"] },
-        { w: "House of Life", c: ["egyptian"] },
-        { w: "Hall of Learning", c: ["indian"] }
-      ]
-    },
-    "buildingWord:confinement": {
-      entries: [
-        { w: "Gaol", x: 2 },
-        { w: "Prison" },
-        { w: "Lock-up" },
-        { w: "Tolbooth", c: ["british"], rx: { SLO: 3, SBL: 3, SHH: 3 } },
-        { w: "Bridewell", e: ["EM", "ST"], c: ["british"] },
-        { w: "Workhouse", t: ["grim"], e: ["ST"] },
-        { w: "Dungeon", e: ["MD", "EM"] },
-        { w: "Oubliette", e: ["MD", "EM"] }
-      ]
-    },
-    "buildingWord:maritime": {
-      entries: [
-        { w: "Lighthouse", x: 3 },
-        { w: "Light", x: 3 },
-        { w: "Beacon", x: 2 },
-        { w: "Harbour Light" },
-        { w: "Lantern" },
-        { w: "Watch Tower" },
-        { w: "Daymark" },
-        { w: "Lightship", e: ["ST", "MO"] }
-      ]
-    },
-    buildingQual: {
-      entries: [
-        { w: "Old", x: 3 },
-        { w: "New", x: 2 },
-        { w: "Great", x: 2 },
-        { w: "Little" },
-        { w: "High" },
-        { w: "Round" },
-        { w: "Long" },
-        { w: "White", x: 2 },
-        { w: "Black" },
-        { w: "Red", x: 2 },
-        { w: "Grey", x: 2 },
-        { w: "Golden" },
-        { w: "Silver" },
-        { w: "Green" },
-        { w: "Upper" },
-        { w: "Lower" },
-        { w: "Broken", t: ["grim"] },
-        { w: "Ruined", t: ["grim"] },
-        { w: "Crooked", t: ["light"] },
-        { w: "Leaning", t: ["light"] },
-        { w: "Hollow", t: ["strange"] },
-        { w: "Burnt", t: ["grim"] },
-        { w: "Drowned", t: ["strange"] },
-        { w: "King's" },
-        { w: "Queen's" }
-      ]
-    },
-    follyOwner: {
-      entries: [
-        { w: "Sir {surname}", x: 2 },
-        { w: "Lady {surname}" },
-        { w: "Lord {surname}" },
-        { w: "Squire {surname}" },
-        { w: "Old {surname}" },
-        { w: "Mad {surname}", t: ["light"] },
-        { w: "Captain {surname}" }
-      ]
-    },
-    holyWellPrefix: {
-      entries: [
-        { w: "Lady", x: 2, c: ["christian"] },
-        { w: "Saint {holy}", c: ["christian"] },
-        { w: "Holy", c: ["christian"] },
-        { w: "Priest's", c: ["christian"] },
-        { w: "Monk's", c: ["christian"] },
-        { w: "Hermit's", c: ["christian"] }
-      ]
-    },
-    steampunkLandmark: {
-      entries: [
-        { w: "Aether Spire", e: ["ST"], sty: ["steampunk"] },
-        { w: "Clockwork Tower", e: ["ST"], sty: ["steampunk"] },
-        { w: "Difference Engine Hall", e: ["ST"], sty: ["steampunk"] },
-        { w: "Airship Mast", e: ["ST"], sty: ["steampunk"] },
-        { w: "Orrery Hall", e: ["ST"], sty: ["steampunk"] },
-        { w: "Brass Observatory", e: ["ST"], sty: ["steampunk"] },
-        { w: "Pneumatic Exchange", e: ["ST"], sty: ["steampunk"] },
-        { w: "Glass Exhibition Palace", e: ["ST"], sty: ["steampunk"] },
-        { w: "Gasometer Tower", e: ["ST"], sty: ["steampunk"] }
-      ]
-    },
-    sciFiLandmark: {
-      entries: [
-        { w: "Spire", e: ["NF", "IS"] },
-        { w: "Arcology", e: ["NF", "IS"] },
-        { w: "Dome", e: ["NF", "IS"] },
-        { w: "Hab Module", e: ["NF", "IS"] },
-        { w: "Hydroponic Bay", e: ["NF", "IS"] },
-        { w: "Sky Elevator", e: ["NF", "IS"] },
-        { w: "Landing Tower", e: ["NF", "IS"] },
-        { w: "Reactor Hall", e: ["NF", "IS"] },
-        { w: "Observation Ring", e: ["NF", "IS"] },
-        { w: "Archive Core", e: ["NF", "IS"] },
-        { w: "Relay Mast", e: ["NF", "IS"] },
-        { w: "Beacon", e: ["NF", "IS"] },
-        { w: "Dock Ring", e: ["NF", "IS"] },
-        { w: "Ice Works", e: ["NF", "IS"] },
-        { w: "Refinery", e: ["NF", "IS"] },
-        { w: "Shipyard", e: ["NF", "IS"] },
-        { w: "Array", e: ["NF", "IS"] },
-        { w: "Tether Head", e: ["NF", "IS"] },
-        { w: "Ladder Foot", e: ["NF", "IS"] }
-      ]
-    },
-    eastVirtue: {
-      entries: [
-        { w: "Lasting Peace", c: ["chinese", "korean", "japanese"] },
-        { w: "Clear Brightness", c: ["chinese", "korean", "japanese"] },
-        { w: "Heavenly Calm", c: ["chinese", "korean", "japanese"] },
-        { w: "Eternal Spring", c: ["chinese", "korean", "japanese"] },
-        { w: "Serene Light", c: ["chinese", "korean", "japanese"] },
-        { w: "Pure Harmony", c: ["chinese", "korean", "japanese"] },
-        { w: "Gathered Virtue", c: ["chinese", "korean", "japanese"] },
-        { w: "Distant Mountains", c: ["chinese", "korean", "japanese"] },
-        { w: "Listening Pines", c: ["chinese", "korean", "japanese"] },
-        { w: "Silver Moon", c: ["chinese", "korean", "japanese"] }
-      ]
-    },
-    castleBird: {
-      entries: [
-        { w: "Egret", c: ["japanese"] },
-        { w: "Crane", c: ["japanese"] },
-        { w: "Heron", c: ["japanese"] },
-        { w: "Swallow", c: ["japanese"] },
-        { w: "Kite", c: ["japanese"] },
-        { w: "Hawk", c: ["japanese"] }
-      ]
-    },
-    indianPalaceWord: {
-      entries: [
-        { w: "Mirrors", c: ["indian"] },
-        { w: "Lotus", c: ["indian"] },
-        { w: "Moon", c: ["indian"] },
-        { w: "Clouds", c: ["indian"] },
-        { w: "Peacock", c: ["indian"] },
-        { w: "Pearl", c: ["indian"] },
-        { w: "Sun", c: ["indian"] },
-        { w: "Jasmine", c: ["indian"] }
-      ]
-    },
-    oasisNoun: {
-      entries: [
-        { w: "Fountains", c: ["arabic-persian"] },
-        { w: "Roses", c: ["arabic-persian"] },
-        { w: "Cypresses", c: ["arabic-persian"] },
-        { w: "Pomegranates", c: ["arabic-persian"] },
-        { w: "Nightingales", c: ["arabic-persian"] },
-        { w: "Stars", c: ["arabic-persian"] },
-        { w: "Mirrors", c: ["arabic-persian"] },
-        { w: "Gardens", c: ["arabic-persian"] }
-      ]
-    },
-    "buildingFixed:defence": {
-      entries: [
-        { w: "Drum Tower", x: 15, c: ["chinese"] },
-        { w: "Bell Tower", x: 15, c: ["chinese"] }
-      ]
-    },
-    "buildingFixed:residence": {
-      entries: [
-        { w: "Hill Enclosure", x: 15, c: ["bantu"] }
-      ]
-    },
-    "buildingFixed:faith": {
-      entries: []
-    },
-    "buildingFixed:civic": {
-      entries: [
-        { w: "Exhibition Palace", x: 15, e: ["ST"] }
-      ]
-    },
-    "buildingFixed:crossing": {
-      entries: [
-        { w: "Devil's Bridge", x: 2, t: ["strange"], e: ["MD", "EM"], c: ["british"] }
-      ]
-    },
-    "buildingFixed:water": {
-      entries: [
-        { w: "Wishing Well", x: 2, t: ["light"], e: ["EM", "ST", "MO", "NF", "IS"], c: ["british", "general"] }
-      ]
-    },
-    "buildingFixed:works": {
-      entries: []
-    },
-    "buildingFixed:learning": {
-      entries: []
-    },
-    "buildingFixed:confinement": {
-      entries: []
-    },
-    "buildingFixed:maritime": {
-      entries: []
-    },
-    "monumentWord:cross": {
-      entries: [
-        { w: "Cross", x: 5, c: ["christian"] },
-        { w: "High Cross", x: 2, e: ["MD", "EM"], c: ["christian"] },
-        { w: "Preaching Cross", e: ["MD", "EM"], c: ["british"] },
-        { w: "Market Cross", x: 2, e: ["MD", "EM"], c: ["british"] },
-        { w: "Butter Cross", e: ["EM"], c: ["british"] },
-        { w: "Mercat Cross", x: 3, c: ["british"], r: ["SBL", "SLO", "SHH", "NSI"] },
-        { w: "Wayside Cross", c: ["christian"] },
-        { w: "Wheel Cross", c: ["british"], rx: { COR: 3 } },
-        { w: "Stump Cross", t: ["plain"], c: ["british"] },
-        { w: "Churchyard Cross", e: ["MD", "EM"], c: ["christian"] },
-        { w: "Memorial Cross", e: ["ST", "MO"], c: ["christian"] }
-      ]
-    },
-    "monumentWord:column": {
-      entries: [
-        { w: "Column", x: 4 },
-        { w: "Pillar", x: 2 },
-        { w: "Monument", x: 2, e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Victory Column", t: ["grand"], e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Memorial Column", e: ["ST", "MO"] },
-        { w: "Plinth", t: ["plain"], e: ["MO", "NF", "IS"] }
-      ]
-    },
-    "monumentWord:obelisk": {
-      entries: [
-        { w: "Obelisk", x: 5 },
-        { w: "Needle", x: 2 },
-        { w: "Memorial Spire", e: ["ST", "MO"] }
-      ]
-    },
-    "monumentWord:arch": {
-      entries: [
-        { w: "Arch", x: 4 },
-        { w: "Gateway", x: 2 },
-        { w: "Triumphal Arch", x: 3, t: ["grand"], e: ["AN"], c: ["roman"] },
-        { w: "Triumphal Arch", t: ["grand"], e: ["EM", "ST", "MO", "NF", "IS"], c: ["!roman"] },
-        { w: "Memorial Arch", e: ["ST", "MO"] },
-        { w: "Memorial Archway", x: 3, c: ["chinese", "korean"] },
-        { w: "Victory Gate", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian", "arabic-persian"] }
-      ]
-    },
-    "monumentWord:statue": {
-      entries: [
-        { w: "Statue", x: 5 },
-        { w: "Equestrian Statue", x: 2, t: ["grand"], e: ["AN", "EM", "ST", "MO", "NF", "IS"] },
-        { w: "Bust", e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Colossus", x: 2, t: ["grand"], e: ["AN"] },
-        { w: "Colossus", x: 0.3, t: ["grand"], e: ["MD", "EM", "ST", "MO", "NF", "IS"] },
-        { w: "Figure" }
-      ]
-    },
-    "monumentWord:stone": {
-      entries: [
-        { w: "Stone", x: 5 },
-        { w: "Standing Stone", x: 3, e: ["AN", "MD"] },
-        { w: "Stones", x: 2, e: ["AN", "MD"] },
-        { w: "Stone Circle", e: ["AN"] },
-        { w: "Stone Row", e: ["AN"], c: ["british"] },
-        { w: "Rune Stone", x: 2, e: ["MD"], c: ["norse"] },
-        { w: "Picture Stone", e: ["AN", "MD"], c: ["norse"] },
-        { w: "Cross-Slab", e: ["MD"], c: ["celtic"] },
-        { w: "Ogham Stone", e: ["AN", "MD"], c: ["celtic"] },
-        { w: "Stele", c: ["egyptian", "maya", "ethiopian", "chinese", "korean", "greek-byzantine"] },
-        { w: "Boundary Stone", t: ["plain"], e: ["AN", "MD", "EM", "ST"] },
-        { w: "Marker Stone", t: ["plain"] },
-        { w: "Hoar Stone", e: ["AN", "MD"], c: ["british"] },
-        { w: "Logan Stone", t: ["strange"], c: ["british"], rx: { COR: 3 } }
-      ]
-    },
-    "monumentWord:tomb": {
-      entries: [
-        { w: "Barrow", x: 3, e: ["AN", "MD"], c: ["british", "norse", "general"] },
-        { w: "Long Barrow", e: ["AN"], c: ["british"] },
-        { w: "Cairn", x: 2, e: ["AN", "MD"] },
-        { w: "Mound", x: 2 },
-        { w: "Burial Mound", x: 2, c: ["chinese", "japanese", "korean", "slavic", "steppe"] },
-        { w: "Tumulus", e: ["EM", "ST"] },
-        { w: "Howe", c: ["norse"], rx: { NTH: 2, NSI: 2 } },
-        { w: "Low", c: ["anglo-saxon"], rx: { NTH: 2, EMD: 2, WMM: 2 } },
-        { w: "Grave", e: ["AN", "MD"], c: ["british"] },
-        { w: "Quoit", e: ["AN"], c: ["british"], rx: { COR: 3 } },
-        { w: "Tomb", x: 2 },
-        { w: "Mausoleum", x: 2, e: ["EM", "ST", "MO"] },
-        { w: "Mausoleum", x: 2, e: ["AN"], c: ["roman", "greek-byzantine", "egyptian"] },
-        { w: "Pyramid", e: ["AN"], c: ["egyptian"] },
-        { w: "Pyramid", x: 0.5, e: ["EM", "ST"], c: ["british"] }
-      ]
-    },
-    "monumentWord:memorial": {
-      entries: [
-        { w: "Memorial", x: 5 },
-        { w: "War Memorial", x: 3, e: ["MO"] },
-        { w: "Cenotaph", x: 2, e: ["MO"] },
-        { w: "Memorial Fountain", e: ["ST", "MO"] },
-        { w: "Drinking Fountain", e: ["ST"] },
-        { w: "Clock Tower", x: 2, e: ["ST", "MO"] },
-        { w: "Jubilee Clock", e: ["ST"], c: ["british"] },
-        { w: "Memorial Wall", e: ["MO", "NF", "IS"] },
-        { w: "Eternal Flame", t: ["grand"], e: ["MO", "NF", "IS"] }
-      ]
-    },
-    "monumentWord:folly": {
-      entries: [
-        { w: "Folly", x: 5, c: ["british", "general"] },
-        { w: "Tower", x: 3 },
-        { w: "Temple", x: 2 },
-        { w: "Ruin" },
-        { w: "Grotto" },
-        { w: "Rotunda" },
-        { w: "Prospect Tower" },
-        { w: "Hermitage", x: 0.5 },
-        { w: "Eyecatcher", x: 0.5 },
-        { w: "Belvedere", x: 0.5 }
-      ]
-    },
-    "monumentFixed:cross": {
-      entries: [
-        { w: "Market Cross", x: 5, e: ["MD", "EM"], c: ["british"] },
-        { w: "High Cross", x: 2, e: ["MD", "EM"], c: ["christian"] },
-        { w: "Butter Cross", e: ["EM"], c: ["british"] },
-        { w: "Mercat Cross", x: 4, c: ["british"], r: ["SBL", "SLO", "SHH", "NSI"] },
-        { w: "Weeping Cross", t: ["strange"], c: ["british"] },
-        { w: "Stump Cross", c: ["british"] },
-        { w: "White Cross" },
-        { w: "Queen's Cross", t: ["grand"], e: ["MD"], c: ["british"] }
-      ]
-    },
-    "monumentFixed:column": {
-      entries: [
-        { w: "the Monument", e: ["EM", "ST"] },
-        { w: "Jubilee Column", e: ["ST"] }
-      ]
-    },
-    "monumentFixed:statue": {
-      entries: [
-        { w: "the Fisherman", t: ["light"], th: ["maritime"] },
-        { w: "the Miner", e: ["ST", "MO"] },
-        { w: "the Drover", th: ["rural"] },
-        { w: "the Soldier", t: ["grim"], e: ["MO"] },
-        { w: "the Shepherd", th: ["rural"] },
-        { w: "the Watcher", t: ["strange"] },
-        { w: "the Weeping Woman", t: ["grim"] },
-        { w: "the Sentinel", t: ["grand"] },
-        { w: "the Old Man", t: ["light"] }
-      ]
-    },
-    "monumentFixed:stone": {
-      entries: [
-        { w: "Standing Stone", x: 3, e: ["AN", "MD"] },
-        { w: "Long Stone", x: 2 },
-        { w: "Grey Stone" },
-        { w: "Hoar Stone", e: ["AN", "MD"], c: ["british"] },
-        { w: "Logan Stone", t: ["strange"], c: ["british"], rx: { COR: 3 } },
-        { w: "Boundary Stone", t: ["plain"] },
-        { w: "Wishing Stone", t: ["strange"] },
-        { w: "Oath Stone", e: ["AN", "MD"] }
-      ]
-    },
-    "monumentFixed:folly": {
-      entries: [
-        { w: "Sham Castle", t: ["light"], e: ["EM", "ST"], c: ["british"] },
-        { w: "Sham Ruin", e: ["EM", "ST"] },
-        { w: "Sham Abbey", t: ["light"], e: ["EM", "ST"], c: ["british"] },
-        { w: "the Eyecatcher", e: ["EM", "ST"] },
-        { w: "the Pepperpot", t: ["light"], c: ["british"] },
-        { w: "the Grotto" },
-        { w: "Shell House", t: ["light"] },
-        { w: "the Hermitage" },
-        { w: "Prospect Tower" }
-      ]
-    },
-    "monumentFixed:figure": {
-      entries: [
-        { w: "the Long Man", x: 2 },
-        { w: "the Giant", x: 2 },
-        { w: "the Old Man" },
-        { w: "the Hill Man" },
-        { w: "the Chalk Giant" },
-        { w: "Troy Town", x: 3 },
-        { w: "Mizmaze", x: 2 },
-        { w: "Turf Maze", x: 2 },
-        { w: "Walls of Troy" },
-        { w: "Shepherd's Race", t: ["light"] }
-      ]
-    },
-    monumentQual: {
-      entries: [
-        { w: "Old", x: 3 },
-        { w: "Great", x: 2 },
-        { w: "High", x: 2 },
-        { w: "White", x: 2 },
-        { w: "Grey", x: 2 },
-        { w: "Black" },
-        { w: "Red" },
-        { w: "Golden" },
-        { w: "Marble" },
-        { w: "Bronze", e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Iron", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Long" },
-        { w: "Tall" },
-        { w: "Little" },
-        { w: "King's" },
-        { w: "Queen's" },
-        { w: "Hoar", e: ["AN", "MD"], c: ["british"] },
-        { w: "Broken", t: ["grim"] },
-        { w: "Fallen", t: ["grim"] },
-        { w: "Leaning", t: ["light"] },
-        { w: "Crooked", t: ["light"] },
-        { w: "Lonely", t: ["strange"] },
-        { w: "Weeping", t: ["strange"] },
-        { w: "Whispering", t: ["strange"] }
-      ]
-    },
-    monumentEvent: {
-      entries: [
-        { w: "Victory", x: 3, t: ["grand"] },
-        { w: "Peace", x: 2 },
-        { w: "Jubilee", x: 2, e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Coronation", t: ["grand"], e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Union", e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Deliverance", e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Liberty", e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Reform", e: ["ST"] },
-        { w: "Founding", x: 2 },
-        { w: "Armistice", e: ["MO"] },
-        { w: "Flood", t: ["grim"] },
-        { w: "Great Fire", t: ["grim"] },
-        { w: "Plague", t: ["grim"] },
-        { w: "Famine", t: ["grim"] },
-        { w: "Siege", t: ["grim"] },
-        { w: "Storm", t: ["grim"], th: ["maritime"] },
-        { w: "Lifeboat", e: ["ST", "MO"], th: ["maritime"] }
-      ]
-    },
-    monumentFallen: {
-      entries: [
-        { w: "Fallen", x: 3, t: ["grim"] },
-        { w: "Drowned", t: ["grim"], th: ["maritime"] },
-        { w: "Lost", t: ["strange"] },
-        { w: "Miners", e: ["ST", "MO"] },
-        { w: "Fishermen", th: ["maritime"] },
-        { w: "Lifeboatmen", e: ["ST", "MO"], th: ["maritime"] },
-        { w: "Volunteers", e: ["ST", "MO"] }
-      ]
-    },
-    monumentVirtue: {
-      entries: [
-        { w: "Concord", x: 2 },
-        { w: "Friendship", x: 2 },
-        { w: "Harmony" },
-        { w: "Liberty" },
-        { w: "Fame" },
-        { w: "Victory" },
-        { w: "Philosophy" },
-        { w: "Piety" },
-        { w: "Peace" },
-        { w: "the Muses" }
-      ]
-    },
-    statueMaterial: {
-      entries: [
-        { w: "Stone", x: 3 },
-        { w: "Bronze", x: 2, e: ["AN", "EM", "ST", "MO", "NF", "IS"] },
-        { w: "Marble", e: ["AN", "EM", "ST", "MO", "NF", "IS"] },
-        { w: "Iron", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Golden", t: ["grand"] },
-        { w: "Brass", t: ["light"], e: ["ST", "MO", "NF", "IS"] }
-      ]
-    },
-    stoneFolk: {
-      entries: [
-        { w: "Maidens", x: 2, t: ["strange"], e: ["AN", "MD"], c: ["british"] },
-        { w: "Sisters", x: 2, t: ["strange"], e: ["AN", "MD"], c: ["british"] },
-        { w: "Brothers", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
-        { w: "Pipers", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
-        { w: "Dancers", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
-        { w: "Ladies", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
-        { w: "Men", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
-        { w: "Kings", t: ["strange"], e: ["AN", "MD"], c: ["british"] },
-        { w: "Sentinels", t: ["strange"], e: ["AN", "MD"], c: ["british"] }
-      ]
-    },
-    figureColour: {
-      entries: [
-        { w: "White", x: 6 },
-        { w: "Red" },
-        { w: "Black", x: 0.5, t: ["strange"] }
-      ]
-    },
-    figureBeast: {
-      entries: [
-        { w: "Horse", x: 6 },
-        { w: "Stag" },
-        { w: "Lion" },
-        { w: "Bull" },
-        { w: "Hound" },
-        { w: "Dragon", x: 0.5 }
-      ]
-    },
-    junctionWord: {
-      entries: [
-        { w: "Cross", x: 2, e: ["MD", "EM"] },
-        { w: "Corner", x: 2, e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Place", e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Square", x: 2, e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Green", e: ["MD", "EM", "ST"], th: ["rural"] },
-        { w: "Circus", x: 1.5, e: ["ST", "MO"] },
-        { w: "Junction", e: ["ST", "MO", "NF"] },
-        { w: "Roundabout", x: 3, e: ["MO", "NF"] },
-        { w: "Plaza", e: ["NF", "IS"] },
-        { w: "Concourse", e: ["NF", "IS"] }
-      ]
-    },
-    steampunkMonument: {
-      entries: [
-        { w: "Clockwork Colossus", x: 2, e: ["ST"], sty: ["steampunk"] },
-        { w: "Brass Titan", e: ["ST"], sty: ["steampunk"] },
-        { w: "Aether Obelisk", e: ["ST"], sty: ["steampunk"] },
-        { w: "Great Orrery", e: ["ST"], sty: ["steampunk"] },
-        { w: "Lightning Spire", e: ["ST"], sty: ["steampunk"] },
-        { w: "Engine Memorial", e: ["ST"], sty: ["steampunk"] }
-      ]
-    },
-    sfMonumentWord: {
-      entries: [
-        { w: "Monument", x: 2 },
-        { w: "Stone" },
-        { w: "Obelisk" },
-        { w: "Marker" }
-      ]
-    },
-    sfRelic: {
-      entries: [
-        { w: "Old Lander", x: 2 },
-        { w: "First Rover" },
-        { w: "Last Rocket" },
-        { w: "Colony Bell" }
-      ]
-    },
-    warObject: {
-      entries: [
-        { w: "Salt Wells" },
-        { w: "Crown" },
-        { w: "Bridges" },
-        { w: "Ford" },
-        { w: "Bells" },
-        { w: "Silver Mines" },
-        { w: "Three Rivers" },
-        { w: "Succession" },
-        { w: "Marches" },
-        { w: "Grain" },
-        { w: "Wool" },
-        { w: "Two Queens" },
-        { w: "Broken Oath" },
-        { w: "Stolen Bride", t: ["light"] },
-        { w: "Red Banner" },
-        { w: "Seven Towers" },
-        { w: "Black Ships" },
-        { w: "Lost Heir" },
-        { w: "Mill", t: ["light"] },
-        { w: "Ferry", t: ["light"] },
-        { w: "Pig", t: ["light"] }
-      ]
-    },
-    warAnimal: {
-      entries: [
-        { w: "Pig", t: ["light"] },
-        { w: "Goose", t: ["light"] },
-        { w: "Cow", t: ["light"] },
-        { w: "Goat", t: ["light"] },
-        { w: "Cat", t: ["light"] },
-        { w: "Dog", t: ["light"] },
-        { w: "Pigeon", t: ["light"] }
-      ]
-    },
-    battleSite: {
-      entries: [
-        { w: "Ford", x: 2 },
-        { w: "Bridge", x: 2 },
-        { w: "Hill" },
-        { w: "Field", x: 2 },
-        { w: "Moor" },
-        { w: "Heath" },
-        { w: "Marsh" },
-        { w: "Pass" },
-        { w: "Crossroads" },
-        { w: "Wood" },
-        { w: "Wall" },
-        { w: "Gate" },
-        { w: "Shore" },
-        { w: "Mill" },
-        { w: "Stones" }
-      ]
-    },
-    rebelGarment: {
-      entries: [
-        { w: "Ribbon" },
-        { w: "Cap" },
-        { w: "Sash" },
-        { w: "Scarf" },
-        { w: "Cockade" },
-        { w: "Feather" },
-        { w: "Hood" },
-        { w: "Glove" },
-        { w: "Apron" }
-      ]
-    },
-    disaster: {
-      entries: [
-        { w: "Fire", x: 2 },
-        { w: "Plague", x: 2 },
-        { w: "Flood", x: 2 },
-        { w: "Famine", x: 2 },
-        { w: "Frost" },
-        { w: "Drought" },
-        { w: "Storm" },
-        { w: "Pestilence" },
-        { w: "Hunger" },
-        { w: "Sickness" },
-        { w: "Quake" },
-        { w: "Blight" },
-        { w: "Ash" },
-        { w: "Locusts", c: ["arabic-persian", "egyptian", "west-african", "ethiopian", "indian"] }
-      ]
-    },
-    collapseNoun: {
-      entries: [
-        { w: "Fall" },
-        { w: "Sundering" },
-        { w: "Breaking" },
-        { w: "Burning" },
-        { w: "Sack" },
-        { w: "Ruin" },
-        { w: "Unmaking" },
-        { w: "Scattering" },
-        { w: "Silence" },
-        { w: "Drowning", t: ["strange"] }
-      ]
-    },
-    crisisNoun: {
-      entries: [
-        { w: "Troubles" },
-        { w: "Disturbance" },
-        { w: "Interregnum" },
-        { w: "Anarchy", t: ["grim"] },
-        { w: "Schism" },
-        { w: "Regency" },
-        { w: "Long Winter" },
-        { w: "Hard Years" }
-      ]
-    },
-    migrationNoun: {
-      entries: [
-        { w: "Great Migration" },
-        { w: "Long Walk", t: ["grim"] },
-        { w: "Crossing" },
-        { w: "Exodus" },
-        { w: "Wandering" },
-        { w: "Landing" },
-        { w: "Coming" },
-        { w: "Return" }
-      ]
-    },
-    eraNoun: {
-      entries: [
-        { w: "Gold", x: 2 },
-        { w: "Plenty" },
-        { w: "Peace" },
-        { w: "Commerce" },
-        { w: "Learning" },
-        { w: "Ash" },
-        { w: "Iron", x: 2 },
-        { w: "Storm" },
-        { w: "Silence" },
-        { w: "Hunger" },
-        { w: "Ruin" },
-        { w: "Night" },
-        { w: "Return" },
-        { w: "Rebuilding" },
-        { w: "Thaw" },
-        { w: "Second Dawn" },
-        { w: "Rekindling" },
-        { w: "Origins" },
-        { w: "Dawn" },
-        { w: "Heroes" },
-        { w: "Legends" },
-        { w: "Ancestors" },
-        { w: "First Fire" },
-        { w: "Emergence" },
-        { w: "Flood" },
-        { w: "Crowns" },
-        { w: "Thrones" },
-        { w: "Empire" },
-        { w: "Kings" },
-        { w: "Faith" },
-        { w: "Oaths" },
-        { w: "Revelation" },
-        { w: "Frontier" },
-        { w: "Settlement" },
-        { w: "Roads" },
-        { w: "Crossing" },
-        { w: "Salt" },
-        { w: "Steel" },
-        { w: "Grain" },
-        { w: "Steam", e: ["ST"] },
-        { w: "Smoke", e: ["ST"] },
-        { w: "Progress", e: ["ST"] },
-        { w: "Invention", e: ["ST"] },
-        { w: "Gaslight", e: ["ST"] },
-        { w: "Brass", e: ["ST"] },
-        { w: "Aether", e: ["ST"], sty: ["steampunk"] },
-        { w: "Machine", e: ["MO"] },
-        { w: "Information", e: ["MO"] },
-        { w: "Reconstruction", e: ["MO"] },
-        { w: "Expansion", e: ["NF", "IS"] },
-        { w: "Contact", e: ["NF", "IS"] },
-        { w: "Diaspora", e: ["NF", "IS"] },
-        { w: "Uplift", e: ["NF", "IS"] },
-        { w: "Long Night", e: ["NF", "IS"] }
-      ]
-    },
-    metalAge: {
-      entries: [
-        { w: "Gold" },
-        { w: "Silver" },
-        { w: "Bronze" },
-        { w: "Iron" },
-        { w: "Copper" },
-        { w: "Lead", t: ["grim"] },
-        { w: "Glass", t: ["strange"] },
-        { w: "Steel", e: ["ST", "MO", "NF", "IS"] }
-      ]
-    },
-    eastEraWord: {
-      entries: [
-        { w: "Great Peace", x: 2, c: ["chinese", "japanese", "korean"] },
-        { w: "Lasting Peace", c: ["chinese", "japanese", "korean"] },
-        { w: "Bright Rule", c: ["chinese", "japanese", "korean"] },
-        { w: "Enlightened Rule", c: ["chinese", "japanese", "korean"] },
-        { w: "Heavenly Harmony", c: ["chinese", "japanese", "korean"] },
-        { w: "Eternal Prosperity", c: ["chinese", "japanese", "korean"] },
-        { w: "Celebrated Peace", c: ["chinese", "japanese", "korean"] },
-        { w: "Shining Virtue", c: ["chinese", "japanese", "korean"] },
-        { w: "Abundant Harvest", c: ["chinese", "japanese", "korean"] },
-        { w: "Restored Order", c: ["chinese", "japanese", "korean"] },
-        { w: "Clear Peace", c: ["chinese", "japanese", "korean"] },
-        { w: "Long Peace", c: ["chinese", "japanese", "korean"] }
-      ]
-    },
-    cycleElement: {
-      entries: [
-        { w: "Wood", c: ["chinese", "japanese", "korean"] },
-        { w: "Fire", c: ["chinese", "japanese", "korean"] },
-        { w: "Earth", c: ["chinese", "japanese", "korean"] },
-        { w: "Metal", c: ["chinese", "japanese", "korean"] },
-        { w: "Water", c: ["chinese", "japanese", "korean"] }
-      ]
-    },
-    cycleAnimal: {
-      entries: [
-        { w: "Rat", c: ["chinese", "japanese", "korean"] },
-        { w: "Ox", c: ["chinese", "japanese", "korean"] },
-        { w: "Tiger", c: ["chinese", "japanese", "korean"] },
-        { w: "Rabbit", c: ["chinese", "japanese", "korean"] },
-        { w: "Dragon", c: ["chinese", "japanese", "korean"] },
-        { w: "Snake", c: ["chinese", "japanese", "korean"] },
-        { w: "Horse", c: ["chinese", "japanese", "korean"] },
-        { w: "Goat", c: ["chinese", "japanese", "korean"] },
-        { w: "Monkey", c: ["chinese", "japanese", "korean"] },
-        { w: "Rooster", c: ["chinese", "japanese", "korean"] },
-        { w: "Dog", c: ["chinese", "japanese", "korean"] },
-        { w: "Pig", c: ["chinese", "japanese", "korean"] }
-      ]
-    },
-    yearThing: {
-      entries: [
-        { w: "Locusts", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
-        { w: "Comet", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
-        { w: "Flood", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
-        { w: "Sandstorm", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
-        { w: "Camels", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
-        { w: "Two Moons", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
-        { w: "Silence", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
-        { w: "Black Rain", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
-        { w: "Falling Stars", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] },
-        { w: "Salt", c: ["arabic-persian", "egyptian", "ethiopian", "west-african"] }
-      ]
-    },
-    sunOrdinal: {
-      entries: [
-        { w: "Fifth", x: 0.3, c: ["aztec", "maya"] },
-        { w: "Sixth", x: 2, c: ["aztec", "maya"] },
-        { w: "Seventh", c: ["aztec", "maya"] },
-        { w: "Eighth", c: ["aztec", "maya"] },
-        { w: "Ninth", c: ["aztec", "maya"] },
-        { w: "Thirteenth", c: ["aztec", "maya"] }
-      ]
-    },
-    chronicleSeason: {
-      entries: [
-        { w: "Spring" },
-        { w: "Summer" },
-        { w: "Autumn" },
-        { w: "Winter" },
-        { w: "Harvest" },
-        { w: "Midwinter" }
-      ]
-    },
-    "eventFixed:war": {
-      entries: [
-        { w: "Gate Wars", e: ["IS"] },
-        { w: "War of the Long Night", e: ["NF", "IS"] },
-        { w: "Brothers' War" },
-        { w: "Belt War", e: ["NF", "IS"] },
-        { w: "Ring War", e: ["NF", "IS"] }
-      ]
-    },
-    "eventFixed:battle": {
-      entries: []
-    },
-    "eventFixed:rebellion": {
-      entries: []
-    },
-    "eventFixed:treaty": {
-      entries: []
-    },
-    "eventFixed:crisis": {
-      entries: []
-    },
-    "eventFixed:migration": {
-      entries: [
-        { w: "First Contact", t: ["strange"], e: ["NF", "IS"] },
-        { w: "Great Crossing", e: ["IS"] }
-      ]
-    },
-    "eventFixed:disaster": {
-      entries: [
-        { w: "Quarantine Years", t: ["grim"], e: ["NF", "IS"] }
-      ]
-    },
-    "eventFixed:collapse": {
-      entries: [
-        { w: "Collapse", t: ["strange"], e: ["NF", "IS"] },
-        { w: "Long Night", t: ["strange"], e: ["NF", "IS"] },
-        { w: "Silence", t: ["strange"], e: ["NF", "IS"] },
-        { w: "Gate Fall", t: ["strange"], e: ["IS"] }
-      ]
-    },
-    "eventFixed:era": {
-      entries: [
-        { w: "New Fire", c: ["aztec", "maya"] }
-      ]
-    },
-    divineFigure: {
-      entries: [
-        { w: "Lord", x: 3, g: "m" },
-        { w: "King", g: "m" },
-        { w: "Father", x: 2, g: "m" },
-        { w: "Master", g: "m" },
-        { w: "Prince", g: "m" },
-        { w: "Old Man", t: ["light"], g: "m" },
-        { w: "Lady", x: 3, g: "f" },
-        { w: "Queen", g: "f" },
-        { w: "Mother", x: 2, g: "f" },
-        { w: "Mistress", g: "f" },
-        { w: "Princess", g: "f" },
-        { w: "Old Woman", t: ["light"], g: "f" },
-        { w: "One", x: 2, g: "n" },
-        { w: "Keeper", x: 2, g: "n" },
-        { w: "Guardian", g: "n" },
-        { w: "Voice", g: "n" },
-        { w: "Eye", g: "n" },
-        { w: "Hand", g: "n" },
-        { w: "Watcher", g: "n" }
-      ]
-    },
-    divineQuality: {
-      entries: [
-        { w: "Hidden", x: 2 },
-        { w: "Silent" },
-        { w: "Wise" },
-        { w: "Shining" },
-        { w: "Burning" },
-        { w: "Patient" },
-        { w: "Sleeping" },
-        { w: "Laughing" },
-        { w: "Weeping" },
-        { w: "Hungry", t: ["grim"] },
-        { w: "Nameless", t: ["strange"] },
-        { w: "Faceless", t: ["strange"] },
-        { w: "Ancient" },
-        { w: "First" },
-        { w: "Last" },
-        { w: "Wandering" },
-        { w: "Blind", t: ["strange"] },
-        { w: "Golden" },
-        { w: "Pale" },
-        { w: "Smiling" },
-        { w: "Watching" },
-        { w: "Twice-Born", t: ["strange"] },
-        { w: "Unsleeping" },
-        { w: "Starborn", sty: ["high-fantasy"] },
-        { w: "Undying", sty: ["high-fantasy"] }
-      ]
-    },
-    divineVerb: {
-      entries: [
-        { w: "Waits", x: 2 },
-        { w: "Remembers", x: 2 },
-        { w: "Watches" },
-        { w: "Weaves" },
-        { w: "Hungers", t: ["grim"] },
-        { w: "Sings" },
-        { w: "Listens" },
-        { w: "Walks Beneath" },
-        { w: "Keeps the Flame" },
-        { w: "Counts the Dead" },
-        { w: "Opens Doors" },
-        { w: "Sleeps Below" },
-        { w: "Speaks Twice" },
-        { w: "Wears the Sun" },
-        { w: "Carries the Moon" },
-        { w: "Drowns the Proud", t: ["grim"] }
-      ]
-    },
-    bodyNumber: {
-      entries: [
-        { w: "Thousand", x: 2 },
-        { w: "Hundred" },
-        { w: "Seven" },
-        { w: "Nine" },
-        { w: "Four" },
-        { w: "Three" },
-        { w: "Many" }
-      ]
-    },
-    bodyPart: {
-      entries: [
-        { w: "Eyed", x: 2 },
-        { w: "Handed" },
-        { w: "Faced", x: 2 },
-        { w: "Armed" },
-        { w: "Headed" },
-        { w: "Tongued", t: ["strange"] },
-        { w: "Winged" }
-      ]
-    },
-    divineKin: {
-      entries: [
-        { w: "Father", x: 2, g: "m" },
-        { w: "Brother", g: "m" },
-        { w: "Son", g: "m" },
-        { w: "Grandfather", g: "m" },
-        { w: "Mother", x: 2, g: "f" },
-        { w: "Sister", g: "f" },
-        { w: "Daughter", g: "f" },
-        { w: "Grandmother", g: "f" },
-        { w: "Kin", g: "n" },
-        { w: "Child", g: "n" },
-        { w: "Elder", g: "n" }
-      ]
-    },
-    pantheonNoun: {
-      entries: [
-        { w: "Gods", x: 2 },
-        { w: "Powers" },
-        { w: "Host", x: 2 },
-        { w: "Court" },
-        { w: "Circle" },
-        { w: "Kindred" },
-        { w: "Children" },
-        { w: "Elders" },
-        { w: "Thrones" },
-        { w: "Choir" }
-      ]
-    },
-    pantheonQuality: {
-      entries: [
-        { w: "Old", x: 2 },
-        { w: "Bright" },
-        { w: "Hidden" },
-        { w: "Elder" },
-        { w: "Silent" },
-        { w: "Shining" },
-        { w: "Deep" },
-        { w: "Wild" },
-        { w: "High" },
-        { w: "Low" },
-        { w: "First" },
-        { w: "Sleeping" },
-        { w: "Nameless" }
-      ]
-    },
-    sacredLand: {
-      entries: [
-        { w: "Mountain", x: 3 },
-        { w: "Hill" },
-        { w: "Grove", x: 2 },
-        { w: "Spring", x: 2 },
-        { w: "Well" },
-        { w: "Lake" },
-        { w: "Cave" },
-        { w: "Island" },
-        { w: "Stone" },
-        { w: "Stones" },
-        { w: "Tree" },
-        { w: "Peak" },
-        { w: "Valley" },
-        { w: "Cliff" },
-        { w: "Waterfall" },
-        { w: "Forest" },
-        { w: "Desert", c: ["arabic-persian", "egyptian", "west-african", "steppe"] },
-        { w: "Steppe", c: ["steppe"] },
-        { w: "Moon", e: ["NF", "IS"] },
-        { w: "Asteroid", e: ["NF", "IS"] },
-        { w: "Derelict", e: ["NF", "IS"] },
-        { w: "Station Shrine", e: ["NF", "IS"] },
-        { w: "Comet", e: ["NF", "IS"] },
-        { w: "Star", e: ["NF", "IS"] },
-        { w: "Ring", e: ["NF", "IS"] },
-        { w: "Wreck", e: ["NF", "IS"] },
-        { w: "Beacon", e: ["NF", "IS"] },
-        { w: "Floating Island", sty: ["high-fantasy"] },
-        { w: "Sky Well", sty: ["high-fantasy"] }
-      ]
-    },
-    sacredQuality: {
-      entries: [
-        { w: "Holy", x: 2 },
-        { w: "Sacred", x: 2 },
-        { w: "Silent" },
-        { w: "Shining" },
-        { w: "Blessed" },
-        { w: "Weeping" },
-        { w: "Singing" },
-        { w: "Hidden" },
-        { w: "Burning" },
-        { w: "Dreaming" },
-        { w: "Forbidden", t: ["grim"] },
-        { w: "Whispering" }
-      ]
-    },
-    oracleWord: {
-      entries: [
-        { w: "Oracle", x: 2 },
-        { w: "Seat" },
-        { w: "Voice" },
-        { w: "Mouth", t: ["strange"] },
-        { w: "Eye" },
-        { w: "Pool of Seeing" },
-        { w: "Speaking Stone" }
-      ]
-    },
-    sacredVirtue: {
-      entries: [
-        { w: "Mercy" },
-        { w: "Healing" },
-        { w: "Plenty" },
-        { w: "Truth" },
-        { w: "Wisdom" },
-        { w: "Peace" },
-        { w: "Victory" },
-        { w: "Return" },
-        { w: "Seeing" },
-        { w: "Forgetting", t: ["strange"] },
-        { w: "Dreams" }
-      ]
-    },
-    cultureDivineAnimal: {
-      entries: [
-        { w: "Wolf", c: ["general", "anglo-saxon", "norse", "celtic", "norman-british", "roman", "slavic", "steppe", "arabic-persian", "ethiopian"] },
-        { w: "Raven", c: ["general", "norse", "celtic"] },
-        { w: "Serpent", c: ["general", "greek-byzantine", "aztec"] },
-        { w: "Bear", c: ["general", "norse", "celtic", "norman-british", "roman", "slavic", "steppe", "japanese", "korean"] },
-        { w: "Stag", c: ["general", "roman"] },
-        { w: "Owl", c: ["general", "greek-byzantine", "aztec", "maya"] },
-        { w: "Eagle", c: ["general", "norse", "celtic", "roman", "greek-byzantine", "steppe", "arabic-persian", "ethiopian", "aztec"] },
-        { w: "Bull", c: ["general", "anglo-saxon", "celtic", "roman", "greek-byzantine", "indian"] },
-        { w: "Hare", c: ["general", "anglo-saxon"] },
-        { w: "Swan", c: ["general", "norse", "celtic", "norman-british", "slavic", "indian"] },
-        { w: "Ox", c: ["anglo-saxon", "norse", "celtic", "roman", "chinese", "ethiopian"] },
-        { w: "Cow", c: ["anglo-saxon"] },
-        { w: "Swine", c: ["anglo-saxon"] },
-        { w: "Sheep", c: ["anglo-saxon", "norse"] },
-        { w: "Goat", c: ["anglo-saxon", "norse"] },
-        { w: "Horse", c: ["anglo-saxon", "norse", "celtic", "roman", "slavic", "steppe", "arabic-persian", "japanese", "korean"] },
-        { w: "Colt", c: ["anglo-saxon"] },
-        { w: "Calf", c: ["anglo-saxon"] },
-        { w: "Lamb", c: ["anglo-saxon"] },
-        { w: "Hound", c: ["anglo-saxon", "celtic", "norman-british"] },
-        { w: "Hen", c: ["anglo-saxon"] },
-        { w: "Goose", c: ["anglo-saxon"] },
-        { w: "Ewe", c: ["anglo-saxon"] },
-        { w: "Hart", c: ["anglo-saxon", "norse", "norman-british"] },
-        { w: "Hind", c: ["anglo-saxon"] },
-        { w: "Fox", c: ["anglo-saxon", "roman", "slavic", "japanese"] },
-        { w: "Badger", c: ["anglo-saxon"] },
-        { w: "Beaver", c: ["anglo-saxon", "slavic"] },
-        { w: "Otter", c: ["anglo-saxon", "norse"] },
-        { w: "Boar", c: ["anglo-saxon", "norse", "celtic", "norman-british", "roman", "greek-byzantine", "slavic", "indian", "japanese", "korean"] },
-        { w: "Deer", c: ["anglo-saxon", "celtic", "indian", "chinese", "japanese", "korean", "aztec", "maya"] },
-        { w: "Roe", c: ["anglo-saxon"] },
-        { w: "Buck", c: ["anglo-saxon"] },
-        { w: "Seal", c: ["norse"] },
-        { w: "Whale", c: ["norse"] },
-        { w: "Salmon", c: ["norse", "celtic"] },
-        { w: "Elk", c: ["norse", "slavic"] },
-        { w: "Gull", c: ["norse"] },
-        { w: "Crane", c: ["celtic", "slavic", "chinese", "japanese", "korean", "ethiopian"] },
-        { w: "Hawk", c: ["celtic", "arabic-persian", "japanese"] },
-        { w: "Pig", c: ["celtic"] },
-        { w: "Cat", c: ["celtic", "egyptian"] },
-        { w: "Lion", c: ["norman-british", "roman", "greek-byzantine", "arabic-persian", "indian", "ethiopian", "bantu", "west-african"] },
-        { w: "Falcon", c: ["norman-british", "roman", "slavic", "steppe", "arabic-persian", "egyptian"] },
-        { w: "Crow", c: ["roman"] },
-        { w: "Dolphin", c: ["greek-byzantine"] },
-        { w: "Sable", c: ["slavic"] },
-        { w: "Aurochs", c: ["slavic"] },
-        { w: "Grey Wolf", c: ["steppe"] },
-        { w: "Snow Leopard", c: ["steppe"] },
-        { w: "Camel", c: ["steppe", "arabic-persian"] },
-        { w: "Gazelle", c: ["arabic-persian"] },
-        { w: "Oryx", c: ["arabic-persian"] },
-        { w: "Ostrich", c: ["arabic-persian"] },
-        { w: "Leopard", c: ["arabic-persian", "ethiopian", "bantu", "west-african"] },
-        { w: "Ibex", c: ["arabic-persian", "ethiopian"] },
-        { w: "Elephant", c: ["indian", "ethiopian", "bantu", "west-african"] },
-        { w: "Tiger", c: ["indian", "chinese", "korean"] },
-        { w: "Peacock", c: ["indian"] },
-        { w: "Snake", c: ["indian", "maya"] },
-        { w: "Cobra", c: ["indian", "egyptian"] },
-        { w: "Monkey", c: ["indian", "chinese", "japanese", "maya"] },
-        { w: "Parrot", c: ["indian"] },
-        { w: "Crocodile", c: ["indian", "egyptian", "bantu", "west-african"] },
-        { w: "Dragon", c: ["chinese", "japanese", "korean"] },
-        { w: "Phoenix", c: ["chinese"] },
-        { w: "Carp", c: ["chinese", "japanese", "korean"] },
-        { w: "Tortoise", c: ["chinese", "japanese"] },
-        { w: "White Horse", c: ["chinese"] },
-        { w: "Golden Rooster", c: ["chinese"] },
-        { w: "Qilin", c: ["chinese"] },
-        { w: "Heron", c: ["japanese", "aztec", "maya"] },
-        { w: "Pheasant", c: ["japanese", "korean"] },
-        { w: "Cormorant", c: ["japanese"] },
-        { w: "Magpie", c: ["korean"] },
-        { w: "Swallow", c: ["korean"] },
-        { w: "Jackal", c: ["egyptian"] },
-        { w: "Ibis", c: ["egyptian"] },
-        { w: "Scarab", c: ["egyptian"] },
-        { w: "Ram", c: ["egyptian"] },
-        { w: "Lioness", c: ["egyptian"] },
-        { w: "Vulture", c: ["egyptian", "west-african"] },
-        { w: "Hyena", c: ["ethiopian", "bantu", "west-african"] },
-        { w: "Gelada", c: ["ethiopian"] },
-        { w: "Buffalo", c: ["bantu", "west-african"] },
-        { w: "Hippopotamus", c: ["bantu", "west-african"] },
-        { w: "Impala", c: ["bantu"] },
-        { w: "Eland", c: ["bantu"] },
-        { w: "Python", c: ["bantu", "west-african"] },
-        { w: "Zebra", c: ["bantu"] },
-        { w: "Giraffe", c: ["bantu"] },
-        { w: "Kudu", c: ["bantu"] },
-        { w: "Rhinoceros", c: ["bantu"] },
-        { w: "Baboon", c: ["bantu"] },
-        { w: "Fish Eagle", c: ["bantu"] },
-        { w: "Antelope", c: ["bantu", "west-african"] },
-        { w: "Hornbill", c: ["bantu", "west-african"] },
-        { w: "Monitor Lizard", c: ["west-african"] },
-        { w: "Catfish", c: ["west-african"] },
-        { w: "Ant", c: ["west-african"] },
-        { w: "Coyote", c: ["aztec"] },
-        { w: "Jaguar", c: ["aztec", "maya"] },
-        { w: "Rabbit", c: ["aztec"] },
-        { w: "Grasshopper", c: ["aztec"] },
-        { w: "Hummingbird", c: ["aztec", "maya"] },
-        { w: "Turkey", c: ["aztec"] },
-        { w: "Ocelot", c: ["aztec"] },
-        { w: "Dog", c: ["aztec"] },
-        { w: "Butterfly", c: ["aztec"] },
-        { w: "Fish", c: ["aztec"] },
-        { w: "Frog", c: ["aztec"] },
-        { w: "Duck", c: ["aztec"] },
-        { w: "Quail", c: ["aztec"] },
-        { w: "Snail", c: ["aztec"] },
-        { w: "Quetzal", c: ["maya"] },
-        { w: "Turtle", c: ["maya"] },
-        { w: "Peccary", c: ["maya"] },
-        { w: "Macaw", c: ["maya"] },
-        { w: "Bat", c: ["maya"] },
-        { w: "Caiman", c: ["maya"] },
-        { w: "Tapir", c: ["maya"] }
-      ]
-    },
-    "deityFixed:deity": {
-      entries: []
-    },
-    "deityFixed:pantheon": {
-      entries: [
-        { w: "the Twins" },
-        { w: "the Makers" },
-        { w: "the Elder Kin" }
-      ]
-    },
-    "deityFixed:place": {
-      entries: []
-    },
-    seaColour: {
-      entries: [
-        { w: "Black", x: 3 },
-        { w: "White", x: 2 },
-        { w: "Red", x: 2 },
-        { w: "Green", x: 2 },
-        { w: "Grey", x: 2 },
-        { w: "Blue" },
-        { w: "Yellow" },
-        { w: "Silver", t: ["grand"] },
-        { w: "Golden", t: ["grand"] }
-      ],
-      cultureExtra: {
-        "greek-byzantine": [
-          { w: "Wine-Dark", t: ["grand", "strange"], e: ["AN"] }
-        ]
-      }
-    },
-    seaQuality: {
-      entries: [
-        { w: "Great", x: 3 },
-        { w: "Narrow", x: 2 },
-        { w: "Inner", x: 2 },
-        { w: "Outer", x: 2 },
-        { w: "Middle" },
-        { w: "Long" },
-        { w: "Broad" },
-        { w: "Still" },
-        { w: "Shallow" },
-        { w: "Quiet" },
-        { w: "Restless", t: ["strange"] },
-        { w: "Hidden", t: ["strange"] },
-        { w: "Lonely", t: ["grim"] },
-        { w: "Bitter", t: ["grim"], bt: "dry" },
-        { w: "Dead", x: 0.5, t: ["grim"] },
-        { w: "Frozen", bt: "ice" },
-        { w: "Warm", bt: "warm" },
-        { w: "Peaceful", t: ["light"] },
-        { w: "Endless", t: ["grand"] }
-      ]
-    },
-    oceanQuality: {
-      entries: [
-        { w: "Great", x: 3 },
-        { w: "Outer", x: 2 },
-        { w: "Encircling", t: ["grand", "strange"], e: ["AN", "MD"] },
-        { w: "Endless", t: ["grand"] },
-        { w: "Boundless", t: ["grand"] },
-        { w: "Peaceful" },
-        { w: "Silent", t: ["strange"] },
-        { w: "Grey" },
-        { w: "Dark", t: ["grim"] }
-      ]
-    },
-    oceanOf: {
-      entries: [
-        { w: "Storms", x: 2 },
-        { w: "Darkness", t: ["grim"] },
-        { w: "Mists" },
-        { w: "Winds" },
-        { w: "Fogs" },
-        { w: "the World" },
-        { w: "the Sunset" },
-        { w: "Ice", bt: "ice" },
-        { w: "the Dead", x: 0.3, t: ["grim"] }
-      ]
-    },
-    seaCreature: {
-      entries: [
-        { w: "Seal", x: 3 },
-        { w: "Whale", x: 3 },
-        { w: "Gull", x: 2 },
-        { w: "Cormorant" },
-        { w: "Gannet" },
-        { w: "Puffin", t: ["light"], bt: "cliff" },
-        { w: "Otter" },
-        { w: "Herring", pl: "Herring" },
-        { w: "Cod", pl: "Cod" },
-        { w: "Salmon", pl: "Salmon" },
-        { w: "Mackerel", pl: "Mackerel" },
-        { w: "Crab" },
-        { w: "Lobster" },
-        { w: "Oyster" },
-        { w: "Eel" },
-        { w: "Dolphin" },
-        { w: "Porpoise" },
-        { w: "Tern" },
-        { w: "Kittiwake" },
-        { w: "Heron" },
-        { w: "Skua", t: ["grim"] },
-        { w: "Eider", bt: "ice" },
-        { w: "Walrus", bt: "ice" },
-        { w: "Shark", t: ["grim"], bt: "warm" },
-        { w: "Turtle", bt: "warm" },
-        { w: "Pelican", bt: "warm" }
-      ]
-    },
-    lakeCreature: {
-      entries: [
-        { w: "Swan", x: 3 },
-        { w: "Heron", x: 2 },
-        { w: "Pike", pl: "Pike" },
-        { w: "Trout", pl: "Trout" },
-        { w: "Char", pl: "Char", bt: "upland" },
-        { w: "Otter" },
-        { w: "Crane" },
-        { w: "Duck" },
-        { w: "Goose", pl: "Geese" },
-        { w: "Grebe" },
-        { w: "Coot" },
-        { w: "Kingfisher" },
-        { w: "Eel" },
-        { w: "Diver", bt: "ice" },
-        { w: "Beaver", e: ["AN", "MD"] },
-        { w: "Frog", t: ["light"] },
-        { w: "Crocodile", t: ["grim"], bt: "warm" },
-        { w: "Hippo", bt: "warm" },
-        { w: "Flamingo", bt: "dry" },
-        { w: "Pelican", bt: "warm" }
-      ]
-    },
-    shoreShape: {
-      entries: [
-        { w: "Horn", x: 2 },
-        { w: "Hook", x: 2 },
-        { w: "Nose" },
-        { w: "Tongue" },
-        { w: "Elbow" },
-        { w: "Knuckle" },
-        { w: "Thumb" },
-        { w: "Tooth" },
-        { w: "Comb" },
-        { w: "Saddle" },
-        { w: "Anvil" },
-        { w: "Arrow" },
-        { w: "Crescent" },
-        { w: "Sleeve" }
-      ]
-    },
-    lakeShape: {
-      entries: [
-        { w: "Moon", x: 2 },
-        { w: "Crescent" },
-        { w: "Horseshoe" },
-        { w: "Mirror" },
-        { w: "Eye" },
-        { w: "Harp" },
-        { w: "Sleeve" }
-      ],
-      cultureExtra: {
-        japanese: [
-          { w: "Lute" },
-          { w: "Fan" }
-        ],
-        chinese: [
-          { w: "Ear" },
-          { w: "Fan" }
-        ],
-        korean: [
-          { w: "Ear" }
-        ]
-      }
-    },
-    explorerMood: {
-      entries: [
-        { w: "Plenty", x: 2 },
-        { w: "Hope", x: 2 },
-        { w: "Good Hope" },
-        { w: "Disappointment", x: 2 },
-        { w: "Desolation", x: 2, t: ["grim"] },
-        { w: "Farewell", x: 2 },
-        { w: "Turnagain" },
-        { w: "Deliverance" },
-        { w: "Providence" },
-        { w: "Mercy" },
-        { w: "Fortune" },
-        { w: "Patience" },
-        { w: "Welcome" },
-        { w: "Refuge" },
-        { w: "Rescue" },
-        { w: "Foulweather" },
-        { w: "Repulse", t: ["grim"] },
-        { w: "Despair", t: ["grim"] },
-        { w: "Tribulation", t: ["grim"] },
-        { w: "Poverty", t: ["grim"] },
-        { w: "Flattery", t: ["light"] },
-        { w: "Contentment", t: ["light"] },
-        { w: "Doubtful", t: ["light"] }
-      ]
-    },
-    coastGoods: {
-      entries: [
-        { w: "Gold", x: 3 },
-        { w: "Ivory", x: 2 },
-        { w: "Pepper" },
-        { w: "Grain" },
-        { w: "Spice" },
-        { w: "Amber" },
-        { w: "Pearl", bt: "warm" },
-        { w: "Coral", bt: "tropic" },
-        { w: "Salt" },
-        { w: "Tin" },
-        { w: "Silver" }
-      ]
-    },
-    grimCoast: {
-      entries: [
-        { w: "Skeleton", x: 2, t: ["grim"], bt: "dry" },
-        { w: "Wreckers'", t: ["grim"] },
-        { w: "Widow's", t: ["grim"] },
-        { w: "Bone", t: ["grim"] },
-        { w: "Storm", t: ["grim"] },
-        { w: "Shipwreck", t: ["grim"] },
-        { w: "Gallows", t: ["grim"] },
-        { w: "Drowned", t: ["grim"] },
-        { w: "Ghost", t: ["grim"] }
-      ]
-    },
-    endWord: {
-      entries: [
-        { w: "Island's", x: 3 },
-        { w: "World's" },
-        { w: "Earth's" }
-      ]
-    },
-    stackGroup: {
-      entries: [
-        { w: "Needles", x: 2 },
-        { w: "Maidens", x: 2 },
-        { w: "Sisters", x: 2 },
-        { w: "Brothers" },
-        { w: "Monks" },
-        { w: "Friars" },
-        { w: "Bishops" },
-        { w: "Teeth" },
-        { w: "Fingers" },
-        { w: "Sentinels" },
-        { w: "Giants" },
-        { w: "Old Women", t: ["light"] }
-      ]
-    },
-    coveFolk: {
-      entries: [
-        { w: "Smugglers", x: 2, t: ["light"] },
-        { w: "Fishermen", x: 2 },
-        { w: "Pirates", t: ["light"] },
-        { w: "Wreckers", t: ["grim"] },
-        { w: "Monks" },
-        { w: "Pilgrims" }
-      ]
-    },
-    folkUncanny: {
-      entries: [
-        { w: "Devil's", x: 3 },
-        { w: "Giant's", x: 2 },
-        { w: "Witch's" },
-        { w: "Mermaid's" },
-        { w: "Dead Man's", t: ["grim"] },
-        { w: "Hag's", t: ["grim"] },
-        { w: "Fiddler's", t: ["light"] },
-        { w: "Piper's", t: ["light"] },
-        { w: "Wizard's", t: ["strange"] }
-      ]
-    },
-    devilFeature: {
-      entries: [
-        { w: "Rock", x: 2 },
-        { w: "Bellows" },
-        { w: "Frying Pan", t: ["light"] },
-        { w: "Chimney" },
-        { w: "Kitchen" },
-        { w: "Throat" },
-        { w: "Punchbowl" },
-        { w: "Cauldron" },
-        { w: "Hole" }
-      ]
-    },
-    narrowsWord: {
-      entries: [
-        { w: "Iron", x: 2 },
-        { w: "Stone" },
-        { w: "Long" },
-        { w: "Black" },
-        { w: "Grey" },
-        { w: "Crooked" },
-        { w: "Twin" },
-        { w: "Upper" },
-        { w: "Lower" },
-        { w: "Bitter", t: ["grim"] },
-        { w: "Golden", t: ["grand"] }
-      ]
-    },
-    gateWord: {
-      entries: [
-        { w: "Golden", x: 2 },
-        { w: "Iron", x: 2 },
-        { w: "Narrow" },
-        { w: "Western" },
-        { w: "Eastern" },
-        { w: "Brass" },
-        { w: "Silver" },
-        { w: "Stone" }
-      ]
-    },
-    fordBeast: {
-      entries: [
-        { w: "Ox", x: 2 },
-        { w: "Cow" },
-        { w: "Heifer" },
-        { w: "Horse" },
-        { w: "Goat" },
-        { w: "Ram" }
-      ]
-    },
-    bayQuality: {
-      entries: [
-        { w: "Long", x: 2 },
-        { w: "Broad", x: 2 },
-        { w: "Deep" },
-        { w: "Sandy", x: 2 },
-        { w: "Stony" },
-        { w: "Fair" },
-        { w: "Calm" },
-        { w: "Shingle" },
-        { w: "Crooked" },
-        { w: "Round" },
-        { w: "Hidden" },
-        { w: "Quiet" },
-        { w: "Wide" },
-        { w: "Little" },
-        { w: "Shell" },
-        { w: "Smooth" }
-      ]
-    },
-    islandQuality: {
-      entries: [
-        { w: "Long", x: 2 },
-        { w: "Flat", x: 2 },
-        { w: "Green", x: 2 },
-        { w: "Steep" },
-        { w: "High" },
-        { w: "Low" },
-        { w: "Fair" },
-        { w: "Burnt" },
-        { w: "Bare" },
-        { w: "Rough" },
-        { w: "Black" },
-        { w: "White" },
-        { w: "Round" },
-        { w: "Little" },
-        { w: "Great" },
-        { w: "Holy", c: ["christian"] },
-        { w: "Lonely", t: ["grim"] }
-      ]
-    },
-    shoreQuality: {
-      entries: [
-        { w: "Long", x: 2 },
-        { w: "Broad" },
-        { w: "Black" },
-        { w: "White" },
-        { w: "Red" },
-        { w: "Golden" },
-        { w: "Silver" },
-        { w: "Shell" },
-        { w: "Shingle" },
-        { w: "Pebble" },
-        { w: "Stony" },
-        { w: "Sandy" },
-        { w: "High" },
-        { w: "Low" },
-        { w: "Steep" },
-        { w: "Crooked" },
-        { w: "Wide" }
-      ]
-    },
-    lakeQuality: {
-      entries: [
-        { w: "Long", x: 2 },
-        { w: "Round" },
-        { w: "Still" },
-        { w: "Deep" },
-        { w: "Great" },
-        { w: "Little" },
-        { w: "Upper" },
-        { w: "Lower" },
-        { w: "Silver" },
-        { w: "Hidden", t: ["strange"] },
-        { w: "Glass", t: ["strange"] },
-        { w: "Bitter", bt: "dry" },
-        { w: "Salt", bt: "dry" }
-      ]
-    },
-    lakeFuse: {
-      entries: [
-        { w: "Grass" },
-        { w: "Butter" },
-        { w: "Reed" },
-        { w: "Rush" },
-        { w: "Ash" },
-        { w: "Alder" },
-        { w: "Swan" },
-        { w: "Hern" },
-        { w: "Crane" },
-        { w: "Pike" },
-        { w: "Eel" },
-        { w: "Mill" },
-        { w: "Black" },
-        { w: "Brad" },
-        { w: "Cold" },
-        { w: "Thorn" }
-      ]
-    },
-    boatWord: {
-      entries: [
-        { w: "Dogger", e: ["MD", "EM"] },
-        { w: "Buss", e: ["MD", "EM"] },
-        { w: "Cog", e: ["MD"] },
-        { w: "Smack", e: ["EM", "ST"] },
-        { w: "Lugger", e: ["EM", "ST"] },
-        { w: "Hooker", e: ["EM", "ST"] },
-        { w: "Collier", e: ["EM", "ST"] },
-        { w: "Coble", e: ["EM", "ST"], rt: "scar" },
-        { w: "Drifter", e: ["ST", "MO"] },
-        { w: "Trawler", e: ["ST", "MO"] }
-      ]
-    },
-    pitWord: {
-      entries: [
-        { w: "Silver", x: 2 },
-        { w: "Sole" },
-        { w: "Herring" },
-        { w: "Ling" },
-        { w: "Cod" },
-        { w: "Black" }
-      ]
-    },
-    depthNumber: {
-      entries: [
-        { w: "Fourteens", x: 2 },
-        { w: "Forties", x: 2 },
-        { w: "Eighteens" },
-        { w: "Twenties" },
-        { w: "Thirties" },
-        { w: "Fifties" },
-        { w: "Sixties" }
-      ]
-    },
-    lengthAdj: {
-      entries: [
-        { w: "Broad", x: 2 },
-        { w: "Long", x: 2 },
-        { w: "Narrow" },
-        { w: "Great" },
-        { w: "Little" },
-        { w: "Outer" },
-        { w: "Inner" }
-      ]
-    },
-    gatTrade: {
-      entries: [
-        { w: "Fisherman's", x: 2 },
-        { w: "Pilot's" },
-        { w: "Smuggler's", t: ["light"] },
-        { w: "Wherryman's" },
-        { w: "Bargeman's" },
-        { w: "Oysterman's" },
-        { w: "Shrimper's", t: ["light"] }
-      ]
-    },
-    swallowWord: {
-      entries: [
-        { w: "Swallower", x: 2 },
-        { w: "Grinder" },
-        { w: "Churn" },
-        { w: "Cauldron" },
-        { w: "Boil" },
-        { w: "Gullet", t: ["grim"] }
-      ]
-    },
-    kinCurrent: {
-      entries: [
-        { w: "Parent", x: 2, c: ["japanese"] },
-        { w: "Mother", c: ["japanese"] },
-        { w: "Child", c: ["japanese"] }
-      ]
-    },
-    seaKenning: {
-      entries: [
-        { w: "Whale Road", x: 3, c: ["anglo-saxon", "norse"] },
-        { w: "Swan Road", x: 2, c: ["anglo-saxon", "norse"] },
-        { w: "Gannet's Bath", x: 2, c: ["anglo-saxon", "norse"] },
-        { w: "Sail Road", c: ["anglo-saxon", "norse"] },
-        { w: "Seal's Bath", c: ["anglo-saxon", "norse"] },
-        { w: "Wave Field", c: ["anglo-saxon", "norse"] },
-        { w: "Fish Home", t: ["strange"], c: ["anglo-saxon", "norse"] }
-      ]
-    },
-    mariaWord: {
-      entries: [
-        { w: "Tranquillity", x: 2 },
-        { w: "Serenity", x: 2 },
-        { w: "Storms", x: 2 },
-        { w: "Clouds" },
-        { w: "Rains" },
-        { w: "Showers" },
-        { w: "Crises" },
-        { w: "Vapours" },
-        { w: "Cold" },
-        { w: "Nectar" },
-        { w: "Fertility" },
-        { w: "Moisture" },
-        { w: "Islands" },
-        { w: "Waves" },
-        { w: "Foam" },
-        { w: "Dreams" },
-        { w: "Hope" },
-        { w: "Time", t: ["strange"] },
-        { w: "Forgetting", t: ["strange"] },
-        { w: "Joy", t: ["light"] },
-        { w: "Decay", t: ["grim"] },
-        { w: "Fear", t: ["grim"] },
-        { w: "Sorrow", t: ["grim"] },
-        { w: "Death", x: 0.5, t: ["grim"] },
-        { w: "Winter" },
-        { w: "Summer" },
-        { w: "Autumn" },
-        { w: "Spring" }
-      ]
-    },
-    seaMonster: {
-      entries: [
-        { w: "Kraken", x: 3 },
-        { w: "Leviathan", x: 2 },
-        { w: "Serpent", x: 2 },
-        { w: "Siren" },
-        { w: "Dragon" }
-      ],
-      cultureExtra: {
-        celtic: [
-          { w: "Merrow" },
-          { w: "Selkie" }
-        ],
-        norse: [
-          { w: "Selkie" }
-        ]
-      }
-    },
-    cosmoSubstance: {
-      entries: [
-        { w: "Milk", x: 2, c: ["indian"] },
-        { w: "Salt", x: 2, c: ["indian"] },
-        { w: "Wine", c: ["indian"] },
-        { w: "Ghee", c: ["indian"] },
-        { w: "Curds", c: ["indian"] },
-        { w: "Sugar Cane", c: ["indian"] },
-        { w: "Sweet Water", c: ["indian"] }
-      ]
-    },
-    euphemism: {
-      entries: [
-        { w: "Hospitable", x: 2, c: ["greek-byzantine"] },
-        { w: "Kindly", c: ["greek-byzantine"] },
-        { w: "Gentle", c: ["greek-byzantine"] },
-        { w: "Friendly", c: ["greek-byzantine"] },
-        { w: "Fair", c: ["greek-byzantine"] },
-        { w: "Welcoming", t: ["light"], c: ["greek-byzantine"] }
-      ]
-    },
-    hyperColour: {
-      entries: [
-        { w: "Black", x: 2 },
-        { w: "Grey", x: 2 },
-        { w: "Silver", x: 2 },
-        { w: "Amber", x: 2 },
-        { w: "White" },
-        { w: "Red" },
-        { w: "Blue" },
-        { w: "Green" },
-        { w: "Violet" },
-        { w: "Gold" },
-        { w: "Pale" },
-        { w: "Brass", t: ["light"] }
-      ]
-    },
-    hyperAdj: {
-      entries: [
-        { w: "Blind", x: 2 },
-        { w: "Silent", x: 2 },
-        { w: "Broken", x: 2 },
-        { w: "Shifting", x: 2 },
-        { w: "False", x: 2 },
-        { w: "Long", x: 2 },
-        { w: "Hollow" },
-        { w: "Still" },
-        { w: "Restless", t: ["strange"] },
-        { w: "Bitter" },
-        { w: "Dead", t: ["grim"] },
-        { w: "Ghost", t: ["grim", "strange"] },
-        { w: "Drowned", t: ["grim"] },
-        { w: "Glass", t: ["strange"] }
-      ]
-    },
-    hyperPhysical: {
-      entries: [
-        { w: "Gravity", x: 3 },
-        { w: "Phase", x: 2 },
-        { w: "Time", x: 2 },
-        { w: "Echo", x: 2 },
-        { w: "Mirror" },
-        { w: "Mass" },
-        { w: "Causality", t: ["strange"] }
-      ]
-    },
-    weatherAdj: {
-      entries: [
-        { w: "Howling", x: 2 },
-        { w: "Wailing" },
-        { w: "Grinding" },
-        { w: "Hissing" },
-        { w: "Weeping", t: ["grim"] },
-        { w: "Shrieking", t: ["grim"] },
-        { w: "Singing", t: ["strange"] },
-        { w: "Whispering", t: ["strange"] }
-      ]
-    },
-    depthBand: {
-      entries: [
-        { w: "Forties", x: 2 },
-        { w: "Twenties" },
-        { w: "Thirties" },
-        { w: "Fifties" },
-        { w: "Sixties" },
-        { w: "Seventies" }
-      ]
-    },
-    "watersFixed:seas": {
-      entries: []
-    },
-    "watersFixed:coasts": {
-      entries: []
-    },
-    "watersFixed:charts": {
-      entries: []
-    },
-    "watersFixed:hyperspace": {
-      entries: []
-    },
-    coinMetal: {
-      entries: [
-        { w: "Gold", x: 3, v: ["h"] },
-        { w: "Silver", x: 3, c: ["!anglo-saxon", "!norse", "!slavic", "!steppe", "!arabic-persian", "!indian"], v: ["m"] },
-        { w: "Silver", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["anglo-saxon", "norse", "slavic", "steppe", "arabic-persian", "indian"], v: ["m"] },
-        { w: "Silver", x: 3, e: ["AN", "MD"], c: ["anglo-saxon", "norse", "slavic", "steppe", "arabic-persian", "indian"], v: ["h"] },
-        { w: "Electrum", e: ["AN"], c: ["greek-byzantine", "celtic", "arabic-persian"], v: ["h"] },
-        { w: "Copper", x: 2, v: ["l"] },
-        { w: "Bronze", x: 2, e: ["AN", "MD", "EM"], v: ["l"] },
-        { w: "Brass", e: ["AN"], c: ["roman"], v: ["l"] },
-        { w: "Brass", e: ["ST", "MO"], v: ["l"] },
-        { w: "Billon", e: ["MD", "EM"], v: ["l"] },
-        { w: "Iron", e: ["AN"], c: ["greek-byzantine"], v: ["l"] },
-        { w: "Iron", e: ["MD"], c: ["chinese"], v: ["l"] },
-        { w: "Iron", e: ["MO"], v: ["l"] },
-        { w: "Tin", e: ["EM", "ST"], v: ["l"] },
-        { w: "Nickel", e: ["ST", "MO"], v: ["l"] },
-        { w: "Platinum", e: ["ST"], c: ["slavic"], v: ["h"] },
-        { w: "Platinum", e: ["MO"], v: ["h"] },
-        { w: "Aluminium", e: ["MO"], v: ["l"] },
-        { w: "Moonsilver", sty: ["high-fantasy"], v: ["m"] },
-        { w: "Dragon-Gold", sty: ["high-fantasy"], v: ["h"] },
-        { w: "Star-Iron", sty: ["high-fantasy"], v: ["l"] },
-        { w: "Orichalc", sty: ["high-fantasy"], v: ["h"] },
-        { w: "Elf-Silver", sty: ["high-fantasy"], v: ["m"] },
-        { w: "Iridium", e: ["NF", "IS"], v: ["h"] },
-        { w: "Palladium", e: ["NF", "IS"], v: ["h"] },
-        { w: "Titanium", e: ["NF", "IS"], v: ["m"] },
-        { w: "Polymer", e: ["NF", "IS"], v: ["l"] }
-      ]
-    },
-    coinWord: {
-      entries: [
-        { w: "Piece", x: 3 },
-        { w: "Coin", x: 2 },
-        { w: "Penny", x: 3, c: ["british", "general", "norse"], v: ["l"] },
-        { w: "Mark", x: 2, c: ["general", "norse", "anglo-saxon", "norman-british"], v: ["m"] },
-        { w: "Crown", x: 2, c: ["general", "norman-british", "norse"], v: ["h", "m"] },
-        { w: "Noble", c: ["general", "norman-british"], v: ["h"] },
-        { w: "Royal", c: ["general", "norman-british", "iberian"], v: ["h", "m"] },
-        { w: "Sovereign", e: ["EM", "ST", "MO", "NF", "IS"], c: ["general", "norman-british"], v: ["h"] },
-        { w: "Bit", v: ["l"] },
-        { w: "Round", c: ["chinese", "japanese", "korean", "general"], v: ["m", "l"] },
-        { w: "Weight", c: ["arabic-persian", "greek-byzantine", "egyptian", "iberian"], v: ["m"] },
-        { w: "Shield", c: ["french", "iberian", "roman"], v: ["h", "m"] },
-        { w: "Solid", c: ["roman", "greek-byzantine", "french"], v: ["h", "m"] },
-        { w: "Groat", c: ["norman-british", "slavic", "roman"], v: ["m"] },
-        { w: "Treasure", c: ["chinese", "korean", "anglo-saxon"], v: ["m", "l"] },
-        { w: "Oval", c: ["japanese"], v: ["h"] },
-        { w: "Seal", c: ["indian"], v: ["h"] },
-        { w: "Golden", c: ["dutch", "slavic", "roman"], v: ["h"] },
-        { w: "Dollar", c: ["american"], v: ["m"] },
-        { w: "Dollar", e: ["ST", "MO", "NF", "IS"], c: ["general"], v: ["m"] },
-        { w: "Cent", c: ["american"], v: ["l"] },
-        { w: "Cent", e: ["MO", "NF", "IS"], c: ["general"], v: ["l"] },
-        { w: "Credit", e: ["NF", "IS"], v: ["m"] }
-      ]
-    },
-    coinEmblem: {
-      entries: [
-        { w: "Lion", x: 2 },
-        { w: "Eagle", x: 2 },
-        { w: "Hart" },
-        { w: "Boar" },
-        { w: "Horse" },
-        { w: "Bull", c: ["!indian"] },
-        { w: "Owl" },
-        { w: "Dolphin" },
-        { w: "Griffin" },
-        { w: "Ship", x: 2 },
-        { w: "Rose", x: 3, c: ["norman-british"] },
-        { w: "Lily", x: 3, c: ["french"] },
-        { w: "Thistle", c: ["norman-british"] },
-        { w: "Harp", c: ["celtic", "norman-british"] },
-        { w: "Star", c: ["!arabic-persian"] },
-        { w: "Sun" },
-        { w: "Moon", c: ["!arabic-persian"] },
-        { w: "Crown" },
-        { w: "Tower" },
-        { w: "Key" },
-        { w: "Sword" },
-        { w: "Shield" },
-        { w: "Wheel", c: ["!chinese", "!japanese", "!korean"] },
-        { w: "Wheat Ear" },
-        { w: "Oak" },
-        { w: "Laurel" },
-        { w: "Portcullis", c: ["norman-british"] },
-        { w: "Rider", x: 2 },
-        { w: "Archer", x: 3, c: ["arabic-persian"] },
-        { w: "Spearman" },
-        { w: "Elephant", c: ["indian", "west-african", "bantu"] },
-        { w: "Tiger", c: ["indian", "korean"] },
-        { w: "Dragon", x: 2, c: ["chinese", "japanese", "korean"] },
-        { w: "Phoenix", c: ["chinese"] },
-        { w: "Crane", c: ["japanese", "korean"] },
-        { w: "Turtle", c: ["greek-byzantine", "korean"] },
-        { w: "Bee", c: ["greek-byzantine"] },
-        { w: "Crab", c: ["greek-byzantine"] },
-        { w: "Ox", c: ["!indian"] },
-        { w: "Cross", x: 2, c: ["christian"] },
-        { w: "Angel", c: ["christian"] },
-        { w: "Lamb", c: ["christian"] },
-        { w: "Liberty", x: 3, c: ["american"] },
-        { w: "Bison", c: ["american"] },
-        { w: "Wyvern", sty: ["high-fantasy"] },
-        { w: "Unicorn", sty: ["high-fantasy"] },
-        { w: "Basilisk", sty: ["high-fantasy"] },
-        { w: "Wizard", sty: ["high-fantasy"] },
-        { w: "Rune", sty: ["high-fantasy"] },
-        { w: "Comet" },
-        { w: "Kraken", sty: ["high-fantasy"] },
-        { w: "Gear", e: ["ST"], sty: ["steampunk"] },
-        { w: "Cog", e: ["ST"], sty: ["steampunk"] },
-        { w: "Piston", e: ["ST"], sty: ["steampunk"] },
-        { w: "Airship", e: ["ST"], sty: ["steampunk"] }
-      ]
-    },
-    coinFraction: {
-      entries: [
-        { w: "Half", x: 3, ts: 1 },
-        { w: "Quarter", x: 2, ts: 1 },
-        { w: "Double", x: 2, ts: -1 },
-        { w: "Third", e: ["AN", "MD"], ts: 1 }
-      ]
-    },
-    coinShapeWord: {
-      entries: [
-        { w: "Round", c: ["chinese", "korean", "japanese"] },
-        { w: "Square", c: ["indian", "general"] },
-        { w: "Oval", c: ["japanese"] },
-        { w: "Ring", c: ["general"] },
-        { w: "Cup", e: ["MD"], c: ["greek-byzantine"] }
-      ]
-    },
-    earlyMoney: {
-      entries: [
-        { w: "Ingot" },
-        { w: "Bar" },
-        { w: "Ring" },
-        { w: "Wire" },
-        { w: "Rod" }
-      ]
-    },
-    goodsMoney: {
-      entries: [
-        { w: "Cake of Salt" },
-        { w: "Salt Bar" },
-        { w: "Head of Cattle" }
-      ]
-    },
-    paperWord: {
-      entries: [
-        { w: "Note", x: 3 },
-        { w: "Bill", x: 2 },
-        { w: "Bond" },
-        { w: "Certificate", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Draft" },
-        { w: "Warrant" },
-        { w: "Promise", e: ["EM", "ST", "MO", "NF", "IS"] }
-      ]
-    },
-    tokenWord: {
-      entries: [
-        { w: "Token", x: 3 },
-        { w: "Scrip", x: 2, e: ["ST", "MO", "NF", "IS"] },
-        { w: "Check" },
-        { w: "Chit" },
-        { w: "Ticket" },
-        { w: "Credit", x: 3, e: ["NF", "IS"] }
-      ]
-    },
-    unitWord: {
-      entries: [
-        { w: "Standard", x: 2 },
-        { w: "Mark" },
-        { w: "Crown" },
-        { w: "Silver" },
-        { w: "Gold" },
-        { w: "Weight" },
-        { w: "Piece" },
-        { w: "Credit", x: 3, e: ["NF", "IS"] },
-        { w: "Unit", e: ["NF", "IS"] }
-      ]
-    },
-    moneyNickname: {
-      entries: [
-        { w: "Rounds" },
-        { w: "Bits" },
-        { w: "Chips" },
-        { w: "Shells", c: ["american", "anglo-saxon", "aztec", "bantu", "celtic", "chinese", "egyptian", "ethiopian", "indian", "japanese", "korean", "maya", "norse", "slavic", "steppe", "west-african"] },
-        { w: "Heads" },
-        { w: "Tails" },
-        { w: "Brass" },
-        { w: "Rocks" },
-        { w: "Beans", x: 3, c: ["aztec", "maya"] }
-      ]
-    },
-    sfMoney: {
-      entries: [
-        { w: "Credit", x: 4, e: ["NF", "IS"] },
-        { w: "Unit", x: 2, e: ["NF", "IS"] },
-        { w: "Chit", e: ["NF", "IS"] },
-        { w: "Token", e: ["NF", "IS"] },
-        { w: "Mark", e: ["NF", "IS"] },
-        { w: "Crown", e: ["NF", "IS"] },
-        { w: "Erg", e: ["NF", "IS"] },
-        { w: "Share", e: ["NF", "IS"] },
-        { w: "Bond", e: ["NF", "IS"] }
-      ]
-    },
-    "moneyFixed:coin": {
-      entries: [
-        { w: "Penny", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["l"] },
-        { w: "Halfpenny", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["l"] },
-        { w: "Farthing", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["l"] },
-        { w: "Groat", x: 2, e: ["MD", "EM"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Half-Groat", e: ["MD", "EM"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Noble", x: 2, e: ["MD"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Rose Noble", e: ["MD"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Half-Noble", e: ["MD"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Royal", e: ["MD", "EM"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Angel", x: 2, e: ["MD", "EM"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Angelet", e: ["MD", "EM"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Sovereign", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Shilling", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Sixpence", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Threepence", e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Crown", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Half-Crown", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Unite", e: ["EM"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Laurel", e: ["EM"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Guinea", x: 2, e: ["EM", "ST"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Half-Guinea", e: ["EM", "ST"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Florin", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Double Florin", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Penny", x: 3, c: ["anglo-saxon"], v: ["l"] },
-        { w: "Halfpenny", c: ["anglo-saxon"], v: ["l"] },
-        { w: "Treasure", x: 2, e: ["AN", "MD"], c: ["anglo-saxon"], v: ["l"] },
-        { w: "Third", e: ["AN", "MD"], c: ["anglo-saxon"], v: ["h"] },
-        { w: "Engraved Piece", e: ["MD"], c: ["anglo-saxon"], v: ["h"] },
-        { w: "Bit", e: ["MD"], c: ["anglo-saxon"], v: ["l"] },
-        { w: "Dollar", x: 3, e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["m"] },
-        { w: "Half Dollar", e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["m"] },
-        { w: "Trade Dollar", e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["m"] },
-        { w: "Cent", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
-        { w: "Half Cent", e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
-        { w: "Nickel", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
-        { w: "Dime", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
-        { w: "Half Dime", e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
-        { w: "Quarter", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["american"], v: ["l"] },
-        { w: "Eagle", x: 2, e: ["ST", "MO"], c: ["american"], v: ["h"] },
-        { w: "Half Eagle", e: ["ST", "MO"], c: ["american"], v: ["h"] },
-        { w: "Quarter Eagle", e: ["ST", "MO"], c: ["american"], v: ["h"] },
-        { w: "Double Eagle", e: ["ST", "MO"], c: ["american"], v: ["h"] },
-        { w: "Piece of Eight", e: ["EM"], c: ["american"], v: ["m"] },
-        { w: "Royal", e: ["EM"], c: ["american"], v: ["m"] },
-        { w: "Penny", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norse"], v: ["l"] },
-        { w: "Ounce", e: ["MD", "EM"], c: ["norse"], v: ["m"], loan: "Ore" },
-        { w: "Third", e: ["MD"], c: ["norse"], v: ["l"] },
-        { w: "Crown", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["norse"], v: ["m"], loan: "Krone" },
-        { w: "Realm Piece", e: ["EM", "ST"], c: ["norse"], v: ["h"], loan: "Rix-Dollar" },
-        { w: "Weight", x: 2, e: ["AN"], c: ["celtic"], v: ["h"], loan: "Stater" },
-        { w: "Quarter-Weight", e: ["AN"], c: ["celtic"], v: ["h"] },
-        { w: "Cast Bronze", e: ["AN"], c: ["celtic"], v: ["l"], loan: "Potin" },
-        { w: "Penny", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["celtic"], v: ["l"] },
-        { w: "Golden", x: 2, e: ["AN"], c: ["roman"], v: ["h"], loan: "Aureus" },
-        { w: "Ten-Piece", x: 3, e: ["AN"], c: ["roman"], v: ["m"], loan: "Denarius" },
-        { w: "Five-Piece", e: ["AN"], c: ["roman"], v: ["m"], loan: "Quinarius" },
-        { w: "Two-and-a-Half", x: 2, e: ["AN"], c: ["roman"], v: ["l"], loan: "Sesterce" },
-        { w: "Two-Pound", e: ["AN"], c: ["roman"], v: ["l"], loan: "Dupondius" },
-        { w: "Unit", x: 2, e: ["AN"], c: ["roman"], v: ["l"], loan: "As" },
-        { w: "Half", e: ["AN"], c: ["roman"], v: ["l"] },
-        { w: "Quarter", e: ["AN"], c: ["roman"], v: ["l"] },
-        { w: "Solid", x: 2, e: ["AN", "MD"], c: ["roman"], v: ["h"], loan: "Solidus" },
-        { w: "Third", e: ["AN", "MD"], c: ["roman"], v: ["h"], loan: "Tremissis" },
-        { w: "Carob Seed", e: ["AN"], c: ["roman"], v: ["m"], loan: "Siliqua" },
-        { w: "Purse", e: ["AN"], c: ["roman"], v: ["l"], loan: "Follis" },
-        { w: "Little Flower", x: 3, e: ["MD", "EM"], c: ["roman"], v: ["h"], loan: "Florin" },
-        { w: "Duchy Piece", x: 2, e: ["MD", "EM"], c: ["roman"], v: ["h"], loan: "Ducat" },
-        { w: "Mint Piece", e: ["MD", "EM"], c: ["roman"], v: ["h"], loan: "Sequin" },
-        { w: "Pound", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["roman"], v: ["m"], loan: "Lira" },
-        { w: "Solid", e: ["MD", "EM", "ST"], c: ["roman"], v: ["l"], loan: "Soldo" },
-        { w: "Penny", e: ["MD", "EM"], c: ["roman"], v: ["l"] },
-        { w: "Groat", e: ["MD", "EM"], c: ["roman"], v: ["m"] },
-        { w: "Shield", e: ["EM", "ST"], c: ["roman"], v: ["h"], loan: "Scudo" },
-        { w: "Big Head", e: ["EM"], c: ["roman"], v: ["m"], loan: "Testoon" },
-        { w: "Plate", e: ["EM"], c: ["roman"], v: ["m"], loan: "Piastre" },
-        { w: "Little Four", e: ["MD", "EM"], c: ["roman"], v: ["l"] },
-        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["roman"], v: ["l"], loan: "Centesimo" },
-        { w: "Spit", x: 2, e: ["AN"], c: ["greek-byzantine"], v: ["l"], loan: "Obol" },
-        { w: "Half-Spit", e: ["AN"], c: ["greek-byzantine"], v: ["l"] },
-        { w: "Handful", x: 3, e: ["AN", "ST", "MO", "NF", "IS"], c: ["greek-byzantine"], v: ["m"], loan: "Drachma" },
-        { w: "Four-Handful", e: ["AN"], c: ["greek-byzantine"], v: ["h"], loan: "Tetradrachm" },
-        { w: "Two-Handful", e: ["AN"], c: ["greek-byzantine"], v: ["m"] },
-        { w: "Weight", e: ["AN"], c: ["greek-byzantine"], v: ["h"], loan: "Stater" },
-        { w: "Copper", e: ["AN"], c: ["greek-byzantine"], v: ["l"] },
-        { w: "Solid", e: ["AN", "MD"], c: ["greek-byzantine"], v: ["h"], loan: "Solidus" },
-        { w: "Coin", x: 2, e: ["MD"], c: ["greek-byzantine"], v: ["h"], loan: "Bezant" },
-        { w: "Fire-Refined", e: ["MD"], c: ["greek-byzantine"], v: ["h"] },
-        { w: "Full Weight", e: ["MD"], c: ["greek-byzantine"], v: ["h"] },
-        { w: "Thousandth", e: ["MD"], c: ["greek-byzantine"], v: ["m"] },
-        { w: "Purse", e: ["MD"], c: ["greek-byzantine"], v: ["l"], loan: "Follis" },
-        { w: "Cup Coin", e: ["MD"], c: ["greek-byzantine"], v: ["m"] },
-        { w: "Mite", e: ["ST", "MO", "NF", "IS"], c: ["greek-byzantine"], v: ["l"], loan: "Lepton" },
-        { w: "Marten", x: 2, e: ["MD", "MO"], c: ["slavic"], v: ["m"] },
-        { w: "Cut Piece", e: ["MD"], c: ["slavic"], v: ["l"] },
-        { w: "Stamp", e: ["MD", "EM"], c: ["slavic"], v: ["l"], loan: "Denga" },
-        { w: "Spear Penny", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["slavic"], v: ["l"], loan: "Kopek" },
-        { w: "Chopped Bar", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["slavic"], v: ["m"], loan: "Rouble" },
-        { w: "Half", e: ["EM", "ST"], c: ["slavic"], v: ["m"], loan: "Poltina" },
-        { w: "Gold", e: ["EM"], c: ["slavic"], v: ["l"], loan: "Altyn" },
-        { w: "Red Piece", e: ["EM", "ST", "MO"], c: ["slavic"], v: ["h"], loan: "Chervonets" },
-        { w: "Imperial", e: ["EM", "ST"], c: ["slavic"], v: ["h"] },
-        { w: "Groat", e: ["MD", "EM", "ST"], c: ["slavic"], v: ["m"], loan: "Grosz" },
-        { w: "Golden", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["slavic"], v: ["m"], loan: "Zloty" },
-        { w: "Lion", e: ["ST", "MO", "NF", "IS"], c: ["slavic"], v: ["m"], loan: "Lev" },
-        { w: "Lime Tree", e: ["MO"], c: ["slavic"], v: ["l"] },
-        { w: "Stamp", x: 2, e: ["MD", "EM"], c: ["steppe"], v: ["m"], loan: "Tanga" },
-        { w: "Gold", e: ["MD", "EM"], c: ["steppe"], v: ["l"] },
-        { w: "Pure", e: ["MO", "NF", "IS"], c: ["steppe"], v: ["m"], loan: "Som" },
-        { w: "Round", e: ["MO", "NF", "IS"], c: ["steppe"], v: ["m"] },
-        { w: "Silver", e: ["MO", "NF", "IS"], c: ["steppe"], v: ["l"] },
-        { w: "Archer", x: 2, e: ["AN"], c: ["arabic-persian"], v: ["h"], loan: "Daric" },
-        { w: "Weight", x: 2, e: ["AN"], c: ["arabic-persian"], v: ["m"], loan: "Siglos" },
-        { w: "Ten-Piece", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], v: ["h"], loan: "Dinar" },
-        { w: "Handful", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], v: ["m"], loan: "Dirham" },
-        { w: "Purse", x: 2, e: ["MD", "EM"], c: ["arabic-persian"], v: ["l"], loan: "Fals" },
-        { w: "Share", e: ["MD"], c: ["arabic-persian"], v: ["l"] },
-        { w: "Noble", e: ["MD", "EM"], c: ["arabic-persian"], v: ["h"], loan: "Ashrafi" },
-        { w: "Royal", e: ["EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], v: ["m"], loan: "Rial" },
-        { w: "Ten Thousand", e: ["EM", "ST"], c: ["arabic-persian"], v: ["h"], loan: "Toman" },
-        { w: "Conjunction", e: ["ST"], c: ["arabic-persian"], v: ["m"], loan: "Kran" },
-        { w: "Little White", x: 2, e: ["MD", "EM"], c: ["arabic-persian"], v: ["l"], loan: "Asper" },
-        { w: "Piece", x: 2, e: ["EM", "ST"], c: ["arabic-persian"], v: ["l"], loan: "Para" },
-        { w: "Great Piece", x: 2, e: ["EM", "ST"], c: ["arabic-persian"], v: ["m"], loan: "Piastre" },
-        { w: "Sultan's Gold", e: ["EM"], c: ["arabic-persian"], v: ["h"], loan: "Sultani" },
-        { w: "Beloved Gold", e: ["EM"], c: ["arabic-persian"], v: ["h"] },
-        { w: "Punch-Marked Coin", x: 2, e: ["AN"], c: ["indian"], v: ["m"] },
-        { w: "Weight Piece", e: ["AN"], c: ["indian"], v: ["m"] },
-        { w: "Good Gold", e: ["AN", "MD"], c: ["indian"], v: ["h"] },
-        { w: "Ten-Piece", e: ["AN", "MD"], c: ["indian"], v: ["h"], loan: "Dinar" },
-        { w: "Stamp", x: 2, e: ["MD", "EM", "MO"], c: ["indian"], v: ["m"], loan: "Tanka" },
-        { w: "Wrought Silver", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian"], v: ["m"], loan: "Rupee" },
-        { w: "Seal", x: 2, e: ["EM", "ST"], c: ["indian"], v: ["h"], loan: "Mohur" },
-        { w: "Temple", e: ["EM", "ST"], c: ["indian"], v: ["h"], loan: "Pagoda" },
-        { w: "Coin", e: ["EM", "ST"], c: ["indian"], v: ["l"], loan: "Fanam" },
-        { w: "Sixteenth", x: 2, e: ["EM", "ST", "MO"], c: ["indian"], v: ["l"], loan: "Anna" },
-        { w: "Quarter Part", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian"], v: ["l"], loan: "Pice" },
-        { w: "Cash", x: 3, c: ["chinese"], v: ["l"] },
-        { w: "Circulating Treasure", x: 2, e: ["MD", "EM", "ST"], c: ["chinese"], v: ["l"] },
-        { w: "Original Treasure", e: ["MD", "EM", "ST"], c: ["chinese"], v: ["l"] },
-        { w: "Half-Ounce", e: ["AN"], c: ["chinese"], v: ["l"] },
-        { w: "Five Grains", e: ["AN"], c: ["chinese"], v: ["l"] },
-        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["chinese"], v: ["m"], loan: "Yuan" },
-        { w: "Horn", e: ["ST", "MO", "NF", "IS"], c: ["chinese"], v: ["l"] },
-        { w: "Part", e: ["ST", "MO", "NF", "IS"], c: ["chinese"], v: ["l"] },
-        { w: "Pattern", x: 2, e: ["MD", "EM"], c: ["japanese"], v: ["l"], loan: "Mon" },
-        { w: "Small Oval", x: 2, e: ["EM"], c: ["japanese"], v: ["h"], loan: "Koban" },
-        { w: "Great Oval", e: ["EM"], c: ["japanese"], v: ["h"], loan: "Oban" },
-        { w: "Part", e: ["EM"], c: ["japanese"], v: ["h"] },
-        { w: "Vermilion", e: ["EM"], c: ["japanese"], v: ["m"] },
-        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["japanese"], v: ["m"], loan: "Yen" },
-        { w: "Coin", e: ["ST", "MO"], c: ["japanese"], v: ["l"], loan: "Sen" },
-        { w: "Fraction", e: ["ST", "MO"], c: ["japanese"], v: ["l"], loan: "Rin" },
-        { w: "Eastern Sea Treasure", e: ["MD"], c: ["korean"], v: ["l"] },
-        { w: "Ever-Level Treasure", x: 3, e: ["EM", "ST"], c: ["korean"], v: ["l"] },
-        { w: "Hundred-Worth", e: ["ST"], c: ["korean"], v: ["m"] },
-        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["korean"], v: ["m"], loan: "Won" },
-        { w: "Coin", e: ["ST", "MO", "NF", "IS"], c: ["korean"], v: ["l"] },
-        { w: "Fine Gold", e: ["AN"], c: ["egyptian"], v: ["h"] },
-        { w: "Pound", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["egyptian"], v: ["m"] },
-        { w: "Plate", e: ["ST", "MO", "NF", "IS"], c: ["egyptian"], v: ["m"], loan: "Piastre" },
-        { w: "Thousandth", e: ["ST", "MO", "NF", "IS"], c: ["egyptian"], v: ["l"], loan: "Millieme" },
-        { w: "Valley Piece", e: ["ST"], c: ["ethiopian"], v: ["m"], loan: "Thaler" },
-        { w: "Silver", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["ethiopian"], v: ["m"], loan: "Birr" },
-        { w: "Hundredth", e: ["MO", "NF", "IS"], c: ["ethiopian"], v: ["l"], loan: "Santim" },
-        { w: "{town} Copper", e: ["MD", "EM"], c: ["bantu"], v: ["l"] },
-        { w: "Shilling", e: ["ST", "MO"], c: ["bantu"], v: ["m"] },
-        { w: "Dawn", x: 2, e: ["MO", "NF", "IS"], c: ["bantu"], v: ["m"], loan: "Kwacha" },
-        { w: "Bright", e: ["MO", "NF", "IS"], c: ["bantu"], v: ["l"], loan: "Ngwee" },
-        { w: "Rain", e: ["MO", "NF", "IS"], c: ["bantu"], v: ["m"], loan: "Pula" },
-        { w: "Shield", e: ["MO", "NF", "IS"], c: ["bantu"], v: ["l"], loan: "Thebe" },
-        { w: "Cowrie", x: 2, e: ["MO", "NF", "IS"], c: ["west-african"], v: ["m"], loan: "Cedi" },
-        { w: "Gold-Weight", e: ["MO", "NF", "IS"], c: ["west-african"], v: ["l"], loan: "Pesewa" },
-        { w: "Copper", e: ["MO", "NF", "IS"], c: ["west-african"], v: ["l"], loan: "Kobo" },
-        { w: "Lion", e: ["MO", "NF", "IS"], c: ["west-african"], v: ["m"], loan: "Leone" },
-        { w: "Ounce", e: ["MO", "NF", "IS"], c: ["west-african"], v: ["m", "l"] },
-        { w: "Fifth", e: ["MO", "NF", "IS"], c: ["west-african"], v: ["m", "l"] },
-        { w: "Free Piece", e: ["ST", "MO", "NF", "IS"], c: ["west-african"], v: ["m"], loan: "Franc" },
-        { w: "Royal", e: ["EM", "ST"], c: ["aztec"], v: ["m"], loan: "Real" },
-        { w: "Piece of Eight", e: ["EM", "ST"], c: ["aztec"], v: ["m"] },
-        { w: "Weight", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["aztec"], v: ["m", "l"], loan: "Peso" },
-        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["aztec"], v: ["m", "l"] },
-        { w: "Royal", e: ["EM", "ST"], c: ["maya"], v: ["m"], loan: "Real" },
-        { w: "Quetzal", x: 2, e: ["MO", "NF", "IS"], c: ["maya"], v: ["m"] },
-        { w: "Weight", e: ["ST", "MO", "NF", "IS"], c: ["maya"], v: ["m", "l"], loan: "Peso" },
-        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["maya"], v: ["m", "l"] },
-        { w: "Penny", x: 2, e: ["MD", "EM"], c: ["french"], v: ["l"], loan: "Denier" },
-        { w: "Double", e: ["MD", "EM"], c: ["french"], v: ["l"] },
-        { w: "Solid", x: 2, e: ["MD", "EM", "ST"], c: ["french"], v: ["l"], loan: "Sou" },
-        { w: "Groat of {town}", e: ["MD"], c: ["french"], v: ["m"] },
-        { w: "Lamb", e: ["MD"], c: ["french"], v: ["h"] },
-        { w: "Golden Sheep", e: ["MD"], c: ["french"], v: ["h"] },
-        { w: "Golden Chair", e: ["MD"], c: ["french"], v: ["h"] },
-        { w: "Crown", e: ["MD"], c: ["french"], v: ["h"] },
-        { w: "Angel", e: ["MD"], c: ["french"], v: ["h"] },
-        { w: "Shield", x: 3, e: ["MD", "EM", "ST"], c: ["french"], v: ["h", "m"], loan: "\xC9cu" },
-        { w: "King's Gold", x: 2, e: ["EM"], c: ["french"], v: ["h"], loan: "Louis" },
-        { w: "Big Head", e: ["EM"], c: ["french"], v: ["m"], loan: "Teston" },
-        { w: "Free Piece", x: 3, e: ["MD", "ST", "MO", "NF", "IS"], c: ["french"], v: ["m"], loan: "Franc" },
-        { w: "Gold Twenty", e: ["ST"], c: ["french"], v: ["h"], loan: "Napoleon" },
-        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["french"], v: ["l"], loan: "Centime" },
-        { w: "Golden", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["dutch"], v: ["m"], loan: "Guilder" },
-        { w: "Stiver", x: 2, e: ["EM", "ST"], c: ["dutch"], v: ["l"] },
-        { w: "Cut Piece", e: ["EM", "ST"], c: ["dutch"], v: ["l"], loan: "Doit" },
-        { w: "Valley Piece", e: ["EM"], c: ["dutch"], v: ["m"], loan: "Daalder" },
-        { w: "Realm Piece", e: ["EM", "ST"], c: ["dutch"], v: ["m"], loan: "Rix-Dollar" },
-        { w: "Lion Piece", e: ["EM"], c: ["dutch"], v: ["m"], loan: "Lion Dollar" },
-        { w: "Silver Rider", x: 2, e: ["EM"], c: ["dutch"], v: ["h"] },
-        { w: "Gold Rider", e: ["EM"], c: ["dutch"], v: ["h"] },
-        { w: "Shilling", e: ["EM"], c: ["dutch"], v: ["m"] },
-        { w: "Little Double", e: ["ST", "MO", "NF", "IS"], c: ["dutch"], v: ["l"] },
-        { w: "Little Quarter", e: ["ST", "MO", "NF", "IS"], c: ["dutch"], v: ["l"] },
-        { w: "Trade Coin", e: ["EM", "ST"], c: ["dutch"], v: ["h"] },
-        { w: "Royal", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["iberian"], v: ["m"], loan: "Real" },
-        { w: "Piece of Eight", x: 3, e: ["EM", "ST"], c: ["iberian"], v: ["m"] },
-        { w: "Shield", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["iberian"], v: ["h"], loan: "Escudo" },
-        { w: "Double", x: 2, e: ["EM", "ST"], c: ["iberian"], v: ["h"], loan: "Doubloon" },
-        { w: "Weight", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["iberian"], v: ["m"], loan: "Peso" },
-        { w: "Hard Piece", e: ["EM", "ST"], c: ["iberian"], v: ["m"] },
-        { w: "Cross Piece", e: ["MD", "EM"], c: ["iberian"], v: ["h"], loan: "Cruzado" },
-        { w: "Twenty", e: ["EM"], c: ["iberian"], v: ["l"] },
-        { w: "Big Head", e: ["EM"], c: ["iberian"], v: ["m"], loan: "Testoon" },
-        { w: "Little Quarter", e: ["EM"], c: ["iberian"], v: ["l"] },
-        { w: "Eighth", e: ["EM"], c: ["iberian"], v: ["l"] },
-        { w: "Garrison Piece", e: ["MD", "EM"], c: ["iberian"], v: ["l"], loan: "Maravedi" },
-        { w: "Gold Coin", e: ["EM"], c: ["iberian"], v: ["h"], loan: "Moidore" },
-        { w: "Little Piece", e: ["ST", "MO"], c: ["iberian"], v: ["m"], loan: "Peseta" },
-        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["iberian"], v: ["l"], loan: "Centavo" },
-        { w: "Wizard's Penny", sty: ["high-fantasy"], fx: "fantasy-coin" },
-        { w: "Dragon Crown", sty: ["high-fantasy"], fx: "fantasy-coin" },
-        { w: "Fairy Gold", t: ["strange"], sty: ["high-fantasy"], fx: "fantasy-coin" },
-        { w: "Witch Penny", sty: ["high-fantasy", "contemporary-fantasy"], fx: "fantasy-coin" },
-        { w: "Troll's Copper", t: ["light"], sty: ["high-fantasy"], fx: "fantasy-coin" },
-        { w: "Dwarf-Mark", sty: ["high-fantasy"], fx: "fantasy-coin" },
-        { w: "Rune Coin", t: ["strange"], sty: ["high-fantasy"], fx: "fantasy-coin" },
-        { w: "Glimmer", t: ["strange"], sty: ["high-fantasy"], fx: "fantasy-coin" },
-        { w: "Elf-Leaf", sty: ["high-fantasy"], fx: "fantasy-coin" },
-        { w: "Griffin Noble", sty: ["high-fantasy"], fx: "fantasy-coin" },
-        { w: "Clockwork Crown", e: ["ST"], sty: ["steampunk"], fx: "steam-coin" },
-        { w: "Steam Sovereign", e: ["ST"], sty: ["steampunk"], fx: "steam-coin" },
-        { w: "Carbon Credit", e: ["NF"], fx: "nf-coin" },
-        { w: "Data Credit", e: ["NF"], fx: "nf-coin" },
-        { w: "Standard Unit", e: ["IS"], fx: "is-coin" },
-        { w: "Hard Credit", e: ["IS"], fx: "is-coin" }
-      ]
-    },
-    "moneyFixed:early": {
-      entries: [
-        { w: "Cut Silver", x: 2, e: ["AN", "MD"], c: ["anglo-saxon"], v: ["m"] },
-        { w: "Arm Ring", e: ["AN", "MD"], c: ["anglo-saxon"], v: ["m"] },
-        { w: "Ring Money", e: ["AN", "MD"], c: ["anglo-saxon"], v: ["m"] },
-        { w: "Cut Silver", x: 3, e: ["AN", "MD"], c: ["norse"], v: ["m"] },
-        { w: "Arm Ring", x: 2, e: ["AN", "MD"], c: ["norse"], v: ["m"] },
-        { w: "Ring Money", e: ["AN", "MD"], c: ["norse"], v: ["m"] },
-        { w: "Weight of Silver", e: ["AN", "MD"], c: ["norse"], v: ["h"] },
-        { w: "Ring Money", x: 2, e: ["AN", "MD"], c: ["celtic"], v: ["m"] },
-        { w: "Ounce of Silver", e: ["AN", "MD"], c: ["celtic"], v: ["m"] },
-        { w: "Rough Bronze", e: ["AN"], c: ["roman"], v: ["l"] },
-        { w: "Marked Bronze", e: ["AN"], c: ["roman"], v: ["l"] },
-        { w: "Heavy Bronze", e: ["AN"], c: ["roman"], v: ["l"] },
-        { w: "Neck-Ring", x: 2, e: ["MD"], c: ["slavic"], v: ["h"] },
-        { w: "Axe", x: 2, e: ["MD"], c: ["steppe"], v: ["h"] },
-        { w: "Pillow", e: ["MD"], c: ["steppe"], v: ["h"] },
-        { w: "Neck Ornament", e: ["AN"], c: ["indian"], v: ["h"] },
-        { w: "Spade", x: 2, e: ["AN"], c: ["chinese"], v: ["l"] },
-        { w: "Knife", x: 2, e: ["AN"], c: ["chinese"], v: ["l"] },
-        { w: "Ant Nose", e: ["AN"], c: ["chinese"], v: ["l"] },
-        { w: "Silver Shoe", x: 2, e: ["MD", "EM", "ST"], c: ["chinese"], v: ["h"], loan: "Sycee" },
-        { w: "Bar Silver", e: ["EM"], c: ["japanese"], v: ["m"] },
-        { w: "Bean Silver", e: ["EM"], c: ["japanese"], v: ["m"] },
-        { w: "Silver Vase", x: 2, e: ["MD"], c: ["korean"], v: ["h"] },
-        { w: "Weight", x: 2, e: ["AN"], c: ["egyptian"], v: ["m", "l"], loan: "Deben" },
-        { w: "Tenth", e: ["AN"], c: ["egyptian"], v: ["m", "l"] },
-        { w: "Sack of Grain", x: 2, e: ["AN"], c: ["egyptian"], v: ["m"] },
-        { w: "Copper Ring", e: ["AN"], c: ["egyptian"], v: ["m"] },
-        { w: "Iron Bar", e: ["AN", "MD"], c: ["ethiopian"], v: ["l"] },
-        { w: "Copper Cross", x: 3, e: ["AN", "MD", "EM"], c: ["bantu"], v: ["m"] },
-        { w: "Copper Ingot", x: 2, e: ["AN", "MD", "EM"], c: ["bantu"], v: ["m"] },
-        { w: "Iron Bar", e: ["AN", "MD", "EM"], c: ["bantu"], v: ["m"] },
-        { w: "Bracelet", x: 2, e: ["EM", "ST"], c: ["west-african"], v: ["l"], loan: "Manilla" },
-        { w: "Iron Rod", x: 2, e: ["MD", "EM", "ST"], c: ["west-african"], v: ["l"] },
-        { w: "Brass Rod", e: ["MD", "EM", "ST"], c: ["west-african"], v: ["l"] },
-        { w: "Copper Rod", e: ["MD", "EM", "ST"], c: ["west-african"], v: ["l"] },
-        { w: "Gold Dust", x: 2, e: ["MD", "EM", "ST"], c: ["west-african"], v: ["h"] },
-        { w: "Gold Weight", e: ["MD", "EM", "ST"], c: ["west-african"], v: ["h"] },
-        { w: "Copper Axe", x: 2, e: ["AN", "MD", "EM"], c: ["aztec"], v: ["l"] },
-        { w: "Tin Piece", e: ["AN", "MD", "EM"], c: ["aztec"], v: ["l"] },
-        { w: "Quill of Gold Dust", x: 2, e: ["AN", "MD", "EM"], c: ["aztec"], v: ["h"] },
-        { w: "Ring Money", e: ["AN", "MD"], c: ["general"], fx: "general-early" },
-        { w: "Cut Silver", e: ["AN", "MD"], c: ["general"], fx: "general-early" },
-        { w: "Arm Ring", e: ["AN", "MD"], c: ["general"], fx: "general-early" }
-      ]
-    },
-    "moneyFixed:goods": {
-      entries: [
-        { w: "Cattle", e: ["AN"], c: ["anglo-saxon"], v: ["m"] },
-        { w: "Made Beaver", x: 2, e: ["EM"], c: ["american"], v: ["m"] },
-        { w: "Cow-Value", x: 2, e: ["AN", "MD", "EM"], c: ["norse"], v: ["m", "l"] },
-        { w: "Ell of Homespun", x: 2, e: ["AN", "MD", "EM"], c: ["norse"], v: ["m", "l"] },
-        { w: "Stockfish", e: ["AN", "MD", "EM"], c: ["norse"], v: ["m", "l"] },
-        { w: "Milch Cow", x: 2, e: ["AN", "MD"], c: ["celtic"], v: ["m"] },
-        { w: "Treasure", e: ["AN", "MD"], c: ["celtic"], v: ["m"] },
-        { w: "Marten", x: 2, e: ["MD", "MO"], c: ["slavic"], v: ["m"] },
-        { w: "Squirrel", e: ["MD"], c: ["slavic"], v: ["l"] },
-        { w: "Marten Pelt", x: 2, e: ["MD"], c: ["slavic"], v: ["l"] },
-        { w: "Squirrel Pelt", e: ["MD"], c: ["slavic"], v: ["l"] },
-        { w: "Tea Brick", x: 3, e: ["MD", "EM", "ST"], c: ["steppe"], v: ["m"] },
-        { w: "Bolt of Silk", e: ["MD", "EM", "ST"], c: ["steppe"], v: ["m"] },
-        { w: "Sable Pelt", e: ["MD", "EM", "ST"], c: ["steppe"], v: ["m"] },
-        { w: "Horse", e: ["AN", "MD", "EM"], c: ["steppe"], v: ["m"] },
-        { w: "Sheep", e: ["AN", "MD", "EM"], c: ["steppe"], v: ["m"] },
-        { w: "Cowrie", x: 2, e: ["AN", "MD", "EM"], c: ["indian"], v: ["l"] },
-        { w: "Bolt of Silk", x: 2, e: ["AN", "MD"], c: ["chinese"], v: ["m"] },
-        { w: "Cowrie", e: ["AN"], c: ["chinese"], v: ["l"] },
-        { w: "Rice Measure", x: 3, e: ["MD", "EM"], c: ["japanese"], v: ["m"], loan: "Koku" },
-        { w: "Hemp Cloth", x: 2, e: ["AN", "MD", "EM"], c: ["korean"], v: ["m"] },
-        { w: "Rice", x: 2, e: ["AN", "MD", "EM"], c: ["korean"], v: ["m"] },
-        { w: "Sack of Grain", x: 2, e: ["AN"], c: ["egyptian"], v: ["m"] },
-        { w: "Copper Ring", e: ["AN"], c: ["egyptian"], v: ["m"] },
-        { w: "Salt Bar", x: 3, e: ["MD", "EM", "ST"], c: ["ethiopian"], v: ["l"] },
-        { w: "Cotton Cloth", e: ["MD", "EM", "ST"], c: ["ethiopian"], v: ["m"] },
-        { w: "Cartridge", e: ["ST"], c: ["ethiopian"], v: ["l"] },
-        { w: "Iron Hoe", x: 2, e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
-        { w: "Raffia Square", x: 2, e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
-        { w: "Shell", x: 2, e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
-        { w: "Cowrie", e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
-        { w: "Glass Bead", e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
-        { w: "Head of Cattle", x: 2, e: ["AN", "MD", "EM", "ST"], c: ["bantu"], v: ["l", "m"] },
-        { w: "Cowrie", x: 4, c: ["west-african"], v: ["l"] },
-        { w: "Cloth Strip", x: 2, e: ["MD", "EM", "ST"], c: ["west-african"], v: ["m"] },
-        { w: "Salt Slab", e: ["MD", "EM", "ST"], c: ["west-african"], v: ["m"] },
-        { w: "Cacao Bean", x: 4, c: ["aztec"], v: ["l"] },
-        { w: "Cotton Cloak", x: 2, e: ["AN", "MD", "EM"], c: ["aztec"], v: ["m", "h"] },
-        { w: "Great Cloak", e: ["AN", "MD", "EM"], c: ["aztec"], v: ["m", "h"] },
-        { w: "Cacao Bean", x: 4, c: ["maya"], v: ["l"] },
-        { w: "Cotton Mantle", x: 2, e: ["AN", "MD", "EM"], c: ["maya"], v: ["m", "h"] },
-        { w: "Jade Bead", x: 2, e: ["AN", "MD", "EM"], c: ["maya"], v: ["m", "h"] },
-        { w: "Red Shell", x: 2, e: ["AN", "MD", "EM"], c: ["maya"], v: ["m", "h"] },
-        { w: "Copper Bell", e: ["AN", "MD", "EM"], c: ["maya"], v: ["m", "h"] },
-        { w: "Ration Book", t: ["grim"], e: ["MO"], c: ["general", "norman-british", "american", "french", "slavic"], fx: "mo-grim" },
-        { w: "Water Ration", e: ["NF", "IS"], fx: "sf-goods" },
-        { w: "Oxygen Ration", e: ["NF", "IS"], fx: "sf-goods" },
-        { w: "Fuel Cell", e: ["NF", "IS"], fx: "sf-goods" },
-        { w: "Ration Point", e: ["NF", "IS"], fx: "sf-goods" },
-        { w: "Dragon Scale", sty: ["high-fantasy"], fx: "fantasy-goods" },
-        { w: "Spell Shard", t: ["strange"], sty: ["high-fantasy"], fx: "fantasy-goods" },
-        { w: "Phoenix Feather", sty: ["high-fantasy"], fx: "fantasy-goods" },
-        { w: "Unicorn Hair", sty: ["high-fantasy"], fx: "fantasy-goods" }
-      ]
-    },
-    "moneyFixed:paper": {
-      entries: [
-        { w: "Tally", x: 2, e: ["MD", "EM"], c: ["norman-british"], v: ["h"] },
-        { w: "Exchequer Tally", e: ["MD", "EM"], c: ["norman-british"], v: ["h"] },
-        { w: "Exchequer Bill", e: ["EM", "ST"], c: ["norman-british"], v: ["h"] },
-        { w: "Promissory Note", e: ["EM", "ST"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Bill of Exchange", e: ["EM", "ST"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Bank Note", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Five-Pound Note", e: ["EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Continental", e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
-        { w: "Greenback", x: 2, e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
-        { w: "Greyback", e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
-        { w: "Shinplaster", e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
-        { w: "Gold Certificate", e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
-        { w: "Silver Certificate", e: ["EM", "ST", "MO"], c: ["american"], v: ["h"] },
-        { w: "Bill of Exchange", x: 2, e: ["MD", "EM"], c: ["roman"], v: ["h"] },
-        { w: "Letter of Credit", e: ["MD", "EM"], c: ["roman"], v: ["h"] },
-        { w: "Assignation Note", e: ["EM", "ST"], c: ["slavic"], v: ["h"], loan: "Assignat" },
-        { w: "Note", e: ["MD"], c: ["steppe"], v: ["h"] },
-        { w: "Draft", x: 2, e: ["MD", "EM"], c: ["arabic-persian"], v: ["h"] },
-        { w: "Sealed Note", e: ["MD", "EM"], c: ["arabic-persian"], v: ["h"] },
-        { w: "Transfer", e: ["MD", "EM"], c: ["arabic-persian"], v: ["h"] },
-        { w: "Stand-In Note", e: ["ST"], c: ["arabic-persian"], v: ["h"] },
-        { w: "Draft", e: ["MD", "EM", "ST"], c: ["indian"], v: ["h"], loan: "Hundi" },
-        { w: "Flying Money", x: 2, e: ["MD", "EM"], c: ["chinese"], v: ["h"] },
-        { w: "Exchange Note", x: 2, e: ["MD", "EM"], c: ["chinese"], v: ["h"] },
-        { w: "Treasure Note", e: ["MD", "EM"], c: ["chinese"], v: ["h"] },
-        { w: "Domain Note", x: 2, e: ["EM"], c: ["japanese"], v: ["h"] },
-        { w: "Assignation Note", x: 2, e: ["EM", "ST"], c: ["french"], v: ["h"], loan: "Assignat" },
-        { w: "Bank Money", x: 2, e: ["EM"], c: ["dutch"] },
-        { w: "Royal Voucher", e: ["EM"], c: ["iberian"], v: ["h"] },
-        { w: "Bill of Exchange", e: ["MD", "EM", "ST"], fx: "std-paper" },
-        { w: "Letter of Credit", e: ["MD", "EM", "ST"], fx: "std-paper" },
-        { w: "Promissory Note", e: ["MD", "EM", "ST"], fx: "std-paper" },
-        { w: "Data Bond", t: ["grim"], e: ["NF", "IS"], fx: "sf-paper" },
-        { w: "Credit Chit", t: ["grim"], e: ["NF", "IS"], fx: "sf-paper" },
-        { w: "Debt Token", t: ["grim"], e: ["NF", "IS"], fx: "sf-paper" },
-        { w: "Aether Note", e: ["ST"], sty: ["steampunk"], fx: "steam-paper" },
-        { w: "Engine Bond", e: ["ST"], sty: ["steampunk"], fx: "steam-paper" }
-      ]
-    },
-    "moneyFixed:scrip": {
-      entries: [
-        { w: "Trade Token", x: 2, e: ["EM"], c: ["norman-british", "general"], v: ["l"] },
-        { w: "Tradesman's Token", e: ["EM"], c: ["norman-british", "general"], v: ["l"] },
-        { w: "Truck Token", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["l"] },
-        { w: "Hop Token", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["l"] },
-        { w: "Mill Check", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["l"] },
-        { w: "Pit Token", e: ["ST", "MO"], c: ["norman-british", "general"], v: ["l"] },
-        { w: "Siege Piece", t: ["grim"], e: ["EM"], c: ["norman-british"], v: ["m"] },
-        { w: "Company Scrip", x: 2, e: ["ST", "MO"], c: ["american"], v: ["l"] },
-        { w: "Wooden Nickel", t: ["light"], e: ["ST", "MO"], c: ["american"], v: ["l"] },
-        { w: "Commissary Check", e: ["ST", "MO"], c: ["american"], v: ["l"] },
-        { w: "Company Store Credit", t: ["grim"], e: ["ST", "MO"], fx: "grim-scrip" },
-        { w: "Commissary Token", t: ["grim"], e: ["ST", "MO"], fx: "grim-scrip" },
-        { w: "Truck Ticket", t: ["grim"], e: ["ST", "MO"], fx: "grim-scrip" },
-        { w: "Tin Money", t: ["grim"], e: ["ST", "MO"], fx: "grim-scrip" },
-        { w: "Pluck-Me Scrip", t: ["grim"], e: ["ST", "MO"], fx: "grim-scrip" },
-        { w: "Ferry Token", t: ["light"], e: ["EM", "ST", "MO"], fx: "light-scrip" },
-        { w: "Toll Token", t: ["light"], e: ["EM", "ST", "MO"], fx: "light-scrip" },
-        { w: "Tavern Token", t: ["light"], e: ["EM", "ST", "MO"], fx: "light-scrip" },
-        { w: "Harvest Token", t: ["light"], e: ["EM", "ST", "MO"], fx: "light-scrip" },
-        { w: "Work Ticket", t: ["light"], e: ["EM", "ST", "MO"], fx: "light-scrip" },
-        { w: "Siege Piece", t: ["grim"], e: ["EM", "ST", "MO"], fx: "siege" },
-        { w: "Emergency Note", t: ["grim"], e: ["EM", "ST", "MO"], fx: "siege" },
-        { w: "Need Money", t: ["grim"], e: ["EM", "ST", "MO"], fx: "siege" },
-        { w: "Arcade Token", t: ["light"], e: ["MO"], fx: "arcade" },
-        { w: "Casino Chip", t: ["light"], e: ["MO"], fx: "arcade" },
-        { w: "{company} Credit", e: ["NF", "IS"], fx: "sf-scrip" },
-        { w: "Payroll Chit", e: ["NF", "IS"], fx: "sf-scrip" },
-        { w: "Colony Scrip", e: ["NF", "IS"], fx: "sf-scrip" },
-        { w: "Station Chit", e: ["NF", "IS"], fx: "sf-scrip" },
-        { w: "Habitat Token", e: ["NF", "IS"], fx: "sf-scrip" },
-        { w: "Labour Credit", e: ["NF", "IS"], fx: "sf-scrip" },
-        { w: "Ration Credit", e: ["NF", "IS"], fx: "sf-scrip" },
-        { w: "Airship Scrip", e: ["ST"], sty: ["steampunk"], fx: "steam-scrip" },
-        { w: "Jump Scrip", e: ["IS"], fx: "is-scrip" }
-      ]
-    },
-    "moneyFixed:currency": {
-      entries: [
-        { w: "Pound", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
-        { w: "Mark", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
-        { w: "Sterling", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
-        { w: "Shilling", e: ["AN", "MD"], c: ["anglo-saxon"] },
-        { w: "Ounce", e: ["MD"], c: ["anglo-saxon"] },
-        { w: "Mark", e: ["MD"], c: ["anglo-saxon"] },
-        { w: "Pound", e: ["MD"], c: ["anglo-saxon"] },
-        { w: "Dollar", e: ["EM", "ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Continental Dollar", e: ["EM", "ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Ounce", e: ["MD", "EM"], c: ["norse"], loan: "Ore" },
-        { w: "Mark", e: ["MD", "EM"], c: ["norse"] },
-        { w: "Crown", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["norse"], loan: "Krone" },
-        { w: "Pound", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["roman"], loan: "Lira" },
-        { w: "Handful", x: 3, e: ["AN", "ST", "MO", "NF", "IS"], c: ["greek-byzantine"], loan: "Drachma" },
-        { w: "Balance", e: ["AN"], c: ["greek-byzantine"], loan: "Talent" },
-        { w: "Measure", e: ["AN"], c: ["greek-byzantine"], loan: "Mina" },
-        { w: "Neck-Ring", x: 2, e: ["MD"], c: ["slavic"] },
-        { w: "Chopped Bar", x: 2, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["slavic"], loan: "Rouble" },
-        { w: "Golden", e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["slavic"], loan: "Zloty" },
-        { w: "Lion", e: ["ST", "MO", "NF", "IS"], c: ["slavic"], loan: "Lev" },
-        { w: "Crown", e: ["MO"], c: ["slavic"], loan: "Koruna" },
-        { w: "Pure", e: ["MO", "NF", "IS"], c: ["steppe"], loan: "Som" },
-        { w: "Round", e: ["MO", "NF", "IS"], c: ["steppe"] },
-        { w: "Balance", e: ["AN"], c: ["arabic-persian"], loan: "Talent" },
-        { w: "Measure", e: ["AN"], c: ["arabic-persian"], loan: "Mina" },
-        { w: "Ten-Piece", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], loan: "Dinar" },
-        { w: "Handful", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], loan: "Dirham" },
-        { w: "Royal", e: ["EM", "ST", "MO", "NF", "IS"], c: ["arabic-persian"], loan: "Rial" },
-        { w: "Ten Thousand", e: ["EM", "ST"], c: ["arabic-persian"], loan: "Toman" },
-        { w: "Great Piece", x: 2, e: ["EM", "ST"], c: ["arabic-persian"], loan: "Piastre" },
-        { w: "Wrought Silver", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian"], loan: "Rupee" },
-        { w: "Ounce", x: 2, e: ["MD", "EM", "ST"], c: ["chinese"], loan: "Tael" },
-        { w: "Coin Weight", e: ["EM", "ST"], c: ["chinese"], loan: "Mace" },
-        { w: "Part", e: ["EM", "ST"], c: ["chinese"], loan: "Candareen" },
-        { w: "String", e: ["MD", "EM", "ST"], c: ["chinese"] },
-        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["chinese"], loan: "Yuan" },
-        { w: "People's Money", e: ["MO", "NF", "IS"], c: ["chinese"] },
-        { w: "Ounce", e: ["EM"], c: ["japanese"], loan: "Ryo" },
-        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["japanese"], loan: "Yen" },
-        { w: "Ounce", e: ["EM", "ST"], c: ["korean"] },
-        { w: "Round", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["korean"], loan: "Won" },
-        { w: "Weight", x: 2, e: ["AN"], c: ["egyptian"], loan: "Deben" },
-        { w: "Tenth", e: ["AN"], c: ["egyptian"] },
-        { w: "Pound", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["egyptian"] },
-        { w: "Silver", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["ethiopian"], loan: "Birr" },
-        { w: "Shilling", e: ["ST", "MO"], c: ["bantu"] },
-        { w: "Dawn", x: 2, e: ["MO", "NF", "IS"], c: ["bantu"], loan: "Kwacha" },
-        { w: "Rain", e: ["MO", "NF", "IS"], c: ["bantu"], loan: "Pula" },
-        { w: "Mountain", e: ["MO", "NF", "IS"], c: ["bantu"] },
-        { w: "River", e: ["MO", "NF", "IS"], c: ["bantu"] },
-        { w: "Cowrie", x: 2, e: ["MO", "NF", "IS"], c: ["west-african"], loan: "Cedi" },
-        { w: "Lion", e: ["MO", "NF", "IS"], c: ["west-african"], loan: "Leone" },
-        { w: "Ounce", e: ["MO", "NF", "IS"], c: ["west-african"] },
-        { w: "Fifth", e: ["MO", "NF", "IS"], c: ["west-african"] },
-        { w: "Free Piece", e: ["ST", "MO", "NF", "IS"], c: ["west-african"], loan: "Franc" },
-        { w: "Count", e: ["AN", "MD", "EM"], c: ["aztec"] },
-        { w: "Bag", e: ["AN", "MD", "EM"], c: ["aztec"] },
-        { w: "Load", e: ["AN", "MD", "EM"], c: ["aztec"] },
-        { w: "Weight", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["aztec"], loan: "Peso" },
-        { w: "Hundredth", e: ["ST", "MO", "NF", "IS"], c: ["aztec"] },
-        { w: "Quetzal", x: 2, e: ["MO", "NF", "IS"], c: ["maya"] },
-        { w: "Pound", x: 2, e: ["MD", "EM"], c: ["french"], loan: "Livre" },
-        { w: "Free Piece", x: 3, e: ["MD", "ST", "MO", "NF", "IS"], c: ["french"], loan: "Franc" },
-        { w: "Golden", x: 3, e: ["EM", "ST", "MO", "NF", "IS"], c: ["dutch"], loan: "Guilder" },
-        { w: "Bank Money", x: 2, e: ["EM"], c: ["dutch"] },
-        { w: "Royal", x: 3, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["iberian"], loan: "Real" },
-        { w: "Shield", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["iberian"], loan: "Escudo" },
-        { w: "Weight", x: 2, e: ["EM", "ST", "MO", "NF", "IS"], c: ["iberian"], loan: "Peso" },
-        { w: "Little Piece", e: ["ST", "MO"], c: ["iberian"], loan: "Peseta" },
-        { w: "Standard Credit", e: ["NF", "IS"], fx: "std-credit" }
-      ]
-    },
-    "moneyFixed:nickname": {
-      entries: [
-        { w: "Bob", x: 2, e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Tanner", x: 2, e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Joey", e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Tosheroon", e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Thrupenny Bit", e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["m"] },
-        { w: "Yellow Boy", e: ["EM", "ST", "MO"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Quid", x: 3, e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Nicker", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Fiver", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Tenner", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Score", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Pony", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Monkey", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Ton", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Grand", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"], v: ["h"] },
-        { w: "Brass", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
-        { w: "Coppers", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
-        { w: "Shrapnel", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
-        { w: "Dosh", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
-        { w: "Readies", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
-        { w: "Lolly", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
-        { w: "Dough", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
-        { w: "Wonga", e: ["ST", "MO", "NF", "IS"], c: ["norman-british", "general"] },
-        { w: "Buck", x: 2, e: ["ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Two Bits", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Sawbuck", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Fin", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "C-Note", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Grand", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Clams", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Bones", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Simoleons", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Smackers", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Moolah", e: ["ST", "MO", "NF", "IS"], c: ["american"] },
-        { w: "Two-Horse", e: ["AN"], c: ["roman"], v: ["m"] },
-        { w: "Saw-Edge", e: ["AN"], c: ["roman"], v: ["m"] },
-        { w: "Radiate", e: ["AN"], c: ["roman"], v: ["m"] },
-        { w: "Owls", x: 2, e: ["AN"], c: ["greek-byzantine"], v: ["h"] },
-        { w: "Colts", e: ["AN"], c: ["greek-byzantine"], v: ["h"] },
-        { w: "Turtles", e: ["AN"], c: ["greek-byzantine"], v: ["m"] },
-        { w: "Grannies", x: 2, e: ["MO", "NF", "IS"], c: ["slavic"] },
-        { w: "Cabbage", e: ["MO", "NF", "IS"], c: ["slavic"] },
-        { w: "Lemon", e: ["MO", "NF", "IS"], c: ["slavic"] },
-        { w: "Hundred Thousand", e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian"], v: ["h"], loan: "Lakh" },
-        { w: "Ten Million", e: ["EM", "ST", "MO", "NF", "IS"], c: ["indian"], v: ["h"], loan: "Crore" },
-        { w: "Eagle Silver", e: ["ST"], c: ["chinese"], v: ["m"] },
-        { w: "Flower Silver", e: ["ST"], c: ["chinese"], v: ["m"] },
-        { w: "Wheat", e: ["MO", "NF", "IS"], c: ["french"] },
-        { w: "Sorrel", e: ["MO", "NF", "IS"], c: ["french"] },
-        { w: "Radish", e: ["MO", "NF", "IS"], c: ["french"] },
-        { w: "Ball", e: ["MO", "NF", "IS"], c: ["french"] },
-        { w: "Red Back", e: ["MO"], c: ["dutch"], v: ["h"] },
-        { w: "Turkey", e: ["MO"], c: ["iberian"] },
-        { w: "Sack", e: ["MO"], c: ["iberian"] },
-        { w: "Paste", e: ["MO"], c: ["iberian"] },
-        { w: "Creds", t: ["light"], e: ["NF", "IS"], fx: "sf-nick" },
-        { w: "Chits", t: ["light"], e: ["NF", "IS"], fx: "sf-nick" },
-        { w: "Units", t: ["light"], e: ["NF", "IS"], fx: "sf-nick" },
-        { w: "Scrap", t: ["light"], e: ["NF", "IS"], fx: "sf-nick" }
-      ]
-    },
-    seasonWord: {
-      entries: [
-        { w: "Sowing", x: 2, s: ["spring"] },
-        { w: "Lambing", x: 2, s: ["spring"] },
-        { w: "Blossom", x: 2, s: ["spring"] },
-        { w: "Budding", s: ["spring"] },
-        { w: "Ploughing", x: 2, s: ["spring"] },
-        { w: "Cuckoo", s: ["spring"] },
-        { w: "Swallow", s: ["spring"] },
-        { w: "Birch", s: ["spring"] },
-        { w: "Green", s: ["spring"] },
-        { w: "Mud", s: ["spring"] },
-        { w: "Planting", s: ["spring"] },
-        { w: "Seed", s: ["spring"] },
-        { w: "Hare", s: ["spring"] },
-        { w: "Grass", s: ["spring"] },
-        { w: "Calving", s: ["spring"] },
-        { w: "Nesting", s: ["spring"] },
-        { w: "Hay", x: 2, s: ["summer"] },
-        { w: "Haymaking", s: ["summer"] },
-        { w: "Sun", x: 2, s: ["summer"] },
-        { w: "Rose", s: ["summer"] },
-        { w: "Honey", s: ["summer"] },
-        { w: "Shearing", x: 2, s: ["summer"] },
-        { w: "Long-Day", s: ["summer"] },
-        { w: "Heat", x: 2, s: ["summer"] },
-        { w: "Lime", s: ["summer"] },
-        { w: "Midsummer", s: ["summer"] },
-        { w: "Weeding", s: ["summer"] },
-        { w: "Swarming", s: ["summer"] },
-        { w: "Bright", s: ["summer"] },
-        { w: "Harvest", x: 3, s: ["autumn"] },
-        { w: "Reaping", x: 2, s: ["autumn"] },
-        { w: "Leaf-Fall", x: 2, s: ["autumn"] },
-        { w: "Yellowing", s: ["autumn"] },
-        { w: "Slaughter", x: 2, s: ["autumn"] },
-        { w: "Rut", s: ["autumn"] },
-        { w: "Apple", s: ["autumn"] },
-        { w: "Nut", s: ["autumn"] },
-        { w: "Gathering", s: ["autumn"] },
-        { w: "Mist", s: ["autumn"] },
-        { w: "Fog", s: ["autumn"] },
-        { w: "Acorn", s: ["autumn"] },
-        { w: "Threshing", s: ["autumn"] },
-        { w: "Brewing", s: ["autumn"] },
-        { w: "Wine", s: ["autumn", "harvest"] },
-        { w: "Frost", x: 2, s: ["winter"] },
-        { w: "Snow", x: 2, s: ["winter"] },
-        { w: "Ice", x: 2, s: ["winter"] },
-        { w: "Wolf", x: 2, s: ["winter"] },
-        { w: "Dark", x: 2, s: ["winter"] },
-        { w: "Hearth", s: ["winter"] },
-        { w: "Yule", c: ["anglo-saxon", "norse", "norman-british", "celtic", "general"], s: ["winter"] },
-        { w: "Long-Night", s: ["winter"] },
-        { w: "Cold", x: 2, s: ["winter"] },
-        { w: "Hunger", t: ["grim"], s: ["winter"] },
-        { w: "Suet", s: ["winter"] },
-        { w: "Fasting", s: ["winter"] },
-        { w: "Storytelling", s: ["winter"] },
-        { w: "Clod", s: ["winter"] },
-        { w: "Thaw", x: 3, s: ["thaw"] },
-        { w: "Meltwater", x: 2, s: ["thaw"] },
-        { w: "Break-Up", s: ["thaw"] },
-        { w: "Slush", s: ["thaw"] },
-        { w: "Return", s: ["thaw"] },
-        { w: "Mud", s: ["thaw"] },
-        { w: "Rain", x: 3, s: ["rain"] },
-        { w: "Cloud", s: ["rain"] },
-        { w: "Frog", x: 2, s: ["rain"] },
-        { w: "Green", x: 2, s: ["rain"] },
-        { w: "Downpour", s: ["rain"] },
-        { w: "Mushroom", s: ["rain"] },
-        { w: "Sprouting", s: ["rain"] },
-        { w: "Thunder", s: ["rain"] },
-        { w: "Monsoon", x: 3, s: ["monsoon"] },
-        { w: "Storm", x: 2, s: ["monsoon"] },
-        { w: "Downpour", s: ["monsoon"] },
-        { w: "Deluge", s: ["monsoon"] },
-        { w: "Thunder", s: ["monsoon"] },
-        { w: "Peacock", c: ["indian"], s: ["monsoon"] },
-        { w: "Cloud", s: ["monsoon"] },
-        { w: "Flood", x: 3, s: ["flood"] },
-        { w: "Inundation", x: 2, s: ["flood"] },
-        { w: "Silt", x: 2, s: ["flood"] },
-        { w: "Rising Water", s: ["flood"] },
-        { w: "High Water", s: ["flood"] },
-        { w: "Black Earth", s: ["flood"] },
-        { w: "Dust", x: 2, s: ["drought"] },
-        { w: "Dry", x: 2, s: ["drought"] },
-        { w: "Thirst", s: ["drought"] },
-        { w: "Burning", t: ["grim"], s: ["drought"] },
-        { w: "Cracked Earth", s: ["drought"] },
-        { w: "Fire", x: 2, s: ["drought"] },
-        { w: "Bare", s: ["drought"] },
-        { w: "Smoke", s: ["drought"] },
-        { w: "Harvest", x: 3, s: ["harvest"] },
-        { w: "Threshing", x: 2, s: ["harvest"] },
-        { w: "Granary", s: ["harvest"] },
-        { w: "Winnowing", s: ["harvest"] },
-        { w: "Gleaning", s: ["harvest"] },
-        { w: "Plenty", s: ["harvest"] },
-        { w: "First Fruits", s: ["harvest"] },
-        { w: "Yam", x: 3, c: ["west-african", "bantu"], s: ["harvest"] },
-        { w: "Maize", x: 3, c: ["aztec", "maya"], s: ["harvest"] },
-        { w: "Rice", x: 3, c: ["chinese", "japanese", "korean", "indian"], s: ["harvest"] },
-        { w: "Gale", x: 2, s: ["storm"] },
-        { w: "Storm", x: 3, s: ["storm"] },
-        { w: "Wreck", t: ["grim"], s: ["storm"] },
-        { w: "Spray", s: ["storm"] },
-        { w: "Squall", s: ["storm"] },
-        { w: "Frost", x: 3, s: ["frost"] },
-        { w: "Rime", x: 2, s: ["frost"] },
-        { w: "Hard Frost", s: ["frost"] },
-        { w: "Hail", s: ["frost"] },
-        { w: "White", s: ["frost"] }
-      ]
-    },
-    workWord: {
-      entries: [
-        { w: "Ploughing", s: ["spring"], wk: true },
-        { w: "Sowing", s: ["spring"], wk: true },
-        { w: "Planting", s: ["spring"], wk: true },
-        { w: "Lambing", s: ["spring"], wk: true },
-        { w: "Calving", s: ["spring"], wk: true },
-        { w: "Shearing", s: ["summer"], wk: true },
-        { w: "Hay", s: ["summer"], wk: true },
-        { w: "Haymaking", s: ["summer"], wk: true },
-        { w: "Weeding", s: ["summer"], wk: true },
-        { w: "Reaping", s: ["autumn"], wk: true },
-        { w: "Harvest", s: ["autumn", "harvest"], wk: true },
-        { w: "Threshing", s: ["autumn", "harvest"], wk: true },
-        { w: "Winnowing", s: ["harvest"], wk: true },
-        { w: "Gleaning", s: ["harvest"], wk: true },
-        { w: "Slaughter", s: ["autumn"], wk: true },
-        { w: "Brewing", s: ["autumn"], wk: true },
-        { w: "Wine", s: ["autumn", "harvest"], wk: true }
-      ]
-    },
-    dayWork: {
-      entries: [
-        { w: "Market", x: 3 },
-        { w: "Wash", x: 2 },
-        { w: "Baking" },
-        { w: "Rest", x: 2 },
-        { w: "Fast" },
-        { w: "Hunting" },
-        { w: "Bath" },
-        { w: "Moot", c: ["anglo-saxon", "norse", "norman-british"] },
-        { w: "Assembly" },
-        { w: "Pay", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Mending" },
-        { w: "Spinning" },
-        { w: "Fishing" },
-        { w: "Prayer", x: 0.5 },
-        { w: "Court" },
-        { w: "Dancing", t: ["light"] }
-      ]
-    },
-    dayElement: {
-      entries: [
-        { w: "Fire", c: ["chinese", "japanese", "korean", "steppe"] },
-        { w: "Water", c: ["chinese", "japanese", "korean", "steppe"] },
-        { w: "Wood", c: ["chinese", "japanese", "korean", "steppe"] },
-        { w: "Metal", c: ["chinese", "japanese", "korean", "steppe"] },
-        { w: "Earth", c: ["chinese", "japanese", "korean", "steppe"] }
-      ]
-    },
-    skyFigure: {
-      entries: [
-        { w: "Hunter", x: 2 },
-        { w: "Herdsman" },
-        { w: "Weaver", x: 2 },
-        { w: "Ploughman" },
-        { w: "Fisherman" },
-        { w: "Archer" },
-        { w: "Maiden" },
-        { w: "Twins" },
-        { w: "Smith" },
-        { w: "Warrior" },
-        { w: "King" },
-        { w: "Queen" },
-        { w: "Old Woman" },
-        { w: "Wanderer" },
-        { w: "Shepherd" },
-        { w: "Ferryman" },
-        { w: "Drummer" },
-        { w: "Sleeper", t: ["strange"] },
-        { w: "Dancer" },
-        { w: "Mourner", t: ["grim"] },
-        { w: "Thief" },
-        { w: "Rider" },
-        { w: "Giant" }
-      ]
-    },
-    skyObject: {
-      entries: [
-        { w: "Plough", x: 2 },
-        { w: "Sickle" },
-        { w: "Wain", x: 2 },
-        { w: "Ship" },
-        { w: "Canoe", x: 3, c: ["polynesian"] },
-        { w: "Canoe", c: ["maya", "aztec"] },
-        { w: "Harp" },
-        { w: "Crown" },
-        { w: "Spear" },
-        { w: "Ladle" },
-        { w: "Net" },
-        { w: "Hearth" },
-        { w: "Loom" },
-        { w: "Drum" },
-        { w: "Bow" },
-        { w: "Arrow" },
-        { w: "Sword" },
-        { w: "Shield" },
-        { w: "Fishhook", x: 2, c: ["polynesian"] },
-        { w: "Fire Drill", x: 3, c: ["aztec"] },
-        { w: "Scales" },
-        { w: "Cup" },
-        { w: "Key" },
-        { w: "Gate" },
-        { w: "Chair" },
-        { w: "Bowl" },
-        { w: "Basket" },
-        { w: "Kite" },
-        { w: "Kettle" },
-        { w: "Comb" },
-        { w: "Spindle" },
-        { w: "Distaff" },
-        { w: "Anvil" },
-        { w: "Tent", x: 2, c: ["steppe", "arabic-persian"] },
-        { w: "Stake", x: 2, c: ["steppe"] },
-        { w: "Bier", c: ["arabic-persian"] },
-        { w: "Ball Court", c: ["aztec", "maya"] }
-      ]
-    },
-    skyBodyPart: {
-      entries: [
-        { w: "Eye", x: 2 },
-        { w: "Eyes" },
-        { w: "Tail" },
-        { w: "Horn" },
-        { w: "Heart" },
-        { w: "Belt" },
-        { w: "Head" },
-        { w: "Hand" },
-        { w: "Foot" },
-        { w: "Mane" },
-        { w: "Claw" },
-        { w: "Wing" },
-        { w: "Jaw" },
-        { w: "Spine" },
-        { w: "Tongue", t: ["strange"] }
-      ]
-    },
-    skyQuality: {
-      entries: [
-        { w: "Pale", x: 2 },
-        { w: "Red", x: 2 },
-        { w: "Slow" },
-        { w: "Swift" },
-        { w: "Bright", x: 2 },
-        { w: "Dim" },
-        { w: "Restless" },
-        { w: "Lonely" },
-        { w: "Faithful" },
-        { w: "Fierce" },
-        { w: "Gentle" },
-        { w: "Hidden" },
-        { w: "Weeping", t: ["strange"] },
-        { w: "Smoking", t: ["strange"] },
-        { w: "Silver" },
-        { w: "Golden" }
-      ]
-    },
-    skyKin: {
-      entries: [
-        { w: "Sister", x: 2 },
-        { w: "Brother", x: 2 },
-        { w: "Mother" },
-        { w: "Father" },
-        { w: "Child" },
-        { w: "Twin" },
-        { w: "Bride" },
-        { w: "Widow", t: ["grim"] },
-        { w: "Guest" },
-        { w: "Stranger" }
-      ]
-    },
-    skyRiver: {
-      entries: [
-        { w: "River" },
-        { w: "Road", x: 2 },
-        { w: "Path" },
-        { w: "Way" },
-        { w: "Seam" },
-        { w: "Stream" },
-        { w: "Bridge" },
-        { w: "Trail" },
-        { w: "Spine", t: ["strange"] }
-      ]
-    },
-    skyHeaven: {
-      entries: [
-        { w: "Heaven", x: 2 },
-        { w: "the Sky", x: 2 },
-        { w: "the Night" },
-        { w: "Souls", t: ["strange"] },
-        { w: "the Dead", t: ["grim"] },
-        { w: "Birds" },
-        { w: "Straw" },
-        { w: "Milk" },
-        { w: "the Gods", c: ["!polynesian", "!andean"] }
-      ]
-    },
-    festNoun: {
-      entries: [
-        { w: "Lanterns", x: 2 },
-        { w: "Masks" },
-        { w: "Bonfires", x: 2 },
-        { w: "Bells" },
-        { w: "Candles" },
-        { w: "Mirrors" },
-        { w: "Wolves" },
-        { w: "Ancestors", x: 2 },
-        { w: "Stars" },
-        { w: "Kites" },
-        { w: "Drums" },
-        { w: "Boats" },
-        { w: "Flowers" },
-        { w: "Ribbons" },
-        { w: "Torches" },
-        { w: "Ashes", t: ["grim"] },
-        { w: "Fools", t: ["light"] },
-        { w: "Kings" },
-        { w: "Queens" },
-        { w: "Spirits", t: ["strange"] }
-      ]
-    },
-    festBlessing: {
-      entries: [
-        { w: "the Boats" },
-        { w: "the Ploughs" },
-        { w: "the Herds" },
-        { w: "the Waters" },
-        { w: "the Fields" },
-        { w: "the Nets" },
-        { w: "the Hives" },
-        { w: "the Wells" },
-        { w: "the Bread" },
-        { w: "the Looms" }
-      ]
-    },
-    extraDays: {
-      entries: [
-        { w: "Empty", x: 2 },
-        { w: "Lost" },
-        { w: "Spare", t: ["light"] },
-        { w: "Nameless", x: 2 },
-        { w: "Dark", t: ["grim"] },
-        { w: "Waiting" },
-        { w: "Short" },
-        { w: "Idle" }
-      ]
-    },
-    thingObject: {
-      entries: [
-        { w: "Sword", k: ["sword"], x: 3 },
-        { w: "Blade", k: ["sword"], x: 3 },
-        { w: "Brand", k: ["sword"], e: ["AN", "MD"] },
-        { w: "Broadsword", k: ["sword"], e: ["MD", "EM"] },
-        { w: "Longsword", k: ["sword"], e: ["MD"] },
-        { w: "Falchion", k: ["sword"], e: ["MD"] },
-        { w: "Sabre", k: ["sword"], e: ["EM", "ST"], c: ["steppe", "arabic-persian", "slavic"], x: 2 },
-        { w: "Rapier", k: ["sword"], e: ["EM"] },
-        { w: "Smallsword", k: ["sword"], e: ["EM"] },
-        { w: "Axe", k: ["axe"], x: 3 },
-        { w: "Battleaxe", k: ["axe"] },
-        { w: "Hatchet", k: ["axe"] },
-        { w: "Bill", k: ["axe"], e: ["MD", "EM"] },
-        { w: "Halberd", k: ["axe"], e: ["MD", "EM"] },
-        { w: "Spear", k: ["spear"], x: 3 },
-        { w: "Lance", k: ["spear"], e: ["MD", "EM"] },
-        { w: "Pike", k: ["spear"], e: ["MD", "EM"] },
-        { w: "Javelin", k: ["spear"] },
-        { w: "Glaive", k: ["spear"], e: ["MD", "EM"] },
-        { w: "Bow", k: ["bow"], x: 3 },
-        { w: "Longbow", k: ["bow"], c: ["norman-british", "celtic"] },
-        { w: "Crossbow", k: ["bow"], e: ["MD", "EM"] },
-        { w: "Crossbow", k: ["bow"], e: ["AN"], c: ["chinese"] },
-        { w: "Sling", k: ["bow"], e: ["AN", "MD"] },
-        { w: "Hammer", k: ["mace"], x: 2 },
-        { w: "Mace", k: ["mace"], x: 2 },
-        { w: "Club", k: ["mace"], c: ["aztec", "maya", "bantu", "west-african"], x: 3 },
-        { w: "Maul", k: ["mace"] },
-        { w: "Flail", k: ["mace"], e: ["MD"] },
-        { w: "Warhammer", k: ["mace"], e: ["MD", "EM"] },
-        { w: "Knife", k: ["knife"], x: 2 },
-        { w: "Dagger", k: ["knife"], x: 2 },
-        { w: "Dirk", k: ["knife"], c: ["celtic", "norman-british"] },
-        { w: "Stiletto", k: ["knife"], e: ["EM"] },
-        { w: "Bayonet", k: ["knife"], e: ["EM", "ST"] },
-        { w: "Blade", k: ["knife"], e: ["NF", "IS"] },
-        { w: "Shield", k: ["shield"], x: 3 },
-        { w: "Buckler", k: ["shield"], e: ["MD", "EM"] },
-        { w: "Targe", k: ["shield"], c: ["celtic"], x: 2 },
-        { w: "Board", k: ["shield"] },
-        { w: "Helm", k: ["armour"], x: 3 },
-        { w: "Helmet", k: ["armour"] },
-        { w: "Mail", k: ["armour"], x: 2 },
-        { w: "Hauberk", k: ["armour"], e: ["MD"] },
-        { w: "Breastplate", k: ["armour"], e: ["EM"] },
-        { w: "Coat", k: ["armour"] },
-        { w: "Harness", k: ["armour"], e: ["MD", "EM"] },
-        { w: "Armour", k: ["armour"] },
-        { w: "Suit", k: ["armour"], e: ["NF", "IS"], x: 3 },
-        { w: "Shell", k: ["armour"], e: ["NF", "IS"] },
-        { w: "Gun", k: ["gun"], x: 2 },
-        { w: "Musket", k: ["gun"], e: ["EM", "ST"], x: 2 },
-        { w: "Rifle", k: ["gun"], e: ["ST", "MO", "NF", "IS"], x: 2 },
-        { w: "Pistol", k: ["gun"] },
-        { w: "Carbine", k: ["gun"], e: ["ST", "MO"] },
-        { w: "Fowler", k: ["gun"], e: ["EM"] },
-        { w: "Blunderbuss", k: ["gun"], t: ["light"], e: ["EM"] },
-        { w: "Revolver", k: ["gun"], e: ["ST"] },
-        { w: "Sidearm", k: ["gun"], e: ["NF", "IS"], x: 2 },
-        { w: "Gun", k: ["cannon"], x: 3 },
-        { w: "Cannon", k: ["cannon"], x: 2 },
-        { w: "Bombard", k: ["cannon"], e: ["MD", "EM"], x: 2 },
-        { w: "Culverin", k: ["cannon"], e: ["EM"] },
-        { w: "Mortar", k: ["cannon"] },
-        { w: "Great Gun", k: ["cannon"] },
-        { w: "Howitzer", k: ["cannon"], e: ["ST", "MO"] },
-        { w: "Battery", k: ["cannon"], e: ["NF", "IS"] },
-        { w: "Crown", k: ["crown"], x: 4 },
-        { w: "Circlet", k: ["crown"] },
-        { w: "Diadem", k: ["crown"] },
-        { w: "Cap", k: ["crown"], c: ["slavic"], x: 3 },
-        { w: "Cap", k: ["crown"], c: ["steppe"] },
-        { w: "Coronet", k: ["crown"], e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Ring", k: ["ring"], x: 4 },
-        { w: "Signet", k: ["ring"] },
-        { w: "Seal Ring", k: ["ring"] },
-        { w: "Band", k: ["ring"] },
-        { w: "Jewel", k: ["jewel"], x: 2 },
-        { w: "Stone", k: ["jewel"] },
-        { w: "Gem", k: ["jewel"] },
-        { w: "Pearl", k: ["jewel"], x: 2 },
-        { w: "Ruby", k: ["jewel"] },
-        { w: "Emerald", k: ["jewel"] },
-        { w: "Sapphire", k: ["jewel"] },
-        { w: "Diamond", k: ["jewel"], e: ["EM", "ST", "MO", "NF", "IS"], c: ["!indian"] },
-        { w: "Diamond", k: ["jewel"], e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["indian"] },
-        { w: "Opal", k: ["jewel"] },
-        { w: "Jade", k: ["jewel"], c: ["chinese", "korean", "aztec", "maya"], x: 3 },
-        { w: "Turquoise", k: ["jewel"], c: ["aztec", "arabic-persian"], x: 2 },
-        { w: "Amber", k: ["jewel"], c: ["norse", "slavic", "anglo-saxon"], x: 2 },
-        { w: "Torc", k: ["torc"], e: ["AN", "MD"], c: ["celtic"], x: 3 },
-        { w: "Necklace", k: ["torc"] },
-        { w: "Brooch", k: ["torc"], x: 2 },
-        { w: "Collar", k: ["torc"] },
-        { w: "Chain", k: ["torc"] },
-        { w: "Pendant", k: ["torc"] },
-        { w: "Arm-Ring", k: ["torc"], c: ["norse", "anglo-saxon"] },
-        { w: "Cup", k: ["cup"], x: 3 },
-        { w: "Horn", k: ["cup"], c: ["!norse", "!anglo-saxon", "!celtic"], x: 2 },
-        { w: "Horn", k: ["cup"], c: ["norse", "anglo-saxon", "celtic"], x: 4 },
-        { w: "Cauldron", k: ["cup"], c: ["celtic"], x: 2 },
-        { w: "Bowl", k: ["cup"] },
-        { w: "Goblet", k: ["cup"] },
-        { w: "Chalice", k: ["cup"], c: ["christian"] },
-        { w: "Mazer", k: ["cup"], e: ["MD"], c: ["norman-british"] },
-        { w: "Ewer", k: ["cup"] },
-        { w: "Harp", k: ["instrument"], c: ["!celtic"], x: 2 },
-        { w: "Harp", k: ["instrument"], c: ["celtic"], x: 4 },
-        { w: "Horn", k: ["instrument"], x: 2 },
-        { w: "Drum", k: ["instrument"], c: ["!bantu", "!west-african"], x: 2 },
-        { w: "Drum", k: ["instrument"], c: ["bantu", "west-african"], x: 6 },
-        { w: "Lyre", k: ["instrument"], c: ["greek-byzantine", "roman", "anglo-saxon"] },
-        { w: "Trumpet", k: ["instrument"] },
-        { w: "Gong", k: ["instrument"], c: ["chinese", "korean"], x: 2 },
-        { w: "Flute", k: ["instrument"] },
-        { w: "Sceptre", k: ["sceptre"], x: 3 },
-        { w: "Rod", k: ["sceptre"], x: 2 },
-        { w: "Staff", k: ["sceptre"], x: 2 },
-        { w: "Mace", k: ["sceptre"] },
-        { w: "Orb", k: ["sceptre"] },
-        { w: "Banner", k: ["banner"], x: 3 },
-        { w: "Standard", k: ["banner"], x: 2 },
-        { w: "Flag", k: ["banner"], e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Pennant", k: ["banner"] },
-        { w: "Ensign", k: ["banner"], e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Tail Standard", k: ["banner"], c: ["steppe"], x: 2 },
-        { w: "Throne", k: ["seat"], x: 3 },
-        { w: "Stone", k: ["seat"], c: ["!celtic", "!norman-british", "!anglo-saxon"], x: 2 },
-        { w: "Stone", k: ["seat"], c: ["celtic", "norman-british", "anglo-saxon"], x: 4 },
-        { w: "Seat", k: ["seat"] },
-        { w: "Chair", k: ["seat"] },
-        { w: "High Seat", k: ["seat"], c: ["norse"], x: 2 },
-        { w: "Stool", k: ["seat"], c: ["bantu", "west-african"], x: 3 },
-        { w: "Bell", k: ["bell"], x: 4 },
-        { w: "Great Bell", k: ["bell"] },
-        { w: "Chime", k: ["bell"] },
-        { w: "Gong", k: ["bell"], c: ["chinese", "korean", "japanese"] },
-        { w: "Mirror", k: ["mirror"], x: 3 },
-        { w: "Glass", k: ["mirror"] },
-        { w: "Orb", k: ["mirror"], x: 2 },
-        { w: "Eye", k: ["mirror"] },
-        { w: "Sphere", k: ["mirror"] },
-        { w: "Bowl", k: ["mirror"] },
-        { w: "Annals", k: ["chronicle"], x: 2 },
-        { w: "Chronicle", k: ["chronicle"], x: 3 },
-        { w: "History", k: ["chronicle"], x: 2 },
-        { w: "Book", k: ["chronicle"] },
-        { w: "Records", k: ["chronicle"] },
-        { w: "Roll", k: ["chronicle"] },
-        { w: "Lay", k: ["lay"], x: 2 },
-        { w: "Song", k: ["lay"], x: 3 },
-        { w: "Saga", k: ["lay"], c: ["norse"], x: 4 },
-        { w: "Tale", k: ["lay"], x: 2 },
-        { w: "Ballad", k: ["lay"], e: ["EM", "ST", "MO", "NF", "IS"], x: 2 },
-        { w: "Cycle", k: ["lay"] },
-        { w: "Deeds", k: ["lay"] },
-        { w: "Lament", k: ["lay"] },
-        { w: "Laws", k: ["law"], x: 3 },
-        { w: "Dooms", k: ["law"], c: ["anglo-saxon"], x: 4 },
-        { w: "Code", k: ["law"], x: 2 },
-        { w: "Charter", k: ["law"], x: 2 },
-        { w: "Statute", k: ["law"] },
-        { w: "Assize", k: ["law"], e: ["MD"] },
-        { w: "Customs", k: ["law"] },
-        { w: "Edict", k: ["law"] },
-        { w: "Ordinances", k: ["law"] },
-        { w: "Roll", k: ["law"] },
-        { w: "Book", k: ["holy"], x: 3 },
-        { w: "Scrolls", k: ["holy"] },
-        { w: "Sayings", k: ["holy"] },
-        { w: "Hymns", k: ["holy"] },
-        { w: "Songs", k: ["holy"] },
-        { w: "Teachings", k: ["holy"] },
-        { w: "Testament", k: ["holy"] },
-        { w: "Herbal", k: ["lore"] },
-        { w: "Bestiary", k: ["lore"] },
-        { w: "Almanac", k: ["lore"], e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Tables", k: ["lore"] },
-        { w: "Atlas", k: ["lore"], e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Map", k: ["lore"] },
-        { w: "Canon", k: ["lore"] },
-        { w: "Compendium", k: ["lore"], e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Treasury", k: ["lore"] },
-        { w: "Mirror", k: ["lore"] },
-        { w: "Garden", k: ["lore"] },
-        { w: "Key", k: ["lore"] },
-        { w: "Classic", k: ["lore"], c: ["chinese", "korean"], x: 3 },
-        { w: "Book", k: ["lore"] },
-        { w: "Grimoire", k: ["grimoire"], x: 2 },
-        { w: "Book", k: ["grimoire"], x: 2 },
-        { w: "Key", k: ["grimoire"] },
-        { w: "Codex", k: ["grimoire"] },
-        { w: "Pages", k: ["grimoire"] },
-        { w: "Gazette", k: ["paper"], x: 2 },
-        { w: "Courier", k: ["paper"], x: 2 },
-        { w: "Herald", k: ["paper"], x: 2 },
-        { w: "Chronicle", k: ["paper"] },
-        { w: "Post", k: ["paper"], x: 2 },
-        { w: "Echo", k: ["paper"] },
-        { w: "Clarion", k: ["paper"] },
-        { w: "Sentinel", k: ["paper"] },
-        { w: "Observer", k: ["paper"] },
-        { w: "Advertiser", k: ["paper"] },
-        { w: "Intelligencer", k: ["paper"], e: ["EM", "ST"] },
-        { w: "Argus", k: ["paper"] },
-        { w: "Messenger", k: ["paper"] },
-        { w: "Register", k: ["paper"] },
-        { w: "Bulletin", k: ["paper"] },
-        { w: "Mercury", k: ["paper"] },
-        { w: "Logs", k: ["log"], x: 2 },
-        { w: "Archive", k: ["log"] },
-        { w: "Records", k: ["log"] },
-        { w: "Manifest", k: ["log"] },
-        { w: "Databank", k: ["log"] }
-      ]
-    },
-    deedTarget: {
-      entries: [
-        { w: "Leg" },
-        { w: "Foot" },
-        { w: "Knee" },
-        { w: "Beard" },
-        { w: "Helm", x: 2 },
-        { w: "Shield", x: 2 },
-        { w: "Mail" },
-        { w: "Bone", x: 2 },
-        { w: "Skull" },
-        { w: "Neck" },
-        { w: "Quern" },
-        { w: "Oak" },
-        { w: "Iron" },
-        { w: "Stone" },
-        { w: "Wolf" },
-        { w: "Boar" },
-        { w: "Gate", k: ["cannon", "mace"] },
-        { w: "Wall", k: ["cannon"] },
-        { w: "Castle", k: ["cannon"] },
-        { w: "Province", k: ["cannon"], c: ["japanese"], x: 3 },
-        { w: "Tower", k: ["cannon"] },
-        { w: "Ship", k: ["cannon", "bow"] },
-        { w: "Troll", sty: ["high-fantasy"] },
-        { w: "Giant", sty: ["high-fantasy"] },
-        { w: "Dragon", sty: ["high-fantasy"] },
-        { w: "Demon", sty: ["high-fantasy"] },
-        { w: "Ghost", sty: ["high-fantasy", "contemporary-fantasy"] },
-        { w: "Wyrm", sty: ["high-fantasy"] }
-      ]
-    },
-    deedVerb: {
-      entries: [
-        { w: "Biter", k: ["sword", "axe", "knife"], x: 3 },
-        { w: "Cutter", k: ["sword", "knife"], x: 3 },
-        { w: "Splitter", k: ["axe", "sword"], x: 2 },
-        { w: "Breaker", k: ["mace", "axe", "cannon"], x: 3 },
-        { w: "Cleaver", k: ["axe", "sword"] },
-        { w: "Piercer", k: ["spear", "bow", "knife"] },
-        { w: "Crusher", k: ["mace", "cannon"] },
-        { w: "Render", t: ["grim"] },
-        { w: "Feeder", k: [] },
-        { w: "Taker" },
-        { w: "Ender", t: ["grim"] }
-      ]
-    },
-    thingAgent: {
-      entries: [
-        { w: "Answerer" },
-        { w: "Cleaver" },
-        { w: "Piercer" },
-        { w: "Thruster" },
-        { w: "Nailer" },
-        { w: "Sharp" },
-        { w: "Avenger", t: ["grim"] },
-        { w: "Reaver", t: ["grim"] },
-        { w: "Thunderer", k: ["cannon", "gun"], x: 2 },
-        { w: "Roarer", k: ["cannon"] },
-        { w: "Persuader", t: ["light"] },
-        { w: "Peacekeeper", k: ["gun"], t: ["light"] },
-        { w: "Widowmaker", t: ["grim"] },
-        { w: "Harvester", t: ["grim"] },
-        { w: "Watcher", k: ["shield", "armour"] },
-        { w: "Warder", k: ["shield", "armour"] },
-        { w: "Keeper", k: ["shield"] },
-        { w: "Singer", k: ["bow", "sword"] },
-        { w: "Whisperer", k: ["knife"], t: ["strange"] },
-        { w: "Trusty", t: ["light"] }
-      ]
-    },
-    thingMood: {
-      entries: [
-        { w: "Joyous", x: 2 },
-        { w: "Precious", x: 2 },
-        { w: "Wrath", x: 2 },
-        { w: "Faithful", x: 2 },
-        { w: "Wakeful" },
-        { w: "Patience", t: ["light"] },
-        { w: "Mercy" },
-        { w: "Sorrow", t: ["grim"] },
-        { w: "Hope" },
-        { w: "Pride" },
-        { w: "Vengeance", t: ["grim"] },
-        { w: "Doubt", t: ["strange"] },
-        { w: "Delight" },
-        { w: "Fury" },
-        { w: "Grief", t: ["grim"] },
-        { w: "Constant" },
-        { w: "Merry", t: ["light"] }
-      ]
-    },
-    kenningFirst: {
-      entries: [
-        { w: "Battle", x: 3 },
-        { w: "War", x: 3 },
-        { w: "Wound", t: ["grim"], x: 2 },
-        { w: "Slaughter", t: ["grim"] },
-        { w: "Sword" },
-        { w: "Spear" },
-        { w: "Storm" },
-        { w: "Blood", t: ["grim"] },
-        { w: "Raven" },
-        { w: "Wolf" },
-        { w: "Sea" },
-        { w: "Shield" }
-      ]
-    },
-    kenningSecond: {
-      entries: [
-        { w: "Flame", k: ["sword"] },
-        { w: "Snake", k: ["sword"] },
-        { w: "Icicle", k: ["sword"] },
-        { w: "Fire", k: ["sword"] },
-        { w: "Tongue", k: ["sword"] },
-        { w: "Ogress", k: ["axe"] },
-        { w: "Troll", k: ["axe"] },
-        { w: "Witch", k: ["axe"] },
-        { w: "Hag", k: ["axe"] },
-        { w: "Snake", k: ["spear"] },
-        { w: "Fish", k: ["spear"] },
-        { w: "Ash", k: ["spear"] },
-        { w: "Moon", k: ["shield"], x: 2 },
-        { w: "Board", k: ["shield"] },
-        { w: "Wall", k: ["shield"] },
-        { w: "Roof", k: ["shield"] },
-        { w: "Sun", k: ["shield"] },
-        { w: "Boar", k: ["armour"], x: 2 },
-        { w: "Swine", k: ["armour"] },
-        { w: "Hood", k: ["armour"] },
-        { w: "Shirt", k: ["armour"] },
-        { w: "Net", k: ["armour"] },
-        { w: "Bough", k: ["bow"] },
-        { w: "Elm", k: ["bow"] },
-        { w: "Thorn", k: ["knife"] },
-        { w: "Tooth", k: ["knife"] }
-      ]
-    },
-    thingBodyPart: {
-      entries: [
-        { w: "Tooth", x: 2 },
-        { w: "Fang" },
-        { w: "Claw" },
-        { w: "Talon" },
-        { w: "Sting" },
-        { w: "Tongue" },
-        { w: "Horn" },
-        { w: "Tusk" },
-        { w: "Beak" },
-        { w: "Wing", k: ["bow"] },
-        { w: "Scale", k: ["shield", "armour"] },
-        { w: "Hide", k: ["armour"] },
-        { w: "Shell", k: ["shield"] },
-        { w: "Eye", k: ["jewel", "mirror"] },
-        { w: "Heart", k: ["jewel"] },
-        { w: "Tear", k: ["jewel"], t: ["strange"] }
-      ]
-    },
-    thingQuality: {
-      entries: [
-        { w: "Long" },
-        { w: "Black", x: 2 },
-        { w: "Red" },
-        { w: "Grey" },
-        { w: "White" },
-        { w: "Old" },
-        { w: "Broken", t: ["grim"] },
-        { w: "Bright" },
-        { w: "Short" },
-        { w: "Iron" },
-        { w: "Silver" },
-        { w: "Golden" },
-        { w: "Cold" },
-        { w: "Patient" },
-        { w: "Hungry", t: ["grim"] },
-        { w: "Lucky", t: ["light"] }
-      ]
-    },
-    thingVirtue: {
-      entries: [
-        { w: "Mercy", x: 2 },
-        { w: "Justice", x: 2 },
-        { w: "State" },
-        { w: "Law" },
-        { w: "Peace" },
-        { w: "Honour" },
-        { w: "Kings" },
-        { w: "Equity" },
-        { w: "Oaths" },
-        { w: "Fate" },
-        { w: "Judgement" },
-        { w: "Vengeance", t: ["grim"] }
-      ]
-    },
-    lightPlace: {
-      entries: [
-        { w: "River" },
-        { w: "Lake" },
-        { w: "Crown" },
-        { w: "Eye" },
-        { w: "Moon" },
-        { w: "Glory" },
-        { w: "Fountain" },
-        { w: "Garden" },
-        { w: "Star" },
-        { w: "Sun" },
-        { w: "Flame" },
-        { w: "Mountain" },
-        { w: "Sea" }
-      ]
-    },
-    thingSound: {
-      entries: [
-        { w: "Calling" },
-        { w: "Ringing" },
-        { w: "Roaring" },
-        { w: "Waking" },
-        { w: "Weeping", t: ["grim"] },
-        { w: "Singing" },
-        { w: "Thundering" },
-        { w: "Whispering", t: ["strange"] },
-        { w: "Laughing", t: ["light"] }
-      ]
-    },
-    thingFate: {
-      entries: [
-        { w: "Kings" },
-        { w: "Fate" },
-        { w: "Oaths" },
-        { w: "Crowning" },
-        { w: "Judgement" },
-        { w: "Speaking", t: ["strange"] },
-        { w: "Choosing" }
-      ]
-    },
-    thingPlenty: {
-      entries: [
-        { w: "Plenty" },
-        { w: "Rebirth" },
-        { w: "Wisdom" },
-        { w: "Hunger", t: ["grim"] },
-        { w: "Feasting" },
-        { w: "Plenty and Want" }
-      ]
-    },
-    thingFlower: {
-      entries: [
-        { w: "Rose" },
-        { w: "Lily" },
-        { w: "Plum" },
-        { w: "Peony" },
-        { w: "Orchid" },
-        { w: "Thistle", c: ["norman-british", "celtic"] },
-        { w: "Poppy" }
-      ]
-    },
-    thingGiven: {
-      entries: [
-        { w: "Bess", g: "f" },
-        { w: "Meg", g: "f" },
-        { w: "Mag", g: "f" },
-        { w: "Nell", g: "f" },
-        { w: "Kate", g: "f" },
-        { w: "Moll", g: "f" },
-        { w: "Bet", g: "f" },
-        { w: "Sal", g: "f" },
-        { w: "Peg", g: "f" },
-        { w: "Madge", g: "f" },
-        { w: "Bertha", g: "f" },
-        { w: "Martha", g: "f" },
-        { w: "Mary", g: "f" },
-        { w: "Joan", g: "f" },
-        { w: "Agnes", g: "f" },
-        { w: "Tom", g: "m", x: 2 },
-        { w: "Jack", g: "m" },
-        { w: "Ned", g: "m" },
-        { w: "Will", g: "m" },
-        { w: "Dick", g: "m" },
-        { w: "Hal", g: "m" },
-        { w: "Bill", g: "m" },
-        { w: "Harry", g: "m" },
-        { w: "George", g: "m" },
-        { w: "Kit", g: "m" }
-      ]
-    },
-    thingTemper: {
-      entries: [
-        { w: "Mad", x: 2 },
-        { w: "Lazy" },
-        { w: "Fat" },
-        { w: "Roaring" },
-        { w: "Grumbling" },
-        { w: "Sulky", t: ["light"] },
-        { w: "Black" },
-        { w: "Red" },
-        { w: "Brown" },
-        { w: "Old", x: 2 },
-        { w: "Big" },
-        { w: "Long", g: "m" }
-      ]
-    },
-    thingDomain: {
-      entries: [
-        { w: "Storms" },
-        { w: "Fire" },
-        { w: "Frost" },
-        { w: "Stars" },
-        { w: "the Sea" },
-        { w: "the Dead", t: ["grim"] },
-        { w: "Dreams" },
-        { w: "Wisdom" },
-        { w: "Night" },
-        { w: "the Moon" },
-        { w: "the Sun" },
-        { w: "Shadows" },
-        { w: "Healing" },
-        { w: "Secrets" },
-        { w: "Ash" },
-        { w: "Bones", t: ["grim"] },
-        { w: "Thunder" },
-        { w: "Winds" }
-      ]
-    },
-    scholarGroup: {
-      entries: [
-        { w: "Masters" },
-        { w: "Monks" },
-        { w: "Scholars" },
-        { w: "Clerks" },
-        { w: "Sages" },
-        { w: "Elders" },
-        { w: "Brothers" }
-      ]
-    },
-    bookSubject: {
-      entries: [
-        { w: "Princes", x: 2 },
-        { w: "Kings" },
-        { w: "the World" },
-        { w: "the Stars" },
-        { w: "Herbs" },
-        { w: "Beasts" },
-        { w: "the Seas" },
-        { w: "Healing" },
-        { w: "Ladies" },
-        { w: "Fools", t: ["light"] },
-        { w: "Husbandry" },
-        { w: "the Hunt" },
-        { w: "War" },
-        { w: "Trade" },
-        { w: "Weights and Measures" },
-        { w: "Wonders" }
-      ]
-    },
-    bookPlace: {
-      entries: [
-        { w: "Meadows" },
-        { w: "Mines" },
-        { w: "Gardens" },
-        { w: "Rivers" },
-        { w: "Seas" },
-        { w: "Fountains" }
-      ]
-    },
-    bookTreasure: {
-      entries: [
-        { w: "Gold" },
-        { w: "Gems" },
-        { w: "Pearls" },
-        { w: "Silver" },
-        { w: "Coral" },
-        { w: "Musk" },
-        { w: "Amber" }
-      ]
-    },
-    bookOpening: {
-      entries: [
-        { w: "Hear Me" },
-        { w: "Long Ago" },
-        { w: "In the Old Days" },
-        { w: "When the World Was Young" },
-        { w: "Listen" },
-        { w: "In Those Days" },
-        { w: "Of Kings and Kin" },
-        { w: "Before the Ice", t: ["strange"] }
-      ]
-    },
-    sageWord: {
-      entries: [
-        { w: "Teacher" },
-        { w: "Sage" },
-        { w: "Master" },
-        { w: "Elder" },
-        { w: "Seer" },
-        { w: "Hermit" },
-        { w: "Pilgrim" }
-      ]
-    },
-    bookSecret: {
-      entries: [
-        { w: "Night" },
-        { w: "Ash" },
-        { w: "Bones", t: ["grim"] },
-        { w: "Ashes" },
-        { w: "Stars" },
-        { w: "Keys" },
-        { w: "Names" },
-        { w: "Tides" },
-        { w: "Whispers", t: ["strange"] }
-      ]
-    },
-    officeWord: {
-      entries: [
-        { w: "Exchequer" },
-        { w: "Treasury" },
-        { w: "Admiralty" },
-        { w: "Chancery" },
-        { w: "Council" },
-        { w: "Court" },
-        { w: "Wardrobe" },
-        { w: "Household" }
-      ]
-    },
-    moodOf: {
-      entries: [
-        { w: "Plenty", x: 2 },
-        { w: "Hope", x: 2 },
-        { w: "Good Hope" },
-        { w: "Disappointment", x: 2 },
-        { w: "Desolation", x: 2, t: ["grim"] },
-        { w: "Farewell", x: 2 },
-        { w: "Deliverance" },
-        { w: "Providence" },
-        { w: "Mercy" },
-        { w: "Fortune" },
-        { w: "Patience" },
-        { w: "Welcome" },
-        { w: "Refuge" },
-        { w: "Rescue" },
-        { w: "Despair", t: ["grim"] },
-        { w: "Tribulation", t: ["grim"] },
-        { w: "Poverty", t: ["grim"] },
-        { w: "Flattery", t: ["light"] },
-        { w: "Contentment", t: ["light"] }
-      ]
-    },
-    wildColour: {
-      entries: [
-        { w: "Black", x: 3 },
-        { w: "White", x: 2 },
-        { w: "Red", x: 2 },
-        { w: "Grey", x: 2 },
-        { w: "Green", x: 2 },
-        { w: "Blue" },
-        { w: "Yellow" },
-        { w: "Brown" },
-        { w: "Dun" },
-        { w: "Pale" },
-        { w: "Golden", t: ["grand"] },
-        { w: "Silver", t: ["grand"] }
-      ]
-    },
-    wildQuality: {
-      entries: [
-        { w: "Great", x: 3 },
-        { w: "Little", x: 2 },
-        { w: "High", x: 2 },
-        { w: "Long", x: 2 },
-        { w: "Old", x: 2 },
-        { w: "Broad" },
-        { w: "Low" },
-        { w: "Lone" },
-        { w: "Bare" },
-        { w: "Wild" },
-        { w: "Fair" },
-        { w: "Cold" },
-        { w: "Quiet" },
-        { w: "Lonely", t: ["grim"] },
-        { w: "Bleak", t: ["grim"] },
-        { w: "Hidden", t: ["strange"] },
-        { w: "Holy", c: ["christian"] }
-      ]
-    },
-    wildFuse: {
-      entries: [
-        { w: "Ash" },
-        { w: "Black" },
-        { w: "Dark" },
-        { w: "Deep" },
-        { w: "Long" },
-        { w: "Grey" },
-        { w: "Hart" },
-        { w: "Raven" },
-        { w: "Wolf" },
-        { w: "Hawk" },
-        { w: "Oak" },
-        { w: "Thorn" },
-        { w: "Cold" },
-        { w: "Stone" },
-        { w: "Green" },
-        { w: "Red" },
-        { w: "White" },
-        { w: "Holly" },
-        { w: "Elder" },
-        { w: "Brock" },
-        { w: "Fox" },
-        { w: "Swin" },
-        { w: "Birk" },
-        { w: "Hazel" },
-        { w: "Elm" },
-        { w: "Crow" },
-        { w: "Wether" },
-        { w: "Kettle" }
-      ]
-    },
-    wildWeather: {
-      entries: [
-        { w: "Wind", x: 2 },
-        { w: "Storm", x: 2 },
-        { w: "Thunder" },
-        { w: "Snow" },
-        { w: "Mist" },
-        { w: "Cloud" },
-        { w: "Rain" },
-        { w: "Frost", bt: "cold" },
-        { w: "Ice", bt: "cold" },
-        { w: "Sun" },
-        { w: "Moon" },
-        { w: "Dawn" },
-        { w: "Echo" },
-        { w: "Lightning", t: ["grand"] }
-      ]
-    },
-    wildShape: {
-      entries: [
-        { w: "Saddle", x: 2 },
-        { w: "Anvil", x: 2 },
-        { w: "Horn" },
-        { w: "Tooth" },
-        { w: "Needle" },
-        { w: "Fang" },
-        { w: "Crown" },
-        { w: "Throne" },
-        { w: "Chair" },
-        { w: "Helm" },
-        { w: "Comb" },
-        { w: "Cockscomb" },
-        { w: "Sugarloaf" },
-        { w: "Haystack" },
-        { w: "Pulpit" },
-        { w: "Pillar" },
-        { w: "Table" },
-        { w: "Thumb" },
-        { w: "Castle" },
-        { w: "Steeple" },
-        { w: "Crescent" },
-        { w: "Bishop", c: ["christian"] },
-        { w: "Nose", t: ["light"] }
-      ]
-    },
-    rangeBody: {
-      entries: [
-        { w: "Spine", x: 2 },
-        { w: "Backbone" },
-        { w: "Teeth" },
-        { w: "Wall" },
-        { w: "Shoulders" },
-        { w: "Crown" },
-        { w: "Saw" },
-        { w: "Fence" },
-        { w: "Roof" }
-      ]
-    },
-    wildMetal: {
-      entries: [
-        { w: "Silver", x: 2 },
-        { w: "Copper", x: 2 },
-        { w: "Gold", x: 2 },
-        { w: "Lead", x: 2 },
-        { w: "Tin" },
-        { w: "Iron" },
-        { w: "Coal" },
-        { w: "Salt", bt: "dry" },
-        { w: "Jet" },
-        { w: "Flint" },
-        { w: "Slate" },
-        { w: "Marble" },
-        { w: "Garnet" },
-        { w: "Brass" },
-        { w: "Turquoise", bt: "dry" },
-        { w: "Jade", c: ["chinese", "korean", "japanese", "aztec", "maya"] },
-        { w: "Obsidian", bt: "volcanic" }
-      ]
-    },
-    mythBeast: {
-      entries: [
-        { w: "Dragon", x: 3, sty: ["high-fantasy"] },
-        { w: "Wyrm", sty: ["high-fantasy"] },
-        { w: "Griffin", sty: ["high-fantasy"] },
-        { w: "Giant", sty: ["high-fantasy"] },
-        { w: "Troll", sty: ["high-fantasy"] },
-        { w: "Roc", sty: ["high-fantasy"] },
-        { w: "Wyvern", sty: ["high-fantasy"] },
-        { w: "Basilisk", t: ["grim"], sty: ["high-fantasy"] },
-        { w: "Phoenix", t: ["grand"], sty: ["high-fantasy"] }
-      ]
-    },
-    mythFuse: {
-      entries: [
-        { w: "Elf", x: 2, sty: ["high-fantasy"] },
-        { w: "Fey", sty: ["high-fantasy"] },
-        { w: "Witch", sty: ["high-fantasy", "contemporary-fantasy"] },
-        { w: "Wyrm", sty: ["high-fantasy"] },
-        { w: "Troll", sty: ["high-fantasy"] },
-        { w: "Dwarf", sty: ["high-fantasy"] },
-        { w: "Moon", sty: ["high-fantasy"] }
-      ]
-    },
-    leapWho: {
-      entries: [
-        { w: "Maiden's", x: 2 },
-        { w: "Lover's" },
-        { w: "Giant's" },
-        { w: "Hunter's" },
-        { w: "Shepherd's" },
-        { w: "Hart's" },
-        { w: "Stag's" },
-        { w: "Devil's" },
-        { w: "Soldier's", e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Robber's", t: ["light"] }
-      ]
-    },
-    iceWord: {
-      entries: [
-        { w: "River" },
-        { w: "Stair" },
-        { w: "Tongue" },
-        { w: "Wall" },
-        { w: "Road" },
-        { w: "Sea" }
-      ]
-    },
-    mtWork: {
-      entries: [
-        { w: "Shepherds'", x: 2 },
-        { w: "Drovers'", x: 2 },
-        { w: "Miners'" },
-        { w: "Hunters'" },
-        { w: "Herdsmen's" },
-        { w: "Packmen's" },
-        { w: "Smugglers'", t: ["light"] },
-        { w: "Guides'", e: ["ST", "MO", "NF", "IS"] },
-        { w: "Robbers'", t: ["grim"] },
-        { w: "Pilgrims'", x: 1 }
-      ]
-    },
-    mtRiverWord: {
-      entries: [
-        { w: "Swift", x: 2 },
-        { w: "Rush" },
-        { w: "Roar" },
-        { w: "Tumble" },
-        { w: "Foam" },
-        { w: "Leap" },
-        { w: "Spate" },
-        { w: "Brawl" },
-        { w: "Clatter" },
-        { w: "Thunder" }
-      ]
-    },
-    mtRiverAdj: {
-      entries: [
-        { w: "Roaring", x: 2 },
-        { w: "Rushing", x: 2 },
-        { w: "Tumbling" },
-        { w: "Foaming" },
-        { w: "Leaping" },
-        { w: "Singing" },
-        { w: "Thundering" },
-        { w: "White" },
-        { w: "Cold" }
-      ]
-    },
-    mtBeast: {
-      entries: [
-        { w: "Eagle", x: 3 },
-        { w: "Raven", x: 3 },
-        { w: "Hawk", x: 2 },
-        { w: "Goat", x: 2 },
-        { w: "Wolf", x: 2 },
-        { w: "Bear", bt: "cold" },
-        { w: "Crow" },
-        { w: "Chough" },
-        { w: "Buzzard" },
-        { w: "Falcon" },
-        { w: "Kite" },
-        { w: "Ptarmigan", bt: "cold" },
-        { w: "Ibex", bt: "alpine" },
-        { w: "Lynx" },
-        { w: "Stag" },
-        { w: "Hart" },
-        { w: "Ram" },
-        { w: "Fox" },
-        { w: "Wildcat" },
-        { w: "Marmot", bt: "alpine" },
-        { w: "Chamois", bt: "alpine" },
-        { w: "Snow Leopard", t: ["grand"], bt: "alpine" },
-        { w: "Condor", c: ["andean"] },
-        { w: "Vulture", t: ["grim"] },
-        { w: "Yak", bt: "alpine" },
-        { w: "Llama", c: ["andean"] }
-      ]
-    },
-    fstQuality: {
-      entries: [
-        { w: "Dark", x: 3 },
-        { w: "Deep", x: 2 },
-        { w: "Green", x: 2 },
-        { w: "Old", x: 2 },
-        { w: "Wild" },
-        { w: "Great" },
-        { w: "Little" },
-        { w: "Tangled" },
-        { w: "Shady" },
-        { w: "Hidden" },
-        { w: "Black" },
-        { w: "Silent", t: ["strange"] },
-        { w: "Whispering", t: ["strange"] },
-        { w: "Bright", t: ["light"] },
-        { w: "Merry", t: ["light"] },
-        { w: "Haunted", t: ["grim", "strange"] }
-      ]
-    },
-    fstNoun: {
-      entries: [
-        { w: "Shadows", t: ["grim"] },
-        { w: "Whispers", t: ["strange"] },
-        { w: "Dreams", t: ["strange"] },
-        { w: "Echoes", t: ["strange"] },
-        { w: "Silence", t: ["strange"] },
-        { w: "Thorns" },
-        { w: "Night", t: ["grim"] },
-        { w: "Songs", t: ["light"] },
-        { w: "Sorrows", t: ["grim"] }
-      ]
-    },
-    fstOwner: {
-      entries: [
-        { w: "King's", x: 3 },
-        { w: "Queen's", x: 2 },
-        { w: "Bishop's" },
-        { w: "Abbot's" },
-        { w: "Earl's" },
-        { w: "Lord's" },
-        { w: "Prince's" },
-        { w: "Duke's", e: ["MD", "EM", "ST"] }
-      ]
-    },
-    fstWork: {
-      entries: [
-        { w: "Charcoal Burners'", x: 2 },
-        { w: "Woodcutters'", x: 2 },
-        { w: "Foresters'" },
-        { w: "Verderers'" },
-        { w: "Keepers'" },
-        { w: "Poachers'", t: ["light"] },
-        { w: "Outlaws'", t: ["grim"] },
-        { w: "Hunters'" },
-        { w: "Bodgers'" },
-        { w: "Swineherds'" },
-        { w: "Colliers'" }
-      ]
-    },
-    fstKeeper: {
-      entries: [
-        { w: "Keeper's", x: 2 },
-        { w: "Verderer's" },
-        { w: "Ranger's" },
-        { w: "Forester's" },
-        { w: "Woodward's" },
-        { w: "Hunter's" }
-      ]
-    },
-    fstFlora: {
-      entries: [
-        { w: "Bluebell", x: 2 },
-        { w: "Primrose" },
-        { w: "Bracken" },
-        { w: "Fern" },
-        { w: "Bramble" },
-        { w: "Ivy" },
-        { w: "Foxglove" },
-        { w: "Violet" },
-        { w: "Mistletoe" },
-        { w: "Moss" },
-        { w: "Hazel" },
-        { w: "Orchid", bt: "jungle" },
-        { w: "Liana", bt: "jungle" },
-        { w: "Bamboo", c: ["chinese", "japanese", "korean", "indian"] }
-      ]
-    },
-    fstFestival: {
-      entries: [
-        { w: "Midsummer", x: 2 },
-        { w: "May" },
-        { w: "Midwinter" },
-        { w: "Harvest" },
-        { w: "Beltane", c: ["celtic"] },
-        { w: "Lammas", c: ["christian"] },
-        { w: "Moonlight", t: ["strange"] }
-      ]
-    },
-    fstSprite: {
-      entries: [
-        { w: "Fairy", x: 2 },
-        { w: "Pixie" },
-        { w: "Elf" },
-        { w: "Goblin" },
-        { w: "Hob" },
-        { w: "Puck" },
-        { w: "Brownie", t: ["light"] }
-      ]
-    },
-    fstRiverWord: {
-      entries: [
-        { w: "Shade", x: 2 },
-        { w: "Shadow" },
-        { w: "Leaf" },
-        { w: "Green" },
-        { w: "Hush" },
-        { w: "Still" },
-        { w: "Slow" },
-        { w: "Dark" },
-        { w: "Fern" },
-        { w: "Moss" },
-        { w: "Dapple" }
-      ]
-    },
-    fstPond: {
-      entries: [
-        { w: "Hammer", x: 2 },
-        { w: "Mill", x: 2 },
-        { w: "Furnace" },
-        { w: "Fish" },
-        { w: "Stew" },
-        { w: "Decoy" },
-        { w: "Dew" },
-        { w: "Ice", e: ["EM", "ST", "MO", "NF", "IS"] }
-      ]
-    },
-    treeFunc: {
-      entries: [
-        { w: "Gospel", x: 2, c: ["christian"] },
-        { w: "Hanging", t: ["grim"] },
-        { w: "Gallows", t: ["grim"] },
-        { w: "Moot" },
-        { w: "Meeting" },
-        { w: "Boundary" },
-        { w: "Mark" },
-        { w: "Parliament", e: ["EM", "ST", "MO", "NF", "IS"] },
-        { w: "Wishing", t: ["light"] },
-        { w: "Kissing", t: ["light"] },
-        { w: "Lightning" },
-        { w: "Lone" },
-        { w: "Hollow" },
-        { w: "Crooked" },
-        { w: "Great" },
-        { w: "Old", x: 2 },
-        { w: "Fairy", t: ["strange"] },
-        { w: "Witch", t: ["strange"] },
-        { w: "Lovers'", t: ["light"] },
-        { w: "Cuckoo", t: ["light"] }
-      ]
-    },
-    fstBeast: {
-      entries: [
-        { w: "Deer", x: 3 },
-        { w: "Boar", x: 2 },
-        { w: "Wolf", x: 2 },
-        { w: "Fox" },
-        { w: "Badger" },
-        { w: "Owl" },
-        { w: "Woodpecker" },
-        { w: "Squirrel" },
-        { w: "Hare" },
-        { w: "Hart" },
-        { w: "Stag" },
-        { w: "Roe" },
-        { w: "Jay" },
-        { w: "Nightingale" },
-        { w: "Bear", bt: "cold" },
-        { w: "Lynx", bt: "conifer" },
-        { w: "Elk", bt: "cold" },
-        { w: "Marten", bt: "conifer" },
-        { w: "Tiger", bt: "jungle" },
-        { w: "Monkey", bt: "jungle" },
-        { w: "Parrot", bt: "jungle" },
-        { w: "Jaguar", bt: "jungle" },
-        { w: "Leopard", bt: "hot" },
-        { w: "Peacock", c: ["indian"] },
-        { w: "Cuckoo", t: ["light"] }
-      ]
-    },
-    wildTree: {
-      entries: [
-        { w: "Oak", x: 3 },
-        { w: "Ash", x: 2 },
-        { w: "Beech", x: 2, bt: "broadleaf" },
-        { w: "Elm" },
-        { w: "Hazel" },
-        { w: "Holly" },
-        { w: "Yew" },
-        { w: "Birch" },
-        { w: "Alder" },
-        { w: "Willow" },
-        { w: "Lime", bt: "broadleaf" },
-        { w: "Maple", bt: "broadleaf" },
-        { w: "Hornbeam", bt: "broadleaf" },
-        { w: "Rowan" },
-        { w: "Elder" },
-        { w: "Thorn" },
-        { w: "Chestnut", bt: "broadleaf" },
-        { w: "Pine", bt: "conifer" },
-        { w: "Fir", bt: "conifer" },
-        { w: "Spruce", bt: "conifer" },
-        { w: "Larch", bt: "conifer" },
-        { w: "Cedar", bt: "conifer" },
-        { w: "Teak", bt: "jungle" },
-        { w: "Mahogany", bt: "jungle" },
-        { w: "Kapok", bt: "jungle" },
-        { w: "Ebony", bt: "jungle" },
-        { w: "Palm", bt: "hot" },
-        { w: "Fig", bt: "hot" },
-        { w: "Banyan", c: ["indian"] },
-        { w: "Cork", bt: "dry" },
-        { w: "Bamboo", c: ["chinese", "japanese", "korean"] }
-      ]
-    },
-    dsrQuality: {
-      entries: [
-        { w: "Empty", x: 2 },
-        { w: "Great", x: 2 },
-        { w: "Burning" },
-        { w: "Red" },
-        { w: "White" },
-        { w: "Black" },
-        { w: "Thirsty" },
-        { w: "Dry" },
-        { w: "Golden" },
-        { w: "Shifting" },
-        { w: "Endless", t: ["grand"] },
-        { w: "Silent", t: ["strange"] },
-        { w: "Singing", t: ["strange"] },
-        { w: "Bitter", t: ["grim"] },
-        { w: "Howling", t: ["grim"] },
-        { w: "Forbidden", t: ["grim", "strange"] }
-      ]
-    },
-    dsrStuff: {
-      entries: [
-        { w: "Sand", x: 2 },
-        { w: "Stones" },
-        { w: "Gravel" },
-        { w: "Salt" },
-        { w: "Dunes" },
-        { w: "Thirst", t: ["grim"] },
-        { w: "Silence", t: ["strange"] }
-      ]
-    },
-    dsrStone: {
-      entries: [
-        { w: "Flint" },
-        { w: "Gravel" },
-        { w: "Pebble" },
-        { w: "Stone" },
-        { w: "Iron" },
-        { w: "Glass", t: ["strange"] },
-        { w: "Black Stone" }
-      ]
-    },
-    dsrOasisWord: {
-      entries: [
-        { w: "Palm", x: 2 },
-        { w: "Date", x: 2 },
-        { w: "Green" },
-        { w: "Twin" },
-        { w: "Lone" },
-        { w: "Golden" },
-        { w: "Sweet", t: ["light"] },
-        { w: "Hidden", t: ["strange"] },
-        { w: "Bitter", t: ["grim"] },
-        { w: "Last", t: ["grim"] }
-      ]
-    },
-    dsrGoods: {
-      entries: [
-        { w: "Salt", x: 3 },
-        { w: "Gold", x: 2 },
-        { w: "Incense", x: 2 },
-        { w: "Spice" },
-        { w: "Ivory" },
-        { w: "Copper" },
-        { w: "Turquoise" },
-        { w: "Dates" }
-      ]
-    },
-    dsrDays: {
-      entries: [
-        { w: "Forty", x: 2 },
-        { w: "Ten" },
-        { w: "Seven" },
-        { w: "Twenty" },
-        { w: "Three" }
-      ]
-    },
-    dsrWork: {
-      entries: [
-        { w: "Caravan", x: 3 },
-        { w: "Pilgrims'" },
-        { w: "Salt Traders'" },
-        { w: "Herders'" },
-        { w: "Raiders'", t: ["grim"] },
-        { w: "Smugglers'", t: ["light"] }
-      ]
-    },
-    dsrBeast: {
-      entries: [
-        { w: "Camel", x: 3 },
-        { w: "Jackal", x: 2 },
-        { w: "Scorpion", t: ["grim"] },
-        { w: "Vulture", t: ["grim"] },
-        { w: "Lizard" },
-        { w: "Snake" },
-        { w: "Gazelle" },
-        { w: "Oryx" },
-        { w: "Ostrich" },
-        { w: "Hyena", t: ["grim"] },
-        { w: "Lion" },
-        { w: "Fox" },
-        { w: "Hawk" },
-        { w: "Falcon" },
-        { w: "Coyote", c: ["general", "aztec", "maya"] },
-        { w: "Wild Ass", bt: "dry" },
-        { w: "Locust", t: ["grim"] }
-      ]
-    },
-    mrQuality: {
-      entries: [
-        { w: "Bleak", x: 2, t: ["grim"] },
-        { w: "Black", x: 2 },
-        { w: "Wild" },
-        { w: "High" },
-        { w: "Long" },
-        { w: "Bare" },
-        { w: "Cold" },
-        { w: "Grey" },
-        { w: "Brown" },
-        { w: "Broad" },
-        { w: "Wet" },
-        { w: "Lonely", t: ["grim"] },
-        { w: "Lost", t: ["grim"] },
-        { w: "Windy", t: ["light"] }
-      ]
-    },
-    mrFlora: {
-      entries: [
-        { w: "Heather", x: 3 },
-        { w: "Gorse", x: 2 },
-        { w: "Bracken" },
-        { w: "Bilberry" },
-        { w: "Cotton Grass" },
-        { w: "Rush" },
-        { w: "Ling" },
-        { w: "Broom" },
-        { w: "Juniper" },
-        { w: "Cloudberry", bt: "cold" },
-        { w: "Crowberry", bt: "cold" }
-      ]
-    },
-    mrWork: {
-      entries: [
-        { w: "Peat Cutters'", x: 2 },
-        { w: "Shepherds'", x: 2 },
-        { w: "Miners'" },
-        { w: "Drovers'" },
-        { w: "Packmen's" },
-        { w: "Tinners'" },
-        { w: "Quarrymen's" },
-        { w: "Smugglers'", t: ["light"] }
-      ]
-    },
-    mrBeast: {
-      entries: [
-        { w: "Grouse", x: 3, pl: "Grouse" },
-        { w: "Curlew", x: 2 },
-        { w: "Lapwing" },
-        { w: "Plover" },
-        { w: "Snipe", pl: "Snipe" },
-        { w: "Merlin" },
-        { w: "Raven" },
-        { w: "Hare" },
-        { w: "Fox" },
-        { w: "Adder", t: ["grim"] },
-        { w: "Pony" },
-        { w: "Skylark" },
-        { w: "Stag" },
-        { w: "Wolf", x: 0.5 }
-      ]
-    },
-    wetQuality: {
-      entries: [
-        { w: "Black", x: 2 },
-        { w: "Still" },
-        { w: "Wide" },
-        { w: "Grey" },
-        { w: "Green" },
-        { w: "Sour" },
-        { w: "Misty" },
-        { w: "Sunken" },
-        { w: "Hollow" },
-        { w: "Lost" },
-        { w: "Drowned", t: ["grim"] },
-        { w: "Rotten", t: ["grim"] },
-        { w: "Treacherous", t: ["grim"] },
-        { w: "Whispering", t: ["strange"] }
-      ]
-    },
-    wetNoun: {
-      entries: [
-        { w: "Mists" },
-        { w: "Reeds" },
-        { w: "Shadows", t: ["grim"] },
-        { w: "Whispers", t: ["strange"] },
-        { w: "Lost Souls", t: ["grim"] },
-        { w: "Fevers", t: ["grim"] },
-        { w: "Ghosts", t: ["grim", "strange"] },
-        { w: "Frogs", t: ["light"] },
-        { w: "Lights", t: ["strange"] }
-      ]
-    },
-    wetFlora: {
-      entries: [
-        { w: "Reed", x: 3 },
-        { w: "Rush", x: 2 },
-        { w: "Sedge" },
-        { w: "Willow" },
-        { w: "Alder" },
-        { w: "Osier" },
-        { w: "Bulrush" },
-        { w: "Iris" },
-        { w: "Flag" },
-        { w: "Myrtle" },
-        { w: "Cotton Grass", bt: "peat" },
-        { w: "Cypress", bt: "swamp" },
-        { w: "Mangrove", bt: "mangrove" },
-        { w: "Papyrus", bt: "hot" },
-        { w: "Lotus", bt: "hot" }
-      ]
-    },
-    wetWork: {
-      entries: [
-        { w: "Reed Cutters'", x: 2 },
-        { w: "Eelers'", x: 2 },
-        { w: "Fowlers'" },
-        { w: "Wildfowlers'" },
-        { w: "Fishers'" },
-        { w: "Salters'" },
-        { w: "Turf Cutters'" },
-        { w: "Ferrymen's" },
-        { w: "Smugglers'", t: ["light"] }
-      ]
-    },
-    wetBeast: {
-      entries: [
-        { w: "Heron", x: 3 },
-        { w: "Bittern", x: 2 },
-        { w: "Crane" },
-        { w: "Duck" },
-        { w: "Goose", pl: "Geese" },
-        { w: "Swan" },
-        { w: "Eel" },
-        { w: "Pike", pl: "Pike" },
-        { w: "Frog" },
-        { w: "Toad" },
-        { w: "Otter" },
-        { w: "Snipe", pl: "Snipe" },
-        { w: "Teal", pl: "Teal" },
-        { w: "Coot" },
-        { w: "Moorhen" },
-        { w: "Kingfisher" },
-        { w: "Dragonfly" },
-        { w: "Midge", t: ["light"] },
-        { w: "Leech", t: ["grim"] },
-        { w: "Crocodile", t: ["grim"], bt: "hot" },
-        { w: "Alligator", bt: "swamp" },
-        { w: "Hippo", bt: "hot" },
-        { w: "Flamingo", bt: "salt" },
-        { w: "Ibis", bt: "hot" },
-        { w: "Beaver", e: ["AN", "MD"] }
-      ]
-    },
-    drainFeet: {
-      entries: [
-        { w: "Forty", x: 2 },
-        { w: "Twenty" },
-        { w: "Sixteen" },
-        { w: "Thirty" },
-        { w: "Hundred" }
-      ]
-    },
-    grsQuality: {
-      entries: [
-        { w: "Wide", x: 2 },
-        { w: "Open", x: 2 },
-        { w: "Green" },
-        { w: "Golden" },
-        { w: "Great" },
-        { w: "Long" },
-        { w: "High" },
-        { w: "Rolling" },
-        { w: "Windy" },
-        { w: "Empty" },
-        { w: "Bare" },
-        { w: "Endless", t: ["grand"] },
-        { w: "Sweet", t: ["light"] },
-        { w: "Red", bt: "hot" }
-      ]
-    },
-    grsFlora: {
-      entries: [
-        { w: "Grass", x: 2 },
-        { w: "Clover", x: 2 },
-        { w: "Cowslip" },
-        { w: "Poppy" },
-        { w: "Thistle" },
-        { w: "Gorse" },
-        { w: "Broom" },
-        { w: "Thyme" },
-        { w: "Flax" },
-        { w: "Cornflower" },
-        { w: "Buttercup" },
-        { w: "Harebell" },
-        { w: "Feather Grass", bt: "steppe" },
-        { w: "Wormwood", bt: "dry" },
-        { w: "Sage", bt: "dry" },
-        { w: "Acacia", bt: "hot" },
-        { w: "Baobab", bt: "hot" },
-        { w: "Tussock", bt: "cold" }
-      ]
-    },
-    grsWork: {
-      entries: [
-        { w: "Drovers'", x: 3 },
-        { w: "Shepherds'", x: 2 },
-        { w: "Herders'" },
-        { w: "Horsemen's" },
-        { w: "Cowherds'" },
-        { w: "Riders'" },
-        { w: "Reapers'" },
-        { w: "Mowers'" }
-      ]
-    },
-    grsBeast: {
-      entries: [
-        { w: "Horse", x: 3 },
-        { w: "Hare" },
-        { w: "Lark" },
-        { w: "Skylark" },
-        { w: "Bustard" },
-        { w: "Partridge" },
-        { w: "Quail", pl: "Quail" },
-        { w: "Kite" },
-        { w: "Hawk" },
-        { w: "Falcon" },
-        { w: "Crane" },
-        { w: "Wolf" },
-        { w: "Fox" },
-        { w: "Wild Horse", bt: "steppe" },
-        { w: "Saiga", pl: "Saiga", bt: "steppe" },
-        { w: "Marmot", bt: "steppe" },
-        { w: "Bison", pl: "Bison", bt: "grass" },
-        { w: "Antelope", bt: "hot" },
-        { w: "Gazelle", bt: "hot" },
-        { w: "Zebra", bt: "hot" },
-        { w: "Lion", bt: "hot" },
-        { w: "Elephant", bt: "hot" },
-        { w: "Buffalo", pl: "Buffalo", bt: "hot" }
-      ]
-    },
-    hfAdj: { entries: [
-      { w: "Elder", sty: ["high-fantasy"] },
-      { w: "Runed", sty: ["high-fantasy"] },
-      { w: "Oathbound", sty: ["high-fantasy"] },
-      { w: "Warded", sty: ["high-fantasy"] },
-      { w: "Spellbound", sty: ["high-fantasy"] },
-      { w: "Enchanted", sty: ["high-fantasy"] },
-      { w: "Charmed", sty: ["high-fantasy"] },
-      { w: "Ageless", sty: ["high-fantasy"] },
-      { w: "Starlit", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Crowned", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Everburning", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Undying", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Gleaming", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Hallowed", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Hollow", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Fallen", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Forsaken", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Shadowed", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Crownless", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Wyrm-Scarred", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Merry", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Lucky", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Singing", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Honeyed", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Laughing", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Dreaming", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Whispering", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Sleepless", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Moon-Mad", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Wandering", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Backward", t: ["strange"], sty: ["high-fantasy"] }
-    ] },
-    hfOwner: { entries: [
-      { w: "Rune-Smith", sty: ["high-fantasy"] },
-      { w: "Old Seer", sty: ["high-fantasy"] },
-      { w: "Last Mage", sty: ["high-fantasy"] },
-      { w: "Elf-Lord", sty: ["high-fantasy"] },
-      { w: "Wand-Wright", sty: ["high-fantasy"] },
-      { w: "Oath-Keeper", sty: ["high-fantasy"] },
-      { w: "Star Queen", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Dragon-Slayer", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Griffin Knight", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Sun King", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Phoenix Queen", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Hollow King", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Barrow Lord", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Oathbreaker", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Pale Enchantress", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Crownless Queen", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Hedge Wizard", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Muddled Mage", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Sleepy Giant", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Jolly Troll", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Lucky Squire", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Glass Witch", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Dream-Reader", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Moon Hermit", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Clockless Sage", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Mirror Queen", t: ["strange"], sty: ["high-fantasy"] }
-    ] },
-    hfFolk: { entries: [
-      { w: "Fair Folk", sty: ["high-fantasy"] },
-      { w: "Deep Delvers", sty: ["high-fantasy"] },
-      { w: "Old Ones", sty: ["high-fantasy"] },
-      { w: "Rune-Wrights", sty: ["high-fantasy"] },
-      { w: "Wand-Wrights", sty: ["high-fantasy"] },
-      { w: "Hidden People", sty: ["high-fantasy"] },
-      { w: "Elder Kings", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Star-Seers", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "First Mages", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Giant-Kings", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "High Wardens", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Oathbreakers", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Hollow Host", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Drowned Kings", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Unforgiven", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Wyrm-Cult", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Merry Pixies", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Hearth Sprites", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Wandering Bards", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Kindly Giants", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Lantern Imps", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Moon-Singers", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Dream-Walkers", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Stone-Singers", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Mirror Folk", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Unremembered", t: ["strange"], sty: ["high-fantasy"] }
-    ] },
-    hfMark: { entries: [
-      { w: "Rune", sty: ["high-fantasy"] },
-      { w: "Oath", sty: ["high-fantasy"] },
-      { w: "Spell", sty: ["high-fantasy"] },
-      { w: "Wand", sty: ["high-fantasy"] },
-      { w: "Elfstone", sty: ["high-fantasy"] },
-      { w: "Wardstone", sty: ["high-fantasy"] },
-      { w: "Star-Crown", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Dragon-Crown", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Phoenix", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Sunfire", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Griffin-Wing", t: ["grand"], sty: ["high-fantasy"] },
-      { w: "Wyrm-Bane", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Doomrune", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Oathbreak", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Kingsfall", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Ashen Crown", t: ["grim"], sty: ["high-fantasy"] },
-      { w: "Lucky Rune", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Pixie", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Wishing-Stone", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Honey-Spell", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Toadstool", t: ["light"], sty: ["high-fantasy"] },
-      { w: "Dreamglass", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Moonspell", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Echo-Rune", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Mirrormist", t: ["strange"], sty: ["high-fantasy"] },
-      { w: "Sleeping Rune", t: ["strange"], sty: ["high-fantasy"] }
-    ] }
-  },
-  regions: ["COR", "WCY", "SEA", "EAN", "WMM", "WAL", "EMD", "NTH", "SBL", "SLO", "SHH", "NSI"],
-  themes: ["rural", "urban", "maritime", "road", "magical"]
-};
-
 // src/settlement/vocab.ts
 var VALUE_TIERS = ["h", "m", "l"];
 var BASE_VOCAB = settlement_vocab_default;
@@ -128982,7 +129157,7 @@ function mythicEntries(name, where2) {
   const out = [];
   for (const h of habitats) {
     for (const c of creaturesFor(where2.culture, h)) {
-      const w = c.name.replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+      const w = creatureWord(c.name, styleFor(where2.era, where2.fantastic)).replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
       if (seen.has(w) || !creatureAllowed(c.name, styleFor(where2.era, where2.fantastic))) continue;
       seen.add(w);
       out.push({ w, t: c.tones });
@@ -129377,7 +129552,7 @@ function token5(ctx, name) {
       if (ctx.turn) return name === "town" ? ctx.turn.next(rng) : ctx.turn.other(rng);
       return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue);
     case "folk":
-      return placeholders ? "[folk]" : routeFolk(ctx.culture.key, ctx.rng, ctx.catalogue);
+      return placeholders ? "[folk]" : neutralFolk(() => routeFolk(ctx.culture.key, ctx.rng, ctx.catalogue), { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic });
     case "person":
     case "founder":
     case "patron": {
@@ -129576,7 +129751,7 @@ function generateRouteNamesUnmended(options) {
   var _a10;
   if (options.culture === "celtic" && options.region) options = { ...options, ...readCelticView("celtic", options.region) };
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateRouteNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateRouteNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, series: options.series });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   let rng = mulberry32(seed);
   const notices = [];
@@ -129667,17 +129842,18 @@ function generateRouteNamesUnmended(options) {
         const plan = choosePlan3(ctx, kind);
         if (!plan) break;
         const built = renderPlan2(ctx, plan);
-        if (built && acceptable4(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era)) return built;
+        if (built && acceptable4(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era) && !(isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text))) return built;
       }
     }
     return void 0;
   };
   const seen = /* @__PURE__ */ new Set();
   const names = [];
+  const spread = new WordSpread(count, { era, fantastic: !!options.fantastic });
   const add2 = (name) => {
     if (!name) return false;
     const key2 = name.text.toLowerCase();
-    if (seen.has(key2)) return false;
+    if (seen.has(key2) || !spread.take(name.text)) return false;
     seen.add(key2);
     names.push(name);
     return true;
@@ -129705,7 +129881,7 @@ function generateRouteNamesUnmended(options) {
     const draw3 = (hooks2, p = plan) => {
       const ctx2 = newCtx4(plan.scale);
       const built = renderPlan2(ctx2, p, hooks2);
-      return built && acceptable4(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era) ? built : void 0;
+      return built && acceptable4(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era) && !(isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text)) ? built : void 0;
     };
     const fill = (next) => {
       for (let idle = 0; idle < 30 && names.length < count; ) idle = add2(next()) ? 0 : idle + 1;
@@ -131307,7 +131483,8 @@ var deity_names_default = {
     { p: "the Black Grove of the Unforgiven", w: 2, kind: "place", form: "L2", f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
     { p: "the Chapel of the Lucky Toad", w: 2, kind: "place", form: "L2", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
     { p: "the Shrine of Misplaced Spoons", w: 2, kind: "place", form: "L2", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-    { p: "the Wishing Well of the Pixies", w: 2, kind: "place", form: "L2", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "the Wishing Well of the Laughing Maidens", w: 2, kind: "place", form: "L2", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "the Wishing Well of the Pixies", w: 2, kind: "place", form: "L2", f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
     { p: "the Hermit Wizard's Kettle Stone", w: 2, kind: "place", form: "L2", f: "fixed", t: ["light"], sty: ["high-fantasy"] },
     { p: "the Shrine That Dreams", w: 2, kind: "place", form: "L2", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
     { p: "the Well of Unasked Questions", w: 2, kind: "place", form: "L2", f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
@@ -132059,6 +132236,7 @@ function generateDeityNamesCore(options) {
       if (!raw) continue;
       const title = deityCapitals(raw);
       if (!titleOk(title, ctx) || breaksSaintsOrStones(title, ctx.culture, ctx.era)) continue;
+      if (isHighFantasy(ctx) && PHRASE_AFTER_PREPOSITION.test(title)) continue;
       if (CORE_DEPTH.has(ctx.culture) && !takesFrames(options) && !options.shape && !options.forms && options.signature !== false && isLegacyName(title, s.p)) continue;
       let text = title;
       if (kind === "deity" && names !== "titles") {
@@ -132085,8 +132263,9 @@ function generateDeityNamesCore(options) {
   };
   const seen = /* @__PURE__ */ new Set();
   const out = [];
+  const spread = new WordSpread(count, { era, fantastic });
   const add2 = (n) => {
-    if (!n || seen.has(n.text.toLowerCase())) return false;
+    if (!n || seen.has(n.text.toLowerCase()) || !spread.take(n.title)) return false;
     if (names === "pack" && n.text !== n.title && out.some((x) => x.text.split(", ")[0] === n.text.split(", ")[0])) return false;
     seen.add(n.text.toLowerCase());
     out.push(n);
@@ -136382,7 +136561,7 @@ function beastItems(ctx) {
   const merged2 = /* @__PURE__ */ new Map();
   for (const w of cultureAnimals(ctx.culture)) if (!w.includes("{")) merged2.set(biomeTitleCase(w), ((_a10 = merged2.get(biomeTitleCase(w))) != null ? _a10 : 0) + 3);
   for (const w of worldAnimals(ctx.culture)) if (!w.includes("{")) merged2.set(biomeTitleCase(w), ((_b4 = merged2.get(biomeTitleCase(w))) != null ? _b4 : 0) + 1);
-  for (const c of creaturesFor(ctx.culture)) if (creatureAllowed(c.name, styleFor(ctx.era, ctx.fantastic)) && !merged2.has(biomeTitleCase(c.name))) merged2.set(biomeTitleCase(c.name), 1);
+  for (const c of creaturesFor(ctx.culture)) if (creatureAllowed(c.name, styleFor(ctx.era, ctx.fantastic)) && !merged2.has(biomeTitleCase(creatureWord(c.name, styleFor(ctx.era, ctx.fantastic))))) merged2.set(biomeTitleCase(creatureWord(c.name, styleFor(ctx.era, ctx.fantastic))), 1);
   return [...merged2.entries()];
 }
 var PLACEHOLDER = { hero: "[hero]", ruler: "[ruler]", author: "[author]", smith: "[smith]" };
@@ -140128,7 +140307,8 @@ var wilds_default = {
         { p: "The High King's Rampart", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Gibbet Wyrm Edge", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "The Ridge of Broken Oaths", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Dancing Pixie Edge", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Dancing Sprite Edge", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Dancing Pixie Edge", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "Troll's Elbow", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Ridge That Hums", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "The Sleeping Serpent's Back", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
@@ -141531,9 +141711,11 @@ var wilds_default = {
         { p: "The Crownwood of Ages", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Elder Kings' Greenwood", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Forest of Hanging Oaths", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Wyrm-Blighted Weald", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Wyrm-Blighted Woods", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Wyrm-Blighted Weald", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Giggling Wood", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Pixies' Tangle", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Sprites' Tangle", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Pixies' Tangle", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Forest That Remembers", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "The Wood That Walks Home", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
@@ -143914,9 +144096,12 @@ var wilds_default = {
         { p: "The Moor of the Elder Crown", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Starfall Heath", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Barrow-King's Moor", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Weeping Wyrm Moss", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Brownie's Back Garden", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Pixie-Led Heath", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Weeping Wyrm Moorland", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Weeping Wyrm Moss", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The House Spirit's Back Garden", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Brownie's Back Garden", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Heath of Wrong Turnings", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Pixie-Led Heath", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Moor That Rearranges Itself", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "The Heath of Second Sight", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
@@ -144065,13 +144250,17 @@ var wilds_default = {
           ]
         },
         { p: "The {hfAdj} Hill", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfOwner:poss} Howe", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Mound", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Howe", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "Hill of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
         { p: "The Hill of the Crowned Sleeper", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "Dragonwatch Howe", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Dragonwatch Mound", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Dragonwatch Howe", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Barrow of the Hollow King", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "Doom Wyrm Howe", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Pixie Pudding Hill", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Doom Wyrm Mound", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Doom Wyrm Howe", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Plum Pudding Hill", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Pixie Pudding Hill", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Snoring Giant", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Hill That Breathes", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "The Hollow Hill of Echoes", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
@@ -144834,16 +145023,22 @@ var wilds_default = {
           ]
         },
         { p: "The {hfAdj} Marsh", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfMark} Fen", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Swamp", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Fen", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "Marsh of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
-        { p: "The Fen of the Sunken Crown", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Moon Queen's Mere-Lands", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Marsh of the Sunken Crown", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Fen of the Sunken Crown", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Moon Queen's Marshlands", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Moon Queen's Mere-Lands", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Drowned Host Marshes", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "The Hydra's Wallow", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Frog Prince's Fen", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Will-o'-Wisp Dancing Ground", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Frog Prince's Marsh", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Frog Prince's Fen", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Marsh-Light Dancing Ground", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Will-o'-Wisp Dancing Ground", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Marsh That Dreams", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
-        { p: "The Fen of Upturned Stars", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
+        { p: "The Marsh of Upturned Stars", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Fen of Upturned Stars", w: 1, f: "fixed", t: ["strange"], c: ["british"], sty: ["high-fantasy"] }
       ],
       bog: [
         {
@@ -144931,7 +145126,7 @@ var wilds_default = {
         { p: "The Bog of Buried Regalia", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Phoenix Egg Mire", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Oathbreakers' Quag", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Swallowing Lich Mire", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Swallowing Corpse-King Mire", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "Old Troll's Bathtub", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Chuckling Mud", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Bog That Gives Things Back", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
@@ -145397,16 +145592,22 @@ var wilds_default = {
           w: 1,
           f: "unc"
         },
-        { p: "The {hfAdj} Eyot", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfOwner:poss} Holm", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Islet", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Eyot", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Islet", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Holm", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "Isle of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
         { p: "The Isle of the Sleeping Sword", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Starlit Sanctuary Holm", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Hag Queen's Eyot", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Starlit Sanctuary Islet", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Starlit Sanctuary Holm", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Hag Queen's Islet", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Hag Queen's Eyot", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Isle of Corpse Lanterns", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Heron Wizard's Holm", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Heron Wizard's Islet", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Heron Wizard's Holm", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Merry Newt Isle", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Eyot That Drifts Upstream", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Islet That Drifts Upstream", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Eyot That Drifts Upstream", w: 1, f: "fixed", t: ["strange"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Isle Seen Only Once", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       causeway: [
@@ -145928,16 +146129,26 @@ var wilds_default = {
           f: "sai",
           rt: "down"
         },
-        { p: "The {hfAdj} Downs", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfMark} Down", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfOwner:poss} Down", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "The Downs of the Chalk Dragon", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Sunfire Wolds", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Gallows Wyrm Downs", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Grave-Wraith Wolds", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Giant's Picnic Downs", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Skipping Pixie Wolds", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Downs That Turn Over", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Uplands", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Downs", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
+        { p: "{hfMark} Rise", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Down", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Upland", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Down", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Uplands of the Chalk Dragon", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Downs of the Chalk Dragon", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Sunfire Uplands", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Sunfire Wolds", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Gallows Wyrm Heights", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Gallows Wyrm Downs", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Grave-Wraith Uplands", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Grave-Wraith Wolds", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Giant's Picnic Uplands", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Giant's Picnic Downs", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Skipping Sprite Uplands", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Skipping Pixie Wolds", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Uplands That Turn Over", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Downs That Turn Over", w: 1, f: "fixed", t: ["strange"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Chalk Figure's Walk", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       meadow: [
@@ -146032,16 +146243,20 @@ var wilds_default = {
           bt: "alpine"
         },
         { p: "The {hfAdj} Meadow", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfMark} Lea", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Pasture", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Lea", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "Meadow of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
         { p: "The Coronation Meadow of Elves", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Phoenix Lea", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Phoenix Pasture", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Phoenix Lea", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Meadow of Silent Knights", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Bone Blossom Lea", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Bone Blossom Pasture", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Bone Blossom Lea", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Unicorns' Nursery", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Buttercup Spell Meadow", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Meadow Always at Noon", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
-        { p: "The Lea of Talking Flowers", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
+        { p: "The Pasture of Talking Flowers", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Lea of Talking Flowers", w: 1, f: "fixed", t: ["strange"], c: ["british"], sty: ["high-fantasy"] }
       ],
       heath: [
         {
@@ -148635,7 +148850,7 @@ var places_default = {
         { p: "The Kingdom of the Dawn Throne", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Elder Dominion", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Blighted Crown Lands", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Realm of the Lich Lord", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Realm of the Corpse Lord", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "The Merry Kingdom of Winks", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Land of Plentiful Pies", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Country That Is Not Mapped", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
@@ -148702,23 +148917,28 @@ var places_default = {
             "strange"
           ]
         },
-        {
-          p: "{mythBeast} Shire",
-          w: 1,
-          f: "myth",
-          sty: ["high-fantasy"]
-        },
-        { p: "The {hfAdj} Shires", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfMark} Hundred", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{mythBeast} County", w: 1, f: "myth", sty: ["high-fantasy"] },
+        { p: "{mythBeast} Shire", w: 1, f: "myth", c: ["british"], sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Counties", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Shires", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
+        { p: "{hfMark} County", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Hundred", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "{hfOwner:poss} Fief", w: 6, f: "myth", sty: ["high-fantasy"] },
         { p: "The Griffin Lords' County", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Wardenry of the High Mages", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Hollow Hundred", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Gibbet Wyrm Riding", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Pixies' Riding", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Dumpling Wizard's Hundred", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Hundred of Odd Doors", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
-        { p: "The Riding That Moves at Midsummer", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
+        { p: "The Domain of the High Mages", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Wardenry of the High Mages", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Hollow County", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Hollow Hundred", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Gibbet Wyrm District", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Gibbet Wyrm Riding", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Giggling Giants' District", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Pixies' Riding", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Dumpling Wizard's County", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Dumpling Wizard's Hundred", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The County of Odd Doors", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Hundred of Odd Doors", w: 1, f: "fixed", t: ["strange"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The District That Moves at Midsummer", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Riding That Moves at Midsummer", w: 1, f: "fixed", t: ["strange"], c: ["british"], sty: ["high-fantasy"] }
       ],
       march: [
         {
@@ -148917,23 +149137,29 @@ var places_default = {
             "strange"
           ]
         },
-        {
-          p: "{mythBeast} Manor",
-          w: 1,
-          f: "myth",
-          sty: ["high-fantasy"]
-        },
-        { p: "The Parish of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
-        { p: "{hfMark} Parish", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfOwner:poss} Parish", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "Saintless Parish of the Star Spire", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Parish of the Dragon Bell", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "Graveghast Parish", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Parish of Empty Cradles", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "Brownie-under-Thatch", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "Little Spellbinding-in-the-Wold", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "{mythBeast} Village", w: 1, f: "myth", sty: ["high-fantasy"] },
+        { p: "{mythBeast} Manor", w: 1, f: "myth", c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Township of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
+        { p: "The Parish of the {hfFolk}", w: 6, f: "myth", of: true, c: ["british"], sty: ["high-fantasy"] },
+        { p: "{hfMark} Township", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Parish", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Village", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Parish", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Township of the Star Spire", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Saintless Parish of the Star Spire", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Village of the Dragon Bell", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Parish of the Dragon Bell", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "Graveghast Village", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Graveghast Parish", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Village of Empty Cradles", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Parish of Empty Cradles", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "Snoring-under-Thatch", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Brownie-under-Thatch", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "Little Spellbinding", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Little Spellbinding-in-the-Wold", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "Much Dreaming Parva", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
-        { p: "The Parish with Two Midnights", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
+        { p: "The Village with Two Midnights", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Parish with Two Midnights", w: 1, f: "fixed", t: ["strange"], c: ["british"], sty: ["high-fantasy"] }
       ],
       folk: [
         {
@@ -149131,12 +149357,16 @@ var places_default = {
           sty: ["high-fantasy"]
         },
         { p: "The {hfAdj} Brook", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfMark} Beck", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfOwner:poss} Burn", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Stream", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Beck", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Water", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Burn", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "The Silver Stream of Queens", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "Dragongold Water", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "Wyrmblood Beck", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Weeping Oath Burn", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Wyrmblood Stream", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Wyrmblood Beck", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Weeping Oath River", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Weeping Oath Burn", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
         { p: "Giggling Nixie Brook", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Wizard's Drip", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Brook That Flows Uphill", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
@@ -149495,17 +149725,22 @@ var places_default = {
           f: "myth",
           sty: ["high-fantasy"]
         },
-        { p: "The {hfAdj} Mere", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Lake", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Mere", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "{hfMark} Water", w: 6, f: "myth", sty: ["high-fantasy"] },
         { p: "Lake of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
         { p: "The Mirror of the Star Throne", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Lake of the Waiting Sword", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "Drowned King's Mere", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Kraken Tarn", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Drowned King's Lake", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Drowned King's Mere", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Kraken's Pool", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Kraken Tarn", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
         { p: "Mermaid's Paddling Pool", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Jolly Kelpie Mere", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Jolly Frog King's Lake", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Jolly Kelpie Mere", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Lake That Dreams of the Sea", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
-        { p: "The Mere with No Bottom", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
+        { p: "The Lake with No Bottom", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Mere with No Bottom", w: 1, f: "fixed", t: ["strange"], c: ["british"], sty: ["high-fantasy"] }
       ],
       falls: [
         {
@@ -149599,14 +149834,17 @@ var places_default = {
           sty: ["high-fantasy"]
         },
         { p: "The {hfAdj} Falls", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfMark} Force", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Cascade", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Force", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "{hfOwner:poss} Leap", w: 6, f: "myth", sty: ["high-fantasy"] },
         { p: "The Crownfall Cataract", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "Phoenix Veil Falls", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Hanged Giant's Force", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Hanged Giant's Cascade", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Hanged Giant's Force", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Thundering Wyrm Spout", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "Troll's Shower", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Rainbow Pixie Force", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Rainbow Sprite Cascade", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Rainbow Pixie Force", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Falls That Rise", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "The Silent Cataract of Voices", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
@@ -149915,14 +150153,18 @@ var places_default = {
           sty: ["high-fantasy"]
         },
         { p: "The {hfAdj} Hill", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfOwner:poss} Tor", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Crest", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Tor", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "Hill of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
-        { p: "The Throne Tor of the Elf Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Throne Hill of the Elf Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Throne Tor of the Elf Kings", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Dragon Beacon Hill", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Mound of the Hollow King", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "Lich Tor", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Corpse-King Hill", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Corpse-King Tor", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
         { p: "Tickled Giant Hill", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Pixies' Humpback", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Giggling Giant's Humpback", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Pixies' Humpback", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Hill That Is a Sleeper", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "The Hill of Doors", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
@@ -150163,16 +150405,21 @@ var places_default = {
           sty: ["high-fantasy"]
         },
         { p: "The {hfAdj} Vale", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfMark} Dale", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Valley", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfMark} Dale", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "Vale of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
         { p: "The Vale of Everlasting Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "Sunfire Dale", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Dale of Dry Bones", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Sunfire Valley", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Sunfire Dale", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Valley of Dry Bones", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "The Dale of Dry Bones", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
         { p: "Oathbreaker's Bottom", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "The Vale of Long Naps", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "Honeyspell Dale", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Honeyspell Vale", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Honeyspell Dale", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Valley Without Echoes", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
-        { p: "The Dale Where Yesterday Lingers", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
+        { p: "The Hollow Where Yesterday Lingers", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "The Dale Where Yesterday Lingers", w: 1, f: "fixed", t: ["strange"], c: ["british"], sty: ["high-fantasy"] }
       ],
       combe: [
         {
@@ -150509,13 +150756,15 @@ var places_default = {
         },
         { p: "The {hfAdj} Field", w: 6, f: "myth", sty: ["high-fantasy"] },
         { p: "{hfMark} Acre", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfOwner:poss} Furlong", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Plot", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Furlong", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "The Field of the Phoenix Harvest", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "King's Dragon-Furrow", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "Wyrm-Salted Acre", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "The Field of Sown Teeth", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "Scarecrow Wizard's Patch", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "Pixie Turnip Piece", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Imp's Turnip Patch", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Pixie Turnip Piece", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Field That Ploughs Itself", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "Moonbarley Acre", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
@@ -150601,7 +150850,8 @@ var places_default = {
         { p: "The Unicorn Stud of Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "The Bone-Fenced Fold", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "The Manticore Pen", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "The Hobgoblin's Pinfold", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Grumbling Ogre's Pen", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Hobgoblin's Pinfold", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "Dragonling Nursery Close", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Fold with No Gate", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "The Counting-Sheep Paddock", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
@@ -150720,16 +150970,22 @@ var places_default = {
           f: "myth",
           sty: ["high-fantasy"]
         },
-        { p: "The {hfAdj} Grange", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Farmstead", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Grange", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "{hfMark} Farm", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfOwner:poss} Steading", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "Star-Orchard Grange", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "The Golden Hen Manor Farm", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
-        { p: "Blackrune Steading", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Homestead", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Steading", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
+        { p: "Star-Orchard Farm", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "Star-Orchard Grange", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Golden Hen Farm", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+        { p: "The Golden Hen Manor Farm", w: 1, f: "fixed", t: ["grand"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "Blackrune Homestead", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+        { p: "Blackrune Steading", w: 1, f: "fixed", t: ["grim"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Farm of the Last Scream", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "Bumbling Spell Farm", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
         { p: "The Giant's Smallholding", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "Nightharvest Grange", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "Nightharvest Farmstead", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+        { p: "Nightharvest Grange", w: 1, f: "fixed", t: ["strange"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Farm Where Eggs Whisper", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
       common: [
@@ -152306,7 +152562,7 @@ function vocabPool3(ctx, pool3) {
   return freshNouns(ctx.rng, pool3, vocabPoolAll3(ctx, pool3));
 }
 function vocabPoolAll3(ctx, pool3) {
-  return poolEntries(ctx.vocab, pool3, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, biome: MODULE_BIOME[ctx.module] }).filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM2(e.t))).map(([e, w]) => {
+  return poolEntries(ctx.vocab, pool3, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, biome: MODULE_BIOME[ctx.module] }).filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM2(e.t))).filter(([e]) => !(ctx.homeBritish && isHighFantasy(ctx) && NOT_BRITISH_ANIMALS.test(e.w) && /Beast$/.test(pool3))).map(([e, w]) => {
     var _a10;
     return [e, w * toneFactor((_a10 = e.t) != null ? _a10 : [], ctx.tone) * regionMult2(ctx, e.rt) * biomeMult(ctx, e.bt)];
   }).filter(([, n]) => n > 0);
@@ -152425,7 +152681,7 @@ function token9(ctx, name) {
     case "number":
       return listWord5(ctx, "number");
     case "folk":
-      return placeholders ? PLACEHOLDER2("folk") : routeFolk(ctx.culture.key, rng, ctx.catalogue);
+      return placeholders ? PLACEHOLDER2("folk") : neutralFolk(() => routeFolk(ctx.culture.key, rng, ctx.catalogue), { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic });
     case "person": {
       if (placeholders) return PLACEHOLDER2("person");
       const names = personNames(ctx.culture.key);
@@ -152584,7 +152840,7 @@ function generateWildsNamesUnmended(options) {
   var _a10, _b4;
   if (options.culture === "celtic" && options.region && options.region !== "all") options = { ...options, ...readCelticView("celtic", options.region) };
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateWildsNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: placePersonsAsFounders(options.module, options.era) });
+  if (fillMode) return fillPeopleBatch(generateWildsNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: placePersonsAsFounders(options.module, options.era) });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   let rng = mulberry32(seed);
   const notices = [];
@@ -152707,6 +152963,7 @@ function generateWildsNamesUnmended(options) {
     if (breaksRouteWords(text) || hasBannedWord(text) || hasWildsBanned(text) || breaksSaintsOrStones(text, newCtx4().culture.key, newCtx4().era)) return false;
     if (isRealTownName(text)) return false;
     if (OWN_FILL_CULTURES.includes(newCtx4().culture.key) && hasEnglishRank(text)) return false;
+    if (isHighFantasy({ era, fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)) return false;
     return true;
   };
   const nativeRequest = options.purposeBuiltOnly ? void 0 : nativeSettlementRequest(module2, culture.key, era, where2, region, homeBritish ? void 0 : options.biome, mode, options.catalogue, rng);
@@ -152811,6 +153068,7 @@ function generateWildsNamesUnmended(options) {
     return void 0;
   };
   const seen = /* @__PURE__ */ new Set();
+  const spread = new WordSpread(count, { era, fantastic });
   const names = [];
   for (let attempt2 = 0; attempt2 < count * 50 && names.length < count; attempt2++) {
     const name = oneName2();
@@ -152820,7 +153078,7 @@ function generateWildsNamesUnmended(options) {
     }
     name.text = combeFor(name.text, culture.key, region);
     const key2 = name.text.toLowerCase();
-    if (seen.has(key2)) continue;
+    if (seen.has(key2) || !spread.take(name.text)) continue;
     seen.add(key2);
     names.push(name);
     first = false;
@@ -153361,8 +153619,10 @@ var waters_default = {
         { p: "Sea-Dragon Anchorage", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "Wreckwyrm Bay", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "The Bight of Sunken Oaths", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "Selkie's Cradle", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "Merrow Frolic Bay", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Sea Maiden's Cradle", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Selkie's Cradle", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "Dolphin Frolic Bay", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Merrow Frolic Bay", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Bay Where Tides Stand Still", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "Moonwrack Bight", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
@@ -153382,7 +153642,8 @@ var waters_default = {
         { p: "{town} Voe", w: 6, f: "twn", c: ["british", "norse"], rt: "northIsle" },
         { p: "{river} Estuary", w: 4, f: "riv", e: ["ST", "MO", "NF", "IS"], t: ["plain"] },
         { p: "{river} Mouth", w: 3, f: "riv", t: ["plain"] },
-        { p: "The {hfAdj} Firth", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Gulf", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "The {hfAdj} Firth", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "{hfMark} Inlet", w: 6, f: "myth", sty: ["high-fantasy"] },
         { p: "{hfOwner:poss} Fjord", w: 6, f: "myth", sty: ["high-fantasy"] },
         { p: "The Fjord of the Giant-Kings' Longships", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
@@ -153462,7 +153723,8 @@ var waters_default = {
         { p: "False Point", w: 1, f: "false" },
         { p: "{town} Promontory", w: 2, f: "twn", c: ["roman", "greek-byzantine"], t: ["grand"] },
         { p: "The {hfAdj} Head", w: 6, f: "myth", sty: ["high-fantasy"] },
-        { p: "{hfOwner:poss} Ness", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Point", w: 6, f: "myth", sty: ["high-fantasy"] },
+        { p: "{hfOwner:poss} Ness", w: 6, f: "myth", c: ["british"], sty: ["high-fantasy"] },
         { p: "Cape of the {hfFolk}", w: 6, f: "myth", of: true, sty: ["high-fantasy"] },
         { p: "The Beacon Cape of the Elder Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "Griffinwatch Head", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
@@ -153546,8 +153808,10 @@ var waters_default = {
         { p: "Trident King's Quay", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
         { p: "Siren's Boneyard Cove", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "The Cove of the Wyrm-Banners", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
-        { p: "Pirate Pixie Cove", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "The Napping Selkie Strand", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Pirate Sprite Cove", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Pirate Pixie Cove", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
+        { p: "The Napping Seal Strand", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "The Napping Selkie Strand", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Cove Beneath the Waves", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "Moonshell Hollow Cove", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
@@ -153585,7 +153849,8 @@ var waters_default = {
         { p: "The Isle of the Bone Tower", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "Wyrm-Sleep Rock", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "The Isle of Dancing Crabs and Wizards", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "Honeymead Holm", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Honeymead Island", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Honeymead Holm", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Island That Sails", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "The Isle That Is a Shell", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ],
@@ -153736,7 +154001,8 @@ var waters_default = {
         { p: "The Kraken's Throat", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "The Passage of the Drowned Oath", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
         { p: "The Dolphin Bard's Run", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
-        { p: "Merry Merrow Gut", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Merry Mermaid Passage", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+        { p: "Merry Merrow Gut", w: 1, f: "fixed", t: ["light"], c: ["british"], sty: ["high-fantasy"] },
         { p: "The Channel Open One Day in Seven", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
         { p: "The Backward-Tide Passage", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
       ]
@@ -154217,7 +154483,7 @@ function token10(ctx, name) {
     case "number":
       return listWord6(ctx, "number");
     case "folk":
-      return placeholders ? PLACEHOLDER3("folk") : routeFolk(ctx.culture.key, rng, ctx.catalogue);
+      return placeholders ? PLACEHOLDER3("folk") : neutralFolk(() => routeFolk(ctx.culture.key, rng, ctx.catalogue), { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic });
     case "person": {
       if (placeholders) return PLACEHOLDER3("person");
       const names = personNames(ctx.culture.key);
@@ -154343,7 +154609,7 @@ function generateWatersNamesUnmended(options) {
   var _a10, _b4, _c4;
   if (options.culture === "celtic" && options.region && options.region !== "all") options = { ...options, ...readCelticView("celtic", options.region) };
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateWatersNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: !!options.era && ["ST", "MO", "NF", "IS"].includes(options.era) });
+  if (fillMode) return fillPeopleBatch(generateWatersNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: !!options.era && ["ST", "MO", "NF", "IS"].includes(options.era) });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   let rng = mulberry32(seed);
   const notices = [];
@@ -154484,6 +154750,7 @@ function generateWatersNamesUnmended(options) {
     if (hyper && hasSpaceBlock(text)) return false;
     if (!hyper && isRealTownName(text)) return false;
     if (OWN_FILL_CULTURES.includes(culture.key) && hasEnglishRank(text)) return false;
+    if (isHighFantasy({ era, fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)) return false;
     return true;
   };
   const drawOwn = (list, scale, anchors2) => {
@@ -154592,6 +154859,7 @@ function generateWatersNamesUnmended(options) {
     return void 0;
   };
   const seen = /* @__PURE__ */ new Set();
+  const spread = new WordSpread(count, { era, fantastic });
   const names = [];
   for (let attempt2 = 0; attempt2 < count * 50 && names.length < count; attempt2++) {
     const name = oneName2();
@@ -154601,7 +154869,7 @@ function generateWatersNamesUnmended(options) {
     }
     name.text = combeFor(name.text, culture.key, region);
     const key2 = name.text.toLowerCase();
-    if (seen.has(key2)) continue;
+    if (seen.has(key2) || !spread.take(name.text)) continue;
     seen.add(key2);
     names.push(name);
   }
@@ -157723,7 +157991,7 @@ function draw2(ctx, pool3, items, use) {
   return word.w;
 }
 function creatureItems(ctx) {
-  const mythic = !ctx.culture.sensitive ? creaturesFor(ctx.culture.key).filter((c) => creatureAllowed(c.name, styleFor(ctx.era, ctx.fantastic))).map((c) => [{ w: c.name.replace(/\b[a-z]/g, (ch) => ch.toUpperCase()), t: c.tones }, 1]) : [];
+  const mythic = !ctx.culture.sensitive ? creaturesFor(ctx.culture.key).filter((c) => creatureAllowed(c.name, styleFor(ctx.era, ctx.fantastic))).map((c) => [{ w: creatureWord(c.name, styleFor(ctx.era, ctx.fantastic)).replace(/\b[a-z]/g, (ch) => ch.toUpperCase()), t: c.tones }, 1]) : [];
   const own = ownSigns(ctx);
   const items = own ? merged(ctx, [ownWords(own.creatures), themed(ctx, "innCreature"), mythic]) : merged(ctx, [...INN_DATA.lists.creatureLists.map((l) => gnItems(ctx, l)), vocabItems(ctx, "innCreature"), mythic]);
   if (ctx.region && INN_DATA.regionRules.dragonDouble.includes(ctx.region)) {

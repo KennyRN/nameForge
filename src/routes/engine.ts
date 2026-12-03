@@ -5,6 +5,7 @@
 // factor, places, saints and safeguards, bynames' ranks, the tribal engine's peoples and realms'
 // short names. No Obsidian imports.
 
+import { WordSpread, isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
@@ -452,7 +453,7 @@ function token(ctx: Ctx, name: string): string | undefined {
       if (ctx.turn) return name === "town" ? ctx.turn.next(rng) : ctx.turn.other(rng);
       return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue);
     case "folk":
-      return placeholders ? "[folk]" : routeFolk(ctx.culture.key, ctx.rng, ctx.catalogue);
+      return placeholders ? "[folk]" : neutralFolk(() => routeFolk(ctx.culture.key, ctx.rng, ctx.catalogue), { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic });
     case "person":
     case "founder":
     case "patron": {
@@ -753,7 +754,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
   if (options.culture === "celtic" && options.region) options = { ...options, ...readCelticView("celtic", options.region) };
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateRouteNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateRouteNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, series: options.series });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   let rng = mulberry32(seed);
   const notices: string[] = [];
@@ -850,7 +851,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
         const plan = choosePlan(ctx, kind);
         if (!plan) break;
         const built = renderPlan(ctx, plan);
-        if (built && acceptable(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era)) return built;
+        if (built && acceptable(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era) && !(isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text))) return built;
       }
     }
     return undefined;
@@ -858,10 +859,11 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
 
   const seen = new Set<string>();
   const names: RouteName[] = [];
+  const spread = new WordSpread(count, { era, fantastic: !!options.fantastic });
   const add = (name: RouteName | undefined): boolean => {
     if (!name) return false;
     const key = name.text.toLowerCase();
-    if (seen.has(key)) return false;
+    if (seen.has(key) || !spread.take(name.text)) return false;
     seen.add(key);
     names.push(name);
     return true;
@@ -893,7 +895,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
     const draw = (hooks: Hooks, p = plan) => {
       const ctx = newCtx(plan.scale);
       const built = renderPlan(ctx, p, hooks);
-      return built && acceptable(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era) ? built : undefined;
+      return built && acceptable(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era) && !(isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text)) ? built : undefined;
     };
     const fill = (next: () => RouteName | undefined) => {
       for (let idle = 0; idle < 30 && names.length < count; ) idle = add(next()) ? 0 : idle + 1;

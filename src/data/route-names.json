@@ -103,7 +103,7 @@
   {"p": "Road of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
   {"p": "The Processional of the Dragon Throne", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
   {"p": "The High King's Starway", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
-  {"p": "The Gibbet Road of the Lich", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Gibbet Road of the Corpse-King", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
   {"p": "Wyrm-Scorched Way", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
   {"p": "The Tinker Wizard's Cart Track", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "Toadstool Lane", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
@@ -127,7 +127,8 @@
   {"p": "The Phoenix Spice Road", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
   {"p": "The Bone-Merchants' Road", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
   {"p": "The Cursed Coin Way", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
-  {"p": "The Pixie Pedlars' Run", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Gnome Pedlars' Run", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Pixie Pedlars' Run", "w": 1, "f": "fixed", "t": ["light"], "c": ["british"], "sty": ["high-fantasy"]},
   {"p": "The Cheese Wizard's Road", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Dream-Traders' Road", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
   {"p": "The Market Way of Shadows", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}

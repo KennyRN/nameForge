@@ -9,7 +9,7 @@ import { creatureAllowed, rollStyle, styleAllows, styleFor, withoutStyle, type S
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
-import { creaturesFor } from "../creatures";
+import { creatureWord, creaturesFor } from "../creatures";
 import INN_SIGNS from "../data/inn-signs.json";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
@@ -298,7 +298,7 @@ function draw(ctx: Ctx, pool: string, items: [Word, number][], use?: string): st
 /** §4.1: creatures: GN beast, bird, fish and heraldic beasts with innCreature (WAL doubles Dragon). */
 function creatureItems(ctx: Ctx): [Word, number][] {
   // Shared tables brief §8: in a fantastic world the culture's mythic creatures join the signs.
-  const mythic: [Word, number][] = !ctx.culture.sensitive ? creaturesFor(ctx.culture.key).filter((c) => creatureAllowed(c.name, styleFor(ctx.era, ctx.fantastic))).map((c): [Word, number] => [{ w: c.name.replace(/\b[a-z]/g, (ch) => ch.toUpperCase()), t: c.tones as never }, 1]) : [];
+  const mythic: [Word, number][] = !ctx.culture.sensitive ? creaturesFor(ctx.culture.key).filter((c) => creatureAllowed(c.name, styleFor(ctx.era, ctx.fantastic))).map((c): [Word, number] => [{ w: creatureWord(c.name, styleFor(ctx.era, ctx.fantastic)).replace(/\b[a-z]/g, (ch) => ch.toUpperCase()), t: c.tones as never }, 1]) : [];
   const own = ownSigns(ctx);
   const items = own ? merged(ctx, [ownWords(own.creatures), themed(ctx, "innCreature"), mythic]) : merged(ctx, [...INN_DATA.lists.creatureLists.map((l) => gnItems(ctx, l)), vocabItems(ctx, "innCreature"), mythic]);
   if (ctx.region && INN_DATA.regionRules.dragonDouble.includes(ctx.region)) for (const it of items) if (it[0].w === "Dragon") it[1] *= 2;
