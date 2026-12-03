@@ -39,14 +39,36 @@
       {"p": "{town} Gatehouse", "w": 4, "e": ["MD", "EM"], "t": ["plain"], "self": true},
       {"p": "{direction} Gate", "w": 4, "e": ["MD", "EM"], "t": ["plain"]},
       {"p": "{founder:poss} Fort", "w": 6, "e": ["AN", "MD"], "c": ["celtic"]},
-      {"p": "{fixed}", "w": 0}
+      {"p": "{fixed}", "w": 0},
+  {"p": "The {hfAdj} Tower", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Keep", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Bastion", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Dawn Citadel of the Elder Kings", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Phoenix Battlements", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Hollow King's Barbican", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Wyrm-Scarred Gatehouse", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Grumbling Giants' Gate", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Wizard's Wobbly Turret", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Tower That Leans Away", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Gate That Opens Inward Twice", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
     ],
     "residence": [
       {"p": "{town} Hall", "w": 5, "e": ["MD", "EM", "ST", "MO", "NF", "IS"], "c": ["british", "general"], "t": ["plain"], "self": true},
       {"p": "{town} Manor", "w": 5, "e": ["MD", "EM", "ST", "MO", "NF", "IS"], "c": ["british", "general"], "t": ["plain"], "self": true},
       {"p": "{town} Grange", "w": 5, "e": ["MD", "EM", "ST", "MO", "NF", "IS"], "c": ["british", "general"], "t": ["plain"], "self": true},
       {"p": "Palace of {dynasty}", "w": 6, "t": ["grand"]},
-      {"p": "{fixed}", "w": 0}
+      {"p": "{fixed}", "w": 0},
+  {"p": "The {hfAdj} House", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Estate", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The {hfMark} Hall", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Palace of Nine Thrones", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Sun King's Summer Hall", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Hall of Hanging Oaths", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Barrow-Lord's Estate", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Gnome Cottage of Many Chimneys", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Giggling Gatehouse Lodge", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The House With Seven Midnights", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Mansion That Sleeps in Winter", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
     ],
     "faith": [
       {"p": "{town} {bw}", "w": 10, "e": ["MD", "EM", "ST", "MO", "NF", "IS"], "c": ["christian"], "bw": ["Minster", "Abbey", "Priory"], "self": true},
@@ -59,7 +81,18 @@
     "civic": [
       {"p": "{town} {bw}", "w": 15, "bw": ["Moot Hall", "Guildhall", "Corn Exchange", "Town Hall"], "t": ["plain"], "self": true},
       {"p": "{trade:poss} Hall", "w": 8, "e": ["MD", "EM", "ST"]},
-      {"p": "{fixed}", "w": 0}
+      {"p": "{fixed}", "w": 0},
+  {"p": "The {hfAdj} Council Hall", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Court", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The {hfMark} Assembly", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The High Council of Mages", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Throne Hall of Stars", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Court of Black Verdicts", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Gallows Assize", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Court of Small Complaints", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Wand-Wrights' Guildhall", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Hall of Unwritten Laws", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Court That Sits Backward", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
     ],
     "crossing": [
       {"p": "{town} Bridge", "w": 15, "t": ["plain"], "self": true},

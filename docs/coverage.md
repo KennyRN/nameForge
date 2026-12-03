@@ -11,10 +11,10 @@ Targets: core 30 words and 10 shapes; second tier 12 and 4; local 4 and 1. Live 
 | module | English | Welsh | Scottish | Irish | Cornish | Celtic | Norse | Scandinavian | German | French | Dutch | Spanish | Portuguese | Iberian | Italian | Roman | Greek | Byzantine | Greek and Byzantine | Slavic | Turkic | Mongol | Turkic and Mongol steppe | Arabic | Persian | Arabic and Persian | Egyptian | Ethiopian | Bantu | West African | Indian | Chinese | Japanese | Korean | Aztec | Maya | Andean | Polynesian | American |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | route names | 87/60 | 48/22 | 48/32 | 48/22 | 48/22 | 38/17 | 38/37 | 31/34 | 30/40 | 35/11 | 31/10 | 35/11 | 35/11 | 17/11 | 31/10 | 56/15 | 35/11 | 35/11 | 21/13 | 41/17 | 31/10 | 31/10 | 20/15 | 31/10 | 31/10 | 20/15 | 59/14 | 35/13 | 35/11 | 35/15 | 80/15 | 83/16 | 85/14 | 79/14 | 79/13 | 79/13 | 72/13 | 69/13 | 75/10 |
-| streets and districts | 146/35 | 64/22 | 88/21 | 64/21 | 64/21 | 66/10 | 60/15 | 54/15 | 60/15 | 45/15 | 30/10 | 46/15 | 45/15 | 27/9 | 30/10 | 49/24 | 45/15 | 45/15 | 32/14 | 52/22 | 32/10 | 32/10 | 18/8 | 30/10 | 30/10 | 27/10 | 37/15 | 35/12 | 34/12 | 34/17 | 38/16 | 42/19 | 43/18 | 41/15 | 43/16 | 42/14 | 33/12 | exempt (by design) | 30/10 |
-| inns and taverns | 147/13 | 73/15 | 97/15 | 73/15 | 73/15 | 71/4 | 57/15 | 55/15 | 60/16 | 54/10 | 30/10 | 55/10 | 54/10 | 36/4 | 30/10 | 59/16 | 54/10 | 54/10 | 40/8 | 56/14 | 31/10 | 30/10 | 15/8 | 30/10 | 30/10 | 32/10 | 32/13 | 32/12 | 31/12 | 33/14 | 43/15 | 69/10 | 54/10 | 62/10 | 36/13 | 36/13 | 30/12 | 30/12 | 31/10 |
-| buildings and landmarks | 145/22 | 71/22 | 95/22 | 71/22 | 71/23 | 69/12 | 57/15 | 54/14 | 60/15 | 58/18 | 31/10 | 60/18 | 59/18 | 39/12 | 31/10 | 80/22 | 58/18 | 59/18 | 41/14 | 58/22 | 32/10 | 31/10 | 14/6 | 31/10 | 31/10 | 41/10 | 35/15 | 33/12 | 34/11 | 33/14 | 57/17 | 77/14 | 72/15 | 75/14 | 41/14 | 40/16 | 31/13 | 31/12 | 33/10 |
-| monuments and statues | 146/17 | 73/18 | 97/18 | 73/18 | 73/18 | 72/8 | 58/15 | 54/14 | 60/14 | 36/14 | 30/10 | 36/14 | 37/14 | 18/8 | 30/10 | 38/20 | 36/14 | 36/14 | 20/11 | 37/18 | 31/10 | 30/10 | 13/7 | 30/10 | 30/10 | 13/7 | 35/17 | 32/14 | 31/12 | 31/13 | 31/15 | 33/16 | 31/13 | 35/13 | 32/12 | 33/13 | exempt (by design) | exempt (by design) | 30/10 |
+| streets and districts | 148/35 | 66/22 | 90/21 | 66/21 | 66/21 | 68/10 | 60/15 | 54/15 | 60/15 | 45/15 | 30/10 | 46/15 | 45/15 | 27/9 | 30/10 | 49/24 | 45/15 | 45/15 | 32/14 | 52/22 | 32/10 | 32/10 | 18/8 | 30/10 | 30/10 | 27/10 | 37/15 | 35/12 | 34/12 | 34/17 | 38/16 | 42/19 | 43/18 | 41/15 | 43/16 | 42/14 | 33/12 | exempt (by design) | 30/10 |
+| inns and taverns | 149/13 | 75/15 | 99/15 | 75/15 | 75/15 | 73/4 | 57/15 | 55/15 | 60/16 | 54/10 | 30/10 | 55/10 | 54/10 | 36/4 | 30/10 | 59/16 | 54/10 | 54/10 | 40/8 | 56/14 | 31/10 | 30/10 | 15/8 | 30/10 | 30/10 | 32/10 | 32/13 | 32/12 | 31/12 | 33/14 | 43/15 | 69/10 | 54/10 | 62/10 | 36/13 | 36/13 | 30/12 | 30/12 | 31/10 |
+| buildings and landmarks | 147/22 | 73/22 | 97/22 | 73/22 | 73/23 | 71/12 | 57/15 | 54/14 | 60/15 | 58/18 | 31/10 | 60/18 | 59/18 | 39/12 | 31/10 | 80/22 | 58/18 | 59/18 | 41/14 | 58/22 | 32/10 | 31/10 | 14/6 | 31/10 | 31/10 | 41/10 | 35/15 | 33/12 | 34/11 | 33/14 | 57/17 | 77/14 | 72/15 | 75/14 | 41/14 | 40/16 | 31/13 | 31/12 | 33/10 |
+| monuments and statues | 148/17 | 75/18 | 99/18 | 75/18 | 75/18 | 74/8 | 58/15 | 54/14 | 60/14 | 36/14 | 30/10 | 36/14 | 37/14 | 18/8 | 30/10 | 38/20 | 36/14 | 36/14 | 20/11 | 37/18 | 31/10 | 30/10 | 13/7 | 30/10 | 30/10 | 13/7 | 35/17 | 32/14 | 31/12 | 31/13 | 31/15 | 33/16 | 31/13 | 35/13 | 32/12 | 33/13 | exempt (by design) | exempt (by design) | 30/10 |
 | settlement names | 102/109 | 205/95 | 247/217 | 170/97 | 195/84 | 25/116 | 199/98 | 302/182 | 350/186 | 230/116 | 225/93 | 280/108 | 245/111 | not offered | 205/111 | 141/160 | 230/103 | 215/97 | not offered | 112/148 | 315/102 | 295/86 | not offered | 340/120 | 295/121 | **0/105** | 355/176 | 167/89 | 266/105 | 215/114 | 350/145 | 225/148 | 278/130 | 273/103 | 420/182 | 530/192 | 265/186 | 265/194 | 260/137 |
 | settlement kit (no tables of its own) | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
 | events and eras | 46/11 | 49/12 | 47/12 | 48/12 | 41/12 | 15/6 | 45/12 | 43/12 | 48/10 | 49/10 | 50/10 | 47/10 | 50/10 | 15/4 | 47/10 | 48/12 | 49/10 | 49/10 | 15/4 | 45/12 | 45/10 | 51/10 | 15/7 | 46/10 | 50/10 | 31/9 | 57/14 | 60/12 | 51/12 | 57/15 | 48/12 | 83/15 | 83/13 | 82/15 | 59/13 | 56/13 | 46/10 | 49/10 | 48/10 |
@@ -151,11 +151,11 @@ Style (words/shapes; target 16 and 4). A style counts only the shared entries ta
 | module | high or epic fantasy | contemporary fantasy | steampunk | dieselpunk | cyberpunk | post-apocalyptic | space opera |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | route names | 133/17 | 0/2 (deferred: 7d) | 0/7 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/3 (deferred: 7b) |
-| streets and districts | 0/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 21/10 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| inns and taverns | 9/6 (deferred: 7a-2) | 2/0 (deferred: 7d) | 9/6 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| buildings and landmarks | 0/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 18/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| monuments and statues | 0/9 (deferred: 7a-2) | 0/0 (deferred: 7d) | 6/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| settlement names | 0/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| streets and districts | 133/9 | 0/0 (deferred: 7d) | 21/10 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| inns and taverns | 142/15 | 2/0 (deferred: 7d) | 9/6 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| buildings and landmarks | 133/9 | 0/0 (deferred: 7d) | 18/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| monuments and statues | 133/18 | 0/0 (deferred: 7d) | 6/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| settlement names | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world |
 | settlement kit | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules |
 | events and eras | 0/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 3/6 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | money and coins | 25/2 (deferred: 7a-2) | 1/0 (deferred: 7d) | 9/5 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
@@ -206,10 +206,10 @@ Tagged entries per tone (target 8 for grand, grim, light and strange; plain is t
 | module | grand | plain | grim | light | strange |
 | --- | --- | --- | --- | --- | --- |
 | route names | 40 | 25 | 35 | 34 | 33 |
-| streets and districts | 12 | 15 | 17 | **6** | **2** |
-| inns and taverns | **0** | 0 | 8 | 26 | **3** |
-| buildings and landmarks | **6** | 12 | 10 | **6** | **6** |
-| monuments and statues | 54 | 17 | 17 | 12 | 26 |
+| streets and districts | 39 | 15 | 44 | 34 | 29 |
+| inns and taverns | 27 | 0 | 35 | 54 | 30 |
+| buildings and landmarks | 33 | 12 | 37 | 34 | 33 |
+| monuments and statues | 81 | 17 | 44 | 40 | 53 |
 | settlement names | **0** | 0 | **0** | **0** | **0** |
 | settlement kit | **0** | 0 | **0** | **0** | **0** |
 | events and eras | **4** | 13 | 20 | 12 | 12 |
@@ -284,10 +284,10 @@ Entries restricted to or multiplied for each British region (target 6), for the 
 Shapes open to every culture, per kind (target 6). A shape that names no kind counts for all of the module's kinds. A kind marked *delegated* takes its names from another engine, and one marked *closed* is drawn from a real closed system: neither is held to the target.
 
 - **route names**: road 108, trade 97, pilgrim 103, military 93, drove 92, sea 93, rail 106, motor 97, space 121
-- **streets and districts**: streets 28, squares 8, districts 56
-- **inns and taverns**: inn 44, tavern 41, eating 47, wayhouse 41, rest 44, club 48, bar 52
-- **buildings and landmarks**: defence 21, residence 21, faith 20, civic 26, crossing 21, water 19, works 23, learning 23, confinement 21, maritime 21
-- **monuments and statues**: cross 10, column 13, obelisk 12, arch 12, statue 26, stone 16, tomb 15, memorial 22, folly 9, **figure 2**
+- **streets and districts**: streets 31, squares 11, districts 59
+- **inns and taverns**: inn 47, tavern 44, eating 50, wayhouse 41, rest 44, club 48, bar 52
+- **buildings and landmarks**: defence 24, residence 24, faith 20, civic 29, crossing 21, water 19, works 23, learning 23, confinement 21, maritime 21
+- **monuments and statues**: cross 10, column 13, obelisk 12, arch 12, statue 29, stone 19, tomb 18, memorial 22, folly 9, **figure 2**
 - **settlement names**: hamlet 0 (delegated), village 0 (delegated), town 0 (delegated), city 0 (delegated), great 0 (delegated)
 - **events and eras**: war 16, battle 7, rebellion 10, treaty 8, crisis 8, migration 8, disaster 9, collapse 6, era 13
 - **money and coins**: coin 25, early 7, goods 7, paper 13, scrip 13, currency 16, nickname 6
@@ -1064,7 +1064,7 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | style | words | shapes |
 | --- | --- | --- |
-| high or epic fantasy | 649 | 469 |
+| high or epic fantasy | 745 | 505 |
 | contemporary fantasy | 47 | 243 |
 | steampunk | 84 | 66 |
 | dieselpunk | 34 | 8 |
@@ -1074,11 +1074,11 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | tone | entries |
 | --- | --- |
-| grand | 751 |
+| grand | 775 |
 | plain | 672 |
-| grim | 631 |
-| light | 537 |
-| strange | 631 |
+| grim | 655 |
+| light | 561 |
+| strange | 655 |
 
 
 ## Shared tables

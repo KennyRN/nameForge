@@ -61,7 +61,18 @@
     {"p": "{royal} {sw}", "w": 1.5, "e": ["ST", "MO"], "c": ["british", "general"], "t": ["grand"]},
     {"p": "{royal} {planned}", "w": 1.5, "e": ["ST", "MO"], "c": ["british", "general"], "t": ["grand"], "g": ["planned"]},
     {"p": "{streetFixed}", "w": 6},
-    {"p": "{streetSteampunk}", "w": 15, "e": ["ST"], "sty": ["steampunk"]}
+    {"p": "{streetSteampunk}", "w": 15, "e": ["ST"], "sty": ["steampunk"]},
+  {"p": "The {hfAdj} Way", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Street", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Row", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Kingsway of the Dawn Crown", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Street of Silver Banners", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Gallows Wyrm Lane", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Street of Bone Lamps", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Giggling Gnome Row", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "Wizard's Wobble Lane", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Street That Turns Over", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "Lane of Borrowed Shadows", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
   ],
   "cultureStreets": [
     {"p": "{trade:poss} Street", "w": 15, "culture": "norse"},
@@ -129,7 +140,18 @@
     {"p": "{streetGoods} Forum", "w": 5, "e": ["AN"], "c": ["roman"]},
     {"p": "{directionAdj} {marketWord}", "w": 6, "c": ["chinese", "aztec", "maya"]},
     {"p": "{star} Plaza", "w": 7.5, "e": ["NF", "IS"]},
-    {"p": "Concourse {greek}", "w": 7.5, "e": ["NF", "IS"]}
+    {"p": "Concourse {greek}", "w": 7.5, "e": ["NF", "IS"]},
+  {"p": "The {hfAdj} Square", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Market", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Square of the {hfFolk}", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Crown Square of the Elder Throne", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Phoenix Plaza", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "Oathbreakers' Gallows Square", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Square of Hanged Mages", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Cheerful Giants' Fair", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Dancing Cobbles", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Square With No Corners", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "Market of Borrowed Hours", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
   ],
   "districts": {
     "commercial": [
@@ -248,6 +270,18 @@
     {"p": "{directionAdj} Quarter", "w": 20, "culture": "andean", "fn": "any"},
     {"p": "Terrace Quarter", "w": 20, "culture": "andean", "fn": "any"}
   ],
+  "fantasyDistricts": [
+  {"p": "The {hfAdj} Quarter", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Ward", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Quarter of the {hfFolk}", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Mages' Citadel Quarter", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Dragon-Crown Heights", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Corpse-King's Ward", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Barrow Gate Warren", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "Merry Lantern Quarter", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Gnomes' Pudding Ward", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Quarter That Wanders", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Ward of Second Moons", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}],
   "steampunkDistricts": [
     {"p": "Engine Quarter", "w": 20, "e": ["ST"], "sty": ["steampunk"]},
     {"p": "Brass Quarter", "w": 20, "e": ["ST"], "sty": ["steampunk"]},

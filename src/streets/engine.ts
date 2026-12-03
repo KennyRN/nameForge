@@ -4,6 +4,7 @@
 // places, peoples, people's names, gods and route names come from the route engine, which in turn
 // reuses the group, bynames, tribal and realms engines. No Obsidian imports.
 
+import { WordSpread } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
@@ -112,6 +113,7 @@ interface StreetData {
   districts: Record<string, StreetShape[]>;
   districtFixedWeight: number;
   cultureDistricts: StreetShape[];
+  fantasyDistricts: StreetShape[];
   steampunkDistricts: StreetShape[];
   scifiDistricts: { share: number; shapes: StreetShape[] };
   lists: { hill: string[]; weekday: [string, number][]; dayOrdinals: string[] };
@@ -676,6 +678,7 @@ function districtShapes(ctx: Ctx, only?: string): [StreetShape, number][] {
       ...(d.districts[fn] ?? []),
       ...d.cultureDistricts.filter((s) => s.culture === ctx.culture.key && (s.fn === fn || s.fn === "any")),
       ...shapesOf(NORTH5B.streets.cultureDistricts as unknown as StreetShape[], ctx.culture.key),
+      ...d.fantasyDistricts,
       ...d.steampunkDistricts,
       { p: "{districtFixed}", w: d.districtFixedWeight },
       ...(only ? [...d.monumentDistricts, ...d.scifiDistricts.shapes] : []),
@@ -822,6 +825,7 @@ function generateStreetNamesUnmended(options: StreetOptions): StreetBatch {
   };
 
   const seen = new Set<string>();
+  const spread = new WordSpread(count, { era, fantastic });
   const names: StreetName[] = [];
   const variantCap = Math.floor(STREET_DATA.dialect.variantShare * count);
   let variants = 0;
@@ -837,7 +841,7 @@ function generateStreetNamesUnmended(options: StreetOptions): StreetBatch {
   const add = (k: StreetKind, found: { built: Built; fn?: string } | undefined): boolean => {
     if (!found) return false;
     const key = (dialectSetting === "instead" && found.built.dialect ? found.built.dialect : found.built.plain).toLowerCase();
-    if (seen.has(key)) return false;
+    if (seen.has(key) || !spread.take(found.built.plain)) return false;
     seen.add(key);
     names.push(toName(k, found.built, found.fn));
     return true;

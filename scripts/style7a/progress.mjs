@@ -2,6 +2,7 @@
 // continues from it.
 import { LAND, NEAR_COPIES, POOLS, SACRED } from "./content-land.mjs";
 import { MOVED } from "./neutral.mjs";
+import { URBAN } from "./content-urban.mjs";
 
 const cell = (t) => t.replace(/\|/g, "/");
 
@@ -12,7 +13,7 @@ const PROGRESS = `## 7a-2 progress
 | Group | State |
 |---|---|
 | 1. Land and sea (the six wild lands, lands, farmland, hills and valleys, rivers, seas, coasts, sea charts, routes, sacred places) | Done: every module at target (\`scripts/style7a/content-land.mjs\`) |
-| 2. Urban (streets, inns, buildings, monuments, settlement names; the settlement kit is not offered) | To do |
+| 2. Urban (streets, inns, buildings, monuments, settlement names; the settlement kit is not offered) | Done: streets, inns, buildings and monuments at target (\`scripts/style7a/content-urban.mjs\`). Settlement names have no fantasy switch (they are not in the offers probe), so the cell reads "not offered" (owner to confirm). |
 | 3. Groups, bynames, realms and vehicles (with tribal names, and peoples and tongues) | To do |
 | 4. The rest (money, calendars, sky lore, events, named things, deities) | To do |
 
@@ -38,6 +39,7 @@ export function content72() {
   out.push("", "### Shapes and whole names, by module, kind and tone", "", "| Module | Kind | Patterns | Grand | Grim | Light | Strange |", "|---|---|---|---|---|---|---|");
   const row = (module, kind, patterns, names) => `| ${module} | ${kind} | ${patterns.split("|").map(cell).join("; ")} | ${names.split(";").map((p) => p.split("|").join("; ")).join(" | ")} |`;
   for (const [module, kinds] of Object.entries(LAND)) for (const [kind, spec] of Object.entries(kinds)) out.push(row(module, kind, ...spec));
+  for (const [module, kinds] of Object.entries(URBAN)) for (const [kind, spec] of Object.entries(kinds)) out.push(row({ streets: "streetNames", inns: "innNames", buildings: "buildingNames", monuments: "monumentNames" }[module], kind, ...spec));
   out.push(row("sacredPlaces", "place", ...SACRED), "");
   return out;
 }

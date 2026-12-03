@@ -7,6 +7,7 @@
 // kit draw monuments back from here (§11–§12). No Obsidian imports.
 
 import { rollStyle, withoutStyle } from "../styleLayer";
+import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -576,6 +577,7 @@ function generateMonumentNamesUnmended(options: MonumentOptions): MonumentBatch 
     build,
     founderUses: MONUMENT_DATA.series.founderUses,
     keyed: ["q:", "h:"],
+    spread: new WordSpread(count, { era, fantastic: !!options.fantastic }),
   });
   if (names.length < count) notices.push(`Only ${names.length} names could be generated.`);
 

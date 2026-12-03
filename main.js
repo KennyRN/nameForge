@@ -22042,11 +22042,16 @@ var lens_default = {
     seasLakes: ["sea", "bay", "inlet"],
     coastsIslands: ["cove", "headland", "island"],
     seaCharts: ["reef", "bank", "channel"],
-    routeNames: ["road", "trade", "pilgrim"]
+    routeNames: ["road", "trade", "pilgrim"],
+    streetNames: ["streets", "squares", "districts"],
+    innNames: ["inn", "tavern", "eating"],
+    buildingNames: ["defence", "residence", "civic"],
+    monumentNames: ["statue", "stone", "tomb"]
   },
   styleNotOffered: {
     "*": {
-      settlementKit: "built from other modules"
+      settlementKit: "built from other modules",
+      settlementNames: "no fantasy switch: the module offers no fantastic world"
     },
     "high-fantasy": {
       starsSpace: "high fantasy doesn't reach its eras",
@@ -155457,7 +155462,40 @@ var inn_names_default = {
     { p: "the {heraldicBeast} Who Sang", w: 2, sty: ["high-fantasy"] },
     { p: "the Dragon With Hiccups", w: 1, sty: ["high-fantasy"] },
     { p: "the Goblin's Rest", w: 1, sty: ["high-fantasy"], house: false },
-    { p: "the Troll and Toadstool", w: 1, sty: ["high-fantasy"] }
+    { p: "the Troll and Toadstool", w: 1, sty: ["high-fantasy"] },
+    { p: "the {hfAdj} Hearth", w: 6, f: "myth", kinds: ["inn"], house: false, sty: ["high-fantasy"] },
+    { p: "the {hfOwner:poss} Rest", w: 6, f: "myth", kinds: ["inn"], house: false, sty: ["high-fantasy"] },
+    { p: "the {hfMark} Lantern", w: 6, f: "myth", kinds: ["inn"], house: false, sty: ["high-fantasy"] },
+    { p: "the Star-Crowned Hearth", w: 1, f: "fixed", t: ["grand"], kinds: ["inn"], house: false, sty: ["high-fantasy"] },
+    { p: "the Phoenix Gate", w: 1, f: "fixed", t: ["grand"], kinds: ["inn"], house: false, sty: ["high-fantasy"] },
+    { p: "the Hollow King's Rest", w: 1, f: "fixed", t: ["grim"], kinds: ["inn"], house: false, sty: ["high-fantasy"] },
+    { p: "the Last Candle Before the Barrow", w: 1, f: "fixed", t: ["grim"], kinds: ["inn"], house: false, sty: ["high-fantasy"] },
+    { p: "the Snoring Giant", w: 1, f: "fixed", t: ["light"], kinds: ["inn"], house: false, sty: ["high-fantasy"] },
+    { p: "the Wizard's Tea-Cosy", w: 1, f: "fixed", t: ["light"], kinds: ["inn"], house: false, sty: ["high-fantasy"] },
+    { p: "the House That Moves Overnight", w: 1, f: "fixed", t: ["strange"], kinds: ["inn"], house: false, sty: ["high-fantasy"] },
+    { p: "the Door With Two Sides", w: 1, f: "fixed", t: ["strange"], kinds: ["inn"], house: false, sty: ["high-fantasy"] },
+    { p: "the {hfAdj} Tankard", w: 6, f: "myth", kinds: ["tavern"], house: false, sty: ["high-fantasy"] },
+    { p: "the {hfOwner:poss} Cask", w: 6, f: "myth", kinds: ["tavern"], house: false, sty: ["high-fantasy"] },
+    { p: "the Tankard of the {hfFolk}", w: 6, f: "myth", kinds: ["tavern"], house: false, sty: ["high-fantasy"] },
+    { p: "the Golden Goblet of Kings", w: 1, f: "fixed", t: ["grand"], kinds: ["tavern"], house: false, sty: ["high-fantasy"] },
+    { p: "the Dragon-Slayer's Flagon", w: 1, f: "fixed", t: ["grand"], kinds: ["tavern"], house: false, sty: ["high-fantasy"] },
+    { p: "the Hanged Oath", w: 1, f: "fixed", t: ["grim"], kinds: ["tavern"], house: false, sty: ["high-fantasy"] },
+    { p: "the Bleeding Cask", w: 1, f: "fixed", t: ["grim"], kinds: ["tavern"], house: false, sty: ["high-fantasy"] },
+    { p: "the Tipsy Troll", w: 1, f: "fixed", t: ["light"], kinds: ["tavern"], house: false, sty: ["high-fantasy"] },
+    { p: "the Merry Mage's Mug", w: 1, f: "fixed", t: ["light"], kinds: ["tavern"], house: false, sty: ["high-fantasy"] },
+    { p: "the Bottomless Tankard", w: 1, f: "fixed", t: ["strange"], kinds: ["tavern"], house: false, sty: ["high-fantasy"] },
+    { p: "the Cup That Remembers", w: 1, f: "fixed", t: ["strange"], kinds: ["tavern"], house: false, sty: ["high-fantasy"] },
+    { p: "the {hfAdj} Ladle", w: 6, f: "myth", kinds: ["eating"], house: false, sty: ["high-fantasy"] },
+    { p: "the {hfOwner:poss} Kitchen", w: 6, f: "myth", kinds: ["eating"], house: false, sty: ["high-fantasy"] },
+    { p: "the Table of the {hfFolk}", w: 6, f: "myth", kinds: ["eating"], house: false, sty: ["high-fantasy"] },
+    { p: "the Banquet Hall of the Sun King", w: 1, f: "fixed", t: ["grand"], kinds: ["eating"], house: false, sty: ["high-fantasy"] },
+    { p: "the Elder Feast", w: 1, f: "fixed", t: ["grand"], kinds: ["eating"], house: false, sty: ["high-fantasy"] },
+    { p: "the Wyrm's Last Supper", w: 1, f: "fixed", t: ["grim"], kinds: ["eating"], house: false, sty: ["high-fantasy"] },
+    { p: "the Bone-Broth Cauldron", w: 1, f: "fixed", t: ["grim"], kinds: ["eating"], house: false, sty: ["high-fantasy"] },
+    { p: "the Dumpling Wizard", w: 1, f: "fixed", t: ["light"], kinds: ["eating"], house: false, sty: ["high-fantasy"] },
+    { p: "the Dancing Spoon", w: 1, f: "fixed", t: ["light"], kinds: ["eating"], house: false, sty: ["high-fantasy"] },
+    { p: "the Table Set for Tomorrow", w: 1, f: "fixed", t: ["strange"], kinds: ["eating"], house: false, sty: ["high-fantasy"] },
+    { p: "the Soup of Forgotten Names", w: 1, f: "fixed", t: ["strange"], kinds: ["eating"], house: false, sty: ["high-fantasy"] }
   ],
   cultureShapes: {
     "anglo-saxon": [
@@ -155670,14 +155708,36 @@ var building_names_default = {
       { p: "{town} Gatehouse", w: 4, e: ["MD", "EM"], t: ["plain"], self: true },
       { p: "{direction} Gate", w: 4, e: ["MD", "EM"], t: ["plain"] },
       { p: "{founder:poss} Fort", w: 6, e: ["AN", "MD"], c: ["celtic"] },
-      { p: "{fixed}", w: 0 }
+      { p: "{fixed}", w: 0 },
+      { p: "The {hfAdj} Tower", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "{hfMark} Keep", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "{hfOwner:poss} Bastion", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "The Dawn Citadel of the Elder Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Phoenix Battlements", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Hollow King's Barbican", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "Wyrm-Scarred Gatehouse", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Grumbling Giants' Gate", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Wizard's Wobbly Turret", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Tower That Leans Away", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+      { p: "The Gate That Opens Inward Twice", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
     ],
     residence: [
       { p: "{town} Hall", w: 5, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["british", "general"], t: ["plain"], self: true },
       { p: "{town} Manor", w: 5, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["british", "general"], t: ["plain"], self: true },
       { p: "{town} Grange", w: 5, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["british", "general"], t: ["plain"], self: true },
       { p: "Palace of {dynasty}", w: 6, t: ["grand"] },
-      { p: "{fixed}", w: 0 }
+      { p: "{fixed}", w: 0 },
+      { p: "The {hfAdj} House", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "{hfOwner:poss} Estate", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "The {hfMark} Hall", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "The Palace of Nine Thrones", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Sun King's Summer Hall", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Hall of Hanging Oaths", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Barrow-Lord's Estate", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Gnome Cottage of Many Chimneys", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Giggling Gatehouse Lodge", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The House With Seven Midnights", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+      { p: "The Mansion That Sleeps in Winter", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
     ],
     faith: [
       { p: "{town} {bw}", w: 10, e: ["MD", "EM", "ST", "MO", "NF", "IS"], c: ["christian"], bw: ["Minster", "Abbey", "Priory"], self: true },
@@ -155690,7 +155750,18 @@ var building_names_default = {
     civic: [
       { p: "{town} {bw}", w: 15, bw: ["Moot Hall", "Guildhall", "Corn Exchange", "Town Hall"], t: ["plain"], self: true },
       { p: "{trade:poss} Hall", w: 8, e: ["MD", "EM", "ST"] },
-      { p: "{fixed}", w: 0 }
+      { p: "{fixed}", w: 0 },
+      { p: "The {hfAdj} Council Hall", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "{hfOwner:poss} Court", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "The {hfMark} Assembly", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "The High Council of Mages", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Throne Hall of Stars", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Court of Black Verdicts", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Gallows Assize", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Court of Small Complaints", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Wand-Wrights' Guildhall", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Hall of Unwritten Laws", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+      { p: "The Court That Sits Backward", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
     ],
     crossing: [
       { p: "{town} Bridge", w: 15, t: ["plain"], self: true },
@@ -155965,7 +156036,18 @@ var street_names_default = {
     { p: "{royal} {sw}", w: 1.5, e: ["ST", "MO"], c: ["british", "general"], t: ["grand"] },
     { p: "{royal} {planned}", w: 1.5, e: ["ST", "MO"], c: ["british", "general"], t: ["grand"], g: ["planned"] },
     { p: "{streetFixed}", w: 6 },
-    { p: "{streetSteampunk}", w: 15, e: ["ST"], sty: ["steampunk"] }
+    { p: "{streetSteampunk}", w: 15, e: ["ST"], sty: ["steampunk"] },
+    { p: "The {hfAdj} Way", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { p: "{hfMark} Street", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { p: "{hfOwner:poss} Row", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { p: "Kingsway of the Dawn Crown", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { p: "Street of Silver Banners", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { p: "Gallows Wyrm Lane", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { p: "The Street of Bone Lamps", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { p: "Giggling Gnome Row", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "Wizard's Wobble Lane", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "The Street That Turns Over", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { p: "Lane of Borrowed Shadows", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
   ],
   cultureStreets: [
     { p: "{trade:poss} Street", w: 15, culture: "norse" },
@@ -156033,7 +156115,18 @@ var street_names_default = {
     { p: "{streetGoods} Forum", w: 5, e: ["AN"], c: ["roman"] },
     { p: "{directionAdj} {marketWord}", w: 6, c: ["chinese", "aztec", "maya"] },
     { p: "{star} Plaza", w: 7.5, e: ["NF", "IS"] },
-    { p: "Concourse {greek}", w: 7.5, e: ["NF", "IS"] }
+    { p: "Concourse {greek}", w: 7.5, e: ["NF", "IS"] },
+    { p: "The {hfAdj} Square", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { p: "{hfMark} Market", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { p: "Square of the {hfFolk}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { p: "Crown Square of the Elder Throne", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { p: "The Phoenix Plaza", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { p: "Oathbreakers' Gallows Square", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { p: "The Square of Hanged Mages", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { p: "Cheerful Giants' Fair", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "The Dancing Cobbles", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "The Square With No Corners", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { p: "Market of Borrowed Hours", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
   ],
   districts: {
     commercial: [
@@ -156151,6 +156244,19 @@ var street_names_default = {
     { p: "Meeting Ground", w: 20, culture: "polynesian", fn: "any" },
     { p: "{directionAdj} Quarter", w: 20, culture: "andean", fn: "any" },
     { p: "Terrace Quarter", w: 20, culture: "andean", fn: "any" }
+  ],
+  fantasyDistricts: [
+    { p: "The {hfAdj} Quarter", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { p: "{hfMark} Ward", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { p: "Quarter of the {hfFolk}", w: 6, f: "myth", sty: ["high-fantasy"] },
+    { p: "The Mages' Citadel Quarter", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { p: "The Dragon-Crown Heights", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+    { p: "The Corpse-King's Ward", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { p: "Barrow Gate Warren", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+    { p: "Merry Lantern Quarter", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "The Gnomes' Pudding Ward", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+    { p: "The Quarter That Wanders", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+    { p: "The Ward of Second Moons", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
   ],
   steampunkDistricts: [
     { p: "Engine Quarter", w: 20, e: ["ST"], sty: ["steampunk"] },
@@ -156287,7 +156393,18 @@ var monument_names_default = {
       { p: "the {material} {creature}", w: 10, s: "{material} {creature}" },
       { p: "Equestrian Statue of {monarch}", w: 5, e: ["AN", "EM", "ST"], t: ["grand"], s: "{monarch}" },
       { p: "Colossus of {figure}", w: 3, e: ["AN"], t: ["grand"] },
-      { p: "{fixed}", w: 0 }
+      { p: "{fixed}", w: 0 },
+      { p: "The {hfAdj} Statue", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "Statue of the {hfOwner}", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "{hfOwner:poss} Colossus", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "The Colossus of the Sun King", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Phoenix Queen in Silver", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Weeping Statue of the Hollow King", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Chained Giant", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Statue That Winks", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Grumbling Troll in Bronze", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Statue That Moves at Night", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+      { p: "The Faceless Queen", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
     ],
     stone: [
       { p: "{fixed}", w: 0 },
@@ -156296,7 +156413,18 @@ var monument_names_default = {
       { p: "{owner:poss} Stone", w: 8, e: ["AN", "MD"] },
       { p: "{creature} Stone", w: 5, e: ["AN", "MD"] },
       { p: "{town} Milestone", w: 3, e: ["EM", "ST"], c: ["british"], t: ["plain"], sx: { road: 3 }, self: true },
-      { p: "{number} Mile Stone", w: 3, e: ["EM", "ST"], c: ["british"], t: ["plain"], sx: { road: 3 } }
+      { p: "{number} Mile Stone", w: 3, e: ["EM", "ST"], c: ["british"], t: ["plain"], sx: { road: 3 } },
+      { p: "The {hfAdj} Stone", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "{hfMark} Stone", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "Stone of the {hfFolk}", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "The Coronation Stone of Elf-Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Starfall Obelisk", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Oathbreaker's Stone", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Weeping Gravestone", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Wishing Stone of Frogs", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Dancing Stones of Gnomes", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Stone That Hums Backward", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+      { p: "The Stone That Is Always Warm", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
     ],
     tomb: [
       { p: "{owner:poss} {mw}", w: 10, e: ["AN", "MD"] },
@@ -156304,7 +156432,18 @@ var monument_names_default = {
       { p: "Tomb of {monarch}", w: 8, t: ["grand"], s: "{monarch}" },
       { p: "{monarch:poss} Mausoleum", w: 5, e: ["EM", "ST", "MO"], t: ["grand"], s: "{monarch}" },
       { p: "Giant's {mw}", w: 4, e: ["AN", "MD"], c: ["british"], t: ["strange"], mw: ["Grave", "Cairn", "Barrow", "Quoit"] },
-      { p: "{number} Barrows", w: 3, e: ["AN", "MD"], c: ["british"] }
+      { p: "{number} Barrows", w: 3, e: ["AN", "MD"], c: ["british"] },
+      { p: "The {hfAdj} Tomb", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "{hfOwner:poss} Barrow", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "Tomb of the {hfFolk}", w: 6, f: "myth", sty: ["high-fantasy"] },
+      { p: "The Mausoleum of the Dragon Kings", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Tomb of the Last High Mage", w: 1, f: "fixed", t: ["grand"], sty: ["high-fantasy"] },
+      { p: "The Barrow of the Corpse-King", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Unquiet Crypt", w: 1, f: "fixed", t: ["grim"], sty: ["high-fantasy"] },
+      { p: "The Old Giant's Napping Mound", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Merry Sleeper's Tomb", w: 1, f: "fixed", t: ["light"], sty: ["high-fantasy"] },
+      { p: "The Tomb Found Open Each Dawn", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] },
+      { p: "The Barrow With No Door", w: 1, f: "fixed", t: ["strange"], sty: ["high-fantasy"] }
     ],
     memorial: [
       { p: "{event} Memorial", w: 15, e: ["ST", "MO", "NF", "IS"] },
@@ -156791,7 +156930,8 @@ function generateMonumentNamesUnmended(options) {
     weights,
     build,
     founderUses: MONUMENT_DATA.series.founderUses,
-    keyed: ["q:", "h:"]
+    keyed: ["q:", "h:"],
+    spread: new WordSpread(count, { era, fantastic: !!options.fantastic })
   });
   if (names.length < count) notices.push(`Only ${names.length} names could be generated.`);
   if (options.nearby) {
@@ -157211,6 +157351,7 @@ function districtShapes(ctx, only) {
       ...(_a10 = d.districts[fn]) != null ? _a10 : [],
       ...d.cultureDistricts.filter((s) => s.culture === ctx.culture.key && (s.fn === fn || s.fn === "any")),
       ...shapesOf(NORTH5B.streets.cultureDistricts, ctx.culture.key),
+      ...d.fantasyDistricts,
       ...d.steampunkDistricts,
       { p: "{districtFixed}", w: d.districtFixedWeight },
       ...only ? [...d.monumentDistricts, ...d.scifiDistricts.shapes] : []
@@ -157331,6 +157472,7 @@ function generateStreetNamesUnmended(options) {
     return void 0;
   };
   const seen = /* @__PURE__ */ new Set();
+  const spread = new WordSpread(count, { era, fantastic });
   const names = [];
   const variantCap = Math.floor(STREET_DATA.dialect.variantShare * count);
   let variants = 0;
@@ -157346,7 +157488,7 @@ function generateStreetNamesUnmended(options) {
   const add2 = (k, found) => {
     if (!found) return false;
     const key2 = (dialectSetting === "instead" && found.built.dialect ? found.built.dialect : found.built.plain).toLowerCase();
-    if (seen.has(key2)) return false;
+    if (seen.has(key2) || !spread.take(found.built.plain)) return false;
     seen.add(key2);
     names.push(toName(k, found.built, found.fn));
     return true;
@@ -157649,7 +157791,7 @@ function fillBatch(o) {
   const seen = /* @__PURE__ */ new Set();
   const names = [];
   const add2 = (n) => {
-    if (!n || seen.has(n.text.toLowerCase())) return false;
+    if (!n || seen.has(n.text.toLowerCase()) || o.spread && !o.spread.take(n.text)) return false;
     seen.add(n.text.toLowerCase());
     names.push(n);
     return true;
@@ -157915,7 +158057,8 @@ function generateBuildingNamesUnmended(options) {
     weights,
     build,
     founderUses: BUILDING_DATA.series.founderUses,
-    keyed: ["q:"]
+    keyed: ["q:"],
+    spread: new WordSpread(count, { era, fantastic: !!options.fantastic })
   });
   if (names.length < count) notices.push(`Only ${names.length} names could be generated.`);
   return { names, seed, notices };
@@ -158361,7 +158504,7 @@ function generateInnNamesUnmended(options) {
     const own = (list) => options.shape ? list : withoutStyle(list, shapeOf, ctx);
     if (anchor) return pickWeighted7(own(englishPlans(ctx, settingKey, options.shape).filter(([p]) => p.anchor === anchor)), rng);
     if (styleFor(ctx.era, ctx.fantastic) && !options.shape) {
-      const fan = live4(ctx, INN_DATA.fantastic).map(([s, w]) => [{ tradition: english > 0 ? "english" : "culture", anchor: "fantastic", shape: s }, w]);
+      const fan = live4(ctx, INN_DATA.fantastic.filter((s) => !s.kinds || s.kinds.includes(ctx.kind))).map(([s, w]) => [{ tradition: english > 0 ? "english" : "culture", anchor: "fantastic", shape: s }, w]);
       const routed = rollStyle([...fan, ...eraPlans(ctx)], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: ctx.culture.key }, rng);
       ctx.route = routed.route;
       if (routed.route === "style") return pickWeighted7(routed.list, rng);
@@ -158435,11 +158578,12 @@ function generateInnNamesUnmended(options) {
     return true;
   }
   const seen = /* @__PURE__ */ new Set();
+  const spread = new WordSpread(count, { era, fantastic });
   const names = [];
   const add2 = (n) => {
     if (!n) return false;
     const key2 = n.text.toLowerCase();
-    if (seen.has(key2)) return false;
+    if (seen.has(key2) || !spread.take(n.text)) return false;
     seen.add(key2);
     names.push(n);
     return true;

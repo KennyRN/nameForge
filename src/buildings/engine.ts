@@ -6,6 +6,7 @@
 // group names, dynasties from realms, and the settings and rendering from inns. No Obsidian imports.
 
 import { rollStyle, withoutStyle } from "../styleLayer";
+import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -439,6 +440,7 @@ function generateBuildingNamesUnmended(options: BuildingOptions): BuildingBatch 
     build,
     founderUses: BUILDING_DATA.series.founderUses,
     keyed: ["q:"],
+    spread: new WordSpread(count, { era, fantastic: !!options.fantastic }),
   });
   if (names.length < count) notices.push(`Only ${names.length} names could be generated.`);
   return { names, seed, notices };

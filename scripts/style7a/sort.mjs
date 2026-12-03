@@ -51,12 +51,12 @@ const shared = (module, list) => shapeCounts.set(module, { own: (shapeCounts.get
 for (const f of ["wilds.json", "waters.json", "places.json"]) for (const [module, kinds] of Object.entries(read(f).shapes)) if (Object.values(kinds).every(Array.isArray)) shared(module, Object.values(kinds).flat());
 shared("routeNames", Object.values(read("route-names.json").shapes).flat());
 shared("innNames", [...read("inn-names.json").fantastic, ...read("inn-names.json").eraShapes]);
-shared("monumentNames", read("monument-names.json").eraShapes);
-shared("buildingNames", read("building-names.json").eraShapes);
+shared("monumentNames", [...read("monument-names.json").eraShapes, ...Object.values(read("monument-names.json").kindShapes).flat()]);
+shared("buildingNames", [...read("building-names.json").eraShapes, ...Object.values(read("building-names.json").kindShapes).flat()]);
 shared("moneyNames", read("money-names.json").shapes);
 shared("deityNames", read("deity-names.json").shapes);
 shared("eventNames", read("event-names.json").steampunk);
-shared("streetNames", read("street-names.json").steampunkDistricts);
+shared("streetNames", [...read("street-names.json").steampunkDistricts, ...read("street-names.json").fantasyDistricts, ...read("street-names.json").streets, ...read("street-names.json").squares]);
 shared("arms, treasures and books (together)", read("named-things.json").shapes);
 shared("calendars and sky (together)", read("time-sky.json").shapes);
 const north = read("north5a.json");

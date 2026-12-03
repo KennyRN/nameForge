@@ -59,7 +59,18 @@
       {"p": "the {material} {creature}", "w": 10, "s": "{material} {creature}"},
       {"p": "Equestrian Statue of {monarch}", "w": 5, "e": ["AN", "EM", "ST"], "t": ["grand"], "s": "{monarch}"},
       {"p": "Colossus of {figure}", "w": 3, "e": ["AN"], "t": ["grand"]},
-      {"p": "{fixed}", "w": 0}
+      {"p": "{fixed}", "w": 0},
+  {"p": "The {hfAdj} Statue", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Statue of the {hfOwner}", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Colossus", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Colossus of the Sun King", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Phoenix Queen in Silver", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Weeping Statue of the Hollow King", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Chained Giant", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Statue That Winks", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Grumbling Troll in Bronze", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Statue That Moves at Night", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Faceless Queen", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
     ],
     "stone": [
       {"p": "{fixed}", "w": 0},
@@ -68,7 +79,18 @@
       {"p": "{owner:poss} Stone", "w": 8, "e": ["AN", "MD"]},
       {"p": "{creature} Stone", "w": 5, "e": ["AN", "MD"]},
       {"p": "{town} Milestone", "w": 3, "e": ["EM", "ST"], "c": ["british"], "t": ["plain"], "sx": {"road": 3}, "self": true},
-      {"p": "{number} Mile Stone", "w": 3, "e": ["EM", "ST"], "c": ["british"], "t": ["plain"], "sx": {"road": 3}}
+      {"p": "{number} Mile Stone", "w": 3, "e": ["EM", "ST"], "c": ["british"], "t": ["plain"], "sx": {"road": 3}},
+  {"p": "The {hfAdj} Stone", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Stone", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Stone of the {hfFolk}", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Coronation Stone of Elf-Kings", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Starfall Obelisk", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Oathbreaker's Stone", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Weeping Gravestone", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Wishing Stone of Frogs", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Dancing Stones of Gnomes", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Stone That Hums Backward", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Stone That Is Always Warm", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
     ],
     "tomb": [
       {"p": "{owner:poss} {mw}", "w": 10, "e": ["AN", "MD"]},
@@ -76,7 +98,18 @@
       {"p": "Tomb of {monarch}", "w": 8, "t": ["grand"], "s": "{monarch}"},
       {"p": "{monarch:poss} Mausoleum", "w": 5, "e": ["EM", "ST", "MO"], "t": ["grand"], "s": "{monarch}"},
       {"p": "Giant's {mw}", "w": 4, "e": ["AN", "MD"], "c": ["british"], "t": ["strange"], "mw": ["Grave", "Cairn", "Barrow", "Quoit"]},
-      {"p": "{number} Barrows", "w": 3, "e": ["AN", "MD"], "c": ["british"]}
+      {"p": "{number} Barrows", "w": 3, "e": ["AN", "MD"], "c": ["british"]},
+  {"p": "The {hfAdj} Tomb", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Barrow", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "Tomb of the {hfFolk}", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
+  {"p": "The Mausoleum of the Dragon Kings", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Tomb of the Last High Mage", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["high-fantasy"]},
+  {"p": "The Barrow of the Corpse-King", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Unquiet Crypt", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["high-fantasy"]},
+  {"p": "The Old Giant's Napping Mound", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Merry Sleeper's Tomb", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
+  {"p": "The Tomb Found Open Each Dawn", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The Barrow With No Door", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
     ],
     "memorial": [
       {"p": "{event} Memorial", "w": 15, "e": ["ST", "MO", "NF", "IS"]},

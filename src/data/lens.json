@@ -919,11 +919,16 @@
   "seasLakes": ["sea", "bay", "inlet"],
   "coastsIslands": ["cove", "headland", "island"],
   "seaCharts": ["reef", "bank", "channel"],
-  "routeNames": ["road", "trade", "pilgrim"]
+  "routeNames": ["road", "trade", "pilgrim"],
+  "streetNames": ["streets", "squares", "districts"],
+  "innNames": ["inn", "tavern", "eating"],
+  "buildingNames": ["defence", "residence", "civic"],
+  "monumentNames": ["statue", "stone", "tomb"]
  },
  "styleNotOffered": {
   "*": {
-   "settlementKit": "built from other modules"
+   "settlementKit": "built from other modules",
+   "settlementNames": "no fantasy switch: the module offers no fantastic world"
   },
   "high-fantasy": {
    "starsSpace": "high fantasy doesn't reach its eras",

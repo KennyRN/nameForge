@@ -584,7 +584,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2337,
+   "rowCount": 2481,
    "cultures": {
     "general": {
      "words": 0,
@@ -593,7 +593,7 @@
      "below": false
     },
     "english": {
-     "words": 146,
+     "words": 148,
      "shapes": 35,
      "target": {
       "words": 30,
@@ -603,7 +603,7 @@
      "below": false
     },
     "welsh": {
-     "words": 64,
+     "words": 66,
      "shapes": 22,
      "target": {
       "words": 30,
@@ -613,7 +613,7 @@
      "below": false
     },
     "scottish": {
-     "words": 88,
+     "words": 90,
      "shapes": 21,
      "target": {
       "words": 30,
@@ -623,7 +623,7 @@
      "below": false
     },
     "irish": {
-     "words": 64,
+     "words": 66,
      "shapes": 21,
      "target": {
       "words": 30,
@@ -633,7 +633,7 @@
      "below": false
     },
     "cornish": {
-     "words": 64,
+     "words": 66,
      "shapes": 21,
      "target": {
       "words": 30,
@@ -643,7 +643,7 @@
      "below": false
     },
     "celtic": {
-     "words": 66,
+     "words": 68,
      "shapes": 10,
      "target": {
       "words": 12,
@@ -995,9 +995,28 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7a-2"
+     "words": 133,
+     "shapes": 9,
+     "kinds": {
+      "streets": {
+       "words": 8,
+       "shapes": 3
+      },
+      "squares": {
+       "words": 8,
+       "shapes": 3
+      },
+      "districts": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 27,
+      "grim": 27,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -1007,6 +1026,16 @@
     "steampunk": {
      "words": 21,
      "shapes": 10,
+     "kinds": {
+      "streets": {
+       "words": 0,
+       "shapes": 1
+      },
+      "districts": {
+       "words": 0,
+       "shapes": 9
+      }
+     },
      "tones": {
       "grim": 2
      },
@@ -1034,11 +1063,11 @@
     }
    },
    "tones": {
-    "grand": 12,
+    "grand": 39,
     "plain": 15,
-    "grim": 17,
-    "light": 6,
-    "strange": 2
+    "grim": 44,
+    "light": 34,
+    "strange": 29
    },
    "regions": {
     "COR": 1,
@@ -1064,9 +1093,9 @@
     "OST": 6
    },
    "kinds": {
-    "streets": 28,
-    "squares": 8,
-    "districts": 56
+    "streets": 31,
+    "squares": 11,
+    "districts": 59
    },
    "roster": {
     "localKeys": [],
@@ -1095,7 +1124,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2408,
+   "rowCount": 2552,
    "cultures": {
     "general": {
      "words": 0,
@@ -1104,7 +1133,7 @@
      "below": false
     },
     "english": {
-     "words": 147,
+     "words": 149,
      "shapes": 13,
      "target": {
       "words": 30,
@@ -1114,7 +1143,7 @@
      "below": false
     },
     "welsh": {
-     "words": 73,
+     "words": 75,
      "shapes": 15,
      "target": {
       "words": 30,
@@ -1124,7 +1153,7 @@
      "below": false
     },
     "scottish": {
-     "words": 97,
+     "words": 99,
      "shapes": 15,
      "target": {
       "words": 30,
@@ -1134,7 +1163,7 @@
      "below": false
     },
     "irish": {
-     "words": 73,
+     "words": 75,
      "shapes": 15,
      "target": {
       "words": 30,
@@ -1144,7 +1173,7 @@
      "below": false
     },
     "cornish": {
-     "words": 73,
+     "words": 75,
      "shapes": 15,
      "target": {
       "words": 30,
@@ -1154,7 +1183,7 @@
      "below": false
     },
     "celtic": {
-     "words": 71,
+     "words": 73,
      "shapes": 4,
      "target": {
       "words": 12,
@@ -1505,9 +1534,28 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 9,
-     "shapes": 6,
-     "deferred": "7a-2"
+     "words": 142,
+     "shapes": 15,
+     "kinds": {
+      "inn": {
+       "words": 8,
+       "shapes": 3
+      },
+      "tavern": {
+       "words": 8,
+       "shapes": 3
+      },
+      "eating": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 27,
+      "grim": 27,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
      "words": 2,
@@ -1541,11 +1589,11 @@
     }
    },
    "tones": {
-    "grand": 0,
+    "grand": 27,
     "plain": 0,
-    "grim": 8,
-    "light": 26,
-    "strange": 3
+    "grim": 35,
+    "light": 54,
+    "strange": 30
    },
    "regions": {
     "COR": 1,
@@ -1571,9 +1619,9 @@
     "OST": 6
    },
    "kinds": {
-    "inn": 44,
-    "tavern": 41,
-    "eating": 47,
+    "inn": 47,
+    "tavern": 44,
+    "eating": 50,
     "wayhouse": 41,
     "rest": 44,
     "club": 48,
@@ -1606,7 +1654,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2351,
+   "rowCount": 2495,
    "cultures": {
     "general": {
      "words": 0,
@@ -1615,7 +1663,7 @@
      "below": false
     },
     "english": {
-     "words": 145,
+     "words": 147,
      "shapes": 22,
      "target": {
       "words": 30,
@@ -1625,7 +1673,7 @@
      "below": false
     },
     "welsh": {
-     "words": 71,
+     "words": 73,
      "shapes": 22,
      "target": {
       "words": 30,
@@ -1635,7 +1683,7 @@
      "below": false
     },
     "scottish": {
-     "words": 95,
+     "words": 97,
      "shapes": 22,
      "target": {
       "words": 30,
@@ -1645,7 +1693,7 @@
      "below": false
     },
     "irish": {
-     "words": 71,
+     "words": 73,
      "shapes": 22,
      "target": {
       "words": 30,
@@ -1655,7 +1703,7 @@
      "below": false
     },
     "cornish": {
-     "words": 71,
+     "words": 73,
      "shapes": 23,
      "target": {
       "words": 30,
@@ -1665,7 +1713,7 @@
      "below": false
     },
     "celtic": {
-     "words": 69,
+     "words": 71,
      "shapes": 12,
      "target": {
       "words": 12,
@@ -2016,9 +2064,28 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7a-2"
+     "words": 133,
+     "shapes": 9,
+     "kinds": {
+      "defence": {
+       "words": 8,
+       "shapes": 3
+      },
+      "residence": {
+       "words": 8,
+       "shapes": 3
+      },
+      "civic": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 27,
+      "grim": 27,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -2052,11 +2119,11 @@
     }
    },
    "tones": {
-    "grand": 6,
+    "grand": 33,
     "plain": 12,
-    "grim": 10,
-    "light": 6,
-    "strange": 6
+    "grim": 37,
+    "light": 34,
+    "strange": 33
    },
    "regions": {
     "COR": 0,
@@ -2082,10 +2149,10 @@
     "OST": 6
    },
    "kinds": {
-    "defence": 21,
-    "residence": 21,
+    "defence": 24,
+    "residence": 24,
     "faith": 20,
-    "civic": 26,
+    "civic": 29,
     "crossing": 21,
     "water": 19,
     "works": 23,
@@ -2120,7 +2187,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2072,
+   "rowCount": 2216,
    "cultures": {
     "general": {
      "words": 0,
@@ -2129,7 +2196,7 @@
      "below": false
     },
     "english": {
-     "words": 146,
+     "words": 148,
      "shapes": 17,
      "target": {
       "words": 30,
@@ -2139,7 +2206,7 @@
      "below": false
     },
     "welsh": {
-     "words": 73,
+     "words": 75,
      "shapes": 18,
      "target": {
       "words": 30,
@@ -2149,7 +2216,7 @@
      "below": false
     },
     "scottish": {
-     "words": 97,
+     "words": 99,
      "shapes": 18,
      "target": {
       "words": 30,
@@ -2159,7 +2226,7 @@
      "below": false
     },
     "irish": {
-     "words": 73,
+     "words": 75,
      "shapes": 18,
      "target": {
       "words": 30,
@@ -2169,7 +2236,7 @@
      "below": false
     },
     "cornish": {
-     "words": 73,
+     "words": 75,
      "shapes": 18,
      "target": {
       "words": 30,
@@ -2179,7 +2246,7 @@
      "below": false
     },
     "celtic": {
-     "words": 72,
+     "words": 74,
      "shapes": 8,
      "target": {
       "words": 12,
@@ -2532,14 +2599,28 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 9,
-     "tones": {
-      "strange": 5,
-      "grim": 2,
-      "grand": 2
+     "words": 133,
+     "shapes": 18,
+     "kinds": {
+      "statue": {
+       "words": 8,
+       "shapes": 9
+      },
+      "stone": {
+       "words": 8,
+       "shapes": 3
+      },
+      "tomb": {
+       "words": 8,
+       "shapes": 5
+      }
      },
-     "deferred": "7a-2"
+     "tones": {
+      "grand": 29,
+      "grim": 29,
+      "light": 26,
+      "strange": 32
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -2549,6 +2630,12 @@
     "steampunk": {
      "words": 6,
      "shapes": 3,
+     "kinds": {
+      "statue": {
+       "words": 0,
+       "shapes": 3
+      }
+     },
      "deferred": "7c"
     },
     "dieselpunk": {
@@ -2573,11 +2660,11 @@
     }
    },
    "tones": {
-    "grand": 54,
+    "grand": 81,
     "plain": 17,
-    "grim": 17,
-    "light": 12,
-    "strange": 26
+    "grim": 44,
+    "light": 40,
+    "strange": 53
    },
    "regions": {
     "COR": 7,
@@ -2607,9 +2694,9 @@
     "column": 13,
     "obelisk": 12,
     "arch": 12,
-    "statue": 26,
-    "stone": 16,
-    "tomb": 15,
+    "statue": 29,
+    "stone": 19,
+    "tomb": 18,
     "memorial": 22,
     "folly": 9,
     "figure": 2
@@ -3050,37 +3137,37 @@
     "high-fantasy": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7a-2"
+     "notOffered": "no fantasy switch: the module offers no fantastic world"
     },
     "contemporary-fantasy": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7d"
+     "notOffered": "no fantasy switch: the module offers no fantastic world"
     },
     "steampunk": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7c"
+     "notOffered": "no fantasy switch: the module offers no fantastic world"
     },
     "dieselpunk": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7d"
+     "notOffered": "no fantasy switch: the module offers no fantastic world"
     },
     "cyberpunk": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7d"
+     "notOffered": "no fantasy switch: the module offers no fantastic world"
     },
     "post-apocalyptic": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7d"
+     "notOffered": "no fantasy switch: the module offers no fantastic world"
     },
     "space-opera": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7b"
+     "notOffered": "no fantasy switch: the module offers no fantastic world"
     }
    },
    "tones": {
@@ -25276,8 +25363,8 @@
   },
   "styles": {
    "high-fantasy": {
-    "words": 649,
-    "shapes": 469
+    "words": 745,
+    "shapes": 505
    },
    "contemporary-fantasy": {
     "words": 47,
@@ -25301,11 +25388,11 @@
    }
   },
   "tones": {
-   "grand": 751,
+   "grand": 775,
    "plain": 672,
-   "grim": 631,
-   "light": 537,
-   "strange": 631
+   "grim": 655,
+   "light": 561,
+   "strange": 655
   }
  },
  "thinPools": [

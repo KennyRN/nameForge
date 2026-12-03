@@ -1,5 +1,5 @@
 // Batch 7a-2, owner's correction after group 1: the shared style lists are culture-neutral, three faults of the layer stay out, no style word crowds a culture's names, and every word
-// high fantasy prints is an English dictionary word or its English sense. Run over the 15 land and sea modules, every culture they offer, seeds 1 to 10.
+// high fantasy prints is an English dictionary word or its English sense. Run over the 15 land and sea modules and the four urban ones (batch 7a-2, group 2), every culture they offer, seeds 1 to 10.
 import "../src/lensRosterSources";
 import "../src/fill/batch";
 import "../src/places/sources";
@@ -11,7 +11,7 @@ import { creatureWord, creaturesFor, CREATURE_CULTURES } from "../src/creatures"
 import { ENGLISH_LAND, isBritish, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL } from "../src/styleFaults";
 import { SETTLEMENT_VOCAB } from "../src/settlement/vocab";
 
-const MODULES = ["mountainNames", "forestNames", "desertNames", "moorNames", "wetlandNames", "grasslandNames", "lands", "farmland", "hillsValleys", "riversInland", "seasLakes", "coastsIslands", "seaCharts", "routeNames", "sacredPlaces"];
+const MODULES = ["mountainNames", "forestNames", "desertNames", "moorNames", "wetlandNames", "grasslandNames", "lands", "farmland", "hillsValleys", "riversInland", "seasLakes", "coastsIslands", "seaCharts", "routeNames", "sacredPlaces", "streetNames", "innNames", "buildingNames", "monumentNames"];
 const SEEDS = Array.from({ length: 10 }, (_, i) => i + 1);
 const specs = (probeSpecs() as any[]).filter((s) => MODULES.includes(s.key));
 

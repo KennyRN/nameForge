@@ -144,6 +144,10 @@ Some cultures lean on one pattern: four of ten Japanese deity names start "the G
 
 The "Mercury" list in §15 of the second-tier brief: each culture's newspaper words are its own outside the English-language cultures; style layers add the rest.
 
+### 6.6 Later: fantastic settlement names
+
+Settlement names has no fantasy switch, so it is not offered for any fantastic style in brief 7 (owner, 3 December 2026). It fills `[place]` in every module, so adding a style to it would change fills everywhere. A later brief may add a small share of fantastic town names ("Wyrmhold", "Elfhame") under the fantastic styles.
+
 ## 7. Tests
 
 Per batch:

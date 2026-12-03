@@ -5,6 +5,7 @@
 // places, people, gods, figures and routes come from the route engine, trades and goods from the
 // street pools. No Obsidian imports.
 
+import { WordSpread } from "../styleFaults";
 import { creatureAllowed, rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
@@ -723,7 +724,7 @@ function generateInnNamesUnmended(options: InnOptions): InnBatch {
     const own = (list: [Plan, number][]) => (options.shape ? list : withoutStyle(list, shapeOf, ctx));
     if (anchor) return pickWeighted(own(englishPlans(ctx, settingKey, options.shape).filter(([p]) => p.anchor === anchor)), rng);
     if (styleFor(ctx.era, ctx.fantastic) && !options.shape) {
-      const fan = live(ctx, INN_DATA.fantastic).map(([s, w]): [Plan, number] => [{ tradition: english > 0 ? "english" : "culture", anchor: "fantastic", shape: s }, w]);
+      const fan = live(ctx, INN_DATA.fantastic.filter((s) => !s.kinds || s.kinds.includes(ctx.kind))).map(([s, w]): [Plan, number] => [{ tradition: english > 0 ? "english" : "culture", anchor: "fantastic", shape: s }, w]);
       const routed = rollStyle([...fan, ...eraPlans(ctx)], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: ctx.culture.key }, rng);
       ctx.route = routed.route;
       if (routed.route === "style") return pickWeighted(routed.list, rng);
@@ -803,11 +804,12 @@ function generateInnNamesUnmended(options: InnOptions): InnBatch {
   }
 
   const seen = new Set<string>();
+  const spread = new WordSpread(count, { era, fantastic });
   const names: InnName[] = [];
   const add = (n: InnName | undefined): boolean => {
     if (!n) return false;
     const key = n.text.toLowerCase();
-    if (seen.has(key)) return false;
+    if (seen.has(key) || !spread.take(n.text)) return false;
     seen.add(key);
     names.push(n);
     return true;

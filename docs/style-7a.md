@@ -2,7 +2,7 @@
 
 Written by `scripts/style7a/sort.mjs`. The style tags are in the data: each fantastic entry of `src/data/` names its styles in `sty` (put there by `scripts/style7a/apply-tags.mjs`), and only those styles draw it.
 
-4441 entries carry style tags (2628 rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:
+4573 entries carry style tags (2759 rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:
 
 1. Entries for the steam age only, and brass, aether and clockwork words: steampunk.
 2. Entries for the near future and interstellar eras only: space opera.
@@ -15,7 +15,7 @@ One exception, the owner's decision: stars and space has only future eras, so it
 
 | Style | Entries |
 |---|---|
-| high-fantasy | 4334 |
+| high-fantasy | 4466 |
 | contemporary-fantasy | 462 |
 | steampunk | 98 |
 | space-opera | 8 |
@@ -25,6 +25,9 @@ One exception, the owner's decision: stars and space has only future eras, so it
 | Module or list | high-fantasy | contemporary-fantasy | steampunk | space-opera |
 |---|---|---|---|---|
 | building-names: eraShapes | 0 | 0 | 3 | 0 |
+| building-names: kindShapes/civic | 11 | 0 | 0 | 0 |
+| building-names: kindShapes/defence | 11 | 0 | 0 | 0 |
+| building-names: kindShapes/residence | 11 | 0 | 0 | 0 |
 | coastsIslands | 38 | 0 | 0 | 0 |
 | deity-names: domains | 0 | 0 | 1 | 0 |
 | deity-names: shapes | 21 | 0 | 5 | 0 |
@@ -35,10 +38,13 @@ One exception, the owner's decision: stars and space has only future eras, so it
 | grasslandNames | 38 | 0 | 0 | 0 |
 | hillsValleys | 38 | 0 | 0 | 0 |
 | inn-names: eraShapes | 0 | 0 | 6 | 0 |
-| inn-names: fantastic | 6 | 0 | 0 | 0 |
+| inn-names: fantastic | 39 | 0 | 0 | 0 |
 | lands | 38 | 0 | 0 | 0 |
 | money-names: shapes | 2 | 0 | 5 | 0 |
 | monument-names: eraShapes | 9 | 0 | 3 | 0 |
+| monument-names: kindShapes/statue | 11 | 0 | 0 | 0 |
+| monument-names: kindShapes/stone | 11 | 0 | 0 | 0 |
+| monument-names: kindShapes/tomb | 11 | 0 | 0 | 0 |
 | moorNames | 38 | 0 | 0 | 0 |
 | mountainNames | 38 | 0 | 0 | 0 |
 | named-things: kindSet | 2 | 0 | 0 | 0 |
@@ -143,8 +149,10 @@ One exception, the owner's decision: stars and space has only future eras, so it
 | settlement-vocab: steampunkMonument | 0 | 0 | 6 | 0 |
 | settlement-vocab: streetSteampunk | 0 | 0 | 10 | 0 |
 | settlement-vocab: streetTrades | 0 | 0 | 2 | 0 |
+| street-names: fantasyDistricts | 11 | 0 | 0 | 0 |
+| street-names: squares | 11 | 0 | 0 | 0 |
 | street-names: steampunkDistricts | 0 | 0 | 9 | 0 |
-| street-names: streets | 0 | 0 | 1 | 0 |
+| street-names: streets | 11 | 0 | 1 | 0 |
 | time-sky: shapes | 5 | 4 | 2 | 0 |
 | waters: shapes/coastsIslands | 38 | 0 | 0 | 0 |
 | waters: shapes/seaCharts | 36 | 0 | 0 | 0 |
@@ -172,21 +180,21 @@ Target 4. **Style shapes** are high fantasy's own, shared by every culture: they
 | wetlandNames | 47 | 1 |
 | moorNames | 43 | 1 |
 | forestNames | 42 | 1 |
+| monumentNames | 42 | 0 |
 | routeNames | 42 | 1 |
+| innNames | 39 | 0 |
 | coastsIslands | 38 | 1 |
 | desertNames | 38 | 1 |
 | seasLakes | 38 | 1 |
 | seaCharts | 36 | 1 |
+| buildingNames | 33 | 0 |
+| streetNames | 33 | 0 |
 | deityNames | 21 | 0 |
-| monumentNames | 9 | 0 |
 | arms, treasures and books (together) | 7 | 0 |
-| innNames | 6 | 0 |
 | calendars and sky (together) | 5 | 0 |
 | moneyNames | 2 | 0 |
-| buildingNames | 0 | 0 |
 | eventNames | 0 | 0 |
 | starsSpace | 0 | 0 |
-| streetNames | 0 | 0 |
 
 ## 7a-2 progress
 
@@ -195,7 +203,7 @@ Target 4. **Style shapes** are high fantasy's own, shared by every culture: they
 | Group | State |
 |---|---|
 | 1. Land and sea (the six wild lands, lands, farmland, hills and valleys, rivers, seas, coasts, sea charts, routes, sacred places) | Done: every module at target (`scripts/style7a/content-land.mjs`) |
-| 2. Urban (streets, inns, buildings, monuments, settlement names; the settlement kit is not offered) | To do |
+| 2. Urban (streets, inns, buildings, monuments, settlement names; the settlement kit is not offered) | Done: streets, inns, buildings and monuments at target (`scripts/style7a/content-urban.mjs`). Settlement names have no fantasy switch (they are not in the offers probe), so the cell reads "not offered" (owner to confirm). |
 | 3. Groups, bynames, realms and vehicles (with tribal names, and peoples and tongues) | To do |
 | 4. The rest (money, calendars, sky lore, events, named things, deities) | To do |
 
@@ -383,6 +391,18 @@ Each is kept, restricted to the British cultures (`c: ["british"]`), and replace
 | routeNames | road | The {hfAdj} Road; {hfMark} Way; Road of the {hfFolk} | The Processional of the Dragon Throne; The High King's Starway | The Gibbet Road of the Corpse-King; Wyrm-Scorched Way | The Tinker Wizard's Cart Track; Toadstool Lane | The Road That Chooses; The Way with One End |
 | routeNames | trade | The {hfAdj} Trade Road; {hfMark} Road; {hfOwner:poss} Way | The Moonsilver Way; The Phoenix Spice Road | The Bone-Merchants' Road; The Cursed Coin Way | The Gnome Pedlars' Run; The Cheese Wizard's Road | The Dream-Traders' Road; The Market Way of Shadows |
 | routeNames | pilgrim | The {hfAdj} Pilgrim Way; {hfMark} Path; Path of the {hfFolk} | The Stair to the Throne of Stars; The Ascent of the Elder Flame | The Penance Road of Oathbreakers; The Barefoot Barrow Path | The Merry Hermit's Ramble; The Blistered Bard's Path | The Path Walked Only Backward; The Pilgrimage to Nowhere Twice |
+| streetNames | streets | The {hfAdj} Way; {hfMark} Street; {hfOwner:poss} Row | Kingsway of the Dawn Crown; Street of Silver Banners | Gallows Wyrm Lane; The Street of Bone Lamps | Giggling Gnome Row; Wizard's Wobble Lane | The Street That Turns Over; Lane of Borrowed Shadows |
+| streetNames | squares | The {hfAdj} Square; {hfMark} Market; Square of the {hfFolk} | Crown Square of the Elder Throne; The Phoenix Plaza | Oathbreakers' Gallows Square; The Square of Hanged Mages | Cheerful Giants' Fair; The Dancing Cobbles | The Square With No Corners; Market of Borrowed Hours |
+| streetNames | districts | The {hfAdj} Quarter; {hfMark} Ward; Quarter of the {hfFolk} | The Mages' Citadel Quarter; The Dragon-Crown Heights | The Corpse-King's Ward; Barrow Gate Warren | Merry Lantern Quarter; The Gnomes' Pudding Ward | The Quarter That Wanders; The Ward of Second Moons |
+| innNames | inn | the {hfAdj} Hearth; the {hfOwner:poss} Rest; the {hfMark} Lantern | the Star-Crowned Hearth; the Phoenix Gate | the Hollow King's Rest; the Last Candle Before the Barrow | the Snoring Giant; the Wizard's Tea-Cosy | the House That Moves Overnight; the Door With Two Sides |
+| innNames | tavern | the {hfAdj} Tankard; the {hfOwner:poss} Cask; the Tankard of the {hfFolk} | the Golden Goblet of Kings; the Dragon-Slayer's Flagon | the Hanged Oath; the Bleeding Cask | the Tipsy Troll; the Merry Mage's Mug | the Bottomless Tankard; the Cup That Remembers |
+| innNames | eating | the {hfAdj} Ladle; the {hfOwner:poss} Kitchen; the Table of the {hfFolk} | the Banquet Hall of the Sun King; the Elder Feast | the Wyrm's Last Supper; the Bone-Broth Cauldron | the Dumpling Wizard; the Dancing Spoon | the Table Set for Tomorrow; the Soup of Forgotten Names |
+| buildingNames | defence | The {hfAdj} Tower; {hfMark} Keep; {hfOwner:poss} Bastion | The Dawn Citadel of the Elder Kings; The Phoenix Battlements | The Hollow King's Barbican; Wyrm-Scarred Gatehouse | The Grumbling Giants' Gate; The Wizard's Wobbly Turret | The Tower That Leans Away; The Gate That Opens Inward Twice |
+| buildingNames | residence | The {hfAdj} House; {hfOwner:poss} Estate; The {hfMark} Hall | The Palace of Nine Thrones; The Sun King's Summer Hall | The Hall of Hanging Oaths; The Barrow-Lord's Estate | The Gnome Cottage of Many Chimneys; The Giggling Gatehouse Lodge | The House With Seven Midnights; The Mansion That Sleeps in Winter |
+| buildingNames | civic | The {hfAdj} Council Hall; {hfOwner:poss} Court; The {hfMark} Assembly | The High Council of Mages; The Throne Hall of Stars | The Court of Black Verdicts; The Gallows Assize | The Court of Small Complaints; The Wand-Wrights' Guildhall | The Hall of Unwritten Laws; The Court That Sits Backward |
+| monumentNames | statue | The {hfAdj} Statue; Statue of the {hfOwner}; {hfOwner:poss} Colossus | The Colossus of the Sun King; The Phoenix Queen in Silver | The Weeping Statue of the Hollow King; The Chained Giant | The Statue That Winks; The Grumbling Troll in Bronze | The Statue That Moves at Night; The Faceless Queen |
+| monumentNames | stone | The {hfAdj} Stone; {hfMark} Stone; Stone of the {hfFolk} | The Coronation Stone of Elf-Kings; The Starfall Obelisk | The Oathbreaker's Stone; The Weeping Gravestone | The Wishing Stone of Frogs; The Dancing Stones of Gnomes | The Stone That Hums Backward; The Stone That Is Always Warm |
+| monumentNames | tomb | The {hfAdj} Tomb; {hfOwner:poss} Barrow; Tomb of the {hfFolk} | The Mausoleum of the Dragon Kings; The Tomb of the Last High Mage | The Barrow of the Corpse-King; The Unquiet Crypt | The Old Giant's Napping Mound; The Merry Sleeper's Tomb | The Tomb Found Open Each Dawn; The Barrow With No Door |
 | sacredPlaces | place | the {hfAdj} Shrine; the Sanctum of the {hfFolk}; the {hfMark} Altar; the {hfAdj} {sacredLand} of the {hfFolk} | the Temple of the Throne of Stars; the Sky Altar of the First Mages; the High Sanctum of the Phoenix; the Mountain of the Crowned Flame | the Barrow Shrine of the Hollow King; the Altar of Broken Oaths; the Well of the Weeping Wyrm; the Black Grove of the Unforgiven | the Chapel of the Lucky Toad; the Shrine of Misplaced Spoons; the Wishing Well of the Laughing Maidens; the Hermit Wizard's Kettle Stone | the Shrine That Dreams; the Well of Unasked Questions; the Temple Seen Only by Moonlight; the Stone That Remembers Tomorrow |
 
 ## The retagging (the owner's decisions)
@@ -1199,7 +1219,9 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {hfMark} Force | high-fantasy | 1 | places |
 | {hfMark} Hundred | high-fantasy | 1 | places |
 | {hfMark} Inlet | high-fantasy | 1 | waters |
+| {hfMark} Keep | high-fantasy | 1 | building-names |
 | {hfMark} Lea | high-fantasy | 1 | wilds |
+| {hfMark} Market | high-fantasy | 1 | street-names |
 | {hfMark} Mire | high-fantasy | 1 | wilds |
 | {hfMark} Moor | high-fantasy | 1 | wilds |
 | {hfMark} Parish | high-fantasy | 1 | places |
@@ -1212,18 +1234,26 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {hfMark} Rocks | high-fantasy | 1 | waters |
 | {hfMark} Shoals | high-fantasy | 1 | waters |
 | {hfMark} Steppe | high-fantasy | 1 | wilds |
+| {hfMark} Stone | high-fantasy | 1 | monument-names |
 | {hfMark} Stones | high-fantasy | 1 | wilds |
 | {hfMark} Stream | high-fantasy | 1 | places |
+| {hfMark} Street | high-fantasy | 1 | street-names |
 | {hfMark} Swamp | high-fantasy | 1 | wilds |
 | {hfMark} Township | high-fantasy | 1 | places |
 | {hfMark} Valley | high-fantasy | 1 | places |
+| {hfMark} Ward | high-fantasy | 1 | street-names |
 | {hfMark} Water | high-fantasy | 1 | places |
 | {hfMark} Way | high-fantasy | 1 | route-names |
+| {hfOwner:poss} Barrow | high-fantasy | 1 | monument-names |
+| {hfOwner:poss} Bastion | high-fantasy | 1 | building-names |
 | {hfOwner:poss} Burn | high-fantasy | 1 | places |
+| {hfOwner:poss} Colossus | high-fantasy | 1 | monument-names |
+| {hfOwner:poss} Court | high-fantasy | 1 | building-names |
 | {hfOwner:poss} Cove | high-fantasy | 1 | waters |
 | {hfOwner:poss} Crest | high-fantasy | 1 | places |
 | {hfOwner:poss} Down | high-fantasy | 1 | wilds |
 | {hfOwner:poss} Drifts | high-fantasy | 1 | wilds |
+| {hfOwner:poss} Estate | high-fantasy | 1 | building-names |
 | {hfOwner:poss} Fief | high-fantasy | 1 | places |
 | {hfOwner:poss} Fjord | high-fantasy | 1 | waters |
 | {hfOwner:poss} Furlong | high-fantasy | 1 | places |
@@ -1248,6 +1278,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {hfOwner:poss} Plot | high-fantasy | 1 | places |
 | {hfOwner:poss} Point | high-fantasy | 1 | waters |
 | {hfOwner:poss} Quag | high-fantasy | 1 | wilds |
+| {hfOwner:poss} Row | high-fantasy | 1 | street-names |
 | {hfOwner:poss} Sands | high-fantasy | 1 | waters |
 | {hfOwner:poss} Spine | high-fantasy | 1 | wilds |
 | {hfOwner:poss} Steading | high-fantasy | 1 | places |
@@ -1406,6 +1437,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Barrow Dead Mound | high-fantasy | 1 | north5b |
 | Barrow Dead's | high-fantasy | 2 | north5a |
 | Barrow Dead's Howe | high-fantasy | 1 | north5a |
+| Barrow Gate Warren | high-fantasy | 1 | street-names |
 | Barrow Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Barrow Lord | high-fantasy | 1 | settlement-vocab |
 | Barrow of the {figure} | high-fantasy | 1 | monument-names |
@@ -1485,6 +1517,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Centaurs' | high-fantasy | 1 | north5a |
 | Chalk Giant's Down | high-fantasy | 1 | north5a |
 | Charmed | high-fantasy | 1 | settlement-vocab |
+| Cheerful Giants' Fair | high-fantasy | 1 | street-names |
 | Christmas Goblin | high-fantasy | 1 | north5a |
 | City of {wildMetal} | high-fantasy | 1 | wilds |
 | Clock Tower | steampunk | 1 | settlement-vocab |
@@ -1503,6 +1536,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Corpse-King Tor | high-fantasy | 1 | places |
 | Corpse-Light Creek | high-fantasy | 1 | waters |
 | Crossroads Haunt | high-fantasy, contemporary-fantasy | 13 | north5b |
+| Crown Square of the Elder Throne | high-fantasy | 1 | street-names |
 | Crowned | high-fantasy | 1 | settlement-vocab |
 | Crownless | high-fantasy | 1 | settlement-vocab |
 | Crownless Queen | high-fantasy | 1 | settlement-vocab |
@@ -1839,6 +1873,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Fox Spirit Track | high-fantasy | 1 | north5a |
 | Frost Giants' Realm | high-fantasy | 2 | north5a |
 | Frost Giants' Wall | high-fantasy | 1 | north5a |
+| Gallows Wyrm Lane | high-fantasy | 1 | street-names |
 | Gaslight Arcade | steampunk | 1 | settlement-vocab |
 | Gaslight District | steampunk | 1 | street-names |
 | Gasometer | steampunk | 1 | settlement-vocab |
@@ -1932,6 +1967,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Giants' Mountains | high-fantasy | 2 | north5a |
 | Giants' Range | high-fantasy | 2 | north5a |
 | Giants' Square | high-fantasy | 1 | north5b |
+| Giggling Gnome Row | high-fantasy | 1 | street-names |
 | Giggling Nixie Brook | high-fantasy | 1 | places |
 | Glass Arcade | steampunk | 1 | street-names |
 | Glass Exhibition Palace | steampunk | 1 | settlement-vocab |
@@ -2148,6 +2184,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | King's Dragon-Furrow | high-fantasy | 1 | places |
 | Kingdom Under the Hill | high-fantasy | 1 | north5a |
 | Kingsfall | high-fantasy | 1 | settlement-vocab |
+| Kingsway of the Dawn Crown | high-fantasy | 1 | street-names |
 | Knocker | high-fantasy | 1 | north5a |
 | Knocker Hall | high-fantasy | 1 | north5b |
 | Knocker Memorial | high-fantasy | 1 | north5b |
@@ -2209,6 +2246,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Land of the Ever Young | high-fantasy | 1 | north5a |
 | Land of the Mother | high-fantasy | 1 | north5a |
 | Land Under the Hill | high-fantasy | 1 | north5a |
+| Lane of Borrowed Shadows | high-fantasy | 1 | street-names |
 | Lantern Bog | high-fantasy | 17 | north5a |
 | Lantern Flat | high-fantasy | 4 | north5a |
 | Lantern Floodplain | high-fantasy | 1 | north5a |
@@ -2290,6 +2328,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Marid Stream | high-fantasy | 2 | north5a |
 | Marid's Bay | high-fantasy | 2 | north5a |
 | Marid's Marsh | high-fantasy | 2 | north5a |
+| Market of Borrowed Hours | high-fantasy | 1 | street-names |
 | Marsh of the {hfFolk} | high-fantasy | 1 | wilds |
 | Masked | high-fantasy | 1 | north5a |
 | Meadow of the {hfFolk} | high-fantasy | 1 | wilds |
@@ -2319,6 +2358,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Merrow | high-fantasy | 1 | north5a |
 | Merrow Frolic Bay | high-fantasy | 1 | waters |
 | Merry | high-fantasy | 1 | settlement-vocab |
+| Merry Lantern Quarter | high-fantasy | 1 | street-names |
 | Merry Mermaid Passage | high-fantasy | 1 | waters |
 | Merry Merrow Gut | high-fantasy | 1 | waters |
 | Merry Pixies | high-fantasy | 1 | settlement-vocab |
@@ -2490,6 +2530,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Oathbreaker's Bottom | high-fantasy | 1 | places |
 | Oathbreaker's Fang | high-fantasy | 1 | wilds |
 | Oathbreakers | high-fantasy | 1 | settlement-vocab |
+| Oathbreakers' Gallows Square | high-fantasy | 1 | street-names |
 | Obsidian | high-fantasy | 1 | north5a |
 | Obsidian Farm | high-fantasy | 1 | north5a |
 | Obsidian Forest | high-fantasy | 1 | north5a |
@@ -2659,6 +2700,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Pooka's Moor | high-fantasy | 1 | north5a |
 | Pooka's Road | high-fantasy | 1 | north5a |
 | Pooka's Stream | high-fantasy | 1 | north5a |
+| Quarter of the {hfFolk} | high-fantasy | 1 | street-names |
 | Quetzal King | high-fantasy | 1 | north5a |
 | Rain Queen | high-fantasy | 1 | north5a |
 | Rainmaker's Hut | high-fantasy | 1 | north5b |
@@ -2898,6 +2940,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Spirit's Halt | high-fantasy | 2 | north5b |
 | Spirit's Rest | high-fantasy | 1 | north5b |
 | Spunkie's Moss | high-fantasy | 1 | north5a |
+| Square of the {hfFolk} | high-fantasy | 1 | street-names |
 | Staff of {thingDomain} / Orb of {thingDomain} | high-fantasy | 1 | named-things |
 | Star Queen | high-fantasy | 1 | settlement-vocab |
 | Star-Crown | high-fantasy | 1 | settlement-vocab |
@@ -2911,6 +2954,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Starlit Pilgrim Path | high-fantasy | 1 | north5a |
 | Starlit Way | space-opera | 1 | route-names |
 | Statue of {deity} | high-fantasy | 1 | monument-names |
+| Statue of the {hfOwner} | high-fantasy | 1 | monument-names |
 | Steam Sovereign | steampunk | 1 | settlement-vocab |
 | steampunk | steampunk | 1 | deity-names |
 | Stone Giant Bay | high-fantasy | 1 | north5a |
@@ -2935,8 +2979,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Stone Guardian Track | high-fantasy | 1 | north5a |
 | Stone Guardian Vale | high-fantasy | 1 | north5a |
 | Stone Guardian Valley | high-fantasy | 1 | north5a |
+| Stone of the {hfFolk} | high-fantasy | 1 | monument-names |
 | Stone-Singers | high-fantasy | 1 | settlement-vocab |
 | Storm Giant | high-fantasy | 2 | north5a |
+| Street of Silver Banners | high-fantasy | 1 | street-names |
 | Sun King | high-fantasy | 1 | settlement-vocab |
 | Sunfire | high-fantasy | 1 | settlement-vocab |
 | Sunfire Dale | high-fantasy | 1 | places |
@@ -2975,6 +3021,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The {hfAdj} Brook | high-fantasy | 1 | places |
 | The {hfAdj} Channel | high-fantasy | 1 | waters |
 | The {hfAdj} Close | high-fantasy | 1 | places |
+| The {hfAdj} Council Hall | high-fantasy | 1 | building-names |
 | The {hfAdj} Counties | high-fantasy | 1 | places |
 | The {hfAdj} Cove | high-fantasy | 1 | waters |
 | The {hfAdj} Downs | high-fantasy | 1 | wilds |
@@ -2991,9 +3038,12 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The {hfAdj} Grove | high-fantasy | 1 | wilds |
 | The {hfAdj} Gulf | high-fantasy | 1 | waters |
 | The {hfAdj} Head | high-fantasy | 1 | waters |
+| the {hfAdj} Hearth | high-fantasy | 1 | inn-names |
 | The {hfAdj} Hill | high-fantasy | 2 | places, wilds |
+| The {hfAdj} House | high-fantasy | 1 | building-names |
 | The {hfAdj} Isle | high-fantasy | 1 | waters |
 | The {hfAdj} Islet | high-fantasy | 1 | wilds |
+| the {hfAdj} Ladle | high-fantasy | 1 | inn-names |
 | The {hfAdj} Lake | high-fantasy | 1 | places |
 | The {hfAdj} Marsh | high-fantasy | 1 | wilds |
 | The {hfAdj} Meadow | high-fantasy | 1 | wilds |
@@ -3003,6 +3053,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The {hfAdj} Peak | high-fantasy | 1 | wilds |
 | The {hfAdj} Pilgrim Way | high-fantasy | 1 | route-names |
 | The {hfAdj} Plains | high-fantasy | 1 | wilds |
+| The {hfAdj} Quarter | high-fantasy | 1 | street-names |
 | The {hfAdj} Realm | high-fantasy | 1 | places |
 | The {hfAdj} Reef | high-fantasy | 1 | waters |
 | The {hfAdj} Ridge | high-fantasy | 1 | places |
@@ -3011,17 +3062,29 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The {hfAdj} Sea | high-fantasy | 1 | waters |
 | The {hfAdj} Shires | high-fantasy | 1 | places |
 | the {hfAdj} Shrine | high-fantasy | 1 | deity-names |
-| The {hfAdj} Stone | high-fantasy | 1 | wilds |
+| The {hfAdj} Square | high-fantasy | 1 | street-names |
+| The {hfAdj} Statue | high-fantasy | 1 | monument-names |
+| The {hfAdj} Stone | high-fantasy | 2 | monument-names, wilds |
+| the {hfAdj} Tankard | high-fantasy | 1 | inn-names |
+| The {hfAdj} Tomb | high-fantasy | 1 | monument-names |
+| The {hfAdj} Tower | high-fantasy | 1 | building-names |
 | The {hfAdj} Trade Road | high-fantasy | 1 | route-names |
 | The {hfAdj} Uplands | high-fantasy | 1 | wilds |
 | The {hfAdj} Vale | high-fantasy | 1 | places |
 | The {hfAdj} Waste | high-fantasy | 1 | wilds |
+| The {hfAdj} Way | high-fantasy | 1 | street-names |
 | the {hfMark} Altar | high-fantasy | 1 | deity-names |
+| The {hfMark} Assembly | high-fantasy | 1 | building-names |
+| The {hfMark} Hall | high-fantasy | 1 | building-names |
 | The {hfMark} Heights | high-fantasy | 1 | wilds |
 | The {hfMark} Lands | high-fantasy | 1 | places |
+| the {hfMark} Lantern | high-fantasy | 1 | inn-names |
 | The {hfMark} Sands | high-fantasy | 1 | wilds |
 | The {hfMark} Sea | high-fantasy | 1 | waters |
 | The {hfMark} Wood | high-fantasy | 1 | wilds |
+| the {hfOwner:poss} Cask | high-fantasy | 1 | inn-names |
+| the {hfOwner:poss} Kitchen | high-fantasy | 1 | inn-names |
+| the {hfOwner:poss} Rest | high-fantasy | 1 | inn-names |
 | The {mythBeast:poss} Waste | high-fantasy | 1 | wilds |
 | The {mythBeast} Mountains | high-fantasy | 1 | wilds |
 | The {mythFuse} Tree | high-fantasy | 1 | wilds |
@@ -3035,16 +3098,21 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Backward Summit | high-fantasy | 1 | wilds |
 | The Backward-Tide Passage | high-fantasy | 1 | waters |
 | The Bank That Is a Sleeping Whale | high-fantasy | 1 | waters |
+| the Banquet Hall of the Sun King | high-fantasy | 1 | inn-names |
 | The Barefoot Barrow Path | high-fantasy | 1 | route-names |
+| The Barrow of the Corpse-King | high-fantasy | 1 | monument-names |
 | The Barrow of the Hollow King | high-fantasy | 1 | wilds |
 | the Barrow Shrine of the Hollow King | high-fantasy | 1 | deity-names |
+| The Barrow With No Door | high-fantasy | 1 | monument-names |
 | The Barrow-King's Moor | high-fantasy | 1 | wilds |
+| The Barrow-Lord's Estate | high-fantasy | 1 | building-names |
 | The Barrows of Giants | high-fantasy | 1 | wilds |
 | The Bay of the Golden Fleet of Elves | high-fantasy | 1 | waters |
 | The Bay Where Tides Stand Still | high-fantasy | 1 | waters |
 | The Beacon Cape of the Elder Kings | high-fantasy | 1 | waters |
 | The Bight of Sunken Oaths | high-fantasy | 1 | waters |
 | the Black Grove of the Unforgiven | high-fantasy | 1 | deity-names |
+| the Bleeding Cask | high-fantasy | 1 | inn-names |
 | The Blighted Crown Lands | high-fantasy | 1 | places |
 | The Blistered Bard's Path | high-fantasy | 1 | route-names |
 | The Bog of Buried Regalia | high-fantasy | 1 | wilds |
@@ -3052,8 +3120,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Bone Blossom Lea | high-fantasy | 1 | wilds |
 | The Bone Blossom Pasture | high-fantasy | 1 | wilds |
 | The Bone Wyrm Desert | high-fantasy | 1 | wilds |
+| the Bone-Broth Cauldron | high-fantasy | 1 | inn-names |
 | The Bone-Fenced Fold | high-fantasy | 1 | places |
 | The Bone-Merchants' Road | high-fantasy | 1 | route-names |
+| the Bottomless Tankard | high-fantasy | 1 | inn-names |
 | the Brass {beast} / Aether {object} | steampunk | 1 | named-things |
 | the Brass {creature} | steampunk | 1 | inn-names |
 | the Brass {pantheonNoun} | steampunk | 1 | deity-names |
@@ -3065,6 +3135,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Camel Wizard's Humps | high-fantasy | 1 | wilds |
 | The Cape of Last Farewells | high-fantasy | 1 | waters |
 | The Centaurs' Gallop | high-fantasy | 1 | wilds |
+| The Chained Giant | high-fantasy | 1 | monument-names |
 | The Chalk Figure's Walk | high-fantasy | 1 | wilds |
 | The Channel Open One Day in Seven | high-fantasy | 1 | waters |
 | the Chapel of the Lucky Toad | high-fantasy | 1 | deity-names |
@@ -3075,12 +3146,18 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | the Clockwork {figure} | steampunk | 1 | deity-names |
 | the Clockwork {object} | steampunk | 1 | named-things |
 | The Colossus of Dawn | high-fantasy | 1 | wilds |
+| The Colossus of the Sun King | high-fantasy | 1 | monument-names |
 | the Copper Kettle and Boiler | steampunk | 1 | inn-names |
 | The Coral Crown of the Sea King | high-fantasy | 1 | waters |
 | The Coronation Meadow of Elves | high-fantasy | 1 | wilds |
+| The Coronation Stone of Elf-Kings | high-fantasy | 1 | monument-names |
+| The Corpse-King's Ward | high-fantasy | 1 | street-names |
 | The Counting-Sheep Paddock | high-fantasy | 1 | places |
 | The Country That Is Not Mapped | high-fantasy | 1 | places |
 | The County of Odd Doors | high-fantasy | 1 | places |
+| The Court of Black Verdicts | high-fantasy | 1 | building-names |
+| The Court of Small Complaints | high-fantasy | 1 | building-names |
+| The Court That Sits Backward | high-fantasy | 1 | building-names |
 | The Cove Beneath the Waves | high-fantasy | 1 | waters |
 | The Cove of the Silver Swan-Ships | high-fantasy | 1 | waters |
 | The Cove of the Wyrm-Banners | high-fantasy | 1 | waters |
@@ -3088,12 +3165,17 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Crowning Stone of Kings | high-fantasy | 1 | wilds |
 | The Crowns of the Elder Kings | high-fantasy | 1 | wilds |
 | The Crownwood of Ages | high-fantasy | 1 | wilds |
+| the Cup That Remembers | high-fantasy | 1 | inn-names |
 | The Cursed Coin Way | high-fantasy | 1 | route-names |
 | The Dale of Dry Bones | high-fantasy | 1 | places |
 | The Dale Where Yesterday Lingers | high-fantasy | 1 | places |
+| The Dancing Cobbles | high-fantasy | 1 | street-names |
 | The Dancing Pixie Edge | high-fantasy | 1 | wilds |
+| the Dancing Spoon | high-fantasy | 1 | inn-names |
 | The Dancing Sprite Edge | high-fantasy | 1 | wilds |
+| The Dancing Stones of Gnomes | high-fantasy | 1 | monument-names |
 | The Dancing Toadstool Ring | high-fantasy | 1 | wilds |
+| The Dawn Citadel of the Elder Kings | high-fantasy | 1 | building-names |
 | The Deep Halls of {town} | high-fantasy | 1 | wilds |
 | The Desert That Sings at Dusk | high-fantasy | 1 | wilds |
 | The District That Moves at Midsummer | high-fantasy | 1 | places |
@@ -3101,18 +3183,22 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Djinn's Sandpit | high-fantasy | 1 | wilds |
 | The Dolphin Bard's Run | high-fantasy | 1 | waters |
 | The Domain of the High Mages | high-fantasy | 1 | places |
+| the Door With Two Sides | high-fantasy | 1 | inn-names |
 | The Downs of the Chalk Dragon | high-fantasy | 1 | wilds |
 | The Downs That Turn Over | high-fantasy | 1 | wilds |
 | The Dragon Beacon Hill | high-fantasy | 1 | places |
 | The Dragon Hoard Bank | high-fantasy | 1 | waters |
 | the Dragon With Hiccups | high-fantasy | 1 | inn-names |
 | The Dragon-Backed Thrones | high-fantasy | 1 | wilds |
+| The Dragon-Crown Heights | high-fantasy | 1 | street-names |
+| the Dragon-Slayer's Flagon | high-fantasy | 1 | inn-names |
 | the Dragon's {skyBodyPart} / the Wyrm / the Unicorn / the Witch's {skyObject} / the Giant's {skyObject} | high-fantasy, contemporary-fantasy | 1 | time-sky |
 | The Dream-Traders' Road | high-fantasy | 1 | route-names |
 | The Drowned Giant's Knuckles | high-fantasy | 1 | waters |
 | The Drowned Host Marshes | high-fantasy | 1 | wilds |
 | The Drowned Isle of {town} | high-fantasy | 1 | waters |
 | the Drowned King | high-fantasy | 1 | monument-names |
+| the Dumpling Wizard | high-fantasy | 1 | inn-names |
 | The Dumpling Wizard's County | high-fantasy | 1 | places |
 | The Dumpling Wizard's Hundred | high-fantasy | 1 | places |
 | The Dunes of Buried Hosts | high-fantasy | 1 | wilds |
@@ -3120,10 +3206,12 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Edge of Another World | high-fantasy | 1 | places |
 | The Edge of Fallen Banners | high-fantasy | 1 | places |
 | The Elder Dominion | high-fantasy | 1 | places |
+| the Elder Feast | high-fantasy | 1 | inn-names |
 | The Elder Kings' Greenwood | high-fantasy | 1 | wilds |
 | The Emperor Serpent's Ocean | high-fantasy | 1 | waters |
 | The Empire of Glass Sands | high-fantasy | 1 | wilds |
 | The Eyot That Drifts Upstream | high-fantasy | 1 | wilds |
+| The Faceless Queen | high-fantasy | 1 | monument-names |
 | The Fairy Picnic Ground | high-fantasy | 1 | wilds |
 | The Falls That Rise | high-fantasy | 1 | places |
 | The Farm of the Last Scream | high-fantasy | 1 | places |
@@ -3141,9 +3229,11 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Forest That Remembers | high-fantasy | 1 | wilds |
 | The Frog Prince's Fen | high-fantasy | 1 | wilds |
 | The Frog Prince's Marsh | high-fantasy | 1 | wilds |
+| The Gallows Assize | high-fantasy | 1 | building-names |
 | The Gallows Wyrm Downs | high-fantasy | 1 | wilds |
 | The Gallows Wyrm Heights | high-fantasy | 1 | wilds |
 | the Gaslight Rooms | steampunk | 1 | inn-names |
+| The Gate That Opens Inward Twice | high-fantasy | 1 | building-names |
 | The Giant's Nightcap | high-fantasy | 1 | wilds |
 | The Giant's Picnic Downs | high-fantasy | 1 | wilds |
 | The Giant's Picnic Uplands | high-fantasy | 1 | wilds |
@@ -3152,6 +3242,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Gibbet Wyrm District | high-fantasy | 1 | places |
 | The Gibbet Wyrm Edge | high-fantasy | 1 | wilds |
 | The Gibbet Wyrm Riding | high-fantasy | 1 | places |
+| The Giggling Gatehouse Lodge | high-fantasy | 1 | building-names |
 | The Giggling Giant's Humpback | high-fantasy | 1 | places |
 | The Giggling Giants' District | high-fantasy | 1 | places |
 | The Giggling Wood | high-fantasy | 1 | wilds |
@@ -3159,9 +3250,12 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Glade of Crowned Stags | high-fantasy | 1 | wilds |
 | The Glade That Moves | high-fantasy | 1 | wilds |
 | The Glass-Still Ocean of Voices | high-fantasy | 1 | waters |
+| The Gnome Cottage of Many Chimneys | high-fantasy | 1 | building-names |
 | The Gnome Pedlars' Run | high-fantasy | 1 | route-names |
+| The Gnomes' Pudding Ward | high-fantasy | 1 | street-names |
 | the Goblin's Rest | high-fantasy | 1 | inn-names |
 | The Golden Dragon Dunes | high-fantasy | 1 | wilds |
+| the Golden Goblet of Kings | high-fantasy | 1 | inn-names |
 | The Golden Hen Farm | high-fantasy | 1 | places |
 | The Golden Hen Manor Farm | high-fantasy | 1 | places |
 | The Grass That Walks by Night | high-fantasy | 1 | wilds |
@@ -3173,18 +3267,24 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Griffin Paddock | high-fantasy | 1 | places |
 | The Grove of Backward Leaves | high-fantasy | 1 | wilds |
 | The Grove of the Star Throne | high-fantasy | 1 | wilds |
+| The Grumbling Giants' Gate | high-fantasy | 1 | building-names |
 | The Grumbling Ogre's Pen | high-fantasy | 1 | places |
+| The Grumbling Troll in Bronze | high-fantasy | 1 | monument-names |
 | The Gullet of the Deep Wyrm | high-fantasy | 1 | waters |
 | The Hag Queen's Eyot | high-fantasy | 1 | wilds |
 | The Hag Queen's Islet | high-fantasy | 1 | wilds |
+| The Hall of Hanging Oaths | high-fantasy | 1 | building-names |
+| The Hall of Unwritten Laws | high-fantasy | 1 | building-names |
 | The Hanged Giant's Cascade | high-fantasy | 1 | places |
 | The Hanged Giant's Force | high-fantasy | 1 | places |
+| the Hanged Oath | high-fantasy | 1 | inn-names |
 | The Headland That Turns Its Face | high-fantasy | 1 | waters |
 | The Heath of Second Sight | high-fantasy | 1 | wilds |
 | The Heath of Wrong Turnings | high-fantasy | 1 | wilds |
 | the Hermit Wizard's Kettle Stone | high-fantasy | 1 | deity-names |
 | The Heron Wizard's Holm | high-fantasy | 1 | wilds |
 | The Heron Wizard's Islet | high-fantasy | 1 | wilds |
+| The High Council of Mages | high-fantasy | 1 | building-names |
 | The High King's Rampart | high-fantasy | 1 | wilds |
 | The High King's Starway | high-fantasy | 1 | route-names |
 | The High Moot of Elves | high-fantasy | 1 | wilds |
@@ -3197,11 +3297,15 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Hollow County | high-fantasy | 1 | places |
 | The Hollow Hill of Echoes | high-fantasy | 1 | wilds |
 | The Hollow Hundred | high-fantasy | 1 | places |
+| The Hollow King's Barbican | high-fantasy | 1 | building-names |
 | The Hollow King's Copse | high-fantasy | 1 | wilds |
+| the Hollow King's Rest | high-fantasy | 1 | inn-names |
 | The Hollow King's Spire | high-fantasy | 1 | wilds |
 | The Hollow Where Yesterday Lingers | high-fantasy | 1 | places |
 | The Honeyed Fey Bower | high-fantasy | 1 | wilds |
 | The House Spirit's Back Garden | high-fantasy | 1 | wilds |
+| the House That Moves Overnight | high-fantasy | 1 | inn-names |
+| The House With Seven Midnights | high-fantasy | 1 | building-names |
 | The Hundred of Odd Doors | high-fantasy | 1 | places |
 | The Hydra's Wallow | high-fantasy | 1 | wilds |
 | The Inlet That Goes On Forever | high-fantasy | 1 | waters |
@@ -3224,15 +3328,19 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Lake That Dreams of the Sea | high-fantasy | 1 | places |
 | The Lake with No Bottom | high-fantasy | 1 | places |
 | The Land of Plentiful Pies | high-fantasy | 1 | places |
+| the Last Candle Before the Barrow | high-fantasy | 1 | inn-names |
 | The Laughing Grass Sea | high-fantasy | 1 | wilds |
 | The Lea of Talking Flowers | high-fantasy | 1 | wilds |
 | The Leviathan's Maw | high-fantasy | 1 | waters |
+| The Mages' Citadel Quarter | high-fantasy | 1 | street-names |
+| The Mansion That Sleeps in Winter | high-fantasy | 1 | building-names |
 | The Manticore Pen | high-fantasy | 1 | places |
 | The Market Way of Shadows | high-fantasy | 1 | route-names |
 | The Marsh of the Sunken Crown | high-fantasy | 1 | wilds |
 | The Marsh of Upturned Stars | high-fantasy | 1 | wilds |
 | The Marsh That Dreams | high-fantasy | 1 | wilds |
 | The Marsh-Light Dancing Ground | high-fantasy | 1 | wilds |
+| The Mausoleum of the Dragon Kings | high-fantasy | 1 | monument-names |
 | The Meadow Always at Noon | high-fantasy | 1 | wilds |
 | The Meadow of Silent Knights | high-fantasy | 1 | wilds |
 | The Mere with No Bottom | high-fantasy | 1 | places |
@@ -3240,8 +3348,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Mermaids' Millpond | high-fantasy | 1 | waters |
 | The Merry Hermit's Ramble | high-fantasy | 1 | route-names |
 | The Merry Kingdom of Winks | high-fantasy | 1 | places |
+| the Merry Mage's Mug | high-fantasy | 1 | inn-names |
 | The Merry Mirage | high-fantasy | 1 | wilds |
 | The Merry Newt Isle | high-fantasy | 1 | wilds |
+| The Merry Sleeper's Tomb | high-fantasy | 1 | monument-names |
 | The Mire of Lost Hours | high-fantasy | 1 | wilds |
 | The Mirror of the Star Throne | high-fantasy | 1 | places |
 | The Moon Queen's Marshlands | high-fantasy | 1 | wilds |
@@ -3255,8 +3365,11 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Napping Seal Strand | high-fantasy | 1 | waters |
 | The Napping Selkie Strand | high-fantasy | 1 | waters |
 | The Oathbreaker's Gibbet Rock | high-fantasy | 1 | wilds |
+| The Oathbreaker's Stone | high-fantasy | 1 | monument-names |
 | The Oathbreaker's Stump | high-fantasy | 1 | wilds |
 | The Oathbreakers' Quag | high-fantasy | 1 | wilds |
+| The Old Giant's Napping Mound | high-fantasy | 1 | monument-names |
+| The Palace of Nine Thrones | high-fantasy | 1 | building-names |
 | The Parish of Empty Cradles | high-fantasy | 1 | places |
 | The Parish of the {hfFolk} | high-fantasy | 1 | places |
 | The Parish of the Dragon Bell | high-fantasy | 1 | places |
@@ -3268,11 +3381,15 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Pearl Throne Reef | high-fantasy | 1 | waters |
 | The Penance Road of Oathbreakers | high-fantasy | 1 | route-names |
 | the Petrified {creature} | high-fantasy | 1 | monument-names |
+| The Phoenix Battlements | high-fantasy | 1 | building-names |
 | The Phoenix Bower | high-fantasy | 1 | wilds |
 | The Phoenix Crown | high-fantasy | 1 | wilds |
 | The Phoenix Egg Mire | high-fantasy | 1 | wilds |
+| the Phoenix Gate | high-fantasy | 1 | inn-names |
 | The Phoenix Lea | high-fantasy | 1 | wilds |
 | The Phoenix Pasture | high-fantasy | 1 | wilds |
+| The Phoenix Plaza | high-fantasy | 1 | street-names |
+| The Phoenix Queen in Silver | high-fantasy | 1 | monument-names |
 | The Phoenix Spice Road | high-fantasy | 1 | route-names |
 | The Pilgrimage to Nowhere Twice | high-fantasy | 1 | route-names |
 | The Pixie Pedlars' Run | high-fantasy | 1 | route-names |
@@ -3286,6 +3403,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Plum Pudding Hill | high-fantasy | 1 | wilds |
 | The Processional of the Dragon Throne | high-fantasy | 1 | route-names |
 | The Puffin Mage's Nose | high-fantasy | 1 | waters |
+| The Quarter That Wanders | high-fantasy | 1 | street-names |
 | The Rainbow Pixie Force | high-fantasy | 1 | places |
 | The Rainbow Sprite Cascade | high-fantasy | 1 | places |
 | The Rampart of the Star Queen | high-fantasy | 1 | places |
@@ -3319,28 +3437,45 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | the Sleeping Giant | high-fantasy | 1 | monument-names |
 | The Sleeping Serpent's Back | high-fantasy | 1 | wilds |
 | The Sleepy Giant Hills | high-fantasy | 1 | wilds |
+| the Snoring Giant | high-fantasy | 1 | inn-names |
 | The Snoring Giant | high-fantasy | 1 | wilds |
+| the Soup of Forgotten Names | high-fantasy | 1 | inn-names |
 | The Sprites' Tangle | high-fantasy | 1 | wilds |
+| The Square of Hanged Mages | high-fantasy | 1 | street-names |
+| The Square With No Corners | high-fantasy | 1 | street-names |
 | The Stair to the Throne of Stars | high-fantasy | 1 | route-names |
+| the Star-Crowned Hearth | high-fantasy | 1 | inn-names |
 | The Starfall Heath | high-fantasy | 1 | wilds |
+| The Starfall Obelisk | high-fantasy | 1 | monument-names |
 | The Starfire Menhir | high-fantasy | 1 | wilds |
 | The Starfire Wall | high-fantasy | 1 | wilds |
 | The Starlit Narrows | high-fantasy | 1 | waters |
 | The Starlit Sanctuary Holm | high-fantasy | 1 | wilds |
 | The Starlit Sanctuary Islet | high-fantasy | 1 | wilds |
+| The Statue That Moves at Night | high-fantasy | 1 | monument-names |
+| The Statue That Winks | high-fantasy | 1 | monument-names |
 | the Stone Knight | high-fantasy | 1 | monument-names |
 | The Stone That Answers | high-fantasy | 1 | wilds |
+| The Stone That Hums Backward | high-fantasy | 1 | monument-names |
+| The Stone That Is Always Warm | high-fantasy | 1 | monument-names |
 | the Stone That Remembers Tomorrow | high-fantasy | 1 | deity-names |
 | The Stones of the Unforgiven | high-fantasy | 1 | wilds |
 | The Strangling Elder Grove | high-fantasy | 1 | wilds |
+| The Street of Bone Lamps | high-fantasy | 1 | street-names |
+| The Street That Turns Over | high-fantasy | 1 | street-names |
+| The Sun King's Summer Hall | high-fantasy | 1 | building-names |
 | The Sun King's Waste | high-fantasy | 1 | wilds |
 | The Sunfire Crests | high-fantasy | 1 | wilds |
 | The Sunfire Uplands | high-fantasy | 1 | wilds |
 | The Sunfire Wolds | high-fantasy | 1 | wilds |
 | The Swallowing Corpse-King Mire | high-fantasy | 1 | wilds |
+| the Table of the {hfFolk} | high-fantasy | 1 | inn-names |
+| the Table Set for Tomorrow | high-fantasy | 1 | inn-names |
+| the Tankard of the {hfFolk} | high-fantasy | 1 | inn-names |
 | The Teeth of Yesterday | high-fantasy | 1 | wilds |
 | the Temple of the Throne of Stars | high-fantasy | 1 | deity-names |
 | the Temple Seen Only by Moonlight | high-fantasy | 1 | deity-names |
+| The Throne Hall of Stars | high-fantasy | 1 | building-names |
 | The Throne Hill of the Elf Kings | high-fantasy | 1 | places |
 | The Throne of Stars | high-fantasy | 1 | wilds |
 | The Throne Tor of the Elf Kings | high-fantasy | 1 | places |
@@ -3349,6 +3484,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Tinker Wizard's Cart Track | high-fantasy | 1 | route-names |
 | The Tipsy Dancers | high-fantasy | 1 | wilds |
 | The Tipsy Dryad's Copse | high-fantasy | 1 | wilds |
+| the Tipsy Troll | high-fantasy | 1 | inn-names |
+| The Tomb Found Open Each Dawn | high-fantasy | 1 | monument-names |
+| The Tomb of the Last High Mage | high-fantasy | 1 | monument-names |
+| The Tower That Leans Away | high-fantasy | 1 | building-names |
 | The Township of the {hfFolk} | high-fantasy | 1 | places |
 | The Township of the Star Spire | high-fantasy | 1 | places |
 | the Troll and Toadstool | high-fantasy | 1 | inn-names |
@@ -3357,6 +3496,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Uncountable Sisters | high-fantasy | 1 | wilds |
 | The Unicorn Stud of Kings | high-fantasy | 1 | places |
 | The Unicorns' Nursery | high-fantasy | 1 | wilds |
+| The Unquiet Crypt | high-fantasy | 1 | monument-names |
 | The Uplands of the Chalk Dragon | high-fantasy | 1 | wilds |
 | The Uplands That Turn Over | high-fantasy | 1 | wilds |
 | The Vale of Everlasting Kings | high-fantasy | 1 | places |
@@ -3368,11 +3508,15 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Village of the Dragon Bell | high-fantasy | 1 | places |
 | The Village with Two Midnights | high-fantasy | 1 | places |
 | The Walrus Wizard's Wallow | high-fantasy | 1 | waters |
+| The Wand-Wrights' Guildhall | high-fantasy | 1 | building-names |
+| The Ward of Second Moons | high-fantasy | 1 | street-names |
 | The Wardenry of the High Mages | high-fantasy | 1 | places |
 | The Waste of Fallen Thrones | high-fantasy | 1 | wilds |
 | The Way with One End | high-fantasy | 1 | route-names |
+| The Weeping Gravestone | high-fantasy | 1 | monument-names |
 | The Weeping Oath Burn | high-fantasy | 1 | places |
 | The Weeping Oath River | high-fantasy | 1 | places |
+| The Weeping Statue of the Hollow King | high-fantasy | 1 | monument-names |
 | The Weeping Wyrm Moorland | high-fantasy | 1 | wilds |
 | The Weeping Wyrm Moss | high-fantasy | 1 | wilds |
 | the Well of the Weeping Wyrm | high-fantasy | 1 | deity-names |
@@ -3380,17 +3524,21 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Whispering Red Crests | high-fantasy | 1 | wilds |
 | The Will-o'-Wisp Dancing Ground | high-fantasy | 1 | wilds |
 | The Winking Stone Face | high-fantasy | 1 | wilds |
+| The Wishing Stone of Frogs | high-fantasy | 1 | monument-names |
 | The Wishing Troll | high-fantasy | 1 | wilds |
 | the Wishing Well of the Laughing Maidens | high-fantasy | 1 | deity-names |
 | the Wishing Well of the Pixies | high-fantasy | 1 | deity-names |
 | the Witch's {object} / the Giant's {object} | high-fantasy, contemporary-fantasy | 3 | named-things |
 | the Wizard's {item} | high-fantasy | 1 | inn-names |
 | The Wizard's Drip | high-fantasy | 1 | places |
+| the Wizard's Tea-Cosy | high-fantasy | 1 | inn-names |
+| The Wizard's Wobbly Turret | high-fantasy | 1 | building-names |
 | The Wood That Walks Home | high-fantasy | 1 | wilds |
 | The Wyrm-Blighted Weald | high-fantasy | 1 | wilds |
 | The Wyrm-Blighted Woods | high-fantasy | 1 | wilds |
 | The Wyrm-Blood Altar | high-fantasy | 1 | wilds |
 | The Wyrm-Burnt Steppe | high-fantasy | 1 | wilds |
+| the Wyrm's Last Supper | high-fantasy | 1 | inn-names |
 | The Wyrm's Ribs | high-fantasy | 1 | wilds |
 | Thunder Falls | high-fantasy | 1 | north5a |
 | Thunder Range | high-fantasy | 1 | north5a |
@@ -3409,6 +3557,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Titans' Realm | high-fantasy | 2 | north5a |
 | Toadstool | high-fantasy | 1 | settlement-vocab |
 | Toadstool Lane | high-fantasy | 1 | route-names |
+| Tomb of the {hfFolk} | high-fantasy | 1 | monument-names |
 | Transactions of the {town} {society} / Proceedings of the {town} {society} | steampunk | 1 | named-things |
 | Treasure Guardian | high-fantasy | 3 | north5a |
 | Treasure Guardian Chapel | high-fantasy | 1 | north5a |
@@ -3722,6 +3871,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Witch's Tower | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Wizard | high-fantasy | 2 | settlement-vocab |
 | Wizard's Penny | high-fantasy | 1 | settlement-vocab |
+| Wizard's Wobble Lane | high-fantasy | 1 | street-names |
 | Wizard's Wobble Ridge | high-fantasy | 1 | places |
 | Wolf Mother | high-fantasy | 1 | north5a |
 | Wolf Mother's | high-fantasy | 1 | north5a |
@@ -3748,6 +3898,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Wyrm-Cult | high-fantasy | 1 | settlement-vocab |
 | Wyrm-Salted Acre | high-fantasy | 1 | places |
 | Wyrm-Scarred | high-fantasy | 1 | settlement-vocab |
+| Wyrm-Scarred Gatehouse | high-fantasy | 1 | building-names |
 | Wyrm-Scorched Way | high-fantasy | 1 | route-names |
 | Wyrm-Sleep Rock | high-fantasy | 1 | waters |
 | Wyrm's | high-fantasy | 2 | north5a |

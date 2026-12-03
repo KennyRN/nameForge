@@ -18,6 +18,7 @@ function rows(): CoverageRow[] {
   list("squares", "squares");
   for (const fn of Object.keys(streetData.districts)) list(`districts/${fn}`, "districts");
   list("cultureDistricts", "districts");
+  list("fantasyDistricts", "districts");
   list("steampunkDistricts", "districts", { steampunk: true });
   list("scifiDistricts/shapes", "districts", { eras: ["NF", "IS"] });
   list("monumentDistricts", "districts");

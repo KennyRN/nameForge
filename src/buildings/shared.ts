@@ -289,12 +289,14 @@ export function fillBatch<K extends string, N extends BatchItem>(o: {
   build: (kind: K) => N | undefined;
   founderUses: number;
   keyed: string[];
+  /** Style tables brief, batch 7a-2: high fantasy's word spread (a name that would repeat a style word beyond one in ten is drawn again). */
+  spread?: { take(text: string): boolean };
 }): N[] {
   const { rng, count, weights, chosen } = o;
   const seen = new Set<string>();
   const names: N[] = [];
   const add = (n: N | undefined): boolean => {
-    if (!n || seen.has(n.text.toLowerCase())) return false;
+    if (!n || seen.has(n.text.toLowerCase()) || (o.spread && !o.spread.take(n.text))) return false;
     seen.add(n.text.toLowerCase());
     names.push(n);
     return true;
