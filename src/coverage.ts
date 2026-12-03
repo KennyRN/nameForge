@@ -188,7 +188,9 @@ export function moduleCoverage(adapter: CoverageAdapter, rows: readonly Coverage
       const cell = styles[style];
       if (!cell) continue;
       add(cell, row);
-      if (row.kind && STYLE_MAIN_KINDS[module]?.includes(row.kind)) add(((cell.kinds ??= {})[row.kind] ??= { words: 0, shapes: 0 }), row);
+      // A style entry that names no kind serves every kind in a module whose engine draws style entries whatever the kind (lens.json → styleKindless: the vessels' own styles).
+      const served = row.kind ? (STYLE_MAIN_KINDS[module]?.includes(row.kind) ? [row.kind] : []) : STYLE_KINDLESS.includes(module) ? STYLE_MAIN_KINDS[module] ?? [] : [];
+      for (const kind of served) add(((cell.kinds ??= {})[kind] ??= { words: 0, shapes: 0 }), row);
       for (const tone of row.tones ?? []) if (LENS_TONES.includes(tone as never) && tone !== "plain") (cell.tones ??= {})[tone] = (cell.tones[tone] ?? 0) + row.n;
     }
     for (const tone of row.tones ?? []) tones[tone] = (tones[tone] ?? 0) + row.n;
@@ -334,6 +336,7 @@ export function styleShort(module: string, cell: StyleCell, offersTones: boolean
 }
 
 const STYLE_MAIN_KINDS = (lensDeferred as unknown as { styleMainKinds: Record<string, string[]> }).styleMainKinds;
+const STYLE_KINDLESS = (lensDeferred as unknown as { styleKindless: string[] }).styleKindless;
 const STYLE_NOT_OFFERED = (lensDeferred as unknown as { styleNotOffered: Record<string, Record<string, string>> }).styleNotOffered;
 
 /** The styles with targets (style tables brief §3). */

@@ -1,5 +1,5 @@
 {
- "townSelf": {"self": ["Appearing in {town}", "Crown of {town}", "Lamp of {town}", "Pearl of {town}", "Pride of {town}", "Rose of {town}", "{brandRoot} {town}", "{hNoun} of {town}", "{spNoun} of {town}", "{town} {dpNoun}", "{wrNoun} of {town}"], "other": ["Children of {town}", "New {town}", "Old {town}", "Scourge of {town}", "{town} Road"]},
+ "townSelf": {"self": ["Appearing in {town}", "Crown of {town}", "Lamp of {town}", "Pearl of {town}", "Pride of {town}", "Rose of {town}", "{brandRoot} {town}", "{hNoun} of {town}", "{jNoun} of {town}", "{spNoun} of {town}", "{town} {dpNoun}", "{wrNoun} of {town}"], "other": ["Children of {town}", "New {town}", "Old {town}", "Scourge of {town}", "{town} Road"]},
  "$comment": "Ships and spacecraft (docs/ships-and-spacecraft-brief.md). Built from the brief by build_vessels.py; lists are as the brief writes them.",
  "modules": {
   "ships": "ships and boats",
@@ -4578,6 +4578,20 @@
     "{hNoun} of {town}",
     "{beast:poss} Honour"
    ]
+  },
+  {
+   "key": "jolly",
+   "label": "jolly",
+   "settings": ["FH"],
+   "modules": ["ships"],
+   "description": "Merry beasts, teapots and good luck",
+   "tone": "light",
+   "name": [{"w": "Tipsy Griffin"}, {"w": "Giggling Kraken"}, {"w": "Merry Barnacle"}, {"w": "Lucky Teapot"}, {"w": "Bumbling Dragonet"}],
+   "pools": {
+    "jAdj": [{"w": "Merry"}, {"w": "Jolly"}, {"w": "Tipsy"}, {"w": "Lucky"}, {"w": "Giggling"}, {"w": "Bumbling"}, {"w": "Cheerful"}],
+    "jNoun": [{"w": "Barnacle"}, {"w": "Teapot"}, {"w": "Dumpling"}, {"w": "Kraken"}, {"w": "Gryphon"}, {"w": "Biscuit"}, {"w": "Pudding"}]
+   },
+   "shapes": ["{name}", "{jAdj} {jNoun}", "{jNoun} of {town}", "{beast:poss} Folly"]
   },
   {
    "key": "dark",

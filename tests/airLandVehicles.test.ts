@@ -786,9 +786,9 @@ test("§2.3: resets", () => {
 
 test("§13: styles by module", () => {
   const keys = (module: VesselModule, setting: "FH" | "MR" | "MF" | "SF", tech?: string) => availableStyles(module, groupSetting(setting === "FH" ? "fantasy" : setting === "SF" ? "scifi" : "modern", setting === "FH" || setting === "MF"), tech).map((s) => s.key);
-  assert.deepEqual(keys("aircraft", "FH", "AF").sort(), ["dark", "dwarven", "elven", "fpirate", "heroic", "steampunk"].sort());
+  assert.deepEqual(keys("aircraft", "FH", "AF").sort(), ["dark", "dwarven", "elven", "fpirate", "heroic", "jolly", "steampunk"].sort());
   assert.deepEqual(keys("aircraft", "FH", "A1").sort(), ["dark", "steampunk"].sort());
-  assert.deepEqual(keys("landVehicles", "FH", "LF").sort(), ["dark", "dwarven", "elven", "heroic", "steampunk"].sort());
+  assert.deepEqual(keys("landVehicles", "FH", "LF").sort(), ["dark", "dwarven", "elven", "heroic", "jolly", "steampunk"].sort());
   assert.deepEqual(keys("landVehicles", "FH", "L1").sort(), ["dark", "steampunk"].sort());
   assert.ok(!keys("aircraft", "MR").includes("oceanic") && !keys("landVehicles", "SF").includes("oceanic"));
   assert.ok(keys("aircraft", "SF").includes("sfexplore") && !keys("landVehicles", "SF").includes("sfexplore"));

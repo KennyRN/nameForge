@@ -22862,7 +22862,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2741,
+   "rowCount": 2764,
    "cultures": {
     "general": {
      "words": 0,
@@ -23381,23 +23381,90 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 105,
-     "shapes": 23,
-     "deferred": "7a-2"
+     "words": 124,
+     "shapes": 27,
+     "kinds": {
+      "war": {
+       "words": 124,
+       "shapes": 27
+      },
+      "merchant": {
+       "words": 124,
+       "shapes": 27
+      },
+      "explore": {
+       "words": 124,
+       "shapes": 27
+      }
+     },
+     "tones": {
+      "grand": 20,
+      "light": 23,
+      "grim": 40,
+      "strange": 45
+     }
     },
     "contemporary-fantasy": {
      "words": 21,
      "shapes": 3,
+     "kinds": {
+      "war": {
+       "words": 21,
+       "shapes": 3
+      },
+      "merchant": {
+       "words": 21,
+       "shapes": 3
+      },
+      "explore": {
+       "words": 21,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grim": 24
+     },
      "deferred": "7d"
     },
     "steampunk": {
      "words": 19,
      "shapes": 4,
+     "kinds": {
+      "war": {
+       "words": 19,
+       "shapes": 4
+      },
+      "merchant": {
+       "words": 19,
+       "shapes": 4
+      },
+      "explore": {
+       "words": 19,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 23
+     },
      "deferred": "7c"
     },
     "dieselpunk": {
      "words": 17,
      "shapes": 3,
+     "kinds": {
+      "war": {
+       "words": 17,
+       "shapes": 3
+      },
+      "merchant": {
+       "words": 17,
+       "shapes": 3
+      },
+      "explore": {
+       "words": 17,
+       "shapes": 3
+      }
+     },
      "deferred": "7d"
     },
     "cyberpunk": {
@@ -23408,30 +23475,66 @@
     "post-apocalyptic": {
      "words": 35,
      "shapes": 7,
+     "kinds": {
+      "war": {
+       "words": 35,
+       "shapes": 7
+      },
+      "merchant": {
+       "words": 35,
+       "shapes": 7
+      },
+      "explore": {
+       "words": 35,
+       "shapes": 7
+      }
+     },
+     "tones": {
+      "light": 21,
+      "grim": 21
+     },
      "deferred": "7d"
     },
     "space-opera": {
      "words": 89,
      "shapes": 18,
+     "kinds": {
+      "war": {
+       "words": 89,
+       "shapes": 18
+      },
+      "merchant": {
+       "words": 89,
+       "shapes": 18
+      },
+      "explore": {
+       "words": 89,
+       "shapes": 18
+      }
+     },
+     "tones": {
+      "grand": 23,
+      "strange": 66
+     },
      "deferred": "7b"
     }
    },
    "tones": {
-    "grand": 22,
-    "plain": 9,
-    "grim": 3,
-    "light": 11,
-    "strange": 4
+    "grand": 88,
+    "plain": 41,
+    "grim": 64,
+    "light": 75,
+    "strange": 115
    },
    "kinds": {
-    "war": 122,
-    "merchant": 122,
-    "passenger": 122,
-    "explore": 122,
-    "working": 122,
-    "yacht": 122,
-    "raider": 122,
-    "sacred": 122
+    "war": 126,
+    "merchant": 126,
+    "passenger": 126,
+    "explore": 126,
+    "working": 126,
+    "yacht": 126,
+    "raider": 126,
+    "sacred": 126
    },
    "roster": {
     "localKeys": [
@@ -24012,16 +24115,25 @@
     "high-fantasy": {
      "words": 21,
      "shapes": 3,
+     "tones": {
+      "grim": 24
+     },
      "notOffered": "high fantasy doesn't reach its eras"
     },
     "contemporary-fantasy": {
      "words": 21,
      "shapes": 3,
+     "tones": {
+      "grim": 24
+     },
      "deferred": "7d"
     },
     "steampunk": {
      "words": 19,
      "shapes": 4,
+     "tones": {
+      "grand": 23
+     },
      "deferred": "7c"
     },
     "dieselpunk": {
@@ -24037,20 +24149,28 @@
     "post-apocalyptic": {
      "words": 35,
      "shapes": 7,
+     "tones": {
+      "light": 21,
+      "grim": 21
+     },
      "deferred": "7d"
     },
     "space-opera": {
      "words": 89,
      "shapes": 18,
+     "tones": {
+      "grand": 23,
+      "strange": 66
+     },
      "deferred": "7b"
     }
    },
    "tones": {
-    "grand": 22,
-    "plain": 9,
-    "grim": 3,
-    "light": 11,
-    "strange": 4
+    "grand": 68,
+    "plain": 41,
+    "grim": 48,
+    "light": 52,
+    "strange": 70
    },
    "kinds": {
     "war": 119,
@@ -24102,7 +24222,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2371,
+   "rowCount": 2676,
    "cultures": {
     "general": {
      "words": 0,
@@ -24616,28 +24736,95 @@
     "EM": 267,
     "ST": 353,
     "MO": 382,
-    "NF": 11,
-    "IS": 11
+    "NF": 50,
+    "IS": 50
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 5,
-     "deferred": "7a-2"
+     "words": 105,
+     "shapes": 6,
+     "kinds": {
+      "war": {
+       "words": 105,
+       "shapes": 6
+      },
+      "transport": {
+       "words": 105,
+       "shapes": 6
+      },
+      "explore": {
+       "words": 105,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "light": 19,
+      "grand": 16,
+      "strange": 18,
+      "grim": 33
+     }
     },
     "contemporary-fantasy": {
-     "words": 0,
+     "words": 21,
      "shapes": 1,
+     "kinds": {
+      "war": {
+       "words": 21,
+       "shapes": 1
+      },
+      "transport": {
+       "words": 21,
+       "shapes": 1
+      },
+      "explore": {
+       "words": 21,
+       "shapes": 1
+      }
+     },
+     "tones": {
+      "grim": 21
+     },
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
+     "words": 19,
      "shapes": 1,
+     "kinds": {
+      "war": {
+       "words": 19,
+       "shapes": 1
+      },
+      "transport": {
+       "words": 19,
+       "shapes": 1
+      },
+      "explore": {
+       "words": 19,
+       "shapes": 1
+      }
+     },
+     "tones": {
+      "grand": 19
+     },
      "deferred": "7c"
     },
     "dieselpunk": {
-     "words": 0,
+     "words": 17,
      "shapes": 1,
+     "kinds": {
+      "war": {
+       "words": 17,
+       "shapes": 1
+      },
+      "transport": {
+       "words": 17,
+       "shapes": 1
+      },
+      "explore": {
+       "words": 17,
+       "shapes": 1
+      }
+     },
      "deferred": "7d"
     },
     "cyberpunk": {
@@ -24646,33 +24833,69 @@
      "deferred": "7d"
     },
     "post-apocalyptic": {
-     "words": 0,
+     "words": 35,
      "shapes": 2,
+     "kinds": {
+      "war": {
+       "words": 35,
+       "shapes": 2
+      },
+      "transport": {
+       "words": 35,
+       "shapes": 2
+      },
+      "explore": {
+       "words": 35,
+       "shapes": 2
+      }
+     },
+     "tones": {
+      "light": 17,
+      "grim": 18
+     },
      "deferred": "7d"
     },
     "space-opera": {
-     "words": 0,
+     "words": 89,
      "shapes": 4,
+     "kinds": {
+      "war": {
+       "words": 89,
+       "shapes": 4
+      },
+      "transport": {
+       "words": 89,
+       "shapes": 4
+      },
+      "explore": {
+       "words": 89,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 18,
+      "strange": 57
+     },
      "deferred": "7b"
     }
    },
    "tones": {
-    "grand": 1,
-    "plain": 1,
-    "grim": 2,
-    "light": 10,
-    "strange": 0
+    "grand": 54,
+    "plain": 26,
+    "grim": 53,
+    "light": 62,
+    "strange": 75
    },
    "kinds": {
-    "war": 40,
-    "bomber": 40,
-    "airliner": 40,
-    "transport": 40,
-    "explore": 40,
-    "private": 40,
-    "working": 40,
-    "state": 40,
-    "raider": 40
+    "war": 41,
+    "bomber": 41,
+    "airliner": 41,
+    "transport": 41,
+    "explore": 41,
+    "private": 41,
+    "working": 41,
+    "state": 41,
+    "raider": 41
    },
    "roster": {
     "localKeys": [
@@ -24711,7 +24934,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2557,
+   "rowCount": 2836,
    "cultures": {
     "general": {
      "words": 0,
@@ -25225,28 +25448,95 @@
     "EM": 292,
     "ST": 641,
     "MO": 570,
-    "NF": 11,
-    "IS": 11
+    "NF": 50,
+    "IS": 50
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 5,
-     "deferred": "7a-2"
+     "words": 93,
+     "shapes": 6,
+     "kinds": {
+      "locomotive": {
+       "words": 93,
+       "shapes": 6
+      },
+      "war": {
+       "words": 93,
+       "shapes": 6
+      },
+      "coach": {
+       "words": 93,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "light": 19,
+      "grand": 16,
+      "strange": 18,
+      "grim": 21
+     }
     },
     "contemporary-fantasy": {
-     "words": 0,
+     "words": 21,
      "shapes": 1,
+     "kinds": {
+      "locomotive": {
+       "words": 21,
+       "shapes": 1
+      },
+      "war": {
+       "words": 21,
+       "shapes": 1
+      },
+      "coach": {
+       "words": 21,
+       "shapes": 1
+      }
+     },
+     "tones": {
+      "grim": 21
+     },
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
+     "words": 19,
      "shapes": 1,
+     "kinds": {
+      "locomotive": {
+       "words": 19,
+       "shapes": 1
+      },
+      "war": {
+       "words": 19,
+       "shapes": 1
+      },
+      "coach": {
+       "words": 19,
+       "shapes": 1
+      }
+     },
+     "tones": {
+      "grand": 19
+     },
      "deferred": "7c"
     },
     "dieselpunk": {
-     "words": 0,
+     "words": 17,
      "shapes": 1,
+     "kinds": {
+      "locomotive": {
+       "words": 17,
+       "shapes": 1
+      },
+      "war": {
+       "words": 17,
+       "shapes": 1
+      },
+      "coach": {
+       "words": 17,
+       "shapes": 1
+      }
+     },
      "deferred": "7d"
     },
     "cyberpunk": {
@@ -25255,31 +25545,67 @@
      "deferred": "7d"
     },
     "post-apocalyptic": {
-     "words": 0,
+     "words": 35,
      "shapes": 2,
+     "kinds": {
+      "locomotive": {
+       "words": 35,
+       "shapes": 2
+      },
+      "war": {
+       "words": 35,
+       "shapes": 2
+      },
+      "coach": {
+       "words": 35,
+       "shapes": 2
+      }
+     },
+     "tones": {
+      "light": 17,
+      "grim": 18
+     },
      "deferred": "7d"
     },
     "space-opera": {
-     "words": 0,
+     "words": 75,
      "shapes": 3,
+     "kinds": {
+      "locomotive": {
+       "words": 75,
+       "shapes": 3
+      },
+      "war": {
+       "words": 75,
+       "shapes": 3
+      },
+      "coach": {
+       "words": 75,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 18,
+      "strange": 57
+     },
      "deferred": "7b"
     }
    },
    "tones": {
-    "grand": 4,
-    "plain": 0,
-    "grim": 5,
-    "light": 22,
-    "strange": 3
+    "grand": 57,
+    "plain": 25,
+    "grim": 44,
+    "light": 74,
+    "strange": 78
    },
    "kinds": {
-    "locomotive": 99,
-    "train": 99,
-    "war": 99,
-    "coach": 99,
-    "road": 99,
-    "wagon": 99,
-    "working": 99
+    "locomotive": 100,
+    "train": 100,
+    "war": 100,
+    "coach": 100,
+    "road": 100,
+    "wagon": 100,
+    "working": 100
    },
    "roster": {
     "localKeys": [
@@ -25499,41 +25825,41 @@
    "EM": 18248,
    "ST": 17627,
    "MO": 15836,
-   "NF": 881,
-   "IS": 1887
+   "NF": 959,
+   "IS": 1965
   },
   "styles": {
    "high-fantasy": {
-    "words": 1624,
-    "shapes": 568
+    "words": 1841,
+    "shapes": 574
    },
    "contemporary-fantasy": {
-    "words": 47,
+    "words": 89,
     "shapes": 243
    },
    "space-opera": {
-    "words": 178,
+    "words": 342,
     "shapes": 51
    },
    "steampunk": {
-    "words": 84,
+    "words": 122,
     "shapes": 66
    },
    "dieselpunk": {
-    "words": 34,
+    "words": 68,
     "shapes": 8
    },
    "post-apocalyptic": {
-    "words": 70,
+    "words": 140,
     "shapes": 18
    }
   },
   "tones": {
-   "grand": 954,
-   "plain": 672,
-   "grim": 834,
-   "light": 733,
-   "strange": 834
+   "grand": 1172,
+   "plain": 786,
+   "grim": 1030,
+   "light": 942,
+   "strange": 1161
   }
  },
  "thinPools": [

@@ -32,6 +32,13 @@ function techRows(module: string, techWords: R, prefix: string): CoverageRow[] {
   return out;
 }
 
+/** A style's own entries as rows: its names and pool words are words, its shapes are shapes; the style's tone is theirs (batch 7a-2). */
+function styleEntryRows(module: string, style: StyleDef & { tone?: string }): CoverageRow[] {
+  const tags = style.tone ? { t: [style.tone] } : {};
+  const row = (type: "word" | "shape") => styleRow(module, style.key, makeRow(tags, { module, source: `styles/${style.key}`, type }));
+  return [...style.name.map(() => row("word")), ...Object.values(style.pools).flatMap((pool) => pool.map(() => row("word"))), ...style.shapes.map(() => row("shape"))];
+}
+
 function vesselRows(module: "ships" | "spacecraft"): CoverageRow[] {
   const out: CoverageRow[] = [];
   out.push(...listRows(vesselData.shapes, { module, source: "shapes" }));
@@ -45,9 +52,7 @@ function vesselRows(module: "ships" | "spacecraft"): CoverageRow[] {
   out.push(...techRows(module, vesselData.techWords, module === "ships" ? "T" : "S"));
   for (const style of vesselData.styles as unknown as StyleDef[]) {
     if (!style.modules.includes(module)) continue;
-    for (const _ of style.name) out.push(styleRow(module, style.key, makeRow({}, { module, source: `styles/${style.key}`, type: "word" })));
-    for (const pool of Object.values(style.pools)) for (const _ of pool) out.push(styleRow(module, style.key, makeRow({}, { module, source: `styles/${style.key}`, type: "word" })));
-    for (const _ of style.shapes) out.push(styleRow(module, style.key, makeRow({}, { module, source: `styles/${style.key}`, type: "shape" })));
+    out.push(...styleEntryRows(module, style));
   }
   out.push(...north5cRows(module));
   return out;
@@ -68,6 +73,9 @@ function airLandRows(module: "aircraft" | "landVehicles"): CoverageRow[] {
     const value = byModule[module];
     if (value === undefined) continue;
     for (const _ of Array.isArray(value) ? value : [value]) out.push(styleRow(module, key, makeRow({}, { module, source: `styles/${key}`, type: "shape" })));
+    // The module draws the style's own names and pool words too (the vessels' style table), whatever the level offers it.
+    const own = (vesselData.styles as unknown as (StyleDef & { tone?: string })[]).find((s) => s.key === key);
+    if (own) out.push(...styleEntryRows(module, { ...own, shapes: [] }));
   }
   out.push(...north5cRows(module));
   return out;

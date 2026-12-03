@@ -3,6 +3,7 @@
 // tags, tone factor, invented people and places, possessives, repetition check and safeguards.
 // No Obsidian imports.
 
+import { foreignAnimalInBritain, phraseAfterPreposition, vesselStyleWords, WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -1210,10 +1211,14 @@ function generateVesselNamesUnmended(options: VesselOptions): VesselBatch {
   const guards = options.safeguards ?? { block: VESSEL_DATA.safeguards.block, flag: VESSEL_DATA.safeguards.flag, flagListBlocks: VESSEL_DATA.safeguards.flagListBlocks };
   const block = new Set([...guards.block, ...(guards.flagListBlocks ? guards.flag : [])].map(normForBlock));
   const ok = (text: string) => !breaksSaintsOrStones(text, options.culture, options.genre ?? "fantasy") && !block.has(normForBlock(text)) && !breaksVesselWords(text, options.module) && (options.people !== "invented" || noBracket(text));
+  // Style tables brief: a culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
+  const genre = options.genre ?? (isAirLand(options.module) ? "modern" : "fantasy");
+  const spread = new WordSpread(batch.names.length, { era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" }, vesselStyleWords());
+  for (const n of batch.names) spread.take(n.text);
   return {
     ...batch,
     names: applySignature(batch.names, options.module, options.culture, batch.seed, {
-      allowed: ok,
+      allowed: (text) => ok(text) && !phraseAfterPreposition(text, { era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" }) && !foreignAnimalInBritain(text, { culture: options.culture, era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" }) && spread.take(text),
       // A registration or a prefix (HMS) belongs to its craft: those keep their names.
       keep: (n) => !!n.code || !!n.prefix,
       set: (n, text) => ({ ...n, name: text, text }),
@@ -1367,11 +1372,12 @@ function generateVesselNamesCore(options: VesselOptions): VesselBatch {
   };
 
   const seen = new Set<string>();
+  const spread = new WordSpread(count, { era: "MD", fantastic: setting === "FH" }, vesselStyleWords());
   const names: VesselName[] = [];
   const add = (name: VesselName | undefined): boolean => {
     if (!name) return false;
     const key = name.text.toLowerCase();
-    if (seen.has(key)) return false;
+    if (seen.has(key) || phraseAfterPreposition(name.text, { era: "MD", fantastic: setting === "FH" }) || foreignAnimalInBritain(name.text, { culture: culture.key, era: "MD", fantastic: setting === "FH" }) || !spread.take(name.text)) return false;
     seen.add(key);
     names.push(name);
     return true;
@@ -1583,7 +1589,7 @@ function generateVesselNamesCore(options: VesselOptions): VesselBatch {
       const ctx = newCtx(level, fn);
       const built = renderPlan(ctx, pickWeighted(allowed, rng)!);
       const name = accept(built, result(ctx, built));
-      if (name && built && !seen.has(name.text.toLowerCase())) {
+      if (name && built && !seen.has(name.text.toLowerCase()) && spread.take(name.text)) {
         take(built, name);
         idle = 0;
       } else idle++;

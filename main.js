@@ -22053,8 +22053,12 @@ var lens_default = {
     tradeGuilds: ["craft", "merchant", "chartered"],
     adventureCompanies: ["company", "expedition", "hunters"],
     powerFactions: ["council", "faction", "secret"],
-    supernaturalCourts: ["fey", "blood", "pack"]
+    supernaturalCourts: ["fey", "blood", "pack"],
+    ships: ["war", "merchant", "explore"],
+    aircraft: ["war", "transport", "explore"],
+    landVehicles: ["locomotive", "war", "coach"]
   },
+  styleKindless: ["ships", "aircraft", "landVehicles"],
   styleNotOffered: {
     "*": {
       settlementKit: "built from other modules",
@@ -23936,6 +23940,11 @@ var lens_default = {
       },
       vessel: {
         heroic: [
+          {
+            style: "high-fantasy"
+          }
+        ],
+        jolly: [
           {
             style: "high-fantasy"
           }
@@ -80655,6 +80664,10 @@ var vehicles_air_land_default = {
     }
   },
   styles: {
+    jolly: {
+      aircraft: "AF",
+      landVehicles: "LF"
+    },
     heroic: {
       aircraft: "AF",
       landVehicles: "LF"
@@ -81189,7 +81202,7 @@ var vehicles_air_land_default = {
 
 // src/data/vessels.json
 var vessels_default = {
-  townSelf: { self: ["Appearing in {town}", "Crown of {town}", "Lamp of {town}", "Pearl of {town}", "Pride of {town}", "Rose of {town}", "{brandRoot} {town}", "{hNoun} of {town}", "{spNoun} of {town}", "{town} {dpNoun}", "{wrNoun} of {town}"], other: ["Children of {town}", "New {town}", "Old {town}", "Scourge of {town}", "{town} Road"] },
+  townSelf: { self: ["Appearing in {town}", "Crown of {town}", "Lamp of {town}", "Pearl of {town}", "Pride of {town}", "Rose of {town}", "{brandRoot} {town}", "{hNoun} of {town}", "{jNoun} of {town}", "{spNoun} of {town}", "{town} {dpNoun}", "{wrNoun} of {town}"], other: ["Children of {town}", "New {town}", "Old {town}", "Scourge of {town}", "{town} Road"] },
   $comment: "Ships and spacecraft (docs/ships-and-spacecraft-brief.md). Built from the brief by build_vessels.py; lists are as the brief writes them.",
   modules: {
     ships: "ships and boats",
@@ -85768,6 +85781,20 @@ var vessels_default = {
         "{hNoun} of {town}",
         "{beast:poss} Honour"
       ]
+    },
+    {
+      key: "jolly",
+      label: "jolly",
+      settings: ["FH"],
+      modules: ["ships"],
+      description: "Merry beasts, teapots and good luck",
+      tone: "light",
+      name: [{ w: "Tipsy Griffin" }, { w: "Giggling Kraken" }, { w: "Merry Barnacle" }, { w: "Lucky Teapot" }, { w: "Bumbling Dragonet" }],
+      pools: {
+        jAdj: [{ w: "Merry" }, { w: "Jolly" }, { w: "Tipsy" }, { w: "Lucky" }, { w: "Giggling" }, { w: "Bumbling" }, { w: "Cheerful" }],
+        jNoun: [{ w: "Barnacle" }, { w: "Teapot" }, { w: "Dumpling" }, { w: "Kraken" }, { w: "Gryphon" }, { w: "Biscuit" }, { w: "Pudding" }]
+      },
+      shapes: ["{name}", "{jAdj} {jNoun}", "{jNoun} of {town}", "{beast:poss} Folly"]
     },
     {
       key: "dark",
@@ -97268,6 +97295,8 @@ var PHRASE_AFTER_PREPOSITION = /\b(?:of|to|from|at|by|Above|Below|Near|Beyond|Un
 var ENGLISH_LAND = /\b(?:Fens?|Burn|Beck|Wolds?|Weald|Dales?|Fells?|Tor|Shires?|Parish|Mere|Tarn|Combe|Howe)\b/;
 var NOT_BRITISH_ANIMALS = /\b(?:Elephant|Zebra|Lion|Saiga|Bison|Antelope|Gazelle|Buffalo|Marmot|Tiger|Leopard|Monkey|Crocodile|Hippo|Jaguar)\b/;
 var isBritish = (culture) => inCultureGroup("british", culture, "MD");
+var phraseAfterPreposition = (text, where2) => isHighFantasy(where2) && PHRASE_AFTER_PREPOSITION.test(text);
+var foreignAnimalInBritain = (text, where2) => !!where2.culture && isHighFantasy(where2) && isBritish(where2.culture) && NOT_BRITISH_ANIMALS.test(text);
 function neutralFolk(draw3, where2) {
   let folk = draw3();
   if (!isHighFantasy(where2) || isBritish(where2.culture)) return folk;
@@ -97284,19 +97313,36 @@ function styleWords2() {
   }
   return STYLE_WORDS;
 }
+var VESSEL_WORDS;
+function vesselStyleWords() {
+  var _a10;
+  if (!VESSEL_WORDS) {
+    const own = lens_default.mappings.styles.vessel;
+    const ordinary2 = /* @__PURE__ */ new Set();
+    const lists = [vessels_default.lists, vehicles_air_land_default.lists, ...Object.values(vehicles_air_land_default.moduleLists)];
+    for (const src of lists) for (const entries of Object.values(src)) for (const e of entries) ordinary2.add(String(typeof e === "object" && e ? e.w : e).toLowerCase());
+    const words = /* @__PURE__ */ new Set();
+    for (const st of vessels_default.styles) if ((_a10 = own[st.key]) == null ? void 0 : _a10.some((r) => r.style === "high-fantasy")) {
+      for (const pool3 of Object.values(st.pools)) for (const e of pool3) if (/^\p{Lu}/u.test(e.w) && !ordinary2.has(e.w.toLowerCase())) words.add(e.w);
+    }
+    VESSEL_WORDS = [...words].map((w) => [w.toLowerCase(), new RegExp(`(?<![\\p{L}-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "iu")]);
+  }
+  return VESSEL_WORDS;
+}
 var WordSpread = class {
-  constructor(count, where2) {
+  constructor(count, where2, only) {
     this.where = where2;
+    this.only = only;
     this.used = /* @__PURE__ */ new Map();
     this.allowed = Math.max(1, Math.floor(count / 10));
   }
   /** Whether the name may join the batch; if so its words are counted. */
   take(text) {
-    var _a10, _b4;
+    var _a10, _b4, _c4;
     if (!isHighFantasy(this.where)) return true;
-    const found = new Set(styleWords2().filter(([, re]) => re.test(text)).map(([w]) => w));
-    for (const w of found) if (((_a10 = this.used.get(w)) != null ? _a10 : 0) >= this.allowed) return false;
-    for (const w of found) this.used.set(w, ((_b4 = this.used.get(w)) != null ? _b4 : 0) + 1);
+    const found = new Set(((_a10 = this.only) != null ? _a10 : styleWords2()).filter(([, re]) => re.test(text)).map(([w]) => w));
+    for (const w of found) if (((_b4 = this.used.get(w)) != null ? _b4 : 0) >= this.allowed) return false;
+    for (const w of found) this.used.set(w, ((_c4 = this.used.get(w)) != null ? _c4 : 0) + 1);
     return true;
   }
 };
@@ -127901,7 +127947,7 @@ function generateVesselNames(options) {
   return mendBatch(generateVesselNamesUnmended(withoutFantasy(options)));
 }
 function generateVesselNamesUnmended(options) {
-  var _a10;
+  var _a10, _b4;
   const batch = generateVesselNamesCore(options);
   if (options.signature === false || fillModeOf(options.people) || options.series || options.context || options.module === "spacecraft" || options.function || options.naming === "types" || options.style && options.style !== "none" || options.shape) return batch;
   const guards = (_a10 = options.safeguards) != null ? _a10 : { block: VESSEL_DATA.safeguards.block, flag: VESSEL_DATA.safeguards.flag, flagListBlocks: VESSEL_DATA.safeguards.flagListBlocks };
@@ -127910,10 +127956,13 @@ function generateVesselNamesUnmended(options) {
     var _a11;
     return !breaksSaintsOrStones(text, options.culture, (_a11 = options.genre) != null ? _a11 : "fantasy") && !block.has(normForBlock(text)) && !breaksVesselWords(text, options.module) && (options.people !== "invented" || noBracket(text));
   };
+  const genre = (_b4 = options.genre) != null ? _b4 : isAirLand(options.module) ? "modern" : "fantasy";
+  const spread = new WordSpread(batch.names.length, { era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" }, vesselStyleWords());
+  for (const n of batch.names) spread.take(n.text);
   return {
     ...batch,
     names: applySignature(batch.names, options.module, options.culture, batch.seed, {
-      allowed: ok,
+      allowed: (text) => ok(text) && !phraseAfterPreposition(text, { era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" }) && !foreignAnimalInBritain(text, { culture: options.culture, era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" }) && spread.take(text),
       // A registration or a prefix (HMS) belongs to its craft: those keep their names.
       keep: (n) => !!n.code || !!n.prefix,
       set: (n, text) => ({ ...n, name: text, text }),
@@ -128046,11 +128095,12 @@ function generateVesselNamesCore(options) {
     return void 0;
   };
   const seen = /* @__PURE__ */ new Set();
+  const spread = new WordSpread(count, { era: "MD", fantastic: setting === "FH" }, vesselStyleWords());
   const names = [];
   const add2 = (name) => {
     if (!name) return false;
     const key2 = name.text.toLowerCase();
-    if (seen.has(key2)) return false;
+    if (seen.has(key2) || phraseAfterPreposition(name.text, { era: "MD", fantastic: setting === "FH" }) || foreignAnimalInBritain(name.text, { culture: culture.key, era: "MD", fantastic: setting === "FH" }) || !spread.take(name.text)) return false;
     seen.add(key2);
     names.push(name);
     return true;
@@ -128238,7 +128288,7 @@ function generateVesselNamesCore(options) {
       const ctx = newCtx4(level, fn);
       const built = renderPlan(ctx, pickWeighted7(allowed, rng));
       const name = accept(built, result(ctx, built));
-      if (name && built && !seen.has(name.text.toLowerCase())) {
+      if (name && built && !seen.has(name.text.toLowerCase()) && spread.take(name.text)) {
         take(built, name);
         idle = 0;
       } else idle++;

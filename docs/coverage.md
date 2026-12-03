@@ -143,8 +143,8 @@ Era-restricted entries per module (target 12 per era the module offers). Land mo
 | supernatural courts and hosts | 273 | 349 | 210 | 210 | 302 | **0** | **0** |
 | ships and boats | 242 | 287 | 434 | 382 | 235 | 51 | 51 |
 | spacecraft and stations | **0** | **0** | **0** | **0** | **0** | 67 | 59 |
-| aircraft and airships | 225 | 267 | 267 | 353 | 382 | **11** | **11** |
-| land vehicles | 226 | 265 | 292 | 641 | 570 | **11** | **11** |
+| aircraft and airships | 225 | 267 | 267 | 353 | 382 | 50 | 50 |
+| land vehicles | 226 | 265 | 292 | 641 | 570 | 50 | 50 |
 
 Style (words/shapes; target 16 and 4). A style counts only the shared entries tagged for it: a culture's own fantastic entry counts for the culture. A style also needs its words and shapes in each of a module's three main kinds, and its tones. Realistic is the default and low fantasy reads as it, so neither has a target. A cell below target is deferred to the batch that writes the style.
 
@@ -194,10 +194,10 @@ Style (words/shapes; target 16 and 4). A style counts only the shared entries ta
 | adventurers and explorers | 107/28 | 0/19 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | powers and factions | 133/16 | 0/7 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | supernatural courts and hosts | 107/85 | 0/76 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| ships and boats | 105/23 (deferred: 7a-2) | 21/3 (deferred: 7d) | 19/4 (deferred: 7c) | 17/3 (deferred: 7d) | 0/0 (deferred: 7d) | 35/7 (deferred: 7d) | 89/18 (deferred: 7b) |
+| ships and boats | 124/27 | 21/3 (deferred: 7d) | 19/4 (deferred: 7c) | 17/3 (deferred: 7d) | 0/0 (deferred: 7d) | 35/7 (deferred: 7d) | 89/18 (deferred: 7b) |
 | spacecraft and stations | not offered: high fantasy doesn't reach its eras | 21/3 (deferred: 7d) | 19/4 (deferred: 7c) | 17/3 (deferred: 7d) | 0/0 (deferred: 7d) | 35/7 (deferred: 7d) | 89/18 (deferred: 7b) |
-| aircraft and airships | 0/5 (deferred: 7a-2) | 0/1 (deferred: 7d) | 0/1 (deferred: 7c) | 0/1 (deferred: 7d) | 0/0 (deferred: 7d) | 0/2 (deferred: 7d) | 0/4 (deferred: 7b) |
-| land vehicles | 0/5 (deferred: 7a-2) | 0/1 (deferred: 7d) | 0/1 (deferred: 7c) | 0/1 (deferred: 7d) | 0/0 (deferred: 7d) | 0/2 (deferred: 7d) | 0/3 (deferred: 7b) |
+| aircraft and airships | 105/6 | 21/1 (deferred: 7d) | 19/1 (deferred: 7c) | 17/1 (deferred: 7d) | 0/0 (deferred: 7d) | 35/2 (deferred: 7d) | 89/4 (deferred: 7b) |
+| land vehicles | 93/6 | 21/1 (deferred: 7d) | 19/1 (deferred: 7c) | 17/1 (deferred: 7d) | 0/0 (deferred: 7d) | 35/2 (deferred: 7d) | 75/3 (deferred: 7b) |
 
 ## 3. Module × tone
 
@@ -249,10 +249,10 @@ Tagged entries per tone (target 8 for grand, grim, light and strange; plain is t
 | adventurers and explorers | 52 | 39 | 45 | 28 | 36 |
 | powers and factions | 68 | 70 | 41 | 38 | 66 |
 | supernatural courts and hosts | 75 | 30 | 48 | 31 | 78 |
-| ships and boats | 22 | 9 | **3** | 11 | **4** |
-| spacecraft and stations | 22 | 9 | **3** | 11 | **4** |
-| aircraft and airships | **1** | 1 | **2** | 10 | **0** |
-| land vehicles | **4** | 0 | **5** | 22 | **3** |
+| ships and boats | 88 | 41 | 64 | 75 | 115 |
+| spacecraft and stations | 68 | 41 | 48 | 52 | 70 |
+| aircraft and airships | 54 | 26 | 53 | 62 | 75 |
+| land vehicles | 57 | 25 | 44 | 74 | 78 |
 
 ## 4. Module × region
 
@@ -325,10 +325,10 @@ Shapes open to every culture, per kind (target 6). A shape that names no kind co
 - **adventurers and explorers**: company 14, expedition 12, hunters 11
 - **powers and factions**: council 12, faction 12, secret 17, rebels 17, league 8, agency 15, house 7
 - **supernatural courts and hosts**: fey 15, blood 17, pack 17, spirit 12, undead 7, demon 11, celestial 6
-- **ships and boats**: war 122, merchant 122, passenger 122, explore 122, working 122, yacht 122, raider 122, sacred 122
+- **ships and boats**: war 126, merchant 126, passenger 126, explore 126, working 126, yacht 126, raider 126, sacred 126
 - **spacecraft and stations**: war 119, merchant 119, passenger 119, explore 119, working 119, yacht 119, raider 119, sacred 119, colony 119, station 119
-- **aircraft and airships**: war 40, bomber 40, airliner 40, transport 40, explore 40, private 40, working 40, state 40, raider 40
-- **land vehicles**: locomotive 99, train 99, war 99, coach 99, road 99, wagon 99, working 99
+- **aircraft and airships**: war 41, bomber 41, airliner 41, transport 41, explore 41, private 41, working 41, state 41, raider 41
+- **land vehicles**: locomotive 100, train 100, war 100, coach 100, road 100, wagon 100, working 100
 
 ## 6. Thin pools
 
@@ -1059,26 +1059,26 @@ Distinct entries across the reported modules; a shared pool counts once.
 | EM early modern | 18248 |
 | ST steam age | 17627 |
 | MO modern | 15836 |
-| NF near future | 881 |
-| IS interstellar | 1887 |
+| NF near future | 959 |
+| IS interstellar | 1965 |
 
 | style | words | shapes |
 | --- | --- | --- |
-| high or epic fantasy | 1624 | 568 |
-| contemporary fantasy | 47 | 243 |
-| steampunk | 84 | 66 |
-| dieselpunk | 34 | 8 |
+| high or epic fantasy | 1841 | 574 |
+| contemporary fantasy | 89 | 243 |
+| steampunk | 122 | 66 |
+| dieselpunk | 68 | 8 |
 | cyberpunk | 0 | 0 |
-| post-apocalyptic | 70 | 18 |
-| space opera | 178 | 51 |
+| post-apocalyptic | 140 | 18 |
+| space opera | 342 | 51 |
 
 | tone | entries |
 | --- | --- |
-| grand | 954 |
-| plain | 672 |
-| grim | 834 |
-| light | 733 |
-| strange | 834 |
+| grand | 1172 |
+| plain | 786 |
+| grim | 1030 |
+| light | 942 |
+| strange | 1161 |
 
 
 ## Shared tables

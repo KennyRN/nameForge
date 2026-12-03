@@ -930,8 +930,12 @@
   "tradeGuilds": ["craft", "merchant", "chartered"],
   "adventureCompanies": ["company", "expedition", "hunters"],
   "powerFactions": ["council", "faction", "secret"],
-  "supernaturalCourts": ["fey", "blood", "pack"]
+  "supernaturalCourts": ["fey", "blood", "pack"],
+  "ships": ["war", "merchant", "explore"],
+  "aircraft": ["war", "transport", "explore"],
+  "landVehicles": ["locomotive", "war", "coach"]
  },
+ "styleKindless": ["ships", "aircraft", "landVehicles"],
  "styleNotOffered": {
   "*": {
    "settlementKit": "built from other modules",
@@ -2813,6 +2817,11 @@
    },
    "vessel": {
     "heroic": [
+     {
+      "style": "high-fantasy"
+     }
+    ],
+    "jolly": [
      {
       "style": "high-fantasy"
      }

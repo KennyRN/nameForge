@@ -5038,6 +5038,10 @@
   }
  },
  "styles": {
+  "jolly": {
+   "aircraft": "AF",
+   "landVehicles": "LF"
+  },
   "heroic": {
    "aircraft": "AF",
    "landVehicles": "LF"

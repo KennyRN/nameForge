@@ -4,6 +4,9 @@
 import { inCultureGroup } from "./lens";
 import { styleFor } from "./styleLayer";
 import vocabData from "./data/settlement-vocab.json";
+import vesselData from "./data/vessels.json";
+import lensData from "./data/lens.json";
+import airLandData from "./data/vehicles-air-land.json";
 
 export const isHighFantasy = (where: { era?: string; fantastic?: boolean }): boolean => styleFor(where.era, where.fantastic) === "high-fantasy";
 
@@ -20,6 +23,12 @@ export const ENGLISH_LAND = /\b(?:Fens?|Burn|Beck|Wolds?|Weald|Dales?|Fells?|Tor
 export const NOT_BRITISH_ANIMALS = /\b(?:Elephant|Zebra|Lion|Saiga|Bison|Antelope|Gazelle|Buffalo|Marmot|Tiger|Leopard|Monkey|Crocodile|Hippo|Jaguar)\b/;
 
 export const isBritish = (culture: string): boolean => inCultureGroup("british", culture, "MD");
+
+/** Whether a name in high fantasy has a phrase name after a preposition (the faults the style layer rejects). */
+export const phraseAfterPreposition = (text: string, where: { era?: string; fantastic?: boolean }): boolean => isHighFantasy(where) && PHRASE_AFTER_PREPOSITION.test(text);
+
+/** Whether a name in high fantasy gives a British culture an animal of another land ("Elephant" among Welsh ships). */
+export const foreignAnimalInBritain = (text: string, where: { culture?: string; era?: string; fantastic?: boolean }): boolean => !!where.culture && isHighFantasy(where) && isBritish(where.culture) && NOT_BRITISH_ANIMALS.test(text);
 
 /** A people for `{folk}`: in high fantasy, a culture outside Britain draws again rather than take one named with an English land word. */
 export function neutralFolk(draw: () => string | undefined, where: { culture: string; era?: string; fantastic?: boolean }): string | undefined {
@@ -46,16 +55,32 @@ function styleWords(): [string, RegExp][] {
  * Over a batch of high fantasy, no style word appears in more than one name in ten (at least once): a name that would repeat one beyond that is drawn again. A batch
  * of twelve takes each word once, so over any seeds a word is at most 1 name in 12. Nothing here draws from a random stream, and other styles are never touched.
  */
+let VESSEL_WORDS: [string, RegExp][] | undefined;
+/** The pool words of the vessels' own high-fantasy styles (heroic, elven, jolly…): the words ships, aircraft and land vehicles are spread-checked on, in place of the shared lists'. */
+export function vesselStyleWords(): [string, RegExp][] {
+  if (!VESSEL_WORDS) {
+    const own = (lensData as unknown as { mappings: { styles: { vessel: Record<string, { style: string }[]> } } }).mappings.styles.vessel;
+    // A pool word the ordinary lists also hold (Saint, Star, Wind, Silver) is ordinary vocabulary and not counted.
+    const ordinary = new Set<string>();
+    const lists = [(vesselData as unknown as { lists: Record<string, unknown[]> }).lists, (airLandData as unknown as { lists: Record<string, unknown[]> }).lists, ...Object.values((airLandData as unknown as { moduleLists: Record<string, Record<string, unknown[]>> }).moduleLists)];
+    for (const src of lists) for (const entries of Object.values(src)) for (const e of entries) ordinary.add(String(typeof e === "object" && e ? (e as { w: string }).w : e).toLowerCase());
+    const words = new Set<string>();
+    for (const st of (vesselData as unknown as { styles: { key: string; pools: Record<string, { w: string }[]> }[] }).styles) if (own[st.key]?.some((r) => r.style === "high-fantasy")) for (const pool of Object.values(st.pools)) for (const e of pool) if (/^\p{Lu}/u.test(e.w) && !ordinary.has(e.w.toLowerCase())) words.add(e.w);
+    VESSEL_WORDS = [...words].map((w) => [w.toLowerCase(), new RegExp(`(?<![\\p{L}-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "iu")]);
+  }
+  return VESSEL_WORDS;
+}
+
 export class WordSpread {
   private readonly used = new Map<string, number>();
   private readonly allowed: number;
-  constructor(count: number, private readonly where: { era?: string; fantastic?: boolean }) {
+  constructor(count: number, private readonly where: { era?: string; fantastic?: boolean }, private readonly only?: [string, RegExp][]) {
     this.allowed = Math.max(1, Math.floor(count / 10));
   }
   /** Whether the name may join the batch; if so its words are counted. */
   take(text: string): boolean {
     if (!isHighFantasy(this.where)) return true;
-    const found = new Set(styleWords().filter(([, re]) => re.test(text)).map(([w]) => w));
+    const found = new Set((this.only ?? styleWords()).filter(([, re]) => re.test(text)).map(([w]) => w));
     for (const w of found) if ((this.used.get(w) ?? 0) >= this.allowed) return false;
     for (const w of found) this.used.set(w, (this.used.get(w) ?? 0) + 1);
     return true;
