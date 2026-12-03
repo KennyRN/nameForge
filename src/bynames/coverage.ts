@@ -51,6 +51,8 @@ function familyRows(): CoverageRow[] {
       out.push(...listRows(forms, { module, source: `family/cultures/${culture}`, kind, culture }));
     }
   }
+  // Batch 7a-2: the shared high-fantasy forms, by kind (no culture: every culture draws them in high fantasy).
+  for (const [kind, forms] of Object.entries((bynameData.family as unknown as { styleForms: Record<string, unknown[]> }).styleForms)) out.push(...listRows(forms, { module, source: "family/styleForms", kind }));
   out.push(...wordListRows(LISTS, listsUsed(LISTS, bynameData.family), { module }));
   // Brief 6c: for the family-first cultures the module's own words are the native surnames (the native and mixed settings), counted here.
   const nativeSurnames = { chinese: LISTS.chineseFamily, japanese: LISTS.japaneseFamily, korean: LISTS.koreanFamily };

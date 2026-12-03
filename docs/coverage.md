@@ -176,13 +176,13 @@ Style (words/shapes; target 16 and 4). A style counts only the shared entries ta
 | coasts and islands | 133/10 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | sea charts | 133/11 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | hyperspace charts | not offered: high fantasy doesn't reach its eras | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| epithets and bynames | 0/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| titles and honourifics | 0/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| family names | 0/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| epithets and bynames | 107/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| titles and honourifics | 107/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| family names | 107/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | arms and armour | 6/16 (deferred: 7a-2) | 1/10 (deferred: 7d) | 0/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | treasures and regalia | 1/13 (deferred: 7a-2) | 0/11 (deferred: 7d) | 0/4 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | books and writings | 1/6 (deferred: 7a-2) | 0/6 (deferred: 7d) | 0/2 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| realms and polities | 0/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| realms and polities | 133/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | peoples and tongues | 0/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | deities | 4/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 0/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | sacred places | 129/4 | 0/0 (deferred: 7d) | 0/2 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
@@ -231,13 +231,13 @@ Tagged entries per tone (target 8 for grand, grim, light and strange; plain is t
 | coasts and islands | 34 | 14 | 48 | 45 | 31 |
 | sea charts | 31 | 18 | 38 | 37 | 34 |
 | hyperspace charts | **2** | 8 | 9 | **2** | 13 |
-| epithets and bynames | 60 | 34 | 49 | 49 | 30 |
-| titles and honourifics | **1** | 1 | **0** | **0** | **0** |
-| family names | **6** | 6 | **3** | 17 | **2** |
+| epithets and bynames | 82 | 34 | 71 | 70 | 52 |
+| titles and honourifics | 23 | 1 | 22 | 21 | 22 |
+| family names | 28 | 6 | 25 | 38 | 24 |
 | arms and armour | **0** | 0 | 16 | 8 | **4** |
 | treasures and regalia | **0** | 0 | 8 | **3** | **4** |
 | books and writings | **0** | 0 | **6** | **3** | **2** |
-| realms and polities | **7** | 14 | 8 | **2** | **7** |
+| realms and polities | 34 | 14 | 35 | 28 | 34 |
 | peoples and tongues | **2** | 3 | **2** | **3** | **0** |
 | deities | **2** | 0 | **4** | **2** | 14 |
 | sacred places | 26 | 1 | 29 | 29 | 34 |
@@ -308,13 +308,13 @@ Shapes open to every culture, per kind (target 6). A shape that names no kind co
 - **coasts and islands**: headland 18, cliff 19, beach 13, cove 14, island 22, coast 11
 - **sea charts**: bank 20, reef 19, deep 11, race 16, roads 8, channel 7
 - **hyperspace charts**: waters 10, shore 17, shoal 21, deep 21, strait 14, current 29, calm 15, divide 19, weather 9
-- **epithets and bynames**: **character 3**, **body 3**, **deeds 2**, **beast 5**, **mystic 2**, **place 2**, **compound 3**, **nickname 1**, **dayName 1**
-- **titles and honourifics**: **rank 1**, **office 4**, **style 1**
-- **family names**: **patronymic 3**, **occupational 1**, **place 2**, **descriptive 1**, **inherited 0**, **clan 1**
+- **epithets and bynames**: character 6, **body 3**, **deeds 5**, **beast 5**, **mystic 5**, **place 2**, **compound 3**, **nickname 1**, **dayName 1**
+- **titles and honourifics**: **rank 4**, office 7, **style 4**
+- **family names**: patronymic 6, **occupational 4**, **place 5**, **descriptive 1**, **inherited 0**, **clan 1**
 - **arms and armour**: sword 24, axe 18, spear 19, bow 15, mace 13, knife 17, shield 12, armour 15, gun 20, cannon 22
 - **treasures and regalia**: crown 15, ring 16, jewel 17, torc 10, cup 13, instrument 13, sceptre 13, banner 17, seat 17, bell 16, **relic 5**, mirror 15
 - **books and writings**: chronicle 17, lay 11, law 13, holy 8, lore 12, **grimoire 5**, paper 9, **log 1**
-- **realms and polities**: territorial 25, merchant 31, religious 30, military 31, colonial 33, outlaw 29, peoples 25, corporate 35
+- **realms and polities**: territorial 28, merchant 31, religious 33, military 34, colonial 33, outlaw 29, peoples 25, corporate 35
 - **deities**: deity 18, pantheon 12
 - **sacred places**: place 16
 - **tribes and kin groups**: regional 18, settlement 18, kin 18, dynasty 18, confederation 18, warband 18, migrant 18, frontier 18, sanctuary 18, moiety 18, occupational 18
@@ -1064,7 +1064,7 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | style | words | shapes |
 | --- | --- | --- |
-| high or epic fantasy | 1841 | 574 |
+| high or epic fantasy | 2295 | 610 |
 | contemporary fantasy | 89 | 243 |
 | steampunk | 122 | 66 |
 | dieselpunk | 68 | 8 |
@@ -1074,11 +1074,11 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | tone | entries |
 | --- | --- |
-| grand | 1172 |
+| grand | 1265 |
 | plain | 786 |
-| grim | 1030 |
-| light | 942 |
-| strange | 1161 |
+| grim | 1123 |
+| light | 1031 |
+| strange | 1254 |
 
 
 ## Shared tables

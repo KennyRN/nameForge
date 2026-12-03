@@ -13287,7 +13287,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2697,
+   "rowCount": 2813,
    "cultures": {
     "general": {
      "words": 0,
@@ -13707,9 +13707,28 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7a-2"
+     "words": 107,
+     "shapes": 9,
+     "kinds": {
+      "character": {
+       "words": 8,
+       "shapes": 3
+      },
+      "deeds": {
+       "words": 8,
+       "shapes": 3
+      },
+      "mystic": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 22,
+      "grim": 22,
+      "light": 21,
+      "strange": 22
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -13743,18 +13762,18 @@
     }
    },
    "tones": {
-    "grand": 60,
+    "grand": 82,
     "plain": 34,
-    "grim": 49,
-    "light": 49,
-    "strange": 30
+    "grim": 71,
+    "light": 70,
+    "strange": 52
    },
    "kinds": {
-    "character": 3,
+    "character": 6,
     "body": 3,
-    "deeds": 2,
+    "deeds": 5,
     "beast": 5,
-    "mystic": 2,
+    "mystic": 5,
     "place": 2,
     "compound": 3,
     "nickname": 1,
@@ -13787,7 +13806,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2344,
+   "rowCount": 2460,
    "cultures": {
     "general": {
      "words": 0,
@@ -14207,9 +14226,28 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7a-2"
+     "words": 107,
+     "shapes": 9,
+     "kinds": {
+      "rank": {
+       "words": 8,
+       "shapes": 3
+      },
+      "office": {
+       "words": 8,
+       "shapes": 3
+      },
+      "style": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 22,
+      "grim": 22,
+      "light": 21,
+      "strange": 22
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -14243,16 +14281,16 @@
     }
    },
    "tones": {
-    "grand": 1,
+    "grand": 23,
     "plain": 1,
-    "grim": 0,
-    "light": 0,
-    "strange": 0
+    "grim": 22,
+    "light": 21,
+    "strange": 22
    },
    "kinds": {
-    "rank": 1,
-    "office": 4,
-    "style": 1
+    "rank": 4,
+    "office": 7,
+    "style": 4
    },
    "roster": {
     "localKeys": [],
@@ -14281,7 +14319,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2638,
+   "rowCount": 2754,
    "cultures": {
     "general": {
      "words": 0,
@@ -14702,9 +14740,28 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7a-2"
+     "words": 107,
+     "shapes": 9,
+     "kinds": {
+      "patronymic": {
+       "words": 8,
+       "shapes": 3
+      },
+      "occupational": {
+       "words": 8,
+       "shapes": 3
+      },
+      "place": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 22,
+      "grim": 22,
+      "light": 21,
+      "strange": 22
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -14738,16 +14795,16 @@
     }
    },
    "tones": {
-    "grand": 6,
+    "grand": 28,
     "plain": 6,
-    "grim": 3,
-    "light": 17,
-    "strange": 2
+    "grim": 25,
+    "light": 38,
+    "strange": 24
    },
    "kinds": {
-    "patronymic": 3,
-    "occupational": 1,
-    "place": 2,
+    "patronymic": 6,
+    "occupational": 4,
+    "place": 5,
     "descriptive": 1,
     "inherited": 0,
     "clan": 1
@@ -16282,7 +16339,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2315,
+   "rowCount": 2457,
    "cultures": {
     "general": {
      "words": 0,
@@ -16702,9 +16759,28 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7a-2"
+     "words": 133,
+     "shapes": 9,
+     "tones": {
+      "grand": 27,
+      "grim": 27,
+      "light": 26,
+      "strange": 27
+     },
+     "kinds": {
+      "territorial": {
+       "words": 8,
+       "shapes": 3
+      },
+      "religious": {
+       "words": 8,
+       "shapes": 3
+      },
+      "military": {
+       "words": 8,
+       "shapes": 3
+      }
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -16738,17 +16814,17 @@
     }
    },
    "tones": {
-    "grand": 7,
+    "grand": 34,
     "plain": 14,
-    "grim": 8,
-    "light": 2,
-    "strange": 7
+    "grim": 35,
+    "light": 28,
+    "strange": 34
    },
    "kinds": {
-    "territorial": 25,
+    "territorial": 28,
     "merchant": 31,
-    "religious": 30,
-    "military": 31,
+    "religious": 33,
+    "military": 34,
     "colonial": 33,
     "outlaw": 29,
     "peoples": 25,
@@ -25830,8 +25906,8 @@
   },
   "styles": {
    "high-fantasy": {
-    "words": 1841,
-    "shapes": 574
+    "words": 2295,
+    "shapes": 610
    },
    "contemporary-fantasy": {
     "words": 89,
@@ -25855,11 +25931,11 @@
    }
   },
   "tones": {
-   "grand": 1172,
+   "grand": 1265,
    "plain": 786,
-   "grim": 1030,
-   "light": 942,
-   "strange": 1161
+   "grim": 1123,
+   "light": 1031,
+   "strange": 1254
   }
  },
  "thinPools": [

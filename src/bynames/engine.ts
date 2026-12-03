@@ -2,6 +2,8 @@
 // names for twenty cultures, built from shapes and lists. Reuses the group engine's weighted draws,
 // setting tags, tone factor, invented places and safeguards. No Obsidian imports.
 
+import { markStyled, rollStyle, withoutStyle } from "../styleLayer";
+import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, SAINT_DATA } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -82,6 +84,8 @@ interface Shape {
   s?: GroupSetting[];
   t?: GroupTone[];
   gate?: boolean;
+  /** Style tables brief §2: the styles that draw the shape (high fantasy's own carry it). */
+  sty?: string[];
 }
 
 interface Form {
@@ -90,6 +94,7 @@ interface Form {
   g?: "m" | "f";
   w: number;
   t?: GroupTone[];
+  sty?: string[];
 }
 
 interface BynamesData {
@@ -221,6 +226,8 @@ export interface BynameBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Set when the name was drawn on the style route: the culture's frames leave it alone. */
+  styled?: boolean;
   rng: () => number;
   setting: GroupSetting;
   culture: string;
@@ -599,7 +606,7 @@ function pickShape(ctx: Ctx, shapes: Shape[], kind: string): Shape | undefined {
   const live = shapes
     .filter((s) => s.kind === kind && (!s.s || s.s.includes(ctx.setting)) && (!s.gate || lightOrGrim(ctx.tone)) && (!ctx.shapeFilter || ctx.shapeFilter(s.p)))
     .map((s): [Shape, number] => [s, s.w * toneFactor(s.t ?? [], ctx.tone)]);
-  return pickWeighted(live, ctx.rng);
+  return pickWeighted(styleRoute(ctx, live), ctx.rng);
 }
 
 const NUMBER_WORDS = new Set(BYNAMES_DATA.lists.dayNumber.flatMap((e) => [e.w!, e.n!]));
@@ -685,6 +692,15 @@ function buildTitle(ctx: Ctx, kind: string, length: BynameLength): Built | undef
 
 const SON_OF = /^(son|daughter|grandson|father|mother) of /;
 
+/** Style tables brief §2: in high fantasy 60% of names take the style's own shapes and 40% the module's (a plain tone takes the module's: the style's shapes are grand, grim, light or strange). */
+function styleRoute<T extends { sty?: string[] }>(ctx: Ctx, plans: [T, number][]): [T, number][] {
+  if (ctx.setting !== "FH" || ctx.shapeFilter) return plans;
+  if (ctx.tone === "plain") return withoutStyle(plans, (s) => s, { era: "MD", fantastic: true });
+  const routed = rollStyle(plans, (s) => s, { era: "MD", fantastic: true, culture: ctx.culture }, ctx.rng);
+  if (routed.route === "style") ctx.styled = true;
+  return routed.list;
+}
+
 function buildFamily(ctx: Ctx, kind: string): Built | undefined {
   const system = BYNAMES_DATA.family.cultures[ctx.culture];
   const forms = (system?.forms[kind] ?? [])
@@ -694,8 +710,9 @@ function buildFamily(ctx: Ctx, kind: string): Built | undefined {
       return p === undefined ? [] : [p === f.p ? f : { ...f, p }];
     });
   const kindTones = BYNAMES_DATA.family.kinds.find((k) => k.key === kind)?.t ?? [];
+  const styleForms = ctx.setting === "FH" ? (BYNAMES_DATA.family as { styleForms?: Record<string, Form[]> }).styleForms?.[kind] ?? [] : [];
   const form = pickWeighted(
-    forms.map((f): [Form, number] => [f, f.w * toneFactor([...kindTones, ...(f.t ?? [])], ctx.tone)]),
+    styleRoute(ctx, [...forms, ...styleForms].map((f): [Form, number] => [f, f.w * toneFactor([...kindTones, ...(f.t ?? [])], ctx.tone)])),
     ctx.rng,
   );
   if (!form) return undefined;
@@ -761,7 +778,10 @@ function generateBynamesInner(options: BynameOptions): BynameBatch {
   const genre = options.genre ?? "fantasy";
   // Brief §16: a family name's word the culture may not say gives way to another of its own list, never to a different kind of name.
   const ctx = { eras: GENRE_ERAS[genre], fantastic: !!options.fantastic && genre !== "scifi", ...(options.module === "familyNames" ? { unfit: (word: string) => breaksSaintsOrStones(word, requested, genre) } : {}) };
-  return { ...batch, names: applySignature(batch.names, options.module, requested, batch.seed, { allowed: ok, native, ctx }) };
+  // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
+  const spread = new WordSpread(batch.names.length, { era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" });
+  for (const n of batch.names) spread.take(n.text);
+  return { ...batch, names: applySignature(batch.names, options.module, requested, batch.seed, { allowed: (text) => ok(text) && spread.take(text), native, ctx }) };
 }
 
 function generateBynamesCore(options: BynameOptions): BynameBatch {
@@ -806,6 +826,7 @@ function generateBynamesCore(options: BynameOptions): BynameBatch {
   const kindChoices = kinds.map(({ kind, weight }): [string, number] => [kind.key, weight]);
   const count = Math.max(0, Math.floor(options.count));
   const seen = new Set<string>();
+  const spread = new WordSpread(count, { era: "MD", fantastic: setting === "FH" });
   const names: BynameResult[] = [];
   let packFailed = false;
 
@@ -821,7 +842,8 @@ function generateBynamesCore(options: BynameOptions): BynameBatch {
         if (ctx.packFailed) packFailed = true;
         if (!built || !acceptable(guard, built, length === "full" ? 24 : 8) || breaksSaintsOrStones(built.text, requested, genre)) continue;
         if (ctx.setting === "SF" && hasSpaceBlock(built.text)) continue;
-        return { text: built.text, module, culture, kind: built.kind, shape: built.shape, gender: sex, language: native ? "native" : "english", tones: built.tones };
+        const result: BynameResult = { text: built.text, module, culture, kind: built.kind, shape: built.shape, gender: sex, language: native ? "native" : "english", tones: built.tones };
+        return ctx.styled ? markStyled(result) : result;
       }
       if (!chosen) kind = pickWeighted(kindChoices, rng);
     }
@@ -833,7 +855,7 @@ function generateBynamesCore(options: BynameOptions): BynameBatch {
       const name = oneName();
       if (!name) continue;
       const key = name.text.toLowerCase();
-      if (seen.has(key)) continue;
+      if (seen.has(key) || !spread.take(name.text)) continue;
       seen.add(key);
       names.push(name);
     }

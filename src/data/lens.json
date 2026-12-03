@@ -933,7 +933,11 @@
   "supernaturalCourts": ["fey", "blood", "pack"],
   "ships": ["war", "merchant", "explore"],
   "aircraft": ["war", "transport", "explore"],
-  "landVehicles": ["locomotive", "war", "coach"]
+  "landVehicles": ["locomotive", "war", "coach"],
+  "epithets": ["character", "deeds", "mystic"],
+  "titles": ["rank", "office", "style"],
+  "familyNames": ["patronymic", "occupational", "place"],
+  "realms": ["territorial", "religious", "military"]
  },
  "styleKindless": ["ships", "aircraft", "landVehicles"],
  "styleNotOffered": {

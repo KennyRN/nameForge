@@ -4,6 +4,8 @@
 // places and culture animals, the biomes' terrain words and the tribal engine's peoples.
 // No Obsidian imports.
 
+import { markStyled, rollStyle } from "../styleLayer";
+import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -80,6 +82,8 @@ export interface RealmForm {
 export interface RealmShape {
   p: string;
   w: number;
+  /** Style tables brief §2: the styles that draw the shape (high fantasy's own carry it). */
+  sty?: string[];
   /** §11: the short form: "same", or a template over the tokens drawn. */
   short: string;
   /** The form group of a shape with no `{form}` token (for its honorific, §8). */
@@ -123,6 +127,8 @@ interface RealmData {
   shapes: Record<"land" | "place" | "dynasty" | "stars" | "collective" | "people", RealmShape[]>;
   collectiveShare: number;
   characterShapes: Record<string, { share: number; t?: GroupTone[]; shapes: RealmShape[] }>;
+  /** Batch 7a-2: high fantasy's own shapes by realm character. */
+  styleShapes: Record<string, RealmShape[]>;
   modifiers: { w: string; with: string[]; eras: EraCode[]; t?: GroupTone[] }[];
   ideology: { with: string[]; eras: EraCode[]; share: number; words: RealmEntry[] };
   political: string[];
@@ -693,6 +699,18 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
         .filter((s) => (!s.eras || s.eras.includes(era)) && (!s.ceremonialOnly || length === "ceremonial") && (!/Colonial/.test(s.p) || (COLONIAL_CULTURES.has(options.culture ?? "general") && !NOT_YET_COLONIAL.has(era))))
         .map((s): [RealmShape, number] => [s, s.w * toneFactor([...extra, ...(s.t ?? [])], tone)])
         .filter(([, w]) => w > 0);
+    // Style tables brief §2: in high fantasy 60% of names take the style's own shapes (a plain tone does not).
+    const styled = setting === "FH" && tone !== "plain" ? weigh(REALM_DATA.styleShapes?.[character] ?? []) : [];
+    if (styled.length > 0) {
+      const routed = rollStyle<RealmShape>([...styled, [{ p: "", w: 1, short: "same" }, 1]], (s) => s, { era: "MD", fantastic: true, culture: options.culture ?? "general" }, rng);
+      if (routed.route === "style") {
+        const s = pickWeighted(routed.list, rng);
+        if (s) {
+          styledName = true;
+          return { shape: s, kind: "character", nf: "character", t: s.t ?? [] };
+        }
+      }
+    }
     const own = REALM_DATA.characterShapes[character];
     if (namedFor === "anything" && own && rng() < own.share) {
       const s = pickWeighted(weigh(own.shapes, own.t), rng);
@@ -706,6 +724,7 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
     return s ? { shape: s, kind, nf: resolved, t: s.t ?? [] } : undefined;
   };
 
+  let styledName = false;
   const oneName = (): RealmName | undefined => {
     for (let round = 0; round < 2; round++) {
       const character = chosen?.key ?? pickWeighted(characters, rng);
@@ -714,7 +733,8 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
         const choice = chooseShape(character, namedFor);
         if (!choice) continue;
         const built = build(character, choice);
-        if (built) return built;
+        if (built) return styledName ? markStyled(built) : built;
+        styledName = false;
       }
     }
     return undefined;
@@ -808,11 +828,12 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
   const seen = new Set<string>();
   const names: RealmName[] = [];
   const count = Math.max(0, Math.floor(options.count));
+  const spread = new WordSpread(count, { era: "MD", fantastic: setting === "FH" });
   for (let attempt = 0; attempt < count * 50 && names.length < count; attempt++) {
     const name = oneName();
     if (!name) continue;
     const key = name.text.toLowerCase();
-    if (seen.has(key)) continue;
+    if (seen.has(key) || !spread.take(name.text)) continue;
     seen.add(key);
     names.push(name);
   }

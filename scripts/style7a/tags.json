@@ -17,6 +17,9 @@
  "{fixed}": [
   "steampunk"
  ],
+ "{form} of the {hfFolk}": [
+  "high-fantasy"
+ ],
  "{fstSprite} Glade": [
   "high-fantasy"
  ],
@@ -27,6 +30,12 @@
   "steampunk"
  ],
  "{heraldicBeast:poss} Road": [
+  "high-fantasy"
+ ],
+ "{hfAdj} Lord": [
+  "high-fantasy"
+ ],
+ "{hfAdj}vale": [
   "high-fantasy"
  ],
  "{hfMark} Acre": [
@@ -171,6 +180,36 @@
   "high-fantasy"
  ],
  "{hfMark} Way": [
+  "high-fantasy"
+ ],
+ "{hfMark}-Born": [
+  "high-fantasy"
+ ],
+ "{hfMark}-Hearted": [
+  "high-fantasy"
+ ],
+ "{hfMark}-Keeper": [
+  "high-fantasy"
+ ],
+ "{hfMark}-Touched": [
+  "high-fantasy"
+ ],
+ "{hfMark}hold": [
+  "high-fantasy"
+ ],
+ "{hfMark}smith": [
+  "high-fantasy"
+ ],
+ "{hfMark}son": [
+  "high-fantasy"
+ ],
+ "{hfMark}wood": [
+  "high-fantasy"
+ ],
+ "{hfMark}wright": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} {form}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Band": [
@@ -333,6 +372,9 @@
   "high-fantasy"
  ],
  "{hfOwner:poss} Village": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Warhost": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Water": [
@@ -737,10 +779,22 @@
  "Apsara Track": [
   "high-fantasy"
  ],
+ "Archmage of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "Archmage of the Starlit Tower": [
+  "high-fantasy"
+ ],
  "Ark Guardian": [
   "high-fantasy"
  ],
+ "Ashborn": [
+  "high-fantasy"
+ ],
  "Ashen Crown": [
+  "high-fantasy"
+ ],
+ "Ashgrave": [
   "high-fantasy"
  ],
  "Backward": [
@@ -816,6 +870,9 @@
  "Barrow of the {figure}": [
   "high-fantasy"
  ],
+ "Barrowson": [
+  "high-fantasy"
+ ],
  "Basilisk": [
   "high-fantasy"
  ],
@@ -868,6 +925,9 @@
   "high-fantasy"
  ],
  "Bell Under the Sea Reef": [
+  "high-fantasy"
+ ],
+ "Beloved of the Court Jesters": [
   "high-fantasy"
  ],
  "Black Dog": [
@@ -946,6 +1006,9 @@
  "Boiler Yard": [
   "steampunk"
  ],
+ "Boneshaper": [
+  "high-fantasy"
+ ],
  "Brass {emblem}": [
   "steampunk"
  ],
@@ -997,6 +1060,9 @@
  "Brownie's Yard": [
   "high-fantasy"
  ],
+ "Bumbleford": [
+  "high-fantasy"
+ ],
  "Bumbling Spell Farm": [
   "high-fantasy"
  ],
@@ -1016,6 +1082,9 @@
   "high-fantasy"
  ],
  "Cailleach's Stone": [
+  "high-fantasy"
+ ],
+ "Cakewright": [
   "high-fantasy"
  ],
  "Cape Mirage-of-Towers": [
@@ -1057,6 +1126,12 @@
  "Cheerful Giants' Fair": [
   "high-fantasy"
  ],
+ "Chief Dumpling Wizard": [
+  "high-fantasy"
+ ],
+ "Child of the {hfFolk}": [
+  "high-fantasy"
+ ],
  "Christmas Goblin": [
   "high-fantasy"
  ],
@@ -1071,6 +1146,9 @@
  ],
  "Clockmakers' Row": [
   "steampunk"
+ ],
+ "Clockmender": [
+  "high-fantasy"
  ],
  "Clockwork Colossus": [
   "steampunk"
@@ -1130,10 +1208,22 @@
  "Crowned": [
   "high-fantasy"
  ],
+ "Crowned by the Stars": [
+  "high-fantasy"
+ ],
+ "Crownhaven": [
+  "high-fantasy"
+ ],
  "Crownless": [
   "high-fantasy"
  ],
  "Crownless Queen": [
+  "high-fantasy"
+ ],
+ "Crownsmith": [
+  "high-fantasy"
+ ],
+ "Crownson": [
   "high-fantasy"
  ],
  "Crystal Ball": [
@@ -1165,6 +1255,9 @@
   "high-fantasy"
  ],
  "Deep Delvers": [
+  "high-fantasy"
+ ],
+ "Defender of the Last Biscuit": [
   "high-fantasy"
  ],
  "Demon": [
@@ -1488,6 +1581,9 @@
   "high-fantasy"
  ],
  "Dreaming": [
+  "high-fantasy"
+ ],
+ "Dreamwright": [
   "high-fantasy"
  ],
  "Drowned": [
@@ -2525,6 +2621,9 @@
  "Graveghast Village": [
   "high-fantasy"
  ],
+ "Gravewright": [
+  "high-fantasy"
+ ],
  "Great Orrery": [
   "steampunk"
  ],
@@ -2793,6 +2892,12 @@
  "Hedge Wizard": [
   "high-fantasy"
  ],
+ "Heir to Ashes": [
+  "high-fantasy"
+ ],
+ "Heir to the {hfMark} Throne": [
+  "high-fantasy"
+ ],
  "Hellhound": [
   "high-fantasy",
   "contemporary-fantasy"
@@ -2823,6 +2928,9 @@
   "high-fantasy"
  ],
  "Hidden Valley": [
+  "high-fantasy"
+ ],
+ "High Warden of the Elder Flame": [
   "high-fantasy"
  ],
  "High Wardens": [
@@ -2895,6 +3003,12 @@
   "high-fantasy"
  ],
  "Hollow King": [
+  "high-fantasy"
+ ],
+ "Hollowmoor": [
+  "high-fantasy"
+ ],
+ "Holy {form} of the {hfFolk}": [
   "high-fantasy"
  ],
  "Honey-Spell": [
@@ -3096,6 +3210,24 @@
  "Jolly Troll": [
   "high-fantasy"
  ],
+ "Keeper of the {hfMark} Gate": [
+  "high-fantasy"
+ ],
+ "Keeper of the {hfMark} Hoard": [
+  "high-fantasy"
+ ],
+ "Keeper of the Dragon Crown": [
+  "high-fantasy"
+ ],
+ "Keeper of the Hollow Vault": [
+  "high-fantasy"
+ ],
+ "Keeper of the Lost Midnights": [
+  "high-fantasy"
+ ],
+ "Keeper of the Lucky Spoons": [
+  "high-fantasy"
+ ],
  "Kelpie": [
   "high-fantasy"
  ],
@@ -3139,6 +3271,9 @@
   "high-fantasy"
  ],
  "Kelpie's Road": [
+  "high-fantasy"
+ ],
+ "Kettlesmith": [
   "high-fantasy"
  ],
  "Kindly Giants": [
@@ -3375,6 +3510,9 @@
  "Ley Line": [
   "contemporary-fantasy"
  ],
+ "Light of the Eternal Dawn": [
+  "high-fantasy"
+ ],
  "Lightning": [
   "high-fantasy"
  ],
@@ -3406,6 +3544,12 @@
   "high-fantasy"
  ],
  "Loch Monster's Loch": [
+  "high-fantasy"
+ ],
+ "Lord of the Hollow Barrow": [
+  "high-fantasy"
+ ],
+ "Lord of the Unwritten Hours": [
   "high-fantasy"
  ],
  "Lost": [
@@ -3598,6 +3742,18 @@
  "Masked": [
   "high-fantasy"
  ],
+ "Master of the {hfAdj} Hall": [
+  "high-fantasy"
+ ],
+ "Master of the Clockless Court": [
+  "high-fantasy"
+ ],
+ "Master of the Royal Teapot": [
+  "high-fantasy"
+ ],
+ "Master of the Star Court": [
+  "high-fantasy"
+ ],
  "Meadow of the {hfFolk}": [
   "high-fantasy"
  ],
@@ -3697,6 +3853,12 @@
  "Merry Revellers": [
   "high-fantasy"
  ],
+ "Merryborn": [
+  "high-fantasy"
+ ],
+ "Merrywell": [
+  "high-fantasy"
+ ],
  "mirror": [
   "high-fantasy"
  ],
@@ -3707,6 +3869,12 @@
   "high-fantasy"
  ],
  "Mirrormist": [
+  "high-fantasy"
+ ],
+ "Mirrorson": [
+  "high-fantasy"
+ ],
+ "Mirrorwater": [
   "high-fantasy"
  ],
  "Moon": [
@@ -4257,6 +4425,9 @@
   "high-fantasy"
  ],
  "Obsidian Track": [
+  "high-fantasy"
+ ],
+ "of the {hfFolk}": [
   "high-fantasy"
  ],
  "Old Gods": [
@@ -4978,6 +5149,9 @@
  "Scarecrow Wizard's Patch": [
   "high-fantasy"
  ],
+ "Scourge of the Fallen Realms": [
+  "high-fantasy"
+ ],
  "Sea Demon": [
   "high-fantasy"
  ],
@@ -5314,6 +5488,12 @@
  "Snow Woman": [
   "high-fantasy"
  ],
+ "Sovereign of the Unmapped Lands": [
+  "high-fantasy"
+ ],
+ "Speaker to the {hfFolk}": [
+  "high-fantasy"
+ ],
  "Spell": [
   "high-fantasy"
  ],
@@ -5518,7 +5698,13 @@
  "Starborn": [
   "high-fantasy"
  ],
+ "Starfall": [
+  "high-fantasy"
+ ],
  "Starfire Sound": [
+  "high-fantasy"
+ ],
+ "Starforger": [
   "high-fantasy"
  ],
  "Starlit": [
@@ -5704,6 +5890,9 @@
  "Tall-Tale Track": [
   "high-fantasy"
  ],
+ "Teapotson": [
+  "high-fantasy"
+ ],
  "the {colour} Cog": [
   "steampunk"
  ],
@@ -5711,6 +5900,12 @@
   "high-fantasy"
  ],
  "the {heraldicBeast} Who Sang": [
+  "high-fantasy"
+ ],
+ "the {hfAdj}": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} {form}": [
   "high-fantasy"
  ],
  "the {hfAdj} {sacredLand} of the {hfFolk}": [
@@ -5854,6 +6049,12 @@
  "The {hfAdj} Legion": [
   "high-fantasy"
  ],
+ "the {hfAdj} Majesty": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Marches": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Marsh": [
   "high-fantasy"
  ],
@@ -5902,7 +6103,13 @@
  "The {hfAdj} Rock": [
   "high-fantasy"
  ],
+ "The {hfAdj} Sanctuary": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Sea": [
+  "high-fantasy"
+ ],
+ "the {hfAdj} Seer": [
   "high-fantasy"
  ],
  "The {hfAdj} Shires": [
@@ -5947,10 +6154,16 @@
  "The {hfAdj} Way": [
   "high-fantasy"
  ],
+ "the {hfAdj} Wayfarer": [
+  "high-fantasy"
+ ],
  "the {hfMark} Altar": [
   "high-fantasy"
  ],
  "The {hfMark} Assembly": [
+  "high-fantasy"
+ ],
+ "The {hfMark} Banner-Lands": [
   "high-fantasy"
  ],
  "The {hfMark} Blades": [
@@ -5977,7 +6190,13 @@
  "The {hfMark} Sea": [
   "high-fantasy"
  ],
+ "The {hfMark} See": [
+  "high-fantasy"
+ ],
  "The {hfMark} Wood": [
+  "high-fantasy"
+ ],
+ "the {hfMark}-Bearer": [
   "high-fantasy"
  ],
  "the {hfOwner:poss} Cask": [
@@ -6020,6 +6239,15 @@
   "high-fantasy"
  ],
  "The Ashen Crown Faction": [
+  "high-fantasy"
+ ],
+ "The Ashen Dominion": [
+  "high-fantasy"
+ ],
+ "The Ashen Theocracy": [
+  "high-fantasy"
+ ],
+ "the Backward": [
   "high-fantasy"
  ],
  "The Backward Summit": [
@@ -6065,6 +6293,9 @@
   "high-fantasy"
  ],
  "The Barrow-Lord's Estate": [
+  "high-fantasy"
+ ],
+ "the Barrow-Robber": [
   "high-fantasy"
  ],
  "The Barrows of Giants": [
@@ -6137,6 +6368,9 @@
   "high-fantasy"
  ],
  "The Bone-Merchants' Road": [
+  "high-fantasy"
+ ],
+ "the Bone-Reader": [
   "high-fantasy"
  ],
  "the Bottomless Tankard": [
@@ -6232,10 +6466,16 @@
  "The Cheerful Dagger Club": [
   "high-fantasy"
  ],
+ "The Cheerful Sanctuary": [
+  "high-fantasy"
+ ],
  "The Cheese Wizard's Road": [
   "high-fantasy"
  ],
  "The Chuckling Mud": [
+  "high-fantasy"
+ ],
+ "The Church of the Unwritten Hour": [
   "high-fantasy"
  ],
  "The Circle That Meets Yesterday": [
@@ -6305,6 +6545,9 @@
   "high-fantasy"
  ],
  "The Corpse-King's Ward": [
+  "high-fantasy"
+ ],
+ "the Corpse-Whisperer": [
   "high-fantasy"
  ],
  "The Council of Hollow Crowns": [
@@ -6442,10 +6685,16 @@
  "The Domain of the High Mages": [
   "high-fantasy"
  ],
+ "The Dominion of the Elder Throne": [
+  "high-fantasy"
+ ],
  "The Doomed Survey of Wyrm Isle": [
   "high-fantasy"
  ],
  "the Door With Two Sides": [
+  "high-fantasy"
+ ],
+ "the Door-Walker": [
   "high-fantasy"
  ],
  "The Downs of the Chalk Dragon": [
@@ -6475,10 +6724,16 @@
  "The Dragon-Crown Legion": [
   "high-fantasy"
  ],
+ "The Dragon-Crown Legions": [
+  "high-fantasy"
+ ],
  "The Dragon-Hoard Trading Company": [
   "high-fantasy"
  ],
  "The Dragon-Scale Mob": [
+  "high-fantasy"
+ ],
+ "the Dragon-Slayer": [
   "high-fantasy"
  ],
  "the Dragon-Slayer's Flagon": [
@@ -6492,6 +6747,9 @@
   "contemporary-fantasy"
  ],
  "The Dream-Traders' Road": [
+  "high-fantasy"
+ ],
+ "the Dream-Wright": [
   "high-fantasy"
  ],
  "The Drowned Giant's Knuckles": [
@@ -6510,6 +6768,12 @@
   "high-fantasy"
  ],
  "The Dumpling Lancers": [
+  "high-fantasy"
+ ],
+ "The Dumpling Legions": [
+  "high-fantasy"
+ ],
+ "the Dumpling Thief": [
   "high-fantasy"
  ],
  "the Dumpling Wizard": [
@@ -6644,6 +6908,9 @@
  "The Gate That Opens Inward Twice": [
   "high-fantasy"
  ],
+ "the Giant-Tickler": [
+  "high-fantasy"
+ ],
  "The Giant's Nightcap": [
   "high-fantasy"
  ],
@@ -6678,6 +6945,9 @@
   "high-fantasy"
  ],
  "The Giggling Gutter Boys": [
+  "high-fantasy"
+ ],
+ "the Giggling Oracle": [
   "high-fantasy"
  ],
  "The Giggling Wood": [
@@ -6845,6 +7115,9 @@
  "the High Sanctum of the Phoenix": [
   "high-fantasy"
  ],
+ "the High Seer": [
+  "high-fantasy"
+ ],
  "The Hill of Doors": [
   "high-fantasy"
  ],
@@ -6858,6 +7131,9 @@
   "high-fantasy"
  ],
  "The Hobgoblin's Pinfold": [
+  "high-fantasy"
+ ],
+ "the Hollow": [
   "high-fantasy"
  ],
  "The Hollow Circle of Binders": [
@@ -6893,6 +7169,9 @@
  "The Hollow Where Yesterday Lingers": [
   "high-fantasy"
  ],
+ "The Holy Bakery-State": [
+  "high-fantasy"
+ ],
  "The Honest Gnome Haggling House": [
   "high-fantasy"
  ],
@@ -6903,6 +7182,9 @@
   "high-fantasy"
  ],
  "The Honoured Wand-Wrights": [
+  "high-fantasy"
+ ],
+ "The Host That Never Halts": [
   "high-fantasy"
  ],
  "The House of Hourglass Blood": [
@@ -6944,6 +7226,9 @@
  "The Inlet That Goes On Forever": [
   "high-fantasy"
  ],
+ "The Iron Wyrm Host": [
+  "high-fantasy"
+ ],
  "The Island That Sails": [
   "high-fantasy"
  ],
@@ -6980,13 +7265,25 @@
  "The Jolly Kelpie Mere": [
   "high-fantasy"
  ],
+ "The Jolly Marching Realm": [
+  "high-fantasy"
+ ],
  "The Jolly Order of the Gilded Teapot": [
   "high-fantasy"
  ],
  "The Jolly Pilferers": [
   "high-fantasy"
  ],
+ "The Kingdom Behind the Door": [
+  "high-fantasy"
+ ],
+ "The Kingdom of Buttered Toast": [
+  "high-fantasy"
+ ],
  "The Kingdom of the Dawn Throne": [
+  "high-fantasy"
+ ],
+ "the Kingsbane": [
   "high-fantasy"
  ],
  "The Knife That Is Not There": [
@@ -7067,6 +7364,9 @@
  "The Lucky Penny Traders": [
   "high-fantasy"
  ],
+ "the Lucky-Fingered": [
+  "high-fantasy"
+ ],
  "The Mages' Citadel Quarter": [
   "high-fantasy"
  ],
@@ -7074,6 +7374,12 @@
   "high-fantasy"
  ],
  "The Manticore Pen": [
+  "high-fantasy"
+ ],
+ "The Marches of Fallen Banners": [
+  "high-fantasy"
+ ],
+ "The Marches of Sleeping Soldiers": [
   "high-fantasy"
  ],
  "The Market Way of Shadows": [
@@ -7116,6 +7422,9 @@
   "high-fantasy"
  ],
  "The Mermaids' Millpond": [
+  "high-fantasy"
+ ],
+ "the Merry": [
   "high-fantasy"
  ],
  "The Merry Candlemakers": [
@@ -7166,6 +7475,9 @@
  "The Mirror Street Mob": [
   "high-fantasy"
  ],
+ "the Mirror-Speaker": [
+  "high-fantasy"
+ ],
  "The Moon Queen's Marshlands": [
   "high-fantasy"
  ],
@@ -7176,6 +7488,9 @@
   "high-fantasy"
  ],
  "The Moon-Silver Court": [
+  "high-fantasy"
+ ],
+ "the Moonless Mage": [
   "high-fantasy"
  ],
  "The Moonsilver Way": [
@@ -7203,6 +7518,9 @@
   "high-fantasy"
  ],
  "The Napping Selkie Strand": [
+  "high-fantasy"
+ ],
+ "the Oathbreaker": [
   "high-fantasy"
  ],
  "The Oathbreaker's Band": [
@@ -7251,6 +7569,9 @@
   "high-fantasy"
  ],
  "The Order of the Unwritten Page": [
+  "high-fantasy"
+ ],
+ "The Order-State of the Last Candle": [
   "high-fantasy"
  ],
  "The Pack of Cheerful Pups": [
@@ -7319,6 +7640,9 @@
  "The Phoenix Lea": [
   "high-fantasy"
  ],
+ "The Phoenix Marches": [
+  "high-fantasy"
+ ],
  "The Phoenix Pasture": [
   "high-fantasy"
  ],
@@ -7379,6 +7703,9 @@
  "The Quarter That Wanders": [
   "high-fantasy"
  ],
+ "The Radiant See": [
+  "high-fantasy"
+ ],
  "The Rainbow Pixie Force": [
   "high-fantasy"
  ],
@@ -7391,7 +7718,16 @@
  "The Realm Behind the Mist": [
   "high-fantasy"
  ],
+ "The Realm of Hollow Crowns": [
+  "high-fantasy"
+ ],
+ "The Realm of Tea and Thunder": [
+  "high-fantasy"
+ ],
  "The Realm of the Corpse Lord": [
+  "high-fantasy"
+ ],
+ "The Realm of Walking Hills": [
   "high-fantasy"
  ],
  "The Reef That Shifts at Night": [
@@ -7419,6 +7755,9 @@
   "high-fantasy"
  ],
  "The Royal Road of the Swan-Ships": [
+  "high-fantasy"
+ ],
+ "The Sacred Throne of the Dawn Flame": [
   "high-fantasy"
  ],
  "the Sanctum of the {hfFolk}": [
@@ -7458,6 +7797,9 @@
   "high-fantasy"
  ],
  "The Silent Cataract of Voices": [
+  "high-fantasy"
+ ],
+ "The Silent See": [
   "high-fantasy"
  ],
  "The Silver Stream of Queens": [
@@ -7517,7 +7859,13 @@
  "The Stair to the Throne of Stars": [
   "high-fantasy"
  ],
+ "the Star-Crowned": [
+  "high-fantasy"
+ ],
  "the Star-Crowned Hearth": [
+  "high-fantasy"
+ ],
+ "the Star-Reader": [
   "high-fantasy"
  ],
  "The Starfall Heath": [
@@ -7530,6 +7878,9 @@
   "high-fantasy"
  ],
  "The Starfire Wall": [
+  "high-fantasy"
+ ],
+ "The Starlit Crown": [
   "high-fantasy"
  ],
  "The Starlit Narrows": [
@@ -7619,6 +7970,9 @@
  "the Tankard of the {hfFolk}": [
   "high-fantasy"
  ],
+ "the Tea-Leaf Prophet": [
+  "high-fantasy"
+ ],
  "The Teacup Expedition": [
   "high-fantasy"
  ],
@@ -7695,6 +8049,12 @@
   "high-fantasy"
  ],
  "The Tumbling Imp Dunes": [
+  "high-fantasy"
+ ],
+ "the Twice-Born": [
+  "high-fantasy"
+ ],
+ "the Unbowed": [
   "high-fantasy"
  ],
  "The Uncountable Sisters": [
@@ -7849,6 +8209,9 @@
   "high-fantasy"
  ],
  "The Wyrm-Blood Altar": [
+  "high-fantasy"
+ ],
+ "the Wyrm-Breaker": [
   "high-fantasy"
  ],
  "The Wyrm-Burnt Steppe": [
@@ -8133,6 +8496,12 @@
  "Troll's Waste": [
   "high-fantasy"
  ],
+ "Twice-Hill": [
+  "high-fantasy"
+ ],
+ "Twiceborn": [
+  "high-fantasy"
+ ],
  "Twin Hunter": [
   "high-fantasy"
  ],
@@ -8268,6 +8637,12 @@
  "Vanishing Lake": [
   "high-fantasy"
  ],
+ "Voice of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "Voice of the Silent Sea": [
+  "high-fantasy"
+ ],
  "Walking Dead": [
   "high-fantasy",
   "contemporary-fantasy"
@@ -8295,6 +8670,21 @@
   "high-fantasy"
  ],
  "Warded": [
+  "high-fantasy"
+ ],
+ "Warden of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "Warden of the Black Gibbet": [
+  "high-fantasy"
+ ],
+ "Warden of the Last Gate": [
+  "high-fantasy"
+ ],
+ "Warden of the Lucky Teapot": [
+  "high-fantasy"
+ ],
+ "Warden of the Moving Door": [
   "high-fantasy"
  ],
  "Wardstone": [

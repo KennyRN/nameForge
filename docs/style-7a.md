@@ -2,7 +2,7 @@
 
 Written by `scripts/style7a/sort.mjs`. The style tags are in the data: each fantastic entry of `src/data/` names its styles in `sty` (put there by `scripts/style7a/apply-tags.mjs`), and only those styles draw it.
 
-4913 entries carry style tags (2987 rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:
+5263 entries carry style tags (3117 rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:
 
 1. Entries for the steam age only, and brass, aether and clockwork words: steampunk.
 2. Entries for the near future and interstellar eras only: space opera.
@@ -15,7 +15,7 @@ One exception, the owner's decision: stars and space has only future eras, so it
 
 | Style | Entries |
 |---|---|
-| high-fantasy | 4806 |
+| high-fantasy | 5156 |
 | contemporary-fantasy | 462 |
 | steampunk | 98 |
 | space-opera | 8 |
@@ -28,6 +28,13 @@ One exception, the owner's decision: stars and space has only future eras, so it
 | building-names: kindShapes/civic | 11 | 0 | 0 | 0 |
 | building-names: kindShapes/defence | 11 | 0 | 0 | 0 |
 | building-names: kindShapes/residence | 11 | 0 | 0 | 0 |
+| bynames: epithets/shapes | 33 | 0 | 0 | 0 |
+| bynames: family/styleForms | 33 | 0 | 0 | 0 |
+| bynames: lists/hfAdj | 31 | 0 | 0 | 0 |
+| bynames: lists/hfFolk | 26 | 0 | 0 | 0 |
+| bynames: lists/hfMark | 26 | 0 | 0 | 0 |
+| bynames: lists/hfOwner | 26 | 0 | 0 | 0 |
+| bynames: titles/shapes | 33 | 0 | 0 | 0 |
 | coastsIslands | 38 | 0 | 0 | 0 |
 | deity-names: domains | 0 | 0 | 1 | 0 |
 | deity-names: shapes | 21 | 0 | 5 | 0 |
@@ -123,6 +130,13 @@ One exception, the owner's decision: stars and space has only future eras, so it
 | places: shapes/lands | 60 | 0 | 0 | 0 |
 | places: shapes/riversInland | 50 | 0 | 0 | 0 |
 | places: shapes/starsSpace | 0 | 0 | 0 | 5 |
+| realms: lists/hfAdj | 31 | 0 | 0 | 0 |
+| realms: lists/hfFolk | 26 | 0 | 0 | 0 |
+| realms: lists/hfMark | 26 | 0 | 0 | 0 |
+| realms: lists/hfOwner | 26 | 0 | 0 | 0 |
+| realms: styleShapes/military | 11 | 0 | 0 | 0 |
+| realms: styleShapes/religious | 11 | 0 | 0 | 0 |
+| realms: styleShapes/territorial | 11 | 0 | 0 | 0 |
 | riversInland | 38 | 0 | 0 | 0 |
 | route-names: shapes/pilgrim | 14 | 1 | 0 | 3 |
 | route-names: shapes/rail | 0 | 0 | 7 | 0 |
@@ -216,7 +230,7 @@ Target 4. **Style shapes** are high fantasy's own, shared by every culture: they
 |---|---|
 | 1. Land and sea (the six wild lands, lands, farmland, hills and valleys, rivers, seas, coasts, sea charts, routes, sacred places) | Done: every module at target (`scripts/style7a/content-land.mjs`) |
 | 2. Urban (streets, inns, buildings, monuments, settlement names; the settlement kit is not offered) | Done: streets, inns, buildings and monuments at target (`scripts/style7a/content-urban.mjs`). Settlement names are not offered (brief §6.6, owner 3 December 2026). Committed as 60a1882. |
-| 3. Groups, bynames, realms and vehicles (with tribal names, and peoples and tongues) | Session 1 done (e005b15): the seven group modules at target (`scripts/style7a/content-groups.mjs`); session 2a done: ships, aircraft and land vehicles at target (no new script: `vessels.json` and `vehicles-air-land.json` gain the `jolly` style); 2b (epithets, titles, family names, realms) and 2c (tribal names, peoples and tongues) to do |
+| 3. Groups, bynames, realms and vehicles (with tribal names, and peoples and tongues) | Session 1 done (e005b15): the seven group modules at target (`scripts/style7a/content-groups.mjs`); session 2a done: ships, aircraft and land vehicles at target (no new script: `vessels.json` and `vehicles-air-land.json` gain the `jolly` style); 2b done: epithets, titles, family names and realms at target (`scripts/style7a/content-bynames.mjs`); 2c (tribal names, peoples and tongues) to do |
 | 4. The rest (money, calendars, sky lore, events, named things, deities) | To do |
 
 **Correction after group 1 (3 December 2026), committed on its own.** The shared lists are culture-neutral: English folklore beings and English land words moved to the British cultures' own fantastic lists (`scripts/style7a/neutral.mjs`, listed below), each with a neutral shared replacement of the same kind and tone. Three faults of the layer are fixed in the engines (`src/styleFaults.ts`), each in the sweep and in `tests/styleFaults.test.ts`: an unfinished fill ("Fox Lands of the Long"), a phrase name after a preposition ("Spring Above West of the Fen") and shared fills that ignore the culture's own animals ("of the Elephant" in Welsh lands). A style word now appears at most once in ten names of a batch (word spread). The loanwords the group prints are looked up and recorded in `docs/loanwords.md`; 119 creature names read as their English sense in high fantasy (`src/data/creature-english.json`).
@@ -236,6 +250,8 @@ Target 4. **Style shapes** are high fantasy's own, shared by every culture: they
 **Survey for group 3 session 2 (3 December 2026); none of these five engines draws through the style layer yet, so each needs wiring as well as content. Suggested split into three commits.** (2a) Vessels: ships, aircraft, land vehicles (`src/vessels/engine.ts`, `vessels.json`, `vehicles-air-land.json`). They have a style system of their own (`styles`, `styleShare` 0.6 / 0.85, settings FH and the like) and the coverage adapter counts its entries by style reading, with no kind or tone; ships are at 105/23 but need rows by role (war, merchant, explore as main kinds) and tones, and aircraft and land vehicles (0/5 each) need words. Decide whether the style route there is the existing `styleShare` (keep) or `rollStyle`. (2b) Bynames and realms: epithets, titles, family names (`bynames.json`, three engines in `src/bynames/engine.ts`) and realms (`realms.json`, `shapes`, `characterShapes`). (2c) Tribal names (`tribal-names.json`: templates, vocabulary, collectives) and peoples and tongues (`peoples-tongues.json`: names derived by suffix from a place, so style content needs a different shape: whole peoples and languages as fixed names). Main kinds suggested: epithets character, deeds, mystic; titles rank, office, style; family names patronymic, occupational, clan; realms territorial, religious, military; tribes kin, dynasty, confederation; ships war, merchant, explore; aircraft war, transport, explore; land vehicles locomotive, war, coach (check each against its weights); peoples and tongues has no kinds.
 
 **Session 2a (vessels) as built.** Judgement calls for the owner: the vessels keep their own `styleShare` route (0.6, 0.85 for General) rather than `rollStyle`; `lens.json` → `styleKindless` lists the modules whose style entries serve every main kind (ships, aircraft, land vehicles), because their styles apply whatever the function; the vessels' style tones (heroic grand, dark grim, elven strange…) count as the entries' tones; a new `jolly` style (light) fills the missing light tone; aircraft and land vehicles count their style's names and pool words (the engine draws them) as well as the style shapes. The word spread reaches the batch and the culture-frame step; it counts only the pool words of the vessels' high-fantasy styles that the ordinary lists do not hold (not Saint, Star, Wind), and ships also reject a phrase name after a preposition and, for British cultures, an animal of another land. The styleFaults test runs the vehicles in the fantasy genre.
+
+**Session 2b (bynames and realms) as built.** Epithets, titles and family names: shared shapes (`s: ["FH"]`, `sty`) in `bynames.json` (epithet and title shapes; `family.styleForms` by kind) with the four hf lists in `lists`; `styleRoute` in the engine takes the 60/40 route (a plain tone skips it) and marks style names. Main kinds: epithets character, deeds, mystic; titles rank, office, style; family names patronymic, occupational, place (not clan: that kind is General's only). Realms: `realms.json` → `styleShapes` by character (territorial, religious, military), drawn through `rollStyle` inside `chooseShape`. The word spread reaches the four batches and the culture-frame steps.
 
 **Scope change (owner, 3 December 2026).** Finish Part A as planned: group 3 session 2, then group 4. Run Parts B and C only for modules outside brief 8 §1.1 (`docs/single-tables-brief.md`, or `claude/single-tables-brief.md` in the claude.ai Project; now in `docs/`). **Parts B and C apply to:** the seven group modules, epithets, titles, family names, realms, ships, aircraft, land vehicles, tribal names, peoples and tongues, money, calendars, sky lore, events, arms, treasures, books and deities. **Held (brief 8 §1.1):** the six wild lands, seas, coasts, sea charts, lands, rivers, hills and valleys, farmland, stars and space, hyperspace charts, route names, sacred places, settlement names, streets, inns, buildings, monuments and the settlement kit. Of the five realistic pairs cells over limit, epithets and sky lore are in scope; streets and rivers are held. Hold Parts B and C for the place and urban modules: they will be redone on the new tables after brief 8's milestone 5. Do not start 7b. The final session therefore runs Parts B and C for the non-place, non-urban modules only, then the full suite on the final hash and the batch report.
 
@@ -1245,10 +1261,13 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {figure} of the Great Engine | steampunk | 1 | deity-names |
 | {fixed} | high-fantasy | 2 | money-names |
 | {fixed} | steampunk | 3 | money-names |
+| {form} of the {hfFolk} | high-fantasy | 1 | realms |
 | {fstSprite} Glade | high-fantasy | 1 | wilds |
 | {gearWord}-{coinWord} | steampunk | 1 | money-names |
 | {goods} Panic of {year} | steampunk | 1 | event-names |
 | {heraldicBeast:poss} Road | high-fantasy | 1 | route-names |
+| {hfAdj} Lord | high-fantasy | 1 | bynames |
+| {hfAdj}vale | high-fantasy | 1 | bynames |
 | {hfMark} Acre | high-fantasy | 1 | places |
 | {hfMark} Banner | high-fantasy | 1 | group-names |
 | {hfMark} Bay | high-fantasy | 1 | waters |
@@ -1297,6 +1316,16 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {hfMark} Ward | high-fantasy | 1 | street-names |
 | {hfMark} Water | high-fantasy | 1 | places |
 | {hfMark} Way | high-fantasy | 1 | route-names |
+| {hfMark}-Born | high-fantasy | 1 | bynames |
+| {hfMark}-Hearted | high-fantasy | 1 | bynames |
+| {hfMark}-Keeper | high-fantasy | 1 | bynames |
+| {hfMark}-Touched | high-fantasy | 1 | bynames |
+| {hfMark}hold | high-fantasy | 1 | bynames |
+| {hfMark}smith | high-fantasy | 1 | bynames |
+| {hfMark}son | high-fantasy | 1 | bynames |
+| {hfMark}wood | high-fantasy | 1 | bynames |
+| {hfMark}wright | high-fantasy | 1 | bynames |
+| {hfOwner:poss} {form} | high-fantasy | 1 | realms |
 | {hfOwner:poss} Band | high-fantasy | 1 | group-names |
 | {hfOwner:poss} Barrow | high-fantasy | 1 | monument-names |
 | {hfOwner:poss} Bastion | high-fantasy | 1 | building-names |
@@ -1351,6 +1380,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {hfOwner:poss} Tor | high-fantasy | 1 | places |
 | {hfOwner:poss} Upland | high-fantasy | 1 | wilds |
 | {hfOwner:poss} Village | high-fantasy | 1 | places |
+| {hfOwner:poss} Warhost | high-fantasy | 1 | realms |
 | {hfOwner:poss} Water | high-fantasy | 1 | places |
 | {hfOwner:poss} Way | high-fantasy | 1 | route-names |
 | {hfOwner:poss} Whisper | high-fantasy | 1 | group-names |
@@ -1458,7 +1488,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Afrit Wadi | high-fantasy | 2 | north5a |
 | Afrit's Halt | high-fantasy | 2 | north5b |
 | Afrit's Ridge | high-fantasy | 2 | north5a |
-| Ageless | high-fantasy | 2 | group-names, settlement-vocab |
+| Ageless | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Airship | steampunk | 1 | settlement-vocab |
 | Airship Docks | steampunk | 1 | street-names |
 | Airship Mast | steampunk | 2 | settlement-vocab |
@@ -1485,9 +1515,13 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Apsara Spur | high-fantasy | 1 | north5a |
 | Apsara Stone | high-fantasy | 1 | north5a |
 | Apsara Track | high-fantasy | 1 | north5a |
+| Archmage of the {hfFolk} | high-fantasy | 1 | bynames |
+| Archmage of the Starlit Tower | high-fantasy | 1 | bynames |
 | Ark Guardian | high-fantasy | 1 | north5a |
-| Ashen Crown | high-fantasy | 2 | group-names, settlement-vocab |
-| Backward | high-fantasy | 2 | group-names, settlement-vocab |
+| Ashborn | high-fantasy | 1 | bynames |
+| Ashen Crown | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Ashgrave | high-fantasy | 1 | bynames |
+| Backward | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Banshee | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Banshee Gate | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Banshee Inn | high-fantasy, contemporary-fantasy | 1 | north5b |
@@ -1505,8 +1539,9 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Barrow Dead's Howe | high-fantasy | 1 | north5a |
 | Barrow Gate Warren | high-fantasy | 1 | street-names |
 | Barrow Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
-| Barrow Lord | high-fantasy | 2 | group-names, settlement-vocab |
+| Barrow Lord | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Barrow of the {figure} | high-fantasy | 1 | monument-names |
+| Barrowson | high-fantasy | 1 | bynames |
 | Basilisk | high-fantasy | 2 | settlement-vocab |
 | Bat Lord | high-fantasy | 1 | north5a |
 | Bat Lord Farm | high-fantasy | 1 | north5a |
@@ -1525,6 +1560,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Bat Lord's | high-fantasy | 1 | north5a |
 | Bell Under the Sea | high-fantasy | 1 | north5a |
 | Bell Under the Sea Reef | high-fantasy | 1 | north5a |
+| Beloved of the Court Jesters | high-fantasy | 1 | bynames |
 | Black Dog | high-fantasy, contemporary-fantasy | 2 | north5a |
 | Black Dog Moor | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Black Dog's | high-fantasy, contemporary-fantasy | 1 | north5a |
@@ -1548,6 +1584,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Boggart | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Boggart Bog | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Boiler Yard | steampunk | 1 | settlement-vocab |
+| Boneshaper | high-fantasy | 1 | bynames |
 | Brass {emblem} | steampunk | 1 | money-names |
 | Brass Line | steampunk | 1 | route-names |
 | Brass Observatory | steampunk | 1 | settlement-vocab |
@@ -1565,6 +1602,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Brownie's Glade | high-fantasy | 1 | north5a |
 | Brownie's Shieling | high-fantasy | 1 | north5a |
 | Brownie's Yard | high-fantasy | 1 | north5a |
+| Bumbleford | high-fantasy | 1 | bynames |
 | Bumbling Spell Farm | high-fantasy | 1 | places |
 | Buried | high-fantasy | 11 | north5a |
 | Buried City | high-fantasy | 1 | north5a |
@@ -1572,6 +1610,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Cailleach's Path | high-fantasy | 1 | north5a |
 | Cailleach's Seat | high-fantasy | 1 | north5a |
 | Cailleach's Stone | high-fantasy | 1 | north5a |
+| Cakewright | high-fantasy | 1 | bynames |
 | Cape Mirage-of-Towers | high-fantasy | 1 | waters |
 | Cape of the {hfFolk} | high-fantasy | 1 | waters |
 | Cave Lord Fort | high-fantasy | 1 | north5b |
@@ -1583,13 +1622,16 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Centaur's Ring | high-fantasy | 2 | north5a |
 | Centaurs' | high-fantasy | 1 | north5a |
 | Chalk Giant's Down | high-fantasy | 1 | north5a |
-| Charmed | high-fantasy | 2 | group-names, settlement-vocab |
+| Charmed | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Cheerful Giants' Fair | high-fantasy | 1 | street-names |
+| Chief Dumpling Wizard | high-fantasy | 1 | bynames |
+| Child of the {hfFolk} | high-fantasy | 1 | bynames |
 | Christmas Goblin | high-fantasy | 1 | north5a |
 | City of {wildMetal} | high-fantasy | 1 | wilds |
 | Clock Tower | steampunk | 1 | settlement-vocab |
-| Clockless Sage | high-fantasy | 2 | group-names, settlement-vocab |
+| Clockless Sage | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Clockmakers' Row | steampunk | 1 | street-names |
+| Clockmender | high-fantasy | 1 | bynames |
 | Clockwork Colossus | steampunk | 1 | settlement-vocab |
 | Clockwork Crown | steampunk | 1 | settlement-vocab |
 | Clockwork Tower | steampunk | 1 | settlement-vocab |
@@ -1608,9 +1650,13 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Court of the {hfFolk} | high-fantasy | 1 | group-names |
 | Crossroads Haunt | high-fantasy, contemporary-fantasy | 13 | north5b |
 | Crown Square of the Elder Throne | high-fantasy | 1 | street-names |
-| Crowned | high-fantasy | 2 | group-names, settlement-vocab |
-| Crownless | high-fantasy | 2 | group-names, settlement-vocab |
-| Crownless Queen | high-fantasy | 2 | group-names, settlement-vocab |
+| Crowned | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Crowned by the Stars | high-fantasy | 1 | bynames |
+| Crownhaven | high-fantasy | 1 | bynames |
+| Crownless | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Crownless Queen | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Crownsmith | high-fantasy | 1 | bynames |
+| Crownson | high-fantasy | 1 | bynames |
 | Crystal Ball | high-fantasy, contemporary-fantasy | 1 | settlement-vocab |
 | Cursed | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Cursed Lamp | high-fantasy, contemporary-fantasy | 1 | north5a |
@@ -1619,7 +1665,8 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Dead Men's | high-fantasy | 1 | north5a |
 | Death Worm | high-fantasy | 1 | north5a |
 | Death Worm Rock | high-fantasy | 1 | north5a |
-| Deep Delvers | high-fantasy | 2 | group-names, settlement-vocab |
+| Deep Delvers | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Defender of the Last Biscuit | high-fantasy | 1 | bynames |
 | Demon | high-fantasy | 2 | north5a, settlement-vocab |
 | Demon Desert | high-fantasy | 1 | north5a |
 | Demon Field | high-fantasy | 1 | north5a |
@@ -1665,7 +1712,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Dolphin Frolic Bay | high-fantasy | 1 | waters |
 | Doom Wyrm Howe | high-fantasy | 1 | wilds |
 | Doom Wyrm Mound | high-fantasy | 1 | wilds |
-| Doomrune | high-fantasy | 2 | group-names, settlement-vocab |
+| Doomrune | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Dragon | high-fantasy | 14 | north5a, settlement-vocab |
 | Dragon Crown | high-fantasy | 1 | settlement-vocab |
 | Dragon Gate | high-fantasy | 1 | north5b |
@@ -1707,9 +1754,9 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Dragon Tower | high-fantasy | 4 | north5b |
 | Dragon Walk | high-fantasy | 1 | north5b |
 | Dragon Way | high-fantasy | 1 | north5b |
-| Dragon-Crown | high-fantasy | 2 | group-names, settlement-vocab |
+| Dragon-Crown | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Dragon-Gold | high-fantasy | 1 | settlement-vocab |
-| Dragon-Slayer | high-fantasy | 2 | group-names, settlement-vocab |
+| Dragon-Slayer | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Dragon's | high-fantasy | 13 | north5a |
 | Dragon's Back | high-fantasy | 22 | north5a |
 | Dragon's Falls | high-fantasy | 7 | north5a |
@@ -1722,10 +1769,11 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Dragonling Nursery Close | high-fantasy | 1 | places |
 | Dragonwatch Howe | high-fantasy | 1 | wilds |
 | Dragonwatch Mound | high-fantasy | 1 | wilds |
-| Dream-Reader | high-fantasy | 2 | group-names, settlement-vocab |
-| Dream-Walkers | high-fantasy | 2 | group-names, settlement-vocab |
-| Dreamglass | high-fantasy | 2 | group-names, settlement-vocab |
-| Dreaming | high-fantasy | 2 | group-names, settlement-vocab |
+| Dream-Reader | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Dream-Walkers | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Dreamglass | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Dreaming | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Dreamwright | high-fantasy | 1 | bynames |
 | Drowned | high-fantasy | 23 | north5a |
 | Drowned Bell | high-fantasy | 1 | north5a |
 | Drowned Bell Head | high-fantasy | 2 | north5a |
@@ -1744,7 +1792,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Drowned King's Mere | high-fantasy | 1 | places |
 | Drowned Kingdom | high-fantasy | 2 | north5a |
 | Drowned Kingdom Bay | high-fantasy | 1 | north5a |
-| Drowned Kings | high-fantasy | 2 | group-names, settlement-vocab |
+| Drowned Kings | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Drowned Land | high-fantasy | 1 | north5a |
 | Drowned Land Bank | high-fantasy | 3 | north5a |
 | Drowned Land Bay | high-fantasy | 2 | north5a |
@@ -1766,10 +1814,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Dwarf | high-fantasy | 2 | north5a, settlement-vocab |
 | Dwarf Castle | high-fantasy | 1 | north5b |
 | Dwarf-Mark | high-fantasy | 1 | settlement-vocab |
-| Echo-Rune | high-fantasy | 2 | group-names, settlement-vocab |
+| Echo-Rune | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Echo-Sleeper Fjord | high-fantasy | 1 | waters |
-| Elder | high-fantasy | 2 | group-names, settlement-vocab |
-| Elder Kings | high-fantasy | 2 | group-names, settlement-vocab |
+| Elder | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Elder Kings | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Elf | high-fantasy | 8 | north5a, settlement-vocab |
 | Elf Alley | high-fantasy | 1 | north5b |
 | Elf Chapel | high-fantasy | 2 | north5a, north5b |
@@ -1794,11 +1842,11 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Elf Vale | high-fantasy | 1 | north5a |
 | Elf Walk | high-fantasy | 1 | north5b |
 | Elf-Leaf | high-fantasy | 1 | settlement-vocab |
-| Elf-Lord | high-fantasy | 2 | group-names, settlement-vocab |
+| Elf-Lord | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Elf-Silver | high-fantasy | 1 | settlement-vocab |
-| Elfstone | high-fantasy | 2 | group-names, settlement-vocab |
+| Elfstone | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Emperor Under the Mountain's Realm | high-fantasy | 1 | north5a |
-| Enchanted | high-fantasy | 24 | group-names, north5a, settlement-vocab |
+| Enchanted | high-fantasy | 26 | bynames, group-names, north5a, realms, settlement-vocab |
 | Enchanted Church | high-fantasy | 9 | north5a |
 | Enchanted Cove | high-fantasy | 11 | north5a |
 | Enchanted Farm | high-fantasy | 11 | north5a |
@@ -1830,13 +1878,13 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Erlking's | high-fantasy | 2 | north5a |
 | Erlking's Grove | high-fantasy | 1 | north5a |
 | Erlking's Road | high-fantasy | 1 | north5a |
-| Everburning | high-fantasy | 2 | group-names, settlement-vocab |
+| Everburning | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Exhibition Day / Engine Day / Aether Night | steampunk | 1 | time-sky |
 | Exhibition Quarter | steampunk | 1 | street-names |
 | Exhibition Square | steampunk | 1 | settlement-vocab |
 | Expedition to the {hfFolk} | high-fantasy | 1 | group-names |
 | Faction of the {hfFolk} | high-fantasy | 1 | group-names |
-| Fair Folk | high-fantasy | 4 | group-names, north5a, settlement-vocab |
+| Fair Folk | high-fantasy | 6 | bynames, group-names, north5a, realms, settlement-vocab |
 | Fair Folk's Dairy | high-fantasy | 1 | north5a |
 | Fair Folk's Marsh | high-fantasy | 1 | north5a |
 | Fair Folk's Pasture | high-fantasy | 1 | north5a |
@@ -1884,7 +1932,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Fairy Vale | high-fantasy | 4 | north5a |
 | Fairy Way | high-fantasy | 1 | north5b |
 | Fairy Wood | high-fantasy | 1 | north5a |
-| Fallen | high-fantasy | 2 | group-names, settlement-vocab |
+| Fallen | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Faun Path | high-fantasy | 1 | north5a |
 | Faun Tower | high-fantasy | 1 | north5b |
 | Faun's Ring | high-fantasy | 1 | north5a |
@@ -1895,7 +1943,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Fionn's | high-fantasy | 1 | north5a |
 | Fire | high-fantasy | 1 | north5a |
 | Fire Spirit | high-fantasy | 1 | north5a |
-| First Mages | high-fantasy | 2 | group-names, settlement-vocab |
+| First Mages | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Floating Island | high-fantasy | 1 | settlement-vocab |
 | Flying Dutchman's | high-fantasy | 1 | north5a |
 | Forest Dwarf Copse | high-fantasy | 1 | north5a |
@@ -1928,7 +1976,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Forest Ogre Well | high-fantasy | 1 | north5a |
 | Forest Spirit | high-fantasy | 3 | north5a |
 | Forest Spirit's | high-fantasy | 2 | north5a |
-| Forsaken | high-fantasy | 2 | group-names, settlement-vocab |
+| Forsaken | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Fox Spirit | high-fantasy | 2 | north5a |
 | Fox Spirit Bank | high-fantasy | 1 | north5a |
 | Fox Spirit Domain | high-fantasy | 1 | north5a |
@@ -2006,7 +2054,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Giant Road | high-fantasy | 1 | north5a |
 | Giant Snake | high-fantasy | 1 | north5a |
 | Giant Tower | high-fantasy | 1 | north5b |
-| Giant-Kings | high-fantasy | 2 | group-names, settlement-vocab |
+| Giant-Kings | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Giant's | high-fantasy | 22 | north5a |
 | Giant's Altar | high-fantasy | 6 | north5a, north5b |
 | Giant's Back | high-fantasy | 8 | north5a |
@@ -2045,9 +2093,9 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Giggling Nixie Brook | high-fantasy | 1 | places |
 | Glass Arcade | steampunk | 1 | street-names |
 | Glass Exhibition Palace | steampunk | 1 | settlement-vocab |
-| Glass Witch | high-fantasy | 2 | group-names, settlement-vocab |
+| Glass Witch | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Glasshouse | steampunk | 1 | settlement-vocab |
-| Gleaming | high-fantasy | 2 | group-names, settlement-vocab |
+| Gleaming | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Glen of the Fair Folk | high-fantasy | 2 | north5a |
 | Glimmer | high-fantasy | 1 | settlement-vocab |
 | Gnome Inn | high-fantasy | 1 | north5b |
@@ -2062,6 +2110,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Goblin's | high-fantasy | 2 | north5a |
 | Graveghast Parish | high-fantasy | 1 | places |
 | Graveghast Village | high-fantasy | 1 | places |
+| Gravewright | high-fantasy | 1 | bynames |
 | Great Orrery | steampunk | 1 | settlement-vocab |
 | Great Serpent | high-fantasy | 2 | north5a |
 | Great Serpent Bank | high-fantasy | 1 | north5a |
@@ -2094,7 +2143,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Griffin Flat | high-fantasy | 1 | north5a |
 | Griffin Gate | high-fantasy | 2 | north5b |
 | Griffin Heath | high-fantasy | 1 | north5a |
-| Griffin Knight | high-fantasy | 2 | group-names, settlement-vocab |
+| Griffin Knight | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Griffin Lodge | high-fantasy | 1 | north5b |
 | Griffin Memorial | high-fantasy | 1 | north5b |
 | Griffin Noble | high-fantasy | 1 | settlement-vocab |
@@ -2102,7 +2151,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Griffin Road | high-fantasy | 2 | north5a |
 | Griffin Tor | high-fantasy | 1 | north5a |
 | Griffin Walk | high-fantasy | 1 | north5b |
-| Griffin-Wing | high-fantasy | 2 | group-names, settlement-vocab |
+| Griffin-Wing | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Griffinwatch Head | high-fantasy | 1 | waters |
 | grimoire | high-fantasy | 1 | named-things |
 | Griot's Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
@@ -2112,7 +2161,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Hag's | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Hairy Dwarf | high-fantasy | 1 | north5a |
 | Hall of the {tree:pl} | high-fantasy | 1 | wilds |
-| Hallowed | high-fantasy | 2 | group-names, settlement-vocab |
+| Hallowed | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Halls of {town} | high-fantasy | 1 | wilds |
 | Hanging Stones of the Giants | high-fantasy | 1 | north5a |
 | Haunt | high-fantasy, contemporary-fantasy | 1 | north5b |
@@ -2140,8 +2189,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Haunted Square | high-fantasy, contemporary-fantasy | 16 | north5b |
 | Haunted Track | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Haunted Village | high-fantasy, contemporary-fantasy | 1 | north5a |
-| Hearth Sprites | high-fantasy | 2 | group-names, settlement-vocab |
-| Hedge Wizard | high-fantasy | 2 | group-names, settlement-vocab |
+| Hearth Sprites | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Hedge Wizard | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Heir to Ashes | high-fantasy | 1 | bynames |
+| Heir to the {hfMark} Throne | high-fantasy | 1 | bynames |
 | Hellhound | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Hellhound's | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Hidden | high-fantasy | 3 | north5a |
@@ -2150,9 +2201,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Hidden Combe | high-fantasy | 1 | north5a |
 | Hidden Dale | high-fantasy | 2 | north5a |
 | Hidden Empire | high-fantasy | 1 | north5a |
-| Hidden People | high-fantasy | 2 | group-names, settlement-vocab |
+| Hidden People | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Hidden Valley | high-fantasy | 3 | north5a |
-| High Wardens | high-fantasy | 2 | group-names, settlement-vocab |
+| High Warden of the Elder Flame | high-fantasy | 1 | bynames |
+| High Wardens | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Hill Fairy Rest | high-fantasy | 1 | north5b |
 | Hill Giant Beach | high-fantasy | 1 | north5a |
 | Hill Giant Crag | high-fantasy | 1 | north5a |
@@ -2173,11 +2225,13 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Hobgoblin Green | high-fantasy | 1 | north5a |
 | Hobman | high-fantasy | 1 | north5a |
 | Hobman's Isle | high-fantasy | 1 | north5a |
-| Hollow | high-fantasy | 2 | group-names, settlement-vocab |
-| Hollow Host | high-fantasy | 2 | group-names, settlement-vocab |
-| Hollow King | high-fantasy | 2 | group-names, settlement-vocab |
-| Honey-Spell | high-fantasy | 2 | group-names, settlement-vocab |
-| Honeyed | high-fantasy | 2 | group-names, settlement-vocab |
+| Hollow | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Hollow Host | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Hollow King | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Hollowmoor | high-fantasy | 1 | bynames |
+| Holy {form} of the {hfFolk} | high-fantasy | 1 | realms |
+| Honey-Spell | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Honeyed | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Honeymead Holm | high-fantasy | 1 | waters |
 | Honeymead Island | high-fantasy | 1 | waters |
 | Honeyspell Dale | high-fantasy | 1 | places |
@@ -2241,7 +2295,13 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Jade Rabbit Rock | high-fantasy | 1 | north5a |
 | Jade Rabbit Tor | high-fantasy | 1 | north5a |
 | Jade Rabbit Walk | high-fantasy | 1 | north5b |
-| Jolly Troll | high-fantasy | 2 | group-names, settlement-vocab |
+| Jolly Troll | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Keeper of the {hfMark} Gate | high-fantasy | 1 | bynames |
+| Keeper of the {hfMark} Hoard | high-fantasy | 1 | bynames |
+| Keeper of the Dragon Crown | high-fantasy | 1 | bynames |
+| Keeper of the Hollow Vault | high-fantasy | 1 | bynames |
+| Keeper of the Lost Midnights | high-fantasy | 1 | bynames |
+| Keeper of the Lucky Spoons | high-fantasy | 1 | bynames |
 | Kelpie | high-fantasy | 2 | north5a |
 | Kelpie Hall | high-fantasy | 1 | north5b |
 | Kelpie Inn | high-fantasy | 1 | north5b |
@@ -2257,10 +2317,11 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Kelpie's Leap | high-fantasy | 2 | north5a |
 | Kelpie's Marsh | high-fantasy | 1 | north5a |
 | Kelpie's Road | high-fantasy | 1 | north5a |
-| Kindly Giants | high-fantasy | 2 | group-names, settlement-vocab |
+| Kettlesmith | high-fantasy | 1 | bynames |
+| Kindly Giants | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | King's Dragon-Furrow | high-fantasy | 1 | places |
 | Kingdom Under the Hill | high-fantasy | 1 | north5a |
-| Kingsfall | high-fantasy | 2 | group-names, settlement-vocab |
+| Kingsfall | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Kingsway of the Dawn Crown | high-fantasy | 1 | street-names |
 | Knights of the {hfFolk} | high-fantasy | 1 | group-names |
 | Knocker | high-fantasy | 1 | north5a |
@@ -2328,13 +2389,14 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Lantern Bog | high-fantasy | 17 | north5a |
 | Lantern Flat | high-fantasy | 4 | north5a |
 | Lantern Floodplain | high-fantasy | 1 | north5a |
-| Lantern Imps | high-fantasy | 2 | group-names, settlement-vocab |
-| Last Mage | high-fantasy | 2 | group-names, settlement-vocab |
-| Laughing | high-fantasy | 2 | group-names, settlement-vocab |
+| Lantern Imps | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Last Mage | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Laughing | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Leprechaun Hall | high-fantasy | 1 | north5b |
 | Leprechaun Tavern | high-fantasy | 1 | north5b |
 | Leprechaun's Farm | high-fantasy | 1 | north5a |
 | Ley Line | contemporary-fantasy | 1 | north5a |
+| Light of the Eternal Dawn | high-fantasy | 1 | bynames |
 | Lightning | high-fantasy | 1 | north5a |
 | Lightning Bird | high-fantasy | 1 | north5a |
 | Lightning Bird Statue | high-fantasy | 1 | north5b |
@@ -2346,6 +2408,8 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Little Spellbinding | high-fantasy | 1 | places |
 | Little Spellbinding-in-the-Wold | high-fantasy | 1 | places |
 | Loch Monster's Loch | high-fantasy | 1 | north5a |
+| Lord of the Hollow Barrow | high-fantasy | 1 | bynames |
+| Lord of the Unwritten Hours | high-fantasy | 1 | bynames |
 | Lost | high-fantasy | 5 | north5a |
 | Lost Caliphate | high-fantasy | 2 | north5a |
 | Lost Caravan | high-fantasy | 1 | north5a |
@@ -2361,9 +2425,9 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Lost Plain | high-fantasy | 2 | north5a |
 | Lost Province | high-fantasy | 1 | north5a |
 | Lost Valley | high-fantasy | 1 | north5a |
-| Lucky | high-fantasy | 2 | group-names, settlement-vocab |
-| Lucky Rune | high-fantasy | 2 | group-names, settlement-vocab |
-| Lucky Squire | high-fantasy | 2 | group-names, settlement-vocab |
+| Lucky | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Lucky Rune | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Lucky Squire | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Lumber Giant | high-fantasy | 1 | north5a |
 | Lumber Giant Bay | high-fantasy | 1 | north5a |
 | Lumber Giant Bog | high-fantasy | 1 | north5a |
@@ -2409,6 +2473,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Market of Borrowed Hours | high-fantasy | 1 | street-names |
 | Marsh of the {hfFolk} | high-fantasy | 1 | wilds |
 | Masked | high-fantasy | 1 | north5a |
+| Master of the {hfAdj} Hall | high-fantasy | 1 | bynames |
+| Master of the Clockless Court | high-fantasy | 1 | bynames |
+| Master of the Royal Teapot | high-fantasy | 1 | bynames |
+| Master of the Star Court | high-fantasy | 1 | bynames |
 | Meadow of the {hfFolk} | high-fantasy | 1 | wilds |
 | Merchants of the {hfFolk} | high-fantasy | 1 | group-names |
 | Mermaid | high-fantasy | 9 | north5a |
@@ -2436,26 +2504,30 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Mermaid's Stream | high-fantasy | 1 | north5a |
 | Merrow | high-fantasy | 1 | north5a |
 | Merrow Frolic Bay | high-fantasy | 1 | waters |
-| Merry | high-fantasy | 2 | group-names, settlement-vocab |
+| Merry | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Merry Lantern Quarter | high-fantasy | 1 | street-names |
 | Merry Mermaid Passage | high-fantasy | 1 | waters |
 | Merry Merrow Gut | high-fantasy | 1 | waters |
 | Merry Pixies | high-fantasy | 1 | settlement-vocab |
-| Merry Revellers | high-fantasy | 2 | group-names, settlement-vocab |
+| Merry Revellers | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Merryborn | high-fantasy | 1 | bynames |
+| Merrywell | high-fantasy | 1 | bynames |
 | mirror | high-fantasy | 1 | named-things |
-| Mirror Folk | high-fantasy | 2 | group-names, settlement-vocab |
-| Mirror Queen | high-fantasy | 2 | group-names, settlement-vocab |
-| Mirrormist | high-fantasy | 2 | group-names, settlement-vocab |
+| Mirror Folk | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Mirror Queen | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Mirrormist | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Mirrorson | high-fantasy | 1 | bynames |
+| Mirrorwater | high-fantasy | 1 | bynames |
 | Moon | high-fantasy | 1 | settlement-vocab |
-| Moon Hermit | high-fantasy | 2 | group-names, settlement-vocab |
+| Moon Hermit | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Moon-Dark Eve / Eclipse Feast | high-fantasy | 1 | time-sky |
-| Moon-Mad | high-fantasy | 2 | group-names, settlement-vocab |
-| Moon-Singers | high-fantasy | 2 | group-names, settlement-vocab |
+| Moon-Mad | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Moon-Singers | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Moonbarley Acre | high-fantasy | 1 | places |
-| Moonmilk | high-fantasy | 2 | group-names, settlement-vocab |
+| Moonmilk | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Moonshell Hollow Cove | high-fantasy | 1 | waters |
 | Moonsilver | high-fantasy | 1 | settlement-vocab |
-| Moonspell | high-fantasy | 2 | group-names, settlement-vocab |
+| Moonspell | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Moonwrack Bight | high-fantasy | 1 | waters |
 | Moor of the {hfFolk} | high-fantasy | 1 | wilds |
 | Moorish | high-fantasy | 4 | north5a |
@@ -2530,7 +2602,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Mountain-Spirit Track | high-fantasy | 1 | north5a |
 | Mountains of the {hfFolk} | high-fantasy | 1 | wilds |
 | Much Dreaming Parva | high-fantasy | 1 | places |
-| Muddled Mage | high-fantasy | 2 | group-names, settlement-vocab |
+| Muddled Mage | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Mummy | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Mummy Desert | high-fantasy, contemporary-fantasy | 2 | north5a |
 | Mummy Forest | high-fantasy, contemporary-fantasy | 1 | north5a |
@@ -2601,14 +2673,14 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Nymph's Stream | high-fantasy | 2 | north5a |
 | Nymph's Vale | high-fantasy | 2 | north5a |
 | Nymphs' Forest | high-fantasy | 2 | north5a |
-| Oath | high-fantasy | 2 | group-names, settlement-vocab |
-| Oath-Keeper | high-fantasy | 2 | group-names, settlement-vocab |
-| Oathbound | high-fantasy | 2 | group-names, settlement-vocab |
-| Oathbreak | high-fantasy | 2 | group-names, settlement-vocab |
-| Oathbreaker | high-fantasy | 2 | group-names, settlement-vocab |
+| Oath | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Oath-Keeper | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Oathbound | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Oathbreak | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Oathbreaker | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Oathbreaker's Bottom | high-fantasy | 1 | places |
 | Oathbreaker's Fang | high-fantasy | 1 | wilds |
-| Oathbreakers | high-fantasy | 2 | group-names, settlement-vocab |
+| Oathbreakers | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Oathbreakers' Gallows Square | high-fantasy | 1 | street-names |
 | Obsidian | high-fantasy | 1 | north5a |
 | Obsidian Farm | high-fantasy | 1 | north5a |
@@ -2625,12 +2697,13 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Obsidian Spur | high-fantasy | 1 | north5a |
 | Obsidian Stone | high-fantasy | 1 | north5a |
 | Obsidian Track | high-fantasy | 1 | north5a |
+| of the {hfFolk} | high-fantasy | 1 | bynames |
 | Old Gods | high-fantasy | 2 | north5a |
 | Old Gods' | high-fantasy | 2 | north5a |
 | Old Gods' Grove | high-fantasy | 1 | north5a |
 | Old Griffin's Perch | high-fantasy | 1 | wilds |
-| Old Ones | high-fantasy | 2 | group-names, settlement-vocab |
-| Old Seer | high-fantasy | 2 | group-names, settlement-vocab |
+| Old Ones | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Old Seer | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Old Troll's Bathtub | high-fantasy | 1 | wilds |
 | One-Eyed Giant | high-fantasy | 1 | north5a |
 | Oni | high-fantasy | 1 | north5a |
@@ -2668,7 +2741,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Otherworld Valley | high-fantasy | 1 | north5a |
 | Otter Wizard's Creek | high-fantasy | 1 | waters |
 | Pack of the {hfFolk} | high-fantasy | 1 | group-names |
-| Pale Enchantress | high-fantasy | 2 | group-names, settlement-vocab |
+| Pale Enchantress | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Parish of the Fair Folk | high-fantasy | 1 | north5a |
 | Path of the {hfFolk} | high-fantasy | 1 | route-names |
 | Paul Bunyan Statue | high-fantasy | 1 | north5b |
@@ -2726,7 +2799,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Phantom's Alley | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Phantom's Inn | high-fantasy, contemporary-fantasy | 1 | north5b |
 | Pharaoh's Phantom Realm | high-fantasy, contemporary-fantasy | 1 | north5a |
-| Phoenix | high-fantasy | 3 | group-names, settlement-vocab |
+| Phoenix | high-fantasy | 5 | bynames, group-names, realms, settlement-vocab |
 | Phoenix Copse | high-fantasy | 1 | north5a |
 | Phoenix Feather | high-fantasy | 1 | settlement-vocab |
 | Phoenix Fen | high-fantasy | 1 | north5a |
@@ -2735,7 +2808,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Phoenix Flat | high-fantasy | 1 | north5a |
 | Phoenix Gate | high-fantasy | 1 | north5b |
 | Phoenix Knoll | high-fantasy | 1 | north5a |
-| Phoenix Queen | high-fantasy | 2 | group-names, settlement-vocab |
+| Phoenix Queen | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Phoenix Rest | high-fantasy | 1 | north5b |
 | Phoenix Statue | high-fantasy | 2 | north5b |
 | Phoenix Tor | high-fantasy | 1 | north5a |
@@ -2840,11 +2913,11 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Roc Tower | high-fantasy | 1 | north5b |
 | Rock of the {hfFolk} | high-fantasy | 1 | wilds |
 | Rose Queen | high-fantasy | 1 | north5a |
-| Rune | high-fantasy | 3 | group-names, settlement-vocab |
+| Rune | high-fantasy | 5 | bynames, group-names, realms, settlement-vocab |
 | Rune Coin | high-fantasy | 1 | settlement-vocab |
-| Rune-Smith | high-fantasy | 2 | group-names, settlement-vocab |
-| Rune-Wrights | high-fantasy | 2 | group-names, settlement-vocab |
-| Runed | high-fantasy | 2 | group-names, settlement-vocab |
+| Rune-Smith | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Rune-Wrights | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Runed | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Saintless Parish of the Star Spire | high-fantasy | 1 | places |
 | Salmon of Knowledge Fall | high-fantasy | 1 | north5a |
 | Sand Queen | high-fantasy | 2 | north5a |
@@ -2854,6 +2927,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Satyr's Tavern | high-fantasy | 2 | north5b |
 | Scarab King | high-fantasy | 1 | north5a |
 | Scarecrow Wizard's Patch | high-fantasy | 1 | places |
+| Scourge of the Fallen Realms | high-fantasy | 1 | bynames |
 | Sea Demon | high-fantasy | 1 | north5a |
 | Sea Djinn | high-fantasy | 2 | north5a |
 | Sea Dragon | high-fantasy | 4 | north5a |
@@ -2908,7 +2982,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Shades' Mountains | high-fantasy | 1 | north5a |
 | Shades' Province | high-fantasy | 1 | north5a |
 | Shades' Tower | high-fantasy | 1 | north5b |
-| Shadowed | high-fantasy | 2 | group-names, settlement-vocab |
+| Shadowed | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Shipbane Wyrm Reef | high-fantasy | 1 | waters |
 | Shrine of Elves | high-fantasy | 1 | north5b |
 | Shrine of the Spark | steampunk | 1 | deity-names |
@@ -2924,7 +2998,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Simurgh's Dune | high-fantasy | 1 | north5a |
 | Simurgh's Halt | high-fantasy | 1 | north5b |
 | Simurgh's Ridge | high-fantasy | 1 | north5a |
-| Singing | high-fantasy | 2 | group-names, settlement-vocab |
+| Singing | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Siren | high-fantasy | 8 | north5a |
 | Siren Bank | high-fantasy | 4 | north5a |
 | Siren Bay | high-fantasy | 2 | north5a |
@@ -2950,13 +3024,13 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Sleeping Giant's Hill | high-fantasy | 1 | north5a |
 | Sleeping Hero | high-fantasy | 1 | north5a |
 | Sleeping Pharaoh | high-fantasy | 1 | north5a |
-| Sleeping Rune | high-fantasy | 2 | group-names, settlement-vocab |
+| Sleeping Rune | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Sleeping Sage | high-fantasy | 1 | north5a |
 | Sleeping Samurai | high-fantasy | 1 | north5a |
 | Sleeping Scholar | high-fantasy | 1 | north5a |
 | Sleeping Volcano | high-fantasy | 1 | north5a |
-| Sleepless | high-fantasy | 2 | group-names, settlement-vocab |
-| Sleepy Giant | high-fantasy | 2 | group-names, settlement-vocab |
+| Sleepless | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Sleepy Giant | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Smog End | steampunk | 1 | street-names |
 | Smog Lane | steampunk | 1 | settlement-vocab |
 | Smog Years | steampunk | 1 | event-names |
@@ -2964,9 +3038,11 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Smugglers' Ghost Road | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Snoring-under-Thatch | high-fantasy | 1 | places |
 | Snow Woman | high-fantasy | 1 | north5a |
-| Spell | high-fantasy | 2 | group-names, settlement-vocab |
+| Sovereign of the Unmapped Lands | high-fantasy | 1 | bynames |
+| Speaker to the {hfFolk} | high-fantasy | 1 | bynames |
+| Spell | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Spell Shard | high-fantasy | 1 | settlement-vocab |
-| Spellbound | high-fantasy | 2 | group-names, settlement-vocab |
+| Spellbound | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Sphinx | high-fantasy | 1 | north5a |
 | Sphinx Acre | high-fantasy | 1 | north5a |
 | Sphinx Down | high-fantasy | 1 | north5a |
@@ -3025,15 +3101,17 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Spunkie's Moss | high-fantasy | 1 | north5a |
 | Square of the {hfFolk} | high-fantasy | 1 | street-names |
 | Staff of {thingDomain} / Orb of {thingDomain} | high-fantasy | 1 | named-things |
-| Star Queen | high-fantasy | 2 | group-names, settlement-vocab |
-| Star-Crown | high-fantasy | 2 | group-names, settlement-vocab |
+| Star Queen | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Star-Crown | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Star-Iron | high-fantasy | 1 | settlement-vocab |
 | Star-Orchard Farm | high-fantasy | 1 | places |
 | Star-Orchard Grange | high-fantasy | 1 | places |
-| Star-Seers | high-fantasy | 2 | group-names, settlement-vocab |
-| Starborn | high-fantasy | 1 | settlement-vocab |
+| Star-Seers | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Starborn | high-fantasy | 2 | bynames, settlement-vocab |
+| Starfall | high-fantasy | 1 | bynames |
 | Starfire Sound | high-fantasy | 1 | waters |
-| Starlit | high-fantasy | 2 | group-names, settlement-vocab |
+| Starforger | high-fantasy | 1 | bynames |
+| Starlit | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Starlit Pilgrim Path | high-fantasy | 1 | north5a |
 | Starlit Way | space-opera | 1 | route-names |
 | Statue of {deity} | high-fantasy | 1 | monument-names |
@@ -3063,11 +3141,11 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Stone Guardian Vale | high-fantasy | 1 | north5a |
 | Stone Guardian Valley | high-fantasy | 1 | north5a |
 | Stone of the {hfFolk} | high-fantasy | 1 | monument-names |
-| Stone-Singers | high-fantasy | 2 | group-names, settlement-vocab |
+| Stone-Singers | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Storm Giant | high-fantasy | 2 | north5a |
 | Street of Silver Banners | high-fantasy | 1 | street-names |
-| Sun King | high-fantasy | 2 | group-names, settlement-vocab |
-| Sunfire | high-fantasy | 2 | group-names, settlement-vocab |
+| Sun King | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Sunfire | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Sunfire Dale | high-fantasy | 1 | places |
 | Sunfire Gold Shallows | high-fantasy | 1 | waters |
 | Sunfire Valley | high-fantasy | 1 | places |
@@ -3094,9 +3172,12 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Tall-Tale Spur | high-fantasy | 1 | north5a |
 | Tall-Tale Stone | high-fantasy | 1 | north5a |
 | Tall-Tale Track | high-fantasy | 1 | north5a |
+| Teapotson | high-fantasy | 1 | bynames |
 | the {colour} Cog | steampunk | 1 | inn-names |
 | the {heraldicBeast:poss} Hoard | high-fantasy | 1 | inn-names |
 | the {heraldicBeast} Who Sang | high-fantasy | 1 | inn-names |
+| the {hfAdj} | high-fantasy | 1 | bynames |
+| The {hfAdj} {form} | high-fantasy | 1 | realms |
 | the {hfAdj} {sacredLand} of the {hfFolk} | high-fantasy | 1 | deity-names |
 | The {hfAdj} Bank | high-fantasy | 1 | waters |
 | The {hfAdj} Bay | high-fantasy | 1 | waters |
@@ -3144,6 +3225,8 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | the {hfAdj} Ladle | high-fantasy | 1 | inn-names |
 | The {hfAdj} Lake | high-fantasy | 1 | places |
 | The {hfAdj} Legion | high-fantasy | 1 | group-names |
+| the {hfAdj} Majesty | high-fantasy | 1 | bynames |
+| The {hfAdj} Marches | high-fantasy | 1 | realms |
 | The {hfAdj} Marsh | high-fantasy | 1 | wilds |
 | The {hfAdj} Meadow | high-fantasy | 1 | wilds |
 | The {hfAdj} Mere | high-fantasy | 1 | places |
@@ -3160,7 +3243,9 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The {hfAdj} Ridge | high-fantasy | 1 | places |
 | The {hfAdj} Road | high-fantasy | 1 | route-names |
 | The {hfAdj} Rock | high-fantasy | 1 | wilds |
+| The {hfAdj} Sanctuary | high-fantasy | 1 | realms |
 | The {hfAdj} Sea | high-fantasy | 1 | waters |
+| the {hfAdj} Seer | high-fantasy | 1 | bynames |
 | The {hfAdj} Shires | high-fantasy | 1 | places |
 | the {hfAdj} Shrine | high-fantasy | 1 | deity-names |
 | The {hfAdj} Square | high-fantasy | 1 | street-names |
@@ -3175,8 +3260,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The {hfAdj} Vale | high-fantasy | 1 | places |
 | The {hfAdj} Waste | high-fantasy | 1 | wilds |
 | The {hfAdj} Way | high-fantasy | 1 | street-names |
+| the {hfAdj} Wayfarer | high-fantasy | 1 | bynames |
 | the {hfMark} Altar | high-fantasy | 1 | deity-names |
 | The {hfMark} Assembly | high-fantasy | 1 | building-names |
+| The {hfMark} Banner-Lands | high-fantasy | 1 | realms |
 | The {hfMark} Blades | high-fantasy | 1 | group-names |
 | The {hfMark} Hall | high-fantasy | 1 | building-names |
 | The {hfMark} Heights | high-fantasy | 1 | wilds |
@@ -3185,7 +3272,9 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | the {hfMark} Lantern | high-fantasy | 1 | inn-names |
 | The {hfMark} Sands | high-fantasy | 1 | wilds |
 | The {hfMark} Sea | high-fantasy | 1 | waters |
+| The {hfMark} See | high-fantasy | 1 | realms |
 | The {hfMark} Wood | high-fantasy | 1 | wilds |
+| the {hfMark}-Bearer | high-fantasy | 1 | bynames |
 | the {hfOwner:poss} Cask | high-fantasy | 1 | inn-names |
 | the {hfOwner:poss} Kitchen | high-fantasy | 1 | inn-names |
 | the {hfOwner:poss} Rest | high-fantasy | 1 | inn-names |
@@ -3200,6 +3289,9 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Altar of the Sun Wyrm | high-fantasy | 1 | wilds |
 | The Ascent of the Elder Flame | high-fantasy | 1 | route-names |
 | The Ashen Crown Faction | high-fantasy | 1 | group-names |
+| The Ashen Dominion | high-fantasy | 1 | realms |
+| The Ashen Theocracy | high-fantasy | 1 | realms |
+| the Backward | high-fantasy | 1 | bynames |
 | The Backward Summit | high-fantasy | 1 | wilds |
 | The Backward-Tide Passage | high-fantasy | 1 | waters |
 | The Band of the Last Star | high-fantasy | 1 | group-names |
@@ -3215,6 +3307,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Barrow With No Door | high-fantasy | 1 | monument-names |
 | The Barrow-King's Moor | high-fantasy | 1 | wilds |
 | The Barrow-Lord's Estate | high-fantasy | 1 | building-names |
+| the Barrow-Robber | high-fantasy | 1 | bynames |
 | The Barrows of Giants | high-fantasy | 1 | wilds |
 | The Bay of the Golden Fleet of Elves | high-fantasy | 1 | waters |
 | The Bay Where Tides Stand Still | high-fantasy | 1 | waters |
@@ -3239,6 +3332,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Bone-Fenced Fold | high-fantasy | 1 | places |
 | The Bone-Gatherers | high-fantasy | 1 | group-names |
 | The Bone-Merchants' Road | high-fantasy | 1 | route-names |
+| the Bone-Reader | high-fantasy | 1 | bynames |
 | the Bottomless Tankard | high-fantasy | 1 | inn-names |
 | the Brass {beast} / Aether {object} | steampunk | 1 | named-things |
 | the Brass {creature} | steampunk | 1 | inn-names |
@@ -3270,8 +3364,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Chartered Company of Merry Pedlars | high-fantasy | 1 | group-names |
 | The Chartered Company of the {hfFolk} | high-fantasy | 1 | group-names |
 | The Cheerful Dagger Club | high-fantasy | 1 | group-names |
+| The Cheerful Sanctuary | high-fantasy | 1 | realms |
 | The Cheese Wizard's Road | high-fantasy | 1 | route-names |
 | The Chuckling Mud | high-fantasy | 1 | wilds |
+| The Church of the Unwritten Hour | high-fantasy | 1 | realms |
 | The Circle That Meets Yesterday | high-fantasy | 1 | group-names |
 | The Circle That Spells Backward | high-fantasy | 1 | group-names |
 | The Clearing Where Time Naps | high-fantasy | 1 | wilds |
@@ -3295,6 +3391,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Coronation Meadow of Elves | high-fantasy | 1 | wilds |
 | The Coronation Stone of Elf-Kings | high-fantasy | 1 | monument-names |
 | The Corpse-King's Ward | high-fantasy | 1 | street-names |
+| the Corpse-Whisperer | high-fantasy | 1 | bynames |
 | The Council of Hollow Crowns | high-fantasy | 1 | group-names |
 | The Council of Small Grievances | high-fantasy | 1 | group-names |
 | The Council That Meets Next Year | high-fantasy | 1 | group-names |
@@ -3340,8 +3437,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Djinn's Sandpit | high-fantasy | 1 | wilds |
 | The Dolphin Bard's Run | high-fantasy | 1 | waters |
 | The Domain of the High Mages | high-fantasy | 1 | places |
+| The Dominion of the Elder Throne | high-fantasy | 1 | realms |
 | The Doomed Survey of Wyrm Isle | high-fantasy | 1 | group-names |
 | the Door With Two Sides | high-fantasy | 1 | inn-names |
+| the Door-Walker | high-fantasy | 1 | bynames |
 | The Downs of the Chalk Dragon | high-fantasy | 1 | wilds |
 | The Downs That Turn Over | high-fantasy | 1 | wilds |
 | The Dragon Beacon Hill | high-fantasy | 1 | places |
@@ -3351,18 +3450,23 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Dragon-Chasing Club | high-fantasy | 1 | group-names |
 | The Dragon-Crown Heights | high-fantasy | 1 | street-names |
 | The Dragon-Crown Legion | high-fantasy | 1 | group-names |
+| The Dragon-Crown Legions | high-fantasy | 1 | realms |
 | The Dragon-Hoard Trading Company | high-fantasy | 1 | group-names |
 | The Dragon-Scale Mob | high-fantasy | 1 | group-names |
+| the Dragon-Slayer | high-fantasy | 1 | bynames |
 | the Dragon-Slayer's Flagon | high-fantasy | 1 | inn-names |
 | The Dragon-Slayers of the Dawn | high-fantasy | 1 | group-names |
 | the Dragon's {skyBodyPart} / the Wyrm / the Unicorn / the Witch's {skyObject} / the Giant's {skyObject} | high-fantasy, contemporary-fantasy | 1 | time-sky |
 | The Dream-Traders' Road | high-fantasy | 1 | route-names |
+| the Dream-Wright | high-fantasy | 1 | bynames |
 | The Drowned Giant's Knuckles | high-fantasy | 1 | waters |
 | The Drowned Host Marshes | high-fantasy | 1 | wilds |
 | The Drowned Isle of {town} | high-fantasy | 1 | waters |
 | the Drowned King | high-fantasy | 1 | monument-names |
 | The Dumpling Assembly | high-fantasy | 1 | group-names |
 | The Dumpling Lancers | high-fantasy | 1 | group-names |
+| The Dumpling Legions | high-fantasy | 1 | realms |
+| the Dumpling Thief | high-fantasy | 1 | bynames |
 | the Dumpling Wizard | high-fantasy | 1 | inn-names |
 | The Dumpling Wizard's County | high-fantasy | 1 | places |
 | The Dumpling Wizard's Hundred | high-fantasy | 1 | places |
@@ -3407,6 +3511,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Garlic-Shy Gathering | high-fantasy | 1 | group-names |
 | the Gaslight Rooms | steampunk | 1 | inn-names |
 | The Gate That Opens Inward Twice | high-fantasy | 1 | building-names |
+| the Giant-Tickler | high-fantasy | 1 | bynames |
 | The Giant's Nightcap | high-fantasy | 1 | wilds |
 | The Giant's Picnic Downs | high-fantasy | 1 | wilds |
 | The Giant's Picnic Uplands | high-fantasy | 1 | wilds |
@@ -3419,6 +3524,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Giggling Giant's Humpback | high-fantasy | 1 | places |
 | The Giggling Giants' District | high-fantasy | 1 | places |
 | The Giggling Gutter Boys | high-fantasy | 1 | group-names |
+| the Giggling Oracle | high-fantasy | 1 | bynames |
 | The Giggling Wood | high-fantasy | 1 | wilds |
 | The Glade of Black Rites | high-fantasy | 1 | wilds |
 | The Glade of Crowned Stags | high-fantasy | 1 | wilds |
@@ -3474,11 +3580,13 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The High King's Starway | high-fantasy | 1 | route-names |
 | The High Moot of Elves | high-fantasy | 1 | wilds |
 | the High Sanctum of the Phoenix | high-fantasy | 1 | deity-names |
+| the High Seer | high-fantasy | 1 | bynames |
 | The Hill of Doors | high-fantasy | 1 | places |
 | The Hill of the Crowned Sleeper | high-fantasy | 1 | wilds |
 | The Hill That Breathes | high-fantasy | 1 | wilds |
 | The Hill That Is a Sleeper | high-fantasy | 1 | places |
 | The Hobgoblin's Pinfold | high-fantasy | 1 | places |
+| the Hollow | high-fantasy | 1 | bynames |
 | The Hollow Circle of Binders | high-fantasy | 1 | group-names |
 | The Hollow County | high-fantasy | 1 | places |
 | The Hollow Hill of Echoes | high-fantasy | 1 | wilds |
@@ -3490,10 +3598,12 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Hollow King's Spire | high-fantasy | 1 | wilds |
 | The Hollow Knife | high-fantasy | 1 | group-names |
 | The Hollow Where Yesterday Lingers | high-fantasy | 1 | places |
+| The Holy Bakery-State | high-fantasy | 1 | realms |
 | The Honest Gnome Haggling House | high-fantasy | 1 | group-names |
 | The Honeyed Fey Bower | high-fantasy | 1 | wilds |
 | The Honourable Dragon Company | high-fantasy | 1 | group-names |
 | The Honoured Wand-Wrights | high-fantasy | 1 | group-names |
+| The Host That Never Halts | high-fantasy | 1 | realms |
 | The House of Hourglass Blood | high-fantasy | 1 | group-names |
 | The House of Red Dusk | high-fantasy | 1 | group-names |
 | The House Spirit's Back Garden | high-fantasy | 1 | wilds |
@@ -3507,6 +3617,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Hunters of the Unseen Beast | high-fantasy | 1 | group-names |
 | The Hydra's Wallow | high-fantasy | 1 | wilds |
 | The Inlet That Goes On Forever | high-fantasy | 1 | waters |
+| The Iron Wyrm Host | high-fantasy | 1 | realms |
 | The Island That Sails | high-fantasy | 1 | waters |
 | The Isle of Corpse Lanterns | high-fantasy | 1 | wilds |
 | The Isle of Dancing Crabs and Wizards | high-fantasy | 1 | waters |
@@ -3519,9 +3630,13 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Jolly Frog King's Lake | high-fantasy | 1 | places |
 | The Jolly Giants' Marching Band | high-fantasy | 1 | group-names |
 | The Jolly Kelpie Mere | high-fantasy | 1 | places |
+| The Jolly Marching Realm | high-fantasy | 1 | realms |
 | The Jolly Order of the Gilded Teapot | high-fantasy | 1 | group-names |
 | The Jolly Pilferers | high-fantasy | 1 | group-names |
+| The Kingdom Behind the Door | high-fantasy | 1 | realms |
+| The Kingdom of Buttered Toast | high-fantasy | 1 | realms |
 | The Kingdom of the Dawn Throne | high-fantasy | 1 | places |
+| the Kingsbane | high-fantasy | 1 | bynames |
 | The Knife That Is Not There | high-fantasy | 1 | group-names |
 | The Knights of the Hollow Oath | high-fantasy | 1 | group-names |
 | The Knights of the Lucky Spur | high-fantasy | 1 | group-names |
@@ -3548,9 +3663,12 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Lucky Clover Faction | high-fantasy | 1 | group-names |
 | The Lucky Coin Lances | high-fantasy | 1 | group-names |
 | The Lucky Penny Traders | high-fantasy | 1 | group-names |
+| the Lucky-Fingered | high-fantasy | 1 | bynames |
 | The Mages' Citadel Quarter | high-fantasy | 1 | street-names |
 | The Mansion That Sleeps in Winter | high-fantasy | 1 | building-names |
 | The Manticore Pen | high-fantasy | 1 | places |
+| The Marches of Fallen Banners | high-fantasy | 1 | realms |
+| The Marches of Sleeping Soldiers | high-fantasy | 1 | realms |
 | The Market Way of Shadows | high-fantasy | 1 | route-names |
 | The Marsh of the Sunken Crown | high-fantasy | 1 | wilds |
 | The Marsh of Upturned Stars | high-fantasy | 1 | wilds |
@@ -3565,6 +3683,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Mere with No Bottom | high-fantasy | 1 | places |
 | The Mermaid's Comb | high-fantasy | 1 | waters |
 | The Mermaids' Millpond | high-fantasy | 1 | waters |
+| the Merry | high-fantasy | 1 | bynames |
 | The Merry Candlemakers | high-fantasy | 1 | group-names |
 | The Merry Gathering of Hearth Sprites | high-fantasy | 1 | group-names |
 | The Merry Hermit's Ramble | high-fantasy | 1 | route-names |
@@ -3581,10 +3700,12 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Mirror Host | high-fantasy | 1 | group-names |
 | The Mirror of the Star Throne | high-fantasy | 1 | places |
 | The Mirror Street Mob | high-fantasy | 1 | group-names |
+| the Mirror-Speaker | high-fantasy | 1 | bynames |
 | The Moon Queen's Marshlands | high-fantasy | 1 | wilds |
 | The Moon Queen's Mere-Lands | high-fantasy | 1 | wilds |
 | The Moon-Crowned Pack | high-fantasy | 1 | group-names |
 | The Moon-Silver Court | high-fantasy | 1 | group-names |
+| the Moonless Mage | high-fantasy | 1 | bynames |
 | The Moonsilver Way | high-fantasy | 1 | route-names |
 | The Moor of the Elder Crown | high-fantasy | 1 | wilds |
 | The Moor That Rearranges Itself | high-fantasy | 1 | wilds |
@@ -3594,6 +3715,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Muffin Rascals | high-fantasy | 1 | group-names |
 | The Napping Seal Strand | high-fantasy | 1 | waters |
 | The Napping Selkie Strand | high-fantasy | 1 | waters |
+| the Oathbreaker | high-fantasy | 1 | bynames |
 | The Oathbreaker's Band | high-fantasy | 1 | group-names |
 | The Oathbreaker's Gibbet Rock | high-fantasy | 1 | wilds |
 | The Oathbreaker's Stone | high-fantasy | 1 | monument-names |
@@ -3610,6 +3732,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Order of the Unfinished Quest | high-fantasy | 1 | group-names |
 | The Order of the Unseen Hour | high-fantasy | 1 | group-names |
 | The Order of the Unwritten Page | high-fantasy | 1 | group-names |
+| The Order-State of the Last Candle | high-fantasy | 1 | realms |
 | The Pack of Cheerful Pups | high-fantasy | 1 | group-names |
 | The Pack of the Hollow Moon | high-fantasy | 1 | group-names |
 | The Pack That Howls at Noon | high-fantasy | 1 | group-names |
@@ -3632,6 +3755,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | the Phoenix Gate | high-fantasy | 1 | inn-names |
 | The Phoenix Guard | high-fantasy | 1 | group-names |
 | The Phoenix Lea | high-fantasy | 1 | wilds |
+| The Phoenix Marches | high-fantasy | 1 | realms |
 | The Phoenix Pasture | high-fantasy | 1 | wilds |
 | The Phoenix Plaza | high-fantasy | 1 | street-names |
 | The Phoenix Queen in Silver | high-fantasy | 1 | monument-names |
@@ -3652,11 +3776,15 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Processional of the Dragon Throne | high-fantasy | 1 | route-names |
 | The Puffin Mage's Nose | high-fantasy | 1 | waters |
 | The Quarter That Wanders | high-fantasy | 1 | street-names |
+| The Radiant See | high-fantasy | 1 | realms |
 | The Rainbow Pixie Force | high-fantasy | 1 | places |
 | The Rainbow Sprite Cascade | high-fantasy | 1 | places |
 | The Rampart of the Star Queen | high-fantasy | 1 | places |
 | The Realm Behind the Mist | high-fantasy | 1 | places |
+| The Realm of Hollow Crowns | high-fantasy | 1 | realms |
+| The Realm of Tea and Thunder | high-fantasy | 1 | realms |
 | The Realm of the Corpse Lord | high-fantasy | 1 | places |
+| The Realm of Walking Hills | high-fantasy | 1 | realms |
 | The Reef That Shifts at Night | high-fantasy | 1 | waters |
 | The Ridge of Broken Oaths | high-fantasy | 1 | wilds |
 | The Ridge That Coils | high-fantasy | 1 | places |
@@ -3666,6 +3794,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Rock with No Shadow | high-fantasy | 1 | wilds |
 | The Royal Charter of the Star Throne | high-fantasy | 1 | group-names |
 | The Royal Road of the Swan-Ships | high-fantasy | 1 | waters |
+| The Sacred Throne of the Dawn Flame | high-fantasy | 1 | realms |
 | the Sanctum of the {hfFolk} | high-fantasy | 1 | deity-names |
 | The Sapphire Phoenix Isle | high-fantasy | 1 | waters |
 | The Sea of Drowned Banners | high-fantasy | 1 | waters |
@@ -3679,6 +3808,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | the Shrine of Misplaced Spoons | high-fantasy | 1 | deity-names |
 | the Shrine That Dreams | high-fantasy | 1 | deity-names |
 | The Silent Cataract of Voices | high-fantasy | 1 | places |
+| The Silent See | high-fantasy | 1 | realms |
 | The Silver Stream of Queens | high-fantasy | 1 | places |
 | The Silver Veil | high-fantasy | 1 | group-names |
 | The Singing Mirror Trees | high-fantasy | 1 | wilds |
@@ -3698,11 +3828,14 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Square of Hanged Mages | high-fantasy | 1 | street-names |
 | The Square With No Corners | high-fantasy | 1 | street-names |
 | The Stair to the Throne of Stars | high-fantasy | 1 | route-names |
+| the Star-Crowned | high-fantasy | 1 | bynames |
 | the Star-Crowned Hearth | high-fantasy | 1 | inn-names |
+| the Star-Reader | high-fantasy | 1 | bynames |
 | The Starfall Heath | high-fantasy | 1 | wilds |
 | The Starfall Obelisk | high-fantasy | 1 | monument-names |
 | The Starfire Menhir | high-fantasy | 1 | wilds |
 | The Starfire Wall | high-fantasy | 1 | wilds |
+| The Starlit Crown | high-fantasy | 1 | realms |
 | The Starlit Narrows | high-fantasy | 1 | waters |
 | The Starlit Queen's Court | high-fantasy | 1 | group-names |
 | The Starlit Sanctuary Holm | high-fantasy | 1 | wilds |
@@ -3732,6 +3865,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | the Table Set for Tomorrow | high-fantasy | 1 | inn-names |
 | The Tail-Chasing Hunt | high-fantasy | 1 | group-names |
 | the Tankard of the {hfFolk} | high-fantasy | 1 | inn-names |
+| the Tea-Leaf Prophet | high-fantasy | 1 | bynames |
 | The Teacup Expedition | high-fantasy | 1 | group-names |
 | The Teeth of Yesterday | high-fantasy | 1 | wilds |
 | the Temple of the Throne of Stars | high-fantasy | 1 | deity-names |
@@ -3758,6 +3892,8 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | the Troll and Toadstool | high-fantasy | 1 | inn-names |
 | The Troll's Slide | high-fantasy | 1 | places |
 | The Tumbling Imp Dunes | high-fantasy | 1 | wilds |
+| the Twice-Born | high-fantasy | 1 | bynames |
+| the Unbowed | high-fantasy | 1 | bynames |
 | The Uncountable Sisters | high-fantasy | 1 | wilds |
 | The Unicorn Stud of Kings | high-fantasy | 1 | places |
 | The Unicorns' Nursery | high-fantasy | 1 | wilds |
@@ -3809,6 +3945,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The Wyrm-Blighted Weald | high-fantasy | 1 | wilds |
 | The Wyrm-Blighted Woods | high-fantasy | 1 | wilds |
 | The Wyrm-Blood Altar | high-fantasy | 1 | wilds |
+| the Wyrm-Breaker | high-fantasy | 1 | bynames |
 | The Wyrm-Burnt Steppe | high-fantasy | 1 | wilds |
 | The Wyrm-Scarred Blades | high-fantasy | 1 | group-names |
 | The Wyrm-Slayers of the High Court | high-fantasy | 1 | group-names |
@@ -3830,7 +3967,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Titans' | high-fantasy | 2 | north5a |
 | Titans' Mountains | high-fantasy | 2 | north5a |
 | Titans' Realm | high-fantasy | 2 | north5a |
-| Toadstool | high-fantasy | 2 | group-names, settlement-vocab |
+| Toadstool | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Toadstool Lane | high-fantasy | 1 | route-names |
 | Tomb of the {hfFolk} | high-fantasy | 1 | monument-names |
 | Transactions of the {town} {society} / Proceedings of the {town} {society} | steampunk | 1 | named-things |
@@ -3903,6 +4040,8 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Troll's Glade | high-fantasy | 1 | north5a |
 | Troll's Shower | high-fantasy | 1 | places |
 | Troll's Waste | high-fantasy | 2 | north5a |
+| Twice-Hill | high-fantasy | 1 | bynames |
+| Twiceborn | high-fantasy | 1 | bynames |
 | Twin Hunter | high-fantasy | 1 | north5a |
 | Twin Hunter Clearing | high-fantasy | 1 | north5a |
 | Twin Hunter Headland | high-fantasy | 1 | north5a |
@@ -3934,11 +4073,11 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Underworld Strait | high-fantasy | 1 | north5a |
 | Underworld Stream | high-fantasy | 1 | north5a |
 | Underworld Track | high-fantasy | 1 | north5a |
-| Undying | high-fantasy | 3 | group-names, settlement-vocab |
-| Unforgiven | high-fantasy | 2 | group-names, settlement-vocab |
+| Undying | high-fantasy | 5 | bynames, group-names, realms, settlement-vocab |
+| Unforgiven | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Unicorn | high-fantasy | 1 | settlement-vocab |
 | Unicorn Hair | high-fantasy | 1 | settlement-vocab |
-| Unremembered | high-fantasy | 2 | group-names, settlement-vocab |
+| Unremembered | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Vale of the {hfFolk} | high-fantasy | 1 | places |
 | Valhalla Hall | high-fantasy | 1 | north5b |
 | Valkyrie | high-fantasy | 1 | north5a |
@@ -3948,16 +4087,23 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Valkyrie's Road | high-fantasy | 1 | north5a |
 | Valley of the Elves | high-fantasy | 3 | north5a |
 | Vanishing Lake | high-fantasy | 1 | north5a |
+| Voice of the {hfFolk} | high-fantasy | 1 | bynames |
+| Voice of the Silent Sea | high-fantasy | 1 | bynames |
 | Walking Dead | high-fantasy, contemporary-fantasy | 2 | north5a |
 | Walking Dead Lane | high-fantasy, contemporary-fantasy | 1 | north5b |
-| Wand | high-fantasy | 3 | group-names, settlement-vocab |
-| Wand-Wright | high-fantasy | 2 | group-names, settlement-vocab |
-| Wand-Wrights | high-fantasy | 2 | group-names, settlement-vocab |
-| Wandering | high-fantasy | 2 | group-names, settlement-vocab |
-| Wandering Bards | high-fantasy | 2 | group-names, settlement-vocab |
+| Wand | high-fantasy | 5 | bynames, group-names, realms, settlement-vocab |
+| Wand-Wright | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Wand-Wrights | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Wandering | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Wandering Bards | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | War Band Hills | high-fantasy | 1 | north5a |
-| Warded | high-fantasy | 2 | group-names, settlement-vocab |
-| Wardstone | high-fantasy | 2 | group-names, settlement-vocab |
+| Warded | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Warden of the {hfFolk} | high-fantasy | 2 | bynames |
+| Warden of the Black Gibbet | high-fantasy | 1 | bynames |
+| Warden of the Last Gate | high-fantasy | 1 | bynames |
+| Warden of the Lucky Teapot | high-fantasy | 1 | bynames |
+| Warden of the Moving Door | high-fantasy | 1 | bynames |
+| Wardstone | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Warrior's Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Warriors' | high-fantasy | 1 | north5a |
 | Washerwoman Ghost | high-fantasy, contemporary-fantasy | 1 | north5a |
@@ -4066,7 +4212,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Werewolf Road | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Werewolf Spring | high-fantasy, contemporary-fantasy | 1 | north5a |
 | Werewolf Walk | high-fantasy, contemporary-fantasy | 1 | north5b |
-| Whispering | high-fantasy | 2 | group-names, settlement-vocab |
+| Whispering | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Whispering Stone | high-fantasy | 3 | north5b |
 | Whisperwater | high-fantasy | 1 | places |
 | White Lady | high-fantasy, contemporary-fantasy | 2 | north5a |
@@ -4125,7 +4271,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Winged Horse Tor | high-fantasy | 1 | north5a |
 | Winged Horse Walk | high-fantasy | 1 | north5b |
 | Winged Horse Waste | high-fantasy | 1 | north5a |
-| Wishing-Stone | high-fantasy | 2 | group-names, settlement-vocab |
+| Wishing-Stone | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Witch | high-fantasy, contemporary-fantasy | 3 | north5a, settlement-vocab |
 | Witch Month / Dragon Month / Fair Folk Month | high-fantasy, contemporary-fantasy | 1 | time-sky |
 | Witch Path | high-fantasy, contemporary-fantasy | 1 | north5a |
@@ -4169,10 +4315,10 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Wyrm Ridge | high-fantasy | 1 | north5a |
 | Wyrm Strait | high-fantasy | 1 | north5a |
 | Wyrm Tower | high-fantasy | 1 | north5b |
-| Wyrm-Bane | high-fantasy | 2 | group-names, settlement-vocab |
-| Wyrm-Cult | high-fantasy | 2 | group-names, settlement-vocab |
+| Wyrm-Bane | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
+| Wyrm-Cult | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Wyrm-Salted Acre | high-fantasy | 1 | places |
-| Wyrm-Scarred | high-fantasy | 2 | group-names, settlement-vocab |
+| Wyrm-Scarred | high-fantasy | 4 | bynames, group-names, realms, settlement-vocab |
 | Wyrm-Scarred Gatehouse | high-fantasy | 1 | building-names |
 | Wyrm-Scorched Way | high-fantasy | 1 | route-names |
 | Wyrm-Sleep Rock | high-fantasy | 1 | waters |

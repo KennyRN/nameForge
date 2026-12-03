@@ -38,6 +38,8 @@ function rows(): CoverageRow[] {
   for (const [group, list] of Object.entries(realmData.honorifics as Record<string, unknown[]>)) out.push(...plainWordRows(list, {}, { module: MODULE, source: `honorifics/${group}` }));
   // Shapes by the part of the name they build, and by the character of the realm.
   for (const [source, list] of Object.entries(realmData.shapes as Record<string, unknown[]>)) out.push(...listRows(list, { module: MODULE, source: `shapes/${source}` }));
+  // Batch 7a-2: high fantasy's shared shapes, by realm character.
+  for (const [kind, list] of Object.entries((realmData as unknown as { styleShapes: Record<string, unknown[]> }).styleShapes)) out.push(...listRows(list, { module: MODULE, source: `styleShapes/${kind}`, kind }));
   for (const [kind, c] of Object.entries(realmData.characterShapes as unknown as Record<string, { t?: string[]; shapes: unknown[] }>)) {
     out.push(...listRows(c.shapes, { module: MODULE, source: `characterShapes/${kind}`, kind }).map((r) => (c.t && !r.tones ? { ...r, tones: [...c.t] } : r)));
   }
