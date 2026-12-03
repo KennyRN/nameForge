@@ -13,7 +13,7 @@ const PROGRESS = `## 7a-2 progress
 | Group | State |
 |---|---|
 | 1. Land and sea (the six wild lands, lands, farmland, hills and valleys, rivers, seas, coasts, sea charts, routes, sacred places) | Done: every module at target (\`scripts/style7a/content-land.mjs\`) |
-| 2. Urban (streets, inns, buildings, monuments, settlement names; the settlement kit is not offered) | Done: streets, inns, buildings and monuments at target (\`scripts/style7a/content-urban.mjs\`). Settlement names have no fantasy switch (they are not in the offers probe), so the cell reads "not offered" (owner to confirm). |
+| 2. Urban (streets, inns, buildings, monuments, settlement names; the settlement kit is not offered) | Done: streets, inns, buildings and monuments at target (\`scripts/style7a/content-urban.mjs\`). Settlement names are not offered (brief §6.6, owner 3 December 2026). Committed as 60a1882. |
 | 3. Groups, bynames, realms and vehicles (with tribal names, and peoples and tongues) | To do |
 | 4. The rest (money, calendars, sky lore, events, named things, deities) | To do |
 
@@ -24,6 +24,10 @@ const PROGRESS = `## 7a-2 progress
 **Done with group 1.** The coverage report counts shared entries only, by main kind and tone; modules a style does not reach read "not offered"; the coverage baseline was re-recorded (owner's approval, 29 November 2026).
 
 **Still to do for later groups.** Add each module's main kinds to \`lens.json\` → \`styleMainKinds\` as its group is written (the kinds batches 5b to 5d wrote word lists for). Several modules have no style shapes at all, and some engines (bynames, titles, family names, realms, the group families, vehicles, tribes, peoples, settlement names) do not yet draw through the shared style layer.
+
+**Where groups 3 and 4 stand (surveyed 3 December 2026; high-fantasy shared words/shapes now, all still deferred to 7a-2).** Group 3: tribal names 0/0, peoples and tongues 0/0, epithets 0/0, titles 0/0, family names 0/0, realms 0/0, ships 105/23, aircraft 0/5, land vehicles 0/5, and the seven group modules (mystic orders 0/37, martial orders 0/12, underworld 0/25, trade guilds 0/0, adventure companies 0/19, power factions 0/7, supernatural courts 0/76). Group 4: events 0/0, money 25/2, calendars 0/4, sky lore 0/1, arms 6/16, treasures 1/13, books 1/6, deities 4/0. Each needs its main kinds in \`lens.json\` → \`styleMainKinds\`, its engine checked for the style route (\`rollStyle\`/\`routePlans\`), and the word spread wired in. Groups 1 and 2 are the pattern: \`content-land.mjs\`, \`content-urban.mjs\`.
+
+**Owner decisions of 3 December 2026.** Realistic faults (phrase names after a preposition in Chinese sacred places, foreign animals in British realistic grasslands, and the Fen words in realistic settlement names) are fixed in Part C's realistic commit, once. Wendigo leaves the American list for the real-names list beside the Thunderbird (to do with group 4's deities or Part C). The remaining sweep items are fixed in the group that owns each module. The full suite runs on the final 7a-2 hash before the batch is reported finished.
 
 **Part B (two cultures share at most 40% under high fantasy).** Not started: \`styleLimit\` is not yet in \`lens.json\` or the distinctness test. The starting point given by the owner: 98 of 20,544 pairs over 40% at seeds 1 to 10, in deserts (now excluded), arms and armour, treasures and regalia, and sky names. Group 1's content changes the land and sea figures, so measure again.
 
