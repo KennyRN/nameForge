@@ -120,9 +120,9 @@
         "grand"
        ]
       },
-  {"p": "The {hfAdj} Order", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "The Lodge of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfMark} Circle", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Order of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "The {town} Lodge", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Circle of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Order of the Throne of Stars", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Sunfire Lodge", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Brotherhood of the Hollow Crown", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -273,9 +273,9 @@
         "strange"
        ]
       },
-  {"p": "The {hfAdj} Conclave", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Conclave of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Circle", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Conclave of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "The {town} Conclave", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Circle of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The High Conclave of Mages", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Wardens of the Elder Flame", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Conclave of Ash and Oath", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -370,9 +370,9 @@
         "plain"
        ]
       },
-  {"p": "The {hfAdj} Brotherhood", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Order of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfMark} Chapter", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Brotherhood of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Order of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Chapter of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Order of the Dawn Flame", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Chapter of the Starlit Vow", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Order of the Last Candle", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -774,9 +774,9 @@
         "SF"
        ]
       },
-  {"p": "The {hfAdj} Legion", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Company", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "The {hfMark} Host", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Legion of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Company of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "The {hfMark} Host of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Dragon-Crown Legion", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Phoenix Guard", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Hollow Host", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -957,9 +957,9 @@
         "grand"
        ]
       },
-  {"p": "The {hfAdj} Knights", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Knights of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Order of the {hfMark}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Knights of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Knights of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Order of the {hfMark} of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Knights of the Star Throne", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Order of the Dragon-Slayers", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Knights of the Hollow Oath", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -1071,9 +1071,9 @@
         "SF"
        ]
       },
-  {"p": "The {hfAdj} Company", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Free Lances", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "The {hfMark} Blades", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Company of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Lances of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "The {hfMark} Blades of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Golden Griffin Company", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Free Lances of the Sun King", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Wyrm-Scarred Blades", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -1531,9 +1531,9 @@
         "light"
        ]
       },
-  {"p": "The {hfAdj} Hand", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "The Thieves of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfMark} Cutpurses", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Hand of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "The {town} Thieves", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Cutpurses of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Crown-Stealers of the Silver Court", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Guild of Lost Treasuries", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Brotherhood of the Black Purse", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -1600,9 +1600,9 @@
        "f": "F",
        "w": 10
       },
-  {"p": "The {hfAdj} Knife", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Order of the {hfMark} Blade", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Silence", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Knife of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Order of {town} Blade", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Silence of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Order of the Midnight Crown", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Sunless Blades", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Brotherhood of the Last Breath", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -1696,9 +1696,9 @@
         "plain"
        ]
       },
-  {"p": "The {hfAdj} Gang", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Crew", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Gang of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Gang of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Crew of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "The {town} Gang", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Crown Street Lords", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Dragon-Scale Mob", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Gallows Dogs", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -2010,9 +2010,9 @@
         "SF"
        ]
       },
-  {"p": "The {hfAdj} Guild", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Guild of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfMark} Smiths", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Guild of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Guild of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Smiths of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Guild of Star-Smiths", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Honoured Wand-Wrights", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Guild of Grave-Diggers and Bone-Setters", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -2198,9 +2198,9 @@
         "MF"
        ]
       },
-  {"p": "The {hfAdj} Trading Company", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Counting-House", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Merchants of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Trading Company of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Counting-House of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Merchants of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Dragon-Hoard Trading Company", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Merchant Princes of the Silver Coast", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Black Ledger Company", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -2312,9 +2312,9 @@
         "grand"
        ]
       },
-  {"p": "The {hfAdj} Charter Company", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfMark} Chartered Company", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "The Chartered Company of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Charter Company of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Chartered Company of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "The Chartered Company of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Royal Charter of the Star Throne", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Honourable Dragon Company", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Company of the Hollow Charter", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -3340,9 +3340,9 @@
         "SF"
        ]
       },
-  {"p": "The {hfAdj} Company", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Band", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Company of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Company of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Band of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Company of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Dragon-Slayers of the Dawn", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Band of the Last Star", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Oathbreaker's Band", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -3478,9 +3478,9 @@
         "SF"
        ]
       },
-  {"p": "The {hfAdj} Expedition", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Expedition", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Expedition to the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Expedition from {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Expedition to {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "The {town} Expedition", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Grand Expedition to the Star Throne", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Phoenix Survey", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Last Expedition to the Hollow Crown", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -3587,9 +3587,9 @@
         "grand"
        ]
       },
-  {"p": "The {hfAdj} Hunt", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Hunters", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Hunters of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Hunt of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Hunters of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Hunters of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Wyrm-Slayers of the High Court", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Griffin Hunters", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Hunters of the Hollow King", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -3705,9 +3705,9 @@
        "f": "E",
        "w": 5
       },
-  {"p": "The {hfAdj} Council", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Council of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Court", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Council of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Council of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Court of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The High Council of the Star Throne", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Conclave of Elder Kings", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Council of Hollow Crowns", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -3809,9 +3809,9 @@
         "SF"
        ]
       },
-  {"p": "The {hfAdj} Faction", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfMark} Banner", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Faction of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Faction of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfMark} Banner of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Faction of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Sunfire Banner", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Phoenix Throne Faction", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Ashen Crown Faction", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -3890,9 +3890,9 @@
         "grand"
        ]
       },
-  {"p": "The {hfAdj} Cabal", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Whisper", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Cabal of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Cabal of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Whisper in {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Cabal of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Cabal of the Hidden Throne", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Silver Veil", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Cabal of the Hollow Hand", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -4398,9 +4398,9 @@
         "plain"
        ]
       },
-  {"p": "The {hfAdj} Court", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Court of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Gathering", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Court of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Court of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Gathering of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Court of Everlasting Spring", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Starlit Queen's Court", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Thorn Court of Broken Promises", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -4483,9 +4483,9 @@
         "grim"
        ]
       },
-  {"p": "The {hfAdj} Court", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} House", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "House of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Court of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} House of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "House of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Crimson Throne of Night", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Elder House of the Dusk", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The House of Red Dusk", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},
@@ -4560,9 +4560,9 @@
         "grim"
        ]
       },
-  {"p": "The {hfAdj} Pack", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "{hfOwner:poss} Hunt", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
-  {"p": "Pack of the {hfFolk}", "f": "B", "w": 6, "s": ["FH"], "sty": ["high-fantasy"]},
+  {"p": "The {hfAdj} Pack of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "{hfOwner:poss} Hunt of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
+  {"p": "Pack of {town}", "f": "B", "w": 6, "s": ["FH"], "self": false, "sty": ["high-fantasy"]},
   {"p": "The Moon-Crowned Pack", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Moon-Silver Court", "f": "B", "w": 1, "t": ["grand"], "s": ["FH"], "sty": ["high-fantasy"]},
   {"p": "The Pack of the Hollow Moon", "f": "B", "w": 1, "t": ["grim"], "s": ["FH"], "sty": ["high-fantasy"]},

@@ -58,3 +58,33 @@ export function overlap(m: Measured, module: string, a: string, b: string, seeds
   }
   return total === 0 ? undefined : Math.round((100 * shared) / total);
 }
+
+/**
+ * Batch 7a-2 Part B: every module (less `skip`) in high fantasy (medieval, fantastic, the fantasy genre where the module has one), for each culture it offers (General left out),
+ * over `seeds`. A module the style does not reach (no names in that state) is left out of the result.
+ */
+export function measureStyle(seeds: readonly number[], skip: readonly string[]): Measured {
+  return measureStyleNames(seeds, skip);
+}
+
+function measureStyleNames(seeds: readonly number[], skip: readonly string[]): Measured {
+  const out: Measured = { names: {}, offered: {}, errors: {} };
+  for (const spec of probeSpecs()) {
+    if (skip.includes(spec.key)) continue;
+    const offered = probeOfferedCultures(spec).filter((c) => c !== "general");
+    out.offered[spec.key] = offered;
+    for (const culture of offered) {
+      const base = spec.state();
+      const state: Record<string, unknown> = { ...base, [spec.culture]: culture, era: "MD", fantastic: true, ...("genre" in base ? { genre: "fantasy" } : {}) };
+      for (const seed of seeds) {
+        try {
+          ((out.names[spec.key] ??= {})[culture] ??= {})[seed] = spec.run(state, seed);
+        } catch (error) {
+          (out.errors[spec.key] ??= {})[culture] = error instanceof Error ? error.message : String(error);
+        }
+      }
+    }
+  }
+  return out;
+}
+

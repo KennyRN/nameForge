@@ -4618,3 +4618,30 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Zar's House | high-fantasy | 1 | north5b |
 | Zar's Isle | high-fantasy | 1 | north5a |
 | Zar's Tavern | high-fantasy | 1 | north5b |
+
+## 7a-2 Part B: high-fantasy pairs over their limit (known, deferred)
+
+Under high fantasy two cultures share at most 40% of their names in any module outside brief 8 §1.1, seeds 1 to 15 (`distinctness.styleLimit`); the listed `siblings`, and the Western European group `styleSiblingsExtra` in sky lore, calendars and arms, may reach 60%. These pairs are still over their limit. `distinctness.styleOverLimit` records the count per module and the test fails if one grows. They are caused by the shared constellation, month, pantheon and "-Bane" words that the pairs draw alike; they wait for a content pass or for brief 8's tables.
+
+- **eventNames** (4): german/french 41%, french/italian 44%, french/spanish 43%, italian/spanish 41%
+- **moneyNames** (1): german/italian 52%
+- **armsNames** (1): roman/ethiopian 44%
+- **deityNames** (25): anglo-saxon/roman 45%, anglo-saxon/slavic 47%, anglo-saxon/ethiopian 45%, norman-british/roman 52%, norman-british/slavic 49%, norman-british/ethiopian 46%, roman/slavic 53%, roman/ethiopian 49%, slavic/ethiopian 49%, indian/bantu 43%, indian/arabic 41%, indian/persian 42%, bantu/american 44%, german/dutch 63%, german/italian 63%, french/spanish 58%, french/portuguese 58%, french/greek 58%, french/byzantine 58%, dutch/italian 64%, spanish/greek 58%, spanish/byzantine 58%, portuguese/greek 58%, portuguese/byzantine 58%, turkic/persian 41%
+- **calendarNames** (15): german/french 72%, german/dutch 82%, german/italian 82%, german/spanish 72%, german/portuguese 72%, french/dutch 73%, french/italian 74%, french/spanish 83%, french/portuguese 83%, dutch/italian 83%, dutch/spanish 72%, dutch/portuguese 72%, italian/spanish 73%, italian/portuguese 73%, spanish/portuguese 83%
+- **skyNames** (41): norman-british/slavic 59%, norman-british/chinese 51%, norman-british/welsh 52%, norman-british/scottish 50%, norman-british/irish 52%, norman-british/cornish 53%, norman-british/french 41%, norman-british/spanish 41%, norman-british/portuguese 41%, roman/greek 72%, roman/byzantine 68%, slavic/chinese 52%, slavic/welsh 51%, slavic/scottish 49%, slavic/irish 51%, slavic/cornish 51%, chinese/welsh 46%, chinese/scottish 44%, chinese/irish 46%, chinese/cornish 46%, japanese/korean 71%, japanese/american 55%, korean/american 54%, german/french 84%, german/dutch 91%, german/italian 92%, german/spanish 83%, german/portuguese 83%, french/dutch 84%, french/italian 84%, french/spanish 90%, french/portuguese 90%, dutch/italian 91%, dutch/spanish 83%, dutch/portuguese 83%, italian/spanish 83%, italian/portuguese 83%, spanish/portuguese 89%, greek/byzantine 69%, turkic/mongol 67%, arabic/persian 67%
+- **adventureCompanies** (1): norman-british/anglo-saxon 71%
+
+## 7a-2 Part C: shape share (known, deferred)
+
+Brief §6.4: over seeds 1 to 40, no single shape may give more than a fifth of a culture's names in any module. `tests/shapeShare.test.ts` measures it; the engines keep no record of the shape behind a name, so it reads the shape from the output (words seen in under 2% of a culture's names masked) and ratchets the count of cells over the limit per module (`distinctness.shapeShare.over`). Realistic output did not change in Part C: no weight needed moving for the cases the brief names. Japanese deities, measured by hand over seeds 1 to 40, give the "Great Kami of the …" shape 16% (the brief's four in ten was a ten-name sample), and Mongol's "Maker", "Pasture" and "Blue" are words repeated across shapes (44%, 39%, 45% of Mongol deity names), not one shape; they stay as a lexical matter for a word-list pass.
+
+**Cells over the limit outside brief 8 §1.1 (deferred; the proxy over-merges shapes, so each needs a look at the engine):**
+
+- **calendarNames** (6): general 53% "_ month", celtic 35% "_ month", greek-byzantine 31% "_ month", steppe 23% "_ month", arabic-persian 37% "_ month", iberian 41% "_ month"
+- **skyNames** (6): general 42% "the _", celtic 26% "the _", greek-byzantine 35% "the _", steppe 26% "the _", arabic-persian 28% "the _", iberian 33% "the _"
+- **underworldGroups** (15): general 31% "the _ _", celtic 31% "the _ _", greek-byzantine 22% "the _ _", steppe 23% "the _ _", arabic-persian 23% "the _ _", hellenistic 32% "the _ _", ottoman 32% "the _ _", malay 32% "the _ _", arctic 31% "the _ _", na-woodlands 31% "the _ _", nw-coast 31% "the _ _", hawaiian 32% "the _ _", maori 32% "the _ _", w-polynesian 32% "the _ _", sahul 29% "the _ _"
+- **epithets** (7): general 48% "_ the _", norse 25% "_ the _", celtic 32% "_ the _", norman-british 23% "_ the _", steppe 24% "_ the _", arabic-persian 24% "_ the _", iberian 28% "_ the _"
+
+**Held for brief 8's milestone 5 (§1.1 modules):**
+
+- **innNames**: general 21%, celtic 23%

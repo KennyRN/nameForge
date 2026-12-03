@@ -3,7 +3,7 @@
 // packs); people, places, realms, folk, gods and saints from the groups, routes, bynames and deities
 // engines. One seeded stream a batch. No Obsidian imports.
 
-import { isHighFantasy, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL, WordSpread } from "../styleFaults";
+import { isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL, WordSpread } from "../styleFaults";
 import { creatureAllowed, markStyled, routePlans, styleAllows, styleFor, styleWords, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
@@ -429,7 +429,7 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
     case "realm":
       return shared(ctx, "realm", () => (placeholders ? "[realm]" : routeKingdom(ctx.culture, ctx.era, ctx.rng, ctx.catalogue)));
     case "folk":
-      return shared(ctx, "folk", () => (placeholders ? "[folk]" : routeFolk(ctx.culture, ctx.rng, ctx.catalogue)));
+      return shared(ctx, "folk", () => (placeholders ? "[folk]" : neutralFolk(() => routeFolk(ctx.culture, ctx.rng, ctx.catalogue), { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic })));
     case "dynasty":
       return "[dynasty]";
     case "figure": {
@@ -614,7 +614,8 @@ function acceptable(ctx: Ctx, name: string): boolean {
   if (breaksThingWords(name, ctx.kind) || breaksSaintsOrStones(name, ctx.saintCulture, ctx.era)) return false;
   if (breaksDeityWords(name) || hasRealDivineName(name)) return false;
   // High fantasy: no name ending on a describing word with nothing to describe ("Herbal of the Great"), and no phrase name after a preposition.
-  if (isHighFantasy({ era: ctx.era, fantastic: ctx.fantastic }) && (UNFINISHED_FILL.test(name) || PHRASE_AFTER_PREPOSITION.test(name))) return false;
+  // A name that ends on a describing word with nothing to describe ("Roll of the Great") is a fault in every state; a phrase after a preposition only in high fantasy.
+  if (UNFINISHED_FILL.test(name) || (isHighFantasy({ era: ctx.era, fantastic: ctx.fantastic }) && PHRASE_AFTER_PREPOSITION.test(name))) return false;
   if ((ctx.era === "NF" || ctx.era === "IS") && hasSpaceBlock(name)) return false;
   return !ctx.spread || ctx.spread.take(name);
 }
@@ -660,7 +661,7 @@ function generateThingNamesUnmended(options: ThingsOptions): ThingsBatch {
   const block = thingBlockSet(options.safeguards);
   const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(squash(text)) && !breaksThingWords(text) && withinCap(text, THINGS_DATA.cap) && (options.people !== "invented" || noBracket(text));
   // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
-  const noFault = (text: string) => !(isHighFantasy({ era, fantastic: !!options.fantastic }) && (UNFINISHED_FILL.test(text) || PHRASE_AFTER_PREPOSITION.test(text)));
+  const noFault = (text: string) => !(UNFINISHED_FILL.test(text) || (isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)));
   const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
   for (const n of batch.names) sigSpread.take(n.text);
   return {
@@ -672,7 +673,7 @@ function generateThingNamesUnmended(options: ThingsOptions): ThingsBatch {
 function generateThingNamesCore(options: ThingsOptions): ThingsBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateThingNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era });
+  if (fillMode) return fillPeopleBatch(generateThingNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(seed);
   const module = options.module;

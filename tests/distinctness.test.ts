@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import lens from "../src/data/lens.json";
 import offers from "../src/data/lens-offers.json";
-import { measureStates, overlap, type Measured } from "./helpers/probeStates";
+import { measureStates, measureStyle, overlap, type Measured } from "./helpers/probeStates";
 
 interface Distinctness {
   seeds: number[];
@@ -118,4 +118,49 @@ test("distinctness: no two cultures share more than the pair limit in any module
     }
   }
   assert.deepEqual(over, [], `over ${D.pairLimit}% or not measured`);
+});
+
+// ── Batch 7a-2 Part B: under high fantasy, two cultures share at most `styleLimit` percent of their names in any module (seeds 1 to 15), looser than realistic's because the style
+// layer is shared by design. Left out: General (85% style by design), the modules `excludedModules` already excludes, and the place and urban modules held for the single-tables
+// brief (`styleHeld`, brief 8 §1.1, redone on the new tables after its milestone 5). The listed `siblings` (and, in sky lore, calendars and arms, the `styleSiblingsExtra` group)
+// may share up to `styleSiblingLimit`. `styleOverLimit` records, per module, the pairs still over their limit (known, deferred: docs/style-7a.md); a count may not grow.
+interface StyleConfig { styleLimit: number; styleSiblingLimit: number; styleSiblingsExtra: { cultures: string[]; modules: string[] }; styleOverLimit: Record<string, number>; styleHeld: string[]; styleSeeds: number[] }
+const STYLE = D as unknown as Distinctness & StyleConfig;
+let styleMeasured: Measured | undefined;
+const styleStates = () => (styleMeasured ??= measureStyle(STYLE.styleSeeds, [...D.excludedModules, ...STYLE.styleHeld]));
+const isSibling = (module: string, a: string, b: string) =>
+  D.siblings.some(([x, y]) => (x === a && y === b) || (x === b && y === a)) || (STYLE.styleSiblingsExtra.modules.includes(module) && STYLE.styleSiblingsExtra.cultures.includes(a) && STYLE.styleSiblingsExtra.cultures.includes(b));
+
+/** Pairs over their limit per module (an object: module → "a/b 52%" lines), and pairs not measured. */
+function stylePairs(): { over: Record<string, string[]>; unmeasured: string[] } {
+  const m = styleStates();
+  const core = new Set(D.general);
+  const out = { over: {} as Record<string, string[]>, unmeasured: [] as string[] };
+  for (const module of Object.keys(m.offered)) {
+    const cs = (m.offered[module] ?? []).filter((c) => core.has(c) && !excluded(module, c) && Object.keys(m.names[module]?.[c] ?? {}).length === STYLE.styleSeeds.length);
+    for (let i = 0; i < cs.length; i++) {
+      for (let j = i + 1; j < cs.length; j++) {
+        const ab = overlap(m, module, cs[i], cs[j], STYLE.styleSeeds);
+        const ba = overlap(m, module, cs[j], cs[i], STYLE.styleSeeds);
+        if (ab === undefined || ba === undefined) { out.unmeasured.push(`${cs[i]}/${cs[j]} ${module}`); continue; }
+        const o = Math.max(ab, ba);
+        if (o > (isSibling(module, cs[i], cs[j]) ? STYLE.styleSiblingLimit : STYLE.styleLimit)) (out.over[module] ??= []).push(`${cs[i]}/${cs[j]} ${o}%`);
+      }
+    }
+  }
+  return out;
+}
+
+test("distinctness: under high fantasy the pairs over their limit (40%, siblings 60%) do not grow in any module (seeds 1 to 15)", () => {
+  const { over, unmeasured } = stylePairs();
+  assert.deepEqual(unmeasured, [], "pairs not measured");
+  const grown = Object.entries(over).filter(([module, list]) => list.length > (STYLE.styleOverLimit[module] ?? 0));
+  if (grown.length > 0) console.log(grown.map(([module, list]) => `${module}: ${list.join(", ")}`).join("\n"));
+  assert.deepEqual(grown.map(([module, list]) => `${module} ${list.length} > ${STYLE.styleOverLimit[module] ?? 0}`), [], "pairs over the high-fantasy limit grew");
+});
+
+test("distinctness: the style limits are set, looser than the pair limit, and the held modules are place and urban ones", () => {
+  assert.ok(STYLE.styleLimit > D.pairLimit && STYLE.styleLimit <= 40 && STYLE.styleSiblingLimit <= 60 && STYLE.styleSiblingLimit > STYLE.styleLimit);
+  assert.deepEqual(STYLE.styleSeeds, Array.from({ length: 15 }, (_, i) => i + 1));
+  assert.ok(STYLE.styleHeld.includes("streetNames") && STYLE.styleHeld.includes("lands") && !STYLE.styleHeld.includes("realms"));
 });

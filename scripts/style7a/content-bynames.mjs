@@ -50,9 +50,9 @@ if (process.argv[1]?.endsWith("content-bynames.mjs")) {
 // ── Realms (session 2b): shapes by realm character, in realms.json → styleShapes; the four lists go into realms.json → lists ───────────────────────────────────────────────────
 /** [patterns, names] by character; a pattern may use {form}; a whole name carries its form group `g` (crown unless stated) and the short form "same". */
 export const REALMS = {
-  territorial: ["The {hfAdj} {form}|{form} of the {hfFolk}|{hfOwner:poss} {form}", "The Dominion of the Elder Throne|The Starlit Crown;The Ashen Dominion|The Realm of Hollow Crowns;The Kingdom of Buttered Toast|The Realm of Tea and Thunder;The Kingdom Behind the Door|The Realm of Walking Hills"],
-  religious: ["Holy {form} of the {hfFolk}|The {hfAdj} Sanctuary|The {hfMark} See", "The Sacred Throne of the Dawn Flame|The Radiant See;The Ashen Theocracy|The Order-State of the Last Candle;The Cheerful Sanctuary|The Holy Bakery-State;The Silent See|The Church of the Unwritten Hour"],
-  military: ["The {hfAdj} Marches|{hfOwner:poss} Warhost|The {hfMark} Banner-Lands", "The Dragon-Crown Legions|The Phoenix Marches;The Iron Wyrm Host|The Marches of Fallen Banners;The Jolly Marching Realm|The Dumpling Legions;The Host That Never Halts|The Marches of Sleeping Soldiers"],
+  territorial: ["The {hfAdj} {form} of {place}|{cultQual} {form} of the {hfFolk}|{hfOwner:poss} {form} of {place}", "The Dominion of the Elder Throne|The Starlit Crown;The Ashen Dominion|The Realm of Hollow Crowns;The Kingdom of Buttered Toast|The Realm of Tea and Thunder;The Kingdom Behind the Door|The Realm of Walking Hills"],
+  religious: ["Holy {form} of {place}|The {hfAdj} Sanctuary of {place}|The {hfMark} See of {place}", "The Sacred Throne of the Dawn Flame|The Radiant See;The Ashen Theocracy|The Order-State of the Last Candle;The Cheerful Sanctuary|The Holy Bakery-State;The Silent See|The Church of the Unwritten Hour"],
+  military: ["The {hfAdj} Marches of {place}|{hfOwner:poss} Warhost of {place}|The {hfMark} Banner-Lands of {place}", "The Dragon-Crown Legions|The Phoenix Marches;The Iron Wyrm Host|The Marches of Fallen Banners;The Jolly Marching Realm|The Dumpling Legions;The Host That Never Halts|The Marches of Sleeping Soldiers"],
 };
 const realmShapes = ([patterns, whole]) => [
   ...patterns.split("|").map((p) => ({ p, w: 6, short: "same", ...(p.includes("{form}") ? {} : { g: "crown" }), f: "myth", sty: SC })),
