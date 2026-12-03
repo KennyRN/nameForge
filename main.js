@@ -22066,7 +22066,9 @@ var lens_default = {
   styleNotOffered: {
     "*": {
       settlementKit: "built from other modules",
-      settlementNames: "no fantasy switch: the module offers no fantastic world"
+      settlementNames: "no fantasy switch: the module offers no fantastic world",
+      tribalNames: "no fantasy switch: the module offers no fantastic world",
+      peoplesTongues: "no fantasy switch: the module offers no fantastic world"
     },
     "high-fantasy": {
       starsSpace: "high fantasy doesn't reach its eras",
