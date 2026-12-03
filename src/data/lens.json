@@ -923,7 +923,14 @@
   "streetNames": ["streets", "squares", "districts"],
   "innNames": ["inn", "tavern", "eating"],
   "buildingNames": ["defence", "residence", "civic"],
-  "monumentNames": ["statue", "stone", "tomb"]
+  "monumentNames": ["statue", "stone", "tomb"],
+  "mysticOrders": ["esoteric", "arcane", "holy"],
+  "martialOrders": ["unit", "chivalric", "mercenary"],
+  "underworldGroups": ["thieves", "assassins", "gang"],
+  "tradeGuilds": ["craft", "merchant", "chartered"],
+  "adventureCompanies": ["company", "expedition", "hunters"],
+  "powerFactions": ["council", "faction", "secret"],
+  "supernaturalCourts": ["fey", "blood", "pack"]
  },
  "styleNotOffered": {
   "*": {

@@ -29,7 +29,12 @@ function rows(family: Family): CoverageRow[] {
     const front = FRONTS[type.front];
     const shapes = [...type.shapes, ...(front?.shapes ?? []), ...(front?.typeShapes?.[type.key] ?? [])];
     nodes.push(shapes);
-    for (const row of listRows(shapes, { module, source: `types/${type.key}`, kind: type.key })) out.push(withReadings(row, readings, SETTING_COUNT, type.settings.length));
+    // Batch 7a-2: a shared high-fantasy name with no placeholder is a word of the style; its patterns are shapes.
+    const entries = shapes as { p: string; sty?: string[] }[];
+    for (const [i, row] of listRows(shapes, { module, source: `types/${type.key}`, kind: type.key }).entries()) {
+      const whole = !!entries[i]?.sty && !entries[i].p.includes("{");
+      out.push(withReadings(whole ? { ...row, type: "word" } : row, readings, SETTING_COUNT, type.settings.length));
+    }
   }
   const tokens = new Set<string>();
   tokensOf(nodes, tokens);

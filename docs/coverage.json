@@ -18812,7 +18812,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2947,
+   "rowCount": 3089,
    "cultures": {
     "general": {
      "words": 0,
@@ -19277,18 +19277,38 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 37,
-     "tones": {
-      "grand": 6,
-      "strange": 7,
-      "light": 5
+     "words": 133,
+     "shapes": 46,
+     "kinds": {
+      "esoteric": {
+       "words": 8,
+       "shapes": 3
+      },
+      "arcane": {
+       "words": 8,
+       "shapes": 26
+      },
+      "holy": {
+       "words": 8,
+       "shapes": 3
+      }
      },
-     "deferred": "7a-2"
+     "tones": {
+      "grand": 33,
+      "grim": 27,
+      "light": 31,
+      "strange": 34
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
      "shapes": 37,
+     "kinds": {
+      "arcane": {
+       "words": 0,
+       "shapes": 23
+      }
+     },
      "tones": {
       "grand": 6,
       "strange": 7,
@@ -19323,16 +19343,16 @@
     }
    },
    "tones": {
-    "grand": 81,
+    "grand": 108,
     "plain": 62,
-    "grim": 38,
-    "light": 24,
-    "strange": 92
+    "grim": 65,
+    "light": 50,
+    "strange": 119
    },
    "kinds": {
-    "esoteric": 19,
-    "arcane": 23,
-    "holy": 9,
+    "esoteric": 22,
+    "arcane": 26,
+    "holy": 12,
     "cult": 17,
     "coven": 14,
     "school": 7
@@ -19370,7 +19390,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2883,
+   "rowCount": 3025,
    "cultures": {
     "general": {
      "words": 0,
@@ -19835,15 +19855,28 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 12,
-     "tones": {
-      "light": 1,
-      "grim": 1,
-      "grand": 1,
-      "strange": 1
+     "words": 133,
+     "shapes": 21,
+     "kinds": {
+      "unit": {
+       "words": 8,
+       "shapes": 3
+      },
+      "chivalric": {
+       "words": 8,
+       "shapes": 3
+      },
+      "mercenary": {
+       "words": 8,
+       "shapes": 3
+      }
      },
-     "deferred": "7a-2"
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 27,
+      "strange": 28
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -19883,16 +19916,16 @@
     }
    },
    "tones": {
-    "grand": 59,
+    "grand": 86,
     "plain": 80,
-    "grim": 48,
-    "light": 13,
-    "strange": 13
+    "grim": 75,
+    "light": 39,
+    "strange": 40
    },
    "kinds": {
-    "unit": 15,
-    "chivalric": 15,
-    "mercenary": 8,
+    "unit": 18,
+    "chivalric": 18,
+    "mercenary": 11,
     "fleet": 10,
     "watch": 10,
     "raiders": 7,
@@ -19931,7 +19964,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2703,
+   "rowCount": 2845,
    "cultures": {
     "general": {
      "words": 0,
@@ -20396,19 +20429,42 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 25,
-     "tones": {
-      "light": 2,
-      "grand": 1,
-      "strange": 1,
-      "grim": 1
+     "words": 133,
+     "shapes": 34,
+     "kinds": {
+      "thieves": {
+       "words": 8,
+       "shapes": 17
+      },
+      "assassins": {
+       "words": 8,
+       "shapes": 14
+      },
+      "gang": {
+       "words": 8,
+       "shapes": 3
+      }
      },
-     "deferred": "7a-2"
+     "tones": {
+      "light": 28,
+      "grand": 28,
+      "grim": 28,
+      "strange": 28
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
      "shapes": 36,
+     "kinds": {
+      "thieves": {
+       "words": 0,
+       "shapes": 14
+      },
+      "assassins": {
+       "words": 0,
+       "shapes": 11
+      }
+     },
      "tones": {
       "light": 3,
       "grand": 1,
@@ -20444,16 +20500,16 @@
     }
    },
    "tones": {
-    "grand": 21,
+    "grand": 48,
     "plain": 75,
-    "grim": 43,
-    "light": 50,
-    "strange": 33
+    "grim": 70,
+    "light": 76,
+    "strange": 60
    },
    "kinds": {
-    "thieves": 14,
-    "assassins": 11,
-    "gang": 11,
+    "thieves": 17,
+    "assassins": 14,
+    "gang": 14,
     "syndicate": 13,
     "smugglers": 12,
     "crew": 11
@@ -20491,7 +20547,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3229,
+   "rowCount": 3371,
    "cultures": {
     "general": {
      "words": 0,
@@ -20956,9 +21012,28 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7a-2"
+     "words": 133,
+     "shapes": 9,
+     "kinds": {
+      "craft": {
+       "words": 8,
+       "shapes": 3
+      },
+      "merchant": {
+       "words": 8,
+       "shapes": 3
+      },
+      "chartered": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 27,
+      "grim": 27,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -20996,16 +21071,16 @@
     }
    },
    "tones": {
-    "grand": 37,
+    "grand": 64,
     "plain": 63,
-    "grim": 10,
-    "light": 8,
-    "strange": 11
+    "grim": 37,
+    "light": 34,
+    "strange": 38
    },
    "kinds": {
-    "craft": 8,
-    "merchant": 15,
-    "chartered": 10,
+    "craft": 11,
+    "merchant": 18,
+    "chartered": 13,
     "colonial": 10,
     "resource": 9,
     "league": 9,
@@ -21048,7 +21123,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2546,
+   "rowCount": 2662,
    "cultures": {
     "general": {
      "words": 0,
@@ -21513,19 +21588,42 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 19,
-     "tones": {
-      "light": 5,
-      "strange": 1,
-      "grand": 2,
-      "grim": 1
+     "words": 107,
+     "shapes": 28,
+     "kinds": {
+      "company": {
+       "words": 8,
+       "shapes": 14
+      },
+      "expedition": {
+       "words": 8,
+       "shapes": 3
+      },
+      "hunters": {
+       "words": 8,
+       "shapes": 11
+      }
      },
-     "deferred": "7a-2"
+     "tones": {
+      "light": 26,
+      "strange": 23,
+      "grand": 24,
+      "grim": 23
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
      "shapes": 19,
+     "kinds": {
+      "company": {
+       "words": 0,
+       "shapes": 11
+      },
+      "hunters": {
+       "words": 0,
+       "shapes": 8
+      }
+     },
      "tones": {
       "light": 5,
       "strange": 1,
@@ -21561,16 +21659,16 @@
     }
    },
    "tones": {
-    "grand": 30,
+    "grand": 52,
     "plain": 39,
-    "grim": 23,
-    "light": 7,
-    "strange": 14
+    "grim": 45,
+    "light": 28,
+    "strange": 36
    },
    "kinds": {
-    "company": 11,
-    "expedition": 9,
-    "hunters": 8
+    "company": 14,
+    "expedition": 12,
+    "hunters": 11
    },
    "roster": {
     "localKeys": [
@@ -21605,7 +21703,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2762,
+   "rowCount": 2904,
    "cultures": {
     "general": {
      "words": 0,
@@ -22070,12 +22168,28 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 7,
-     "tones": {
-      "grand": 4
+     "words": 133,
+     "shapes": 16,
+     "kinds": {
+      "council": {
+       "words": 8,
+       "shapes": 3
+      },
+      "faction": {
+       "words": 8,
+       "shapes": 3
+      },
+      "secret": {
+       "words": 8,
+       "shapes": 3
+      }
      },
-     "deferred": "7a-2"
+     "tones": {
+      "grand": 31,
+      "grim": 27,
+      "light": 26,
+      "strange": 27
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
@@ -22112,16 +22226,16 @@
     }
    },
    "tones": {
-    "grand": 41,
+    "grand": 68,
     "plain": 70,
-    "grim": 14,
-    "light": 12,
-    "strange": 39
+    "grim": 41,
+    "light": 38,
+    "strange": 66
    },
    "kinds": {
-    "council": 9,
-    "faction": 9,
-    "secret": 14,
+    "council": 12,
+    "faction": 12,
+    "secret": 17,
     "rebels": 17,
     "league": 8,
     "agency": 15,
@@ -22160,7 +22274,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2653,
+   "rowCount": 2769,
    "cultures": {
     "general": {
      "words": 0,
@@ -22625,19 +22739,46 @@
    },
    "styles": {
     "high-fantasy": {
-     "words": 0,
-     "shapes": 76,
-     "tones": {
-      "strange": 15,
-      "light": 6,
-      "grand": 16,
-      "grim": 4
+     "words": 107,
+     "shapes": 85,
+     "kinds": {
+      "fey": {
+       "words": 8,
+       "shapes": 15
+      },
+      "blood": {
+       "words": 8,
+       "shapes": 17
+      },
+      "pack": {
+       "words": 8,
+       "shapes": 17
+      }
      },
-     "deferred": "7a-2"
+     "tones": {
+      "strange": 37,
+      "light": 27,
+      "grand": 38,
+      "grim": 26
+     }
     },
     "contemporary-fantasy": {
      "words": 0,
      "shapes": 76,
+     "kinds": {
+      "fey": {
+       "words": 0,
+       "shapes": 12
+      },
+      "blood": {
+       "words": 0,
+       "shapes": 14
+      },
+      "pack": {
+       "words": 0,
+       "shapes": 14
+      }
+     },
      "tones": {
       "strange": 15,
       "light": 6,
@@ -22673,16 +22814,16 @@
     }
    },
    "tones": {
-    "grand": 53,
+    "grand": 75,
     "plain": 30,
-    "grim": 26,
-    "light": 10,
-    "strange": 56
+    "grim": 48,
+    "light": 31,
+    "strange": 78
    },
    "kinds": {
-    "fey": 12,
-    "blood": 14,
-    "pack": 14,
+    "fey": 15,
+    "blood": 17,
+    "pack": 17,
     "spirit": 12,
     "undead": 7,
     "demon": 11,
@@ -25363,8 +25504,8 @@
   },
   "styles": {
    "high-fantasy": {
-    "words": 745,
-    "shapes": 505
+    "words": 1624,
+    "shapes": 568
    },
    "contemporary-fantasy": {
     "words": 47,
@@ -25388,11 +25529,11 @@
    }
   },
   "tones": {
-   "grand": 775,
+   "grand": 954,
    "plain": 672,
-   "grim": 655,
-   "light": 561,
-   "strange": 655
+   "grim": 834,
+   "light": 733,
+   "strange": 834
   }
  },
  "thinPools": [

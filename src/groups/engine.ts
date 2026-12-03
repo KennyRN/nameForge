@@ -24,6 +24,8 @@ import { generateWorldPlaceNames } from "../world/engine";
 import { scaleAllows, scaleLabel, type ScaleChoice, type SpaceScale } from "../space/scale";
 import { catalogueWorld, drawStarKind, drawStarOfKind, type DrawStarOptions } from "../space/stars";
 import { hasSpaceBlock } from "../space/safeguards";
+import { markStyled, rollStyle, withoutStyle } from "../styleLayer";
+import { WordSpread } from "../styleFaults";
 
 // ── Data ────────────────────────────────────────────────────────────────────
 
@@ -75,6 +77,8 @@ export interface GroupShape {
   sa?: string;
   /** Deities brief §10.3: devoted to an invented deity. */
   deity?: boolean;
+  /** Style tables brief §2: the styles that draw the shape (high fantasy's own shapes carry it); a shape with none is every style's. */
+  sty?: string[];
 }
 
 export interface GroupType {
@@ -439,6 +443,8 @@ interface Ctx {
   /** Brief §16: whose saints, and in which era (the module's band). */
   saintCulture: string;
   saintEra: string;
+  /** The style of the setting (high fantasy in FH), for the style route. */
+  style?: string;
 }
 
 export const pickWeighted = <T>(items: [T, number][], rng: () => number): T | undefined => {
@@ -945,6 +951,7 @@ function initialsToken(ctx: Ctx, type: GroupType): Piece | undefined {
 /** A shape's weight here (§3.3, §8.3, §9). */
 function shapeWeight(ctx: Ctx, shape: GroupShape): number {
   if (shape.s && !shape.s.includes(ctx.setting)) return 0;
+  if (shape.sty && !(ctx.style && shape.sty.includes(ctx.style))) return 0;
   // §17: a sensitive culture's mystic orders draw no holy person, and no family of its names one where it has no saint.
   if (/\{holy[}:]/.test(shape.p) && (noHolyPeople(ctx) || (!!sensitiveParent(ctx.saintCulture) && !saintsAllowed(sensitiveParent(ctx.saintCulture), ctx.saintEra)))) return 0;
   if (shape.deity && !deityShapeAllowed(ctx, shape)) return 0;
@@ -1043,10 +1050,22 @@ function drawDetailed(ctx: Ctx, type: GroupType, front: boolean): Detailed | und
   if (front) shapes = frontShapes(type);
   else if (type.borrow) ({ shapes, listType } = companySource(ctx, type));
   else shapes = plainShapes(ctx, type);
-  const choices = byForm(ctx, shapes);
+  let choices = byForm(ctx, shapes);
+  // Style tables brief §2: in high fantasy 60% of names take the style's own shapes and 40% the type's own (no draw is made where the type has none, or in any other setting).
+  let route: string | undefined;
+  if (ctx.style && !front && ctx.tone === "plain") {
+    // High fantasy's own shapes are grand, grim, light or strange; a plain tone draws the type's own.
+    choices = withoutStyle(choices, (x) => x, { era: "MD", fantastic: true });
+  } else if (ctx.style && !front) {
+    const routed = rollStyle(choices, (s) => s, { era: "MD", fantastic: true, culture: ctx.people?.key ?? "general" }, ctx.rng);
+    route = routed.route;
+    choices = routed.list;
+  }
   const shape = pickWeighted(choices, ctx.rng);
   if (!shape) return undefined;
-  return renderShape(ctx, type, listType, shape, front, {});
+  const drawn = renderShape(ctx, type, listType, shape, front, {});
+  if (drawn && route === "style") markStyled(drawn.name);
+  return drawn;
 }
 
 /** Renders one shape as a name, with series hooks (Tone brief §3). */
@@ -1341,7 +1360,10 @@ function generateGroupNamesInner(asked: GroupOptions): GroupBatch {
   const genre = options.genre ?? "fantasy";
   // A supernatural court is fantasy whatever the world, so it takes every fantastic word.
   const ctx = { eras: GENRE_ERAS[genre], fantastic: family.section === "supernaturalCourts" || (!!options.fantastic && genre !== "scifi"), anyStyle: family.section === "supernaturalCourts" };
-  return { ...batch, names: applySignature(batch.names, family.section, culture, batch.seed, { allowed: ok, ctx }) };
+  // Style tables brief: a culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
+  const spread = new WordSpread(batch.names.length, { era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" });
+  for (const n of batch.names) spread.take(n.text);
+  return { ...batch, names: applySignature(batch.names, family.section, culture, batch.seed, { allowed: (text) => ok(text) && spread.take(text), ctx }) };
 }
 
 function generateGroupNamesCore(options: GroupOptions): GroupBatch {
@@ -1380,6 +1402,7 @@ function generateGroupNamesCore(options: GroupOptions): GroupBatch {
     catalogue: options.catalogue,
     saintCulture: options.culture ?? options.tradition ?? "general",
     saintEra: genre,
+    style: setting === "FH" ? "high-fantasy" : undefined,
   };
   const chosen = options.type ? available.find((t) => t.key === options.type) : undefined;
   if (options.type && !chosen) {
@@ -1409,12 +1432,13 @@ function generateGroupNamesCore(options: GroupOptions): GroupBatch {
     return { names: series.names, seed, notices, seriesTone: series.seriesTone };
   }
   const seen = new Set<string>();
+  const spread = new WordSpread(count, { era: "MD", fantastic: setting === "FH" });
   const names: GroupName[] = [];
   for (let attempt = 0; attempt < count * 50 && names.length < count; attempt++) {
     const name = oneName(ctx, { front }, chosen, types);
     if (!name) continue;
     const key = name.text.toLowerCase();
-    if (seen.has(key)) continue;
+    if (seen.has(key) || !spread.take(name.text)) continue;
     seen.add(key);
     names.push(name);
   }

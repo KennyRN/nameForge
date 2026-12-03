@@ -49,7 +49,8 @@ export { listRows, makeRow };
  * of its lens readings. A row available in every reading is open and gets neither.
  */
 export function withReadings(row: CoverageRow, readings: readonly { style: string; eras?: readonly string[] }[], total: number, count: number): CoverageRow {
-  if (count >= total) return row;
+  // A row with a style of its own (batch 7a-2: high fantasy's shared shapes) keeps it: the type's settings do not widen it.
+  if (count >= total || row.styles) return row;
   const eras = [...new Set(readings.flatMap((r) => r.eras ?? []))];
   const styles = [...new Set(readings.map((r) => r.style).filter((s) => s !== "realistic"))];
   return { ...row, ...(eras.length > 0 && eras.length < 5 ? { eras } : {}), ...(styles.length > 0 ? { styles } : {}) };

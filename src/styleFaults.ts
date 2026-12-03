@@ -31,14 +31,13 @@ export function neutralFolk(draw: () => string | undefined, where: { culture: st
 
 // ── Word spread ──────────────────────────────────────────────────────────────
 
-let STYLE_WORDS: RegExp | undefined;
-/** Every word of the shared high-fantasy lists (the entries tagged for the style and open to every culture). */
-function styleWords(): RegExp {
+let STYLE_WORDS: [string, RegExp][] | undefined;
+/** Every word of the shared high-fantasy lists (the entries tagged for the style and open to every culture), each with the pattern that finds it as a whole word (a hyphenated word is found inside a longer one: "Dragon" in "Dragon-Crown"). */
+function styleWords(): [string, RegExp][] {
   if (!STYLE_WORDS) {
     const words = new Set<string>();
     for (const pool of Object.values((vocabData as unknown as { pools: Record<string, { entries: { w: string; sty?: string[]; c?: string[] }[] }> }).pools)) for (const e of pool.entries) if (e.sty?.includes("high-fantasy") && !e.c && e.w) words.add(e.w);
-    const escaped = [...words].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-    STYLE_WORDS = new RegExp(`(?<![\\p{L}-])(?:${escaped.join("|")})(?![\\p{L}])`, "gu");
+    STYLE_WORDS = [...words].map((w) => [w.toLowerCase(), new RegExp(`(?<![\\p{L}-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "iu")]);
   }
   return STYLE_WORDS;
 }
@@ -56,7 +55,7 @@ export class WordSpread {
   /** Whether the name may join the batch; if so its words are counted. */
   take(text: string): boolean {
     if (!isHighFantasy(this.where)) return true;
-    const found = new Set((text.match(styleWords()) ?? []).map((w) => w.toLowerCase()));
+    const found = new Set(styleWords().filter(([, re]) => re.test(text)).map(([w]) => w));
     for (const w of found) if ((this.used.get(w) ?? 0) >= this.allowed) return false;
     for (const w of found) this.used.set(w, (this.used.get(w) ?? 0) + 1);
     return true;

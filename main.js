@@ -22046,7 +22046,14 @@ var lens_default = {
     streetNames: ["streets", "squares", "districts"],
     innNames: ["inn", "tavern", "eating"],
     buildingNames: ["defence", "residence", "civic"],
-    monumentNames: ["statue", "stone", "tomb"]
+    monumentNames: ["statue", "stone", "tomb"],
+    mysticOrders: ["esoteric", "arcane", "holy"],
+    martialOrders: ["unit", "chivalric", "mercenary"],
+    underworldGroups: ["thieves", "assassins", "gang"],
+    tradeGuilds: ["craft", "merchant", "chartered"],
+    adventureCompanies: ["company", "expedition", "hunters"],
+    powerFactions: ["council", "faction", "secret"],
+    supernaturalCourts: ["fey", "blood", "pack"]
   },
   styleNotOffered: {
     "*": {
@@ -37869,7 +37876,18 @@ var group_names_default = {
               t: [
                 "grand"
               ]
-            }
+            },
+            { p: "The {hfAdj} Order", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Lodge of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfMark} Circle", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Order of the Throne of Stars", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Sunfire Lodge", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Brotherhood of the Hollow Crown", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Lodge of Broken Oaths", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Merry Order of Honey-Spells", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Society of Tea-Drinking Mages", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Order of the Unwritten Page", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Circle That Meets Yesterday", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -38011,7 +38029,18 @@ var group_names_default = {
               t: [
                 "strange"
               ]
-            }
+            },
+            { p: "The {hfAdj} Conclave", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Conclave of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Circle", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The High Conclave of Mages", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Wardens of the Elder Flame", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Conclave of Ash and Oath", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Hollow Circle of Binders", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Wand-Wrights' Guild of Wobbles", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Tipsy Sorcerers' Circle", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Conclave of Mirrored Hours", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Circle That Spells Backward", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -38097,7 +38126,18 @@ var group_names_default = {
               t: [
                 "plain"
               ]
-            }
+            },
+            { p: "The {hfAdj} Brotherhood", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Order of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfMark} Chapter", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Order of the Dawn Flame", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Chapter of the Starlit Vow", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Order of the Last Candle", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Weeping Chapter of Ashes", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Brothers of the Blessed Pudding", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Merry Pilgrims of the Hearth", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Order of the Silent Bell", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Chapter That Prays Backward", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -38490,7 +38530,18 @@ var group_names_default = {
               s: [
                 "SF"
               ]
-            }
+            },
+            { p: "The {hfAdj} Legion", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Company", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The {hfMark} Host", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Dragon-Crown Legion", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Phoenix Guard", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Hollow Host", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Legion of the Fallen Banners", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Jolly Giants' Marching Band", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Dumpling Lancers", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Legion That Marches in Sleep", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Mirror Host", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -38662,7 +38713,18 @@ var group_names_default = {
               t: [
                 "grand"
               ]
-            }
+            },
+            { p: "The {hfAdj} Knights", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Knights of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Order of the {hfMark}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Knights of the Star Throne", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Order of the Dragon-Slayers", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Knights of the Hollow Oath", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Order of the Ashen Crown", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Knights of the Lucky Spur", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Jolly Order of the Gilded Teapot", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Knights Who Guard Nothing", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Order of the Unfinished Quest", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -38765,7 +38827,18 @@ var group_names_default = {
                 "MF",
                 "SF"
               ]
-            }
+            },
+            { p: "The {hfAdj} Company", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Free Lances", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The {hfMark} Blades", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Golden Griffin Company", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Free Lances of the Sun King", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Wyrm-Scarred Blades", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Company of Black Coin", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Bargain Blades", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Lucky Coin Lances", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Company That Fights for Dreams", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Blades of Borrowed Names", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -39214,7 +39287,18 @@ var group_names_default = {
               t: [
                 "light"
               ]
-            }
+            },
+            { p: "The {hfAdj} Hand", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Thieves of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfMark} Cutpurses", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Crown-Stealers of the Silver Court", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Guild of Lost Treasuries", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Brotherhood of the Black Purse", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Gallows Hand", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Light-Fingered Gnome Guild", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Jolly Pilferers", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Thieves Who Steal Echoes", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Hand That Takes the Morrow", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -39272,7 +39356,18 @@ var group_names_default = {
               p: "{thiefGroup} of the {lastThing}",
               f: "F",
               w: 10
-            }
+            },
+            { p: "The {hfAdj} Knife", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Order of the {hfMark} Blade", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Silence", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Order of the Midnight Crown", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Sunless Blades", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Brotherhood of the Last Breath", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Hollow Knife", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Polite Poisoners' Society", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Cheerful Dagger Club", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Order of the Unseen Hour", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Knife That Is Not There", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ],
           listFilter: {
             agents: [
@@ -39357,7 +39452,18 @@ var group_names_default = {
               t: [
                 "plain"
               ]
-            }
+            },
+            { p: "The {hfAdj} Gang", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Crew", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Gang of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Crown Street Lords", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Dragon-Scale Mob", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Gallows Dogs", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Black Wyrm Gang", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Muffin Rascals", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Giggling Gutter Boys", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Gang That Walks Backward", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Mirror Street Mob", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -39660,7 +39766,18 @@ var group_names_default = {
               s: [
                 "SF"
               ]
-            }
+            },
+            { p: "The {hfAdj} Guild", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Guild of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfMark} Smiths", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Guild of Star-Smiths", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Honoured Wand-Wrights", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Guild of Grave-Diggers and Bone-Setters", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Wyrmbone Carvers", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Worshipful Guild of Tipsy Brewers", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Merry Candlemakers", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Guild of Clockless Clockmakers", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Weavers of Coming Cloth", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ],
           commodity: false
         },
@@ -39837,7 +39954,18 @@ var group_names_default = {
                 "MR",
                 "MF"
               ]
-            }
+            },
+            { p: "The {hfAdj} Trading Company", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Counting-House", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Merchants of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Dragon-Hoard Trading Company", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Merchant Princes of the Silver Coast", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Black Ledger Company", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Merchants of the Hollow Coin", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Honest Gnome Haggling House", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Lucky Penny Traders", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Company of Unweighed Goods", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Merchants Who Sell Echoes", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ],
           commodity: true
         },
@@ -39940,7 +40068,18 @@ var group_names_default = {
               t: [
                 "grand"
               ]
-            }
+            },
+            { p: "The {hfAdj} Charter Company", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfMark} Chartered Company", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Chartered Company of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Royal Charter of the Star Throne", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Honourable Dragon Company", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Company of the Hollow Charter", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Black Seal Company", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Chartered Company of Merry Pedlars", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Very Honourable Hat Company", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Company Chartered by No One", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Charter of Unwritten Seas", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ],
           listFilter: {
             compass: [
@@ -40957,7 +41096,18 @@ var group_names_default = {
               s: [
                 "SF"
               ]
-            }
+            },
+            { p: "The {hfAdj} Company", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Band", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Company of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Dragon-Slayers of the Dawn", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Band of the Last Star", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Oathbreaker's Band", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Company of Ash", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Lucky Boots Company", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Bumbling Heroes' Society", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Company That Never Left", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Seekers of the Moving Door", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ],
           borrow: [
             {
@@ -41084,7 +41234,18 @@ var group_names_default = {
               s: [
                 "SF"
               ]
-            }
+            },
+            { p: "The {hfAdj} Expedition", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Expedition", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Expedition to the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Grand Expedition to the Star Throne", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Phoenix Survey", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Last Expedition to the Hollow Crown", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Doomed Survey of Wyrm Isle", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Teacup Expedition", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Merry Mapmakers' Outing", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Expedition to Yesterday", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Survey of the Walking Hills", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -41182,7 +41343,18 @@ var group_names_default = {
               t: [
                 "grand"
               ]
-            }
+            },
+            { p: "The {hfAdj} Hunt", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Hunters", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Hunters of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Wyrm-Slayers of the High Court", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Griffin Hunters", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Hunters of the Hollow King", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Bone-Gatherers", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Dragon-Chasing Club", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Grumbling Troll Trappers", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Hunters of the Unseen Beast", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Hunt That Never Starts", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         }
       ]
@@ -41289,7 +41461,18 @@ var group_names_default = {
               p: "the {colour} Table",
               f: "E",
               w: 5
-            }
+            },
+            { p: "The {hfAdj} Council", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Council of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Court", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The High Council of the Star Throne", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Conclave of Elder Kings", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Council of Hollow Crowns", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Black Seat Council", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Council of Small Grievances", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Dumpling Assembly", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Council That Meets Next Year", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Seated Shadows", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -41382,7 +41565,18 @@ var group_names_default = {
                 "MF",
                 "SF"
               ]
-            }
+            },
+            { p: "The {hfAdj} Faction", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfMark} Banner", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Faction of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Sunfire Banner", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Phoenix Throne Faction", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Ashen Crown Faction", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Banner of Broken Oaths", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Lucky Clover Faction", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Merry Kingmakers", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Faction of the Unsigned", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Banner Without Colours", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -41452,7 +41646,18 @@ var group_names_default = {
               t: [
                 "grand"
               ]
-            }
+            },
+            { p: "The {hfAdj} Cabal", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Whisper", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Cabal of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Cabal of the Hidden Throne", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Silver Veil", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Cabal of the Hollow Hand", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Black Whisper", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Secret Society of Cake Lovers", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Cabal of Cheerful Plotters", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Cabal That Forgets Itself", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Whisper Behind the Mirror", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -41949,7 +42154,18 @@ var group_names_default = {
               t: [
                 "plain"
               ]
-            }
+            },
+            { p: "The {hfAdj} Court", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Court of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Gathering", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Court of Everlasting Spring", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Starlit Queen's Court", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Thorn Court of Broken Promises", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Court of the Hidden Barrow", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Merry Gathering of Hearth Sprites", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Court of Giggling Moths", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Court That Dances Backward", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Court of Unremembered Names", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -42023,7 +42239,18 @@ var group_names_default = {
               t: [
                 "grim"
               ]
-            }
+            },
+            { p: "The {hfAdj} Court", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} House", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "House of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Crimson Throne of Night", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Elder House of the Dusk", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The House of Red Dusk", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Court of the Pale Feast", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Garlic-Shy Gathering", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Court of Polite Fangs", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Court That Casts No Reflection", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The House of Hourglass Blood", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -42089,7 +42316,18 @@ var group_names_default = {
               t: [
                 "grim"
               ]
-            }
+            },
+            { p: "The {hfAdj} Pack", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "{hfOwner:poss} Hunt", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "Pack of the {hfFolk}", f: "B", w: 6, s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Moon-Crowned Pack", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Moon-Silver Court", f: "B", w: 1, t: ["grand"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Pack of the Hollow Moon", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Howling Dead Hunt", f: "B", w: 1, t: ["grim"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Pack of Cheerful Pups", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Tail-Chasing Hunt", f: "B", w: 1, t: ["light"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Pack That Howls at Noon", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] },
+            { p: "The Hunt of Borrowed Teeth", f: "B", w: 1, t: ["strange"], s: ["FH"], sty: ["high-fantasy"] }
           ]
         },
         {
@@ -42710,6 +42948,123 @@ var group_names_default = {
     }
   },
   lists: {
+    hfAdj: [
+      { w: "Elder", sty: ["high-fantasy"] },
+      { w: "Runed", sty: ["high-fantasy"] },
+      { w: "Oathbound", sty: ["high-fantasy"] },
+      { w: "Warded", sty: ["high-fantasy"] },
+      { w: "Spellbound", sty: ["high-fantasy"] },
+      { w: "Enchanted", sty: ["high-fantasy"] },
+      { w: "Charmed", sty: ["high-fantasy"] },
+      { w: "Ageless", sty: ["high-fantasy"] },
+      { w: "Starlit", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Crowned", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Everburning", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Undying", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Gleaming", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Hallowed", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Hollow", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Fallen", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Forsaken", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Shadowed", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Crownless", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Wyrm-Scarred", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Merry", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Lucky", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Singing", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Honeyed", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Laughing", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Dreaming", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Whispering", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Sleepless", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Moon-Mad", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Wandering", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Backward", t: ["strange"], sty: ["high-fantasy"] }
+    ],
+    hfOwner: [
+      { w: "Rune-Smith", sty: ["high-fantasy"] },
+      { w: "Old Seer", sty: ["high-fantasy"] },
+      { w: "Last Mage", sty: ["high-fantasy"] },
+      { w: "Elf-Lord", sty: ["high-fantasy"] },
+      { w: "Wand-Wright", sty: ["high-fantasy"] },
+      { w: "Oath-Keeper", sty: ["high-fantasy"] },
+      { w: "Star Queen", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Dragon-Slayer", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Griffin Knight", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Sun King", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Phoenix Queen", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Hollow King", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Barrow Lord", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Oathbreaker", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Pale Enchantress", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Crownless Queen", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Hedge Wizard", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Muddled Mage", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Sleepy Giant", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Jolly Troll", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Lucky Squire", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Glass Witch", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Dream-Reader", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Moon Hermit", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Clockless Sage", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Mirror Queen", t: ["strange"], sty: ["high-fantasy"] }
+    ],
+    hfFolk: [
+      { w: "Fair Folk", sty: ["high-fantasy"] },
+      { w: "Deep Delvers", sty: ["high-fantasy"] },
+      { w: "Old Ones", sty: ["high-fantasy"] },
+      { w: "Rune-Wrights", sty: ["high-fantasy"] },
+      { w: "Wand-Wrights", sty: ["high-fantasy"] },
+      { w: "Hidden People", sty: ["high-fantasy"] },
+      { w: "Elder Kings", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Star-Seers", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "First Mages", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Giant-Kings", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "High Wardens", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Oathbreakers", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Hollow Host", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Drowned Kings", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Unforgiven", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Wyrm-Cult", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Merry Revellers", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Hearth Sprites", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Wandering Bards", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Kindly Giants", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Lantern Imps", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Moon-Singers", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Dream-Walkers", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Stone-Singers", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Mirror Folk", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Unremembered", t: ["strange"], sty: ["high-fantasy"] }
+    ],
+    hfMark: [
+      { w: "Rune", sty: ["high-fantasy"] },
+      { w: "Oath", sty: ["high-fantasy"] },
+      { w: "Spell", sty: ["high-fantasy"] },
+      { w: "Wand", sty: ["high-fantasy"] },
+      { w: "Elfstone", sty: ["high-fantasy"] },
+      { w: "Wardstone", sty: ["high-fantasy"] },
+      { w: "Star-Crown", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Dragon-Crown", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Phoenix", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Sunfire", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Griffin-Wing", t: ["grand"], sty: ["high-fantasy"] },
+      { w: "Wyrm-Bane", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Doomrune", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Oathbreak", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Kingsfall", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Ashen Crown", t: ["grim"], sty: ["high-fantasy"] },
+      { w: "Lucky Rune", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Moonmilk", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Wishing-Stone", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Honey-Spell", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Toadstool", t: ["light"], sty: ["high-fantasy"] },
+      { w: "Dreamglass", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Moonspell", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Echo-Rune", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Mirrormist", t: ["strange"], sty: ["high-fantasy"] },
+      { w: "Sleeping Rune", t: ["strange"], sty: ["high-fantasy"] }
+    ],
     colour: [
       {
         w: "Black",
@@ -96925,8 +97280,7 @@ function styleWords2() {
   if (!STYLE_WORDS) {
     const words = /* @__PURE__ */ new Set();
     for (const pool3 of Object.values(settlement_vocab_default.pools)) for (const e of pool3.entries) if (((_a10 = e.sty) == null ? void 0 : _a10.includes("high-fantasy")) && !e.c && e.w) words.add(e.w);
-    const escaped = [...words].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-    STYLE_WORDS = new RegExp(`(?<![\\p{L}-])(?:${escaped.join("|")})(?![\\p{L}])`, "gu");
+    STYLE_WORDS = [...words].map((w) => [w.toLowerCase(), new RegExp(`(?<![\\p{L}-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "iu")]);
   }
   return STYLE_WORDS;
 }
@@ -96938,11 +97292,11 @@ var WordSpread = class {
   }
   /** Whether the name may join the batch; if so its words are counted. */
   take(text) {
-    var _a10, _b4, _c4;
+    var _a10, _b4;
     if (!isHighFantasy(this.where)) return true;
-    const found = new Set(((_a10 = text.match(styleWords2())) != null ? _a10 : []).map((w) => w.toLowerCase()));
-    for (const w of found) if (((_b4 = this.used.get(w)) != null ? _b4 : 0) >= this.allowed) return false;
-    for (const w of found) this.used.set(w, ((_c4 = this.used.get(w)) != null ? _c4 : 0) + 1);
+    const found = new Set(styleWords2().filter(([, re]) => re.test(text)).map(([w]) => w));
+    for (const w of found) if (((_a10 = this.used.get(w)) != null ? _a10 : 0) >= this.allowed) return false;
+    for (const w of found) this.used.set(w, ((_b4 = this.used.get(w)) != null ? _b4 : 0) + 1);
     return true;
   }
 };
@@ -115390,6 +115744,7 @@ function initialsToken(ctx, type) {
 function shapeWeight(ctx, shape) {
   var _a10, _b4, _c4, _d3, _e3, _f;
   if (shape.s && !shape.s.includes(ctx.setting)) return 0;
+  if (shape.sty && !(ctx.style && shape.sty.includes(ctx.style))) return 0;
   if (/\{holy[}:]/.test(shape.p) && (noHolyPeople(ctx) || !!sensitiveParent(ctx.saintCulture) && !saintsAllowed(sensitiveParent(ctx.saintCulture), ctx.saintEra))) return 0;
   if (shape.deity && !deityShapeAllowed(ctx, shape)) return 0;
   if (ctx.mode === "invented" && /\{(surname|house)\}/.test(shape.p) && !GROUP_DATA.people.surnameTraditions.includes((_b4 = (_a10 = ctx.people) == null ? void 0 : _a10.key) != null ? _b4 : "general")) {
@@ -115466,15 +115821,26 @@ function drawName(ctx, type, front) {
   return (_a10 = drawDetailed(ctx, type, front)) == null ? void 0 : _a10.name;
 }
 function drawDetailed(ctx, type, front) {
+  var _a10, _b4;
   let shapes;
   let listType = type;
   if (front) shapes = frontShapes(type);
   else if (type.borrow) ({ shapes, listType } = companySource(ctx, type));
   else shapes = plainShapes(ctx, type);
-  const choices = byForm(ctx, shapes);
+  let choices = byForm(ctx, shapes);
+  let route3;
+  if (ctx.style && !front && ctx.tone === "plain") {
+    choices = withoutStyle(choices, (x) => x, { era: "MD", fantastic: true });
+  } else if (ctx.style && !front) {
+    const routed = rollStyle(choices, (s) => s, { era: "MD", fantastic: true, culture: (_b4 = (_a10 = ctx.people) == null ? void 0 : _a10.key) != null ? _b4 : "general" }, ctx.rng);
+    route3 = routed.route;
+    choices = routed.list;
+  }
   const shape = pickWeighted7(choices, ctx.rng);
   if (!shape) return void 0;
-  return renderShape(ctx, type, listType, shape, front, {});
+  const drawn = renderShape(ctx, type, listType, shape, front, {});
+  if (drawn && route3 === "style") markStyled(drawn.name);
+  return drawn;
 }
 function renderShape(ctx, type, listType, shape, front, hooks2) {
   ctx.drawn = /* @__PURE__ */ new Set();
@@ -115710,7 +116076,9 @@ function generateGroupNamesInner(asked) {
   };
   const genre = (_d3 = options.genre) != null ? _d3 : "fantasy";
   const ctx = { eras: GENRE_ERAS[genre], fantastic: family.section === "supernaturalCourts" || !!options.fantastic && genre !== "scifi", anyStyle: family.section === "supernaturalCourts" };
-  return { ...batch, names: applySignature(batch.names, family.section, culture, batch.seed, { allowed: ok, ctx }) };
+  const spread = new WordSpread(batch.names.length, { era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" });
+  for (const n of batch.names) spread.take(n.text);
+  return { ...batch, names: applySignature(batch.names, family.section, culture, batch.seed, { allowed: (text) => ok(text) && spread.take(text), ctx }) };
 }
 function generateGroupNamesCore(options) {
   var _a10, _b4, _c4, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m;
@@ -115746,7 +116114,8 @@ function generateGroupNamesCore(options) {
     scale: setting === "SF" ? (_i = options.scale) != null ? _i : "any" : "any",
     catalogue: options.catalogue,
     saintCulture: (_k = (_j = options.culture) != null ? _j : options.tradition) != null ? _k : "general",
-    saintEra: genre
+    saintEra: genre,
+    style: setting === "FH" ? "high-fantasy" : void 0
   };
   const chosen = options.type ? available.find((t) => t.key === options.type) : void 0;
   if (options.type && !chosen) {
@@ -115775,12 +116144,13 @@ function generateGroupNamesCore(options) {
     return { names: series.names, seed, notices, seriesTone: series.seriesTone };
   }
   const seen = /* @__PURE__ */ new Set();
+  const spread = new WordSpread(count, { era: "MD", fantastic: setting === "FH" });
   const names = [];
   for (let attempt2 = 0; attempt2 < count * 50 && names.length < count; attempt2++) {
     const name = oneName(ctx, { front }, chosen, types);
     if (!name) continue;
     const key2 = name.text.toLowerCase();
-    if (seen.has(key2)) continue;
+    if (seen.has(key2) || !spread.take(name.text)) continue;
     seen.add(key2);
     names.push(name);
   }

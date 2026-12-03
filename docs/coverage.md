@@ -187,13 +187,13 @@ Style (words/shapes; target 16 and 4). A style counts only the shared entries ta
 | deities | 4/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 0/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | sacred places | 129/4 | 0/0 (deferred: 7d) | 0/2 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | tribes and kin groups | 0/0 (deferred: 7a-2) | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| faiths and mystic orders | 0/37 (deferred: 7a-2) | 0/37 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| armies and martial orders | 0/12 (deferred: 7a-2) | 0/12 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| thieves and the underworld | 0/25 (deferred: 7a-2) | 0/36 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| guilds, companies, and trade | 0/0 (deferred: 7a-2) | 0/15 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| adventurers and explorers | 0/19 (deferred: 7a-2) | 0/19 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| powers and factions | 0/7 (deferred: 7a-2) | 0/7 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
-| supernatural courts and hosts | 0/76 (deferred: 7a-2) | 0/76 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| faiths and mystic orders | 133/46 | 0/37 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| armies and martial orders | 133/21 | 0/12 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| thieves and the underworld | 133/34 | 0/36 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| guilds, companies, and trade | 133/9 | 0/15 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| adventurers and explorers | 107/28 | 0/19 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| powers and factions | 133/16 | 0/7 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
+| supernatural courts and hosts | 107/85 | 0/76 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7b) |
 | ships and boats | 105/23 (deferred: 7a-2) | 21/3 (deferred: 7d) | 19/4 (deferred: 7c) | 17/3 (deferred: 7d) | 0/0 (deferred: 7d) | 35/7 (deferred: 7d) | 89/18 (deferred: 7b) |
 | spacecraft and stations | not offered: high fantasy doesn't reach its eras | 21/3 (deferred: 7d) | 19/4 (deferred: 7c) | 17/3 (deferred: 7d) | 0/0 (deferred: 7d) | 35/7 (deferred: 7d) | 89/18 (deferred: 7b) |
 | aircraft and airships | 0/5 (deferred: 7a-2) | 0/1 (deferred: 7d) | 0/1 (deferred: 7c) | 0/1 (deferred: 7d) | 0/0 (deferred: 7d) | 0/2 (deferred: 7d) | 0/4 (deferred: 7b) |
@@ -242,13 +242,13 @@ Tagged entries per tone (target 8 for grand, grim, light and strange; plain is t
 | deities | **2** | 0 | **4** | **2** | 14 |
 | sacred places | 26 | 1 | 29 | 29 | 34 |
 | tribes and kin groups | **0** | 0 | **0** | **0** | **0** |
-| faiths and mystic orders | 81 | 62 | 38 | 24 | 92 |
-| armies and martial orders | 59 | 80 | 48 | 13 | 13 |
-| thieves and the underworld | 21 | 75 | 43 | 50 | 33 |
-| guilds, companies, and trade | 37 | 63 | 10 | 8 | 11 |
-| adventurers and explorers | 30 | 39 | 23 | **7** | 14 |
-| powers and factions | 41 | 70 | 14 | 12 | 39 |
-| supernatural courts and hosts | 53 | 30 | 26 | 10 | 56 |
+| faiths and mystic orders | 108 | 62 | 65 | 50 | 119 |
+| armies and martial orders | 86 | 80 | 75 | 39 | 40 |
+| thieves and the underworld | 48 | 75 | 70 | 76 | 60 |
+| guilds, companies, and trade | 64 | 63 | 37 | 34 | 38 |
+| adventurers and explorers | 52 | 39 | 45 | 28 | 36 |
+| powers and factions | 68 | 70 | 41 | 38 | 66 |
+| supernatural courts and hosts | 75 | 30 | 48 | 31 | 78 |
 | ships and boats | 22 | 9 | **3** | 11 | **4** |
 | spacecraft and stations | 22 | 9 | **3** | 11 | **4** |
 | aircraft and airships | **1** | 1 | **2** | 10 | **0** |
@@ -318,13 +318,13 @@ Shapes open to every culture, per kind (target 6). A shape that names no kind co
 - **deities**: deity 18, pantheon 12
 - **sacred places**: place 16
 - **tribes and kin groups**: regional 18, settlement 18, kin 18, dynasty 18, confederation 18, warband 18, migrant 18, frontier 18, sanctuary 18, moiety 18, occupational 18
-- **faiths and mystic orders**: esoteric 19, arcane 23, holy 9, cult 17, coven 14, school 7
-- **armies and martial orders**: unit 15, chivalric 15, mercenary 8, fleet 10, watch 10, raiders 7, **guardians 5**
-- **thieves and the underworld**: thieves 14, assassins 11, gang 11, syndicate 13, smugglers 12, crew 11
-- **guilds, companies, and trade**: craft 8, merchant 15, chartered 10, colonial 10, resource 9, league 9, industrial 9, bank 11, corp 8, union 7, caravan 9
-- **adventurers and explorers**: company 11, expedition 9, hunters 8
-- **powers and factions**: council 9, faction 9, secret 14, rebels 17, league 8, agency 15, house 7
-- **supernatural courts and hosts**: fey 12, blood 14, pack 14, spirit 12, undead 7, demon 11, celestial 6
+- **faiths and mystic orders**: esoteric 22, arcane 26, holy 12, cult 17, coven 14, school 7
+- **armies and martial orders**: unit 18, chivalric 18, mercenary 11, fleet 10, watch 10, raiders 7, **guardians 5**
+- **thieves and the underworld**: thieves 17, assassins 14, gang 14, syndicate 13, smugglers 12, crew 11
+- **guilds, companies, and trade**: craft 11, merchant 18, chartered 13, colonial 10, resource 9, league 9, industrial 9, bank 11, corp 8, union 7, caravan 9
+- **adventurers and explorers**: company 14, expedition 12, hunters 11
+- **powers and factions**: council 12, faction 12, secret 17, rebels 17, league 8, agency 15, house 7
+- **supernatural courts and hosts**: fey 15, blood 17, pack 17, spirit 12, undead 7, demon 11, celestial 6
 - **ships and boats**: war 122, merchant 122, passenger 122, explore 122, working 122, yacht 122, raider 122, sacred 122
 - **spacecraft and stations**: war 119, merchant 119, passenger 119, explore 119, working 119, yacht 119, raider 119, sacred 119, colony 119, station 119
 - **aircraft and airships**: war 40, bomber 40, airliner 40, transport 40, explore 40, private 40, working 40, state 40, raider 40
@@ -1064,7 +1064,7 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | style | words | shapes |
 | --- | --- | --- |
-| high or epic fantasy | 745 | 505 |
+| high or epic fantasy | 1624 | 568 |
 | contemporary fantasy | 47 | 243 |
 | steampunk | 84 | 66 |
 | dieselpunk | 34 | 8 |
@@ -1074,11 +1074,11 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | tone | entries |
 | --- | --- |
-| grand | 775 |
+| grand | 954 |
 | plain | 672 |
-| grim | 655 |
-| light | 561 |
-| strange | 655 |
+| grim | 834 |
+| light | 733 |
+| strange | 834 |
 
 
 ## Shared tables

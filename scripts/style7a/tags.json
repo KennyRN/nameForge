@@ -32,6 +32,9 @@
  "{hfMark} Acre": [
   "high-fantasy"
  ],
+ "{hfMark} Banner": [
+  "high-fantasy"
+ ],
  "{hfMark} Bay": [
   "high-fantasy"
  ],
@@ -41,6 +44,15 @@
  "{hfMark} Cascade": [
   "high-fantasy"
  ],
+ "{hfMark} Chapter": [
+  "high-fantasy"
+ ],
+ "{hfMark} Chartered Company": [
+  "high-fantasy"
+ ],
+ "{hfMark} Circle": [
+  "high-fantasy"
+ ],
  "{hfMark} Clearing": [
   "high-fantasy"
  ],
@@ -48,6 +60,9 @@
   "high-fantasy"
  ],
  "{hfMark} Cove": [
+  "high-fantasy"
+ ],
+ "{hfMark} Cutpurses": [
   "high-fantasy"
  ],
  "{hfMark} Dale": [
@@ -122,6 +137,9 @@
  "{hfMark} Shoals": [
   "high-fantasy"
  ],
+ "{hfMark} Smiths": [
+  "high-fantasy"
+ ],
  "{hfMark} Steppe": [
   "high-fantasy"
  ],
@@ -155,6 +173,9 @@
  "{hfMark} Way": [
   "high-fantasy"
  ],
+ "{hfOwner:poss} Band": [
+  "high-fantasy"
+ ],
  "{hfOwner:poss} Barrow": [
   "high-fantasy"
  ],
@@ -164,7 +185,16 @@
  "{hfOwner:poss} Burn": [
   "high-fantasy"
  ],
+ "{hfOwner:poss} Circle": [
+  "high-fantasy"
+ ],
  "{hfOwner:poss} Colossus": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Company": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Counting-House": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Court": [
@@ -176,6 +206,9 @@
  "{hfOwner:poss} Crest": [
   "high-fantasy"
  ],
+ "{hfOwner:poss} Crew": [
+  "high-fantasy"
+ ],
  "{hfOwner:poss} Down": [
   "high-fantasy"
  ],
@@ -185,13 +218,22 @@
  "{hfOwner:poss} Estate": [
   "high-fantasy"
  ],
+ "{hfOwner:poss} Expedition": [
+  "high-fantasy"
+ ],
  "{hfOwner:poss} Fief": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Fjord": [
   "high-fantasy"
  ],
+ "{hfOwner:poss} Free Lances": [
+  "high-fantasy"
+ ],
  "{hfOwner:poss} Furlong": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Gathering": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Glade": [
@@ -218,7 +260,16 @@
  "{hfOwner:poss} Horn": [
   "high-fantasy"
  ],
+ "{hfOwner:poss} House": [
+  "high-fantasy"
+ ],
  "{hfOwner:poss} Howe": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Hunt": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Hunters": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Isle": [
@@ -263,6 +314,9 @@
  "{hfOwner:poss} Sands": [
   "high-fantasy"
  ],
+ "{hfOwner:poss} Silence": [
+  "high-fantasy"
+ ],
  "{hfOwner:poss} Spine": [
   "high-fantasy"
  ],
@@ -285,6 +339,9 @@
   "high-fantasy"
  ],
  "{hfOwner:poss} Way": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Whisper": [
   "high-fantasy"
  ],
  "{mythBeast:poss} Back": [
@@ -949,6 +1006,9 @@
  "Buried City": [
   "high-fantasy"
  ],
+ "Cabal of the {hfFolk}": [
+  "high-fantasy"
+ ],
  "Cailleach's Path": [
   "high-fantasy"
  ],
@@ -1039,6 +1099,12 @@
  "Combe of the Piskies": [
   "high-fantasy"
  ],
+ "Company of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "Conclave of the {hfFolk}": [
+  "high-fantasy"
+ ],
  "Corpse-King Hill": [
   "high-fantasy"
  ],
@@ -1046,6 +1112,12 @@
   "high-fantasy"
  ],
  "Corpse-Light Creek": [
+  "high-fantasy"
+ ],
+ "Council of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "Court of the {hfFolk}": [
   "high-fantasy"
  ],
  "Crossroads Haunt": [
@@ -1742,6 +1814,12 @@
  "Exhibition Square": [
   "steampunk"
  ],
+ "Expedition to the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "Faction of the {hfFolk}": [
+  "high-fantasy"
+ ],
  "Fair Folk": [
   "high-fantasy"
  ],
@@ -2073,6 +2151,9 @@
   "high-fantasy"
  ],
  "Gallows Wyrm Lane": [
+  "high-fantasy"
+ ],
+ "Gang of the {hfFolk}": [
   "high-fantasy"
  ],
  "Gaslight Arcade": [
@@ -2580,6 +2661,9 @@
  "Grove of the {hfFolk}": [
   "high-fantasy"
  ],
+ "Guild of the {hfFolk}": [
+  "high-fantasy"
+ ],
  "Hag": [
   "high-fantasy",
   "contemporary-fantasy"
@@ -2858,6 +2942,12 @@
  "House Goblin": [
   "high-fantasy"
  ],
+ "House of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "Hunters of the {hfFolk}": [
+  "high-fantasy"
+ ],
  "Hyena Spirit": [
   "high-fantasy"
  ],
@@ -3064,6 +3154,9 @@
   "high-fantasy"
  ],
  "Kingsway of the Dawn Crown": [
+  "high-fantasy"
+ ],
+ "Knights of the {hfFolk}": [
   "high-fantasy"
  ],
  "Knocker": [
@@ -3506,6 +3599,9 @@
   "high-fantasy"
  ],
  "Meadow of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "Merchants of the {hfFolk}": [
   "high-fantasy"
  ],
  "Mermaid": [
@@ -4241,6 +4337,15 @@
  "Oni's": [
   "high-fantasy"
  ],
+ "Order of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "Order of the {hfMark}": [
+  "high-fantasy"
+ ],
+ "Order of the {hfMark} Blade": [
+  "high-fantasy"
+ ],
  "Orichalc": [
   "high-fantasy"
  ],
@@ -4278,6 +4383,9 @@
   "high-fantasy"
  ],
  "Otter Wizard's Creek": [
+  "high-fantasy"
+ ],
+ "Pack of the {hfFolk}": [
   "high-fantasy"
  ],
  "Pale Enchantress": [
@@ -5620,16 +5728,37 @@
  "The {hfAdj} Brook": [
   "high-fantasy"
  ],
+ "The {hfAdj} Brotherhood": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Cabal": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Channel": [
   "high-fantasy"
  ],
+ "The {hfAdj} Charter Company": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Close": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Company": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Conclave": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Council": [
   "high-fantasy"
  ],
  "The {hfAdj} Council Hall": [
   "high-fantasy"
  ],
  "The {hfAdj} Counties": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Court": [
   "high-fantasy"
  ],
  "The {hfAdj} Cove": [
@@ -5644,7 +5773,13 @@
  "The {hfAdj} Edge": [
   "high-fantasy"
  ],
+ "The {hfAdj} Expedition": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Eyot": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Faction": [
   "high-fantasy"
  ],
  "The {hfAdj} Falls": [
@@ -5662,6 +5797,9 @@
  "The {hfAdj} Forest": [
   "high-fantasy"
  ],
+ "The {hfAdj} Gang": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Glade": [
   "high-fantasy"
  ],
@@ -5671,7 +5809,13 @@
  "The {hfAdj} Grove": [
   "high-fantasy"
  ],
+ "The {hfAdj} Guild": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Gulf": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Hand": [
   "high-fantasy"
  ],
  "The {hfAdj} Head": [
@@ -5686,16 +5830,28 @@
  "The {hfAdj} House": [
   "high-fantasy"
  ],
+ "The {hfAdj} Hunt": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Isle": [
   "high-fantasy"
  ],
  "The {hfAdj} Islet": [
   "high-fantasy"
  ],
+ "The {hfAdj} Knife": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Knights": [
+  "high-fantasy"
+ ],
  "the {hfAdj} Ladle": [
   "high-fantasy"
  ],
  "The {hfAdj} Lake": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Legion": [
   "high-fantasy"
  ],
  "The {hfAdj} Marsh": [
@@ -5711,6 +5867,12 @@
   "high-fantasy"
  ],
  "The {hfAdj} Mountains": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Order": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} Pack": [
   "high-fantasy"
  ],
  "The {hfAdj} Peak": [
@@ -5770,6 +5932,9 @@
  "The {hfAdj} Trade Road": [
   "high-fantasy"
  ],
+ "The {hfAdj} Trading Company": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Uplands": [
   "high-fantasy"
  ],
@@ -5788,10 +5953,16 @@
  "The {hfMark} Assembly": [
   "high-fantasy"
  ],
+ "The {hfMark} Blades": [
+  "high-fantasy"
+ ],
  "The {hfMark} Hall": [
   "high-fantasy"
  ],
  "The {hfMark} Heights": [
+  "high-fantasy"
+ ],
+ "The {hfMark} Host": [
   "high-fantasy"
  ],
  "The {hfMark} Lands": [
@@ -5848,19 +6019,34 @@
  "The Ascent of the Elder Flame": [
   "high-fantasy"
  ],
+ "The Ashen Crown Faction": [
+  "high-fantasy"
+ ],
  "The Backward Summit": [
   "high-fantasy"
  ],
  "The Backward-Tide Passage": [
   "high-fantasy"
  ],
+ "The Band of the Last Star": [
+  "high-fantasy"
+ ],
  "The Bank That Is a Sleeping Whale": [
+  "high-fantasy"
+ ],
+ "The Banner of Broken Oaths": [
+  "high-fantasy"
+ ],
+ "The Banner Without Colours": [
   "high-fantasy"
  ],
  "the Banquet Hall of the Sun King": [
   "high-fantasy"
  ],
  "The Barefoot Barrow Path": [
+  "high-fantasy"
+ ],
+ "The Bargain Blades": [
   "high-fantasy"
  ],
  "The Barrow of the Corpse-King": [
@@ -5899,6 +6085,24 @@
  "the Black Grove of the Unforgiven": [
   "high-fantasy"
  ],
+ "The Black Ledger Company": [
+  "high-fantasy"
+ ],
+ "The Black Seal Company": [
+  "high-fantasy"
+ ],
+ "The Black Seat Council": [
+  "high-fantasy"
+ ],
+ "The Black Whisper": [
+  "high-fantasy"
+ ],
+ "The Black Wyrm Gang": [
+  "high-fantasy"
+ ],
+ "The Blades of Borrowed Names": [
+  "high-fantasy"
+ ],
  "the Bleeding Cask": [
   "high-fantasy"
  ],
@@ -5929,6 +6133,9 @@
  "The Bone-Fenced Fold": [
   "high-fantasy"
  ],
+ "The Bone-Gatherers": [
+  "high-fantasy"
+ ],
  "The Bone-Merchants' Road": [
   "high-fantasy"
  ],
@@ -5947,16 +6154,43 @@
  "The Brook That Flows Uphill": [
   "high-fantasy"
  ],
+ "The Brotherhood of the Black Purse": [
+  "high-fantasy"
+ ],
+ "The Brotherhood of the Hollow Crown": [
+  "high-fantasy"
+ ],
+ "The Brotherhood of the Last Breath": [
+  "high-fantasy"
+ ],
+ "The Brothers of the Blessed Pudding": [
+  "high-fantasy"
+ ],
  "The Brownie's Back Garden": [
   "high-fantasy"
  ],
  "The Bubbling Sprite Sea": [
   "high-fantasy"
  ],
+ "The Bumbling Heroes' Society": [
+  "high-fantasy"
+ ],
  "The Bumbling Troll Heights": [
   "high-fantasy"
  ],
  "The Buttercup Spell Meadow": [
+  "high-fantasy"
+ ],
+ "The Cabal of Cheerful Plotters": [
+  "high-fantasy"
+ ],
+ "The Cabal of the Hidden Throne": [
+  "high-fantasy"
+ ],
+ "The Cabal of the Hollow Hand": [
+  "high-fantasy"
+ ],
+ "The Cabal That Forgets Itself": [
   "high-fantasy"
  ],
  "The Camel Wizard's Humps": [
@@ -5980,10 +6214,34 @@
  "the Chapel of the Lucky Toad": [
   "high-fantasy"
  ],
+ "The Chapter of the Starlit Vow": [
+  "high-fantasy"
+ ],
+ "The Chapter That Prays Backward": [
+  "high-fantasy"
+ ],
+ "The Charter of Unwritten Seas": [
+  "high-fantasy"
+ ],
+ "The Chartered Company of Merry Pedlars": [
+  "high-fantasy"
+ ],
+ "The Chartered Company of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "The Cheerful Dagger Club": [
+  "high-fantasy"
+ ],
  "The Cheese Wizard's Road": [
   "high-fantasy"
  ],
  "The Chuckling Mud": [
+  "high-fantasy"
+ ],
+ "The Circle That Meets Yesterday": [
+  "high-fantasy"
+ ],
+ "The Circle That Spells Backward": [
   "high-fantasy"
  ],
  "The Clearing Where Time Naps": [
@@ -6004,6 +6262,36 @@
  "The Colossus of the Sun King": [
   "high-fantasy"
  ],
+ "The Company Chartered by No One": [
+  "high-fantasy"
+ ],
+ "The Company of Ash": [
+  "high-fantasy"
+ ],
+ "The Company of Black Coin": [
+  "high-fantasy"
+ ],
+ "The Company of the Hollow Charter": [
+  "high-fantasy"
+ ],
+ "The Company of Unweighed Goods": [
+  "high-fantasy"
+ ],
+ "The Company That Fights for Dreams": [
+  "high-fantasy"
+ ],
+ "The Company That Never Left": [
+  "high-fantasy"
+ ],
+ "The Conclave of Ash and Oath": [
+  "high-fantasy"
+ ],
+ "The Conclave of Elder Kings": [
+  "high-fantasy"
+ ],
+ "The Conclave of Mirrored Hours": [
+  "high-fantasy"
+ ],
  "the Copper Kettle and Boiler": [
   "steampunk"
  ],
@@ -6019,6 +6307,15 @@
  "The Corpse-King's Ward": [
   "high-fantasy"
  ],
+ "The Council of Hollow Crowns": [
+  "high-fantasy"
+ ],
+ "The Council of Small Grievances": [
+  "high-fantasy"
+ ],
+ "The Council That Meets Next Year": [
+  "high-fantasy"
+ ],
  "The Counting-Sheep Paddock": [
   "high-fantasy"
  ],
@@ -6031,7 +6328,31 @@
  "The Court of Black Verdicts": [
   "high-fantasy"
  ],
+ "The Court of Everlasting Spring": [
+  "high-fantasy"
+ ],
+ "The Court of Giggling Moths": [
+  "high-fantasy"
+ ],
+ "The Court of Polite Fangs": [
+  "high-fantasy"
+ ],
  "The Court of Small Complaints": [
+  "high-fantasy"
+ ],
+ "The Court of the Hidden Barrow": [
+  "high-fantasy"
+ ],
+ "The Court of the Pale Feast": [
+  "high-fantasy"
+ ],
+ "The Court of Unremembered Names": [
+  "high-fantasy"
+ ],
+ "The Court That Casts No Reflection": [
+  "high-fantasy"
+ ],
+ "The Court That Dances Backward": [
   "high-fantasy"
  ],
  "The Court That Sits Backward": [
@@ -6044,6 +6365,15 @@
   "high-fantasy"
  ],
  "The Cove of the Wyrm-Banners": [
+  "high-fantasy"
+ ],
+ "The Crimson Throne of Night": [
+  "high-fantasy"
+ ],
+ "The Crown Street Lords": [
+  "high-fantasy"
+ ],
+ "The Crown-Stealers of the Silver Court": [
   "high-fantasy"
  ],
  "The Crownfall Cataract": [
@@ -6112,6 +6442,9 @@
  "The Domain of the High Mages": [
   "high-fantasy"
  ],
+ "The Doomed Survey of Wyrm Isle": [
+  "high-fantasy"
+ ],
  "the Door With Two Sides": [
   "high-fantasy"
  ],
@@ -6133,10 +6466,25 @@
  "The Dragon-Backed Thrones": [
   "high-fantasy"
  ],
+ "The Dragon-Chasing Club": [
+  "high-fantasy"
+ ],
  "The Dragon-Crown Heights": [
   "high-fantasy"
  ],
+ "The Dragon-Crown Legion": [
+  "high-fantasy"
+ ],
+ "The Dragon-Hoard Trading Company": [
+  "high-fantasy"
+ ],
+ "The Dragon-Scale Mob": [
+  "high-fantasy"
+ ],
  "the Dragon-Slayer's Flagon": [
+  "high-fantasy"
+ ],
+ "The Dragon-Slayers of the Dawn": [
   "high-fantasy"
  ],
  "the Dragon's {skyBodyPart} / the Wyrm / the Unicorn / the Witch's {skyObject} / the Giant's {skyObject}": [
@@ -6156,6 +6504,12 @@
   "high-fantasy"
  ],
  "the Drowned King": [
+  "high-fantasy"
+ ],
+ "The Dumpling Assembly": [
+  "high-fantasy"
+ ],
+ "The Dumpling Lancers": [
   "high-fantasy"
  ],
  "the Dumpling Wizard": [
@@ -6185,6 +6539,9 @@
  "the Elder Feast": [
   "high-fantasy"
  ],
+ "The Elder House of the Dusk": [
+  "high-fantasy"
+ ],
  "The Elder Kings' Greenwood": [
   "high-fantasy"
  ],
@@ -6194,10 +6551,16 @@
  "The Empire of Glass Sands": [
   "high-fantasy"
  ],
+ "The Expedition to Yesterday": [
+  "high-fantasy"
+ ],
  "The Eyot That Drifts Upstream": [
   "high-fantasy"
  ],
  "The Faceless Queen": [
+  "high-fantasy"
+ ],
+ "The Faction of the Unsigned": [
   "high-fantasy"
  ],
  "The Fairy Picnic Ground": [
@@ -6245,6 +6608,9 @@
  "The Forest That Remembers": [
   "high-fantasy"
  ],
+ "The Free Lances of the Sun King": [
+  "high-fantasy"
+ ],
  "The Frog Prince's Fen": [
   "high-fantasy"
  ],
@@ -6254,10 +6620,22 @@
  "The Gallows Assize": [
   "high-fantasy"
  ],
+ "The Gallows Dogs": [
+  "high-fantasy"
+ ],
+ "The Gallows Hand": [
+  "high-fantasy"
+ ],
  "The Gallows Wyrm Downs": [
   "high-fantasy"
  ],
  "The Gallows Wyrm Heights": [
+  "high-fantasy"
+ ],
+ "The Gang That Walks Backward": [
+  "high-fantasy"
+ ],
+ "The Garlic-Shy Gathering": [
   "high-fantasy"
  ],
  "the Gaslight Rooms": [
@@ -6299,6 +6677,9 @@
  "The Giggling Giants' District": [
   "high-fantasy"
  ],
+ "The Giggling Gutter Boys": [
+  "high-fantasy"
+ ],
  "The Giggling Wood": [
   "high-fantasy"
  ],
@@ -6332,10 +6713,16 @@
  "the Golden Goblet of Kings": [
   "high-fantasy"
  ],
+ "The Golden Griffin Company": [
+  "high-fantasy"
+ ],
  "The Golden Hen Farm": [
   "high-fantasy"
  ],
  "The Golden Hen Manor Farm": [
+  "high-fantasy"
+ ],
+ "The Grand Expedition to the Star Throne": [
   "high-fantasy"
  ],
  "The Grass That Walks by Night": [
@@ -6348,6 +6735,9 @@
   "high-fantasy"
  ],
  "The Graveyard of Oathbreakers' Keels": [
+  "high-fantasy"
+ ],
+ "The Griffin Hunters": [
   "high-fantasy"
  ],
  "The Griffin Kings' Plain": [
@@ -6374,6 +6764,21 @@
  "The Grumbling Troll in Bronze": [
   "high-fantasy"
  ],
+ "The Grumbling Troll Trappers": [
+  "high-fantasy"
+ ],
+ "The Guild of Clockless Clockmakers": [
+  "high-fantasy"
+ ],
+ "The Guild of Grave-Diggers and Bone-Setters": [
+  "high-fantasy"
+ ],
+ "The Guild of Lost Treasuries": [
+  "high-fantasy"
+ ],
+ "The Guild of Star-Smiths": [
+  "high-fantasy"
+ ],
  "The Gullet of the Deep Wyrm": [
   "high-fantasy"
  ],
@@ -6387,6 +6792,9 @@
   "high-fantasy"
  ],
  "The Hall of Unwritten Laws": [
+  "high-fantasy"
+ ],
+ "The Hand That Takes the Morrow": [
   "high-fantasy"
  ],
  "The Hanged Giant's Cascade": [
@@ -6416,7 +6824,13 @@
  "The Heron Wizard's Islet": [
   "high-fantasy"
  ],
+ "The High Conclave of Mages": [
+  "high-fantasy"
+ ],
  "The High Council of Mages": [
+  "high-fantasy"
+ ],
+ "The High Council of the Star Throne": [
   "high-fantasy"
  ],
  "The High King's Rampart": [
@@ -6446,10 +6860,16 @@
  "The Hobgoblin's Pinfold": [
   "high-fantasy"
  ],
+ "The Hollow Circle of Binders": [
+  "high-fantasy"
+ ],
  "The Hollow County": [
   "high-fantasy"
  ],
  "The Hollow Hill of Echoes": [
+  "high-fantasy"
+ ],
+ "The Hollow Host": [
   "high-fantasy"
  ],
  "The Hollow Hundred": [
@@ -6467,10 +6887,28 @@
  "The Hollow King's Spire": [
   "high-fantasy"
  ],
+ "The Hollow Knife": [
+  "high-fantasy"
+ ],
  "The Hollow Where Yesterday Lingers": [
   "high-fantasy"
  ],
+ "The Honest Gnome Haggling House": [
+  "high-fantasy"
+ ],
  "The Honeyed Fey Bower": [
+  "high-fantasy"
+ ],
+ "The Honourable Dragon Company": [
+  "high-fantasy"
+ ],
+ "The Honoured Wand-Wrights": [
+  "high-fantasy"
+ ],
+ "The House of Hourglass Blood": [
+  "high-fantasy"
+ ],
+ "The House of Red Dusk": [
   "high-fantasy"
  ],
  "The House Spirit's Back Garden": [
@@ -6482,7 +6920,22 @@
  "The House With Seven Midnights": [
   "high-fantasy"
  ],
+ "The Howling Dead Hunt": [
+  "high-fantasy"
+ ],
  "The Hundred of Odd Doors": [
+  "high-fantasy"
+ ],
+ "The Hunt of Borrowed Teeth": [
+  "high-fantasy"
+ ],
+ "The Hunt That Never Starts": [
+  "high-fantasy"
+ ],
+ "The Hunters of the Hollow King": [
+  "high-fantasy"
+ ],
+ "The Hunters of the Unseen Beast": [
   "high-fantasy"
  ],
  "The Hydra's Wallow": [
@@ -6521,10 +6974,34 @@
  "The Jolly Frog King's Lake": [
   "high-fantasy"
  ],
+ "The Jolly Giants' Marching Band": [
+  "high-fantasy"
+ ],
  "The Jolly Kelpie Mere": [
   "high-fantasy"
  ],
+ "The Jolly Order of the Gilded Teapot": [
+  "high-fantasy"
+ ],
+ "The Jolly Pilferers": [
+  "high-fantasy"
+ ],
  "The Kingdom of the Dawn Throne": [
+  "high-fantasy"
+ ],
+ "The Knife That Is Not There": [
+  "high-fantasy"
+ ],
+ "The Knights of the Hollow Oath": [
+  "high-fantasy"
+ ],
+ "The Knights of the Lucky Spur": [
+  "high-fantasy"
+ ],
+ "The Knights of the Star Throne": [
+  "high-fantasy"
+ ],
+ "The Knights Who Guard Nothing": [
   "high-fantasy"
  ],
  "The Kraken Tarn": [
@@ -6551,13 +7028,43 @@
  "the Last Candle Before the Barrow": [
   "high-fantasy"
  ],
+ "The Last Expedition to the Hollow Crown": [
+  "high-fantasy"
+ ],
  "The Laughing Grass Sea": [
   "high-fantasy"
  ],
  "The Lea of Talking Flowers": [
   "high-fantasy"
  ],
+ "The Legion of the Fallen Banners": [
+  "high-fantasy"
+ ],
+ "The Legion That Marches in Sleep": [
+  "high-fantasy"
+ ],
  "The Leviathan's Maw": [
+  "high-fantasy"
+ ],
+ "The Light-Fingered Gnome Guild": [
+  "high-fantasy"
+ ],
+ "The Lodge of Broken Oaths": [
+  "high-fantasy"
+ ],
+ "The Lodge of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "The Lucky Boots Company": [
+  "high-fantasy"
+ ],
+ "The Lucky Clover Faction": [
+  "high-fantasy"
+ ],
+ "The Lucky Coin Lances": [
+  "high-fantasy"
+ ],
+ "The Lucky Penny Traders": [
   "high-fantasy"
  ],
  "The Mages' Citadel Quarter": [
@@ -6593,6 +7100,15 @@
  "The Meadow of Silent Knights": [
   "high-fantasy"
  ],
+ "The Merchant Princes of the Silver Coast": [
+  "high-fantasy"
+ ],
+ "The Merchants of the Hollow Coin": [
+  "high-fantasy"
+ ],
+ "The Merchants Who Sell Echoes": [
+  "high-fantasy"
+ ],
  "The Mere with No Bottom": [
   "high-fantasy"
  ],
@@ -6602,13 +7118,25 @@
  "The Mermaids' Millpond": [
   "high-fantasy"
  ],
+ "The Merry Candlemakers": [
+  "high-fantasy"
+ ],
+ "The Merry Gathering of Hearth Sprites": [
+  "high-fantasy"
+ ],
  "The Merry Hermit's Ramble": [
   "high-fantasy"
  ],
  "The Merry Kingdom of Winks": [
   "high-fantasy"
  ],
+ "The Merry Kingmakers": [
+  "high-fantasy"
+ ],
  "the Merry Mage's Mug": [
+  "high-fantasy"
+ ],
+ "The Merry Mapmakers' Outing": [
   "high-fantasy"
  ],
  "The Merry Mirage": [
@@ -6617,19 +7145,37 @@
  "The Merry Newt Isle": [
   "high-fantasy"
  ],
+ "The Merry Order of Honey-Spells": [
+  "high-fantasy"
+ ],
+ "The Merry Pilgrims of the Hearth": [
+  "high-fantasy"
+ ],
  "The Merry Sleeper's Tomb": [
   "high-fantasy"
  ],
  "The Mire of Lost Hours": [
   "high-fantasy"
  ],
+ "The Mirror Host": [
+  "high-fantasy"
+ ],
  "The Mirror of the Star Throne": [
+  "high-fantasy"
+ ],
+ "The Mirror Street Mob": [
   "high-fantasy"
  ],
  "The Moon Queen's Marshlands": [
   "high-fantasy"
  ],
  "The Moon Queen's Mere-Lands": [
+  "high-fantasy"
+ ],
+ "The Moon-Crowned Pack": [
+  "high-fantasy"
+ ],
+ "The Moon-Silver Court": [
   "high-fantasy"
  ],
  "The Moonsilver Way": [
@@ -6650,10 +7196,16 @@
  "The Mountains That Walk": [
   "high-fantasy"
  ],
+ "The Muffin Rascals": [
+  "high-fantasy"
+ ],
  "The Napping Seal Strand": [
   "high-fantasy"
  ],
  "The Napping Selkie Strand": [
+  "high-fantasy"
+ ],
+ "The Oathbreaker's Band": [
   "high-fantasy"
  ],
  "The Oathbreaker's Gibbet Rock": [
@@ -6669,6 +7221,45 @@
   "high-fantasy"
  ],
  "The Old Giant's Napping Mound": [
+  "high-fantasy"
+ ],
+ "The Order of the Ashen Crown": [
+  "high-fantasy"
+ ],
+ "The Order of the Dawn Flame": [
+  "high-fantasy"
+ ],
+ "The Order of the Dragon-Slayers": [
+  "high-fantasy"
+ ],
+ "The Order of the Last Candle": [
+  "high-fantasy"
+ ],
+ "The Order of the Midnight Crown": [
+  "high-fantasy"
+ ],
+ "The Order of the Silent Bell": [
+  "high-fantasy"
+ ],
+ "The Order of the Throne of Stars": [
+  "high-fantasy"
+ ],
+ "The Order of the Unfinished Quest": [
+  "high-fantasy"
+ ],
+ "The Order of the Unseen Hour": [
+  "high-fantasy"
+ ],
+ "The Order of the Unwritten Page": [
+  "high-fantasy"
+ ],
+ "The Pack of Cheerful Pups": [
+  "high-fantasy"
+ ],
+ "The Pack of the Hollow Moon": [
+  "high-fantasy"
+ ],
+ "The Pack That Howls at Noon": [
   "high-fantasy"
  ],
  "The Palace of Nine Thrones": [
@@ -6722,6 +7313,9 @@
  "the Phoenix Gate": [
   "high-fantasy"
  ],
+ "The Phoenix Guard": [
+  "high-fantasy"
+ ],
  "The Phoenix Lea": [
   "high-fantasy"
  ],
@@ -6735,6 +7329,12 @@
   "high-fantasy"
  ],
  "The Phoenix Spice Road": [
+  "high-fantasy"
+ ],
+ "The Phoenix Survey": [
+  "high-fantasy"
+ ],
+ "The Phoenix Throne Faction": [
   "high-fantasy"
  ],
  "The Pilgrimage to Nowhere Twice": [
@@ -6765,6 +7365,9 @@
   "high-fantasy"
  ],
  "The Plum Pudding Hill": [
+  "high-fantasy"
+ ],
+ "The Polite Poisoners' Society": [
   "high-fantasy"
  ],
  "The Processional of the Dragon Throne": [
@@ -6812,6 +7415,9 @@
  "The Rock with No Shadow": [
   "high-fantasy"
  ],
+ "The Royal Charter of the Star Throne": [
+  "high-fantasy"
+ ],
  "The Royal Road of the Swan-Ships": [
   "high-fantasy"
  ],
@@ -6833,6 +7439,15 @@
  "The Sea That Dreams": [
   "high-fantasy"
  ],
+ "The Seated Shadows": [
+  "high-fantasy"
+ ],
+ "The Secret Society of Cake Lovers": [
+  "high-fantasy"
+ ],
+ "The Seekers of the Moving Door": [
+  "high-fantasy"
+ ],
  "The Shifting Barrows": [
   "high-fantasy"
  ],
@@ -6846,6 +7461,9 @@
   "high-fantasy"
  ],
  "The Silver Stream of Queens": [
+  "high-fantasy"
+ ],
+ "The Silver Veil": [
   "high-fantasy"
  ],
  "The Singing Mirror Trees": [
@@ -6881,6 +7499,9 @@
  "The Snoring Giant": [
   "high-fantasy"
  ],
+ "The Society of Tea-Drinking Mages": [
+  "high-fantasy"
+ ],
  "the Soup of Forgotten Names": [
   "high-fantasy"
  ],
@@ -6912,6 +7533,9 @@
   "high-fantasy"
  ],
  "The Starlit Narrows": [
+  "high-fantasy"
+ ],
+ "The Starlit Queen's Court": [
   "high-fantasy"
  ],
  "The Starlit Sanctuary Holm": [
@@ -6959,13 +7583,25 @@
  "The Sun King's Waste": [
   "high-fantasy"
  ],
+ "The Sunfire Banner": [
+  "high-fantasy"
+ ],
  "The Sunfire Crests": [
+  "high-fantasy"
+ ],
+ "The Sunfire Lodge": [
   "high-fantasy"
  ],
  "The Sunfire Uplands": [
   "high-fantasy"
  ],
  "The Sunfire Wolds": [
+  "high-fantasy"
+ ],
+ "The Sunless Blades": [
+  "high-fantasy"
+ ],
+ "The Survey of the Walking Hills": [
   "high-fantasy"
  ],
  "The Swallowing Corpse-King Mire": [
@@ -6977,7 +7613,13 @@
  "the Table Set for Tomorrow": [
   "high-fantasy"
  ],
+ "The Tail-Chasing Hunt": [
+  "high-fantasy"
+ ],
  "the Tankard of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "The Teacup Expedition": [
   "high-fantasy"
  ],
  "The Teeth of Yesterday": [
@@ -6987,6 +7629,15 @@
   "high-fantasy"
  ],
  "the Temple Seen Only by Moonlight": [
+  "high-fantasy"
+ ],
+ "The Thieves of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "The Thieves Who Steal Echoes": [
+  "high-fantasy"
+ ],
+ "The Thorn Court of Broken Promises": [
   "high-fantasy"
  ],
  "The Throne Hall of Stars": [
@@ -7014,6 +7665,9 @@
   "high-fantasy"
  ],
  "The Tipsy Dryad's Copse": [
+  "high-fantasy"
+ ],
+ "The Tipsy Sorcerers' Circle": [
   "high-fantasy"
  ],
  "the Tipsy Troll": [
@@ -7076,6 +7730,9 @@
  "The Vanishing Moon Shoals": [
   "high-fantasy"
  ],
+ "The Very Honourable Hat Company": [
+  "high-fantasy"
+ ],
  "The Village of Empty Cradles": [
   "high-fantasy"
  ],
@@ -7088,6 +7745,9 @@
  "The Walrus Wizard's Wallow": [
   "high-fantasy"
  ],
+ "The Wand-Wrights' Guild of Wobbles": [
+  "high-fantasy"
+ ],
  "The Wand-Wrights' Guildhall": [
   "high-fantasy"
  ],
@@ -7097,10 +7757,19 @@
  "The Wardenry of the High Mages": [
   "high-fantasy"
  ],
+ "The Wardens of the Elder Flame": [
+  "high-fantasy"
+ ],
  "The Waste of Fallen Thrones": [
   "high-fantasy"
  ],
  "The Way with One End": [
+  "high-fantasy"
+ ],
+ "The Weavers of Coming Cloth": [
+  "high-fantasy"
+ ],
+ "The Weeping Chapter of Ashes": [
   "high-fantasy"
  ],
  "The Weeping Gravestone": [
@@ -7125,6 +7794,9 @@
   "high-fantasy"
  ],
  "the Well of Unasked Questions": [
+  "high-fantasy"
+ ],
+ "The Whisper Behind the Mirror": [
   "high-fantasy"
  ],
  "The Whispering Red Crests": [
@@ -7167,6 +7839,9 @@
  "The Wood That Walks Home": [
   "high-fantasy"
  ],
+ "The Worshipful Guild of Tipsy Brewers": [
+  "high-fantasy"
+ ],
  "The Wyrm-Blighted Weald": [
   "high-fantasy"
  ],
@@ -7179,10 +7854,19 @@
  "The Wyrm-Burnt Steppe": [
   "high-fantasy"
  ],
+ "The Wyrm-Scarred Blades": [
+  "high-fantasy"
+ ],
+ "The Wyrm-Slayers of the High Court": [
+  "high-fantasy"
+ ],
  "the Wyrm's Last Supper": [
   "high-fantasy"
  ],
  "The Wyrm's Ribs": [
+  "high-fantasy"
+ ],
+ "The Wyrmbone Carvers": [
   "high-fantasy"
  ],
  "Thunder Falls": [

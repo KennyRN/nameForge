@@ -53,6 +53,7 @@ shared("routeNames", Object.values(read("route-names.json").shapes).flat());
 shared("innNames", [...read("inn-names.json").fantastic, ...read("inn-names.json").eraShapes]);
 shared("monumentNames", [...read("monument-names.json").eraShapes, ...Object.values(read("monument-names.json").kindShapes).flat()]);
 shared("buildingNames", [...read("building-names.json").eraShapes, ...Object.values(read("building-names.json").kindShapes).flat()]);
+for (const f of read("group-names.json").families) shared(f.section, f.types.flatMap((t) => t.shapes));
 shared("moneyNames", read("money-names.json").shapes);
 shared("deityNames", read("deity-names.json").shapes);
 shared("eventNames", read("event-names.json").steampunk);
