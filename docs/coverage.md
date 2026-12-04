@@ -26,7 +26,7 @@ Targets: core 30 words and 10 shapes; second tier 12 and 4; local 4 and 1. Live 
 | deserts | **6/0 + profile** | **6/0** | **6/0** | **6/0** | **6/0** | **7/0 + profile** | **12/4 + profile** | **12/4** | **0/0** | excluded | excluded | excluded | excluded | excluded | excluded | excluded | excluded | excluded | excluded | excluded | 31/10 | 30/10 | 14/5 + profile | 30/10 | 30/10 | 12/6 + profile | 32/11 + profile | 31/11 + profile | 31/10 + profile | 32/11 + profile | 34/5 + profile | 37/4 + profile | excluded | excluded | 32/10 + profile | 32/10 + profile | 30/10 + profile | excluded | 30/10 |
 | moors and heaths | 72/23 + profile | 42/13 | 42/13 | 42/13 | 42/13 | 26/7 + profile | 30/13 + profile | 30/13 | 30/87 | 34/12 | 30/10 | 34/12 | 34/12 | 16/12 | 30/10 | 34/12 + profile | 34/12 | 34/12 | 16/12 + profile | 34/12 + profile | 32/10 | 32/10 | 14/10 + profile | 30/10 | 30/10 | 12/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 31/10 + profile | excluded | 30/10 |
 | wetlands | 76/72 + profile | 45/14 | 45/110 | 45/14 | 45/38 | 28/8 + profile | 30/35 + profile | 30/35 | 30/42 | 34/11 | 30/10 | 34/11 | 35/11 | 16/11 | 30/10 | 34/11 + profile | 34/11 | 34/11 | 16/11 + profile | 34/11 + profile | 31/10 | 30/10 | 13/10 + profile | 30/10 | 30/10 | 12/10 + profile | 32/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 34/10 + profile | 34/10 + profile | 33/10 + profile | 33/10 + profile | 36/10 + profile | 33/10 + profile | 31/10 + profile | exempt (by design) | 30/10 |
-| grasslands | 76/75 + profile | 47/41 | 46/89 | 46/17 | 46/41 | 29/11 + profile | 31/62 + profile | 30/62 | 30/111 | 35/11 | 30/10 | 36/11 | 36/11 | 18/11 | 31/10 | 35/11 + profile | 35/11 | 34/11 | 17/11 + profile | 35/11 + profile | 32/10 | 32/10 | 15/10 + profile | 30/10 | 30/10 | 12/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 33/10 + profile | 34/10 + profile | 34/10 + profile | 33/10 + profile | 34/10 + profile | 33/10 + profile | 31/10 + profile | exempt (by design) | 30/10 |
+| grasslands | 75/75 + profile | 47/41 | 46/89 | 45/17 | 46/41 | 29/11 + profile | 31/62 + profile | 30/62 | 30/111 | 35/11 | 30/10 | 36/11 | 36/11 | 18/11 | 31/10 | 35/11 + profile | 35/11 | 34/11 | 17/11 + profile | 35/11 + profile | 32/10 | 32/10 | 15/10 + profile | 30/10 | 30/10 | 12/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 33/10 + profile | 34/10 + profile | 34/10 + profile | 33/10 + profile | 34/10 + profile | 33/10 + profile | 31/10 + profile | exempt (by design) | 30/10 |
 | lands and territories | 77/363 + profile | 47/41 | 47/113 | 47/17 | 47/41 | 29/11 + profile | 30/109 + profile | 30/109 | 30/141 | 31/10 | 30/10 | 32/10 | 32/10 | 14/10 | 31/10 | 31/10 + profile | 31/10 | 31/10 | 13/10 + profile | 31/10 + profile | 31/10 | 31/10 | 13/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | exempt (by design) | exempt (by design) | 30/10 |
 | rivers and inland waters | 71/185 + profile | 41/55 | 41/127 | 41/31 | 41/55 | 23/25 + profile | 30/14 + profile | 30/14 | 30/133 | 31/10 | 30/10 | 31/10 | 31/10 | 13/10 | 30/10 | 31/10 + profile | 31/10 | 31/10 | 14/10 + profile | 31/10 + profile | 32/10 | 31/10 | 16/10 + profile | 30/10 | 30/10 | 12/10 + profile | 32/10 + profile | 31/10 + profile | 33/10 + profile | 32/10 + profile | 31/10 + profile | 35/10 + profile | 33/10 + profile | 32/10 + profile | 33/10 + profile | 31/10 + profile | exempt (by design) | exempt (by design) | 30/10 |
 | hills and valleys | 71/275 + profile | 41/49 | 41/97 | 41/25 | 41/49 | 23/19 + profile | 30/112 + profile | 30/112 | 30/141 | 32/10 | 30/10 | 32/10 | 32/10 | 14/10 | 30/10 | 32/10 + profile | 32/10 | 32/10 | 14/10 + profile | 32/10 + profile | 31/10 | 31/10 | 13/10 + profile | 30/10 | 30/10 | 12/10 + profile | 32/10 + profile | 31/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | 30/10 + profile | 32/10 + profile | 31/10 + profile | exempt (by design) | exempt (by design) | 30/10 |
@@ -113,7 +113,7 @@ Era-restricted entries per module (target 12 per era the module offers). Land mo
 | deserts (land) | 139 | 137 | 237 | 237 | 237 | **8** | **8** |
 | moors and heaths (land) | 322 | 310 | 525 | 525 | 525 | **5** | **5** |
 | wetlands (land) | 334 | 319 | 541 | 541 | 541 | **5** | **5** |
-| grasslands (land) | 331 | 319 | 548 | 548 | 548 | **4** | **4** |
+| grasslands (land) | 329 | 317 | 548 | 548 | 548 | **4** | **4** |
 | lands and territories (land) | 330 | 318 | 546 | 546 | 546 | **0** | **0** |
 | rivers and inland waters (land) | 333 | 320 | 541 | 541 | 541 | **0** | **0** |
 | hills and valleys (land) | 330 | 315 | 537 | 537 | 537 | **0** | **0** |
@@ -266,15 +266,15 @@ Entries restricted to or multiplied for each British region (target 6), for the 
 | buildings and landmarks | **0** | 6 | 6 | 7 | 6 | 6 | 9 | 9 | **0** | 8 | 8 | 7 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 |
 | monuments and statues | 7 | 9 | 7 | 6 | 7 | 7 | 9 | 9 | **1** | 9 | 10 | 11 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 |
 | settlement names | **0** | **0** | **0** | **0** | **0** | **0** | **0** | 26 | **0** | 29 | 24 | 25 | 78 | 80 | 84 | 80 | 44 | 46 | 44 | 42 | 42 |
-| mountains | 34 | 34 | 40 | 29 | 33 | 37 | 42 | 43 | 34 | 40 | 42 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
-| forests and woods | 34 | 34 | 40 | 29 | 33 | 37 | 42 | 43 | 34 | 40 | 42 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
-| moors and heaths | 34 | 34 | 40 | 29 | 33 | 37 | 42 | 43 | 34 | 40 | 42 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
-| wetlands | 34 | 34 | 40 | 29 | 33 | 37 | 42 | 43 | 34 | 40 | 42 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
-| grasslands | 34 | 34 | 40 | 29 | 33 | 37 | 42 | 43 | 34 | 40 | 42 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
-| lands and territories | 34 | 34 | 40 | 29 | 34 | 37 | 42 | 43 | 35 | 40 | 42 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
-| rivers and inland waters | 34 | 34 | 40 | 29 | 34 | 37 | 42 | 43 | 35 | 40 | 42 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
-| hills and valleys | 34 | 34 | 40 | 29 | 34 | 37 | 42 | 43 | 35 | 40 | 42 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
-| farmland and countryside | 34 | 34 | 40 | 29 | 34 | 37 | 42 | 43 | 35 | 40 | 42 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
+| mountains | 34 | 34 | 40 | 29 | 33 | 38 | 43 | 44 | 35 | 41 | 43 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
+| forests and woods | 34 | 34 | 40 | 29 | 33 | 38 | 43 | 44 | 35 | 41 | 43 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
+| moors and heaths | 34 | 34 | 40 | 29 | 33 | 38 | 43 | 44 | 35 | 41 | 43 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
+| wetlands | 34 | 34 | 40 | 29 | 33 | 38 | 43 | 44 | 35 | 41 | 43 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
+| grasslands | 34 | 34 | 40 | 29 | 33 | 38 | 43 | 44 | 35 | 41 | 43 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
+| lands and territories | 34 | 34 | 40 | 29 | 34 | 38 | 43 | 44 | 36 | 41 | 43 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
+| rivers and inland waters | 34 | 34 | 40 | 29 | 34 | 38 | 43 | 44 | 36 | 41 | 43 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
+| hills and valleys | 34 | 34 | 40 | 29 | 34 | 38 | 43 | 44 | 36 | 41 | 43 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
+| farmland and countryside | 34 | 34 | 40 | 29 | 34 | 38 | 43 | 44 | 36 | 41 | 43 | 34 | 28 | 42 | 35 | 37 | 32 | 25 | 32 | 29 | 35 |
 | seas and bays | 14 | 22 | 18 | 17 | 6 | 8 | 15 | 14 | 18 | 12 | 20 | 13 | 22 | 25 | 20 | 24 | 10 | 6 | 7 | 7 | 7 |
 | coasts and islands | 14 | 22 | 18 | 17 | 6 | 8 | 15 | 14 | 18 | 12 | 20 | 13 | 22 | 25 | 20 | 24 | 10 | 6 | 7 | 7 | 7 |
 | sea charts | 14 | 22 | 18 | 17 | 6 | 8 | 15 | 14 | 18 | 12 | 20 | 13 | 22 | 25 | 20 | 24 | 10 | 6 | 7 | 7 | 7 |
@@ -996,10 +996,10 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | lens culture | words | shapes |
 | --- | --- | --- |
-| English | 3000 | 2501 |
+| English | 2999 | 2501 |
 | Welsh | 2205 | 928 |
 | Scottish | 2331 | 1515 |
-| Irish | 2133 | 713 |
+| Irish | 2132 | 713 |
 | Cornish | 2174 | 917 |
 | Celtic | 975 | 459 |
 | Norse | 2071 | 1131 |
@@ -1054,8 +1054,8 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | era | entries |
 | --- | --- |
-| AN ancient | 12786 |
-| MD medieval | 16616 |
+| AN ancient | 12784 |
+| MD medieval | 16614 |
 | EM early modern | 18248 |
 | ST steam age | 17627 |
 | MO modern | 15836 |

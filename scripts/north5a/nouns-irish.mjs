@@ -23,7 +23,7 @@ export default {
     ],
     grass: [
       "Pasture;AN-MD|Cow Pasture;AN-MD|Rath Pasture;AN-MD|Landlord's Pasture;EM-ST|Grazing Ranch;EM-ST|Common Pasture;EM-ST|Stud Farm Pasture;ST-MO|Show Field;ST-MO|Fairy Pasture;h|Green",
-      "Plain;AN-MD|Fair Green;AN-MD|Meadow;AN-MD|Fair Field;EM-ST|Hurling Field;EM-ST|Racecourse;EM-ST|Gaelic Pitch;ST-MO|Playing Field;ST-MO|Plain of Delight;h|Meadow",
+      "Plain;AN-MD|Fair Green;AN-MD|Fair Field;EM-ST|Hurling Field;EM-ST|Racecourse;EM-ST|Gaelic Pitch;ST-MO|Playing Field;ST-MO|Plain of Delight;h|Meadow",
       "Glen;AN-MD|Valley;AN-MD|Bottom;AN-MD|Mill Valley;EM-ST|Estate Valley;EM-ST|Famine Valley;EM-ST|Reservoir Valley;ST-MO|Heritage Valley;ST-MO|Hidden Valley;h|Vale",
     ],
     lands: [
