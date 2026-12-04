@@ -122,52 +122,73 @@ The chief's village, the chief's houses, the chief's home, the castle of the chi
 
 ### English
 
-Keys: anglo-saxon, norman-british. Names with the generic last. Adjectives of the plain frames: Old, High, Long.
+Keys: norman-british. Names with the generic last. Adjectives of the plain frames: Old, High, Long.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Way, Gate, Street, Row, Court, Lane, Terrace, Crescent, Elf Walk, Close
-  - squares (`nbStreetSquare`): Green, Cross, Market Place, Shambles, Butts, Pavement, Parade, Circus, Fairy Ring, Common
-  - districts (`nbStreetDistrict`): Ward, Borough, Cheap, Liberty, Almonry, Mill End, Garden Suburb, Estate, Ghost Quarter, Quarter
+  - streets (`nbStreetStreet`): Way, Gate, Street, Row, Court, Lane, Terrace, Crescent, Elf Walk!, Close
+  - squares (`nbStreetSquare`): Green, Cross, Market Place, Shambles, Butts, Pavement, Parade, Circus, Fairy Ring!, Common
+  - districts (`nbStreetDistrict`): Ward, Borough, Cheap, Liberty, Almonry, Mill End, Garden Suburb, Estate, Ghost Quarter!, Quarter
   - extra frames: `{N0} End` (6), `Back {N0}` (4), `{N1} Side` (4)
 - **inns and taverns:**
-  - inn (`nbInnInn`): Inn, Alehouse, Hostelry, Coaching Inn, Posting House, Roadhouse, Motor Inn, Lodge, Haunt, House
+  - inn (`nbInnInn`): Inn, Alehouse, Hostelry, Coaching Inn, Posting House, Roadhouse, Motor Inn, Lodge, Haunt!, House
   - tavern (`nbInnTavern`): Tavern, Ale Stake, Brewhouse, Gin Palace, Beerhouse, Free House, Pub, Local, Wassail House, Taproom
-  - wayhouse (`nbInnWayhouse`): Stopping Place, Wayfarers' Rest, Drovers' Stop, Waggon Yard, Posting Stage, Travellers' Rest, Motel, Layby Cafe, Crossroads Haunt, Rest
+  - wayhouse (`nbInnWayhouse`): Stopping Place, Wayfarers' Rest, Drovers' Stop, Waggon Yard, Posting Stage, Travellers' Rest, Motel, Layby Cafe, Crossroads Haunt!, Rest
   - extra frames: `the {creature} and {item}` (5)
 - **buildings and landmarks:**
   - defence (`nbBuildDefence`): Keep, Motte, Gatehouse, Bastion, Citadel, Fort, Barracks, Armoury, Bone Tower, Tower
-  - faith (`nbBuildFaith`): Church, Minster, Chapel, Abbey, Priory, Meeting House, Cathedral, Parish Hall, Shrine of Elves, Hall
+  - faith (`nbBuildFaith`): Church, Minster, Chapel, Abbey, Priory, Meeting House, Cathedral, Parish Hall, Shrine of Elves!, Hall
   - civic (`nbBuildCivic`): Guildhall, Moot Hall, Market Hall, Almshouse, Town Hall, Corn Exchange, Workhouse, Library, Mayor's Parlour, Hall
   - extra frames: `{town} {N1}` (8)
 - **monuments and statues:**
-  - stone (`nbMonStone`): Standing Stone, Moot Stone, Cairn, Barrow, Milestone, Boundary Stone, Memorial Stone, Roadside Stone, Giant's Stone, Stone
-  - cross (`nbMonCross`): Market Cross, Preaching Cross, Wayside Cross, Eleanor Cross, Churchyard Cross, Butter Cross, Celtic Cross, Memorial Cross, Elf Cross, Cross
-  - memorial (`nbMonMemorial`): Memorial, Tablet, Plaque, Obelisk, Cenotaph, War Memorial, Statue, Blue Plaque, Ghost Memorial, Monument
+  - stone (`nbMonStone`): Standing Stone, Moot Stone, Cairn, Barrow, Milestone, Boundary Stone, Memorial Stone, Roadside Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Market Cross, Preaching Cross, Wayside Cross, Eleanor Cross, Churchyard Cross, Butter Cross, Celtic Cross, Memorial Cross, Elf Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Tablet, Plaque, Obelisk, Cenotaph, War Memorial, Statue, Blue Plaque, Ghost Memorial!, Monument
   - extra frames: `{town} {N1}` (8)
+
+### Anglo-Saxon
+
+Keys: anglo-saxon. Names with the generic first. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Way, Lane, Wic Street, Herepath, Steps, Cheap, Street, Terrace, Elf Lane!, Road
+  - squares (`nbStreetSquare`): Moot Square, Market Place, Cheap, Green, Hythe Square, Church Green, Promenade, Roundabout, Haunted Green!, Square
+  - districts (`nbStreetDistrict`): Burh, Wic, Minster Quarter, Old Town, Mill Quarter, Hythe Quarter, Suburb, Estate, Ghost Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Alehouse, Mead-Hall, Hostelry, Wayside Inn, Brewhouse, Coaching Inn, Guest House, Hotel, Wight's Inn!, House
+  - tavern (`nbInnTavern`): Ale-Stand, Tavern, Taproom, Brewhouse Tap, Cider House, Pub, Cafe, Bar, Elf Tavern!, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Pilgrims' Hostel, Drovers' Stop, Wayside Hut, Moot Rest, Hospice, Hostel, Service Station, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Burh, Fort, Watchtower, Tower, Gate, Stockade, Barracks, Armoury, Wyrm Tower!, Keep
+  - faith (`nbBuildFaith`): Minster, Church, Hermitage, Anchorite's Cell, Chapel, Monastery, Priory, Shrine, Wight's Shrine!, Hall
+  - civic (`nbBuildCivic`): Moot Hall, Market Hall, Hundred Court, Exchange, Hospital, Hall, School, Library, Council House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Standing Stone, Boundary Stone, Barrow, Milestone, Moot Stone, Cairn, Memorial Stone, Wayside Stone, Elf Stone!, Stone
+  - cross (`nbMonCross`): Roadside Cross, Preaching Cross, Wayside Cross, Churchyard Cross, Stone Cross, Market Cross, Memorial Cross, Summit Cross, Wight's Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Statue, Pillar, Column, Plaque, Kings' Stone, War Memorial, Monument, Wight's Memorial!, Tablet
 
 ### Welsh
 
 Keys: welsh. Names with the generic first. Adjectives of the plain frames: Old, Long, Little.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Chapel Row, Lane, Bridge Street, Terrace, Slate Row, Hill Street, Station Road, Chapel Street, Dragon Lane, Row
-  - squares (`nbStreetSquare`): Chapel Green, Square, Market Square, Cross, Pound, Fair Green, Station Yard, Memorial Square, Giants' Square, Green
-  - districts (`nbStreetDistrict`): Quarter, Terraces, Quarry Rows, Village End, Slate Town, Mining Rows, Colliery Rows, Housing Estate, Dragon Quarter, Rows
+  - streets (`nbStreetStreet`): Chapel Row, Lane, Bridge Street, Terrace, Slate Row, Hill Street, Station Road, Chapel Street, Dragon Lane!, Row
+  - squares (`nbStreetSquare`): Chapel Green, Square, Market Square, Cross, Pound, Fair Green, Station Yard, Memorial Square, Giants' Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Terraces, Quarry Rows, Village End, Slate Town, Mining Rows, Colliery Rows, Housing Estate, Dragon Quarter!, Rows
   - extra frames: `Chapel {N0}` (8), `{N0} of the Slate` (4), `{N2} of {destination}` (4)
 - **inns and taverns:**
-  - inn (`nbInnInn`): Arms, Inn, Alehouse, Drovers' Inn, Coaching Inn, Chapel Inn, Temperance Hotel, Hotel, Dragon Inn, House
-  - tavern (`nbInnTavern`): Tavern, Beerhouse, Drovers' Stop, Miners' Arms, Quarrymen's Arms, Working Men's Club, Social Club, Pub, Wild Hunt Tavern, Bar
-  - wayhouse (`nbInnWayhouse`): Drovers' Rest, Pilgrims' Stop, Packhorse Stage, Coach Stage, Station Rest, Temperance Rest, Hikers' Hostel, Hostel, Hill Fairy Rest, Rest
+  - inn (`nbInnInn`): Arms, Inn, Alehouse, Drovers' Inn, Coaching Inn, Chapel Inn, Temperance Hotel, Hotel, Dragon Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Beerhouse, Drovers' Stop, Miners' Arms, Quarrymen's Arms, Working Men's Club, Social Club, Pub, Wild Hunt Tavern!, Bar
+  - wayhouse (`nbInnWayhouse`): Drovers' Rest, Pilgrims' Stop, Packhorse Stage, Coach Stage, Station Rest, Temperance Rest, Hikers' Hostel, Hostel, Hill Fairy Rest!, Rest
   - extra frames: `{owner:poss} Arms` (10), `the Red Dragon {N1}` (5)
 - **buildings and landmarks:**
-  - defence (`nbBuildDefence`): Castle, Fort, Tower, Hill Fort, Keep, Gatehouse, Barracks, Pillbox, Dragon Tower, Hold
-  - faith (`nbBuildFaith`): Chapel, Church, Meeting House, Abbey, Priory, Methodist Chapel, Baptist Chapel, Welsh Chapel, Fairy Chapel, Shrine
-  - civic (`nbBuildCivic`): Guildhall, Market Hall, Almshouse, Slate Mill, Engine House, Town Hall, Institute, Library, Dragon Hall, Hall
+  - defence (`nbBuildDefence`): Castle, Fort, Tower, Hill Fort, Keep, Gatehouse, Barracks, Pillbox, Dragon Tower!, Hold
+  - faith (`nbBuildFaith`): Chapel, Church, Meeting House, Abbey, Priory, Methodist Chapel, Baptist Chapel, Welsh Chapel, Fairy Chapel!, Shrine
+  - civic (`nbBuildCivic`): Guildhall, Market Hall, Almshouse, Slate Mill, Engine House, Town Hall, Institute, Library, Dragon Hall!, Hall
   - extra frames: `Chapel of {holy}` (8)
 - **monuments and statues:**
-  - stone (`nbMonStone`): Standing Stone, Cairn, Cromlech, Pillar Stone, Cross Slab, Milestone, Boundary Stone, Memorial Stone, Giant's Stone, Stone
-  - cross (`nbMonCross`): Cross, Celtic Cross, Wayside Cross, Preaching Cross, Churchyard Cross, High Cross, Pilgrim Cross, Memorial Cross, Fairy Cross, Pillar
-  - memorial (`nbMonMemorial`): Memorial, Tablet, Miners' Memorial, Slate Memorial, Quarrymen's Memorial, War Memorial, Statue, Plaque, Dragon Memorial, Monument
+  - stone (`nbMonStone`): Standing Stone, Cairn, Cromlech, Pillar Stone, Cross Slab, Milestone, Boundary Stone, Memorial Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Cross, Celtic Cross, Wayside Cross, Preaching Cross, Churchyard Cross, High Cross, Pilgrim Cross, Memorial Cross, Fairy Cross!, Pillar
+  - memorial (`nbMonMemorial`): Memorial, Tablet, Miners' Memorial, Slate Memorial, Quarrymen's Memorial, War Memorial, Statue, Plaque, Dragon Memorial!, Monument
   - extra frames: `{N1} of {holy}` (6)
 
 ### Scottish
@@ -175,74 +196,74 @@ Keys: welsh. Names with the generic first. Adjectives of the plain frames: Old, 
 Keys: scottish. Names with the generic last. Adjectives of the plain frames: Auld, High, Long.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Wynd, Close, Vennel, Gait, Brae, Lane, Row, Terrace, Kelpie Wynd, Street
-  - squares (`nbStreetSquare`): Market Cross, Mercat Cross, Green, Square, Tron, Kirk Green, Circus, Crescent, Selkie Green, Cross
-  - districts (`nbStreetDistrict`): Burgh, Old Town, Canongate, Kirkgate, Weaver's Row, Mill Wynd, Tenements, Scheme, Ghost Close, Quarter
+  - streets (`nbStreetStreet`): Wynd, Close, Vennel, Gait, Brae, Lane, Row, Terrace, Kelpie Wynd!, Street
+  - squares (`nbStreetSquare`): Market Cross, Mercat Cross, Green, Square, Tron, Kirk Green, Circus, Crescent, Selkie Green!, Cross
+  - districts (`nbStreetDistrict`): Burgh, Old Town, Canongate, Kirkgate, Weaver's Row, Mill Wynd, Tenements, Scheme, Ghost Close!, Quarter
   - extra frames: `{N0} of {destination}` (5), `{founder:poss} {N0}` (6)
 - **inns and taverns:**
-  - inn (`nbInnInn`): Inn, Change House, Howff, Alehouse, Coaching Inn, Hotel, Whisky Bar, Lodge, Kelpie Inn, House
-  - tavern (`nbInnTavern`): Tavern, Ale House, Brewery Tap, Pub, Bothy, Public House, Free House, Bar, Brownie Tavern, Howff
-  - wayhouse (`nbInnWayhouse`): Stage, Drovers' Stance, Ferry Inn, Coaching Stage, Posting Inn, Shooting Lodge, Youth Hostel, Hostel, Fairy Hill Rest, Rest
+  - inn (`nbInnInn`): Inn, Change House, Howff, Alehouse, Coaching Inn, Hotel, Whisky Bar, Lodge, Kelpie Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Ale House, Brewery Tap, Pub, Bothy, Public House, Free House, Bar, Brownie Tavern!, Howff
+  - wayhouse (`nbInnWayhouse`): Stage, Drovers' Stance, Ferry Inn, Coaching Stage, Posting Inn, Shooting Lodge, Youth Hostel, Hostel, Fairy Hill Rest!, Rest
   - extra frames: `the {creature} {N1}` (8), `{owner:poss} {N0}` (8)
 - **buildings and landmarks:**
-  - defence (`nbBuildDefence`): Tower House, Peel, Keep, Castle, Fort, Barracks, Gatehouse, Garrison, Brownie Tower, Tower
-  - faith (`nbBuildFaith`): Kirk, Church, Chapel, Abbey, Cell, Priory, Cathedral, Manse, Selkie Shrine, Hall
-  - civic (`nbBuildCivic`): Tolbooth, Town House, Mercat Hall, Weigh House, Burgh Chambers, Town Hall, Mill, Library, Kelpie Hall, Hall
+  - defence (`nbBuildDefence`): Tower House, Peel, Keep, Castle, Fort, Barracks, Gatehouse, Garrison, Brownie Tower!, Tower
+  - faith (`nbBuildFaith`): Kirk, Church, Chapel, Abbey, Cell, Priory, Cathedral, Manse, Selkie Shrine!, Hall
+  - civic (`nbBuildCivic`): Tolbooth, Town House, Mercat Hall, Weigh House, Burgh Chambers, Town Hall, Mill, Library, Kelpie Hall!, Hall
   - extra frames: `{town} {N0}` (8)
 - **monuments and statues:**
-  - stone (`nbMonStone`): Standing Stone, Pictish Stone, Cairn, Cup Stone, Boundary Stone, Clan Stone, Milestone, Memorial Stone, Kelpie Stone, Stone
-  - cross (`nbMonCross`): Mercat Cross, Celtic Cross, Cross Slab, Market Cross, High Cross, Churchyard Cross, Burgh Cross, Memorial Cross, Fairy Cross, Cross
-  - memorial (`nbMonMemorial`): Memorial, Clan Memorial, Cairn Memorial, Burns Memorial, Tablet, War Memorial, Statue, Plaque, Selkie Memorial, Monument
+  - stone (`nbMonStone`): Standing Stone, Pictish Stone, Cairn, Cup Stone, Boundary Stone, Clan Stone, Milestone, Memorial Stone, Kelpie Stone!, Stone
+  - cross (`nbMonCross`): Mercat Cross, Celtic Cross, Cross Slab, Market Cross, High Cross, Churchyard Cross, Burgh Cross, Memorial Cross, Fairy Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Clan Memorial, Cairn Memorial, Burns Memorial, Tablet, War Memorial, Statue, Plaque, Selkie Memorial!, Monument
   - extra frames: `{town} {N1}` (8)
 
 ### Irish
 
-Keys: irish. Names with the generic first. Adjectives of the plain frames: Old, Long, Little.
+Keys: irish. Names with the generic last. Adjectives of the plain frames: Old, Long, Little.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Mall, Quay, Parade, Lane, Boreen, Road, Street, Terrace, Banshee Lane, Row
-  - squares (`nbStreetSquare`): Fair Green, Square, Diamond, Market Square, Cross, Green, Circus, Memorial Green, Fairy Fort Green, Place
-  - districts (`nbStreetDistrict`): Liberty, Quarter, Tenements, Mill Row, Abbey Lands, Estate, Housing Scheme, Quay Quarter, Banshee Quarter, Ward
+  - streets (`nbStreetStreet`): Mall, Quay, Parade, Lane, Boreen, Road, Street, Terrace, Banshee Lane!, Row
+  - squares (`nbStreetSquare`): Fair Green, Square, Diamond, Market Square, Cross, Green, Circus, Memorial Green, Fairy Fort Green!, Place
+  - districts (`nbStreetDistrict`): Liberty, Quarter, Tenements, Mill Row, Abbey Lands, Estate, Housing Scheme, Quay Quarter, Banshee Quarter!, Ward
   - extra frames: `{N0} of the {trade}` (5), `Holy Well {N0}` (4)
 - **inns and taverns:**
-  - inn (`nbInnInn`): Public House, Inn, Shebeen, Alehouse, Coaching Inn, Hotel, Pub, Lounge, Banshee Inn, House
-  - tavern (`nbInnTavern`): Tavern, Shebeen, Spirit Grocer, Snug, Bar, Local, Lounge Bar, Singing Pub, Leprechaun Tavern, Pub
-  - wayhouse (`nbInnWayhouse`): Pilgrims' Rest, Drovers' Rest, Coach Stage, Ferry Stop, Travellers' Rest, Station Hotel, Bed and Breakfast, Hostel, Fairy Rest, Rest
+  - inn (`nbInnInn`): Public House, Inn, Shebeen, Alehouse, Coaching Inn, Hotel, Pub, Lounge, Banshee Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Shebeen, Spirit Grocer, Snug, Bar, Local, Lounge Bar, Singing Pub, Leprechaun Tavern!, Pub
+  - wayhouse (`nbInnWayhouse`): Pilgrims' Rest, Drovers' Rest, Coach Stage, Ferry Stop, Travellers' Rest, Station Hotel, Bed and Breakfast, Hostel, Fairy Rest!, Rest
   - extra frames: `{owner:poss} {N0}` (8), `the {creature} {N1}` (6)
 - **buildings and landmarks:**
-  - defence (`nbBuildDefence`): Tower House, Castle, Fort, Ring Fort, Keep, Gatehouse, Barracks, Martello Tower, Banshee Tower, Tower
-  - faith (`nbBuildFaith`): Abbey, Church, Round Tower, Chapel, Priory, Holy Well House, Cathedral, Parish Church, Fairy Fort Shrine, Shrine
-  - civic (`nbBuildCivic`): Market House, Courthouse, Town Hall, Almshouse, Workhouse, Big House, Library, Hall, Leprechaun Hall, Guildhall
+  - defence (`nbBuildDefence`): Tower House, Castle, Fort, Ring Fort, Keep, Gatehouse, Barracks, Martello Tower, Banshee Tower!, Tower
+  - faith (`nbBuildFaith`): Abbey, Church, Round Tower, Chapel, Priory, Holy Well House, Cathedral, Parish Church, Fairy Fort Shrine!, Shrine
+  - civic (`nbBuildCivic`): Market House, Courthouse, Town Hall, Almshouse, Workhouse, Big House, Library, Hall, Leprechaun Hall!, Guildhall
   - extra frames: `Holy Well of {holy}` (8)
 - **monuments and statues:**
-  - stone (`nbMonStone`): Ogham Stone, Standing Stone, Cairn, Dolmen, Holy Stone, Milestone, Boundary Stone, Memorial Stone, Giant's Stone, Stone
-  - cross (`nbMonCross`): High Cross, Celtic Cross, Pillar Cross, Wayside Cross, Market Cross, Churchyard Cross, Famine Cross, Memorial Cross, Fairy Cross, Cross
-  - memorial (`nbMonMemorial`): Famine Memorial, Memorial, Tablet, Plaque, Statue, War Memorial, Rising Memorial, Monument, Banshee Memorial, Cairn
+  - stone (`nbMonStone`): Ogham Stone, Standing Stone, Cairn, Dolmen, Holy Stone, Milestone, Boundary Stone, Memorial Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): High Cross, Celtic Cross, Pillar Cross, Wayside Cross, Market Cross, Churchyard Cross, Famine Cross, Memorial Cross, Fairy Cross!, Cross
+  - memorial (`nbMonMemorial`): Famine Memorial, Memorial, Tablet, Plaque, Statue, War Memorial, Rising Memorial, Monument, Banshee Memorial!, Cairn
   - extra frames: `Ogham Stone of {owner}` (6)
 
 ### Cornish
 
-Keys: cornish. Names with the generic first. Adjectives of the plain frames: Old, Long, Little.
+Keys: cornish. Names with the generic last. Adjectives of the plain frames: Windy, Tinners', Salt.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Lane, Row, Cove Road, Chapel Street, Fore Street, Quay, Terrace, Hill, Pisky Lane, Street
-  - squares (`nbStreetSquare`): Square, Fish Market, Cross, Green, Quay Square, Market Place, Station Square, Memorial Green, Giant's Green, Plain
-  - districts (`nbStreetDistrict`): Cove, Fish Cellars, Mining Row, Count House Row, Engine Row, Harbour Quarter, Terraces, Estate, Knocker Row, Quarter
+  - streets (`nbStreetStreet`): Lane, Row, Cove Road, Chapel Street, Fore Street, Quay, Terrace, Hill, Pisky Lane!, Street
+  - squares (`nbStreetSquare`): Square, Fish Market, Cross, Green, Quay Square, Market Place, Station Square, Memorial Green, Giant's Green!, Plain
+  - districts (`nbStreetDistrict`): Cove, Fish Cellars, Mining Row, Count House Row, Engine Row, Harbour Quarter, Terraces, Estate, Knocker Row!, Quarter
   - extra frames: `Wheal {N0}` (5), `{N0} of the Fishing Fleet` (4)
 - **inns and taverns:**
-  - inn (`nbInnInn`): Inn, Alehouse, Smugglers' Inn, Coaching Inn, Hotel, Wheal Inn, Miners' Arms, Pub, Pisky Inn, House
-  - tavern (`nbInnTavern`): Tavern, Beerhouse, Fishermen's Tavern, Cellar Bar, Chapel Pub, Social Club, Surfers' Bar, Bar, Knocker Tavern, Local
-  - wayhouse (`nbInnWayhouse`): Drovers' Rest, Pilgrims' Stop, Coach Stage, Harbour Rest, Fish Cellar Rest, Station Rest, Guest House, Hostel, Pisky Rest, Rest
+  - inn (`nbInnInn`): Smugglers' Inn, Alehouse, Inn, Fishermen's Inn, Hotel, Coaching Inn, Wheal Inn, Pub, Pisky Inn!, Public House
+  - tavern (`nbInnTavern`): Cellar Bar, Tavern, Beerhouse, Chapel Pub, Fishermen's Tavern, Surfers' Bar, Wreckers' Tavern, Local, Knocker Tavern!, Taproom
+  - wayhouse (`nbInnWayhouse`): Harbour Rest, Fish Cellar Rest, Coach Stop, Guest House, Pilgrims' Rest, Station Stop, Sailors' Hostel, Bunkhouse, Pisky Rest!, Lodging
   - extra frames: `the Miners' {N0}` (7), `{owner:poss} Arms` (8)
 - **buildings and landmarks:**
-  - defence (`nbBuildDefence`): Castle, Fort, Round, Tower, Gun Battery, Gatehouse, Pillbox, Barracks, Giant's Tower, Hold
-  - faith (`nbBuildFaith`): Chapel, Church, Holy Well House, Priory, Methodist Chapel, Bible Christian Chapel, Wesleyan Chapel, Parish Church, Pisky Shrine, Shrine
-  - civic (`nbBuildCivic`): Market House, Guildhall, Count House, Engine House, Almshouse, Stannary Hall, Town Hall, Institute, Knocker Hall, Hall
+  - defence (`nbBuildDefence`): Round, Gun Battery, Castle, Fort, Tower, Pillbox, Gatehouse, Barracks, Giant's Tower!, Citadel
+  - faith (`nbBuildFaith`): Holy Well House, Chapel, Church, Parish Church, Wesleyan Chapel, Bible Christian Chapel, Priory, Methodist Chapel, Pisky Shrine!, Hermitage
+  - civic (`nbBuildCivic`): Count House, Market House, Stannary Hall, Guildhall, Almshouse, Engine House, Institute, Town Hall, Knocker Hall!, Moot Hall
   - extra frames: `Chapel of {holy}` (8), `Wheal {N2}` (5)
 - **monuments and statues:**
-  - stone (`nbMonStone`): Standing Stone, Quoit, Cairn, Holed Stone, Inscribed Stone, Milestone, Boundary Stone, Memorial Stone, Giant's Stone, Stone
-  - cross (`nbMonCross`): Cornish Cross, Wayside Cross, Churchyard Cross, Lantern Cross, Preaching Cross, Market Cross, Pilgrim Cross, Memorial Cross, Pisky Cross, Cross
-  - memorial (`nbMonMemorial`): Miners' Memorial, Engine House Memorial, Lifeboat Memorial, Memorial, War Memorial, Tablet, Statue, Plaque, Knocker Memorial, Monument
+  - stone (`nbMonStone`): Standing Stone, Quoit, Cairn, Holed Stone, Inscribed Stone, Milestone, Boundary Stone, Memorial Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Cornish Cross, Wayside Cross, Churchyard Cross, Lantern Cross, Preaching Cross, Market Cross, Pilgrim Cross, Memorial Cross, Pisky Cross!, Cross
+  - memorial (`nbMonMemorial`): Miners' Memorial, Engine House Memorial, Lifeboat Memorial, Memorial, War Memorial, Tablet, Statue, Plaque, Knocker Memorial!, Monument
   - extra frames: `Cross of {holy}` (8)
 
 ### Norse
@@ -250,24 +271,24 @@ Keys: cornish. Names with the generic first. Adjectives of the plain frames: Old
 Keys: norse. Names with the generic last. Adjectives of the plain frames: Old, High, Long.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Strand, Way, Path, Thing Way, Hall Row, Ship Row, Wharf Row, Harbour Way, Walking Dead Lane, Street
-  - squares (`nbStreetSquare`): Thing Field, Meeting Green, Market Strand, Landing, Hall Green, Hythe, Boat Green, Beach Market, Troll Green, Green
-  - districts (`nbStreetDistrict`): Farm Row, Thorp, Hall Quarter, Wick, Strand Quarter, Boat Yard, Harbour Ward, Shipyard, Troll Quarter, Quarter
+  - streets (`nbStreetStreet`): Strand, Way, Path, Thing Way, Hall Row, Ship Row, Wharf Row, Harbour Way, Walking Dead Lane!, Street
+  - squares (`nbStreetSquare`): Thing Field, Meeting Green, Market Strand, Landing, Hall Green, Hythe, Boat Green, Beach Market, Troll Green!, Green
+  - districts (`nbStreetDistrict`): Farm Row, Thorp, Hall Quarter, Wick, Strand Quarter, Boat Yard, Harbour Ward, Shipyard, Troll Quarter!, Quarter
   - extra frames: `Thing {N1}` (7), `{founder:poss} {N0}` (8)
 - **inns and taverns:**
-  - inn (`nbInnInn`): Mead Hall, Guest Hall, Ale Hall, Hostelry, Longhouse, Alehouse, Drinking Hall, Hall, Valhalla Hall, House
-  - tavern (`nbInnTavern`): Ale Hall, Beer Hall, Alehouse, Brewhouse, Drinking Hall, Ale Cellar, Tavern, Bar, Wild Hunt Tavern, Tavern
-  - wayhouse (`nbInnWayhouse`): Guest House, Traveller's Rest, Thing Stop, Ferry House, Landing Rest, Shieling Rest, Wayhouse, Rest, Troll Rest, Hostel
+  - inn (`nbInnInn`): Mead Hall, Guest Hall, Ale Hall, Hostelry, Longhouse, Alehouse, Drinking Hall, Hall, Valhalla Hall!, House
+  - tavern (`nbInnTavern`): Ale Hall, Beer Hall, Alehouse, Brewhouse, Drinking Hall, Ale Cellar, Tavern, Bar, Wild Hunt Tavern!, Tavern
+  - wayhouse (`nbInnWayhouse`): Guest House, Traveller's Rest, Thing Stop, Ferry House, Landing Rest, Shieling Rest, Wayhouse, Rest, Troll Rest!, Hostel
   - extra frames: `{owner:poss} {N0}` (12), `{town} {N1}` (8)
 - **buildings and landmarks:**
-  - defence (`nbBuildDefence`): Hall, Ring Fort, Longhouse, Boat Shed, Hill Fort, Fortress, Palisade, Stockade, Troll Fort, Fort
-  - faith (`nbBuildFaith`): Temple, Stave Church, Shrine, Grove Shrine, Church, Chapel, Cloister, Parish Church, Troll Shrine, Shrine
-  - civic (`nbBuildCivic`): Thing Hall, Long Hall, Boathouse, Smithy, Market Hall, Warehouse, Guildhall, Town Hall, Troll Hall, Hall
+  - defence (`nbBuildDefence`): Hall, Ring Fort, Longhouse, Boat Shed, Hill Fort, Fortress, Palisade, Stockade, Troll Fort!, Fort
+  - faith (`nbBuildFaith`): Temple, Stave Church, Shrine, Grove Shrine, Church, Chapel, Cloister, Parish Church, Troll Shrine!, Shrine
+  - civic (`nbBuildCivic`): Thing Hall, Long Hall, Boathouse, Smithy, Market Hall, Warehouse, Guildhall, Town Hall, Troll Hall!, Hall
   - extra frames: `{owner:poss} {N0}` (10)
 - **monuments and statues:**
-  - stone (`nbMonStone`): Rune Stone, Picture Stone, Standing Stone, Ship Setting, Burial Mound, Boundary Stone, Memorial Stone, Rune Pillar, Troll Stone, Stone
-  - cross (`nbMonCross`): Cross Slab, Wayside Cross, Stone Cross, High Cross, Hog-backed Stone, Churchyard Cross, Preaching Cross, Memorial Cross, Troll Cross, Cross
-  - memorial (`nbMonMemorial`): Burial Mound, Ship Grave, Memorial Stone, Cenotaph, Tablet, Statue, Plaque, War Memorial, Barrow Dead Mound, Mound
+  - stone (`nbMonStone`): Rune Stone, Picture Stone, Standing Stone, Ship Setting, Burial Mound, Boundary Stone, Memorial Stone, Rune Pillar, Troll Stone!, Stone
+  - cross (`nbMonCross`): Cross Slab, Wayside Cross, Stone Cross, High Cross, Hog-backed Stone, Churchyard Cross, Preaching Cross, Memorial Cross, Troll Cross!, Cross
+  - memorial (`nbMonMemorial`): Burial Mound, Ship Grave, Memorial Stone, Cenotaph, Tablet, Statue, Plaque, War Memorial, Barrow Dead Mound!, Mound
   - extra frames: `{owner:poss} {N0}` (10), `Rune Stone of {owner}` (8)
 
 ### Scandinavian
@@ -275,24 +296,24 @@ Keys: norse. Names with the generic last. Adjectives of the plain frames: Old, H
 Keys: scandinavian. Names with the generic last. Adjectives of the plain frames: Old, High, Long.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Strand Road, Church Street, Market Street, Harbour Street, Lane, Shore Road, Street, Way, Gnome Lane, Road
-  - squares (`nbStreetSquare`): Market Square, Church Square, Trade Square, Town Square, Harbour Square, Station Square, Green, Rail Square, Troll Square, Square
-  - districts (`nbStreetDistrict`): Old Town, Harbour Quarter, Church Quarter, Mill Quarter, Mine Town, Wharf Quarter, Railway Quarter, Housing Estate, Troll Quarter, Quarter
+  - streets (`nbStreetStreet`): Strand Road, Church Street, Market Street, Harbour Street, Lane, Shore Road, Street, Way, Gnome Lane!, Road
+  - squares (`nbStreetSquare`): Market Square, Church Square, Trade Square, Town Square, Harbour Square, Station Square, Green, Rail Square, Troll Square!, Square
+  - districts (`nbStreetDistrict`): Old Town, Harbour Quarter, Church Quarter, Mill Quarter, Mine Town, Wharf Quarter, Railway Quarter, Housing Estate, Troll Quarter!, Quarter
   - extra frames: `{N0} of {destination}` (4), `{founder:poss} {N0}` (8)
 - **inns and taverns:**
-  - inn (`nbInnInn`): Inn, Coaching Inn, Posting Inn, Hostelry, Gasthouse, Manor Inn, Road Inn, Hotel, Gnome Inn, House
+  - inn (`nbInnInn`): Inn, Coaching Inn, Posting Inn, Hostelry, Gasthouse, Manor Inn, Road Inn, Hotel, Gnome Inn!, House
   - tavern (`nbInnTavern`): Tavern, Ale House, Beer Hall, Brewery Tap, Cellar, Tap Room, Pub, Bar, Mead Tavern, Alehouse
-  - wayhouse (`nbInnWayhouse`): Posting House, Ferry Inn, Stage Inn, Coaching Stop, Station Inn, Mountain Lodge, Roadside Inn, Hostel, Troll Lodge, Rest
+  - wayhouse (`nbInnWayhouse`): Posting House, Ferry Inn, Stage Inn, Coaching Stop, Station Inn, Mountain Lodge, Roadside Inn, Hostel, Troll Lodge!, Rest
   - extra frames: `{owner:poss} {N0}` (10), `Hotel {town}` (5)
 - **buildings and landmarks:**
-  - defence (`nbBuildDefence`): Castle, Manor, Fortress, Gatehouse, Bastion, Ring Fort, Barracks, Coastal Battery, Troll Castle, Fort
-  - faith (`nbBuildFaith`): Stave Church, Church, Chapel, Cathedral, Monastery, Parish Church, Cloister, Free Church, Gnome Shrine, Shrine
-  - civic (`nbBuildCivic`): Town Hall, Market Hall, Boathouse, Turf House, Mill, Warehouse, Station, Boat Shed, Troll Hall, Hall
+  - defence (`nbBuildDefence`): Castle, Manor, Fortress, Gatehouse, Bastion, Ring Fort, Barracks, Coastal Battery, Troll Castle!, Fort
+  - faith (`nbBuildFaith`): Stave Church, Church, Chapel, Cathedral, Monastery, Parish Church, Cloister, Free Church, Gnome Shrine!, Shrine
+  - civic (`nbBuildCivic`): Town Hall, Market Hall, Boathouse, Turf House, Mill, Warehouse, Station, Boat Shed, Troll Hall!, Hall
   - extra frames: `{town} {N1}` (8)
 - **monuments and statues:**
-  - stone (`nbMonStone`): Rune Stone, Picture Stone, Standing Stone, Boundary Stone, Cairn, Milestone, Memorial Stone, Bauta Stone, Troll Stone, Stone
-  - cross (`nbMonCross`): Cross, Wayside Cross, Stone Cross, Churchyard Cross, Crucifix, Memorial Cross, Preaching Cross, Mountain Cross, Troll Cross, Pillar
-  - memorial (`nbMonMemorial`): Memorial, Monument, Statue, Tablet, Plaque, Harbour Statue, Freedom Memorial, War Memorial, Gnome Statue, Obelisk
+  - stone (`nbMonStone`): Rune Stone, Picture Stone, Standing Stone, Boundary Stone, Cairn, Milestone, Memorial Stone, Bauta Stone, Troll Stone!, Stone
+  - cross (`nbMonCross`): Cross, Wayside Cross, Stone Cross, Churchyard Cross, Crucifix, Memorial Cross, Preaching Cross, Mountain Cross, Troll Cross!, Pillar
+  - memorial (`nbMonMemorial`): Memorial, Monument, Statue, Tablet, Plaque, Harbour Statue, Freedom Memorial, War Memorial, Gnome Statue!, Obelisk
   - extra frames: `{town} {N2}` (8)
 
 ### German
@@ -300,24 +321,24 @@ Keys: scandinavian. Names with the generic last. Adjectives of the plain frames:
 Keys: german. Names with the generic last. Adjectives of the plain frames: Old, High, Long.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Alley, Market Street, Wall Street, Cathedral Close, Ring Road, Castle Street, Town Street, Main Street, Erlking Lane, Street
-  - squares (`nbStreetSquare`): Market, Town Square, Cathedral Square, Castle Square, Fountain Square, Town Hall Square, Station Square, Place, Kobold Square, Square
-  - districts (`nbStreetDistrict`): Old Town, Cathedral Quarter, Guild Quarter, Salt Quarter, Castle Quarter, Mill Quarter, Spa Quarter, Housing Estate, Kobold Quarter, Quarter
+  - streets (`nbStreetStreet`): Alley, Market Street, Wall Street, Cathedral Close, Ring Road, Castle Street, Town Street, Main Street, Erlking Lane!, Street
+  - squares (`nbStreetSquare`): Market, Town Square, Cathedral Square, Castle Square, Fountain Square, Town Hall Square, Station Square, Place, Kobold Square!, Square
+  - districts (`nbStreetDistrict`): Old Town, Cathedral Quarter, Guild Quarter, Salt Quarter, Castle Quarter, Mill Quarter, Spa Quarter, Housing Estate, Kobold Quarter!, Quarter
   - extra frames: `Salt {N0}` (5), `{N0} of the {trade}` (5)
 - **inns and taverns:**
-  - inn (`nbInnInn`): Guest House, Inn, Coaching Inn, Postal Inn, Hostelry, Hotel, Country Inn, Guest Inn, Erlking Inn, House
-  - tavern (`nbInnTavern`): Beer Hall, Wine Tavern, Brew House, Cellar Tavern, Beer Garden, Tavern, Wine Cellar, Pub, Wild Hunt Tavern, Bar
-  - wayhouse (`nbInnWayhouse`): Posting House, Ferry Inn, Pilgrims' Rest, Toll Inn, Coach Stage, Hostel, Station Hotel, Roadside Inn, Kobold Rest, Rest
+  - inn (`nbInnInn`): Guest House, Inn, Coaching Inn, Postal Inn, Hostelry, Hotel, Country Inn, Guest Inn, Erlking Inn!, House
+  - tavern (`nbInnTavern`): Beer Hall, Wine Tavern, Brew House, Cellar Tavern, Beer Garden, Tavern, Wine Cellar, Pub, Wild Hunt Tavern!, Bar
+  - wayhouse (`nbInnWayhouse`): Posting House, Ferry Inn, Pilgrims' Rest, Toll Inn, Coach Stage, Hostel, Station Hotel, Roadside Inn, Kobold Rest!, Rest
   - extra frames: `the Golden {creature}` (8), `the Black {creature}` (8), `Golden {creature} {N0}` (6)
 - **buildings and landmarks:**
-  - defence (`nbBuildDefence`): Castle, Burg, Keep, Gatehouse, Town Gate, Fortress, Bastion, Barracks, Dwarf Castle, Tower
-  - faith (`nbBuildFaith`): Cathedral, Minster, Cloister, Abbey, Church, Parish Church, Chapel, Pilgrim Chapel, Kobold Shrine, Shrine
-  - civic (`nbBuildCivic`): Town Hall, Guildhall, Salt House, Tithe Barn, Market Hall, Weigh House, Spa House, Hall, Erlking Hall, Mill
+  - defence (`nbBuildDefence`): Castle, Burg, Keep, Gatehouse, Town Gate, Fortress, Bastion, Barracks, Dwarf Castle!, Tower
+  - faith (`nbBuildFaith`): Cathedral, Minster, Cloister, Abbey, Church, Parish Church, Chapel, Pilgrim Chapel, Kobold Shrine!, Shrine
+  - civic (`nbBuildCivic`): Town Hall, Guildhall, Salt House, Tithe Barn, Market Hall, Weigh House, Spa House, Hall, Erlking Hall!, Mill
   - extra frames: `Hawk Castle {N2}` (3), `{town} {N0}` (8)
 - **monuments and statues:**
-  - stone (`nbMonStone`): Standing Stone, Boundary Stone, Cairn, Mile Stone, Border Stone, Memorial Stone, Heritage Stone, Dolmen, Giant's Stone, Stone
-  - cross (`nbMonCross`): Wayside Cross, Calvary, Stone Cross, Boundary Cross, Pilgrim Cross, Market Cross, Memorial Cross, Summit Cross, Kobold Cross, Cross
-  - memorial (`nbMonMemorial`): Memorial, Emperor Statue, Hero Statue, Fountain Statue, Monument, Tablet, War Memorial, Plaque, Erlking Statue, Column
+  - stone (`nbMonStone`): Standing Stone, Boundary Stone, Cairn, Mile Stone, Border Stone, Memorial Stone, Heritage Stone, Dolmen, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Wayside Cross, Calvary, Stone Cross, Boundary Cross, Pilgrim Cross, Market Cross, Memorial Cross, Summit Cross, Kobold Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Emperor Statue, Hero Statue, Fountain Statue, Monument, Tablet, War Memorial, Plaque, Erlking Statue!, Column
   - extra frames: `Emperor {N2}` (6)
 
 ### Celtic
@@ -340,6 +361,636 @@ Keys: celtic. Names with the generic first. Adjectives of the plain frames: Old,
   - stone (`nbMonStone`): Standing Stone, Cairn, Burial Mound, Stone Circle, Cup Stone, Pillar Stone, Horse Stone, Boar Stone
   - cross (`nbMonCross`): Carved Pillar, High Cross, Spring Pillar, Mother Pillar, Sacred Post, Horse Post, Boar Post, Grove Post
   - memorial (`nbMonMemorial`): Burial Mound, Hero Mound, Cairn, Stone Row, Chief's Grave, Memorial Stone, Spring Mound, Mother Mound
+
+### Spanish
+
+Keys: spanish. Names with the generic first. Adjectives of the plain frames: Old, Royal, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Street, Alley, Lane, Steps, Slope, Passage, Avenue, Boulevard, Moorish Alley, Way
+  - squares (`nbStreetSquare`): Square, Market Square, Plaza, Cloister, Fountain Square, Bullring Square, Promenade, Roundabout, Haunted Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Moorish Quarter, Jewish Quarter, Old Town, Barrio, Port Quarter, Suburb, Estate, Ghost Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Inn, Hostelry, Posada, Wayside Inn, Muleteers' Inn, Coaching Inn, Parador, Hotel, Enchanted Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Wine Cellar, Taproom, Bodega, Cider House, Tapas Bar, Cafe, Bar, Moorish Tavern, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Pilgrims' Hostel, Muleteers' Stop, Wayside Hut, Drovers' Rest, Hospice, Hostel, Service Station, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Castle, Alcazar, Watchtower, Fortress, Gate, Citadel, Barracks, Arsenal, Moorish Tower, Tower
+  - faith (`nbBuildFaith`): Church, Cathedral, Monastery, Hermitage, Convent, Chapel, Basilica, Shrine, Moorish Chapel, Hall
+  - civic (`nbBuildCivic`): Town Hall, Market Hall, Guildhall, Exchange, Hospital, Palace, University, Library, Council House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Standing Stone, Border Stone, Moorish Pillar, Milestone, Boundary Cross, Cairn, Memorial Stone, Roadside Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Roadside Cross, Holy Cross, Calvary, Wayside Cross, Churchyard Cross, Stone Cross, Memorial Cross, Summit Cross, Giant's Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, War Memorial, Monument, Ghost Memorial!, Tablet
+
+### Portuguese
+
+Keys: portuguese. Names with the generic last. Adjectives of the plain frames: Old, Royal, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Street, Lane, Quay Walk, Steps, Passage, Slope, Avenue, Boulevard, Mermaid's Alley!, Way
+  - squares (`nbStreetSquare`): Square, Market Square, Quay Square, Fountain Square, Tram Square, Cathedral Square, Promenade, Roundabout, Lost Fleet Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Fishermen's Quarter, Old Town, Port Quarter, Fado Quarter, Tile Quarter, Suburb, Estate, Drowned Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Inn, Hostelry, Sailors' Inn, Wayside Inn, Pilgrims' Inn, Coaching Inn, Guest House, Hotel, Mermaid's Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Wine Cellar, Taproom, Port Lodge, Cider House, Fado House, Cafe, Bar, Lost Fleet Tavern!, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Pilgrims' Hostel, Fishermen's Stop, Wayside Hut, Drovers' Rest, Hospice, Hostel, Service Station, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Castle, Fortress, Watchtower, Tower, Sea Gate, Citadel, Barracks, Arsenal, Lantern Tower, Keep
+  - faith (`nbBuildFaith`): Church, Cathedral, Monastery, Hermitage, Convent, Chapel, Basilica, Shrine, Mermaid Chapel!, Hall
+  - civic (`nbBuildCivic`): Town Hall, Customs House, Exchange, Hospital, Palace, Tile Works, Library, Council House, Market Hall, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Standing Stone, Border Stone, Pillar Stone, Milestone, Boundary Cross, Cairn, Memorial Stone, Quay Stone, Navigator's Stone, Stone
+  - cross (`nbMonCross`): Roadside Cross, Holy Cross, Calvary, Wayside Cross, Mariners' Cross, Stone Cross, Memorial Cross, Summit Cross, Drowned Sailors' Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, Mariners' Memorial, Monument, Ghost Ship Memorial!, Tablet
+
+### French
+
+Keys: french. Names with the generic first. Adjectives of the plain frames: Old, Royal, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Street, Alley, Lane, Passage, Rampart Walk, Quay, Avenue, Boulevard, Fairy Alley!, Way
+  - squares (`nbStreetSquare`): Square, Market Square, Cloister Square, Fountain Square, Cathedral Square, Bandstand Square, Promenade, Roundabout, Haunted Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Latin Quarter, Jewish Quarter, Old Town, Left Bank, Port Quarter, Suburb, Estate, Ghost Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Inn, Hostelry, Relay House, Wayside Inn, Coaching Inn, Pilgrims' Inn, Auberge, Hotel, Enchanted Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Wine Cellar, Taproom, Cabaret, Cider House, Brasserie, Cafe, Bar, Fairy Tavern!, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Pilgrims' Hostel, Drovers' Stop, Wayside Hut, Relay Stage, Hospice, Hostel, Service Station, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Castle, Keep, Watchtower, Fortress, Gate, Citadel, Barracks, Arsenal, Dragon Tower!, Tower
+  - faith (`nbBuildFaith`): Church, Cathedral, Abbey, Priory, Convent, Chapel, Basilica, Shrine, Fairy Chapel!, Hall
+  - civic (`nbBuildCivic`): Town Hall, Market Hall, Guildhall, Exchange, Hospital, Palace, University, Library, Council House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Standing Stone, Menhir, Dolmen, Milestone, Boundary Cross, Cairn, Memorial Stone, Roadside Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Roadside Cross, Calvary, Wayside Cross, Churchyard Cross, Stone Cross, Market Cross, Memorial Cross, Summit Cross, Giant's Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, War Memorial, Monument, Ghost Memorial!, Tablet
+
+### Dutch
+
+Keys: dutch. Names with the generic last. Adjectives of the plain frames: Old, High, Long.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Street, Alley, Lane, Dike Road, Quay, Canal Way, Avenue, Boulevard, Elf Alley!, Way
+  - squares (`nbStreetSquare`): Square, Market Square, Dam Square, Church Square, Fish Market, Windmill Square, Promenade, Roundabout, Haunted Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Beguinage Quarter, Jewish Quarter, Old Town, Canal Quarter, Port Quarter, Suburb, Estate, Ghost Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Inn, Hostelry, Wayhouse, Wayside Inn, Coaching Inn, Skippers' Inn, Hostel, Hotel, Elf Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Taproom, Brew House, Gin House, Beer Hall, Brown Cafe, Cafe, Bar, Water Spirit Tavern!, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Barge Stop, Drovers' Stop, Wayside Hut, Ferry Stage, Hospice, Hostel, Service Station, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Castle, Keep, Watchtower, Fortress, Gate, Dike House, Barracks, Arsenal, Drowned Tower!, Tower
+  - faith (`nbBuildFaith`): Church, Cathedral, Abbey, Beguinage, Convent, Chapel, Hidden Church, Shrine, Elf Chapel!, Hall
+  - civic (`nbBuildCivic`): Town Hall, Weigh House, Guildhall, Exchange, Hospital, Almshouse, University, Library, Council House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Giants' Grave, Standing Stone, Dwelling Mound, Milestone, Boundary Stone, Cairn, Memorial Stone, Roadside Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Roadside Cross, Calvary, Wayside Cross, Churchyard Cross, Stone Cross, Market Cross, Memorial Cross, Summit Cross, Giant's Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, War Memorial, Monument, Ghost Memorial!, Tablet
+
+### Italian
+
+Keys: italian. Names with the generic first. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Street, Alley, Lane, Steps, Via, Passage, Avenue, Boulevard, Witch's Alley!, Way
+  - squares (`nbStreetSquare`): Square, Market Square, Loggia, Cloister, Fountain Square, Piazza of Towers, Promenade, Roundabout, Haunted Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Ghetto, Old Town, Hill Quarter, Wharf Quarter, Port Quarter, Suburb, Estate, Ghost Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Inn, Hostelry, Osteria, Wayside Inn, Coaching Inn, Pilgrims' Inn, Locanda, Hotel, Enchanted Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Wine Cellar, Taproom, Wine Shop, Wine Bar, Trattoria, Cafe, Bar, Witch's Tavern!, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Pilgrims' Hostel, Muleteers' Stop, Wayside Hut, Relay Stage, Hospice, Hostel, Service Station, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fortress, Castle, Watchtower, Tower, Gate, Citadel, Barracks, Arsenal, Witch's Tower!, Keep
+  - faith (`nbBuildFaith`): Church, Cathedral, Baptistery, Abbey, Convent, Chapel, Basilica, Shrine, Witch's Chapel!, Hall
+  - civic (`nbBuildCivic`): Town Hall, Palace, Loggia, Exchange, Hospital, Guildhall, University, Library, Council House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Standing Stone, Etruscan Pillar, Milestone, Boundary Stone, Boundary Cross, Cairn, Memorial Stone, Roadside Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Roadside Shrine, Calvary, Wayside Cross, Churchyard Cross, Stone Cross, Column Cross, Memorial Cross, Summit Cross, Giant's Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, War Memorial, Monument, Ghost Memorial!, Tablet
+
+### Roman
+
+Keys: roman. Names with the generic first. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Road, Alley, Lane, Steps, Via, Passage, Avenue, Boulevard, Shades' Alley!, Way
+  - squares (`nbStreetSquare`): Forum, Market Square, Colonnade, Baths Square, Fountain Square, Circus Square, Promenade, Roundabout, Haunted Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Tenement Quarter, Forum District, Old Town, Hill Quarter, Port Quarter, Suburb, Estate, Ghost Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Inn, Hostelry, Posting Station, Wayside Inn, Posting House, Pilgrims' Inn, Roman Tavern, Hotel, Haunted Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Wine Shop, Taproom, Thermopolium, Wine Bar, Trattoria, Cafe, Bar, Lamia's Tavern!, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Posting Station, Drovers' Stop, Wayside Hut, Relay Stage, Hospice, Hostel, Service Station, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fort, Camp Gate, Watchtower, Tower, Gate, Citadel, Barracks, Arsenal, Shades' Tower!, Keep
+  - faith (`nbBuildFaith`): Temple, Basilica, Martyrium, Shrine, Convent, Chapel, Catacomb, Cathedral, Lamia's Shrine!, Hall
+  - civic (`nbBuildCivic`): Forum, Bath House, Amphitheatre, Exchange, Hospital, Palace, Curia, Library, Council House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Milestone, Boundary Stone, Altar Stone, Tomb, Boundary Altar, Cairn, Memorial Stone, Roadside Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Roadside Shrine, Calvary, Wayside Altar, Churchyard Cross, Stone Cross, Column Cross, Memorial Cross, Summit Cross, Giant's Altar!, Altar
+  - memorial (`nbMonMemorial`): Triumphal Arch, Statue, Fountain, Column, Plaque, Obelisk, War Memorial, Monument, Ghost Memorial!, Tablet
+
+### Slavic
+
+Keys: slavic. Names with the generic last. Adjectives of the plain frames: Old, High, Long.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Street, Alley, Lane, Wooden Road, Embankment, Boulevard, Avenue, Prospect, Witch's Alley!, Way
+  - squares (`nbStreetSquare`): Square, Market Square, Church Square, Fair Square, Bell Square, Parade Square, Promenade, Roundabout, Haunted Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Kremlin Quarter, Jewish Quarter, Old Town, Settlement, Port Quarter, Suburb, Estate, Ghost Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Inn, Hostelry, Wayhouse, Wayside Inn, Post Inn, Pilgrims' Inn, Posting House, Hotel, Witch's Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Mead Hall, Taproom, Kvass House, Beer Hall, Teahouse, Cafe, Bar, Spirit Tavern!, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Portage Stop, Drovers' Stop, Wayside Hut, Relay Stage, Hospice, Hostel, Service Station, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Stockade, Hillfort, Watchtower, Fortress, Gate, Kremlin, Barracks, Arsenal, Dragon Tower!, Tower
+  - faith (`nbBuildFaith`): Wooden Church, Cathedral, Monastery, Hermitage, Convent, Chapel, Onion-domed Church, Shrine, Witch's Chapel!, Hall
+  - civic (`nbBuildCivic`): Town Hall, Market Hall, Guildhall, Exchange, Hospital, Boyar's House, University, Library, Council House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Idol Stone, Standing Stone, Burial Mound, Milestone, Boundary Stone, Cairn, Memorial Stone, Roadside Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Roadside Cross, Calvary, Wayside Cross, Churchyard Cross, Stone Cross, Memorial Cross, Summit Cross, Grave Cross, Giant's Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, War Memorial, Monument, Ghost Memorial!, Tablet
+
+### Greek
+
+Keys: greek. Names with the generic first. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Sacred Way, Colonnade Walk, Stoa Street, Steps, Passage, Terrace Walk, Avenue, Boulevard, Nymph's Alley!, Way
+  - squares (`nbStreetSquare`): Agora, Market Square, Colonnade, Fountain Square, Theatre Square, Gymnasium Square, Promenade, Roundabout, Haunted Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Acropolis Quarter, Foreigners' Quarter, Old Town, Hill Quarter, Port Quarter, Suburb, Estate, Ghost Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Inn, Hostelry, Guest Lodge, Wayside Inn, Posting House, Pilgrims' Inn, Guest House, Hotel, Nymph's Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Wine Shop, Taproom, Dram Shop, Wine Bar, Taverna, Cafe, Bar, Satyr's Tavern!, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Pilgrims' Hostel, Muleteers' Stop, Wayside Hut, Relay Stage, Hospice, Hostel, Service Station, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Acropolis, Fort, Watchtower, Tower, Gate, Citadel, Barracks, Arsenal, Titan's Tower!, Keep
+  - faith (`nbBuildFaith`): Temple, Sanctuary, Oracle, Altar House, Shrine, Chapel, Treasury, Church, Nymph's Shrine!, Hall
+  - civic (`nbBuildCivic`): Council House, Stoa, Theatre, Exchange, Gymnasium, Palace, Prytaneum, Library, Assembly House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Standing Stone, Herm, Hero's Tomb, Milestone, Boundary Stone, Cairn, Memorial Stone, Roadside Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Roadside Shrine, Calvary, Wayside Altar, Churchyard Cross, Stone Cross, Column Cross, Memorial Cross, Summit Chapel, Giant's Altar!, Altar
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, War Memorial, Monument, Ghost Memorial!, Tablet
+
+### Byzantine
+
+Keys: byzantine. Names with the generic last. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Street, Lane, Imperial Way, Steps, Procession Way, Passage, Avenue, Boulevard, Phantom's Alley!, Way
+  - squares (`nbStreetSquare`): Forum, Market Square, Colonnade, Cistern Square, Icon Square, Hippodrome Square, Promenade, Roundabout, Haunted Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Palace Quarter, Foreigners' Quarter, Monastery Quarter, Hill Quarter, Port Quarter, Suburb, Estate, Ghost Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Inn, Hostelry, Pilgrims' House, Wayside Inn, Posting House, Pilgrims' Inn, Guest House, Hotel, Phantom's Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Wine Shop, Taproom, Monks' Cellar, Wine Bar, Cook Shop, Cafe, Bar, Revenant's Tavern!, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Pilgrims' Hostel, Muleteers' Stop, Wayside Hut, Relay Stage, Hospice, Hostel, Service Station, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fortress, Citadel, Watchtower, Sea Wall, Golden Gate, Fort, Barracks, Arsenal, Revenant's Tower!, Keep
+  - faith (`nbBuildFaith`): Great Church, Monastery, Hermit Colony, Cave Church, Shrine, Chapel, Cathedral, Church, Saint's Shrine, Hall
+  - civic (`nbBuildCivic`): Palace, Hippodrome, Exchange, Hospital, Cistern, Guildhall, Academy, Library, Council House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Standing Stone, Milestone, Saint's Tomb, Boundary Stone, Boundary Cross, Cairn, Memorial Stone, Roadside Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Roadside Shrine, Icon Shrine, Wayside Cross, Churchyard Cross, Stone Cross, Column Cross, Memorial Cross, Summit Chapel, Giant's Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, War Memorial, Monument, Ghost Memorial!, Tablet
+
+### Turkic
+
+Keys: turkic. Names with the generic last. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Alley, Stairway, Bazaar Lane, Caravan Street, Stone Passage, Plane Tree Avenue, Station Road, Boulevard, Peri's Alley!, Street
+  - squares (`nbStreetSquare`): Market Square, Fountain Square, Mosque Square, Caravanserai Court, Covered Bazaar Square, Clock Tower Square, Republic Square, Ferry Square, Wolf Square, Square
+  - districts (`nbStreetDistrict`): Quarter, Citadel Quarter, Tanners' Quarter, Dervish Quarter, Bath Quarter, Harbour Quarter, Suburb, Housing Estate, Wolf Quarter, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Khan, Caravanserai, Rest House, Wayside Khan, Pilgrims' Khan, Post Khan, Hotel, Pension, Peri's Khan!, Inn
+  - tavern (`nbInnTavern`): Coffee House, Tea Garden, Wine House, Kebab House, Sherbet House, Boza Shop, Cafe, Saz House, Wolf's Wine House, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Pass Lodge, Dervish Lodge, Drovers' Rest, Khan Stage, Post Station, Hostel, Service Station, Giant's Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fortress, Citadel, Watchtower, Castle, Gate, Border Fort, Barracks, Arsenal, Wolf Tower, Tower
+  - faith (`nbBuildFaith`): Mosque, Madrasa, Dervish Lodge, Tomb Chapel, Hospital Mosque, Shrine, Great Mosque, Library Mosque, Peri Shrine!, Hall
+  - civic (`nbBuildCivic`): Bathhouse, Covered Bazaar, Caravanserai Hall, Fountain House, Clock Tower, Customs House, Town Hall, Library, Governor's Mansion, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Horse Stone, Tumulus, Milestone, Boundary Stone, Ancestor Stone, Grave Stone, Memorial Stone, Roadside Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Fountain Marker, Dervish Marker, Tombstone, Wayside Fountain, Horsetail Standard, Standard Pole, Memorial Pillar, Summit Flag, Giant's Pillar!, Marker
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, War Memorial, Republic Monument, Wolf Statue, Monument
+
+### Mongol
+
+Keys: mongol. Names with the generic first. Adjectives of the plain frames: Old, Great, Eternal.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Cart Track, Felt Lane, Horse Path, Relay Street, Monastery Lane, Peace Avenue, Soviet Street, Ring Road, Wolf Lane, Street
+  - squares (`nbStreetSquare`): Assembly Ground, Camp Square, Market Ground, Prayer Square, Festival Ground, Games Square, Freedom Square, Railway Square, Sky Square!, Square
+  - districts (`nbStreetDistrict`): Ger District, Camp Quarter, Royal Camp Quarter, Monastery Quarter, Felt Makers' Quarter, Railway Quarter, Micro-district, Apartment Block, Wolf Quarter, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Ger Camp, Relay Station, Waystation, Hospitality Ger, Caravan Camp, Herders' Rest, Tourist Camp, Guest House, Wind Horse Camp!, Inn
+  - tavern (`nbInnTavern`): Milk Tea Hall, Mare's Milk House, Dumpling Shop, Mutton Tent, Fermenting Hut, Vodka Bar, Restaurant, Karaoke Bar, Blue Wolf Tavern!, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Pass Cairn Stop, Relay Halt, Drovers' Rest, Courier Stage, Border Post, Hostel, Truck Stop, Spirit Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Royal Camp, Watch Cairn, Wall, Border Fort, Gate, Barracks, Garrison, Arsenal, Wolf Tower, Tower
+  - faith (`nbBuildFaith`): Temple, Monastery, Prayer Hall, Stupa Hall, Shaman's Shrine, Great Temple, Lama's Library, Memorial Temple, Sky Shrine!, Hall
+  - civic (`nbBuildCivic`): Assembly Hall, Courier House, Felt Market, Tax House, Government Palace, Opera House, Parliament, Library, Wind Horse Palace!, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Deer Stone, Cairn, Border Cairn, Boundary Stone, Burial Mound, Prayer Cairn, Memorial Stone, Roadside Cairn, Giant's Cairn!, Stone
+  - cross (`nbMonCross`): Prayer Banner Pole, Prayer Flag Hill, Pass Marker, Horse Post, Horsetail Standard, Prayer Wheel, Memorial Pole, Summit Marker, Wind Horse Pole!, Marker
+  - memorial (`nbMonMemorial`): Memorial, Statue, Monument, Column, Plaque, Great Khan Statue, War Memorial, Independence Monument, Blue Wolf Statue!, Fountain
+
+### Arabic
+
+Keys: arabic. Names with the generic first. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Alley, Souk Street, Lane, Passage, Caravan Street, Corniche, Avenue, Highway, Djinn Alley!, Street
+  - squares (`nbStreetSquare`): Courtyard, Great Souk, Fountain Court, Mosque Square, Camel Market, Clock Square, Corniche Square, Roundabout, Haunted Square!, Square
+  - districts (`nbStreetDistrict`): Merchants' Quarter, Old City, Walled Quarter, Potters' Quarter, Caravan Quarter, Port Quarter, Suburb, Housing Block, Ghoul Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Hostelry, Wayside Inn, Caravan Stop, Pilgrims' Hostel, Merchants' Inn, Camel Stop, Hotel, Funduq, Djinn's Inn!, Inn
+  - tavern (`nbInnTavern`): Coffee House, Tea Stall, Date Shop, Sherbet Stall, Water Pipe House, Storytellers' Cafe, Cafe, Juice Bar, Ghoul's Cafe!, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Well Stop, Rest Tent, Wadi Stage, Hajj Stage, Post Stage, Hostel, Petrol Stop, Afrit's Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fort, Citadel, Watchtower, Frontier Fort, Gate, Barracks, Garrison, Arsenal, Ghoul Tower!, Tower
+  - faith (`nbBuildFaith`): Mosque, Madrasa, Great Mosque, Sufi Lodge, Tomb, Minaret, Library Mosque, Shrine, Djinn Shrine!, Hall
+  - civic (`nbBuildCivic`): Souk Hall, Customs House, Hospital, Fountain House, Governor's Palace, Grand Bazaar, Town Hall, Library, Palace of the Caliph, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Camel Stone, Burial Cairn, Milestone, Boundary Stone, Inscribed Stone, Grave Stone, Memorial Stone, Roadside Stone, Afrit Stone!, Stone
+  - cross (`nbMonCross`): Wayside Well, Pilgrim Marker, Tombstone, Wayside Fountain, Minaret Marker, Standard Pole, Memorial Pillar, Summit Marker, Djinn Pillar!, Marker
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, Martyrs' Memorial, Independence Arch, Phoenix Statue!, Monument
+
+### Persian
+
+Keys: persian. Names with the generic last. Adjectives of the plain frames: Old, Royal, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Garden Lane, Alley, Cypress Avenue, Passage, Plane Tree Walk, Caravan Street, Boulevard, Highway, Peri Lane!, Street
+  - squares (`nbStreetSquare`): Maidan, Polo Ground, Bazaar Square, Mosque Courtyard, Garden Square, Clock Square, Revolution Square, Roundabout, Haunted Square!, Square
+  - districts (`nbStreetDistrict`): Quarter, Walled Quarter, Bazaar Quarter, Garden Quarter, Fire Quarter, Port Quarter, Suburb, Tower Block, Demon Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Caravanserai, Rest House, Wayside Inn, Post House, Pilgrims' Lodge, Satrap's Road Inn, Hotel, Guest House, Peri's Inn!, Inn
+  - tavern (`nbInnTavern`): Tea House, Rose Garden House, Sherbet Shop, Ice House, Nightingale Cafe, Storytellers' Tea House, Cafe, Juice Bar, Demon's Tea House!, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Pass Lodge, Qanat Stop, Courier Stage, Royal Halt, Post Stage, Hostel, Petrol Stop, Simurgh's Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fortress, Citadel, Watchtower, Castle, Gate of the City, Border Fort, Barracks, Arsenal, Demon Tower!, Tower
+  - faith (`nbBuildFaith`): Fire Temple, Tiled Mosque, Madrasa, Tomb Garden, Shrine, Great Mosque, Library Mosque, Dome, Peri Shrine!, Hall
+  - civic (`nbBuildCivic`): Bazaar Hall, Customs House, Hospital, Ice House, Governor's Palace, Covered Bazaar, Town Hall, Library, Palace of the Shah, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Lion Stone, Burial Mound, Milestone, Boundary Stone, Relief Stone, Grave Stone, Memorial Stone, Roadside Stone, Demon Stone!, Stone
+  - cross (`nbMonCross`): Tower of Silence, Cypress Marker, Tombstone, Wayside Fountain, Pilgrim Pillar, Standard Pole, Memorial Pillar, Summit Marker, Simurgh Pillar!, Marker
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, Martyrs' Memorial, Freedom Tower, Peri Statue!, Monument
+
+### Egyptian
+
+Keys: egyptian. Names with the generic last. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Processional Way, Temple Lane, Monastery Lane, Khedive's Boulevard, Canal Road, Station Road, Corniche, Ring Road, Mummy's Alley!, Street
+  - squares (`nbStreetSquare`): Temple Court, Obelisk Square, Citadel Square, Opera Square, Cotton Exchange Square, Tram Square, Liberation Square, Metro Square, Scarab Square, Square
+  - districts (`nbStreetDistrict`): Nome Quarter, Temple Quarter, Coptic Quarter, Mamluk Quarter, European Quarter, Cotton Port Quarter, Suburb, New Town, Tomb Quarter, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Rest House, Pilgrims' Rest, Monks' Guest House, Khedive's Hotel, Steamer Hotel, Railway Hotel, Resort Hotel, Nile Hostel, Mummy's Rest!, Inn
+  - tavern (`nbInnTavern`): Beer House, Wine House, Sufi Coffee House, Café Chantant, Cotton Brokers' Cafe, Tea Stall, Cafe, Nile-side Bar, Scarab Tavern, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Quarry Stage, Monastery Gate, Caravan Stage, Mail Stage, Station Halt, Hostel, Desert Rest Stop, Sphinx Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Pylon Gate, Fortress, Mamluk Citadel, Barracks, Khedive's Barracks, Fort, Garrison, Arsenal, Jackal Tower, Tower
+  - faith (`nbBuildFaith`): Temple, Sanctuary, Monastery, Mamluk Mosque, Coptic Church, Mosque, Great Mosque, Heritage Church, Mummy's Chapel!, Hall
+  - civic (`nbBuildCivic`): Granary, Treasury, Caravanserai, Customs House, Cotton Exchange, Railway Station, Town Hall, Library, Museum of Antiquities, House, Archive, Market Hall
+- **monuments and statues:**
+  - stone (`nbMonStone`): Obelisk, Stele, Colossus, Boundary Stele, Wayside Stone, Grave Stone, Memorial Stone, Survey Stone, Sphinx Stone!, Stone
+  - cross (`nbMonCross`): Flood Gauge Pillar, Pharaoh's Marker, Saint's Marker, Mamluk Fountain, Khedive's Column, Pasha's Pillar, Memorial Pillar, Summit Marker, Scarab Pillar, Marker
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Pylon, War Memorial, Liberation Monument, Jackal Statue, Monument
+
+### Ethiopian
+
+Keys: ethiopian. Names with the generic first. Adjectives of the plain frames: Old, Holy, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Church Path, Market Street, Pilgrim Lane, Mule Street, Piazza Street, Avenue, Boulevard, Ring Road, Hyena Lane, Street
+  - squares (`nbStreetSquare`): Church Courtyard, Market Ground, Festival Ground, Coffee Square, Cathedral Square, Station Square, Piazza, Revolution Square, Zar Square!, Square
+  - districts (`nbStreetDistrict`): Quarter, Church Quarter, Highland Quarter, Market Quarter, Coffee Quarter, Railway Quarter, Suburb, Condominium Block, Zar Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Rest House, Pilgrims' House, Monastery Guest House, Mule Stage, Merchants' House, Mission Guest House, Hotel, Lodge, Zar's House!, Inn
+  - tavern (`nbInnTavern`): Mead House, Tej House, Coffee House, Honey Wine Shop, Injera Kitchen, Beer Garden, Cafe, Juice Bar, Zar's Tavern!, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Pass Rest, Salt Caravan Stop, Church Gate Rest, Post Stage, Mission Rest, Hostel, Truck Stop, Hyena's Halt, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fortress, Amba Fort, Castle, Gate, Watchtower, Barracks, Garrison, Arsenal, Lion Tower, Tower
+  - faith (`nbBuildFaith`): Rock Church, Cave Church, Monastery, Cathedral, Parish Church, Chapel, Great Church, Memorial Church, Hidden Church!, Hall
+  - civic (`nbBuildCivic`): Palace, Market Hall, Court House, Customs House, Railway Station, Post Office, Town Hall, Library, Coffee Exchange, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Stele, Obelisk, Boundary Stone, Cross Stone, Milestone, Grave Stone, Memorial Stone, Roadside Stone, Zar Stone!, Stone
+  - cross (`nbMonCross`): Stone Cross, Processional Cross, Wayside Cross, Baptism Marker, Pilgrim Cross, Standard Pole, Memorial Cross, Summit Cross, Zar Pillar!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Lion Statue, Martyrs' Memorial, Triumph Monument, Hyena Statue, Monument
+
+### Bantu
+
+Keys: bantu. Names with the generic last. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Path, Cattle Track, Kraal Lane, Mission Road, Compound Street, Mine Road, Avenue, Highway, Spirit Path!, Street
+  - squares (`nbStreetSquare`): Council Ground, Market Ground, Kraal Square, Mission Square, Stadium Square, Station Square, Freedom Square, Taxi Rank, Haunted Square!, Square
+  - districts (`nbStreetDistrict`): Homestead, Chief's Quarter, Royal Enclosure, Mission Quarter, Compound, Township, Suburb, Location, Ancestor Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Guest Homestead, Traders' Shelter, Porters' Rest, Mission Rest House, Trading Store, Compound Hostel, Hotel, Lodge, Spirit's Rest!, Inn
+  - tavern (`nbInnTavern`): Beer Hall, Millet Beer Hut, Mbira Bar, Shebeen, Palm Wine Stall, Beer Garden, Bar, Tavern Lounge, Rainmaker's Hut!, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Drift Rest, Caravan Shelter, Porters' Stage, Railway Siding Rest, Mission Stage, Hostel, Truck Stop, Lightning Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Stone Enclosure, Palisade, Fort, Gate, Watchtower, Barracks, Garrison, Arsenal, Serpent Tower, Tower
+  - faith (`nbBuildFaith`): Shrine, Rain Shrine, Mission Church, Chapel, Cathedral, Parish Church, Great Church, Memorial Church, Ancestor Shrine!, Hall
+  - civic (`nbBuildCivic`): Council Hall, Chief's Court, Trading Post, Magistrate's Court, Railway Station, Post Office, Town Hall, Library, Mine Offices, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Rain Stone, Boundary Stone, Burial Cairn, Council Stone, Milestone, Grave Stone, Memorial Stone, Roadside Stone, Serpent Stone, Stone
+  - cross (`nbMonCross`): Ancestor Pole, Boundary Pole, Sacred Tree, Wayside Tree, Mission Cross, Standard Pole, Memorial Pole, Summit Marker, Spirit Pole!, Marker
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, War Memorial, Freedom Monument, Lightning Bird Statue!, Monument
+
+### West African
+
+Keys: west-african. Names with the generic last. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Market Lane, Griot's Street, Weavers' Lane, Gold Street, Caravan Street, Colonial Avenue, Boulevard, Highway, Trickster's Alley!, Street
+  - squares (`nbStreetSquare`): Market Square, Mosque Square, Drum Square, Festival Ground, Fort Square, Independence Square, Roundabout, Station Square, Haunted Square!, Square
+  - districts (`nbStreetDistrict`): Quarter, Smiths' Quarter, Weavers' Quarter, Royal Quarter, Strangers' Quarter, Fort Quarter, Suburb, Estate, Spirit Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Caravan Compound, Traders' Compound, Strangers' House, Merchants' Lodge, Factory House, Fort Rest, Hotel, Guest House, Trickster's Rest!, Inn
+  - tavern (`nbInnTavern`): Palm Wine Bar, Kola House, Millet Beer Hut, Drinking Spot, Oba's Bar, Beer Garden, Bar, Maquis, Spider's Tavern, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, River Landing Rest, Market Stage, Caravan Well Stop, Railway Rest, Post Stage, Hostel, Lorry Park, Spirit's Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fort, Walled Compound, Gate, Watchtower, Slave Fort, Barracks, Garrison, Arsenal, Iron Tower, Tower
+  - faith (`nbBuildFaith`): Mud Mosque, Shrine, Sacred Grove House, Castle Chapel, Mission Church, Mosque, Great Mosque, Memorial Chapel, Water Mother's Shrine!, Hall
+  - civic (`nbBuildCivic`): Palace Compound, Market Hall, Manuscript Library, Customs House, Trading Factory, Railway Station, Town Hall, Library, Cocoa Board House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Altar Stone, Boundary Stone, Burial Mound, Market Stone, Milestone, Grave Stone, Memorial Stone, Roadside Stone, Trickster Stone!, Stone
+  - cross (`nbMonCross`): Ancestor Pole, Fetish Post, Sacred Tree, Wayside Tree, Mission Cross, Standard Pole, Memorial Pole, Summit Marker, Spider Pole, Marker
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Arch, War Memorial, Independence Arch, Water Mother Statue!, Monument
+
+### Indian
+
+Keys: indian. Names with the generic last. Adjectives of the plain frames: Old, Great, Royal.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Gali, Ghat Steps, Bazaar Lane, Caravan Road, Stepwell Lane, Banyan Avenue, Station Road, Mall Road, Naga's Lane!, Street
+  - squares (`nbStreetSquare`): Chowk, Temple Square, Fort Gate Square, Serai Court, Mandi Square, Clock Tower Square, Republic Square, Railway Square, Yaksha Square!, Square
+  - districts (`nbStreetDistrict`): Mohalla, Fort Quarter, Weavers' Quarter, Temple Quarter, Garden Quarter, Civil Lines, Colony, Housing Society, Rakshasa Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Dharamshala, Serai, Caravanserai, Pilgrims' Rest, Merchants' Serai, Elephant Stop, Hotel, Guest House, Yaksha's Rest!, Inn
+  - tavern (`nbInnTavern`): Tea Stall, Toddy Shop, Sherbet Stall, Dhaba, Sweet Shop, Coffee House, Cafe, Juice Bar, Naga's Tavern!, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Ghat Rest, Temple Stage, Drovers' Rest, Relay Stage, Railway Refreshment Room, Hostel, Highway Dhaba, Spirit's Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Hill Fort, Citadel, Watch Tower, Palace, Gate, Garrison, Barracks, Arsenal, Rakshasa Tower!, Tower
+  - faith (`nbBuildFaith`): Temple, Mosque, Hermitage, Shrine, Stepwell Temple, Monastery, Great Temple, Library Temple, Naga Shrine!, Hall
+  - civic (`nbBuildCivic`): Stepwell, Bazaar Hall, Serai Hall, Fountain House, Clock Tower, Customs House, Town Hall, Library, Collector's Residence, House, Archive, Market Hall
+- **monuments and statues:**
+  - stone (`nbMonStone`): Boulder, Cairn, Milestone, Boundary Stone, Hero Stone, Memorial Stone, Pillar, Roadside Stone, Naga Stone!, Stone
+  - cross (`nbMonCross`): Pillar Marker, Wayside Shrine, Tombstone, Tank Marker, Banner Pole, Standard Pole, Memorial Pillar, Summit Flag, Yaksha Pillar!, Marker
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, War Memorial, Republic Monument, Naga Statue!, Monument
+
+### Chinese
+
+Keys: chinese. Names with the generic first. Adjectives of the plain frames: Old, Great, Eternal.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Lane, Stone Steps, Market Lane, Caravan Road, Canal Walk, Willow Avenue, Station Road, Boulevard, Dragon Lane!, Street
+  - squares (`nbStreetSquare`): Gate Square, Drum Tower Square, Temple Square, Examination Hall Court, Market Square, Clock Tower Square, People's Square, Railway Square, Fox Square, Square
+  - districts (`nbStreetDistrict`): Ward, Walled Quarter, Scholars' Quarter, Tea House Quarter, Canal Quarter, Treaty Port Quarter, Compound, Housing Estate, Dragon Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Post Station, Courier Inn, Traveller's Inn, Pilgrims' Hostel, Merchants' Inn, Junk Landing Inn, Hotel, Guest House, Fox Inn, Inn
+  - tavern (`nbInnTavern`): Tea House, Wine Shop, Noodle Shop, Dumpling House, Opera Tea House, Teahouse Garden, Cafe, Karaoke Bar, Fox Tavern, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Canal Rest, Temple Stage, Drovers' Rest, Relay Stage, Railway Refreshment Room, Hostel, Highway Rest Stop, Immortal's Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Walled Fortress, City Gate, Watchtower, Fort, Gate Tower, Border Fort, Barracks, Armoury, Dragon Tower!, Tower
+  - faith (`nbBuildFaith`): Temple, Pagoda, Monastery, Confucian Temple, Ancestral Hall, Shrine, Great Temple, Library Pavilion, Immortals' Shrine!, Hall
+  - civic (`nbBuildCivic`): Granary, Examination Hall, Drum Tower, Bell Tower, Guild Hall, Customs House, Town Hall, Library, Magistrate's Office, House, Archive, Market Hall
+- **monuments and statues:**
+  - stone (`nbMonStone`): Stele, Barrow, Milestone, Boundary Stone, Ancestor Stone, Grave Stone, Memorial Stone, Spirit Way Stone, Dragon Stone!, Stone
+  - cross (`nbMonCross`): Memorial Archway, Wayside Shrine, Tombstone, Well Marker, Banner Pole, Standard Pole, Memorial Pillar, Summit Flag, Immortal's Pillar!, Marker
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, Heroes' Memorial, Republic Monument, Dragon Statue!, Monument
+
+### Japanese
+
+Keys: japanese. Names with the generic last. Adjectives of the plain frames: Old, Great, Lower.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Lane, Shrine Steps, Market Lane, Post Road, Canal Walk, Cherry Avenue, Station Road, Boulevard, Fox Lane, Street
+  - squares (`nbStreetSquare`): Gate Court, Shrine Square, Castle Square, Post Town Court, Market Square, Clock Tower Square, Station Square, Ferry Square, Mountain Goblin Square!, Square
+  - districts (`nbStreetDistrict`): Ward, Castle Town Quarter, Samurai Quarter, Merchants' Quarter, Temple Quarter, Foreign Settlement, Housing Estate, Housing Estate, Oni Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Post Inn, Travellers' Inn, Roadside Inn, Pilgrims' Lodging, Merchants' Inn, Ferry Inn, Hotel, Ryokan, Fox's Inn, Inn
+  - tavern (`nbInnTavern`): Sake Shop, Soba Stall, Izakaya, Sweet Shop, Yakitori Stall, Coffee Parlour, Coffee House, Snack Bar, Mountain Goblin Tavern!, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Pass Rest, Shrine Stage, Highway Rest, Relay Stage, Station Inn, Hostel, Service Area, River Imp's Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Castle, Keep, Watchtower, Gatehouse, Fortress, Barrier Gate, Barracks, Armoury, Oni Tower!, Tower
+  - faith (`nbBuildFaith`): Shrine, Temple, Pagoda, Monastery, Hall of Worship, Great Shrine, Great Temple, Library Temple, Fox Spirit Shrine!, Hall
+  - civic (`nbBuildCivic`): Granary, Bathhouse, Merchant House, Clock Tower, Guild Hall, Customs House, Town Hall, Library, Governor's Office, House, Archive, Market Hall
+- **monuments and statues:**
+  - stone (`nbMonStone`): Stone Lantern, Mound, Milestone, Boundary Stone, Ancestor Stone, Grave Stone, Memorial Stone, Roadside Stone, River Imp Stone!, Stone
+  - cross (`nbMonCross`): Roadside Guardian Marker, Wayside Shrine, Tombstone, Well Stone, Banner Pole, Standard Pole, Memorial Pillar, Summit Flag, Mountain Goblin Pillar!, Marker
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, Soldiers' Memorial, Reform Monument, Fox Spirit Statue!, Monument
+
+### Korean
+
+Keys: korean. Names with the generic first. Adjectives of the plain frames: Old, Great, Upper.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Alley, Stone Stairs, Market Lane, Post Road, Stream Walk, Pine Avenue, Station Road, Boulevard, Tiger Lane, Street
+  - squares (`nbStreetSquare`): Gate Yard, Pavilion Square, Fortress Square, Relay Court, Market Square, Clock Tower Square, Station Square, Ferry Square, Trickster Goblin Square!, Square
+  - districts (`nbStreetDistrict`): Village Ward, Walled Town Quarter, Yangban Quarter, Merchants' Quarter, Temple Quarter, Open Port Quarter, Apartment Complex, Housing Estate, Tiger Quarter, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Post Inn, Wayfarers' Inn, Roadside Inn, Pilgrims' Hall, Merchants' Inn, Ferry Inn, Hotel, Guest House, Tiger's Inn, Inn
+  - tavern (`nbInnTavern`): Tea House, Rice Wine House, Noodle House, Rice Wine House, Sweet Shop, Coffee House, Cafe, Bar, Trickster Goblin Tavern!, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Pass Rest, Temple Stage, Road Halt, Relay Stage, Railway Refreshment Room, Hostel, Rest Area, Mountain Spirit's Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Mountain Fortress, Fortress, Watchtower, Gatehouse, Beacon Tower, Border Fort, Barracks, Armoury, Tiger Tower, Tower
+  - faith (`nbBuildFaith`): Temple, Hermitage, Pavilion, Confucian Academy, Ancestral Shrine, Shrine, Great Temple, Reading Pavilion, Mountain Spirit Shrine!, Hall
+  - civic (`nbBuildCivic`): Granary, Market Hall, Trading House, Clock Tower, Guild Hall, Customs House, Town Hall, Library, Magistracy, House, Archive, Market Hall
+- **monuments and statues:**
+  - stone (`nbMonStone`): Dolmen, Mound, Milestone, Boundary Stone, Ancestor Stone, Grave Stone, Memorial Stone, Roadside Stone, Totem Post, Stone
+  - cross (`nbMonCross`): Village Guardian Post, Wayside Shrine, Tombstone, Well Post, Banner Pole, Standard Pole, Memorial Pillar, Summit Flag, Trickster Goblin Pillar!, Marker
+  - memorial (`nbMonMemorial`): Memorial, Statue, Fountain, Column, Plaque, Obelisk, Heroes' Memorial, Reformers' Monument, Tiger Statue, Monument
+
+### Aztec
+
+Keys: aztec. Names with the generic first. Adjectives of the plain frames: Old, Great, Lower.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Causeway, Canal Walk, Procession Way, Mission Street, Garden Path, Colonia Street, Railway Avenue, Boulevard, Great Serpent Way!, Street
+  - squares (`nbStreetSquare`): Temple Square, Market Square, Drum Square, Cathedral Square, Main Plaza, Mission Plaza, Plaza of the Republic, Station Plaza, Jaguar Square, Square
+  - districts (`nbStreetDistrict`): Ward, Canal Ward, Artisans' Ward, Cathedral Quarter, Silver Quarter, Mission Quarter, Garden Colonia, Industrial Colonia, Eagle Quarter, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Travellers' House, Traders' Lodging, Pilgrims' Rest, Courier Post, Posada, Mission Hostel, Hotel, Guest House, Jaguar's Rest, Inn
+  - tavern (`nbInnTavern`): Cacao House, Maize Beer House, Feast Hall, Pulque Shop, Chocolate House, Cantina, Coffee House, Taco Stall, Great Serpent Tavern!, Tavern
+  - wayhouse (`nbInnWayhouse`): Causeway Halt, Canal Landing, Mountain Pass Rest, Courier Stage, Coach Stop, Mule Stage, Bus Station, Highway Rest, Spirit Trail Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fortress, Watchtower, Garrison, Stockade, Presidio, Fort, Barracks, Armoury, Eagle Warriors' Hall, Tower
+  - faith (`nbBuildFaith`): Temple, Shrine, Temple Precinct, Cathedral, Chapel, Convent, Basilica, Great Church, Great Serpent Temple!, Hall
+  - civic (`nbBuildCivic`): Market Hall, Granary, Tribute House, Town Hall, Customs House, Hacienda House, Railway Station, City Hall, Water Palace!, House, Archive, Guild Hall
+- **monuments and statues:**
+  - stone (`nbMonStone`): Carved Stone, Boundary Stone, Stela, Milestone, Cross Stone, Wayside Cross, Memorial Stone, Revolution Stone, Whispering Stone!, Stone
+  - cross (`nbMonCross`): Skull Rack, Plaza Pillar, Ball Court Marker, Banner Pole, Memorial Cross, Boundary Cross, Memorial Pillar, Revolution Column, Eagle Pillar, Marker
+  - memorial (`nbMonMemorial`): Tribute Stele, Eagle Fountain, Hero Statue, Independence Column, Calendar Fountain, Fountain, War Memorial, Monument, Jaguar Statue, Memorial
+
+### Maya
+
+Keys: maya. Names with the generic last. Adjectives of the plain frames: Old, Great, High.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): White Road, Causeway, Plaza Walk, Mission Street, Hacienda Road, Orchard Path, Railway Street, Avenue, Jaguar Way, Street
+  - squares (`nbStreetSquare`): Great Plaza, Ball Court Square, Temple Plaza, Church Square, Town Plaza, Market Plaza, Republic Plaza, Station Plaza, Cave Square, Square
+  - districts (`nbStreetDistrict`): Palace Ward, Lords' Ward, Craftsmen's Ward, Church Quarter, Mission Quarter, Hacienda Quarter, Market Colony, Harbour Colony, Bat Quarter, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Travellers' House, Traders' Rest, Pilgrims' Lodging, Courier House, Mission Hostel, Hacienda Rest, Hotel, Guest House, Quetzal's Rest, Inn
+  - tavern (`nbInnTavern`): Cacao House, Maize Beer House, Feast Hall, Cantina, Chocolate House, Coffee House, Juice Bar, Beach Bar, Monkey Tavern, Tavern
+  - wayhouse (`nbInnWayhouse`): Causeway Halt, Cenote Rest, Forest Trail Halt, Mule Stage, Coach Stop, Rail Halt, Bus Station, Highway Rest, Underworld Road Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Palace, Walled Gate, Watchtower, Fortress, Presidio, Fort, Barracks, Armoury, Jaguar Warriors' Hall, Tower
+  - faith (`nbBuildFaith`): Temple, Pyramid Temple, Observatory, Church, Chapel, Convent, Cathedral, Great Church, Cave Temple, Hall
+  - civic (`nbBuildCivic`): Ball Court, Market Hall, Granary, Town Hall, Customs House, Hacienda House, Railway Station, City Hall, Sky Palace!, House, Archive, Guild Hall
+- **monuments and statues:**
+  - stone (`nbMonStone`): Stela, Altar Stone, Boundary Stone, Milestone, Cross Stone, Wayside Cross, Memorial Stone, Revolution Stone, Whispering Stone!, Stone
+  - cross (`nbMonCross`): Hieroglyph Stair, Plaza Pillar, Ball Court Marker, Wayside Shrine, Memorial Cross, Boundary Cross, Memorial Pillar, Summit Flag, Quetzal Pillar, Marker
+  - memorial (`nbMonMemorial`): Ruler Statue, Hero Statue, Eagle Fountain, Independence Column, Cenote Fountain, Fountain, War Memorial, Monument, Jaguar Statue, Memorial
+
+### Andean
+
+Keys: andean. Names with the generic last. Adjectives of the plain frames: Old, High, Upper.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Terrace Lane, Stone Stair, Herders' Track, Mission Street, Silver Lane, Mine Road, Railway Street, Avenue, Condor Way, Street
+  - squares (`nbStreetSquare`): Great Plaza, Market Square, Sun Court, Cathedral Square, Main Plaza, Mining Plaza, Plaza of the Republic, Station Plaza, Mountain Square, Square
+  - districts (`nbStreetDistrict`): Quarter, Upper Quarter, Weavers' Quarter, Cathedral Quarter, Mining Quarter, Mission Quarter, Hillside Settlement, Industrial District, Puma Quarter, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Waystation, Pilgrims' Rest, Runners' House, Herders' Lodging, Posada, Mining Lodging, Hotel, Hostel, Condor's Rest, Inn
+  - tavern (`nbInnTavern`): Chicha House, Coca Leaf Shop, Feast Hall, Cantina, Silver Tavern, Coffee House, Juice Bar, Cafe, Mountain Spirit Tavern!, Tavern
+  - wayhouse (`nbInnWayhouse`): Pass Halt, Bridge House, Road Station, Mule Stage, Coach Stop, Road Hostel, Bus Station, Highway Rest, Snow Pass Halt, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fortress, Watchtower, Granary Fort, Stone Citadel, Garrison, Fort, Barracks, Armoury, Condor Warriors' Hall, Tower
+  - faith (`nbBuildFaith`): Sun Temple, Shrine, Sacred Rock, Cathedral, Chapel, Convent, Basilica, Great Church, Mountain Temple, Hall
+  - civic (`nbBuildCivic`): Storehouse, Terrace Hall, Granary, Town Hall, Customs House, Mining Office, Railway Station, City Hall, Cloud Palace!, House, Archive, Guild Hall
+- **monuments and statues:**
+  - stone (`nbMonStone`): Sacred Rock, Boundary Stone, Cairn, Milestone, Cross Stone, Wayside Cross, Memorial Stone, Revolution Stone, Whispering Stone!, Stone
+  - cross (`nbMonCross`): Stone Seat, Pass Cairn, Quipu Marker, Wayside Shrine, Memorial Cross, Boundary Cross, Memorial Pillar, Summit Flag, Condor Pillar, Marker
+  - memorial (`nbMonMemorial`): Ruler Statue, Hero Statue, Llama Fountain, Independence Column, Mining Monument, Fountain, War Memorial, Monument, Puma Statue, Memorial
+
+### Polynesian
+
+Keys: polynesian. Names with the generic first. Adjectives of the plain frames: Old, Great, Windward.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Canoe Path, Beach Path, Reef Walk, Mission Road, Wharf Street, Plantation Road, Harbour Street, Beach Street, Star Path!, Street
+  - squares (`nbStreetSquare`): Marae Court, Meeting Ground, Canoe Landing, Gathering Court, Mission Green, Church Green, Market Green, Customs Square, Fire Dance Court!, Square
+  - districts (`nbStreetDistrict`): Village, Fishing Settlement, Chiefs' Settlement, Canoe Shore, Mission Settlement, Plantation Village, Wharf District, Harbour Quarter, Moon Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Traveller's Fale, Canoe House, Visitors' House, Meeting House Lodging, Mission Guest House, Trader's Store, Hotel, Guest House, Turtle Rest, Inn
+  - tavern (`nbInnTavern`): Kava House, Coconut Shop, Feast House, Beach Hut, Whalers' Tavern, Sailors' Bar, Beach Bar, Resort Bar, Shark Tavern, Tavern
+  - wayhouse (`nbInnWayhouse`): Landing Rest, Reef Passage Halt, Canoe Stop, Boat Stage, Wharf Rest, Ferry House, Airport Lodge, Highway Rest, Star Path Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Chief's House, Fortified Pa, Lookout, Meeting House, Canoe House, Watch Platform, Armoury, Barracks, Shark Warriors' Hall, Tower
+  - faith (`nbBuildFaith`): Marae, Sacred Ground, Temple Platform, Mission Church, Chapel, School, Cathedral, Great Church, Spirit House!, Hall
+  - civic (`nbBuildCivic`): Storehouse, Feast House, Fishing Weir, Town Hall, Customs House, Trading Store, Cannery, City Hall, Sea Palace!, House, Archive, Guild Hall
+- **monuments and statues:**
+  - stone (`nbMonStone`): Carved Post, Boundary Stone, Standing Stone, Milestone, Memorial Post, Landing Stone, Memorial Stone, Treaty Stone, Whispering Stone!, Stone
+  - cross (`nbMonCross`): Ancestor Pole, Canoe Prow, Gateway, Wayside Cross, Memorial Cross, Boundary Post, Memorial Pillar, Summit Flag, Wave Pillar!, Marker
+  - memorial (`nbMonMemorial`): Chief Statue, Ancestor Statue, Shell Fountain, Independence Column, Voyager Monument, Fountain, War Memorial, Monument, Turtle Statue, Memorial
+
+### American
+
+Keys: american. Names with the generic last. Adjectives of the plain frames: Old, North, Center.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Wagon Road, Trail, Mill Road, Turnpike, Pike, Creek Road, Railroad Avenue, Main Street, Ghost Road!, Street
+  - squares (`nbStreetSquare`): Courthouse Square, Town Square, Village Green, Meeting House Green, Market Square, Depot Square, Union Square, Center Square, Haunted Square!, Square
+  - districts (`nbStreetDistrict`): Township, Settlement, Homestead District, Mill District, Mining District, Railroad Addition, Historic District, Suburb, Phantom District!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Public House, Trading Post Lodge, Stagecoach Inn, Wayside Inn, Boarding House, Railroad Hotel, Motel, Bed and Breakfast, Haunted Hotel!, Inn
+  - tavern (`nbInnTavern`): Saloon, Ordinary, Grog Shop, Alehouse, Dance Hall, Soda Fountain, Diner, Brewpub, Ghost Town Saloon!, Tavern
+  - wayhouse (`nbInnWayhouse`): Portage Rest, Coach Stop, Relay Station, Wagon Stop, Depot Lunchroom, Ferry House, Truck Stop, Roadside Diner, Lonesome Road Halt, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Blockhouse, Stockade, Fort, Garrison, Trading Post, Block Fort, Armoury, Barracks, Hanging Tree Fort, Tower
+  - faith (`nbBuildFaith`): Meeting House, Chapel, Church, Mission, Tabernacle, Cathedral, Megachurch, Temple, Haunted Chapel!, Hall
+  - civic (`nbBuildCivic`): Courthouse, Grist Mill, General Store, Town Hall, Customs House, Opera House, Railroad Depot, City Hall, Haunted Mansion!, House, Archive, Guild Hall
+- **monuments and statues:**
+  - stone (`nbMonStone`): Boundary Marker, Blazed Tree, Milestone, Founders' Stone, Memorial Stone, Treaty Stone, Mile Marker, Historic Marker, Whispering Stone!, Stone
+  - cross (`nbMonCross`): Liberty Pole, Wayside Cross, Soldiers' Marker, Battle Marker, Memorial Cross, Boundary Post, Memorial Pillar, Summit Flag, Ghost Marker!, Marker
+  - memorial (`nbMonMemorial`): Founder Statue, General Statue, Town Fountain, Liberty Column, Pioneer Monument, Fountain, War Memorial, Monument, Paul Bunyan Statue!, Memorial
+
+### Turkic and Mongol steppe
+
+Keys: steppe. Names with the generic last. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Alley, Caravan Street, Peri's Alley!, Street
+  - squares (`nbStreetSquare`): Market Square, Caravanserai Court, Wolf Square, Square
+  - districts (`nbStreetDistrict`): Quarter, Dervish Quarter, Wolf Quarter, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Khan, Wayside Khan, Peri's Khan!, Inn
+  - tavern (`nbInnTavern`): Coffee House, Kebab House, Wolf's Wine House, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Drovers' Rest, Giant's Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fortress, Castle, Wolf Tower, Tower
+  - faith (`nbBuildFaith`): Mosque, Tomb Chapel, Peri Shrine!, Hall
+  - civic (`nbBuildCivic`): Bathhouse, Fountain House, Governor's Mansion, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Horse Stone, Boundary Stone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Fountain Marker, Wayside Fountain, Giant's Pillar!, Marker
+  - memorial (`nbMonMemorial`): Memorial, Column, Wolf Statue, Monument
+
+### Arabic and Persian
+
+Keys: arabic-persian. Names with the generic first. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Alley, Passage, Djinn Alley!, Street
+  - squares (`nbStreetSquare`): Courtyard, Mosque Square, Haunted Square!, Square
+  - districts (`nbStreetDistrict`): Merchants' Quarter, Potters' Quarter, Ghoul Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Hostelry, Pilgrims' Hostel, Djinn's Inn!, Inn
+  - tavern (`nbInnTavern`): Coffee House, Sherbet Stall, Ghoul's Cafe!, Tavern
+  - wayhouse (`nbInnWayhouse`): Halt, Wadi Stage, Afrit's Halt!, Wayhouse
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Fort, Frontier Fort, Ghoul Tower!, Tower
+  - faith (`nbBuildFaith`): Mosque, Sufi Lodge, Djinn Shrine!, Hall
+  - civic (`nbBuildCivic`): Souk Hall, Fountain House, Palace of the Caliph, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Camel Stone, Boundary Stone, Afrit Stone!, Stone
+  - cross (`nbMonCross`): Wayside Well, Wayside Fountain, Djinn Pillar!, Marker
+  - memorial (`nbMonMemorial`): Memorial, Column, Phoenix Statue!, Monument
+
+### Iberian
+
+Keys: iberian. Names with the generic first. Adjectives of the plain frames: Old, Royal, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Street, Steps, Moorish Alley, Way
+  - squares (`nbStreetSquare`): Square, Cloister, Haunted Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Old Town, Ghost Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Inn, Wayside Inn, Enchanted Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Bodega, Moorish Tavern, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Wayside Hut, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Castle, Fortress, Moorish Tower, Tower
+  - faith (`nbBuildFaith`): Church, Hermitage, Moorish Chapel, Hall
+  - civic (`nbBuildCivic`): Town Hall, Exchange, Council House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Standing Stone, Milestone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Roadside Cross, Wayside Cross, Giant's Cross!, Cross
+  - memorial (`nbMonMemorial`): Memorial, Column, Ghost Memorial!, Tablet
+
+### Greek and Byzantine
+
+Keys: greek-byzantine. Names with the generic first. Adjectives of the plain frames: Old, Great, Little.
+
+- **streets and districts:**
+  - streets (`nbStreetStreet`): Sacred Way, Steps, Nymph's Alley!, Way
+  - squares (`nbStreetSquare`): Agora, Fountain Square, Haunted Square!, Green
+  - districts (`nbStreetDistrict`): Quarter, Old Town, Ghost Quarter!, District
+- **inns and taverns:**
+  - inn (`nbInnInn`): Inn, Wayside Inn, Nymph's Inn!, House
+  - tavern (`nbInnTavern`): Tavern, Dram Shop, Satyr's Tavern!, Cellar
+  - wayhouse (`nbInnWayhouse`): Resting Place, Wayside Hut, Crossroads Haunt!, Rest
+- **buildings and landmarks:**
+  - defence (`nbBuildDefence`): Acropolis, Tower, Titan's Tower!, Keep
+  - faith (`nbBuildFaith`): Temple, Altar House, Nymph's Shrine!, Hall
+  - civic (`nbBuildCivic`): Council House, Exchange, Assembly House, House
+- **monuments and statues:**
+  - stone (`nbMonStone`): Standing Stone, Milestone, Giant's Stone!, Stone
+  - cross (`nbMonCross`): Roadside Shrine, Churchyard Cross, Giant's Altar!, Altar
+  - memorial (`nbMonMemorial`): Memorial, Column, Ghost Memorial!, Tablet
 
 ## Region words
 
