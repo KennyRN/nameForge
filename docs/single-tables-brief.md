@@ -358,3 +358,28 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
    - the mix-order fix to the milestone 1 collapse (11,577 shape rows);
    - the `base` marker;
    - `NORTH` keeping the batch tags until milestone 4.
+
+## 18. Amendment, 4 December 2026: milestone 3 Part B in three steps
+
+1. **Load budget.** The budget is the agent's own measure at `f2e0015`, about 170 ms and 54 MB by `scripts/load-time.mjs`, not the figures in §17.4. Every step stays within it, and any engine that reads data at import becomes lazy, as Part A did.
+2. **What the tables hold, and what they don't.** The tables hold shapes, words, names, regions and tags. **Module configuration stays as configuration.** That covers `settlement-kit.json` (section sizes, group line-up, positions, vessels), `lens.json`, and the settlement `fallbackOrder`. They don't convert.
+3. **Biome definitions** (ids, labels, marks, what each biome offers) go into `tags.json`, as the definition of each biome tag. They don't go into `config.json`. Their word lists are already rows. User biome packs work exactly as today.
+4. **Settlement sizes become a tag.**
+   - A settlement template such as `"Saint {saint}": "hvtcg"` becomes a shape row with:
+     - `feature: ["settlement"]`;
+     - `sz: ["hamlet", "village", "town", "city", "great"]`;
+     - `c` for its culture, and `e` from the era map;
+     - `src: "settlement"`, or `"world"` for `world-place-names.json`.
+   - Order follows today's key order, and the weight is 1 unless today's engine weights it.
+   - Size maps on generics and affixes (`"Great": "vt"`) become `sz` on those word rows.
+   - Choosing a size filters by `sz`, and "settlement" (any) draws all, as today.
+5. **The borrowed grammars stay grammars.**
+   - The British shapes (`place-shapes.json`) and the colonial patterns (`colonial-shapes.json`) build names from categories, tiers, structures and contexts. They are not lists of patterns, so they don't become shape rows.
+   - **Their words become rows:** generics, affix forms and category fillers, tagged `src: "british"` or `"colonial2"`/`"colonial2a"`, with their tiers as weights and regions.
+   - **Their grammar moves to `src/data/tables/grammars.json`:** categories (which also go into `tags.json`'s category hierarchy), structures and word orders (listed in `tags.json` as naming styles), group tier sets, prefix orders, contexts, and the traditions with their guides.
+   - **Reference-only text** (examples, senses, source elements) moves out of runtime, to `scripts/tables/reference/`.
+6. **The three steps.**
+   - **3B:** the urban shape lists (streets, inns, buildings, monuments); `north5b.json`'s 1,641 shapes; sacred places (the place part of `deity-names.json`); biome definitions.
+   - **3C:** the settlement templates and size maps: `tier6a–d.json`, `settlement-names.json`, `world-place-names.json`, and `north5b.json`'s settlement data.
+   - **3D:** the borrowed grammars, as in point 5.
+7. **Process.** Run the full suite before every push. Make the `ageing` timing test ("under a second") robust to a loaded machine: time it after one warm-up run, with a 3-second ceiling.
