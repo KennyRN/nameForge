@@ -1,0 +1,159 @@
+// Single tables brief §10.1–3 (M1): the tables of src/data/tables/ have only the keys their type allows and only tag values from tags.json; their keys are
+// unique; and each old table rebuilt from the new ones matches the old file, row for row. No engine reads the tables yet. The parity test is retired with
+// the old files in milestone 7. The rebuild functions are the ones the build uses (scripts/tables/), the old files are read straight from src/data/.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { buildAll } from "../scripts/tables/build.mjs";
+import { viewsFromRegions, oldRegionViews } from "../scripts/tables/regions/build.mjs";
+import { listsFromRows, oldListMap } from "../scripts/tables/shapes/build.mjs";
+import { poolsFromRows, oldPools } from "../scripts/tables/words/pools.mjs";
+import { OTHER_SOURCES } from "../scripts/tables/words/others.mjs";
+import { rolesToLabels, oldRoleLabels } from "../scripts/tables/names/roles.mjs";
+import { stable } from "../scripts/tables/lib.mjs";
+
+const load = (name: string) => JSON.parse(readFileSync(`src/data/tables/${name}.json`, "utf8"));
+const tags = load("tags");
+const shapes = load("shapes").shapes as Record<string, unknown>[];
+const words = load("words").words as Record<string, unknown>[];
+const regions = load("regions");
+const names = load("names");
+const has = (list: string[]) => new Set(list);
+
+const SHAPE_KEYS = has(["id", "p", "feature", "setting", "c", "style", "w", "f", "e", "t", "sty", "of", "nx", "sz", "st", "cx", "nb", "sig", "grp", "h", "rt", "bt", "src", "in", "from", "reg", "sc", "m", "rw", "cw", "only", "rEra", "self", "letters", "ftl", "repeats"]);
+const WORD_KEYS = has(["id", "cat", "forms", "pool", "x", "t", "c", "e", "rt", "sc", "r", "sty", "rx", "fn", "th", "g", "bt", "v", "ts", "loan", "fx", "s", "wk", "k", "own", "fill", "setting", "from", "lc", "fuses", "rw", "of", "list", "nf"]);
+const FORM_KEYS = has(["sg", "pl", "adj", "poss", "pre", "alt", "trad", "tradForms"]);
+const REGION_KEYS = has(["key", "views", "as", "only", "r", "unset"]);
+
+test("tables schema: a shape row has only the keys a shape may have, and every tag value is in tags.json", () => {
+  const settings = has(tags.settings.map((s: { key: string }) => s.key));
+  const features = has(tags.features.map((f: { key: string }) => f.key));
+  const rt = has(tags.regionTags), bt = has(tags.biomeTags), eras = has(tags.eras), styles = has(tags.styles), tones = has(tags.tones), cultures = has(tags.cultures), scales = has(tags.scales), sources = has(tags.sources);
+  const bad: string[] = [];
+  for (const r of shapes) {
+    for (const k of Object.keys(r)) if (!SHAPE_KEYS.has(k)) bad.push(`${r.id}: key ${k}`);
+    for (const f of r.feature as string[]) if (!features.has(f)) bad.push(`${r.id}: feature ${f}`);
+    for (const s of Object.keys(r.setting as object)) if (!settings.has(s)) bad.push(`${r.id}: setting ${s}`);
+    if (!sources.has(r.src as string)) bad.push(`${r.id}: src ${r.src}`);
+    if (typeof r.rt === "string" && !rt.has(r.rt)) bad.push(`${r.id}: rt ${r.rt}`);
+    if (typeof r.bt === "string" && !bt.has(r.bt)) bad.push(`${r.id}: bt ${r.bt}`);
+    for (const e of (r.e as string[] | undefined) ?? []) if (!eras.has(e)) bad.push(`${r.id}: era ${e}`);
+    for (const e of (r.sty as string[] | undefined) ?? []) if (!styles.has(e)) bad.push(`${r.id}: style ${e}`);
+    for (const e of (r.t as string[] | undefined) ?? []) if (!tones.has(e)) bad.push(`${r.id}: tone ${e}`);
+    for (const e of (r.sc as string[] | undefined) ?? []) if (!scales.has(e)) bad.push(`${r.id}: scale ${e}`);
+    for (const e of (r.c as string[] | undefined) ?? []) if (!cultures.has(e.replace(/^!/, ""))) bad.push(`${r.id}: culture ${e}`);
+  }
+  assert.deepEqual(bad.slice(0, 20), []);
+});
+
+test("tables schema: a word row has only the keys a word may have, and every tag value is in tags.json", () => {
+  const cats = has(tags.categories.map((c: { key: string }) => c.key));
+  const rt = has(tags.regionTags), bt = has(tags.biomeTags), eras = has(tags.eras), styles = has(tags.styles), tones = has(tags.tones), cultures = has(tags.cultures), scales = has(tags.scales), themes = has(tags.themes), settings = has(tags.settings.map((s: { key: string }) => s.key));
+  const bad: string[] = [];
+  for (const r of words) {
+    for (const k of Object.keys(r)) if (!WORD_KEYS.has(k)) bad.push(`${r.id}: key ${k}`);
+    for (const k of Object.keys(r.forms as object)) if (!FORM_KEYS.has(k)) bad.push(`${r.id}: form ${k}`);
+    if (typeof (r.forms as { sg?: unknown }).sg !== "string") bad.push(`${r.id}: no singular form`);
+    if (!cats.has(r.cat as string)) bad.push(`${r.id}: cat ${r.cat}`);
+    if (typeof r.rt === "string" && !rt.has(r.rt)) bad.push(`${r.id}: rt ${r.rt}`);
+    if (typeof r.bt === "string" && !bt.has(r.bt)) bad.push(`${r.id}: bt ${r.bt}`);
+    for (const e of (r.e as string[] | undefined) ?? []) if (!eras.has(e)) bad.push(`${r.id}: era ${e}`);
+    for (const e of (r.sty as string[] | undefined) ?? []) if (!styles.has(e)) bad.push(`${r.id}: style ${e}`);
+    for (const e of (r.t as string[] | undefined) ?? []) if (!tones.has(e)) bad.push(`${r.id}: tone ${e}`);
+    for (const e of (r.sc as string[] | undefined) ?? []) if (!scales.has(e)) bad.push(`${r.id}: scale ${e}`);
+    for (const e of (r.th as string[] | undefined) ?? []) if (!themes.has(e)) bad.push(`${r.id}: theme ${e}`);
+    for (const e of (r.c as string[] | undefined) ?? []) if (!cultures.has(e.replace(/^!/, ""))) bad.push(`${r.id}: culture ${e}`);
+    for (const s of Object.keys((r.setting as object | undefined) ?? {})) if (!settings.has(s)) bad.push(`${r.id}: setting ${s}`);
+  }
+  assert.deepEqual(bad.slice(0, 20), []);
+});
+
+test("tables schema: region rows, features and roles", () => {
+  const bad: string[] = [];
+  const codes = has(regions.regionCodes), biomes = has(regions.biomeCodes);
+  for (const [kind, rows, domain] of [["region", regions.regionTags, codes], ["biome", regions.biomeTags, biomes]] as const) {
+    for (const r of rows as Record<string, unknown>[]) {
+      for (const k of Object.keys(r)) if (!REGION_KEYS.has(k)) bad.push(`${r.key}: key ${k}`);
+      for (const c of Object.keys(r.r as object)) if (!domain.has(c)) bad.push(`${kind} ${r.key}: code ${c}`);
+      for (const c of (r.unset as string[] | undefined) ?? []) if (!domain.has(c)) bad.push(`${kind} ${r.key}: unset ${c}`);
+      for (const [c, v] of Object.entries(r.r as Record<string, number>)) if (typeof v !== "number" || v === 1) bad.push(`${kind} ${r.key}: ${c}=${v}`);
+    }
+  }
+  // A tag that limits by region is known to every region code of lens.json.
+  const lens = JSON.parse(readFileSync("src/data/lens.json", "utf8")) as { regions: { code: string }[] };
+  for (const { code } of lens.regions) if (!codes.has(code)) bad.push(`lens region ${code} is not a region code of the tables`);
+  const settings = has(tags.settings.map((s: { key: string }) => s.key));
+  for (const f of tags.features) {
+    if (!settings.has(f.main) || !f.settings.includes(f.main)) bad.push(`feature ${f.key}: main ${f.main}`);
+    if (f.parent && !tags.features.some((p: { key: string }) => p.key === f.parent)) bad.push(`feature ${f.key}: parent ${f.parent}`);
+    if (!Array.isArray(f.contains)) bad.push(`feature ${f.key}: contains`);
+  }
+  const groups = has(tags.roleGroups);
+  for (const r of names.roles) if (!groups.has(r.group) || !tags.roles.includes(r.key)) bad.push(`role ${r.key}`);
+  assert.deepEqual(bad, []);
+});
+
+test("tables keys: ids, region tags, biome tags and pool aliases are unique, and no region tag shares a key with a biome tag", () => {
+  const dup = (list: string[]) => list.filter((k, i) => list.indexOf(k) !== i);
+  assert.deepEqual(dup(shapes.map((r) => r.id as string)), []);
+  assert.deepEqual(dup(words.map((r) => r.id as string)), []);
+  assert.deepEqual(dup(regions.regionTags.map((r: { key: string }) => r.key)), []);
+  assert.deepEqual(dup(regions.biomeTags.map((r: { key: string }) => r.key)), []);
+  assert.deepEqual(dup(tags.aliases.map((a: { pool: string }) => a.pool)), []);
+  assert.deepEqual(dup(tags.features.map((f: { key: string }) => f.key)), []);
+  const rk = has(regions.regionTags.map((r: { key: string }) => r.key));
+  assert.deepEqual(regions.biomeTags.map((r: { key: string }) => r.key).filter((k: string) => rk.has(k)), []);
+  // Every pool a word names has an alias (§4.2), and the old pool names and the words' pools are the same set.
+  const aliases = has(tags.aliases.map((a: { pool: string }) => a.pool));
+  const used = new Set<string>();
+  for (const w of words) if (!w.from) for (const p of w.pool as string[]) used.add(p.split("@")[0]);
+  assert.deepEqual([...used].filter((p) => !aliases.has(p)), []);
+});
+
+test("tables are what npm run tables builds from today's data", () => {
+  const built = buildAll().tables;
+  assert.equal(stable(built.shapes.shapes), stable(shapes));
+  assert.equal(stable(built.words.words), stable(words));
+  assert.equal(stable(built.regions), stable(regions));
+  assert.equal(stable(built.tags), stable(tags));
+  assert.equal(stable(built.names), stable(names));
+});
+
+test("parity: the region and biome rows of every old table, rebuilt from regions.json", () => {
+  const old = oldRegionViews();
+  const nw = viewsFromRegions(regions);
+  const norm = (o: Record<string, Record<string, number>>) => stable(Object.fromEntries(Object.entries(o).map(([k, r]) => [k, r])));
+  for (const kind of ["region", "biome"] as const) for (const view of Object.keys(old[kind])) assert.equal(norm(nw[kind][view]), norm(old[kind][view] as never), `${kind} ${view}`);
+  assert.equal(stable(nw.only.wilds), stable(old.only.wilds));
+  assert.equal(stable(nw.only.waters), stable(old.only.waters));
+});
+
+test("parity: every culture and base shape list, rebuilt from shapes.json", () => {
+  const nw = listsFromRows(shapes as never);
+  const old = oldListMap();
+  assert.deepEqual([...nw.keys()].sort(), [...old.keys()].sort());
+  const bad: string[] = [];
+  for (const [k, list] of old) if (stable(list) !== stable(nw.get(k))) bad.push(k);
+  assert.deepEqual(bad.slice(0, 10), []);
+});
+
+test("parity: every vocabulary pool, as poolEntries would see it, rebuilt from words.json", () => {
+  const { pools } = oldPools();
+  const back = poolsFromRows(words.filter((w) => !w.from) as never, Object.keys(pools));
+  const bad: string[] = [];
+  for (const [name, p] of Object.entries(pools)) {
+    const a = stable({ entries: p.entries, cultureExtra: p.cultureExtra ?? null });
+    const b = stable({ entries: back[name].entries, cultureExtra: back[name].cultureExtra ?? null });
+    if (a !== b) bad.push(name);
+  }
+  assert.deepEqual(bad.slice(0, 10), []);
+});
+
+test("parity: own fills, biome lists, name words, place-shape words and world lists, rebuilt from words.json", () => {
+  for (const [key, source] of Object.entries(OTHER_SOURCES)) assert.equal(stable(source.fromRows(words as never)), stable(source.old()), key);
+});
+
+test("parity: the roles are the labels of fill.json", () => {
+  assert.equal(stable(rolesToLabels(names.roles)), stable(oldRoleLabels()));
+  assert.equal(names.roles.length, 59);
+});

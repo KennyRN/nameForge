@@ -9,7 +9,8 @@
     "build": "node esbuild.config.mjs production",
     "test": "node scripts/run-tests.mjs",
     "offers": "node scripts/make-lens-offers.mjs",
-    "coverage": "node scripts/coverage.mjs"
+    "coverage": "node scripts/coverage.mjs",
+    "tables": "node scripts/tables/build.mjs"
   },
   "keywords": [],
   "license": "MIT",
