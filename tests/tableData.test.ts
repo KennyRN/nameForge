@@ -1,0 +1,100 @@
+// Single tables brief milestone 2: the loader (src/tableData.ts) gives the engines what the old files gave them. Everything the engines read from the
+// old place files is compared here, so that a draw cannot change: the base shapes by module and kind in order, each culture's shapes (and the mixes') in order,
+// the region and biome rows by their old keys, the vocabulary pools in order, and the own fills.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { NORTH_FILE, PLACES_FILE, ROUTE_FILE, TIER6B_OWN_FILLS, VOCAB_FILE, WATERS_FILE, WILDS_FILE } from "../src/tableData";
+import { shapesOf } from "../src/northData";
+import { stable } from "../scripts/tables/lib.mjs";
+
+const old = (f: string) => JSON.parse(readFileSync(`src/data/${f}.json`, "utf8"));
+const W = old("wilds"), T = old("waters"), P = old("places"), R = old("route-names"), N = old("north5a"), V = old("settlement-vocab");
+const merge = (base: Record<string, Record<string, number>>, cols?: Record<string, Record<string, number>>, extra?: Record<string, Record<string, number>>) => {
+  const out: Record<string, Record<string, number>> = {};
+  for (const [tag, row] of Object.entries(base)) out[tag] = { ...row, ...(cols?.[tag] ?? {}) };
+  for (const [tag, row] of Object.entries(extra ?? {})) out[tag] = { ...(out[tag] ?? {}), ...row };
+  return out;
+};
+type Shape = { culture?: string; c?: string[]; module?: string; kind?: string; w: number };
+const KEYS = ["welsh", "scottish", "irish", "cornish", "celtic", "spanish", "portuguese", "iberian", "greek", "byzantine", "greek-byzantine", "turkic", "mongol", "steppe", "arabic", "persian", "arabic-persian", "german", "norse", "scandinavian", "norman-british", "anglo-saxon", "roman", "japanese", "general", "english", "french", "italian", "dutch", "slavic", "chinese", "korean", "indian", "aztec", "maya", "egyptian", "bantu"];
+
+test("tableData: the base shapes of every module and kind are the old lists, in order, and kinds keep their order", () => {
+  for (const [name, file, wanted] of [["wilds", WILDS_FILE, W.shapes], ["places", PLACES_FILE, P.shapes], ["waters", WATERS_FILE, T.shapes]] as const) {
+    assert.equal(stable(file.shapes), stable(wanted), name);
+    for (const m of Object.keys(wanted)) assert.deepEqual(Object.keys((file.shapes as Record<string, object>)[m]), Object.keys(wanted[m]), `${name} ${m} kind order`);
+  }
+  assert.equal(stable(WATERS_FILE.hyper.shapes), stable(T.hyper.shapes));
+  assert.deepEqual(Object.keys(WATERS_FILE.hyper.shapes), Object.keys(T.hyper.shapes));
+  assert.equal(stable(ROUTE_FILE.shapes), stable(R.shapes));
+  assert.deepEqual(Object.keys(ROUTE_FILE.shapes), Object.keys(R.shapes));
+});
+
+test("tableData: every culture's shapes, and each mix's, come out of the joined list as the old files gave them", () => {
+  const families: [string, Shape[], Shape[], (s: Shape) => boolean][] = [
+    ["wilds", [...W.cultureShapes, ...N.wilds.cultureShapes], NORTH_FILE.wilds.cultureShapes as Shape[], (s) => !["lands", "riversInland", "hillsValleys", "farmland", "starsSpace"].includes(s.module!)],
+    ["places", [...P.cultureShapes, ...N.wilds.cultureShapes], NORTH_FILE.wilds.cultureShapes as Shape[], (s) => ["lands", "riversInland", "hillsValleys", "farmland", "starsSpace"].includes(s.module!)],
+    ["waters", [...T.cultureShapes, ...N.waters.cultureShapes], NORTH_FILE.waters.cultureShapes as Shape[], () => true],
+    ["routes", [...R.cultureShapes, ...N.routes.cultureShapes], NORTH_FILE.routes.cultureShapes as Shape[], () => true],
+  ];
+  const bad: string[] = [];
+  for (const [fam, oldList, newList, keep] of families) {
+    const oldKept = fam === "wilds" ? oldList.filter((s) => !["lands", "riversInland", "hillsValleys", "farmland", "starsSpace"].includes(s.module!)) : fam === "places" ? oldList.filter((s) => ["lands", "riversInland", "hillsValleys", "farmland", "starsSpace"].includes(s.module!)) : oldList;
+    const newKept = newList.filter(keep);
+    assert.equal(newKept.length, oldKept.length, `${fam}: entry count`);
+    const groups = new Set(oldKept.map((s) => `${s.module ?? ""}|${s.kind}`));
+    for (const g of groups) {
+      const [module, kind] = g.split("|");
+      const pick = (l: Shape[]) => l.filter((s) => (s.module ?? "") === module && s.kind === kind);
+      for (const key of KEYS) if (stable(shapesOf(pick(oldKept), key)) !== stable(shapesOf(pick(newKept), key))) bad.push(`${fam} ${g} ${key}`);
+      // The whole group too, as a set (the kind menus read it whole).
+      const sortKey = (l: Shape[]) => l.map((s) => stable(s)).sort();
+      if (stable(sortKey(pick(oldKept))) !== stable(sortKey(pick(newKept)))) bad.push(`${fam} ${g} (whole)`);
+    }
+  }
+  assert.deepEqual(bad.slice(0, 10), []);
+});
+
+test("tableData: the region and biome rows, merged as the engines merge them, are the old rows", () => {
+  assert.equal(stable(merge(WILDS_FILE.regionTags, NORTH_FILE.wilds.regionColumns, NORTH_FILE.wilds.regionTags)), stable(merge(W.regionTags, N.wilds.regionColumns, N.wilds.regionTags)));
+  assert.equal(stable(WILDS_FILE.biomeTags), stable(W.biomeTags));
+  assert.equal(stable({ ...merge(WILDS_FILE.regionTags, NORTH_FILE.wilds.regionColumns, NORTH_FILE.wilds.regionTags), ...PLACES_FILE.regionTags }), stable({ ...merge(W.regionTags, N.wilds.regionColumns, N.wilds.regionTags), ...P.regionTags }));
+  assert.equal(stable({ ...WILDS_FILE.biomeTags, ...PLACES_FILE.biomeTags }), stable({ ...W.biomeTags, ...P.biomeTags }));
+  assert.equal(stable(merge(WATERS_FILE.regionTags, NORTH_FILE.waters.regionColumns, NORTH_FILE.waters.regionTags)), stable(merge(T.regionTags, N.waters.regionColumns, N.waters.regionTags)));
+  assert.equal(stable(WATERS_FILE.biomeTags), stable(T.biomeTags));
+  assert.equal(stable(merge(ROUTE_FILE.regions, NORTH_FILE.routes.regionColumns, NORTH_FILE.routes.regions)), stable(merge(R.regions, N.routes.regionColumns, N.routes.regions)));
+  assert.equal(stable(NORTH_FILE.wilds.regionTagFor), stable(N.wilds.regionTagFor));
+  assert.equal(stable(NORTH_FILE.waters.regionTagFor), stable(N.waters.regionTagFor));
+  // The wilds engine joins `{...wilds rows, ...places rows}` and merges the columns; the old files gave the same rows with the batch's tags in.
+  for (const [tag, row] of Object.entries(P.regionTags) as [string, Record<string, number>][]) assert.equal(stable(PLACES_FILE.regionTags[tag]), stable(merge({ [tag]: row }, N.wilds.regionColumns)[tag]));
+});
+
+test("tableData: the rest of each old file is unchanged", () => {
+  const without = (o: object, keys: string[]) => Object.fromEntries(Object.entries(o).filter(([k]) => !keys.includes(k)));
+  assert.equal(stable(without(WILDS_FILE, ["shapes", "cultureShapes", "regionTags", "biomeTags"])), stable(without(W, ["shapes", "cultureShapes", "regionTags", "biomeTags"])));
+  assert.equal(stable(without(PLACES_FILE, ["shapes", "cultureShapes", "regionTags", "biomeTags"])), stable(without(P, ["shapes", "cultureShapes", "regionTags", "biomeTags"])));
+  assert.equal(stable(without(WATERS_FILE, ["shapes", "cultureShapes", "regionTags", "biomeTags", "hyper"])), stable(without(T, ["shapes", "cultureShapes", "regionTags", "biomeTags", "hyper"])));
+  assert.equal(stable(without(WATERS_FILE.hyper, ["shapes"])), stable(without(T.hyper, ["shapes"])));
+  assert.equal(stable(without(ROUTE_FILE, ["shapes", "cultureShapes", "regions"])), stable(without(R, ["shapes", "cultureShapes", "regions"])));
+  assert.deepEqual(Object.keys(NORTH_FILE.wilds.regionTags), Object.keys(N.wilds.regionTags));
+  assert.deepEqual(Object.keys(NORTH_FILE.waters.regionTags), Object.keys(N.waters.regionTags));
+  assert.deepEqual(Object.keys(NORTH_FILE.vocab.pools), Object.keys(N.vocab.pools));
+  assert.equal(stable(NORTH_FILE.wilds.cultureMult), stable(N.wilds.cultureMult));
+  assert.equal(stable(NORTH_FILE.wilds.homeland), stable(N.wilds.homeland));
+  assert.equal(stable(NORTH_FILE.waters.cultureMult), stable(N.waters.cultureMult));
+  assert.equal(stable(NORTH_FILE.waters.homeland), stable(N.waters.homeland));
+  assert.equal(stable(NORTH_FILE.deities), stable(N.deities));
+  assert.equal(stable(NORTH_FILE.nounPools), stable(N.nounPools));
+  assert.equal(stable(without(VOCAB_FILE, ["pools"])), stable(without(V, ["pools"])));
+});
+
+test("tableData: the vocabulary pools are the old pools, entry by entry in the old order, and the own fills are the old fills", () => {
+  const wanted = { ...V.pools, ...N.vocab.pools, ...old("north5b").vocab.pools };
+  assert.deepEqual(Object.keys(VOCAB_FILE.pools), Object.keys(wanted));
+  const bad: string[] = [];
+  for (const [name, pool] of Object.entries(wanted) as [string, { entries: unknown[]; cultureExtra?: object }][]) {
+    if (stable({ entries: pool.entries, cultureExtra: pool.cultureExtra ?? null }) !== stable({ entries: VOCAB_FILE.pools[name].entries, cultureExtra: VOCAB_FILE.pools[name].cultureExtra ?? null })) bad.push(name);
+  }
+  assert.deepEqual(bad.slice(0, 10), []);
+  assert.equal(stable(TIER6B_OWN_FILLS), stable({ ...old("tier6b").fills, ...old("tier6c").fills, ...old("tier6d").fills }));
+});

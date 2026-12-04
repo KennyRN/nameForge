@@ -37,7 +37,7 @@ export const stable = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === "ob
  * (a row can be placed after the owner's earlier rows only) and where the owner does not already hold the row (a duplicate keeps its own row).
  * Returns rows: { entry, owners, group }.
  */
-export function collapse(items) {
+export function collapse(items, lookupOf = () => null) {
   const rows = [];
   const latest = new Map();
   const last = new Map();
@@ -46,8 +46,13 @@ export function collapse(items) {
     const at = latest.get(key);
     const lastKey = `${owner}\u0001${group}`;
     const prev = last.get(lastKey) ?? -1;
+    // An owner that a mix draws together with others (the Celtic nations, the halves of a mix) keeps its place among them: a row is shared only after
+    // the last row any of them holds in the group, and never by two of them.
+    const lk = lookupOf(owner);
+    const lkKey = lk ? `@${lk}\u0001${group}` : null;
+    const prevLk = lkKey ? last.get(lkKey) ?? -1 : -1;
     let idx;
-    if (at !== undefined && at > prev && !rows[at].owners.includes(owner)) {
+    if (at !== undefined && at > prev && at > prevLk && !rows[at].owners.includes(owner)) {
       idx = at;
       rows[at].owners.push(owner);
     } else {
@@ -56,6 +61,7 @@ export function collapse(items) {
       latest.set(key, idx);
     }
     last.set(lastKey, idx);
+    if (lkKey) last.set(lkKey, idx);
   }
   return rows;
 }

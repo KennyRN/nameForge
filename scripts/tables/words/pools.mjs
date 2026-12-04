@@ -45,12 +45,18 @@ function mapTag(kind, pool, tag) {
   const K = keys();
   const views = [...(K.views.get(pool.split("@")[0]) ?? new Set(["wilds"]))].sort((a, b) => VIEW_ORDER.indexOf(a) - VIEW_ORDER.indexOf(b));
   const picked = views.map((v) => K.keyMap[kind][v]?.[tag]).filter((x) => x !== undefined);
-  const first = picked[0] ?? tag;
-  if (new Set(picked.map((x) => x)).size > 1) K.ambiguous.push({ pool, kind, tag, keys: [...new Set(picked)], picked: first });
-  return first;
+  const distinct = [...new Set(picked)];
+  // Brief §16.2: a word read by land and sea engines names one tag for each, land first; each engine applies the first that belongs to its own set.
+  if (distinct.length > 1) { K.ambiguous.push({ pool, kind, tag, keys: distinct }); return distinct; }
+  return distinct[0] ?? tag;
 }
 export const ambiguousTags = () => keys().ambiguous;
-const unmapTag = (kind, key) => keys().back[kind][key] ?? key;
+const unmapTag = (kind, key) => {
+  if (!Array.isArray(key)) return keys().back[kind][key] ?? key;
+  const olds = [...new Set(key.map((k) => keys().back[kind][k] ?? k))];
+  if (olds.length !== 1) throw new Error(`tag list ${key} has two old names`);
+  return olds[0];
+};
 
 /** A pool entry as a row: `w` and `pl` become `forms`. Every other key keeps its name and value. */
 export function entryToRow(e, pool) {
@@ -66,7 +72,7 @@ export function rowToEntry(row) {
   const e = { w: forms.sg };
   if (forms.pl !== undefined) e.pl = forms.pl;
   if (typeof rest.rt === "string") rest.rt = unmapTag("region", rest.rt);
-  if (typeof rest.bt === "string") rest.bt = unmapTag("biome", rest.bt);
+  if (rest.bt !== undefined) rest.bt = unmapTag("biome", rest.bt);
   return { ...e, ...rest };
 }
 const ROW_ONLY = ["id", "cat", "pool", "forms"];

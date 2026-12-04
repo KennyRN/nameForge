@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildAll } from "../scripts/tables/build.mjs";
+import { buildAll, split } from "../scripts/tables/build.mjs";
 import { viewsFromRegions, oldRegionViews } from "../scripts/tables/regions/build.mjs";
 import { listsFromRows, oldListMap } from "../scripts/tables/shapes/build.mjs";
 import { poolsFromRows, oldPools } from "../scripts/tables/words/pools.mjs";
@@ -14,14 +14,18 @@ import { stable } from "../scripts/tables/lib.mjs";
 
 const load = (name: string) => JSON.parse(readFileSync(`src/data/tables/${name}.json`, "utf8"));
 const tags = load("tags");
+// §16.6: the runtime tables carry no `from`; the old file of each row is in the provenance file, which only the build and this test read.
+const provenance = JSON.parse(readFileSync("scripts/tables/provenance.json", "utf8")) as { shapes: Record<string, string>; words: Record<string, string> };
 const shapes = load("shapes").shapes as Record<string, unknown>[];
 const words = load("words").words as Record<string, unknown>[];
+const shapesFrom = shapes.map((r) => ({ ...r, from: provenance.shapes[r.id as string] }));
+const wordsFrom = words.map((r) => (provenance.words[r.id as string] ? { ...r, from: provenance.words[r.id as string] } : r));
 const regions = load("regions");
 const names = load("names");
 const has = (list: string[]) => new Set(list);
 
-const SHAPE_KEYS = has(["id", "p", "feature", "setting", "c", "style", "w", "f", "e", "t", "sty", "of", "nx", "sz", "st", "cx", "nb", "sig", "grp", "h", "rt", "bt", "src", "in", "from", "reg", "sc", "m", "rw", "cw", "only", "rEra", "self", "letters", "ftl", "repeats"]);
-const WORD_KEYS = has(["id", "cat", "forms", "pool", "x", "t", "c", "e", "rt", "sc", "r", "sty", "rx", "fn", "th", "g", "bt", "v", "ts", "loan", "fx", "s", "wk", "k", "own", "fill", "setting", "from", "lc", "fuses", "rw", "of", "list", "nf"]);
+const SHAPE_KEYS = has(["id", "p", "feature", "setting", "c", "style", "w", "f", "e", "t", "sty", "of", "nx", "sz", "st", "cx", "nb", "sig", "grp", "h", "rt", "bt", "src", "in", "base", "reg", "sc", "m", "rw", "cw", "only", "rEra", "self", "letters", "ftl", "repeats"]);
+const WORD_KEYS = has(["id", "cat", "forms", "pool", "x", "t", "c", "e", "rt", "sc", "r", "sty", "rx", "fn", "th", "g", "bt", "v", "ts", "loan", "fx", "s", "wk", "k", "own", "fill", "setting", "lc", "fuses", "rw", "of", "list", "nf"]);
 const FORM_KEYS = has(["sg", "pl", "adj", "poss", "pre", "alt", "trad", "tradForms"]);
 const REGION_KEYS = has(["key", "views", "as", "only", "r", "unset"]);
 
@@ -32,6 +36,7 @@ test("tables schema: a shape row has only the keys a shape may have, and every t
   const bad: string[] = [];
   for (const r of shapes) {
     for (const k of Object.keys(r)) if (!SHAPE_KEYS.has(k)) bad.push(`${r.id}: key ${k}`);
+    if (typeof r.bt === "string" ? !bt.has(r.bt) : false) bad.push(`${r.id}: bt ${r.bt}`);
     for (const f of r.feature as string[]) if (!features.has(f)) bad.push(`${r.id}: feature ${f}`);
     for (const s of Object.keys(r.setting as object)) if (!settings.has(s)) bad.push(`${r.id}: setting ${s}`);
     if (!sources.has(r.src as string)) bad.push(`${r.id}: src ${r.src}`);
@@ -56,7 +61,7 @@ test("tables schema: a word row has only the keys a word may have, and every tag
     if (typeof (r.forms as { sg?: unknown }).sg !== "string") bad.push(`${r.id}: no singular form`);
     if (!cats.has(r.cat as string)) bad.push(`${r.id}: cat ${r.cat}`);
     if (typeof r.rt === "string" && !rt.has(r.rt)) bad.push(`${r.id}: rt ${r.rt}`);
-    if (typeof r.bt === "string" && !bt.has(r.bt)) bad.push(`${r.id}: bt ${r.bt}`);
+    for (const b of [r.bt].flat()) if (typeof b === "string" && !bt.has(b)) bad.push(`${r.id}: bt ${b}`);
     for (const e of (r.e as string[] | undefined) ?? []) if (!eras.has(e)) bad.push(`${r.id}: era ${e}`);
     for (const e of (r.sty as string[] | undefined) ?? []) if (!styles.has(e)) bad.push(`${r.id}: style ${e}`);
     for (const e of (r.t as string[] | undefined) ?? []) if (!tones.has(e)) bad.push(`${r.id}: tone ${e}`);
@@ -106,12 +111,13 @@ test("tables keys: ids, region tags, biome tags and pool aliases are unique, and
   // Every pool a word names has an alias (§4.2), and the old pool names and the words' pools are the same set.
   const aliases = has(tags.aliases.map((a: { pool: string }) => a.pool));
   const used = new Set<string>();
-  for (const w of words) if (!w.from) for (const p of w.pool as string[]) used.add(p.split("@")[0]);
+  for (const w of words) if (!provenance.words[w.id as string]) for (const p of w.pool as string[]) used.add(p.split("@")[0]);
   assert.deepEqual([...used].filter((p) => !aliases.has(p)), []);
 });
 
 test("tables are what npm run tables builds from today's data", () => {
-  const built = buildAll().tables;
+  const { runtime: built, provenance: prov } = split(buildAll().tables);
+  assert.equal(stable(prov), stable(provenance));
   assert.equal(stable(built.shapes.shapes), stable(shapes));
   assert.equal(stable(built.words.words), stable(words));
   assert.equal(stable(built.regions), stable(regions));
@@ -129,7 +135,7 @@ test("parity: the region and biome rows of every old table, rebuilt from regions
 });
 
 test("parity: every culture and base shape list, rebuilt from shapes.json", () => {
-  const nw = listsFromRows(shapes as never);
+  const nw = listsFromRows(shapesFrom as never);
   const old = oldListMap();
   assert.deepEqual([...nw.keys()].sort(), [...old.keys()].sort());
   const bad: string[] = [];
@@ -139,7 +145,7 @@ test("parity: every culture and base shape list, rebuilt from shapes.json", () =
 
 test("parity: every vocabulary pool, as poolEntries would see it, rebuilt from words.json", () => {
   const { pools } = oldPools();
-  const back = poolsFromRows(words.filter((w) => !w.from) as never, Object.keys(pools));
+  const back = poolsFromRows(words.filter((w) => !provenance.words[w.id as string]) as never, Object.keys(pools));
   const bad: string[] = [];
   for (const [name, p] of Object.entries(pools)) {
     const a = stable({ entries: p.entries, cultureExtra: p.cultureExtra ?? null });
@@ -150,7 +156,7 @@ test("parity: every vocabulary pool, as poolEntries would see it, rebuilt from w
 });
 
 test("parity: own fills, biome lists, name words, place-shape words and world lists, rebuilt from words.json", () => {
-  for (const [key, source] of Object.entries(OTHER_SOURCES)) assert.equal(stable(source.fromRows(words as never)), stable(source.old()), key);
+  for (const [key, source] of Object.entries(OTHER_SOURCES)) assert.equal(stable(source.fromRows(wordsFrom as never)), stable(source.old()), key);
 });
 
 test("parity: the roles are the labels of fill.json", () => {

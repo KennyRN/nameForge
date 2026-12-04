@@ -13,13 +13,24 @@ export const MODULE_SETTING = {
 export const SETTING_MODULE = Object.fromEntries(Object.entries(MODULE_SETTING).map(([m, s]) => [s, m]));
 const VIEW_OF_MODULE = (m) => (["seasLakes", "coastsIslands", "seaCharts", "hyperCharts"].includes(m) ? "waters" : m === "routeNames" ? "routes" : ["lands", "riversInland", "hillsValleys", "farmland", "starsSpace"].includes(m) ? "places" : "wilds");
 
+/** Cultures a mix draws together (`CELTIC_MIX`, `MIX_HALVES`): their shapes keep their order among one another. */
+export const LOOKUP_SETS = [["celtic", "welsh", "scottish", "irish", "cornish"], ["iberian", "spanish", "portuguese"], ["greek-byzantine", "greek", "byzantine"], ["steppe", "turkic", "mongol"], ["arabic-persian", "arabic", "persian"]];
+
 /** The sources: a base list per module and kind, and a flat culture list. `from` names the old file or section. */
 export function oldShapeLists() {
   const W = readJson("src/data/wilds.json"), T = readJson("src/data/waters.json"), P = readJson("src/data/places.json"), R = readJson("src/data/route-names.json"), N = readJson("src/data/north5a.json");
   const lists = [];
-  const base = (from, shapes, moduleOf) => { for (const [m, kinds] of Object.entries(shapes)) for (const [kind, list] of Object.entries(kinds)) lists.push({ from, module: moduleOf ?? m, kind, owner: "", entries: list }); };
+  // The entries in the order the old files list them (a culture list interleaves cultures), for the build.
+  const stream = [];
+  const base = (from, shapes, moduleOf) => {
+    for (const [m, kinds] of Object.entries(shapes)) for (const [kind, list] of Object.entries(kinds)) {
+      lists.push({ from, module: moduleOf ?? m, kind, owner: "", entries: list });
+      for (const entry of list) stream.push({ from, module: moduleOf ?? m, kind, owner: "", entry });
+    }
+  };
   const cultures = (from, list, moduleOf) => {
     const by = new Map();
+    for (const s of list) { stream.push({ from, module: moduleOf ?? s.module, kind: s.kind, owner: s.culture, entry: s }); }
     for (const s of list) { const k = `${moduleOf ?? s.module}|${s.kind}|${s.culture}`; if (!by.has(k)) by.set(k, []); by.get(k).push(s); }
     for (const [k, entries] of by) { const [module, kind, owner] = k.split("|"); lists.push({ from, module, kind, owner, entries }); }
   };
@@ -31,11 +42,12 @@ export function oldShapeLists() {
   base("places/shapes", P.shapes);
   cultures("places/cultureShapes", P.cultureShapes);
   // Route shapes are one list per kind, with no module key.
-  for (const [kind, list] of Object.entries(R.shapes)) lists.push({ from: "routes/shapes", module: "routeNames", kind, owner: "", entries: list });
+  for (const [kind, list] of Object.entries(R.shapes)) { lists.push({ from: "routes/shapes", module: "routeNames", kind, owner: "", entries: list }); for (const entry of list) stream.push({ from: "routes/shapes", module: "routeNames", kind, owner: "", entry }); }
   cultures("routes/cultureShapes", R.cultureShapes, "routeNames");
   cultures("north5a/wilds", N.wilds.cultureShapes);
   cultures("north5a/waters", N.waters.cultureShapes);
   cultures("north5a/routes", N.routes.cultureShapes, "routeNames");
+  lists.stream = stream;
   return lists;
 }
 
@@ -77,18 +89,20 @@ export function buildShapes() {
   const maps = keyMaps();
   const items = [];
   const meta = new Map();
-  for (const l of lists) for (const entry of l.entries) {
+  for (const l of lists.stream) {
     const group = `${l.from}|${l.module}|${l.kind}`;
     meta.set(group, l);
-    items.push({ owner: l.owner, group, entry: toRow(l, entry, maps) });
+    items.push({ owner: l.owner, group, entry: toRow(l, l.entry, maps) });
   }
-  const rows = collapse(items);
+  const rows = collapse(items, (owner) => LOOKUP_SETS.find((set) => set.includes(owner))?.[0] ?? null);
   const nextId = ids();
   const out = rows.map(({ entry, owners, group }) => {
     const l = meta.get(group);
     const setting = MODULE_SETTING[l.module];
     const row = { id: nextId(`${l.from}.${setting}.${l.kind}.${slug(entry.p)}`), p: entry.p, feature: [l.kind], setting: { [setting]: 1 } };
     const named = owners.filter((o) => o !== "");
+    // A base-list shape with a `c` of its own (a culture group) is told from a culture's shapes by `base`.
+    if (!named.length && "c" in entry) row.base = true;
     if (named.length) {
       if (named.length !== owners.length) throw new Error("a row shared by a culture and by the base list");
       if ("c" in entry) throw new Error(`culture shape with its own c: ${entry.p}`);
@@ -118,7 +132,7 @@ export function listsFromRows(rows) {
     const setting = Object.keys(r.setting)[0];
     const l = { from: r.from, module: SETTING_MODULE[setting], kind: r.feature[0] };
     const entry = { ...r };
-    for (const k of ["id", "feature", "setting", "src", "from"]) delete entry[k];
+    for (const k of ["id", "feature", "setting", "src", "from", "base"]) delete entry[k];
     let owners = [""];
     if (isCultureFrom(r.from)) { owners = entry.c; delete entry.c; }
     return { l, entry, owners };
