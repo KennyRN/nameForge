@@ -2,7 +2,7 @@
 // A module's own shapes and the shared pools it reads are counted as the wild lands' are; so are the
 // entries it borrows from a retired engine (the British generics and the colonial groups a kind's
 // `sources` name), which count for the module that borrows them, as shared pools do.
-import coloniaData from "../data/colonial-shapes.json";
+import { COLONIAL_FILE as coloniaData } from "../tableData";
 import { PLACES_FILE as placesData, WILDS_FILE as wildsData } from "../tableData";
 import { mergeRegionColumns, NORTH } from "../northData";
 import { type CoverageAdapter, type CoverageRow, at, byKindRows, listRows, makeRow, profileKeys, regionMultipliers, vocabularyRows, NORTH_ROSTER, SHARED_ROSTER } from "../coverageRows";

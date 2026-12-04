@@ -8,6 +8,7 @@
 
 import { type Biome, type BiomeList, BIOMES, BRITAIN, findBiome, SPACE_BIOMES, TERRAIN_CHOICES, type Terrain, type Weighted } from "./biomes";
 import { COLONIAL_DATA } from "./colonialShapes";
+import { once } from "./tableData";
 import type { NameWordEntry } from "./names/engine";
 import { wordTable } from "./names/starterTemplates";
 import { parseWordList, type PackLine } from "./packs/wordList";
@@ -140,10 +141,10 @@ export function parseBiomePackContent(content: string, fallbackName = "Biome"): 
 
 // ── Applying a pack to its base ─────────────────────────────────────────────
 
-const groupIds = new Map<string, string>([
+const groupIds = once(() => new Map<string, string>([
   ...PLACE_SHAPE_DATA.groups.flatMap((g) => [[norm(g.id), g.id] as const, [norm(g.label), g.id] as const]),
   ...COLONIAL_DATA.groups.flatMap((g) => [[norm(g.id), g.id] as const, ...(g.label ? [[norm(g.label), g.id] as const] : [])]),
-]);
+]));
 
 /** "{Terrain}: land", "Coasts – short water" → terrain token and part. */
 function terrainHeading(heading: string): { terrain: string; part: TerrainPart } | null {
@@ -241,7 +242,7 @@ export function applyBiomePack(base: Biome, pack: BiomePackFile, path?: string):
       continue;
     }
     if (h === "shape groups" || h === "shape generics") {
-      const record = Object.fromEntries(section.words.map(([w, n]) => [h === "shape groups" ? (groupIds.get(norm(w)) ?? w) : w, n]));
+      const record = Object.fromEntries(section.words.map(([w, n]) => [h === "shape groups" ? (groupIds().get(norm(w)) ?? w) : w, n]));
       const target = h === "shape groups" ? "groups" : "generics";
       if (recordKey(record) !== recordKey(base.shapeMultipliers[target])) b.shapeMultipliers[target] = record;
       continue;
@@ -287,7 +288,7 @@ export function applyBiomePack(base: Biome, pack: BiomePackFile, path?: string):
       // A custom terrain's shape multipliers (built-in terrains keep §2.7).
       const custom = customTerrains.find((t) => t.id === tid);
       if (!custom) continue;
-      const record = Object.fromEntries(section.words.map(([w, n]) => [th.part === "shape groups" ? (groupIds.get(norm(w)) ?? w) : w, n]));
+      const record = Object.fromEntries(section.words.map(([w, n]) => [th.part === "shape groups" ? (groupIds().get(norm(w)) ?? w) : w, n]));
       custom.shapeMultipliers = { ...custom.shapeMultipliers, [th.part === "shape groups" ? "groups" : "generics"]: record };
     }
   }

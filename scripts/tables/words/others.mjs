@@ -1,6 +1,7 @@
 // Single tables brief §4.3 (M1): the word sources that are not vocabulary pools. Each source reads its old file, gives its rows, and rebuilds the old lists from the rows.
 // Rows from these sources carry `from`. A source's rows are written in its own order, so each owner's list keeps its old order (see `collapse`).
 import { collapse, expand, readJson } from "../lib.mjs";
+import { grammarWords } from "../grammar/build.mjs";
 
 const title = (s) => s.replace(/(^|[ -])([a-z])/g, (_m, a, b) => a + b.toUpperCase());
 const ordered = (obj) => Object.entries(obj);
@@ -234,4 +235,4 @@ export const world = {
 };
 void ordered;
 // The world settlement lists are rows of step 3C (scripts/tables/settlement/), with every other list and size map of the settlement files.
-export const OTHER_SOURCES = { fills, biomes, nameWords, shapeWords };
+export const OTHER_SOURCES = { fills, biomes, nameWords, shapeWords, grammarWords };

@@ -6,7 +6,7 @@
 // that is a naming tradition's job. Britain is a biome too, made from the built-in lists.
 
 import { BIOMES_FILE as biomeData } from "./tableData";
-import nameWordData from "./data/name-words.json";
+import { NAME_WORDS_FILE as nameWordData, lazy, once } from "./tableData";
 import terrainData from "./data/terrains.json";
 import type { NameWordEntry } from "./names/engine";
 import type { SpaceScale } from "./space/scale";
@@ -128,7 +128,7 @@ interface BiomeData {
 }
 
 const BIOME_DATA = biomeData as unknown as BiomeData;
-const NAME_WORD_LISTS = (nameWordData as unknown as { categories: Record<string, NameWordEntry[]> }).categories;
+const NAME_WORD_LISTS = lazy(() => (nameWordData as unknown as { categories: Record<string, NameWordEntry[]> }).categories);
 
 /** The eight built-in terrains in order (Land brief §2.0). */
 export const TERRAINS: readonly TerrainId[] = BIOME_DATA.terrains;
@@ -165,27 +165,32 @@ export const BIOMES: readonly Biome[] = BIOME_DATA.biomes.map(normalise);
 export const BRITAIN: Biome = (() => {
   const b = BIOME_DATA.britain;
   const base = BIOMES.find((x) => x.id === b.inherits)!;
-  const entries: Record<string, NameWordEntry[]> = {};
-  const lists: Partial<Record<BiomeList, Weighted[]>> = {};
-  for (const [list, category] of Object.entries(b.builtInLists)) {
-    const items = NAME_WORD_LISTS[category] ?? [];
-    entries[list] = items;
-    if (list !== "shortLand" && list !== "shortWater") lists[list as BiomeList] = items.map((e): Weighted => [e.modern, 1]);
-  }
+  // Britain's lists are the built-in name words, read (and so the tables built) when one is first used, not when the plugin loads.
+  const built = once(() => {
+    const entries: Record<string, NameWordEntry[]> = {};
+    const lists: Partial<Record<BiomeList, Weighted[]>> = {};
+    for (const [list, category] of Object.entries(b.builtInLists)) {
+      const items = NAME_WORD_LISTS[category] ?? [];
+      entries[list] = items;
+      if (list !== "shortLand" && list !== "shortWater") lists[list as BiomeList] = items.map((e): Weighted => [e.modern, 1]);
+    }
+    return { entries, lists };
+  });
   // `base` keeps its lists lazy (a spread would read them, and so build the tables, when the plugin loads).
   const britain = lazyCopy(base, {});
   const own = {
-    ...lists,
     id: b.id,
     label: b.label,
     phrase: b.phrase,
     guide: b.guide,
     shapeMultipliers: { groups: {}, generics: {} },
-    entries,
     terrainTags: b.terrainTags,
   };
   // A list the table gave `base` is read-only (a getter), so each of Britain's own is defined afresh.
   for (const [k, v] of Object.entries(own)) Object.defineProperty(britain, k, { value: v, enumerable: true, writable: true, configurable: true });
+  const lazily = (k: string, get: () => unknown) => Object.defineProperty(britain, k, { get, set: (v) => Object.defineProperty(britain, k, { value: v, enumerable: true, writable: true, configurable: true }), enumerable: true, configurable: true });
+  lazily("entries", () => built().entries);
+  for (const list of Object.keys(b.builtInLists)) if (list !== "shortLand" && list !== "shortWater") lazily(list, () => built().lists[list as BiomeList]);
   return britain;
 })();
 

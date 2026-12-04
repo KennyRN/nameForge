@@ -4,7 +4,7 @@
 // and render) use a second stream derived from the seed, so the shapes behind a batch of names are
 // the shape generator's own batch for the same seed and settings.
 
-import nameWordData from "../data/name-words.json";
+import { NAME_WORDS_FILE as nameWordData, once } from "../tableData";
 import { availableTerrains, type Biome, type BiomeCatalogue, biomeEntries, BRITAIN, BUILT_IN_BIOMES, environmentMultipliers, isBuiltInBritain, shortWords, SLOT_LISTS, terrainWeights } from "../biomes";
 import { mulberry32 } from "../markov";
 import { type SectionRequest } from "../packs/sections";
@@ -318,12 +318,12 @@ type Fill =
   /** `label`: the rendered placeholder text, chosen once (§5); `native`: a native flora or fauna placeholder (§6). */
   | { kind: "placeholder"; categoryId: string; label: string; native?: boolean };
 
-const categoryLabels = new Map([
+const categoryLabels = once(() => new Map([
   ...PLACE_SHAPE_DATA.categories.map((c) => [c.id, c.label.toLowerCase()] as const),
   ...COLONIAL_DATA.categories.map((c) => [c.id, c.label.toLowerCase()] as const),
   ["local-settlement-word", "local settlement word"],
   ["local-market-word", "local market word"],
-]);
+]));
 /** §9.3 local generics: words come from a linked word list; always fused to the specific. */
 const LOCAL_GENERICS = new Set(["local-settlement-word", "local-market-word"]);
 const DIRECTIONS = ["north", "south", "east", "west"];
@@ -348,8 +348,8 @@ function pluralise(word: string): string {
 /** A placeholder's rendered text for categories that are never split (local generics, §5.1 renames). */
 /** Northern Europe brief 5c §13.1: the bracket labels (lower case, no brackets) a name slot can render as a placeholder. */
 export const placeholderLabelsOf = (categoryId: string): string[] =>
-  SPLIT_LABELS[categoryId] ?? [(RENDER_LABELS[categoryId] ?? categoryLabels.get(categoryId) ?? categoryId).toLowerCase()];
-const placeholderText = (categoryId: string) => `[${RENDER_LABELS[categoryId] ?? categoryLabels.get(categoryId) ?? categoryId}]`;
+  SPLIT_LABELS[categoryId] ?? [(RENDER_LABELS[categoryId] ?? categoryLabels().get(categoryId) ?? categoryId).toLowerCase()];
+const placeholderText = (categoryId: string) => `[${RENDER_LABELS[categoryId] ?? categoryLabels().get(categoryId) ?? categoryId}]`;
 
 function pickWeighted<T>(items: [T, number][], rng: () => number): T {
   const total = items.reduce((n, [, w]) => n + w, 0);

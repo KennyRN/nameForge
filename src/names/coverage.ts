@@ -1,6 +1,6 @@
 // Coverage adapters for exploration into new lands and expansion into settled lands (shared lens
 // brief §6.1): the colonial shape tables of colonial-shapes.json.
-import colonialData from "../data/colonial-shapes.json";
+import { COLONIAL_FILE as colonialData } from "../tableData";
 import { type CoverageAdapter, type CoverageRow, makeRow } from "../coverageRows";
 
 type R = Record<string, unknown>;

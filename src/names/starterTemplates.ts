@@ -5,6 +5,7 @@ import { COLONIAL_DATA } from "../colonialShapes";
 import { PLACE_SHAPE_DATA } from "../placeShapes";
 import { NAME_WORDS, type NameWordEntry } from "./engine";
 import type { RecipePartial } from "./recipe";
+import { once } from "../tableData";
 
 export interface StarterRecipe {
   name: string;
@@ -144,10 +145,10 @@ export const STARTER_WORD_LISTS: StarterWordList[] = [
   },
 ];
 
-const LABELS = new Map<string, string>([
+const LABELS = once(() => new Map<string, string>([
   ...PLACE_SHAPE_DATA.categories.map((c) => [c.id, c.label] as const),
   ...COLONIAL_DATA.categories.map((c) => [c.id, c.label] as const),
-]);
+]));
 
 const FUSES_COLUMN: Record<NameWordEntry["fuses"], string> = {
   yes: "Yes",
@@ -170,6 +171,6 @@ export function wordTable(entries: NameWordEntry[]): string {
 
 /** The body of a word-list template: one ## section per category, then its description. */
 export function starterWordListBody(list: StarterWordList): string {
-  const sections = list.categories.map((id) => `## ${LABELS.get(id) ?? id}\n\n${wordTable(NAME_WORDS.categories[id] ?? [])}`);
+  const sections = list.categories.map((id) => `## ${LABELS().get(id) ?? id}\n\n${wordTable(NAME_WORDS.categories[id] ?? [])}`);
   return `${list.description}\n\n${sections.join("\n\n")}`;
 }

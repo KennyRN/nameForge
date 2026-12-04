@@ -25,6 +25,7 @@ import { applyRecipeTemplate, type NameMode, readRecipe, type RecipePartial, typ
 import { needsItems, resolveWordListItems, toNameWordEntry } from "./names/wordListSource";
 import { PLACE_SHAPE_DATA } from "./placeShapes";
 import { COLONIAL_DATA } from "./colonialShapes";
+import { once } from "./tableData";
 import { type RecipeTakeoverInput, resolveRecipeTakeover } from "./takeover/recipe";
 import { activeSlots, type SlotPart, type SlotSources } from "./names/slotSentence";
 import { isModulePresetContent, parseModulePreset, readTribalPresetSource, tribalPresetDraw, tribalPresetSlot } from "./presets";
@@ -57,12 +58,12 @@ export function parseRecipeContent(content: string, catalogue?: BiomeCatalogue):
 const NATIVE_PACK_CATEGORIES = ["native-place-name", "native-people-or-tribe"];
 
 /** Labels used to match word-list sections (§9.2), including colonial categories and local generics (§9.3). */
-const categoryLabels = new Map<string, string>([
+const categoryLabels = once(() => new Map<string, string>([
   ...PLACE_SHAPE_DATA.categories.map((c) => [c.id, c.label] as const),
   ...COLONIAL_DATA.categories.map((c) => [c.id, c.label] as const),
   ["local-settlement-word", "Local settlement word"],
   ["local-market-word", "Local market word"],
-]);
+]));
 
 export interface LoadedRecipe {
   recipe: RecipeSettings;
@@ -226,7 +227,7 @@ export class RecipeHost {
         this.notices.add(`Template “${list.templateOf}” for word list “${target}” is missing.`);
       }
     }
-    const label = categoryLabels.get(categoryId) ?? categoryId;
+    const label = categoryLabels().get(categoryId) ?? categoryId;
     const section = wordListSection(list.list, label);
     if (section === null) {
       this.notices.add(`“${target}” has no “${label}” section; using the built-in list.`);

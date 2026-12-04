@@ -1,11 +1,11 @@
 // Colonial place-name shape generator (parts 2 and 2a).
 //
 // Same idea as part 1 (placeShapes.ts): outputs the semantic *shape* of a colonial place name,
-// never a name. Data lives in ./data/colonial-shapes.json, which references part 1 generics and
+// never a name. The grammar lives in src/data/tables/grammars.json (read through ./tableData), which references part 1 generics and
 // categories by id rather than copying them. Every weight is tier × tradition × context (§2.2).
 // No Obsidian dependency, so it runs (and is tested) under plain Node.
 
-import colonialData from "./data/colonial-shapes.json";
+import { COLONIAL_FILE as colonialData, lazyArray, once } from "./tableData";
 import { biomeInline, findBiome } from "./biomes";
 import type { SpaceScale } from "./space/scale";
 import { affixFormAllowed, genericAllowed, spaceSiteAllowed, type SizeKey } from "./settlement/data";
@@ -148,7 +148,7 @@ export interface ColonialData {
 export const COLONIAL_DATA = colonialData as unknown as ColonialData;
 
 /** General first, then the traditions in reference order. */
-export const COLONIAL_TRADITIONS: readonly ColonialTradition[] = [COLONIAL_DATA.general, ...COLONIAL_DATA.traditions];
+export const COLONIAL_TRADITIONS: readonly ColonialTradition[] = lazyArray(() => [COLONIAL_DATA.general, ...COLONIAL_DATA.traditions]);
 
 export function colonialContexts(part: ColonialPart): readonly ColonialContext[] {
   return COLONIAL_DATA.contexts[part];
@@ -160,17 +160,15 @@ export function isTraditionAvailable(traditionId: string, part: ColonialPart): b
 
 // ── Profiles ────────────────────────────────────────────────────────────────
 
-const NEW_GROUP_SIDES = new Map(
-  COLONIAL_DATA.groups.filter((g) => !g.inherited).map((g) => [g.id, g.side ?? "settlement"]),
-);
-const PART1_GROUPS = new Map(PLACE_SHAPE_DATA.groups.map((g) => [g.id, g]));
+const newGroupSides = once(() => new Map(COLONIAL_DATA.groups.filter((g) => !g.inherited).map((g) => [g.id, g.side ?? "settlement"])));
+const part1Groups = once(() => new Map(PLACE_SHAPE_DATA.groups.map((g) => [g.id, g])));
 
 function genericIdOf(entry: ColonialGroup["generics"][number]): string {
   return typeof entry === "string" ? entry : entry.id;
 }
 
 function groupSide(group: ColonialGroup): "settlement" | "landscape" {
-  return group.inherited ? PART1_GROUPS.get(group.id)!.side : NEW_GROUP_SIDES.get(group.id)!;
+  return group.inherited ? part1Groups().get(group.id)!.side : newGroupSides().get(group.id)!;
 }
 
 /** Category → tier for one colonial generic (§5). Unlisted categories are Unlikely. */
@@ -181,7 +179,7 @@ export function resolveColonialProfile(group: ColonialGroup, genericId: string, 
 
   if (group.inherited) {
     // Part 1 tiers (with part 1's per-generic exceptions), minus excluded categories.
-    const part1 = resolveProfile(PART1_GROUPS.get(group.id) as ShapeGroup, genericId);
+    const part1 = resolveProfile(part1Groups().get(group.id) as ShapeGroup, genericId);
     for (const [id, tier] of part1) if (tiers.has(id)) tiers.set(id, tier);
     for (const [id, tier] of Object.entries(group.set ?? {})) tiers.set(id, tier);
   } else if (group.profile) {
@@ -287,11 +285,11 @@ const COLONIAL_GENERIC_GROUPS = new Set(["colonial-settlement", "military-and-ad
 const LOCAL_GENERIC_GROUP = "local-generics";
 const EMPTY_SLOT = "empty-slot";
 
-const categoryFamily = new Map<string, string>([
+const categoryFamily = once(() => new Map<string, string>([
   ...PLACE_SHAPE_DATA.categories.map((c) => [c.id, c.family] as const),
   ...COLONIAL_DATA.categories.map((c) => [c.id, c.family] as const),
-]);
-const colonialCategoryIds = new Set(COLONIAL_DATA.categories.map((c) => c.id));
+]));
+const colonialCategoryIds = once(() => new Set(COLONIAL_DATA.categories.map((c) => c.id)));
 
 /** Derives the renaming type of a part 2a shape (§6.5). Exported for tests; never output. */
 export function deriveRenamingType(shape: ColonialShape, data: ColonialData = COLONIAL_DATA): RenamingType {
@@ -299,7 +297,7 @@ export function deriveRenamingType(shape: ColonialShape, data: ColonialData = CO
   const native = new Set(data.structures.nativeTreatment.categories);
   const hasNative = used.some((c) => native.has(c));
   const colonialSpecific = used.some(
-    (c) => (colonialCategoryIds.has(c) && COLONIAL_SPECIFIC_FAMILIES.has(categoryFamily.get(c) ?? "")) || c === "colonial-deity",
+    (c) => (colonialCategoryIds().has(c) && COLONIAL_SPECIFIC_FAMILIES.has(categoryFamily().get(c) ?? "")) || c === "colonial-deity",
   );
   const colonialGeneric = COLONIAL_GENERIC_GROUPS.has(shape.groupId);
   const localGeneric = shape.groupId === LOCAL_GENERIC_GROUP;
@@ -576,7 +574,7 @@ class ColonialShapeGenerator {
     }
 
     // Step 8: translation tag on a descriptive or living-thing specific.
-    if (usesSpecific && s.translationTag.categoryFamilies.includes(categoryFamily.get(shape.categoryId) ?? "")) {
+    if (usesSpecific && s.translationTag.categoryFamilies.includes(categoryFamily().get(shape.categoryId) ?? "")) {
       shape.translated = rng() < this.chance("translationTag", s.translationTag.chanceByPart[part]);
     }
 
@@ -594,16 +592,16 @@ class ColonialShapeGenerator {
 
 // ── Output ──────────────────────────────────────────────────────────────────
 
-const labels = new Map<string, string>([
+const labels = once(() => new Map<string, string>([
   ...PLACE_SHAPE_DATA.categories.map((c) => [c.id, c.label] as const),
   ...COLONIAL_DATA.categories.map((c) => [c.id, c.label] as const),
-]);
-const genericLabels = new Map<string, string>([
+]));
+const genericLabels = once(() => new Map<string, string>([
   ...PLACE_SHAPE_DATA.groups.flatMap((g) => g.generics.map((x) => [x.id, x.meaning] as const)),
   ...COLONIAL_DATA.groups.flatMap((g) =>
     g.generics.filter((x): x is Exclude<typeof x, string> => typeof x !== "string").map((x) => [x.id, x.meaning] as const),
   ),
-]);
+]));
 
 /**
  * The shape as text. With `fills` (names etymology, names-reference §4.9), each filled slot shows
@@ -616,8 +614,8 @@ export function formatColonialShape(
   const fillFor = (id: string) =>
     id === shape.categoryId ? fills.specific : id === shape.secondCategoryId ? fills.second : undefined;
   const category = (id: string, treatment?: NativeTreatment, fill = fillFor(id)) =>
-    `[${(labels.get(id) ?? "?").toLowerCase()}${treatment ? `, ${treatment}` : ""}${fill ? `: ${fill}` : ""}]`;
-  const generic = (id: string) => `[${(genericLabels.get(id) ?? "?").toLowerCase()}]`;
+    `[${(labels().get(id) ?? "?").toLowerCase()}${treatment ? `, ${treatment}` : ""}${fill ? `: ${fill}` : ""}]`;
+  const generic = (id: string) => `[${(genericLabels().get(id) ?? "?").toLowerCase()}]`;
   const specific = category(shape.categoryId, shape.treatments.specific);
   const the = (text: string) => (shape.definite ? `The ${text}` : text);
 

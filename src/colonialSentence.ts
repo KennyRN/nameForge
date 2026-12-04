@@ -6,6 +6,7 @@ import { biomeClashes, biomeMenuItems } from "./biomeMenus";
 import { contextPhrasesFor } from "./colonialWording";
 import { COLONIAL_DATA, COLONIAL_TRADITIONS } from "./colonialShapes";
 import { LENS_REGIONS } from "./lens";
+import { lazyArray } from "./tableData";
 import { PLACE_SHAPE_DATA, PLACE_SHAPE_REGIONS } from "./placeShapes";
 
 /** "General incomers", "Roman-themed incomers"; brackets and a trailing "Imperial" are dropped ("British-themed incomers"). */
@@ -21,12 +22,12 @@ export function explorersPhrase(id: string, label: string): string {
 }
 
 /** The feature choices: any, the two sides, then each group. */
-export const FEATURES: { id: string; label: string }[] = [
+export const FEATURES = lazyArray<{ id: string; label: string }>(() => [
   { id: "any", label: "Any feature" },
   { id: "settlement", label: "Settlement" },
   { id: "landscape", label: "Landscape" },
   ...PLACE_SHAPE_DATA.groups.map((g) => ({ id: g.id, label: g.label })),
-];
+] as { id: string; label: string }[]) as { id: string; label: string }[];
 
 /** The feature phrase within a sentence: "any feature", "settlement". */
 export function featurePhrase(feature: string): string {

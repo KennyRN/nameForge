@@ -1,7 +1,6 @@
 // Coverage adapter for native place names (shared lens brief §6.1): the British place names
 // (place-shapes.json and its words), and each world culture's named eras, templates and word lists.
-import placeShapeData from "../data/place-shapes.json";
-import placeWordData from "../data/place-shape-words.json";
+import { PLACE_SHAPES_FILE as placeShapeData, PLACE_SHAPE_WORDS_FILE as placeWordData } from "../tableData";
 import { WORLD_NAMES_FILE as worldData } from "../tableData";
 import { type CoverageAdapter, type CoverageRow, makeRow } from "../coverageRows";
 import { lensErasFor } from "../lens";

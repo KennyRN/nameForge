@@ -1,15 +1,14 @@
 // Place-name shape generator (part 1, plus regional weighting).
 //
 // Produces the semantic *shape* of a place name — e.g. "[domestic animal] + [river crossing]" —
-// never a name. All data lives in ./data/place-shapes.json (a portable transcription of the
-// reference document) and ./data/place-shape-regions.json (regional multipliers); this module
+// never a name. The grammar lives in src/data/tables/grammars.json, its words are word rows
+// (both read through ./tableData; the reference text is in scripts/tables/reference/), and ./data/place-shape-regions.json (regional multipliers); this module
 // holds only the weights and the generation rules. It has no Obsidian dependency, so it runs
 // (and is tested) under plain Node.
 
-import data from "./data/place-shapes.json";
+import { PLACE_SHAPES_FILE as data, PLACE_SHAPE_WORDS_FILE as wordData } from "./tableData";
 import { affixFormAllowed, genericAllowed, type SizeKey } from "./settlement/data";
 import regionData from "./data/place-shape-regions.json";
-import wordData from "./data/place-shape-words.json";
 import { mulberry32 } from "./markov";
 
 // ── Weights and probabilities ───────────────────────────────────────────────

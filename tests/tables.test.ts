@@ -224,3 +224,31 @@ test("runtime tables: src imports the compact copies and not the source tables",
   assert.match(text, /tables\/runtime\/words\.json/);
   assert.doesNotMatch(text, /from "\.\/data\/tables\/(shapes|words)\.json"/);
 });
+
+// ── §18.5 (step 3D): the borrowed grammars ───────────────────────────────────────────────────────────────────────────────────────────────────
+import { buildGrammars, oldFilesFromParts, oldFiles, REFERENCE_KEYS } from "../scripts/tables/grammar/build.mjs";
+
+const grammarsTable = load("grammars");
+const referenceOf = (name: string) => JSON.parse(readFileSync(`scripts/tables/reference/${name}.json`, "utf8"));
+const reference = { placeShapes: referenceOf("placeShapes"), colonialShapes: referenceOf("colonialShapes"), nameWords: referenceOf("nameWords") };
+
+test("parity: grammars.json, the reference text and the word rows rebuild place-shapes.json, colonial-shapes.json and name-words.json", () => {
+  const back = oldFilesFromParts(grammarsTable, reference, wordsFrom, OTHER_SOURCES.nameWords.fromRows(wordsFrom as never));
+  const old = oldFiles();
+  assert.deepEqual(back.placeShapes, old.placeShapes, "place-shapes.json");
+  assert.deepEqual(back.colonialShapes, old.colonialShapes, "colonial-shapes.json");
+  assert.deepEqual(back.nameWords, old.nameWords, "name-words.json");
+});
+
+test("grammars.json holds no reference text, and the files on disk are what the build writes", () => {
+  const found: string[] = [];
+  const walk = (v: unknown, path: string) => {
+    if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`));
+    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (REFERENCE_KEYS.has(k)) found.push(`${path}.${k}`); walk(x, `${path}.${k}`); }
+  };
+  walk(grammarsTable, "grammars");
+  assert.deepEqual(found.slice(0, 5), []);
+  const built = buildGrammars();
+  assert.deepEqual(built.grammars, grammarsTable);
+  assert.deepEqual(built.reference, reference);
+});

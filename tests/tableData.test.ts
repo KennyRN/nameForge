@@ -133,3 +133,18 @@ test("tableData: the settlement files come out as the old files, every template 
   assert.equal(stable(NORTH5B_FILE.settlement), stable(old("north5b").settlement));
   assert.deepEqual(Object.keys(WORLD_NAMES_FILE.cultures.map((c: { id: string }) => c.id)), Object.keys(old("world-place-names").cultures.map((c: { id: string }) => c.id)));
 });
+
+// ── Step 3D: the borrowed grammars ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+import { COLONIAL_FILE, NAME_WORDS_FILE, PLACE_SHAPES_FILE, PLACE_SHAPE_WORDS_FILE } from "../src/tableData";
+import { stripReference } from "../scripts/tables/grammar/build.mjs";
+
+const bare = (f: string) => { const { $comment: _c, version: _v, ...rest } = old(f); return rest; };
+test("tableData: the borrowed grammars are the old files, without their reference text", () => {
+  assert.equal(stable(PLACE_SHAPES_FILE), stable(stripReference(bare("place-shapes")).grammar), "place-shapes.json");
+  assert.equal(stable(COLONIAL_FILE), stable(stripReference(bare("colonial-shapes")).grammar), "colonial-shapes.json");
+  assert.equal(stable(NAME_WORDS_FILE), stable(stripReference(bare("name-words")).grammar), "name-words.json");
+});
+test("tableData: the shape words are place-shape-words.json, in order", () => {
+  assert.equal(stable(PLACE_SHAPE_WORDS_FILE), stable(bare("place-shape-words")));
+  assert.deepEqual(Object.keys(PLACE_SHAPE_WORDS_FILE.words), Object.keys(bare("place-shape-words").words));
+});

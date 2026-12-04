@@ -8,6 +8,7 @@ import regionsTable from "./data/tables/regions.json";
 import tagsTable from "./data/tables/tags.json";
 import configTable from "./data/tables/config.json";
 import urbanTable from "./data/tables/config-urban.json";
+import grammarsTable from "./data/tables/grammars.json";
 
 type Rec = Record<string, unknown>;
 type Row = Record<string, number>;
@@ -197,6 +198,9 @@ export function lazy<T extends object>(get: () => T): T {
     set: () => { throw new Error("The table data is read-only."); },
   });
 }
+
+/** A value built on first use: call it to read it. For maps and sets that the data builds. */
+export const once = <T>(make: () => T): (() => T) => { let value: T | undefined; return () => (value ??= make()); };
 
 /** An array built on first use that reads like the array itself (element and method reads, iteration, `length`). */
 export function lazyArray<T>(get: () => readonly T[]): readonly T[] {
@@ -393,3 +397,77 @@ export const TIER6C_FILE = urbanLazy("tier6c");
 export const TIER6D_FILE = urbanLazy("tier6d");
 export const SETTLEMENT_NAMES_FILE = urbanLazy("settlement-names");
 export const WORLD_NAMES_FILE = urbanLazy("world-place-names");
+
+// ── The borrowed grammars (§18.5, step 3D): place-shapes.json, colonial-shapes.json and name-words.json, as grammars.json (without their words and their reference text) plus word rows ──
+interface BorrowedWords {
+  nameCategories: Record<string, Rec[]>;
+  placeAffixForms: Record<string, Rec[]>;
+  colonialAffixForms: Record<string, Rec[]>;
+  colonialGenerics: Record<string, string[]>;
+  prefixForms: Record<string, string>;
+  prefixVariantForms: Record<string, { variant: string; prefix: string }>;
+  linkingWords: string[];
+  shapeWords: { words: Record<string, { words: string[]; plurals: string[] }>; rewrites: Rec[]; variants: Rec[] };
+}
+let borrowedBuilt: BorrowedWords | undefined;
+/** The words of the three files and of place-shape-words.json, from the word rows (their pools: "name-words/<category>", "shapeWord/<generic>", "affixForm/<place|colonial>/<id>" and so on). */
+const borrowedWords = (): BorrowedWords => {
+  if (borrowedBuilt) return borrowedBuilt;
+  const out: BorrowedWords = { nameCategories: {}, placeAffixForms: {}, colonialAffixForms: {}, colonialGenerics: {}, prefixForms: {}, prefixVariantForms: {}, linkingWords: [], shapeWords: { words: {}, rewrites: [], variants: [] } };
+  for (const row of wordRows()) {
+    const pools = row.pool;
+    if (!pools) continue;
+    const pool = pools[0];
+    const head = pool.charCodeAt(0);
+    // The first letters of the pools that matter: n(ame-words), s(hape…), a(ffixForm), c(olonialGeneric), p(refix…), l(inkingWord).
+    if (head !== 110 && head !== 115 && head !== 97 && head !== 99 && head !== 112 && head !== 108) continue;
+    const f = row.forms as { sg: string; pl?: string; alt?: string[]; trad?: string; tradForms?: string[] };
+    if (pool.startsWith("name-words/")) {
+      const { forms: _f, cat: _c, pool: _p, ...rest } = row as Rec;
+      const e: Rec = { modern: f.sg };
+      if (f.pl !== undefined) e.plural = f.pl;
+      e.forms = f.alt;
+      if (f.trad !== undefined) e.traditional = f.trad;
+      if (f.tradForms !== undefined) e.traditionalForms = f.tradForms;
+      const entry = { ...e, ...rest };
+      for (const p of pools) (out.nameCategories[p.slice(11)] ??= []).push(entry);
+    } else if (pool.startsWith("shapeWord/")) {
+      const g = pool.slice(10);
+      const w = (out.shapeWords.words[g] ??= { words: [], plurals: [] });
+      w.words.push(f.sg);
+      w.plurals.push(f.pl as string);
+    } else if (pool === "shapeRewrite") {
+      const rw = row.rw as { generic: string; structure: string; category: string };
+      out.shapeWords.rewrites.push({ generic: rw.generic, structure: rw.structure, category: rw.category, word: f.sg, plural: f.pl });
+    } else if (pool === "shapeVariant") out.shapeWords.variants.push({ generic: row.of, variant: f.sg, plural: f.pl, regions: row.r });
+    else if (pool.startsWith("affixForm/")) {
+      const [, which, id] = pool.split("/");
+      const form: Rec = { text: f.sg, position: row.pos };
+      if (row.slot !== undefined) form.slotCategory = row.slot;
+      ((which === "place" ? out.placeAffixForms : out.colonialAffixForms)[id] ??= []).push(form);
+    } else if (pool.startsWith("colonialGeneric/")) (out.colonialGenerics[pool.slice(16)] ??= []).push(f.sg);
+    else if (pool === "prefixForm") out.prefixForms[row.of as string] = f.sg;
+    else if (pool === "prefixVariant") out.prefixVariantForms[row.of as string] = { variant: row.var as string, prefix: f.sg };
+    else if (pool === "linkingWord") out.linkingWords.push(f.sg);
+  }
+  return (borrowedBuilt = out);
+};
+let grammarsParsed: Record<string, any> | undefined; // eslint-disable-line @typescript-eslint/no-explicit-any
+const grammarsPart = (name: string): Record<string, any> => ((grammarsParsed ??= parse(grammarsTable)) as Record<string, Record<string, any>>)[name]; // eslint-disable-line @typescript-eslint/no-explicit-any
+/** `place-shapes.json`: the grammar with the affix forms put back (no reference text). */
+export const PLACE_SHAPES_FILE: Record<string, any> = lazy(() => { // eslint-disable-line @typescript-eslint/no-explicit-any
+  const g = grammarsPart("placeShapes");
+  return { ...g, affixes: (g.affixes as Rec[]).map((a) => ({ ...a, forms: borrowedWords().placeAffixForms[a.id as string] })) };
+});
+/** `place-shape-words.json`: the shape words, rewrites and variants. */
+export const PLACE_SHAPE_WORDS_FILE: Record<string, any> = lazy(() => borrowedWords().shapeWords); // eslint-disable-line @typescript-eslint/no-explicit-any
+/** `colonial-shapes.json`: the grammar with the colonial affix forms put back. */
+export const COLONIAL_FILE: Record<string, any> = lazy(() => { // eslint-disable-line @typescript-eslint/no-explicit-any
+  const g = grammarsPart("colonialShapes");
+  return { ...g, affixTypes: Object.fromEntries(Object.entries(g.affixTypes as Record<string, Rec>).map(([k, a]) => [k, { ...a, forms: borrowedWords().colonialAffixForms[k] }])) };
+});
+/** `name-words.json`: the category words, the fusion rules, the colonial generics, the prefix forms and the linking words. */
+export const NAME_WORDS_FILE: Record<string, any> = lazy(() => { // eslint-disable-line @typescript-eslint/no-explicit-any
+  const b = borrowedWords();
+  return { categories: b.nameCategories, ...grammarsPart("nameWords"), colonialGenerics: b.colonialGenerics, prefixForms: b.prefixForms, prefixVariantForms: b.prefixVariantForms, linkingWords: b.linkingWords };
+});
