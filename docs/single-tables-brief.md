@@ -331,3 +331,18 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
 | `contents.candidates` | 5 | One name is being chosen, so the candidates should fit in a single glance: three to five chunks. Rerolling costs nothing. |
 | `contents.anchorShare` | a third | Unchanged. |
 | `lexicon.richPlaceShare` | 0.2 | Joining the rich colours at full weight would give them 39% of land colour draws, against today's basic palette. A fifth keeps them occasional outside high fantasy and the grand and strange tones. |
+
+## 16. Amendment, 4 December 2026: decisions after milestone 1
+
+1. **Missing region values.** Milestones 2 and 3 keep today's two readings: a code in a row's `unset` list reads 1 in `regionMult` and 0 in `regionWeighted`. Milestone 4 replaces `unset` with explicit values. The 13 rows are British dialect rows, and the nine newer codes are Scandinavian and German regions, so they get **0** there: British dialect forms don't belong in those regions. The output change is listed.
+2. **Words read by land and sea.** A word's `bt` may be a list. Each engine applies the first tag in the list that belongs to its own tag set: land tags for the land and place engines, sea tags (`sea…`) for the waters engine. Flamingo, Bitter and Salt carry `["dry", "seaDry"]`.
+3. **Accepted from milestone 1:**
+   - tier 6b–6d fills use `setting`, with `s` mapped to `sea`;
+   - the `route` setting;
+   - the role group `other` (battle, event, ship);
+   - the four main-setting overrides (hill, ridge, pool, deep), reviewed in milestone 5.
+4. **Milestone 5 also:**
+   - puts the 32 pools in the fallback `word` category into real categories before any pool alias retires;
+   - collapses culture-shape rows that differ only in `c`. Milestone 1 left 3,860 such rows in 1,244 groups, presumably to keep each culture's draw order. Collapsing them may reorder draws, so it waits until output may change.
+5. **Scope moves.** Sacred places (`deity-names.json`), the borrowed British and colonial definitions (`place-shapes.json`, `colonial-shapes.json`) and the urban modules are converted **and** switched in milestone 3. Milestone 2 covers only what milestone 1 converted.
+6. **Runtime size.** The runtime tables don't carry build-only fields. `from` moves to a provenance file under `scripts/tables/`, which nothing in `src/` imports. Every milestone reports the size of `main.js` before and after. `minify` stays off, as in Obsidian's sample plugin.
