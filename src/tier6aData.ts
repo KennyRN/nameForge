@@ -6,6 +6,7 @@ import tier6b from "./data/tier6b.json";
 import tier6c from "./data/tier6c.json";
 import tier6d from "./data/tier6d.json";
 import type { NorthWorldCulture } from "./northData5b";
+import { TIER6B_OWN_FILLS } from "./tableData";
 
 interface NewEra {
   id: string;
@@ -45,7 +46,7 @@ const mergeEras = (a: Record<string, NewEra[]>, b: Record<string, NewEra[]>): Re
 };
 /** Batches 6a and 6b together: the settlement names of both. */
 /** Second pass (brief §12 §3): the 6b cultures' own fills, by culture and kind (trees, plants, birds, beasts, water). */
-export const TIER6B_FILLS: Record<string, Record<string, string[]>> = { ...(tier6b as unknown as { fills: Record<string, Record<string, string[]>> }).fills, ...(tier6c as unknown as { fills: Record<string, Record<string, string[]>> }).fills, ...(tier6d as unknown as { fills: Record<string, Record<string, string[]>> }).fills };
+export const TIER6B_FILLS: Record<string, Record<string, string[]>> = TIER6B_OWN_FILLS;
 export const TIER6A_DATA: Tier6a = {
   settlement: {
     cultures: [...A.settlement.cultures, ...B.settlement.cultures, ...C.settlement.cultures, ...D.settlement.cultures],

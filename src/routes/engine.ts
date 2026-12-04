@@ -15,7 +15,7 @@ import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
 import { drawScale, scalesFor, SPACE_DATA, validScale, type ScaleChoice, type SpaceScale } from "../space/scale";
 import { dropStarWord } from "../space/stars";
-import routeData from "../data/route-names.json";
+import { ROUTE_FILE as routeData } from "../tableData";
 import { TIER6A_GROUPS, TIER6A_LABELS, withTier6a } from "../tier6a";
 import { BYNAMES_DATA, entryForm, holyNamesIn, stripPlural, townSource } from "../bynames/engine";
 import {

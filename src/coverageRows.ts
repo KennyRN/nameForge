@@ -3,7 +3,7 @@
 // reads a note or touches Obsidian. Adapters read the JSON tables and return rows.
 
 import { withTier6aKeys } from "./tier6a";
-import routeData from "./data/route-names.json";
+import { ROUTE_FILE as routeData } from "./tableData";
 import { SETTLEMENT_VOCAB } from "./settlement/vocab";
 import {
   LENS_CULTURE_GROUPS,

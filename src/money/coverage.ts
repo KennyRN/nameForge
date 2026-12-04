@@ -1,7 +1,7 @@
 // Coverage adapter for money and coins (shared lens brief §6.1).
 import "../lexiconWiring";
 import moneyData from "../data/money-names.json";
-import vocabData from "../data/settlement-vocab.json";
+import { VOCAB_FILE as vocabData } from "../tableData";
 import { type CoverageAdapter, type CoverageRow, at, listRows, profileKeys, vocabularyRows } from "../coverageRows";
 import { north5cRows } from "../north5cCoverage";
 import { addNorth5c } from "../north5c";

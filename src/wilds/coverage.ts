@@ -1,5 +1,5 @@
 // Coverage adapters for the six wild lands modules (shared lens brief §6.1).
-import wildsData from "../data/wilds.json";
+import { WILDS_FILE as wildsData } from "../tableData";
 import { mergeRegionColumns, NORTH } from "../northData";
 import { type CoverageAdapter, type CoverageRow, at, byKindRows, listRows, makeRow, profileKeys, regionMultipliers, vocabularyRows, NORTH_ROSTER } from "../coverageRows";
 

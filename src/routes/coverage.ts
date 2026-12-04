@@ -1,6 +1,6 @@
 // Coverage adapter for route names (shared lens brief §6.1): its shape tables, its culture shapes and
 // the shared pools it reads, as rows. Pure: it reads data and runs nothing.
-import routeData from "../data/route-names.json";
+import { ROUTE_FILE as routeData } from "../tableData";
 import { mergeRegionColumns, NORTH } from "../northData";
 import { type CoverageAdapter, type CoverageRow, at, byKindRows, listRows, makeRow, regionMultipliers, vocabularyRows, NORTH_ROSTER } from "../coverageRows";
 

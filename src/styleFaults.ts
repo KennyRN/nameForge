@@ -3,7 +3,7 @@
 
 import { inCultureGroup } from "./lens";
 import { styleFor } from "./styleLayer";
-import vocabData from "./data/settlement-vocab.json";
+import { VOCAB_FILE as vocabData } from "./tableData";
 import vesselData from "./data/vessels.json";
 import lensData from "./data/lens.json";
 import airLandData from "./data/vehicles-air-land.json";

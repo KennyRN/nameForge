@@ -4,9 +4,8 @@
 // No Obsidian imports.
 
 import { creatureAllowed, styleAllows, styleFor, styleWords, type StyleRoute } from "../styleLayer";
-import vocabData from "../data/settlement-vocab.json";
-import { CELTIC_MIX, CELTIC_MIX_WEIGHT, NORTH } from "../northData";
-import { NORTH5B } from "../northData5b";
+import { VOCAB_FILE as vocabData } from "../tableData";
+import { CELTIC_MIX, CELTIC_MIX_WEIGHT } from "../northData";
 import { FILL_KIND, FILL_POOLS, splitFill, MIX_HALF_WEIGHT, MIX_HALVES, OWN_FILL_CULTURES } from "../tier6a";
 import { TIER6B_FILLS } from "../tier6aData";
 import { creatureWord, creaturesFor, type Habitat } from "../creatures";
@@ -93,7 +92,8 @@ const BASE_VOCAB = vocabData as unknown as VocabData;
 export const SETTLEMENT_VOCAB: VocabData = {
   ...BASE_VOCAB,
   regions: [...new Set([...BASE_VOCAB.regions, ...LENS_REGIONS.map((r) => r.code)])],
-  pools: { ...BASE_VOCAB.pools, ...(NORTH.vocab.pools as unknown as Record<string, VocabPool>), ...(NORTH5B.vocab.pools as unknown as Record<string, VocabPool>) },
+  // Single tables brief M2: the pools of settlement-vocab.json, north5a.json and north5b.json come from words.json, in the old order.
+  pools: BASE_VOCAB.pools,
 };
 export const VOCAB_ERAS = SETTLEMENT_VOCAB.eras;
 /** Money brief §3.2: the four cultures only money and coins offers; no other module's menu lists them. */

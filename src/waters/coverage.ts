@@ -1,5 +1,5 @@
 // Coverage adapters for seas and lakes, coasts and islands, sea charts and hyperspace charts (shared lens brief §6.1).
-import watersData from "../data/waters.json";
+import { WATERS_FILE as watersData } from "../tableData";
 import { mergeRegionColumns, NORTH } from "../northData";
 import { type CoverageAdapter, type CoverageRow, at, byKindRows, listRows, makeRow, profileKeys, regionMultipliers, vocabularyRows, NORTH_ROSTER } from "../coverageRows";
 
