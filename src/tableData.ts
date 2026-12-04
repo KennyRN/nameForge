@@ -20,17 +20,17 @@ const parse = (t: unknown): any => (typeof t === "string" ? JSON.parse(t) : t); 
 const CONFIG = parse(configTable) as Record<string, Record<string, any>>;
 const TAGS = parse(tagsTable) as { settings: { key: string; module: string }[]; aliases: { pool: string; src?: string }[] };
 
-function build() {
-  const SHAPES = parse(shapesTable).shapes as ShapeRow[];
-  const WORDS = parse(wordsTable).words as WordRow[];
+// The tables are built in three parts, each when first needed: the region rows (small, and the others read their tag names), the shapes, and the words.
+const WATERS_MODULES = ["seasLakes", "coastsIslands", "seaCharts", "hyperCharts"];
+const PLACE_MODULES = ["lands", "riversInland", "hillsValleys", "farmland", "starsSpace"];
+const SETTING_MODULE: Record<string, string> = Object.fromEntries(TAGS.settings.map((s) => [s.key, s.module]));
+let regionsBuilt: ReturnType<typeof buildRegions> | undefined;
+const regionsPart = (): ReturnType<typeof buildRegions> => (regionsBuilt ??= buildRegions());
+function buildRegions() {
   const REGIONS = parse(regionsTable) as { regionCodes: string[]; biomeCodes: string[]; regionTags: RegionRow[]; biomeTags: RegionRow[] };
-
   // ── Region and biome rows, by view (the old table each came from) ──────────────────────────────────────────────────────────────────────────
 
   type View = "wilds" | "places" | "waters" | "routes";
-  const SETTING_MODULE: Record<string, string> = Object.fromEntries(TAGS.settings.map((s) => [s.key, s.module]));
-  const WATERS_MODULES = ["seasLakes", "coastsIslands", "seaCharts", "hyperCharts"];
-  const PLACE_MODULES = ["lands", "riversInland", "hillsValleys", "farmland", "starsSpace"];
   const viewOfModule = (m: string): View => (WATERS_MODULES.includes(m) ? "waters" : m === "routeNames" ? "routes" : PLACE_MODULES.includes(m) ? "places" : "wilds");
 
   /** A row with its values in every code of the domain but those the old row never had (`unset`: it reads 1 in `regionMult`, and 0 where a region is tested for weight). */
@@ -58,6 +58,13 @@ function build() {
   const oldTag = (kind: "region" | "biome", key: string | string[]): string => oldKey[kind][Array.isArray(key) ? key[0] : key] ?? (Array.isArray(key) ? key[0] : key);
   const placesOnly = (kind: "region" | "biome"): Record<string, Row> => Object.fromEntries(Object.entries(views[kind].places).filter(([k]) => !(k in views[kind].wilds)));
 
+  return { views, oldTag, placesOnly };
+}
+let shapesBuilt: ReturnType<typeof buildShapes> | undefined;
+const shapesPart = (): ReturnType<typeof buildShapes> => (shapesBuilt ??= buildShapes());
+function buildShapes() {
+  const { oldTag } = regionsPart();
+  const SHAPES = parse(shapesTable).shapes as ShapeRow[];
   // ── Shapes ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
   const ownKeys = new Set(["id", "feature", "setting", "src", "base"]);
@@ -93,6 +100,13 @@ function build() {
   }
   const shapesOfModules = (modules: string[]): Record<string, Record<string, Rec[]>> => Object.fromEntries(modules.map((m) => [m, baseShapes[m] ?? {}]));
 
+  return { baseShapes, hyperShapes, cultureRows };
+}
+let wordsBuilt: ReturnType<typeof buildWords> | undefined;
+const wordsPart = (): ReturnType<typeof buildWords> => (wordsBuilt ??= buildWords());
+function buildWords() {
+  const { oldTag } = regionsPart();
+  const WORDS = parse(wordsTable).words as WordRow[];
   // ── Words: the vocabulary pools, and the own fills of the 6b–6d cultures ───────────────────────────────────────────────────────────────────
 
   const wordEntry = (row: WordRow): Rec => {
@@ -125,12 +139,8 @@ function build() {
     for (const culture of row.c ?? []) ((fills[culture] ??= {})[row.fill!] ??= []).push(raw);
   }
 
-  // ── What the engines import, in the shape the old files had ────────────────────────────────────────────────────────────────────────────────
-
-  return { views, placesOnly, baseShapes, hyperShapes, cultureRows, pools, fills };
+  return { pools, fills };
 }
-let built: ReturnType<typeof build> | undefined;
-const heavy = (): ReturnType<typeof build> => (built ??= build());
 
 /** An old file's config, with the parts that come from the tables as getters: nothing is parsed or built until one is read. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -171,54 +181,47 @@ export interface TablePool { entries: Record<string, unknown>[]; cultureExtra?: 
 const WILDS_MODULES = Object.keys(CONFIG.wilds.modules);
 const PLACES_MODULES = Object.keys(CONFIG.places.modules);
 const WATERS_EARTHLY = Object.keys(CONFIG.waters.modules);
-const shapesOfModules = (modules: string[]): Record<string, Record<string, Rec[]>> => Object.fromEntries(modules.map((m) => [m, heavy().baseShapes[m] ?? {}]));
+const shapesOfModules = (modules: string[]): Record<string, Record<string, Rec[]>> => Object.fromEntries(modules.map((m) => [m, shapesPart().baseShapes[m] ?? {}]));
 const rowsOf = (keys: string[], view: Record<string, Row>): Record<string, Row> => Object.fromEntries(keys.map((k) => [k, view[k]]));
 const empty = (): Record<string, Row> => ({});
 
 /** `wilds.json`: the six wild lands. Its culture shapes are in `NORTH_FILE.wilds`, and its region rows are the whole merged table. */
-export const WILDS_FILE = file(CONFIG.wilds, { shapes: () => shapesOfModules(WILDS_MODULES), cultureShapes: () => [] as Rec[], regionTags: () => heavy().views.region.wilds, biomeTags: () => heavy().views.biome.wilds });
+export const WILDS_FILE = file(CONFIG.wilds, { shapes: () => shapesOfModules(WILDS_MODULES), cultureShapes: () => [] as Rec[], regionTags: () => regionsPart().views.region.wilds, biomeTags: () => regionsPart().views.biome.wilds });
 /** `places.json`: the focused place modules; the region and biome rows of its own (the rest are `wilds.json`'s). */
-export const PLACES_FILE = file(CONFIG.places, { shapes: () => shapesOfModules(PLACES_MODULES), cultureShapes: () => [] as Rec[], regionTags: () => heavy().placesOnly("region"), biomeTags: () => heavy().placesOnly("biome") });
+export const PLACES_FILE = file(CONFIG.places, { shapes: () => shapesOfModules(PLACES_MODULES), cultureShapes: () => [] as Rec[], regionTags: () => regionsPart().placesOnly("region"), biomeTags: () => regionsPart().placesOnly("biome") });
 /** `waters.json`: seas and coasts, and the hyperspace charts. */
 export const WATERS_FILE = file(CONFIG.waters, {
   shapes: () => shapesOfModules(WATERS_EARTHLY),
   cultureShapes: () => [] as Rec[],
-  regionTags: () => heavy().views.region.waters,
-  biomeTags: () => heavy().views.biome.waters,
-  hyper: () => file(CONFIG.waters.hyper, { shapes: () => heavy().hyperShapes }),
+  regionTags: () => regionsPart().views.region.waters,
+  biomeTags: () => regionsPart().views.biome.waters,
+  hyper: () => file(CONFIG.waters.hyper, { shapes: () => shapesPart().hyperShapes }),
 });
 /** `route-names.json`. */
-export const ROUTE_FILE = file(CONFIG.routes, { shapes: () => heavy().baseShapes.routeNames ?? {}, cultureShapes: () => [] as Rec[], regions: () => heavy().views.region.routes });
+export const ROUTE_FILE = file(CONFIG.routes, { shapes: () => shapesPart().baseShapes.routeNames ?? {}, cultureShapes: () => [] as Rec[], regions: () => regionsPart().views.region.routes });
 const northSection = (name: "wilds" | "waters", family: "wilds" | "waters", view: "wilds" | "waters") =>
   file(CONFIG.north5a[name], {
-    cultureShapes: () => heavy().cultureRows[family],
+    cultureShapes: () => shapesPart().cultureRows[family],
     regionColumns: empty,
-    regionTags: () => rowsOf(CONFIG.north5a[name].regionTagKeys, heavy().views.region[view]),
-    regionTagFor: () => heavy().views.only[view],
+    regionTags: () => rowsOf(CONFIG.north5a[name].regionTagKeys, regionsPart().views.region[view]),
+    regionTagFor: () => regionsPart().views.only[view],
   });
 /** The pools `north5a.json` held (fill/people.ts reads their words). */
 const poolNamesOf = (src: string): string[] => TAGS.aliases.filter((a) => a.src === src).map((a) => a.pool);
-/** A pool table that names its pools at once and builds them when one is read. */
+/** A pool table that names its pools at once and builds them when one is read. A plain object with a getter for each pool (a Proxy cannot be cloned). */
 function poolTable(names: string[]): Record<string, TablePool> {
-  const real = (): Record<string, TablePool> => Object.fromEntries(names.map((n) => [n, heavy().pools[n]]));
-  let value: Record<string, TablePool> | undefined;
-  const get = (): Record<string, TablePool> => (value ??= real());
-  return new Proxy({} as Record<string, TablePool>, {
-    get: (_t, k) => (typeof k === "string" && !names.includes(k) ? undefined : Reflect.get(get(), k)),
-    has: (_t, k) => typeof k === "string" && names.includes(k),
-    ownKeys: () => names,
-    getOwnPropertyDescriptor: (_t, k) => (typeof k === "string" && names.includes(k) ? { enumerable: true, configurable: true, get: () => get()[k] } as PropertyDescriptor & { value?: TablePool } : undefined),
-    set: () => { throw new Error("The table data is read-only."); },
-  });
+  const out: Record<string, TablePool> = {};
+  for (const n of names) Object.defineProperty(out, n, { get: () => wordsPart().pools[n], enumerable: true, configurable: true });
+  return out;
 }
 /** `north5a.json`: every culture's shapes (the engines join them to the old files' own, which are empty here), and its multipliers. The region rows are in the files above. */
 export const NORTH_FILE = file(CONFIG.north5a, {
   vocab: () => ({ pools: poolTable(poolNamesOf("north5a")) }),
   wilds: () => northSection("wilds", "wilds", "wilds"),
   waters: () => northSection("waters", "waters", "waters"),
-  routes: () => file({}, { cultureShapes: () => heavy().cultureRows.routes, regionColumns: empty, regions: empty }),
+  routes: () => file({}, { cultureShapes: () => shapesPart().cultureRows.routes, regionColumns: empty, regions: empty }),
 });
 /** `settlement-vocab.json` with the pools of `north5a.json` and `north5b.json` in it: every pool, in the old order. */
 export const VOCAB_FILE = file(CONFIG.vocab, { pools: () => poolTable(TAGS.aliases.map((a) => a.pool)) });
 /** Tier 6b–6d: a culture's own words by kind. */
-export const TIER6B_OWN_FILLS: Record<string, Record<string, string[]>> = lazy(() => heavy().fills);
+export const TIER6B_OWN_FILLS: Record<string, Record<string, string[]>> = lazy(() => wordsPart().fills);
