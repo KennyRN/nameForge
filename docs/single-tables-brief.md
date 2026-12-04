@@ -346,3 +346,15 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
    - collapses culture-shape rows that differ only in `c`. Milestone 1 left 3,860 such rows in 1,244 groups, presumably to keep each culture's draw order. Collapsing them may reorder draws, so it waits until output may change.
 5. **Scope moves.** Sacred places (`deity-names.json`), the borrowed British and colonial definitions (`place-shapes.json`, `colonial-shapes.json`) and the urban modules are converted **and** switched in milestone 3. Milestone 2 covers only what milestone 1 converted.
 6. **Runtime size.** The runtime tables don't carry build-only fields. `from` moves to a provenance file under `scripts/tables/`, which nothing in `src/` imports. Every milestone reports the size of `main.js` before and after. `minify` stays off, as in Obsidian's sample plugin.
+
+## 17. Amendment, 4 December 2026: decisions after milestone 2
+
+1. **The loader stands in for now.** `src/tableData.ts` rebuilds the old-format data from the tables, so the engines are unchanged. That is right for milestones 2 and 3. Milestone 5 replaces it: engines query the tables directly by feature, setting, culture and category, and the loader retires with the old formats in milestone 7.
+2. **`config.json` is temporary.** Milestone 7 moves what it holds into the tables: modules and kinds into `tags.json` as entry points and features, `where`, multipliers and `homeland` into `lens.json`, and route and hyperspace kinds into features. Nothing new goes into `config.json` without a line in the milestone's report.
+3. **The place-word set in `fill/people.ts`.** It reads the north pools and batch region-tag keys directly. In milestone 4 it becomes a query on the words table (place categories), and `NORTH` stops carrying those lists.
+4. **Load budget.** Milestone 2 raised cold load (requiring `main.js` with an Obsidian stub) from about 470 ms to about 690 ms, and the heap from 61 MB to 99 MB. From milestone 3, no milestone may leave load time or heap above the figures at `f2e0015`, as measured by `scripts/load-time.mjs`.
+5. **Accepted from milestone 2:**
+   - two commits instead of four;
+   - the mix-order fix to the milestone 1 collapse (11,577 shape rows);
+   - the `base` marker;
+   - `NORTH` keeping the batch tags until milestone 4.
