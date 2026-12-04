@@ -8,6 +8,6 @@ const compact = (text) => JSON.stringify(JSON.parse(text)).replace(/[^\u0000-ÿ]
 export const tablesAsText = {
   name: "tables-as-text",
   setup(build) {
-    build.onLoad({ filter: /src[\\/]data[\\/]tables[\\/][^\\/]+\.json$/ }, (args) => ({ contents: compact(readFileSync(args.path, "utf8")), loader: "text" }));
+    build.onLoad({ filter: /src[\\/]data[\\/]tables[\\/](runtime[\\/])?[^\\/]+\.json$/ }, (args) => ({ contents: compact(readFileSync(args.path, "utf8")), loader: "text" }));
   },
 };

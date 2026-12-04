@@ -8,6 +8,7 @@ export const readJson = (rel) => JSON.parse(fs.readFileSync(new URL(rel, root), 
 
 /** Pretty-print a table: each top-level key on its own line, each array element (one row) on one line, every number as stored. */
 export function writeTable(rel, table) {
+  fs.mkdirSync(new URL(".", new URL(rel, root)), { recursive: true });
   const out = ["{"];
   const keys = Object.keys(table);
   keys.forEach((key, i) => {

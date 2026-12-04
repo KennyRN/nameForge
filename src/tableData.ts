@@ -1,8 +1,9 @@
 // Single tables brief §2, §3, §4 and §16 (milestone 2): the place engines read the tables of src/data/tables/ through this file. It builds, once at load, the
 // indexes they draw from: a module's base shapes by feature, a culture's shapes in the order the old files listed them, the vocabulary pools by pool name
 // (in the old order), and the region and biome rows by their old keys. The old place files are no longer imported. Obsidian-free.
-import shapesTable from "./data/tables/shapes.json";
-import wordsTable from "./data/tables/words.json";
+// The shapes and words are the compact runtime copies the build writes (scripts/tables/runtime.mjs, brief §20.1); `expandRows` puts each row back as the source table holds it.
+import shapesTable from "./data/tables/runtime/shapes.json";
+import wordsTable from "./data/tables/runtime/words.json";
 import regionsTable from "./data/tables/regions.json";
 import tagsTable from "./data/tables/tags.json";
 import configTable from "./data/tables/config.json";
@@ -61,8 +62,23 @@ function buildRegions() {
 
   return { views, oldTag, placesOnly };
 }
+/** A compact runtime table's rows as the source table holds them, without ids (scripts/tables/runtime.mjs writes the form). Values from `dict` are shared between rows. */
+export function expandRows(name: "shapes" | "words", table: { dict: Record<string, unknown[]>; defaults: Rec; rows: Rec[] }): Rec[] {
+  const { dict, defaults, rows } = table;
+  const dflt = Object.entries(defaults);
+  return rows.map((r) => {
+    const out: Rec = {};
+    for (const k in r) {
+      const v = r[k];
+      if (k === "sg" && name === "words") out.forms = { sg: v };
+      else out[k] = dict[k] ? dict[k][v as number] : v;
+    }
+    for (const [k, v] of dflt) if (!(k in out)) out[k] = v;
+    return out;
+  });
+}
 let shapeRowsParsed: ShapeRow[] | undefined;
-const shapeRows = (): ShapeRow[] => (shapeRowsParsed ??= parse(shapesTable).shapes as ShapeRow[]);
+const shapeRows = (): ShapeRow[] => (shapeRowsParsed ??= expandRows("shapes", parse(shapesTable)) as ShapeRow[]);
 let shapesBuilt: ReturnType<typeof buildShapes> | undefined;
 const shapesPart = (): ReturnType<typeof buildShapes> => (shapesBuilt ??= buildShapes());
 function buildShapes() {
@@ -106,7 +122,7 @@ function buildShapes() {
   return { baseShapes, hyperShapes, cultureRows };
 }
 let wordRowsParsed: WordRow[] | undefined;
-const wordRows = (): WordRow[] => (wordRowsParsed ??= parse(wordsTable).words as WordRow[]);
+const wordRows = (): WordRow[] => (wordRowsParsed ??= expandRows("words", parse(wordsTable)) as WordRow[]);
 let wordsBuilt: ReturnType<typeof buildWords> | undefined;
 const wordsPart = (): ReturnType<typeof buildWords> => (wordsBuilt ??= buildWords());
 function buildWords() {

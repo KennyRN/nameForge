@@ -198,3 +198,29 @@ test("parity: the roles are the labels of fill.json", () => {
   assert.equal(stable(rolesToLabels(names.roles)), stable(oldRoleLabels()));
   assert.equal(names.roles.length, 59);
 });
+
+// ── §20.1: the compact runtime copy of the shapes and words ─────────────────────────────────────────────────────────────────────────────────
+import { compactRows, expandRows as expandCompact } from "../scripts/tables/runtime.mjs";
+import { expandRows as loaderExpand } from "../src/tableData";
+
+for (const name of ["shapes", "words"] as const) {
+  const source = load(name)[name] as Record<string, unknown>[];
+  const runtime = JSON.parse(readFileSync(`src/data/tables/runtime/${name}.json`, "utf8"));
+  const withoutId = source.map(({ id: _id, ...r }) => r);
+
+  test(`runtime ${name}: expands to the source rows, without ids, and is what the build writes`, () => {
+    assert.equal(runtime.rows.length, source.length);
+    assert.deepEqual(expandCompact(name, runtime), withoutId, "scripts expansion");
+    assert.deepEqual(loaderExpand(name, runtime), withoutId, "loader expansion");
+    assert.deepEqual(compactRows(name, source, runtime.$comment), runtime, "the build's compact form is the file");
+    assert.ok(runtime.rows.every((r: Record<string, unknown>) => !("id" in r)), "no ids");
+    assert.ok(runtime.rows.every((r: Record<string, unknown>) => !("forms" in r && Object.keys(r.forms as object).length === 1 && typeof (r.forms as { sg?: string }).sg === "string")), "no singular-only forms object");
+  });
+}
+
+test("runtime tables: src imports the compact copies and not the source tables", () => {
+  const text = readFileSync("src/tableData.ts", "utf8");
+  assert.match(text, /tables\/runtime\/shapes\.json/);
+  assert.match(text, /tables\/runtime\/words\.json/);
+  assert.doesNotMatch(text, /from "\.\/data\/tables\/(shapes|words)\.json"/);
+});

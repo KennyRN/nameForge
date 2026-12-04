@@ -12,6 +12,7 @@ import { buildConfig } from "./config/build.mjs";
 import { ids } from "./lib.mjs";
 import { buildUrban } from "./urban/build.mjs";
 import { buildSettlement } from "./settlement/build.mjs";
+import { writeRuntime } from "./runtime.mjs";
 
 /** The tables as the plugin loads them, and the provenance file the build and the parity test read: `from` names the old file or section of each row (§16.6). */
 export function split(tables) {
@@ -68,6 +69,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   for (const [name, table] of Object.entries(tables)) writeTable(`src/data/tables/${name}.json`, table);
   writeTable("src/data/tables/config.json", Object.fromEntries(Object.entries(config).map(([k, v]) => [k, v])));
   writeTable("src/data/tables/config-urban.json", urbanConfig);
+  writeRuntime(tables);
   writeProvenance(provenance);
   const r = report;
   console.log("shapes: old entries", r.shapes.counts, "→ rows", r.shapes.rowCounts, `(${r.shapes.rows.length})`);
