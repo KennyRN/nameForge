@@ -390,3 +390,18 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
 2. **`inn-signs.json` converts in 3C, as word rows.** Sign words are vocabulary, and the words table holds every word except names.
 3. **`config-urban.json` follows §17.2's rule:** it is temporary, it retires in milestone 7, and anything added to it is listed in the milestone's report.
 4. **Every row key is described.** `tags.json` gains a `keys` section with a one-line meaning for every key that a shape, word, region or name row may carry. That includes the urban keys `list`, `kind`, `kinds` and `fn`. The schema test fails on any key without a description, so the key set can't grow unnoticed.
+
+## 20. Amendment, 4 December 2026: after step 3C
+
+1. **Compact the runtime tables first, in their own commit, before converting anything for 3D.** The heap is at its 54 MB limit, and `main.js` has grown from 10.3 MB to 14.4 MB. At `e92bf4d`, ids take 19% of the words table and 25% of the shapes table, and 44,258 of 45,006 word rows hold only a singular form.
+   - The source tables don't change. They stay pretty-printed, with ids, for review and tests.
+   - The build writes a compact runtime copy, and that copy is what `src/` imports. It drops ids, writes a singular-only form as a plain string, leaves out default values, and may store repeated values such as `cat`, `pool`, `src`, `setting` and `feature` as indexes into `tags.json`.
+   - The loader expands rows as before, so output is unchanged.
+   - Target after 3D: `main.js` under 11.5 MB and the heap at or under 50 MB, with load time still within budget.
+2. **Key descriptions corrected** (checked against the engines):
+   - `m`: the hyperspace medium a shape belongs to, sea or wind. It is drawn only when that medium, or both, is chosen.
+   - `house`: on inn shapes, false means the shape already holds its house word (such as "Arms"), so no house word is added.
+   - `bw`, `mw`: these limit the building or monument words to the ones listed. Absent means the whole shared list.
+   - `rg` and `sx`: the existing descriptions are correct.
+3. **`sz` in two forms** (size names on settlement rows, code strings on the older place-shape rows) is accepted until milestone 5, which unifies them on size names.
+4. **Accepted from 3C:** `list` as an index; per-list word rows; the lazy reads; adding urban to the settlement feature; `config-urban.json`'s additions.
