@@ -76,7 +76,7 @@ Weights stay as stored. Multipliers (era, region, tone, setting, share) apply at
 
 ### 3.3 Region and biome tags
 
-- **Keys are unique across the tables.** The German `crag` tag is renamed in milestone 0. Today's land and sea tags that share a name but not their weights (`scar`, `dry`, `sand`) become separate keys (`scar` and `seaScar`, and so on) and are listed for Kenny's review.
+- **Keys are unique across the tables.** The German `crag` tag is renamed in milestone 0. Today's land and sea tags that share a name but not their weights (`scar`, `dry`, `sand`) become separate keys (`scar` and `seaScar`, and so on). The difference is deliberate and is kept (Kenny, 3 December).
 - **`regionTagFor` becomes a field on the tag** (`only: ["german"]`), not a separate map.
 - **A row may leave regions out, and a missing region reads as 1, as today.** The built file writes only non-default values. The test checks that every region code in `lens.json` is known to every tag that limits by region.
 
@@ -113,7 +113,19 @@ A user's biome packs and vocabulary packs add rows at load with the same tags. T
 
 ### 4.4 The shared lexicon
 
-The place colour, direction and number pools (`wildColour`, `seaColour`, `hyperColour`, `directionAdj` and the rest) move into the same `cat` as the shared lexicon kinds in milestone 1, unchanged. Joining them to the shared lexicon's words changes output, so it waits for Kenny's decision (§13).
+The place colour and direction pools (`wildColour`, `seaColour`, `hyperColour`, `directionAdj`, `direction`) move into the same `cat` as the shared lexicon kinds in milestone 1, unchanged. Place numbers already read the shared list, through group names.
+
+They join the shared lexicon's words in milestone 4 (Kenny, 3 December), with a **register** tag on every colour:
+
+- **`plain`:** the colours real place names use: Black, White, Red, Green, Grey, Blue, Yellow, Brown, Dun, Pale, Golden and Silver. Place and urban modules draw them at their present weights.
+- **`rich`:** the lexicon's heraldic and jewel colours: Scarlet, Crimson, Azure, Jade, Emerald, Violet, Purple, Ivory, Sable, Amber, Copper, Bronze, Russet, Ashen and Iron. Place and urban modules draw them only:
+  - in high fantasy;
+  - under the grand or strange tone;
+  - otherwise at a fifth of their weight (`lens.json` → `lexicon.richPlaceShare`, 0.2).
+- **Directions become one concept with forms.** "North" has the adjective form "Northern", which replaces `directionAdj`.
+- **Sea and hyperspace keep their own colours.** `seaColour` and `hyperColour` become setting-tagged selections of the shared colours. Brass and the space colours stay tagged for hyperspace.
+
+The output change is listed by module in milestone 4's commit.
 
 ## 5. Names
 
@@ -154,7 +166,7 @@ The people, real/generated/placeholders and invented modes of today keep their m
 > a **pass** in **mountain** country, by **forest** and **river**
 
 - **The main setting is a hard filter.** Only rows that fit it, or are tagged for any setting, are drawn.
-- **Each extra setting** a row also fits multiplies its weight by `lens.json` → `settings.extraBoost` (2 to start). There are up to two extras.
+- **Each extra setting** a row also fits multiplies its weight by `lens.json` → `settings.extraBoost`, which starts at **3**. There are up to two extras, and a row fitting both takes both boosts (×9). Where a quarter of a feature's weight fits an extra, ×3 makes about half the names show one extra, and about three-quarters show at least one when two are chosen (§15).
 - **Slot words get the same boost**, so `{tree}` leans to woodland trees when forest is an extra.
 - **Picking a feature selects its default main setting**, which the user can change.
 
@@ -165,6 +177,8 @@ The "by …" part is optional and offers only settings with rows for the chosen 
 ### 6.3 The tagging pass
 
 Milestone 5 gives rows the extra settings they truly fit: `{tree} Gap` gains forest, and falls shapes gain mountain. Each added setting is listed in `docs/single-tables-tagging.md` for review. A state with no extras draws exactly as before, because the main filter already admitted those rows.
+
+**Target.** For each feature and each setting offered as its extra, rows fitting that extra hold **at least a quarter of the feature's weight**. Where the existing rows fall short, new shapes are written, such as "{tree} Gap", "{water} Head Pass" and "Ford Pass". Today the share is close to nothing (§15). The tagging doc reports the share for every feature and extra, before and after.
 
 ## 7. Dials
 
@@ -198,7 +212,7 @@ Milestone 5 gives rows the extra settings they truly fit: `{tree} Gap` gains for
 
 ### 7.5 Defaults
 
-With every dial on the culture, no extras and no contents, every state draws exactly as before milestone 4. The test is the full baseline at the default state.
+With every dial on the culture, no extras and no contents, every state draws exactly as before milestone 4, apart from the colour change of §4.4. That change goes in its own commit, so the dials can be checked against an unchanged baseline. The test is the full baseline at the default state.
 
 ## 8. A place and its contents (mode 2)
 
@@ -219,7 +233,7 @@ The result is the anchor's name, then its contents, grouped by kind. One level o
 
 - **Each feature has a `contains` list of child features with weights** (pass: track, falls, crossing, fort, inn, hamlet, shrine, crag, …). Children may come from any setting, not only the main one.
 - **A child feature is drawn by its contains weight times its fit to any chosen setting** (option C). Then its name is drawn as in mode 1, with the child's own default setting as main.
-- **Default count:** 10 contents, between 8 and 12 by the quantity pill. Contents spread across kinds before any kind repeats.
+- **Default count:** 10 contents, between 8 and 12 by the quantity pill. Contents spread across kinds before any kind repeats. With 10 contents they cover **at least four kinds**, so the list reads as four or five short groups rather than one long list (§15).
 
 ### 8.3 Grouping
 
@@ -272,7 +286,7 @@ Contents are grouped by kind under the kind's plural heading (`plural` in today'
 | **1** | `tags.json`, the build (`npm run tables`), the three tables and `regions.json` from today's data; schema, unique-key and parity tests. Engines untouched | none |
 | **2** | The 14 place modules, route names, sacred places and hyperspace charts read the new tables. Their old JSON stops being imported | none |
 | **3** | The urban modules and the borrowed engines read the new tables | none |
-| **4** | Roles and name sources; the four dials; holy option c; `CLAUDE.md` rules rewritten | mixed states only |
+| **4** | Roles and name sources; the four dials; holy option c; `CLAUDE.md` rules rewritten; place colours and directions join the shared lexicon (§4.4) | mixed states; colour draws, listed |
 | **5** | Mode 1 sentence with main and extra settings; the tagging pass; pool aliases retire as shapes are rewritten to categories | states with extras; tagging listed |
 | **6** | Mode 2: contents, grouping, anchor, regeneration, insert, presets | new mode only |
 | **7** | Retire the old data files and the parity test; update `docs/vocabulary-pools.md`, the coverage readers and the review docs; summary for Kenny | none |
@@ -283,12 +297,16 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
 
 7a-2 finishes Part A (group 3 session 2, then group 4). Parts B and C then run **only for modules outside §1.1**. For the place and urban modules they are held and done on the new tables after milestone 5, where they measure default states. Batches 7b to 7d wait until milestone 5. Their content then goes straight in as tagged rows.
 
+**Held from 7a-2** (finished at `99387d7`, 4 December). These are done after milestone 5, on the new tables:
+
+- **Part B** (the 40% and 60% high-fantasy limits) and **Part C** (one shape at most a fifth of a culture's names), for every §1.1 module.
+- **The realistic faults Part C found in §1.1 modules:** Chinese sacred places, and British grasslands.
+- **The 15 realistic sweep lines** in §1.1 modules where a phrase follows a preposition (the "of the Black" fills). The tagging pass's rewrite of shapes to categories is the natural place to fix them.
+
 ## 13. Left for Kenny
 
-1. **Shared lexicon:** whether the place colour, direction and number words join the shared lexicon's lists, which changes output (§4.4).
-2. **Land and sea tags that share a name:** whether `scar`, `dry` and `sand` should keep different weights for land and sea (§3.3).
-3. **Extra-setting boost** (×2), **contents count** (10) and **anchor candidates** (5): starting values, to tune after samples.
-4. **The icons:** none are needed for milestones 0 to 5. Mode 2 may need one for "everything in", and the agent lists it in milestone 6.
+1. **The icons:** none are needed for milestones 0 to 5. Mode 2 may need one for "everything in", and the agent lists it in milestone 6.
+2. **The starting values** (§15) are tuned from samples after milestones 5 and 6.
 
 ## 14. Out of scope
 
@@ -296,3 +314,20 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
 - Modules outside §1.1.
 - New culture content beyond what the tagging pass and the holy descriptions need.
 - storyForge screens, though the tables are written so that the headless core can read them unchanged.
+
+## 15. Amendment, 3 December 2026: decisions and starting values
+
+**Decided.**
+
+- **Place colours and directions join the shared lexicon,** with the plain and rich register of §4.4.
+- **`scar`, `dry` and `sand` keep separate land and sea weights** (§3.3).
+
+**Starting values,** all set in `lens.json` and tuned after samples:
+
+| Setting | Value | Grounds |
+|---|---|---|
+| `settings.extraBoost` | 3 | Today almost none of a feature's weight fits an extra. In mountain passes no shape names forest or water, and about a fifth of the weight has a creature or tree slot that words can lean. So the boost works only with the §6.3 tagging target of a quarter. At that share, ×2 gives about 40% of names showing one extra, ×3 about 50% and ×4 about 57%. With two extras the figures are about 64%, 75% and 82%. ×3 is "most names lean, none forced". |
+| `contents.count` | 10 (8–12) | Name generators conventionally show ten per click. Ten is easy to scan when it is grouped into four or five kinds of about two each, since working memory holds three to five chunks. Studies of choice overload average out at no effect, so ten is not too many to pick from. |
+| `contents.candidates` | 5 | One name is being chosen, so the candidates should fit in a single glance: three to five chunks. Rerolling costs nothing. |
+| `contents.anchorShare` | a third | Unchanged. |
+| `lexicon.richPlaceShare` | 0.2 | Joining the rich colours at full weight would give them 39% of land colour draws, against today's basic palette. A fifth keeps them occasional outside high fantasy and the grand and strange tones. |
