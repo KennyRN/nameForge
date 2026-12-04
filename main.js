@@ -26253,7 +26253,7 @@ var TIER6A_DATA = {
     newEras: mergeEras(mergeEras(mergeEras(A.settlement.newEras, B.settlement.newEras), C.settlement.newEras), D.settlement.newEras),
     augmentSizes: mergeAugment(mergeAugment(mergeAugment(A.settlement.augmentSizes, B.settlement.augmentSizes), C.settlement.augmentSizes), D.settlement.augmentSizes),
     labels: { ...A.settlement.labels, ...B.settlement.labels, ...C.settlement.labels, ...D.settlement.labels },
-    eraMap: { ...A.settlement.eraMap, ...B.settlement.eraMap, ...D.settlement.eraMap }
+    eraMap: { ...A.settlement.eraMap, ...B.settlement.eraMap, ...C.settlement.eraMap, ...D.settlement.eraMap }
   }
 };
 
