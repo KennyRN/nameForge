@@ -16,7 +16,7 @@ import { hasEnglishRank, MODULE_BIOME, OWN_FILL_CULTURES } from "../tier6a";
 import { isRealTownName } from "../realPlaces";
 import { balanceRegion, balanceSignature, weighLegacyKinds, regionSeed, regionWeighted, combeFor, freshNouns, mergeRegionColumns, NORTH, noteNoun, shapesOf, isOwnSig } from "../northData";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
-import { WILDS_FILE as wildsData, PLACES_FILE as placesData } from "../tableData";
+import { WILDS_FILE as wildsData, PLACES_FILE as placesData, extend } from "../tableData";
 import { BRITAIN, biomesRootedIn, biomeTitleCase, biomeWords, biomeMatches, BUILT_IN_BIOMES, pluralOf, type Biome, type BiomeCatalogue, type BiomeList } from "../biomes";
 import { INTERSTELLAR_ERA, WORLD_CULTURES } from "../world/engine";
 import { deityHooks } from "../deities/hook";
@@ -149,11 +149,9 @@ const withAliasRows = <T>(table: Record<string, T>): Record<string, T> => {
   return out;
 };
 const WILDS_BASE = wildsData as unknown as WildsData;
-const NORTH_WILDS_SHAPES = NORTH.wilds.cultureShapes as unknown as WildsData["cultureShapes"];
-export const WILDS_DATA: WildsData = {
-  ...WILDS_BASE,
-  cultureShapes: [...WILDS_BASE.cultureShapes, ...NORTH_WILDS_SHAPES.filter((s) => (WILDS_MODULES as string[]).includes(s.module))],
-  regionTags: mergeRegionColumns(WILDS_BASE.regionTags, NORTH.wilds.regionColumns, NORTH.wilds.regionTags),
+// Single tables brief §17.4: the parts that come from the tables are built when first read, so loading the plugin builds none of them.
+const northWildsShapes = () => NORTH.wilds.cultureShapes as unknown as WildsData["cultureShapes"];
+export const WILDS_DATA: WildsData = extend(WILDS_BASE, {
   cultureMult: { ...withAliasRows(WILDS_BASE.cultureMult), ...NORTH.wilds.cultureMult },
   homeland: { ...withAliasRows(WILDS_BASE.homeland), ...NORTH.wilds.homeland },
   settlementLink: {
@@ -161,7 +159,10 @@ export const WILDS_DATA: WildsData = {
     cultureToColonial: withAliasRows(WILDS_BASE.settlementLink.cultureToColonial),
     worldEraToRoute: withAliasRows(WILDS_BASE.settlementLink.worldEraToRoute),
   },
-};
+}, {
+  cultureShapes: () => [...WILDS_BASE.cultureShapes, ...northWildsShapes().filter((s) => (WILDS_MODULES as string[]).includes(s.module))],
+  regionTags: () => mergeRegionColumns(WILDS_BASE.regionTags, NORTH.wilds.regionColumns, NORTH.wilds.regionTags),
+});
 const PLACES = placesData as unknown as Partial<WildsData> & { eraMult?: Record<string, Record<string, number>> };
 
 /**
@@ -169,18 +170,18 @@ const PLACES = placesData as unknown as Partial<WildsData> & { eraMult?: Record<
  * same, with the module's own kinds, shapes, culture shapes, tags and safeguards from places.json.
  * Shared multipliers (culture, era, where), the homeland map and the vocabulary stay wilds.json's.
  */
-const PLACES_DATA: WildsData = {
-  ...WILDS_DATA,
+const PLACES_DATA: WildsData = extend(WILDS_DATA, {
   modules: PLACES.modules!,
-  shapes: PLACES.shapes!,
-  cultureShapes: [...(PLACES.cultureShapes ?? []), ...NORTH_WILDS_SHAPES.filter((s) => (PLACE_MODULES as string[]).includes(s.module))],
-  regionTags: mergeRegionColumns({ ...WILDS_DATA.regionTags, ...PLACES.regionTags }, NORTH.wilds.regionColumns, undefined),
-  biomeTags: { ...WILDS_DATA.biomeTags, ...PLACES.biomeTags },
   eraMult: { ...WILDS_DATA.eraMult, ...PLACES.eraMult },
   kindMult: { britishHome: { ...WILDS_DATA.kindMult.britishHome, ...PLACES.kindMult?.britishHome }, biome: { ...WILDS_DATA.kindMult.biome, ...PLACES.kindMult?.biome } },
   beastPools: PLACES.beastPools!,
   safeguards: { ...PLACES.safeguards!, bannedWords: WILDS_DATA.safeguards.bannedWords },
-};
+}, {
+  shapes: () => PLACES.shapes!,
+  cultureShapes: () => [...(PLACES.cultureShapes ?? []), ...northWildsShapes().filter((s) => (PLACE_MODULES as string[]).includes(s.module))],
+  regionTags: () => mergeRegionColumns({ ...WILDS_DATA.regionTags, ...PLACES.regionTags }, NORTH.wilds.regionColumns, undefined),
+  biomeTags: () => ({ ...WILDS_DATA.biomeTags, ...PLACES.biomeTags }),
+});
 /** The table a module reads. */
 export const wildsDataOf = (module: WildsLikeModule): WildsData => (isPlaceModule(module) ? PLACES_DATA : WILDS_DATA);
 export const WILDS_CULTURES: RouteCulture[] = NORTH_CULTURES;

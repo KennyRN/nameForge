@@ -13,149 +13,212 @@ interface ShapeRow extends Rec { p: string; feature: string[]; setting: Record<s
 interface WordRow extends Rec { forms: { sg: string; pl?: string }; pool?: string[]; rt?: string; bt?: string | string[]; own?: boolean; fill?: string; setting?: Record<string, number>; c?: string[] }
 interface RegionRow { key: string; views: string[]; as?: Record<string, string>; only?: string[]; r: Row; unset?: string[] }
 
-const SHAPES = shapesTable.shapes as unknown as ShapeRow[];
-const WORDS = wordsTable.words as unknown as WordRow[];
-const REGIONS = regionsTable as unknown as { regionCodes: string[]; biomeCodes: string[]; regionTags: RegionRow[]; biomeTags: RegionRow[] };
-const TAGS = tagsTable as unknown as { settings: { key: string; module: string }[]; aliases: { pool: string }[] };
-// The config is copied from the old files, whose shapes the engines cast for themselves.
+// The tables are bundled as text (scripts/esbuild-tables.mjs) and parsed when first used; a bundler without that plugin gives objects.
+const parse = (t: unknown): any => (typeof t === "string" ? JSON.parse(t) : t); // eslint-disable-line @typescript-eslint/no-explicit-any
+// The config and the tag lists are small and read at import (modules, eras, cultures, the names of the pools); the shapes, words and region rows are not.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const CONFIG = configTable as unknown as Record<string, Record<string, any>>;
+const CONFIG = parse(configTable) as Record<string, Record<string, any>>;
+const TAGS = parse(tagsTable) as { settings: { key: string; module: string }[]; aliases: { pool: string; src?: string }[] };
 
-// ── Region and biome rows, by view (the old table each came from) ──────────────────────────────────────────────────────────────────────────
+function build() {
+  const SHAPES = parse(shapesTable).shapes as ShapeRow[];
+  const WORDS = parse(wordsTable).words as WordRow[];
+  const REGIONS = parse(regionsTable) as { regionCodes: string[]; biomeCodes: string[]; regionTags: RegionRow[]; biomeTags: RegionRow[] };
 
-type View = "wilds" | "places" | "waters" | "routes";
-const SETTING_MODULE: Record<string, string> = Object.fromEntries(TAGS.settings.map((s) => [s.key, s.module]));
-const WATERS_MODULES = ["seasLakes", "coastsIslands", "seaCharts", "hyperCharts"];
-const PLACE_MODULES = ["lands", "riversInland", "hillsValleys", "farmland", "starsSpace"];
-const viewOfModule = (m: string): View => (WATERS_MODULES.includes(m) ? "waters" : m === "routeNames" ? "routes" : PLACE_MODULES.includes(m) ? "places" : "wilds");
+  // ── Region and biome rows, by view (the old table each came from) ──────────────────────────────────────────────────────────────────────────
 
-/** A row with its values in every code of the domain but those the old row never had (`unset`: it reads 1 in `regionMult`, and 0 where a region is tested for weight). */
-const fullRow = (row: RegionRow, domain: string[]): Row => {
-  const out: Row = {};
-  for (const c of domain) if (!row.unset?.includes(c)) out[c] = row.r[c] ?? 1;
+  type View = "wilds" | "places" | "waters" | "routes";
+  const SETTING_MODULE: Record<string, string> = Object.fromEntries(TAGS.settings.map((s) => [s.key, s.module]));
+  const WATERS_MODULES = ["seasLakes", "coastsIslands", "seaCharts", "hyperCharts"];
+  const PLACE_MODULES = ["lands", "riversInland", "hillsValleys", "farmland", "starsSpace"];
+  const viewOfModule = (m: string): View => (WATERS_MODULES.includes(m) ? "waters" : m === "routeNames" ? "routes" : PLACE_MODULES.includes(m) ? "places" : "wilds");
+
+  /** A row with its values in every code of the domain but those the old row never had (`unset`: it reads 1 in `regionMult`, and 0 where a region is tested for weight). */
+  const fullRow = (row: RegionRow, domain: string[]): Row => {
+    const out: Row = {};
+    for (const c of domain) if (!row.unset?.includes(c)) out[c] = row.r[c] ?? 1;
+    return out;
+  };
+  const views: { region: Record<View, Record<string, Row>>; biome: Record<View, Record<string, Row>>; only: Record<"wilds" | "waters", Record<string, string[]>> } = {
+    region: { wilds: {}, places: {}, waters: {}, routes: {} },
+    biome: { wilds: {}, places: {}, waters: {}, routes: {} },
+    only: { wilds: {}, waters: {} },
+  };
+  /** A tag key as the old tables named it. One new key is one old key, whatever the view. */
+  const oldKey: { region: Record<string, string>; biome: Record<string, string> } = { region: {}, biome: {} };
+  for (const [kind, rows, domain] of [["region", REGIONS.regionTags, REGIONS.regionCodes], ["biome", REGIONS.biomeTags, REGIONS.biomeCodes]] as const) {
+    for (const row of rows) for (const view of row.views as View[]) {
+      const old = row.as?.[view] ?? row.key;
+      oldKey[kind][row.key] = old;
+      views[kind][view][old] = fullRow(row, domain);
+      if (kind === "region" && row.only && view !== "routes") views.only[view === "waters" ? "waters" : "wilds"][old] = row.only;
+    }
+  }
+  /** The tag of a word or shape as the old tables named it: a list of tags (§16.2) names one old key, so the first will do. */
+  const oldTag = (kind: "region" | "biome", key: string | string[]): string => oldKey[kind][Array.isArray(key) ? key[0] : key] ?? (Array.isArray(key) ? key[0] : key);
+  const placesOnly = (kind: "region" | "biome"): Record<string, Row> => Object.fromEntries(Object.entries(views[kind].places).filter(([k]) => !(k in views[kind].wilds)));
+
+  // ── Shapes ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  const ownKeys = new Set(["id", "feature", "setting", "src", "base"]);
+  const oldShape = (row: ShapeRow, module: string): Rec => {
+    const out: Rec = {};
+    for (const [k, v] of Object.entries(row)) if (!ownKeys.has(k)) out[k] = v;
+    if (module === "routeNames") {
+      // A route shape's region tag is `r` in the old file (`rt` in the table), and a fixed word's `rw` names one too.
+      if (typeof out.rt === "string") { out.r = oldTag("region", out.rt); delete out.rt; }
+      if (out.rw && typeof (out.rw as Rec).r === "string") out.rw = { ...(out.rw as Rec), r: oldTag("region", (out.rw as Rec).r as string) };
+    } else if (typeof out.rt === "string") out.rt = oldTag("region", out.rt);
+    if (out.bt !== undefined) out.bt = oldTag("biome", out.bt as string | string[]);
+    return out;
+  };
+
+  const baseShapes: Record<string, Record<string, Rec[]>> = {};
+  const hyperShapes: Record<string, Rec[]> = {};
+  const cultureRows: { wilds: Rec[]; waters: Rec[]; routes: Rec[] } = { wilds: [], waters: [], routes: [] };
+  for (const row of SHAPES) {
+    const module = SETTING_MODULE[Object.keys(row.setting)[0]];
+    const kind = row.feature[0];
+    const old = oldShape(row, module);
+    if (!row.c || row.base) {
+      if (module === "hyperCharts") (hyperShapes[kind] ??= []).push(old);
+      else ((baseShapes[module] ??= {})[kind] ??= []).push(old);
+      continue;
+    }
+    const family = module === "routeNames" ? cultureRows.routes : WATERS_MODULES.includes(module) ? cultureRows.waters : cultureRows.wilds;
+    const { c, ...rest } = old as Rec & { c: string[] };
+    // A culture's own shapes: one entry for each culture of the row, with the module and kind the old list carried (the route lists carried only the kind).
+    for (const culture of row.c) family.push(module === "routeNames" ? { ...rest, culture, kind } : { ...rest, culture, module, kind });
+    void c;
+  }
+  const shapesOfModules = (modules: string[]): Record<string, Record<string, Rec[]>> => Object.fromEntries(modules.map((m) => [m, baseShapes[m] ?? {}]));
+
+  // ── Words: the vocabulary pools, and the own fills of the 6b–6d cultures ───────────────────────────────────────────────────────────────────
+
+  const wordEntry = (row: WordRow): Rec => {
+    const { forms, id: _id, cat: _cat, pool: _pool, ...rest } = row as WordRow & { id?: string; cat?: string };
+    const e: Rec = { w: forms.sg };
+    if (forms.pl !== undefined) e.pl = forms.pl;
+    if (typeof rest.rt === "string") rest.rt = oldTag("region", rest.rt);
+    if (rest.bt !== undefined) rest.bt = oldTag("biome", rest.bt as string | string[]);
+    return { ...e, ...rest };
+  };
+  // (TablePool is declared below)
+  const pools: Record<string, TablePool> = {};
+  for (const a of TAGS.aliases) pools[a.pool] = { entries: [] };
+  for (const row of WORDS) {
+    if (!row.pool) continue;
+    for (const p of row.pool) {
+      const [name, culture] = p.split("@");
+      const pool = pools[name];
+      if (!pool) continue;
+      if (culture) ((pool.cultureExtra ??= {})[culture] ??= []).push(wordEntry(row));
+      else pool.entries.push(wordEntry(row));
+    }
+  }
+  /** Tier 6b–6d: a culture's own words by kind ("Oak@ft": the landscapes it is drawn in, as the module letters). */
+  const SETTING_LETTER: Record<string, string> = { desert: "d", forest: "f", grassland: "g", wetland: "w", moor: "m", mountain: "t", coast: "c", sea: "s", farmland: "a" };
+  const fills: Record<string, Record<string, string[]>> = {};
+  for (const row of WORDS) {
+    if (!row.own) continue;
+    const raw = row.setting ? `${row.forms.sg}@${Object.keys(row.setting).map((s) => SETTING_LETTER[s]).join("")}` : row.forms.sg;
+    for (const culture of row.c ?? []) ((fills[culture] ??= {})[row.fill!] ??= []).push(raw);
+  }
+
+  // ── What the engines import, in the shape the old files had ────────────────────────────────────────────────────────────────────────────────
+
+  return { views, placesOnly, baseShapes, hyperShapes, cultureRows, pools, fills };
+}
+let built: ReturnType<typeof build> | undefined;
+const heavy = (): ReturnType<typeof build> => (built ??= build());
+
+/** An old file's config, with the parts that come from the tables as getters: nothing is parsed or built until one is read. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function file<T extends object>(config: Record<string, any>, parts: { [K in keyof T]: () => T[K] }): Record<string, any> & T {
+  const out = { ...config };
+  for (const [k, make] of Object.entries(parts) as [string, () => unknown][]) {
+    let value: unknown;
+    let done = false;
+    Object.defineProperty(out, k, { get: () => (done ? value : ((done = true), (value = make()))), enumerable: true, configurable: true });
+  }
+  return out as Record<string, any> & T; // eslint-disable-line @typescript-eslint/no-explicit-any
+}
+/** An object that has all of `base` (its lazy parts staying lazy), the `eager` values, and `lazyParts` built when first read. The engines assemble their data this way. */
+export function extend<T extends object>(base: T, eager: Partial<T>, lazyParts: { [K in keyof T]?: () => T[K] } = {}): T {
+  const out = Object.defineProperties({}, Object.getOwnPropertyDescriptors(base)) as T;
+  Object.assign(out, eager);
+  for (const [k, make] of Object.entries(lazyParts) as [string, () => unknown][]) {
+    let value: unknown;
+    let done = false;
+    Object.defineProperty(out, k, { get: () => (done ? value : ((done = true), (value = make()))), enumerable: true, configurable: true });
+  }
   return out;
-};
-const views: { region: Record<View, Record<string, Row>>; biome: Record<View, Record<string, Row>>; only: Record<"wilds" | "waters", Record<string, string[]>> } = {
-  region: { wilds: {}, places: {}, waters: {}, routes: {} },
-  biome: { wilds: {}, places: {}, waters: {}, routes: {} },
-  only: { wilds: {}, waters: {} },
-};
-/** A tag key as the old tables named it. One new key is one old key, whatever the view. */
-const oldKey: { region: Record<string, string>; biome: Record<string, string> } = { region: {}, biome: {} };
-for (const [kind, rows, domain] of [["region", REGIONS.regionTags, REGIONS.regionCodes], ["biome", REGIONS.biomeTags, REGIONS.biomeCodes]] as const) {
-  for (const row of rows) for (const view of row.views as View[]) {
-    const old = row.as?.[view] ?? row.key;
-    oldKey[kind][row.key] = old;
-    views[kind][view][old] = fullRow(row, domain);
-    if (kind === "region" && row.only && view !== "routes") views.only[view === "waters" ? "waters" : "wilds"][old] = row.only;
-  }
 }
-/** The tag of a word or shape as the old tables named it: a list of tags (§16.2) names one old key, so the first will do. */
-const oldTag = (kind: "region" | "biome", key: string | string[]): string => oldKey[kind][Array.isArray(key) ? key[0] : key] ?? (Array.isArray(key) ? key[0] : key);
-const placesOnly = (kind: "region" | "biome"): Record<string, Row> => Object.fromEntries(Object.entries(views[kind].places).filter(([k]) => !(k in views[kind].wilds)));
-
-// ── Shapes ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-
-const ownKeys = new Set(["id", "feature", "setting", "src", "base"]);
-const oldShape = (row: ShapeRow, module: string): Rec => {
-  const out: Rec = {};
-  for (const [k, v] of Object.entries(row)) if (!ownKeys.has(k)) out[k] = v;
-  if (module === "routeNames") {
-    // A route shape's region tag is `r` in the old file (`rt` in the table), and a fixed word's `rw` names one too.
-    if (typeof out.rt === "string") { out.r = oldTag("region", out.rt); delete out.rt; }
-    if (out.rw && typeof (out.rw as Rec).r === "string") out.rw = { ...(out.rw as Rec), r: oldTag("region", (out.rw as Rec).r as string) };
-  } else if (typeof out.rt === "string") out.rt = oldTag("region", out.rt);
-  if (out.bt !== undefined) out.bt = oldTag("biome", out.bt as string | string[]);
-  return out;
-};
-
-const baseShapes: Record<string, Record<string, Rec[]>> = {};
-const hyperShapes: Record<string, Rec[]> = {};
-const cultureRows: { wilds: Rec[]; waters: Rec[]; routes: Rec[] } = { wilds: [], waters: [], routes: [] };
-for (const row of SHAPES) {
-  const module = SETTING_MODULE[Object.keys(row.setting)[0]];
-  const kind = row.feature[0];
-  const old = oldShape(row, module);
-  if (!row.c || row.base) {
-    if (module === "hyperCharts") (hyperShapes[kind] ??= []).push(old);
-    else ((baseShapes[module] ??= {})[kind] ??= []).push(old);
-    continue;
-  }
-  const family = module === "routeNames" ? cultureRows.routes : WATERS_MODULES.includes(module) ? cultureRows.waters : cultureRows.wilds;
-  const { c, ...rest } = old as Rec & { c: string[] };
-  // A culture's own shapes: one entry for each culture of the row, with the module and kind the old list carried (the route lists carried only the kind).
-  for (const culture of row.c) family.push(module === "routeNames" ? { ...rest, culture, kind } : { ...rest, culture, module, kind });
-  void c;
-}
-const shapesOfModules = (modules: string[]): Record<string, Record<string, Rec[]>> => Object.fromEntries(modules.map((m) => [m, baseShapes[m] ?? {}]));
-
-// ── Words: the vocabulary pools, and the own fills of the 6b–6d cultures ───────────────────────────────────────────────────────────────────
-
-const wordEntry = (row: WordRow): Rec => {
-  const { forms, id: _id, cat: _cat, pool: _pool, ...rest } = row as WordRow & { id?: string; cat?: string };
-  const e: Rec = { w: forms.sg };
-  if (forms.pl !== undefined) e.pl = forms.pl;
-  if (typeof rest.rt === "string") rest.rt = oldTag("region", rest.rt);
-  if (rest.bt !== undefined) rest.bt = oldTag("biome", rest.bt as string | string[]);
-  return { ...e, ...rest };
-};
-export interface TablePool { entries: Rec[]; cultureExtra?: Record<string, Rec[]> }
-const pools: Record<string, TablePool> = {};
-for (const a of TAGS.aliases) pools[a.pool] = { entries: [] };
-for (const row of WORDS) {
-  if (!row.pool) continue;
-  for (const p of row.pool) {
-    const [name, culture] = p.split("@");
-    const pool = pools[name];
-    if (!pool) continue;
-    if (culture) ((pool.cultureExtra ??= {})[culture] ??= []).push(wordEntry(row));
-    else pool.entries.push(wordEntry(row));
-  }
-}
-/** Tier 6b–6d: a culture's own words by kind ("Oak@ft": the landscapes it is drawn in, as the module letters). */
-const SETTING_LETTER: Record<string, string> = { desert: "d", forest: "f", grassland: "g", wetland: "w", moor: "m", mountain: "t", coast: "c", sea: "s", farmland: "a" };
-const fills: Record<string, Record<string, string[]>> = {};
-for (const row of WORDS) {
-  if (!row.own) continue;
-  const raw = row.setting ? `${row.forms.sg}@${Object.keys(row.setting).map((s) => SETTING_LETTER[s]).join("")}` : row.forms.sg;
-  for (const culture of row.c ?? []) ((fills[culture] ??= {})[row.fill!] ??= []).push(raw);
+/** A value built on first use that reads like the value itself (property reads, `in`, keys). */
+export function lazy<T extends object>(get: () => T): T {
+  let value: T | undefined;
+  const real = (): T => (value ??= get());
+  return new Proxy({} as T, {
+    get: (_t, k) => Reflect.get(real(), k),
+    has: (_t, k) => Reflect.has(real(), k),
+    ownKeys: () => Reflect.ownKeys(real()),
+    getOwnPropertyDescriptor: (_t, k) => { const d = Reflect.getOwnPropertyDescriptor(real(), k); return d && { ...d, configurable: true }; },
+    set: () => { throw new Error("The table data is read-only."); },
+  });
 }
 
-// ── What the engines import, in the shape the old files had ────────────────────────────────────────────────────────────────────────────────
-
+export interface TablePool { entries: Record<string, unknown>[]; cultureExtra?: Record<string, Record<string, unknown>[]> }
 const WILDS_MODULES = Object.keys(CONFIG.wilds.modules);
 const PLACES_MODULES = Object.keys(CONFIG.places.modules);
 const WATERS_EARTHLY = Object.keys(CONFIG.waters.modules);
+const shapesOfModules = (modules: string[]): Record<string, Record<string, Rec[]>> => Object.fromEntries(modules.map((m) => [m, heavy().baseShapes[m] ?? {}]));
+const rowsOf = (keys: string[], view: Record<string, Row>): Record<string, Row> => Object.fromEntries(keys.map((k) => [k, view[k]]));
+const empty = (): Record<string, Row> => ({});
 
-/** An old file's config with the table parts added; the engines cast the rest for themselves. */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const file = <T extends object>(config: Record<string, any>, parts: T) => ({ ...config, ...parts }) as Record<string, any> & T;
-
-/** `wilds.json`: the six wild lands. Its culture shapes are in `NORTH_DATA.wilds`, and its region rows are the whole merged table. */
-export const WILDS_FILE = file(CONFIG.wilds, { shapes: shapesOfModules(WILDS_MODULES), cultureShapes: [] as Rec[], regionTags: views.region.wilds, biomeTags: views.biome.wilds });
+/** `wilds.json`: the six wild lands. Its culture shapes are in `NORTH_FILE.wilds`, and its region rows are the whole merged table. */
+export const WILDS_FILE = file(CONFIG.wilds, { shapes: () => shapesOfModules(WILDS_MODULES), cultureShapes: () => [] as Rec[], regionTags: () => heavy().views.region.wilds, biomeTags: () => heavy().views.biome.wilds });
 /** `places.json`: the focused place modules; the region and biome rows of its own (the rest are `wilds.json`'s). */
-export const PLACES_FILE = file(CONFIG.places, { shapes: shapesOfModules(PLACES_MODULES), cultureShapes: [] as Rec[], regionTags: placesOnly("region"), biomeTags: placesOnly("biome") });
+export const PLACES_FILE = file(CONFIG.places, { shapes: () => shapesOfModules(PLACES_MODULES), cultureShapes: () => [] as Rec[], regionTags: () => heavy().placesOnly("region"), biomeTags: () => heavy().placesOnly("biome") });
 /** `waters.json`: seas and coasts, and the hyperspace charts. */
 export const WATERS_FILE = file(CONFIG.waters, {
-  shapes: shapesOfModules(WATERS_EARTHLY),
-  cultureShapes: [] as Rec[],
-  regionTags: views.region.waters,
-  biomeTags: views.biome.waters,
-  hyper: { ...CONFIG.waters.hyper, shapes: hyperShapes } as Record<string, any> & { shapes: Record<string, Rec[]> },
+  shapes: () => shapesOfModules(WATERS_EARTHLY),
+  cultureShapes: () => [] as Rec[],
+  regionTags: () => heavy().views.region.waters,
+  biomeTags: () => heavy().views.biome.waters,
+  hyper: () => file(CONFIG.waters.hyper, { shapes: () => heavy().hyperShapes }),
 });
 /** `route-names.json`. */
-export const ROUTE_FILE = file(CONFIG.routes, { shapes: baseShapes.routeNames ?? {}, cultureShapes: [] as Rec[], regions: views.region.routes });
-/** The pools `north5a.json` held (fill/people.ts reads their words), and the batch's own region tags with their rows (the wilds and waters rows are in the files above). */
-const northPools = Object.fromEntries(TAGS.aliases.filter((a) => (a as { src?: string }).src === "north5a").map((a) => [a.pool, pools[a.pool]]));
-const rowsOf = (keys: string[], view: Record<string, Row>): Record<string, Row> => Object.fromEntries(keys.map((k) => [k, view[k]]));
-
+export const ROUTE_FILE = file(CONFIG.routes, { shapes: () => heavy().baseShapes.routeNames ?? {}, cultureShapes: () => [] as Rec[], regions: () => heavy().views.region.routes });
+const northSection = (name: "wilds" | "waters", family: "wilds" | "waters", view: "wilds" | "waters") =>
+  file(CONFIG.north5a[name], {
+    cultureShapes: () => heavy().cultureRows[family],
+    regionColumns: empty,
+    regionTags: () => rowsOf(CONFIG.north5a[name].regionTagKeys, heavy().views.region[view]),
+    regionTagFor: () => heavy().views.only[view],
+  });
+/** The pools `north5a.json` held (fill/people.ts reads their words). */
+const poolNamesOf = (src: string): string[] => TAGS.aliases.filter((a) => a.src === src).map((a) => a.pool);
+/** A pool table that names its pools at once and builds them when one is read. */
+function poolTable(names: string[]): Record<string, TablePool> {
+  const real = (): Record<string, TablePool> => Object.fromEntries(names.map((n) => [n, heavy().pools[n]]));
+  let value: Record<string, TablePool> | undefined;
+  const get = (): Record<string, TablePool> => (value ??= real());
+  return new Proxy({} as Record<string, TablePool>, {
+    get: (_t, k) => (typeof k === "string" && !names.includes(k) ? undefined : Reflect.get(get(), k)),
+    has: (_t, k) => typeof k === "string" && names.includes(k),
+    ownKeys: () => names,
+    getOwnPropertyDescriptor: (_t, k) => (typeof k === "string" && names.includes(k) ? { enumerable: true, configurable: true, get: () => get()[k] } as PropertyDescriptor & { value?: TablePool } : undefined),
+    set: () => { throw new Error("The table data is read-only."); },
+  });
+}
 /** `north5a.json`: every culture's shapes (the engines join them to the old files' own, which are empty here), and its multipliers. The region rows are in the files above. */
 export const NORTH_FILE = file(CONFIG.north5a, {
-  vocab: { pools: northPools },
-  wilds: { ...CONFIG.north5a.wilds, cultureShapes: cultureRows.wilds, regionColumns: {} as Record<string, Row>, regionTags: rowsOf(CONFIG.north5a.wilds.regionTagKeys, views.region.wilds), regionTagFor: views.only.wilds } as Record<string, any>,
-  waters: { ...CONFIG.north5a.waters, cultureShapes: cultureRows.waters, regionColumns: {} as Record<string, Row>, regionTags: rowsOf(CONFIG.north5a.waters.regionTagKeys, views.region.waters), regionTagFor: views.only.waters } as Record<string, any>,
-  routes: { cultureShapes: cultureRows.routes, regionColumns: {} as Record<string, Row>, regions: {} as Record<string, Row> },
+  vocab: () => ({ pools: poolTable(poolNamesOf("north5a")) }),
+  wilds: () => northSection("wilds", "wilds", "wilds"),
+  waters: () => northSection("waters", "waters", "waters"),
+  routes: () => file({}, { cultureShapes: () => heavy().cultureRows.routes, regionColumns: empty, regions: empty }),
 });
 /** `settlement-vocab.json` with the pools of `north5a.json` and `north5b.json` in it: every pool, in the old order. */
-export const VOCAB_FILE = file(CONFIG.vocab, { pools });
-export const TIER6B_OWN_FILLS: Record<string, Record<string, string[]>> = fills;
+export const VOCAB_FILE = file(CONFIG.vocab, { pools: () => poolTable(TAGS.aliases.map((a) => a.pool)) });
+/** Tier 6b–6d: a culture's own words by kind. */
+export const TIER6B_OWN_FILLS: Record<string, Record<string, string[]>> = lazy(() => heavy().fills);

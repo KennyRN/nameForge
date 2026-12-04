@@ -1,6 +1,7 @@
 // Bundles tests/*.test.ts with esbuild and runs them with Node's built-in test runner.
 // `obsidian` resolves to tests/stubs/obsidian.ts, a minimal stand-in.
 import esbuild from "esbuild";
+import { tablesAsText } from "./esbuild-tables.mjs";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -16,6 +17,7 @@ try {
     entryPoints,
     outdir,
     bundle: true,
+    plugins: [tablesAsText],
     platform: "node",
     format: "esm",
     alias: { obsidian: resolve("tests", "stubs", "obsidian.ts") },

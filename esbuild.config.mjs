@@ -1,5 +1,6 @@
 import esbuild from "esbuild";
 import { builtinModules } from "node:module";
+import { tablesAsText } from "./scripts/esbuild-tables.mjs";
 
 const banner =
 `/*
@@ -38,6 +39,7 @@ async function build() {
     logLevel: "info",
     sourcemap: prod ? false : "inline",
     treeShaking: true,
+    plugins: [tablesAsText],
     outfile: "main.js",
   });
 

@@ -15,7 +15,7 @@ import { hasEnglishRank, MODULE_BIOME, OWN_FILL_CULTURES } from "../tier6a";
 import { isRealTownName } from "../realPlaces";
 import { balanceRegion, balanceSignature, weighLegacyKinds, regionSeed, regionWeighted, combeFor, freshNouns, mergeRegionColumns, NORTH, noteNoun, shapesOf, isOwnSig } from "../northData";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
-import { WATERS_FILE as watersData } from "../tableData";
+import { WATERS_FILE as watersData, extend } from "../tableData";
 import { type BiomeCatalogue, biomeRoot, biomesRootedIn, BUILT_IN_BIOMES, pluralOf, biomeTitleCase } from "../biomes";
 import { deityHooks } from "../deities/hook";
 import {
@@ -143,12 +143,13 @@ const withAliasRows = <T>(table: Record<string, T>): Record<string, T> => {
   for (const key of Object.keys(ENGINE_ALIAS)) { const legacy = engineCulture(key); if (!(key in out) && legacy in out) out[key] = out[legacy]; }
   return out;
 };
-export const WATERS_DATA: WatersData = {
-  ...WATERS_BASE,
-  cultureShapes: [...WATERS_BASE.cultureShapes, ...(NORTH.waters.cultureShapes as unknown as WatersData["cultureShapes"])],
-  regionTags: mergeRegionColumns(WATERS_BASE.regionTags, NORTH.waters.regionColumns, NORTH.waters.regionTags),
+// Single tables brief §17.4: the parts that come from the tables are built when first read, so loading the plugin builds none of them.
+export const WATERS_DATA: WatersData = extend(WATERS_BASE, {
   cultureMult: { ...withAliasRows(WATERS_BASE.cultureMult), ...NORTH.waters.cultureMult },
-};
+}, {
+  cultureShapes: () => [...WATERS_BASE.cultureShapes, ...(NORTH.waters.cultureShapes as unknown as WatersData["cultureShapes"])],
+  regionTags: () => mergeRegionColumns(WATERS_BASE.regionTags, NORTH.waters.regionColumns, NORTH.waters.regionTags),
+});
 export const WATERS_CULTURES: RouteCulture[] = NORTH_CULTURES;
 export const findWatersCulture = (key: string | undefined) => WATERS_CULTURES.find((c) => c.key === key) ?? findColonialCulture(key);
 export const HYPER_ANY = WATERS_DATA.hyper.any;

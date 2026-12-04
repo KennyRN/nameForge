@@ -559,9 +559,11 @@ const wordRe = (w: string) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|
 const BANNED = INN_DATA.safeguards.banned.map(wordRe);
 const RACIAL = INN_DATA.safeguards.racialSigns.map(wordRe);
 const CHRISTIAN = INN_DATA.safeguards.christian.map(wordRe);
-const HOUSE_WORDS = [...new Set(Object.entries(BUILT_IN_VOCAB.pools).filter(([k]) => k.startsWith("houseWord:")).flatMap(([, p]) => p.entries.map((e) => e.w)))].sort(
+let houseWords: string[] | undefined;
+/** Built on first use: reading the pools at import would build the tables when the plugin loads. */
+const HOUSE_WORDS = (): string[] => (houseWords ??= [...new Set(Object.entries(BUILT_IN_VOCAB.pools).filter(([k]) => k.startsWith("houseWord:")).flatMap(([, p]) => p.entries.map((e) => e.w)))].sort(
   (a, b) => b.length - a.length,
-);
+));
 
 /** §12.4: banned words (GN, RN, SD and the inn list) and the racial signs, in any sign built on them. */
 export function breaksInnWords(text: string): boolean {
@@ -577,7 +579,7 @@ export function innBlockForms(text: string): string[] {
   const out = new Set([bare]);
   const inner = bare.replace(/^(inn|sign) of the /, "");
   out.add(inner);
-  for (const hw of HOUSE_WORDS) {
+  for (const hw of HOUSE_WORDS()) {
     const suffix = ` ${hw.toLowerCase()}`;
     if (inner.endsWith(suffix)) out.add(inner.slice(0, -suffix.length));
   }

@@ -15,7 +15,7 @@ import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
 import { drawScale, scalesFor, SPACE_DATA, validScale, type ScaleChoice, type SpaceScale } from "../space/scale";
 import { dropStarWord } from "../space/stars";
-import { ROUTE_FILE as routeData } from "../tableData";
+import { ROUTE_FILE as routeData, extend } from "../tableData";
 import { TIER6A_GROUPS, TIER6A_LABELS, withTier6a } from "../tier6a";
 import { BYNAMES_DATA, entryForm, holyNamesIn, stripPlural, townSource } from "../bynames/engine";
 import {
@@ -135,11 +135,10 @@ interface RouteData {
 
 const ROUTE_BASE = routeData as unknown as RouteData;
 // Northern Europe brief 5a: the batch's own culture shapes and region columns (src/data/north5a.json) join the route tables.
-export const ROUTE_DATA: RouteData = {
-  ...ROUTE_BASE,
-  cultureShapes: [...ROUTE_BASE.cultureShapes, ...(NORTH.routes.cultureShapes as unknown as RouteData["cultureShapes"])],
-  regions: mergeRegionColumns(ROUTE_BASE.regions, NORTH.routes.regionColumns, NORTH.routes.regions),
-};
+export const ROUTE_DATA: RouteData = extend(ROUTE_BASE, {}, {
+  cultureShapes: () => [...ROUTE_BASE.cultureShapes, ...(NORTH.routes.cultureShapes as unknown as RouteData["cultureShapes"])],
+  regions: () => mergeRegionColumns(ROUTE_BASE.regions, NORTH.routes.regionColumns, NORTH.routes.regions),
+});
 export const ROUTE_ERAS = ROUTE_DATA.eras;
 export const ROUTE_CULTURES = ROUTE_DATA.cultures;
 /** Northern Europe brief 5a §3: the cultures of the modules in the batch: the shared roster, and Welsh, Scottish, Irish, Cornish, Scandinavian and German as cultures of their own; brief 6a adds French, Dutch, Italian, Spanish, Portuguese, Greek, Byzantine and the two mixes (Roman and Slavic are in the roster already). */
@@ -287,7 +286,9 @@ const pickOne = <T>(items: T[], rng: () => number): T => items[Math.floor(rng() 
 const LIGHT_OR_GRIM = (t: readonly string[] | undefined) => !!t && (t.includes("light") || t.includes("grim"));
 
 /** Settlement kit §4: the shapes whose first `{town}` is the settlement. */
-const ROUTE_SELF = selfPatterns(routeData);
+// Walking the whole file for its self-marked patterns would build the route tables when the plugin loads: do it on first use.
+let routeSelf: Set<string> | undefined;
+const ROUTE_SELF = { has: (pattern: string): boolean => (routeSelf ??= selfPatterns(routeData)).has(pattern) };
 
 /** Token names that read a shared pool under another name. */
 const POOL_OF: Record<string, string> = { goods: "routeGoods" };

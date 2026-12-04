@@ -130,7 +130,9 @@ export const regionWeighted = (rows: Record<string, Record<string, number>>, tag
 
 // ── §11.3: no noun twice in a batch ─────────────────────────────────────────
 
-const NOUN_POOLS = new Set<string>([...NORTH.nounPools, ...((north5b as unknown as { nounPools?: string[] }).nounPools ?? [])]);
+let nounPools: Set<string> | undefined;
+/** Built on first use: reading `NORTH` at import would build the tables when the plugin loads. */
+const NOUN_POOLS = { has: (pool: string): boolean => (nounPools ??= new Set<string>([...NORTH.nounPools, ...((north5b as unknown as { nounPools?: string[] }).nounPools ?? [])])).has(pool) };
 const NOUN_USE = new WeakMap<object, Map<string, number>>();
 const NOUN_LIMIT = 2;
 
