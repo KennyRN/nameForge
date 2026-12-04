@@ -270,7 +270,7 @@ export function placeCultures(culture: string): string[] {
   // Second pass (brief §12): a culture that has settlement names of its own fills its places from them only, and a mix from its own halves'; the family's names are another culture's.
   if (MIX_HALVES[culture]) return [...(WORLD_CULTURES.some((c) => c.id === culture) ? [culture] : []), ...MIX_HALVES[culture]];
   if (OWN_SETTLEMENT_ONLY.has(culture) && WORLD_CULTURES.some((c) => c.id === culture)) return [culture];
-  // Northern Europe brief 5a: German places are not Norse ones ("Ox Fjord"): its own, then the general ones, until German settlement names (batch 5b).
+  // Northern Europe brief 5a: German places are not Norse ones ("Ox Fjord"): its own, then the general ones.
   if (culture === "german") return ["german", "general"];
   const keysOf = (c: { key: string; keys: string[] }) => [c.key, ...c.keys, ...(c.key === "scandinavian" ? ["norse"] : [])];
   const own = LENS_CULTURES.find((c) => !FOLDED.has(c.key) && (c.key === culture || c.keys.includes(culture) || (c.key === "scandinavian" && culture === "norse"))) ?? LENS_CULTURES.find((c) => c.key === culture);
@@ -323,8 +323,6 @@ const placeFill = (draw: (rng?: () => number) => string | undefined, req: FillRe
   }
   return last;
 };
-/** Northern Europe brief 5a §11.6: until batch 5b gives German settlement names, a German place is a person and a generic of its own ("Hugo\'s Mill", "Keller Castle"). */
-const GERMAN_GENERICS: [string, number][] = [["Castle", 4], ["Mark", 3], ["Mill", 3], ["Heath", 2]];
 /** Brief 5b §12.3: words that join and do not name a feature, so a name made of them and a fill alone has no generic of its own. */
 const JOINING = new Set(["of", "the", "and", "on", "in", "at", "by", "upon", "with", "to", "a", "from", "for", "near", "off", "beside", "under", "over", "above", "below", "beyond", "past", "new", "old", "great", "little", "upper", "lower", "north", "south", "east", "west"]);
 /** Whether the rest of a name already holds a word of its own besides joining words ("Hanse Quay", "Coast of"). */
