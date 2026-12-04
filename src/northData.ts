@@ -4,7 +4,7 @@
 import lensData from "./data/lens.json";
 import { MIX_HALF_WEIGHT, MIX_HALVES } from "./tier6a";
 import { NORTH_FILE as north } from "./tableData";
-import north5b from "./data/north5b.json";
+import { NORTH5B_FILE as north5b } from "./tableData";
 
 type Row = Record<string, number>;
 type Rows = Record<string, Row>;

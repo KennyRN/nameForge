@@ -14,7 +14,7 @@ import { mendBatch } from "../grammarFix";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { drawSeed, registerResolver } from "../fill";
 import type { BiomeCatalogue } from "../biomes";
-import deityData from "../data/deity-names.json";
+import { DEITY_FILE as deityData, extend } from "../tableData";
 import { BYNAME_CULTURES_5C } from "../bynames/engine";
 import { applySignature } from "../north5c";
 import deityShared from "../data/deity-shared.json";
@@ -131,9 +131,9 @@ interface DeityData {
 
 const DEITY_BASE = deityData as unknown as DeityData;
 /** Northern Europe brief 5a: the batch's own style rows (extra shapes of the new cultures); a culture with none reads its legacy key's. */
-export const DEITY_DATA: DeityData = {
-  ...DEITY_BASE,
-  styles: (() => {
+// `extend` keeps the file's shapes lazy: a spread would read them, and so the tables, when the plugin loads.
+export const DEITY_DATA: DeityData = extend(DEITY_BASE, {}, {
+  styles: () => {
     const out = { ...DEITY_BASE.styles } as DeityData["styles"];
     for (const key of Object.keys(ENGINE_ALIAS)) { const legacy = engineCulture(key); if (!(key in out) && legacy in out) out[key] = out[legacy]; }
     for (const [key, row] of Object.entries(NORTH.deities.styles)) {
@@ -141,8 +141,8 @@ export const DEITY_DATA: DeityData = {
       out[key] = { ...base, ...row, extra: [...(base.extra ?? []), ...((row as { extra?: unknown[] }).extra ?? [])] } as unknown as DeityData["styles"][string];
     }
     return out;
-  })(),
-};
+  },
+});
 export const DEITY_KINDS = DEITY_DATA.kinds;
 export const DEITY_DOMAINS = DEITY_DATA.domains;
 export const DEITY_ANY = DEITY_DATA.any;

@@ -1,5 +1,5 @@
 // Coverage adapter for buildings and landmarks (shared lens brief §6.1).
-import buildingData from "../data/building-names.json";
+import { BUILDING_FILE as buildingData } from "../tableData";
 import { type CoverageAdapter, type CoverageRow, at, byCultureRows, byKindRows, listRows, vocabularyRows, NORTH_ROSTER, ownRowsOnly, northCultureShapes } from "../coverageRows";
 import { NORTH5B } from "../northData5b";
 

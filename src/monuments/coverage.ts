@@ -1,5 +1,5 @@
 // Coverage adapter for monuments and statues (shared lens brief §6.1).
-import monumentData from "../data/monument-names.json";
+import { MONUMENT_FILE as monumentData } from "../tableData";
 import { type CoverageAdapter, type CoverageRow, at, byCultureRows, byKindRows, listRows, makeRow, regionMultipliers, vocabularyRows, NORTH_ROSTER, ownRowsOnly, northCultureShapes } from "../coverageRows";
 import { NORTH5B } from "../northData5b";
 

@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { buildAll, split } from "../scripts/tables/build.mjs";
 import { viewsFromRegions, oldRegionViews } from "../scripts/tables/regions/build.mjs";
 import { listsFromRows, oldListMap } from "../scripts/tables/shapes/build.mjs";
+import { listsFromUrbanRows, oldUrbanLists } from "../scripts/tables/urban/build.mjs";
 import { poolsFromRows, oldPools } from "../scripts/tables/words/pools.mjs";
 import { OTHER_SOURCES } from "../scripts/tables/words/others.mjs";
 import { rolesToLabels, oldRoleLabels } from "../scripts/tables/names/roles.mjs";
@@ -24,7 +25,7 @@ const regions = load("regions");
 const names = load("names");
 const has = (list: string[]) => new Set(list);
 
-const SHAPE_KEYS = has(["id", "p", "feature", "setting", "c", "style", "w", "f", "e", "t", "sty", "of", "nx", "sz", "st", "cx", "nb", "sig", "grp", "h", "rt", "bt", "src", "in", "base", "reg", "sc", "m", "rw", "cw", "only", "rEra", "self", "letters", "ftl", "repeats"]);
+const SHAPE_KEYS = has(["id", "p", "feature", "setting", "c", "style", "w", "f", "e", "t", "sty", "of", "nx", "sz", "st", "cx", "nb", "sig", "grp", "h", "rt", "bt", "src", "in", "base", "reg", "sc", "m", "rw", "cw", "only", "rEra", "self", "letters", "ftl", "repeats", "list", "g", "rx", "kind", "kinds", "fn", "worthy", "village", "house", "bw", "deity", "s", "sx", "mw", "rg", "form", "variant", "christian"]);
 const WORD_KEYS = has(["id", "cat", "forms", "pool", "x", "t", "c", "e", "rt", "sc", "r", "sty", "rx", "fn", "th", "g", "bt", "v", "ts", "loan", "fx", "s", "wk", "k", "own", "fill", "setting", "lc", "fuses", "rw", "of", "list", "nf"]);
 const FORM_KEYS = has(["sg", "pl", "adj", "poss", "pre", "alt", "trad", "tradForms"]);
 const REGION_KEYS = has(["key", "views", "as", "only", "r", "unset"]);
@@ -137,6 +138,15 @@ test("parity: the region and biome rows of every old table, rebuilt from regions
 test("parity: every culture and base shape list, rebuilt from shapes.json", () => {
   const nw = listsFromRows(shapesFrom as never);
   const old = oldListMap();
+  assert.deepEqual([...nw.keys()].sort(), [...old.keys()].sort());
+  const bad: string[] = [];
+  for (const [k, list] of old) if (stable(list) !== stable(nw.get(k))) bad.push(k);
+  assert.deepEqual(bad.slice(0, 10), []);
+});
+
+test("parity: every urban shape list (streets, inns, buildings, monuments, north5b) and the sacred places, rebuilt from shapes.json", () => {
+  const nw = listsFromUrbanRows(shapesFrom as never);
+  const old = oldUrbanLists();
   assert.deepEqual([...nw.keys()].sort(), [...old.keys()].sort());
   const bad: string[] = [];
   for (const [k, list] of old) if (stable(list) !== stable(nw.get(k))) bad.push(k);

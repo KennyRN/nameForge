@@ -67,6 +67,23 @@ function oldBiomeLists() {
   walk(b, "");
   return out;
 }
+/** biomes.json without its word lists and irregular plurals (each a null): the definition of every biome (ids, labels, marks, terrain weights, short words, what each offers). §18.3: it goes into tags.json. */
+export function biomeDefinitions() {
+  const walk = (o, path) => {
+    if (Array.isArray(o)) return isStrList(o) || isTupleList(o) ? null : o.map((x, i) => walk(x, `${path}/${x && typeof x === "object" && x.id ? x.id : i}`));
+    if (o && typeof o === "object") {
+      const out = {};
+      for (const [k, v] of Object.entries(o)) {
+        if (k === "terrains" || (path === "britain" && k === "terrainTags")) out[k] = v;
+        else out[k] = k === "irregularPlurals" ? null : walk(v, path ? `${path}/${k}` : k);
+      }
+      return out;
+    }
+    if (o === null) throw new Error(`biomes.json has a null at ${path}`);
+    return o;
+  };
+  return walk(readJson("src/data/biomes.json"), "");
+}
 const biomeCat = (path) => {
   const parts = path.split("/");
   const leaf = parts[parts.length - 1];

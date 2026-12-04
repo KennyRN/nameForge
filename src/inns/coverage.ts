@@ -1,5 +1,5 @@
 // Coverage adapter for inns and taverns (shared lens brief §6.1).
-import innData from "../data/inn-names.json";
+import { INN_FILE as innData } from "../tableData";
 import { type CoverageAdapter, type CoverageRow, at, byCultureRows, listRows, makeRow, vocabularyRows, NORTH_ROSTER, ownRowsOnly, northCultureShapes } from "../coverageRows";
 import { NORTH5B } from "../northData5b";
 

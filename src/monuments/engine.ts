@@ -14,7 +14,7 @@ import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
-import monumentData from "../data/monument-names.json";
+import { MONUMENT_FILE as monumentData } from "../tableData";
 import { BUILDING_DATA, breaksBuildingWords, hasChristianBuilding } from "../buildings/engine";
 import {
   type BaseCtx,
@@ -115,7 +115,8 @@ interface MonumentData {
 
 export const MONUMENT_DATA = monumentData as unknown as MonumentData;
 /** Settlement kit §4: the shapes whose first `{town}` is the settlement. */
-const MONUMENT_SELF = selfPatterns(monumentData);
+let monumentSelf: Set<string> | undefined;
+const MONUMENT_SELF = { has: (pattern: string): boolean => (monumentSelf ??= selfPatterns(monumentData)).has(pattern) };
 export const MONUMENT_KINDS = MONUMENT_DATA.kinds;
 export const MONUMENT_ANY = MONUMENT_DATA.any;
 

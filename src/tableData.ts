@@ -6,6 +6,7 @@ import wordsTable from "./data/tables/words.json";
 import regionsTable from "./data/tables/regions.json";
 import tagsTable from "./data/tables/tags.json";
 import configTable from "./data/tables/config.json";
+import urbanTable from "./data/tables/config-urban.json";
 
 type Rec = Record<string, unknown>;
 type Row = Record<string, number>;
@@ -18,7 +19,7 @@ const parse = (t: unknown): any => (typeof t === "string" ? JSON.parse(t) : t); 
 // The config and the tag lists are small and read at import (modules, eras, cultures, the names of the pools); the shapes, words and region rows are not.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const CONFIG = parse(configTable) as Record<string, Record<string, any>>;
-const TAGS = parse(tagsTable) as { settings: { key: string; module: string }[]; aliases: { pool: string; src?: string }[] };
+const TAGS = parse(tagsTable) as { biomeDefinitions: unknown; settings: { key: string; module: string }[]; aliases: { pool: string; src?: string }[] };
 
 // The tables are built in three parts, each when first needed: the region rows (small, and the others read their tag names), the shapes, and the words.
 const WATERS_MODULES = ["seasLakes", "coastsIslands", "seaCharts", "hyperCharts"];
@@ -60,11 +61,13 @@ function buildRegions() {
 
   return { views, oldTag, placesOnly };
 }
+let shapeRowsParsed: ShapeRow[] | undefined;
+const shapeRows = (): ShapeRow[] => (shapeRowsParsed ??= parse(shapesTable).shapes as ShapeRow[]);
 let shapesBuilt: ReturnType<typeof buildShapes> | undefined;
 const shapesPart = (): ReturnType<typeof buildShapes> => (shapesBuilt ??= buildShapes());
 function buildShapes() {
   const { oldTag } = regionsPart();
-  const SHAPES = parse(shapesTable).shapes as ShapeRow[];
+  const SHAPES = shapeRows().filter((r) => !r.list);
   // ── Shapes ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
   const ownKeys = new Set(["id", "feature", "setting", "src", "base"]);
@@ -102,11 +105,13 @@ function buildShapes() {
 
   return { baseShapes, hyperShapes, cultureRows };
 }
+let wordRowsParsed: WordRow[] | undefined;
+const wordRows = (): WordRow[] => (wordRowsParsed ??= parse(wordsTable).words as WordRow[]);
 let wordsBuilt: ReturnType<typeof buildWords> | undefined;
 const wordsPart = (): ReturnType<typeof buildWords> => (wordsBuilt ??= buildWords());
 function buildWords() {
   const { oldTag } = regionsPart();
-  const WORDS = parse(wordsTable).words as WordRow[];
+  const WORDS = wordRows();
   // ── Words: the vocabulary pools, and the own fills of the 6b–6d cultures ───────────────────────────────────────────────────────────────────
 
   const wordEntry = (row: WordRow): Rec => {
@@ -225,3 +230,109 @@ export const NORTH_FILE = file(CONFIG.north5a, {
 export const VOCAB_FILE = file(CONFIG.vocab, { pools: () => poolTable(TAGS.aliases.map((a) => a.pool)) });
 /** Tier 6b–6d: a culture's own words by kind. */
 export const TIER6B_OWN_FILLS: Record<string, Record<string, string[]>> = lazy(() => wordsPart().fills);
+
+// ── The urban modules (§18.6): the old files without their shape lists, each list put back at its place from the rows of shapes.json ──────────────────
+/** The shape lists of the urban files by `list` ("inns:cultureShapes.welsh"), each entry as the old file held it. */
+let urbanBuilt: Map<string, Rec[]> | undefined;
+const urbanLists = (): Map<string, Rec[]> => {
+  if (urbanBuilt) return urbanBuilt;
+  const out = new Map<string, Rec[]>();
+  for (const r of shapeRows()) {
+    if (!r.list) continue;
+    const list = r.list as string;
+    const path = list.split(":")[1].split(".");
+    const last = path[path.length - 1];
+    const field = /^culture(Streets|Squares|Districts)$/.test(last);
+    const mapped = path.length > 1 && path[path.length - 2] === "cultureShapes";
+    const e: Rec = {};
+    for (const [k, v] of Object.entries(r)) {
+      if (k === "id" || k === "feature" || k === "setting" || k === "list" || k === "src") continue;
+      if (k === "c" && (field || mapped)) { if (field) e.culture = (v as string[])[0]; continue; }
+      e[k] = v;
+    }
+    let l = out.get(list);
+    if (!l) out.set(list, (l = []));
+    l.push(e);
+  }
+  return (urbanBuilt = out);
+};
+let urbanSkeletons: Record<string, unknown> | undefined;
+/** One urban file: its configuration, with a getter at the place of each shape list (a null in the skeleton) that reads the list when first used. */
+function urbanFile(key: string): Record<string, any> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  urbanSkeletons ??= parse(urbanTable);
+  const copy = (v: unknown, path: string[]): unknown => {
+    if (Array.isArray(v)) return v.map((x, i) => copy(x, [...path, String(i)]));
+    if (v && typeof v === "object") {
+      const out: Rec = {};
+      for (const [k, x] of Object.entries(v as Rec)) {
+        const p = [...path, k];
+        if (x === null) {
+          let value: Rec[] | undefined;
+          Object.defineProperty(out, k, { get: () => (value ??= urbanLists().get(`${key}:${p.join(".")}`)), enumerable: true, configurable: true });
+        } else out[k] = copy(x, p);
+      }
+      return out;
+    }
+    return v;
+  };
+  return copy((urbanSkeletons as Rec)[key], []) as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+}
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const urbanLazy = (key: string): Record<string, any> => lazy(() => urbanFile(key));
+/** `street-names.json`, `inn-names.json`, `building-names.json`, `monument-names.json`, and `north5b.json` (its shape lists are rows; its settlement data is still the file's). */
+export const STREET_FILE = urbanLazy("streets");
+export const INN_FILE = urbanLazy("inns");
+export const BUILDING_FILE = urbanLazy("buildings");
+export const MONUMENT_FILE = urbanLazy("monuments");
+export const NORTH5B_FILE = urbanLazy("north5b");
+/** `deity-names.json`: the deities module's own data, with the sacred places' shapes (rows with the list `deities:shapes`) after its deity and pantheon shapes. */
+function deityFile(): Record<string, any> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  const f = urbanFile("deities");
+  const own = f.shapes as Rec[];
+  let value: Rec[] | undefined;
+  Object.defineProperty(f, "shapes", { get: () => (value ??= [...own, ...(urbanLists().get("deities:shapes") ?? [])]), enumerable: true, configurable: true });
+  return f;
+}
+export const DEITY_FILE = lazy(deityFile);
+
+// ── Biome definitions (§18.3): the definition of each biome is in tags.json, its word lists are word rows whose pool is "biomes/<id>/<list>" ──────────
+/** The first segment of the pool of a biome word row (the other word rows' pools are pool names, name-word categories and place-shape word groups). */
+const BIOME_ROOTS = new Set(["biomes", "universal", "universalShort", "spaceBiomes"]);
+let biomeListsBuilt: Map<string, unknown[]> | undefined;
+const biomeLists = (): Map<string, unknown[]> => {
+  if (biomeListsBuilt) return biomeListsBuilt;
+  const out = new Map<string, unknown[]>();
+  for (const r of wordRows()) {
+    const pool = r.pool;
+    if (!pool || !BIOME_ROOTS.has(pool[0].split("/")[0])) continue;
+    if (pool[0] === "biomes/irregularPlurals") continue;
+    const w = r.lc ? r.forms.sg.toLowerCase() : r.forms.sg;
+    const item = r.x !== undefined ? [w, r.x] : w;
+    for (const path of pool) { let l = out.get(path); if (!l) out.set(path, (l = [])); l.push(item); }
+  }
+  const irregular: Record<string, string> = {};
+  for (const r of wordRows()) if (r.pool?.[0] === "biomes/irregularPlurals") irregular[r.forms.sg.toLowerCase()] = (r.forms.pl as string).toLowerCase();
+  out.set("irregularPlurals", [irregular]);
+  return (biomeListsBuilt = out);
+};
+function biomeFile(): Record<string, any> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  const copy = (v: unknown, path: string): unknown => {
+    if (Array.isArray(v)) return v.map((x, i) => copy(x, `${path}/${x && typeof x === "object" && (x as Rec).id ? (x as Rec).id : i}`));
+    if (v && typeof v === "object") {
+      const out: Rec = {};
+      for (const [k, x] of Object.entries(v as Rec)) {
+        const p = path ? `${path}/${k}` : k;
+        if (x === null) {
+          let value: unknown;
+          let done = false;
+          Object.defineProperty(out, k, { set: (v) => { done = true; value = v; }, get: () => (done ? value : ((done = true), (value = k === "irregularPlurals" ? biomeLists().get("irregularPlurals")![0] : biomeLists().get(p) ?? []))), enumerable: true, configurable: true });
+        } else out[k] = k === "terrains" || (path === "britain" && k === "terrainTags") ? x : copy(x, p);
+      }
+      return out;
+    }
+    return v;
+  };
+  return copy(TAGS.biomeDefinitions, "") as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+}
+/** `biomes.json`: the definitions of the biomes with their word lists, which are built when one is read. */
+export const BIOMES_FILE = lazy(biomeFile);

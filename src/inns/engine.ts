@@ -15,7 +15,7 @@ import INN_SIGNS from "../data/inn-signs.json";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
-import innData from "../data/inn-names.json";
+import { INN_FILE as innData } from "../tableData";
 import {
   type GroupPeople,
   type GroupSafeguards,
@@ -128,7 +128,8 @@ interface InnData {
 
 export const INN_DATA = innData as unknown as InnData;
 /** Settlement kit §4: the shapes whose first `{town}` is the settlement. */
-const INN_SELF = selfPatterns(innData);
+let innSelf: Set<string> | undefined;
+const INN_SELF = { has: (pattern: string): boolean => (innSelf ??= selfPatterns(innData)).has(pattern) };
 export const INN_KINDS = INN_DATA.kinds;
 export const INN_SETTINGS = INN_DATA.settings;
 export const INN_ANY = INN_DATA.any;

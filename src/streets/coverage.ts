@@ -1,5 +1,5 @@
 // Coverage adapter for streets and districts (shared lens brief §6.1).
-import streetData from "../data/street-names.json";
+import { STREET_FILE as streetData } from "../tableData";
 import { type CoverageAdapter, type CoverageRow, at, listRows, vocabularyRows, NORTH_ROSTER, ownRowsOnly } from "../coverageRows";
 import { NORTH5B } from "../northData5b";
 

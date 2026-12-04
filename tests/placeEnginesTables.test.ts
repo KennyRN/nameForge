@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const OLD_PLACE_FILES = ["wilds", "waters", "places", "north5a", "route-names", "settlement-vocab"];
+// Milestone 3, step 3B adds the urban files and north5b.json.
+const OLD_PLACE_FILES = ["wilds", "waters", "places", "north5a", "route-names", "settlement-vocab", "street-names", "inn-names", "building-names", "monument-names", "north5b", "deity-names", "biomes"];
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith(".ts") ? [p] : []; });
 
 test("no source file imports an old place data file directly", () => {
@@ -15,5 +16,5 @@ test("no source file imports an old place data file directly", () => {
 });
 
 test("the table loader is what the place engines import", () => {
-  for (const f of ["src/wilds/engine.ts", "src/waters/engine.ts", "src/routes/engine.ts", "src/northData.ts", "src/settlement/vocab.ts"]) assert.match(readFileSync(f, "utf8"), /from\s+["'][^"']*tableData["']/, f);
+  for (const f of ["src/wilds/engine.ts", "src/waters/engine.ts", "src/routes/engine.ts", "src/northData.ts", "src/settlement/vocab.ts", "src/streets/engine.ts", "src/inns/engine.ts", "src/buildings/engine.ts", "src/monuments/engine.ts", "src/northData5b.ts", "src/deities/engine.ts", "src/biomes.ts"]) assert.match(readFileSync(f, "utf8"), /from\s+["'][^"']*tableData["']/, f);
 });

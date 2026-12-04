@@ -128,7 +128,7 @@ const HAD_MODULE = (from) => isCultureFrom(from) && !from.startsWith("routes/") 
 /** The old lists rebuilt from the rows, by `from|module|kind|owner` (owner "" for a base list). */
 export function listsFromRows(rows) {
   const maps = keyMaps();
-  const items = rows.map((r) => {
+  const items = rows.filter((r) => !r.list).map((r) => {
     const setting = Object.keys(r.setting)[0];
     const l = { from: r.from, module: SETTING_MODULE[setting], kind: r.feature[0] };
     const entry = { ...r };

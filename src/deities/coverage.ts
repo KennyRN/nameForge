@@ -1,7 +1,7 @@
 // Coverage adapters for deities and for sacred places (shared lens brief §6.1).
 import { withTier6aKeys } from "../tier6a";
 import "../lexiconWiring";
-import deityData from "../data/deity-names.json";
+import { DEITY_FILE as deityData } from "../tableData";
 import bynameData from "../data/bynames.json";
 import { NORTH } from "../northData";
 import { north5cRows } from "../north5cCoverage";

@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { NORTH_FILE, PLACES_FILE, ROUTE_FILE, TIER6B_OWN_FILLS, VOCAB_FILE, WATERS_FILE, WILDS_FILE } from "../src/tableData";
+import { BUILDING_FILE, INN_FILE, MONUMENT_FILE, NORTH5B_FILE, BIOMES_FILE, DEITY_FILE, NORTH_FILE, STREET_FILE, PLACES_FILE, ROUTE_FILE, TIER6B_OWN_FILLS, VOCAB_FILE, WATERS_FILE, WILDS_FILE } from "../src/tableData";
 import { shapesOf } from "../src/northData";
 import { stable } from "../scripts/tables/lib.mjs";
 
@@ -97,4 +97,26 @@ test("tableData: the vocabulary pools are the old pools, entry by entry in the o
   }
   assert.deepEqual(bad.slice(0, 10), []);
   assert.equal(stable(TIER6B_OWN_FILLS), stable({ ...old("tier6b").fills, ...old("tier6c").fills, ...old("tier6d").fills }));
+});
+
+test("tableData: the urban files and north5b.json come out as the old files gave them, shape lists in place and in order", () => {
+  for (const [name, file, wanted] of [["street-names", STREET_FILE, old("street-names")], ["inn-names", INN_FILE, old("inn-names")], ["building-names", BUILDING_FILE, old("building-names")], ["monument-names", MONUMENT_FILE, old("monument-names")], ["north5b", NORTH5B_FILE, old("north5b")]] as const) {
+    assert.equal(stable(file) === stable(wanted), true, name);
+  }
+});
+
+test("tableData: deity-names.json comes out as the old file, each kind's shapes in their old order (the sacred places' shapes are rows)", () => {
+  const was = old("deity-names");
+  const sh = (d: { shapes: { kind: string }[] }, kind: string) => d.shapes.filter((s) => s.kind === kind);
+  assert.equal(stable({ ...DEITY_FILE, shapes: 0 }), stable({ ...was, shapes: 0 }));
+  for (const kind of ["deity", "pantheon", "place"]) assert.equal(stable(sh(DEITY_FILE as never, kind)), stable(sh(was, kind)), kind);
+  assert.equal(DEITY_FILE.shapes.length, was.shapes.length);
+});
+
+test("tableData: biomes.json comes out as the old file: the definitions from tags.json, the word lists from the word rows, in order", () => {
+  const was = old("biomes");
+  assert.equal(stable(BIOMES_FILE), stable(was));
+  assert.deepEqual(Object.keys(BIOMES_FILE), Object.keys(was));
+  assert.deepEqual(BIOMES_FILE.biomes.map((b: { id: string }) => b.id), was.biomes.map((b: { id: string }) => b.id));
+  assert.deepEqual(Object.keys(BIOMES_FILE.biomes[0]), Object.keys(was.biomes[0]));
 });

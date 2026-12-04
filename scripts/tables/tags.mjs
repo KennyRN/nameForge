@@ -3,6 +3,7 @@
 import { readJson } from "./lib.mjs";
 import { MODULE_SETTING } from "./shapes/build.mjs";
 import { CATEGORIES, catOfPool } from "./words/cats.mjs";
+import { biomeDefinitions } from "./words/others.mjs";
 
 /** A narrower feature and the feature it is a form of (brief §3.2). Each must be a feature of the shapes. */
 const PARENTS = { combe: "valley", tarn: "lake", gorge: "valley", ravine: "valley", clough: "valley", cove: "bay", firth: "inlet", fjord: "inlet", spring: "stream", falls: "stream", marsh: "bog", swamp: "marsh", grove: "forest", clearing: "forest", dune: "desert", oasis: "desert" };
@@ -10,7 +11,7 @@ const PARENTS = { combe: "valley", tarn: "lake", gorge: "valley", ravine: "valle
 const MAIN_OVERRIDE = { hill: "hill", ridge: "hill", pool: "river", deep: "chart" };
 const SETTING_ORDER = Object.values(MODULE_SETTING);
 
-export function buildTags({ shapes, poolSources, regions, roles }) {
+export function buildTags({ shapes, urban = [], poolSources, regions, roles }) {
   const lens = readJson("src/data/lens.json");
   const W = readJson("src/data/wilds.json"), T = readJson("src/data/waters.json"), P = readJson("src/data/places.json"), B = readJson("src/data/biomes.json"), V = readJson("src/data/settlement-vocab.json");
   // Features: every kind, with the settings it appears in, by total shape weight; the heaviest setting is its default main one.
@@ -38,7 +39,10 @@ export function buildTags({ shapes, poolSources, regions, roles }) {
     row.contains = [];
     return row;
   });
-  const settings = Object.entries(MODULE_SETTING).map(([module, key]) => ({ key, module }));
+  // The urban modules' rows (§18.6): one setting, urban, and a feature each for streets, inns, buildings and monuments.
+  for (const f of new Set(urban.map((r) => r.feature[0]))) features.push({ key: f, main: f === "sacred" ? "sacred" : "urban", settings: [f === "sacred" ? "sacred" : "urban"], contains: [] });
+  features.sort((a, b) => a.key.localeCompare(b.key));
+  const settings = [...Object.entries(MODULE_SETTING).map(([module, key]) => ({ key, module })), { key: "urban", module: "urbanNames" }, { key: "sacred", module: "sacredPlaces" }];
   const aliases = {};
   for (const [pool, source] of Object.entries(poolSources)) aliases[pool] = { cat: catOfPool(pool), pool, src: source };
   return {
@@ -46,6 +50,8 @@ export function buildTags({ shapes, poolSources, regions, roles }) {
     settings,
     features,
     biomes: [...W.biomes, ...B.spaceBiomes.map((b) => b.id)],
+    // §18.3: the definition of each biome (biomes.json without its word lists, each a null that the loader fills from the word rows).
+    biomeDefinitions: biomeDefinitions(),
     regionCodes: regions.regionCodes,
     regionTags: regions.regionTags.map((r) => r.key),
     biomeTags: regions.biomeTags.map((r) => r.key),

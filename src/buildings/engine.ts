@@ -13,7 +13,7 @@ import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
-import buildingData from "../data/building-names.json";
+import { BUILDING_FILE as buildingData } from "../tableData";
 import {
   type GroupPeople,
   type GroupSafeguards,
@@ -93,7 +93,9 @@ interface BuildingData {
 
 export const BUILDING_DATA = buildingData as unknown as BuildingData;
 /** Settlement kit §4: the shapes whose first `{town}` is the settlement. */
-const BUILDING_SELF = selfPatterns(buildingData);
+// Walking the whole file for its self-marked patterns would build the shape lists when the plugin loads: do it on first use.
+let buildingSelf: Set<string> | undefined;
+const BUILDING_SELF = { has: (pattern: string): boolean => (buildingSelf ??= selfPatterns(buildingData)).has(pattern) };
 export const BUILDING_KINDS = BUILDING_DATA.kinds;
 export const BUILDING_ANY = BUILDING_DATA.any;
 

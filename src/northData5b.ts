@@ -1,7 +1,7 @@
 // Northern Europe tables brief, batch 5b: the batch's own data (src/data/north5b.json, written by scripts/make-north5b.mjs): settlement
 // names as world-engine cultures with their size tables and regions, and the culture shapes and words of the other five modules. No Obsidian imports.
 
-import north from "./data/north5b.json";
+import { NORTH5B_FILE as north } from "./tableData";
 import { CELTIC_MIX, CELTIC_MIX_WEIGHT } from "./northData";
 import { MIX_HALF_WEIGHT, MIX_HALVES } from "./tier6a";
 

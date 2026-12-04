@@ -5,7 +5,7 @@
 // plus multipliers for which kinds of place get named. It never decides grammar or weighting;
 // that is a naming tradition's job. Britain is a biome too, made from the built-in lists.
 
-import biomeData from "./data/biomes.json";
+import { BIOMES_FILE as biomeData } from "./tableData";
 import nameWordData from "./data/name-words.json";
 import terrainData from "./data/terrains.json";
 import type { NameWordEntry } from "./names/engine";
@@ -137,15 +137,25 @@ export const TERRAIN_CHOICES: readonly Terrain[] = (terrainData as unknown as { 
 
 const weighted = (words: string[]): Weighted[] => words.map((w) => [w, 1]);
 
+/** A copy of `base` that keeps its lists lazy (they are built from the tables when first read), with `lazyProps` computed on first read as well. */
+function lazyCopy<T extends object>(base: T, lazyProps: Record<string, () => unknown>): T {
+  const out = Object.defineProperties({}, Object.getOwnPropertyDescriptors(base)) as T;
+  for (const [k, make] of Object.entries(lazyProps)) {
+    let value: unknown;
+    let done = false;
+    Object.defineProperty(out, k, { get: () => (done ? value : ((done = true), (value = make()))), set: (v) => { done = true; value = v; }, enumerable: true, configurable: true });
+  }
+  return out;
+}
+
 function normalise(raw: RawBiome): Biome {
   const short = (side: Record<string, string[]>) => Object.fromEntries(Object.entries(side).map(([t, ws]) => [t, weighted(ws)]));
-  return {
-    ...(raw as unknown as Biome),
-    ground: weighted(raw.ground),
-    resources: weighted(raw.resources),
-    seasons: weighted(raw.seasons),
-    short: { land: short(raw.short.land), water: short(raw.short.water) },
-  };
+  return lazyCopy(raw as unknown as Biome, {
+    ground: () => weighted(raw.ground),
+    resources: () => weighted(raw.resources),
+    seasons: () => weighted(raw.seasons),
+    short: () => ({ land: short(raw.short.land), water: short(raw.short.water) }),
+  });
 }
 
 /** The 12 natural biomes in menu order (Land brief §2.0). */
@@ -162,8 +172,9 @@ export const BRITAIN: Biome = (() => {
     entries[list] = items;
     if (list !== "shortLand" && list !== "shortWater") lists[list as BiomeList] = items.map((e): Weighted => [e.modern, 1]);
   }
-  return {
-    ...base,
+  // `base` keeps its lists lazy (a spread would read them, and so build the tables, when the plugin loads).
+  const britain = lazyCopy(base, {});
+  const own = {
     ...lists,
     id: b.id,
     label: b.label,
@@ -173,6 +184,9 @@ export const BRITAIN: Biome = (() => {
     entries,
     terrainTags: b.terrainTags,
   };
+  // A list the table gave `base` is read-only (a getter), so each of Britain's own is defined afresh.
+  for (const [k, v] of Object.entries(own)) Object.defineProperty(britain, k, { value: v, enumerable: true, writable: true, configurable: true });
+  return britain;
 })();
 
 /** Stellar brief §5.1: the five space biomes, one per scale. They appear only in exploration, expansion,

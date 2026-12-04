@@ -7,7 +7,7 @@ import { styleAllows, type StyleRoute } from "../styleLayer";
 import { namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { freshNouns, noteNoun } from "../northData";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
-import buildingData from "../data/building-names.json";
+import { BUILDING_FILE as buildingData } from "../tableData";
 import {
   type GroupPeople,
   type GroupSetting,
@@ -32,7 +32,7 @@ import { STREET_DATA } from "../streets/engine";
 import { cultureSet } from "../lens";
 
 /** The lists both modules read (buildings brief §6, §8.3): discoveries, headlands, creature lists and god cultures. */
-const SHARED_LISTS = buildingData.lists;
+const SHARED_LISTS = buildingData.lists as Record<string, string[]>;
 
 /** What a draw needs, in either module. */
 export interface BaseCtx {
@@ -143,7 +143,8 @@ export function founder(ctx: BaseCtx): string | undefined {
 /** A module's token function and the patterns that name their own settlement (`self`). */
 export interface Renderer<C extends BaseCtx> {
   token: (ctx: C, name: string) => string | undefined;
-  self: Set<string>;
+  /** The shapes whose first `{town}` is the settlement (read on first use: the lists are built then). */
+  self: { has: (pattern: string) => boolean };
 }
 
 /** The tokens both modules read the same way; undefined tokens fall to the caller's own cases first. */

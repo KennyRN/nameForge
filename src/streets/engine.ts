@@ -12,7 +12,7 @@ import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
-import streetData from "../data/street-names.json";
+import { STREET_FILE as streetData } from "../tableData";
 import {
   type GroupPeople,
   type GroupSafeguards,
