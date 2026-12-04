@@ -2,7 +2,7 @@
 // (place-shapes.json and its words), and each world culture's named eras, templates and word lists.
 import placeShapeData from "../data/place-shapes.json";
 import placeWordData from "../data/place-shape-words.json";
-import worldData from "../data/world-place-names.json";
+import { WORLD_NAMES_FILE as worldData } from "../tableData";
 import { type CoverageAdapter, type CoverageRow, makeRow } from "../coverageRows";
 import { lensErasFor } from "../lens";
 

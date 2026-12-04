@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BUILDING_FILE, INN_FILE, MONUMENT_FILE, NORTH5B_FILE, BIOMES_FILE, DEITY_FILE, NORTH_FILE, STREET_FILE, PLACES_FILE, ROUTE_FILE, TIER6B_OWN_FILLS, VOCAB_FILE, WATERS_FILE, WILDS_FILE } from "../src/tableData";
+import { BUILDING_FILE, INN_FILE, MONUMENT_FILE, NORTH5B_FILE, BIOMES_FILE, DEITY_FILE, INN_SIGNS_FILE, SETTLEMENT_NAMES_FILE, TIER6A_FILE, TIER6B_FILE, TIER6C_FILE, TIER6D_FILE, WORLD_NAMES_FILE, NORTH_FILE, STREET_FILE, PLACES_FILE, ROUTE_FILE, TIER6B_OWN_FILLS, VOCAB_FILE, WATERS_FILE, WILDS_FILE } from "../src/tableData";
 import { shapesOf } from "../src/northData";
 import { stable } from "../scripts/tables/lib.mjs";
 
@@ -101,7 +101,10 @@ test("tableData: the vocabulary pools are the old pools, entry by entry in the o
 
 test("tableData: the urban files and north5b.json come out as the old files gave them, shape lists in place and in order", () => {
   for (const [name, file, wanted] of [["street-names", STREET_FILE, old("street-names")], ["inn-names", INN_FILE, old("inn-names")], ["building-names", BUILDING_FILE, old("building-names")], ["monument-names", MONUMENT_FILE, old("monument-names")], ["north5b", NORTH5B_FILE, old("north5b")]] as const) {
-    assert.equal(stable(file) === stable(wanted), true, name);
+    // north5b.json's `vocab` (the pools) is served by VOCAB_FILE.
+    const { vocab: _v, ...rest } = wanted as Record<string, unknown>;
+    const { vocab: _w, ...mine } = file as Record<string, unknown>;
+    assert.equal(stable(name === "north5b" ? mine : file) === stable(name === "north5b" ? rest : wanted), true, name);
   }
 });
 
@@ -119,4 +122,14 @@ test("tableData: biomes.json comes out as the old file: the definitions from tag
   assert.deepEqual(Object.keys(BIOMES_FILE), Object.keys(was));
   assert.deepEqual(BIOMES_FILE.biomes.map((b: { id: string }) => b.id), was.biomes.map((b: { id: string }) => b.id));
   assert.deepEqual(Object.keys(BIOMES_FILE.biomes[0]), Object.keys(was.biomes[0]));
+});
+
+test("tableData: the settlement files come out as the old files, every template list, size map and word list in place and in order", () => {
+  // `fills` (the own fills) and `vocab` (the pools) are word rows served by TIER6B_OWN_FILLS and VOCAB_FILE; north5b's settlement is its `settlement` part.
+  const without = (o: Record<string, unknown>) => { const { fills: _f, vocab: _v, ...rest } = o; return rest; };
+  for (const [name, file] of [["tier6a", TIER6A_FILE], ["tier6b", TIER6B_FILE], ["tier6c", TIER6C_FILE], ["tier6d", TIER6D_FILE], ["settlement-names", SETTLEMENT_NAMES_FILE], ["world-place-names", WORLD_NAMES_FILE], ["inn-signs", INN_SIGNS_FILE]] as const) {
+    assert.equal(stable(file), stable(without(old(name))), name);
+  }
+  assert.equal(stable(NORTH5B_FILE.settlement), stable(old("north5b").settlement));
+  assert.deepEqual(Object.keys(WORLD_NAMES_FILE.cultures.map((c: { id: string }) => c.id)), Object.keys(old("world-place-names").cultures.map((c: { id: string }) => c.id)));
 });

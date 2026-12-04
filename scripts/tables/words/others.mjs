@@ -233,4 +233,5 @@ export const world = {
   },
 };
 void ordered;
-export const OTHER_SOURCES = { fills, biomes, nameWords, shapeWords, world };
+// The world settlement lists are rows of step 3C (scripts/tables/settlement/), with every other list and size map of the settlement files.
+export const OTHER_SOURCES = { fills, biomes, nameWords, shapeWords };

@@ -1,12 +1,8 @@
 // Second-tier tables brief, batch 6a: the batch's own data (src/data/tier6a.json, written by scripts/make-tier6a.mjs) and the merges the engines and
 // coverage adapters share. No Obsidian imports.
 
-import tier6a from "./data/tier6a.json";
-import tier6b from "./data/tier6b.json";
-import tier6c from "./data/tier6c.json";
-import tier6d from "./data/tier6d.json";
 import type { NorthWorldCulture } from "./northData5b";
-import { TIER6B_OWN_FILLS } from "./tableData";
+import { TIER6A_FILE as tier6a, TIER6B_FILE as tier6b, TIER6C_FILE as tier6c, TIER6D_FILE as tier6d, TIER6B_OWN_FILLS, lazy } from "./tableData";
 
 interface NewEra {
   id: string;
@@ -47,7 +43,8 @@ const mergeEras = (a: Record<string, NewEra[]>, b: Record<string, NewEra[]>): Re
 /** Batches 6a and 6b together: the settlement names of both. */
 /** Second pass (brief §12 §3): the 6b cultures' own fills, by culture and kind (trees, plants, birds, beasts, water). */
 export const TIER6B_FILLS: Record<string, Record<string, string[]>> = TIER6B_OWN_FILLS;
-export const TIER6A_DATA: Tier6a = {
+// The merge reads every batch's lists, so it is made when first read, not when the plugin loads.
+export const TIER6A_DATA: Tier6a = lazy(() => ({
   settlement: {
     cultures: [...A.settlement.cultures, ...B.settlement.cultures, ...C.settlement.cultures, ...D.settlement.cultures],
     sizes: { ...A.settlement.sizes, ...B.settlement.sizes, ...C.settlement.sizes, ...D.settlement.sizes },
@@ -56,4 +53,4 @@ export const TIER6A_DATA: Tier6a = {
     labels: { ...A.settlement.labels, ...B.settlement.labels, ...C.settlement.labels, ...D.settlement.labels },
     eraMap: { ...A.settlement.eraMap, ...B.settlement.eraMap, ...C.settlement.eraMap, ...D.settlement.eraMap },
   },
-};
+}));

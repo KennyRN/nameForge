@@ -11,7 +11,7 @@ import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { creatureWord, creaturesFor } from "../creatures";
-import INN_SIGNS from "../data/inn-signs.json";
+import { INN_SIGNS_FILE as INN_SIGNS } from "../tableData";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";

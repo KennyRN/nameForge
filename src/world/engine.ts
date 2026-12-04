@@ -10,7 +10,7 @@ import { PLURAL_GIVEN_S, pluralApostrophes } from "../grammarFix";
 import "../lexiconWiring";
 import LENS from "../data/lens.json";
 import { breaksSacred, breaksStones, drawSaint, SAINT_WORDING, saintFault, saintsAllowed } from "../saints";
-import worldData from "../data/world-place-names.json";
+import { WORLD_NAMES_FILE as worldData, extend, lazyArray } from "../tableData";
 import { type Biome, type BiomeCatalogue, biomeTitleCase, biomeWords, BRITAIN, BUILT_IN_BIOMES, pluralOf, shortWords, spaceBiomeFor, terrainWeights } from "../biomes";
 import groupData from "../data/group-names.json";
 import { MarkovModel, mulberry32 } from "../markov";
@@ -84,12 +84,12 @@ const withNewEras = (c: WorldCulture): WorldCulture => {
   const more = TIER6A_DATA.settlement.newEras[c.id] as unknown as WorldCulture["eras"] | undefined;
   return more ? { ...c, eras: [...c.eras.slice(0, -1), ...more, c.eras[c.eras.length - 1]] } : c;
 };
-export const WORLD_DATA: WorldData = {
-  ...WORLD_BASE,
-  labels: { ...WORLD_BASE.labels, ...NORTH5B.settlement.labels, ...TIER6A_DATA.settlement.labels },
-  cultures: [...WORLD_BASE.cultures.map((c) => withNewEras(c.id === "norse" ? { ...c, regions: NORTH5B.settlement.norseRegions } : c)), ...(NORTH5B.settlement.cultures as unknown as WorldCulture[]), ...(TIER6A_DATA.settlement.cultures as unknown as WorldCulture[])],
-};
-export const WORLD_CULTURES: readonly WorldCulture[] = WORLD_DATA.cultures;
+// `extend` keeps the file's lists lazy: a spread would read them, and so the tables, when the plugin loads.
+export const WORLD_DATA: WorldData = extend(WORLD_BASE, {}, {
+  labels: () => ({ ...WORLD_BASE.labels, ...NORTH5B.settlement.labels, ...TIER6A_DATA.settlement.labels }),
+  cultures: () => [...WORLD_BASE.cultures.map((c) => withNewEras(c.id === "norse" ? { ...c, regions: NORTH5B.settlement.norseRegions } : c)), ...(NORTH5B.settlement.cultures as unknown as WorldCulture[]), ...(TIER6A_DATA.settlement.cultures as unknown as WorldCulture[])],
+});
+export const WORLD_CULTURES: readonly WorldCulture[] = lazyArray(() => WORLD_DATA.cultures);
 
 export const WORLD_PLACE_NAMES = {
   /** Longest fused compound, in letters (matches the names engine). */

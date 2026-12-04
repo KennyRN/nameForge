@@ -74,7 +74,7 @@ export function buildUrban() {
 export function listsFromUrbanRows(rows) {
   const out = new Map();
   for (const r of rows) {
-    if (!r.list) continue;
+    if (r.list === undefined || r.src === "settlement" || r.src === "world") continue;
     const e = {};
     const path = r.list.split(":")[1].split(".");
     const field = CULTURE_FIELD.test(path[path.length - 1]);

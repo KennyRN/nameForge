@@ -2,7 +2,7 @@
 // The data is fixed in settlement-names.json: anything it leaves out is never drawn by the
 // settlement names module; the source engines only consult it when given a `settlement` option.
 
-import raw from "../data/settlement-names.json";
+import { SETTLEMENT_NAMES_FILE as raw, extend } from "../tableData";
 import { NORTH5B } from "../northData5b";
 import { TIER6A_DATA } from "../tier6aData";
 
@@ -26,9 +26,9 @@ interface SettlementData {
 
 const SETTLEMENT_BASE = raw as unknown as SettlementData;
 // Northern Europe brief 5b: the size codes of the new world cultures' templates, and of the Norse regions' ones.
-export const SETTLEMENT_DATA: SettlementData = {
-  ...SETTLEMENT_BASE,
-  world: {
+// `extend` keeps the file's lists lazy: a spread would read them, and so the tables, when the plugin loads.
+export const SETTLEMENT_DATA: SettlementData = extend(SETTLEMENT_BASE, {}, {
+  world: () => ({
     ...SETTLEMENT_BASE.world,
     ...NORTH5B.settlement.sizes,
     ...TIER6A_DATA.settlement.sizes,
@@ -42,8 +42,8 @@ export const SETTLEMENT_DATA: SettlementData = {
       ]),
     ),
     norse: { ...SETTLEMENT_BASE.world.norse, eras: { ...SETTLEMENT_BASE.world.norse.eras, viking: { ...SETTLEMENT_BASE.world.norse.eras.viking, ...NORTH5B.settlement.norseSizes } } },
-  },
-};
+  }),
+});
 export const SETTLEMENT_SIZES: readonly SettlementSize[] = SETTLEMENT_DATA.sizes;
 /** Size fallback, largest first (§4). */
 export const SIZE_FALLBACK_ORDER: readonly SizeKey[] = SETTLEMENT_DATA.fallbackOrder;

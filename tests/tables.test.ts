@@ -8,6 +8,7 @@ import { buildAll, split } from "../scripts/tables/build.mjs";
 import { viewsFromRegions, oldRegionViews } from "../scripts/tables/regions/build.mjs";
 import { listsFromRows, oldListMap } from "../scripts/tables/shapes/build.mjs";
 import { listsFromUrbanRows, oldUrbanLists } from "../scripts/tables/urban/build.mjs";
+import { listsFromSettlementRows, oldSettlementLists } from "../scripts/tables/settlement/build.mjs";
 import { poolsFromRows, oldPools } from "../scripts/tables/words/pools.mjs";
 import { OTHER_SOURCES } from "../scripts/tables/words/others.mjs";
 import { rolesToLabels, oldRoleLabels } from "../scripts/tables/names/roles.mjs";
@@ -19,16 +20,21 @@ const tags = load("tags");
 const provenance = JSON.parse(readFileSync("scripts/tables/provenance.json", "utf8")) as { shapes: Record<string, string>; words: Record<string, string> };
 const shapes = load("shapes").shapes as Record<string, unknown>[];
 const words = load("words").words as Record<string, unknown>[];
-const shapesFrom = shapes.map((r) => ({ ...r, from: provenance.shapes[r.id as string] }));
-const wordsFrom = words.map((r) => (provenance.words[r.id as string] ? { ...r, from: provenance.words[r.id as string] } : r));
+// A row's `list` is an index into tags.json `lists`; the parity helpers read the old place as text.
+const listed = <T extends Record<string, unknown>>(r: T): T => (typeof r.list === "number" ? { ...r, list: tags.lists[r.list] } : r);
+const shapesFrom = shapes.map((r) => listed({ ...r, from: provenance.shapes[r.id as string] }));
+const wordsFrom = words.map((r) => listed(provenance.words[r.id as string] ? { ...r, from: provenance.words[r.id as string] } : r));
 const regions = load("regions");
 const names = load("names");
 const has = (list: string[]) => new Set(list);
 
-const SHAPE_KEYS = has(["id", "p", "feature", "setting", "c", "style", "w", "f", "e", "t", "sty", "of", "nx", "sz", "st", "cx", "nb", "sig", "grp", "h", "rt", "bt", "src", "in", "base", "reg", "sc", "m", "rw", "cw", "only", "rEra", "self", "letters", "ftl", "repeats", "list", "g", "rx", "kind", "kinds", "fn", "worthy", "village", "house", "bw", "deity", "s", "sx", "mw", "rg", "form", "variant", "christian"]);
-const WORD_KEYS = has(["id", "cat", "forms", "pool", "x", "t", "c", "e", "rt", "sc", "r", "sty", "rx", "fn", "th", "g", "bt", "v", "ts", "loan", "fx", "s", "wk", "k", "own", "fill", "setting", "lc", "fuses", "rw", "of", "list", "nf"]);
-const FORM_KEYS = has(["sg", "pl", "adj", "poss", "pre", "alt", "trad", "tradForms"]);
-const REGION_KEYS = has(["key", "views", "as", "only", "r", "unset"]);
+// §19.4: the keys a row may carry are the ones tags.json describes, each with a one-line meaning.
+const described = (group: string) => has(Object.keys(tags.keys[group]));
+const SHAPE_KEYS = described("shape");
+const WORD_KEYS = described("word");
+const FORM_KEYS = described("form");
+const REGION_KEYS = described("region");
+const NAME_KEYS = described("name");
 
 test("tables schema: a shape row has only the keys a shape may have, and every tag value is in tags.json", () => {
   const settings = has(tags.settings.map((s: { key: string }) => s.key));
@@ -74,6 +80,13 @@ test("tables schema: a word row has only the keys a word may have, and every tag
   assert.deepEqual(bad.slice(0, 20), []);
 });
 
+test("tables keys: every key a row may carry has a one-line description in tags.json", () => {
+  for (const [group, doc] of Object.entries(tags.keys as Record<string, Record<string, string>>)) {
+    for (const [k, text] of Object.entries(doc)) assert.ok(typeof text === "string" && /^\S.*[.)]$/.test(text) && !text.includes("\n"), `${group}.${k}: a one-line sentence`);
+  }
+  assert.deepEqual(Object.keys(tags.keys).sort(), ["form", "name", "region", "shape", "word"]);
+});
+
 test("tables schema: region rows, features and roles", () => {
   const bad: string[] = [];
   const codes = has(regions.regionCodes), biomes = has(regions.biomeCodes);
@@ -95,7 +108,10 @@ test("tables schema: region rows, features and roles", () => {
     if (!Array.isArray(f.contains)) bad.push(`feature ${f.key}: contains`);
   }
   const groups = has(tags.roleGroups);
-  for (const r of names.roles) if (!groups.has(r.group) || !tags.roles.includes(r.key)) bad.push(`role ${r.key}`);
+  for (const r of names.roles) {
+    if (!groups.has(r.group) || !tags.roles.includes(r.key)) bad.push(`role ${r.key}`);
+    for (const k of Object.keys(r)) if (!NAME_KEYS.has(k)) bad.push(`role ${r.key}: key ${k}`);
+  }
   assert.deepEqual(bad, []);
 });
 
@@ -147,6 +163,15 @@ test("parity: every culture and base shape list, rebuilt from shapes.json", () =
 test("parity: every urban shape list (streets, inns, buildings, monuments, north5b) and the sacred places, rebuilt from shapes.json", () => {
   const nw = listsFromUrbanRows(shapesFrom as never);
   const old = oldUrbanLists();
+  assert.deepEqual([...nw.keys()].sort(), [...old.keys()].sort());
+  const bad: string[] = [];
+  for (const [k, list] of old) if (stable(list) !== stable(nw.get(k))) bad.push(k);
+  assert.deepEqual(bad.slice(0, 10), []);
+});
+
+test("parity: every settlement template list, size map and list of words (tier6a–d, settlement-names, world-place-names, north5b), rebuilt from the rows", () => {
+  const nw = listsFromSettlementRows(shapesFrom as never, wordsFrom as never);
+  const old = oldSettlementLists();
   assert.deepEqual([...nw.keys()].sort(), [...old.keys()].sort());
   const bad: string[] = [];
   for (const [k, list] of old) if (stable(list) !== stable(nw.get(k))) bad.push(k);

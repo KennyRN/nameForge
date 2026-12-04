@@ -19,7 +19,7 @@ const parse = (t: unknown): any => (typeof t === "string" ? JSON.parse(t) : t); 
 // The config and the tag lists are small and read at import (modules, eras, cultures, the names of the pools); the shapes, words and region rows are not.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const CONFIG = parse(configTable) as Record<string, Record<string, any>>;
-const TAGS = parse(tagsTable) as { biomeDefinitions: unknown; settings: { key: string; module: string }[]; aliases: { pool: string; src?: string }[] };
+const TAGS = parse(tagsTable) as { lists: string[]; biomeDefinitions: unknown; settings: { key: string; module: string }[]; aliases: { pool: string; src?: string }[] };
 
 // The tables are built in three parts, each when first needed: the region rows (small, and the others read their tag names), the shapes, and the words.
 const WATERS_MODULES = ["seasLakes", "coastsIslands", "seaCharts", "hyperCharts"];
@@ -67,7 +67,7 @@ let shapesBuilt: ReturnType<typeof buildShapes> | undefined;
 const shapesPart = (): ReturnType<typeof buildShapes> => (shapesBuilt ??= buildShapes());
 function buildShapes() {
   const { oldTag } = regionsPart();
-  const SHAPES = shapeRows().filter((r) => !r.list);
+  const SHAPES = shapeRows().filter((r) => r.list === undefined);
   // ── Shapes ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
   const ownKeys = new Set(["id", "feature", "setting", "src", "base"]);
@@ -182,6 +182,13 @@ export function lazy<T extends object>(get: () => T): T {
   });
 }
 
+/** An array built on first use that reads like the array itself (element and method reads, iteration, `length`). */
+export function lazyArray<T>(get: () => readonly T[]): readonly T[] {
+  let value: readonly T[] | undefined;
+  const real = (): readonly T[] => (value ??= get());
+  return new Proxy([] as T[], { get: (_t, k) => { const v = Reflect.get(real(), k); return typeof v === "function" ? v.bind(real()) : v; }, has: (_t, k) => Reflect.has(real(), k), set: () => { throw new Error("The table data is read-only."); } });
+}
+
 export interface TablePool { entries: Record<string, unknown>[]; cultureExtra?: Record<string, Record<string, unknown>[]> }
 const WILDS_MODULES = Object.keys(CONFIG.wilds.modules);
 const PLACES_MODULES = Object.keys(CONFIG.places.modules);
@@ -238,8 +245,8 @@ const urbanLists = (): Map<string, Rec[]> => {
   if (urbanBuilt) return urbanBuilt;
   const out = new Map<string, Rec[]>();
   for (const r of shapeRows()) {
-    if (!r.list) continue;
-    const list = r.list as string;
+    if (r.list === undefined || r.src === "settlement" || r.src === "world") continue;
+    const list = TAGS.lists[r.list as number];
     const path = list.split(":")[1].split(".");
     const last = path[path.length - 1];
     const field = /^culture(Streets|Squares|Districts)$/.test(last);
@@ -268,7 +275,7 @@ function urbanFile(key: string): Record<string, any> { // eslint-disable-line @t
         const p = [...path, k];
         if (x === null) {
           let value: Rec[] | undefined;
-          Object.defineProperty(out, k, { get: () => (value ??= urbanLists().get(`${key}:${p.join(".")}`)), enumerable: true, configurable: true });
+          Object.defineProperty(out, k, { get: () => (value ??= (urbanLists().get(`${key}:${p.join(".")}`) ?? settlementLists().get(`${key}:${p.join(".")}`)) as Rec[]), enumerable: true, configurable: true });
         } else out[k] = copy(x, p);
       }
       return out;
@@ -284,7 +291,8 @@ export const STREET_FILE = urbanLazy("streets");
 export const INN_FILE = urbanLazy("inns");
 export const BUILDING_FILE = urbanLazy("buildings");
 export const MONUMENT_FILE = urbanLazy("monuments");
-export const NORTH5B_FILE = urbanLazy("north5b");
+// Its `vocab` is the pools of the batch, which are word rows (the pool table builds them when one is read).
+export const NORTH5B_FILE: Record<string, any> = lazy(() => extend(urbanFile("north5b"), {}, { vocab: () => ({ pools: poolTable(poolNamesOf("north5b")) }) })); // eslint-disable-line @typescript-eslint/no-explicit-any
 /** `deity-names.json`: the deities module's own data, with the sacred places' shapes (rows with the list `deities:shapes`) after its deity and pantheon shapes. */
 function deityFile(): Record<string, any> { // eslint-disable-line @typescript-eslint/no-explicit-any
   const f = urbanFile("deities");
@@ -336,3 +344,36 @@ function biomeFile(): Record<string, any> { // eslint-disable-line @typescript-e
 }
 /** `biomes.json`: the definitions of the biomes with their word lists, which are built when one is read. */
 export const BIOMES_FILE = lazy(biomeFile);
+
+// ── Settlement templates and size maps (§18.4, step 3C): rebuilt by `list` from the shape rows (templates) and word rows (generics, affixes and list words) ──
+const SIZE_LETTER: Record<string, string> = { hamlet: "h", village: "v", town: "t", city: "c", great: "g" };
+let settlementBuilt: Map<string, unknown> | undefined;
+const settlementLists = (): Map<string, unknown> => {
+  if (settlementBuilt) return settlementBuilt;
+  const out = new Map<string, unknown>();
+  const add = (list: string, key: string, code: string | undefined, item: unknown) => {
+    if (code !== undefined) { let m = out.get(list) as Record<string, string> | undefined; if (!m) out.set(list, (m = {})); m[key] = code; }
+    else { let a = out.get(list) as unknown[] | undefined; if (!a) out.set(list, (a = [])); a.push(item); }
+  };
+  const settlement = (r: Rec) => r.list !== undefined && (r.src === "settlement" || r.src === "world");
+  for (const r of shapeRows() as Rec[]) {
+    if (!settlement(r)) continue;
+    const sz = r.sz as string[] | undefined;
+    add(TAGS.lists[r.list as number], r.p as string, sz?.map((x) => SIZE_LETTER[x]).join(""), [r.p, r.w]);
+  }
+  for (const r of wordRows() as unknown as Rec[]) {
+    if (r.list === undefined) continue;
+    const forms = r.forms as { sg: string; pl?: string };
+    const sz = r.sz as string[] | undefined;
+    add(TAGS.lists[r.list as number], forms.sg, sz?.map((x) => SIZE_LETTER[x]).join(""), `${forms.sg}${forms.pl !== undefined ? `|${forms.pl}` : ""}${r.nf ? "~" : ""}`);
+  }
+  return (settlementBuilt = out);
+};
+/** `inn-signs.json`: the signs of the core-depth cultures, by culture and kind. */
+export const INN_SIGNS_FILE = urbanLazy("inn-signs");
+export const TIER6A_FILE = urbanLazy("tier6a");
+export const TIER6B_FILE = urbanLazy("tier6b");
+export const TIER6C_FILE = urbanLazy("tier6c");
+export const TIER6D_FILE = urbanLazy("tier6d");
+export const SETTLEMENT_NAMES_FILE = urbanLazy("settlement-names");
+export const WORLD_NAMES_FILE = urbanLazy("world-place-names");

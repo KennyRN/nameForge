@@ -128,8 +128,8 @@ const BYNAME_SELF = selfPatterns(bynamesData);
 
 /** §4.1: the twenty cultures, General first. */
 export const BYNAME_CULTURES = BYNAMES_DATA.cultures.map((c) => {
-  const world = WORLD_CULTURES.find((w) => w.id === c.key);
-  return { key: c.key, label: c.label, guide: c.guide ?? world?.guide ?? "" };
+  // The world culture's guide is read when asked for: finding it builds the world data, which is not done when the plugin loads.
+  return { key: c.key, label: c.label, get guide(): string { return c.guide ?? WORLD_CULTURES.find((w) => w.id === c.key)?.guide ?? ""; } };
 });
 /** Northern Europe brief 5c: the roster of the bynames, realms and peoples modules: those, and Welsh, Scottish, Irish, Cornish, Scandinavian and German, reading the legacy keys' tables (deities and the named things keep the twenty). */
 export const BYNAME_CULTURES_5C = addNorth5c(BYNAME_CULTURES, (c) => c);
@@ -333,7 +333,10 @@ export function cultureLand(culture: string): string[] {
 }
 
 /** §11.4: the deity and saint names each no-gods culture's places may draw on. */
-const HOLY_NAMES = new Map(
+// Built when first read: it reads the world cultures' lists, which are not built when the plugin loads.
+let holyNames: Map<string, RegExp> | undefined;
+const HOLY_NAMES = { get: (key: string): RegExp | undefined => (holyNames ??= buildHolyNames()).get(key) };
+const buildHolyNames = (): Map<string, RegExp> => new Map(
   BYNAMES_DATA.safeguards.noGods.flatMap((key) => {
     const world = WORLD_CULTURES.find((c) => c.id === key);
     const saints = world ? (SAINT_DATA.lists[key] ?? []).map((r) => r[0]) : [];

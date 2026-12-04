@@ -1,5 +1,5 @@
 // Coverage adapters for settlement names and the settlement kit (shared lens brief §6.1).
-import settlementData from "../data/settlement-names.json";
+import { SETTLEMENT_NAMES_FILE as settlementData } from "../tableData";
 import { SETTLEMENT_DATA } from "./data";
 import { NORTH5B } from "../northData5b";
 import { type CoverageAdapter, type CoverageRow, makeRow } from "../coverageRows";
