@@ -2958,7 +2958,7 @@ Region words: English words weighted per region (§4). Land tags are read by the
 | heathland | land | german | NDT 3, OST 2, MIT 0.5 | grasslandNames/heath: {wildColour} Heath; moorNames/moor: {town} Heath; lands/country: Heath Country |
 | gorge | land | german | RHN 3, ALP 2, MIT 0.5 | mountainNames/gorge: {wildColour} Gorge; mountainNames/gorge: {town} Gorge; hillsValleys/ravine: {beast} Gorge |
 | vineyard | land | german | RHN 3 | farmland/field: {town} Vineyard; hillsValleys/terrace: {wildColour} Vine Terraces; lands/country: Wine Country |
-| cragDe | land | german | RHN 2, ALP 1, MIT 1 | mountainNames/peak: {beast} Crag; hillsValleys/ridge: {town} Crag; moorNames/hill: Castle Crag of {person} |
+| cragDe | land | german | RHN 2, ALP 1, MIT 1 | mountainNames/peak: {beast} Crag; mountainNames/ridge: {beast} Crag; mountainNames/ridge: {wildColour} Crag; mountainNames/ridge: {town} Crag; hillsValleys/ridge: {town} Crag; moorNames/hill: Castle Crag of {person} |
 | castlehill | land | german | RHN 3, MIT 1, ALP 0.5, OST 0.3 | hillsValleys/hill: {town} Castle Hill; mountainNames/peak: {beast} Castle Peak; farmland/works: Castle Mill of {town} |
 | romantown | land | german | RHN 3 | lands/parish: Old Roman {town}; farmland/farm: Roman Villa Farm; hillsValleys/valley: Roman Valley of {town} |
 | ridgeland | land | german | MIT 2, RHN 1 | hillsValleys/ridge: {wildColour} Forest Ridge; mountainNames/ridge: {town} Ridge; forestNames/ride: Ridge Ride of {person} |

@@ -5434,7 +5434,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3254,
+   "rowCount": 3257,
    "cultures": {
     "general": {
      "words": 0,
@@ -5524,7 +5524,7 @@
     },
     "german": {
      "words": 30,
-     "shapes": 22,
+     "shapes": 25,
      "target": {
       "words": 30,
       "shapes": 10
@@ -26105,7 +26105,7 @@
    },
    "german": {
     "words": 2154,
-    "shapes": 1590
+    "shapes": 1593
    },
    "italian": {
     "words": 1899,
