@@ -383,3 +383,10 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
    - **3C:** the settlement templates and size maps: `tier6a–d.json`, `settlement-names.json`, `world-place-names.json`, and `north5b.json`'s settlement data.
    - **3D:** the borrowed grammars, as in point 5.
 7. **Process.** Run the full suite before every push. Make the `ageing` timing test ("under a second") robust to a loaded machine: time it after one warm-up run, with a 3-second ceiling.
+
+## 19. Amendment, 4 December 2026: after step 3B
+
+1. **Urban kinds become features in milestone 5.** The features street, inn, building, monument and sacred are placeholders. Milestone 5 promotes each row's kind or kinds (tavern, chapel, mill, fort and so on) to real features. Mode 2's contains lists need them: a pass contains an inn, a shrine or a fort, not a "building".
+2. **`inn-signs.json` converts in 3C, as word rows.** Sign words are vocabulary, and the words table holds every word except names.
+3. **`config-urban.json` follows §17.2's rule:** it is temporary, it retires in milestone 7, and anything added to it is listed in the milestone's report.
+4. **Every row key is described.** `tags.json` gains a `keys` section with a one-line meaning for every key that a shape, word, region or name row may carry. That includes the urban keys `list`, `kind`, `kinds` and `fn`. The schema test fails on any key without a description, so the key set can't grow unnoticed.
