@@ -255,6 +255,21 @@ export const NORTH_FILE = file(CONFIG.north5a, {
   waters: () => northSection("waters", "waters", "waters"),
   routes: () => file({}, { cultureShapes: () => shapesPart().cultureRows.routes, regionColumns: empty, regions: empty }),
 });
+/**
+ * Brief 8 §23.2 (M4): the people words of a world culture's settlement lists: every word whose category is a person category (person, folk, owner, figure, kin) in a list that
+ * culture owns. The people dial reads it: a mixed state whose people are not the naming culture's draws none of them.
+ */
+const PERSON_CATEGORIES = new Set(["person", "folk", "owner", "figure", "kin"]);
+const personWordCache = new Map<string, ReadonlySet<string>>();
+export function personWords(culture: string): ReadonlySet<string> {
+  let set = personWordCache.get(culture);
+  if (!set) {
+    set = new Set(wordRows().filter((r) => PERSON_CATEGORIES.has((r as { cat?: string }).cat ?? "") && r.list !== undefined && r.c?.includes(culture) && !r.forms.sg.includes("{")).map((r) => r.forms.sg));
+    personWordCache.set(culture, set);
+  }
+  return set;
+}
+
 /** Brief 8 §22.3: the word categories whose words come from the land (the land dial) and not by culture tag. */
 const LAND_CATEGORIES = new Set(["beast", "bird", "creature", "fish", "tree", "flora", "crop", "livestock"]);
 let landPools: Set<string> | undefined;

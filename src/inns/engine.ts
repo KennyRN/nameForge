@@ -5,7 +5,7 @@
 // places, people, gods, figures and routes come from the route engine, trades and goods from the
 // street pools. No Obsidian imports.
 
-import { peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
+import { personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread } from "../styleFaults";
 import { creatureAllowed, rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -454,7 +454,7 @@ function token(ctx: Ctx, name: string): string | undefined {
     case "town":
       // Settlement kit §4: this place, or one of its neighbours.
       if (ctx.turn) return name === "town" ? ctx.turn.next(rng) : ctx.turn.other(rng);
-      return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, rng, ctx.catalogue);
+      return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
     case "holy": {
       const other = () => (placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.culture.key, ctx.era));
       return ctx.options.context ? contextSaint(ctx.options.context, other, rng) : other();

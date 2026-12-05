@@ -23,7 +23,7 @@ export const CIVIC = [
 ];
 
 export const ROLES = ["Ancestor", "Mother", "Father", "Guardian", "Elder", "Spirit", "Keeper"];
-export const DOMAINS = ["Sea", "Reef", "Mountain", "Rain", "Harvest", "Fire", "Wind", "Forest", "Stars", "River", "Stone"];
+export const DOMAINS = ["Sea", "Reef", "Rain", "Harvest", "Fire", "Wind", "Forest", "Stars", "River", "Stone"];
 /** How a domain reads before a role ("the Star Ancestor"). */
 const BEFORE = { Stars: "Star" };
 /**
@@ -39,9 +39,8 @@ export const LEFT_OUT = [
   ["Mother", "Harvest", "Mama Sara, the Andean Mother Maize"],
   ["Father", "Wind", "Tawhirimatea, the Polynesian god of winds"],
   ["Father", "Rain", "Illapa, the Andean god of rain and thunder"],
-  ["Spirit", "Mountain", "the Apus, the Andean mountain spirits"],
   ["Spirit", "Stone", "the huacas, the Andean sacred stones"],
-  ["Mother", "Mountain", "female mountain beings in both traditions: too close to a named sacred being (brief 8 §22.5)"],
+  ["any role", "Mountain", "the Andean Apus are mountain lords, guardians and ancestors, and both traditions have mountain deities (brief 8 §23.4)"],
 ];
 const out = new Set(LEFT_OUT.map(([r, d]) => `${r}|${d}`));
 
@@ -92,7 +91,7 @@ export function writeHolyDoc() {
     "",
     "These pairings read as the English of a particular named deity or sacred class, so they are not in the table. The reasons come from general knowledge, not a source: please check them.",
     "",
-    ...LEFT_OUT.map(([r, d, why]) => `- the ${d} ${r}: ${why}`),
+    ...LEFT_OUT.map(([r, d, why]) => (r === "any role" ? `- the ${d} domain, with every role: ${why}` : `- the ${d} ${r}: ${why}`)),
     "",
     "## The table",
     "",

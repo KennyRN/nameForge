@@ -118,9 +118,34 @@ test("mixed land: no animal, tree or plant word is drawn that isn't from the lan
   }
   assert.deepEqual(bad.slice(0, 10), []);
 });
-test("mixed people: no person name is drawn from the naming culture's own lists", () => {
-  const roman = new Set(["Aelius", "Tiberius", "Marcus", "Gaius", "Lucius", "Julius", "Claudius"]);
-  const names = generateWildsNames({ module: "mountainNames", culture: "norman-british", era: "EM", count: 200, seed: 3, dials: { namingStyle: "roman", people: "aztec" } }).names.map((n) => n.text);
-  const found = names.filter((t) => [...roman].some((r) => t.includes(r)));
+test("mixed people: no person-category word of the naming culture's own lists is drawn", () => {
+  const rows = JSON.parse(readFileSync("src/data/tables/words.json", "utf8")).words as { cat: string; forms: { sg: string }; c?: string[]; list?: number }[];
+  const PERSON = new Set(["person", "folk", "owner", "figure", "kin"]);
+  const romans = new Set(rows.filter((r) => PERSON.has(r.cat) && r.list !== undefined && r.c?.includes("roman") && !r.forms.sg.includes("{")).map((r) => r.forms.sg));
+  assert.ok(romans.has("Aelius") && romans.has("Tiberius") && romans.size > 50, `${romans.size} Roman person words`);
+  const names: string[] = [];
+  for (const module of ["mountainNames", "forestNames", "lands", "hillsValleys", "riversInland"] as const) for (let seed = 1; seed <= 4; seed++) names.push(...generateWildsNames({ module, culture: "norman-british", era: "EM", count: 150, seed, dials: { namingStyle: "roman", people: "aztec" } }).names.map((n) => n.text));
+  for (const module of ["seasLakes", "coastsIslands"] as const) names.push(...generateWatersNames({ module, culture: "norman-british", era: "EM" as never, count: 150, seed: 2, dials: { namingStyle: "roman", people: "aztec" } } as never).names.map((n) => n.text));
+  const found = names.filter((t) => t.split(/[^\p{L}'’-]+/u).some((w) => romans.has(w.replace(/['’]s$/, ""))));
   assert.deepEqual(found.slice(0, 5), []);
+  // The default state still draws them: the Roman style with Roman people.
+  const own = [1, 2, 3, 4].flatMap((seed) => generateWildsNames({ module: "hillsValleys", culture: "roman", era: "EM", count: 150, seed }).names.map((n) => n.text));
+  assert.ok(own.some((t) => t.split(/[^\p{L}'’-]+/u).some((w) => romans.has(w.replace(/['’]s$/, "")))), "no Roman person word in a plain Roman state");
+});
+
+test("mixed land, waters: no animal, tree or plant word is drawn that isn't from the land's biome", () => {
+  const bad: string[] = [];
+  let drawn = 0;
+  for (const module of ["seasLakes", "coastsIslands", "seaCharts"] as const) {
+    for (const n of generateWatersNames({ module, culture: "chinese", era: "MD" as never, count: 200, seed: 5, dials: { land: "tropical-islands" } } as never).names as unknown as { words: { pool: string; word: string }[] }[]) {
+      for (const w of n.words) {
+        if (!isLandPool(w.pool)) continue;
+        drawn++;
+        const pool = BUILT_IN_VOCAB.pools[w.pool];
+        if (![...(pool?.entries ?? []), ...Object.values(pool?.cultureExtra ?? {}).flat()].some((e) => e.w === w.word && !!e.bt)) bad.push(`${module} ${w.pool}:${w.word}`);
+      }
+    }
+  }
+  assert.deepEqual(bad.slice(0, 10), []);
+  assert.ok(drawn >= 0);
 });

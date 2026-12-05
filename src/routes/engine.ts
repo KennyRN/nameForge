@@ -5,7 +5,7 @@
 // factor, places, saints and safeguards, bynames' ranks, the tribal engine's peoples and realms'
 // short names. No Obsidian imports.
 
-import { peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
+import { personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -369,14 +369,14 @@ function gnWord(ctx: Ctx, token: string): string | undefined {
 }
 
 /** §4.2: an invented place: the culture's places (a land compound for Polynesian and Andean). */
-export function routePlace(cultureKey: string, setting: GroupSetting, rng: () => number, catalogue?: BiomeCatalogue): string | undefined {
+export function routePlace(cultureKey: string, setting: GroupSetting, rng: () => number, catalogue?: BiomeCatalogue, avoid?: (text: string) => boolean): string | undefined {
   const culture = findRouteCulture(cultureKey);
   const source = culture?.sensitive ? undefined : townSource(engineCulture(cultureKey));
   // §12.3 / BT §11.4: no deity or saint names in the no-gods cultures' places.
   const holy = holyNamesIn(engineCulture(cultureKey));
   for (let i = 0; i < 20; i++) {
     const t = groupTown(setting, source, rng, catalogue).replace(/^The /, "");
-    if (!holy || !holy.test(t)) return t;
+    if ((!holy || !holy.test(t)) && !avoid?.(t)) return t;
   }
   return undefined;
 }
@@ -457,7 +457,7 @@ function token(ctx: Ctx, name: string): string | undefined {
       if (ctx.borrowed) return gnWord(ctx, "star");
       // Settlement kit §4: this place, or one of its neighbours.
       if (ctx.turn) return name === "town" ? ctx.turn.next(rng) : ctx.turn.other(rng);
-      return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue);
+      return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
     case "folk":
       return placeholders ? "[folk]" : neutralFolk(() => routeFolk(ctx.culture.key, ctx.rng, ctx.catalogue), { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic });
     case "person":

@@ -6,7 +6,7 @@
 // the name the places around it take (§8), and streets, squares, districts, inns and the settlement
 // kit draw monuments back from here (§11–§12). No Obsidian imports.
 
-import { breaksDialRules, peopleCultureOf, withDials, fillDialsOf, type Dials } from "../dials";
+import { personGuard, breaksDialRules, peopleCultureOf, withDials, fillDialsOf, type Dials } from "../dials";
 import { rollStyle, withoutStyle } from "../styleLayer";
 import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
@@ -268,7 +268,7 @@ function token(ctx: Ctx, name: string): string | undefined {
     case "battle": {
       if (ctx.mode === "placeholders") return "[battle]";
       // Settlement kit §4: a battle fought at one of the neighbours.
-      return ctx.context ? contextTown(ctx.context, false, ctx.rng) : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue);
+      return ctx.context ? contextTown(ctx.context, false, ctx.rng) : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
     }
     case "bird":
       return gnWord(ctx, "bird");

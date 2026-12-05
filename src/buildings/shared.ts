@@ -4,7 +4,7 @@
 // names for the same seed. No Obsidian imports.
 
 import { styleAllows, type StyleRoute } from "../styleLayer";
-import { peopleCultureOf, type FillDials } from "../dials";
+import { personGuard, peopleCultureOf, type FillDials } from "../dials";
 import { namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { freshNouns, noteNoun } from "../northData";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
@@ -128,7 +128,7 @@ export const ownerNames = (ctx: BaseCtx) => [...personNames(peopleCultureOf(ctx.
 
 export function town(ctx: BaseCtx): string | undefined {
   // Settlement kit §4: this place, or one of its neighbours.
-  const t = ctx.turn ? ctx.turn.next(ctx.rng) : ctx.town ?? (ctx.mode === "placeholders" ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue));
+  const t = ctx.turn ? ctx.turn.next(ctx.rng) : ctx.town ?? (ctx.mode === "placeholders" ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key)));
   if (t) ctx.uses.push(`town:${t}`);
   return t;
 }

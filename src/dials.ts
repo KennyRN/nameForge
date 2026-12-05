@@ -2,6 +2,8 @@
 // the people roles; holy, who fills the holy roles; land, which biome the animals, trees, crops and terrain words come from. A dial left unset means "the culture", and a state
 // with every dial unset draws exactly as before. No Obsidian imports.
 
+import { engineCulture } from "./lens";
+import { personWords } from "./tableData";
 import NAMES from "./data/tables/names.json";
 import { breaksSacred, breaksSaints, breaksSaintsOrStones, breaksStones, SAINT_WORDING, saintsAllowed, sensitiveParent } from "./saints";
 
@@ -93,4 +95,17 @@ export function holyReaches(culture: string, era: string, dials?: FillDials): bo
   if (dials.holy === undefined) return saintsAllowed(dials.lens ?? culture, era);
   if (isHolyKind(dials.holy)) return dials.holy !== "placeholders" || saintsAllowed(dials.lens ?? culture, era);
   return holyDescribes(dials, culture) || saintsAllowed(dials.holy, era);
+}
+
+/**
+ * Brief 8 §23.2: where the people dial is not the naming culture, a place name that holds one of the naming culture's own people words (Roman "Aelius", "Tiberius") is not drawn.
+ * Undefined when the people follow the naming culture, so a default state is untouched.
+ */
+export function personGuard(dials: FillDials | undefined, culture: string): ((text: string) => boolean) | undefined {
+  if (!dials || (dials.people === undefined && dials.lens === undefined)) return undefined;
+  const people = peopleCultureOf(dials, culture);
+  if (people === culture || people === "placeholders") return undefined;
+  const words = personWords(engineCulture(culture));
+  if (words.size === 0) return undefined;
+  return (text) => text.split(/[^\p{L}'’-]+/u).some((w) => words.has(w.replace(/['’]s$/, "")));
 }
