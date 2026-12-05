@@ -612,19 +612,21 @@ function anchored(ctx: Ctx, free: () => string | undefined): string | undefined 
 function drawStem(ctx: Ctx, guard: boolean): string | undefined {
   const st = ctx.stems;
   // Brief 8 §23.2: with the people dial away from the naming culture, a stem that holds one of the naming culture's own people words is not drawn.
-  const avoid = personGuard(ctx.dials, ctx.culture.key);
+  const avoid = personGuard(ctx.dials, ctx.culture.key, ctx.era);
   for (let i = 0; i < 10; i++) {
     let stem: string | undefined;
     if (st.route) {
-      const t = routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
+      const t = routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era));
       stem = t && stemWeight(t, false) > 0 ? t : undefined;
     } else {
       const entries: [string, number][] = st.thin ? [...st.pool, ...st.extras.map((e): [string, number] => [e, 1])] : st.pool;
       stem = pickWeighted(entries, ctx.rng);
     }
+    // Brief 8 follow-up: a stem holding the naming culture's own people words takes the people culture's instead.
+    if (stem && avoid?.fix) stem = avoid.fix(stem);
     if (stem && !(guard && clashes(stem, ctx.generics)) && !avoid?.(stem)) return stem;
   }
-  const spare = avoid ? st.extras.filter((e) => !avoid(e)) : st.extras;
+  const spare = avoid ? st.extras.map((e) => avoid.fix?.(e)).filter((e): e is string => e !== undefined && !avoid(e)) : st.extras;
   return spare.length > 0 ? pickOne(spare, ctx.rng) : undefined;
 }
 
@@ -916,7 +918,7 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
   const where: WildsWhere = options.where === "new" || options.where === "settled" ? options.where : spaceModule ? "new" : "home";
   const fantastic = !!options.fantastic;
   // Brief 8 §23.2: a name from a place source that holds the naming culture's own people words is not drawn while the people dial is another culture.
-  const avoidPerson = personGuard(fillDialsOf(options).dials, culture.key);
+  const avoidPerson = personGuard(fillDialsOf(options).dials, culture.key, era);
   const resolved = resolveWildsBiome(module, culture.key, where, options.biome, options.catalogue);
   const homeBritish = resolved.homeBritish;
   const homeRegional = !homeBritish && wildsReadsRegion(module, culture.key, where);
@@ -1127,7 +1129,8 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
         });
         if (text !== undefined) {
           if (own && (own as WildsName).text === text) return own;
-          if (acceptable(text) && !avoidPerson?.(text)) return { text, kind: kindKey, shape: "source", era, tones: [], words: [] };
+          const mended = avoidPerson?.fix ? avoidPerson.fix(text) : text;
+          if (mended !== undefined && acceptable(mended) && !avoidPerson?.(mended)) return { text: mended, kind: kindKey, shape: "source", era, tones: [], words: [] };
         }
         if (chosenKind) return undefined;
         continue;

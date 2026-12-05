@@ -454,7 +454,7 @@ function token(ctx: Ctx, name: string): string | undefined {
     case "town":
       // Settlement kit §4: this place, or one of its neighbours.
       if (ctx.turn) return name === "town" ? ctx.turn.next(rng) : ctx.turn.other(rng);
-      return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
+      return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era));
     case "holy": {
       const ov = holyOverridden(ctx.dials, ctx.culture.key, rng, "[holy person]", (c) => groupSaint(ctx.setting, rng, c, ctx.era));
       if (ov) return ov.value;

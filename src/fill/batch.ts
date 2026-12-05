@@ -57,5 +57,5 @@ export function fillPeopleBatch<T extends { names: { text: string }[]; seed: num
 
 /** One text, for the modules whose batch isn't a list of named results (the kit's lines, the peoples rows). */
 export function fillText(text: string, mode: FillMode, where: FillWhere, rng: () => number, series?: Map<string, string>): string {
-  return fillSlots(text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, mode, rng, series });
+  return fillSlots(text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, mode, rng, series, dials: where.dials });
 }

@@ -353,11 +353,11 @@ function token(ctx: Ctx, name: string): string | undefined {
     case "place": {
       if (isFuture(ctx.era)) return groupStarIn("any", "invented", rng);
       // Brief §16: a sacred place takes its place from the culture's own settlement names.
-      const drawn = routePlace(ctx.culture, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture));
+      const drawn = routePlace(ctx.culture, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture, ctx.era));
       const own = ctx.shape?.kind === "place" ? sacredPlaceSources(ctx.culture) : undefined;
       // Where the route engine already reads the culture's own names, its draw stands. Otherwise one of the culture's own takes its place, chosen by the text drawn, so no draw is added.
       if (!own || drawn === undefined || (own.length === 1 && townSource(engineCulture(ctx.culture)) === own[0])) return drawn;
-      return ownTown(own, drawn, ctx.catalogue, personGuard(ctx.dials, ctx.culture));
+      return ownTown(own, drawn, ctx.catalogue, personGuard(ctx.dials, ctx.culture, ctx.era));
     }
     case "holy": {
       const ov = holyOverridden(ctx.dials, ctx.culture, rng, "[holy person]", (c) => groupSaint(ctx.setting, rng, c, ctx.era));

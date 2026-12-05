@@ -471,7 +471,7 @@ function token(ctx: Ctx, name: string): VocabEntry | string | undefined {
   const placeholders = ctx.mode === "placeholders";
   switch (name) {
     case "town": {
-      const free = () => (placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key)));
+      const free = () => (placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era)));
       const t = anchored(ctx, free);
       if (t) ctx.words.push({ pool: "town", word: t });
       return t;
@@ -788,7 +788,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
     const ctx = newCtx(chosenScale);
     const found: string[] = [];
     for (let i = 0; i < 40 && found.length < 2; i++) {
-      const value = hyper ? starName({ ...ctx, scale: chosenScale ?? drawHyperScale() }) : mode === "placeholders" ? undefined : routePlace(culture.key, ctx.setting, rng, ctx.catalogue, personGuard(fillDialsOf(options).dials, culture.key));
+      const value = hyper ? starName({ ...ctx, scale: chosenScale ?? drawHyperScale() }) : mode === "placeholders" ? undefined : routePlace(culture.key, ctx.setting, rng, ctx.catalogue, personGuard(fillDialsOf(options).dials, culture.key, era));
       if (value && !found.includes(value)) found.push(value);
       if (!hyper && mode === "placeholders") break;
     }

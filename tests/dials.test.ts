@@ -17,6 +17,7 @@ import { generateWildsNames, WILDS_MODULES } from "../src/wilds/engine";
 import { generateWatersNames } from "../src/waters/engine";
 import { generateInnNames } from "../src/inns/engine";
 import { LEFT_OUT, ROLES, DOMAINS } from "../scripts/tables/names/holy.mjs";
+import { generateGroupNames } from "../src/groups/engine";
 
 const HOLY = (JSON.parse(readFileSync("src/data/tables/names.json", "utf8")) as { holy: { spirits: string[]; civic: string[]; descriptions: string[] } }).holy;
 const fillHoly = (dials: Record<string, string | undefined>, seed: number, culture = "norman-british", era = "MD") =>
@@ -237,8 +238,8 @@ const saintsIn = (names: string[]) => names.flatMap((t) => [...t.matchAll(SAINT_
 
 test("holy dial, the kit: spirits for holy names leave no saint, and the spirits appear", () => {
   const lines: string[] = [];
-  for (let seed = 1; seed <= 12; seed++) { const k = generateKit({ culture: "norman-british", era: "MD", seed, people: "generated", dials: { holy: "spirits" } } as never); // The groups section comes from the group names module, which is outside §1.1 and has no holy dial.
-    lines.push(...k.sections.filter((s) => s.key !== "groups").flatMap((s) => s.entries.map((e) => e.text)), k.summary); }
+  for (let seed = 1; seed <= 12; seed++) { const k = generateKit({ culture: "norman-british", era: "MD", seed, people: "generated", dials: { holy: "spirits" } } as never);
+    lines.push(...k.sections.flatMap((s) => s.entries.map((e) => e.text)), k.summary); }
   assert.deepEqual(saintsIn(lines).slice(0, 3), []);
   assert.ok(lines.some((t) => HOLY.spirits.some((s) => t.toLowerCase().includes(s.toLowerCase()))), "no spirit in a dozen kits");
   // Without the dial, a medieval British kit has its saints.
@@ -271,4 +272,73 @@ test("holy dial, British settlement names: a French dial reaches the engine (a f
   assert.ok(without.some((n) => britishOnly.has(n)), "the plain draw has British saints");
   assert.ok(withDial.some((n) => frenchOnly.has(n)), "French saints reach the British settlement engine");
   assert.ok(!withDial.some((n) => britishOnly.has(n)), "no British-only saint under the French dial");
+});
+
+// ── Brief 8 follow-up: substitution, not just exclusion ──────────────────────────────────────────────────────────────────────────────────────────────────
+import { personGuard } from "../src/dials";
+import { personWords } from "../src/tableData";
+import { routePlace } from "../src/routes/engine";
+
+test("people dial: a naming-culture person word is replaced by the people culture's, and the text mends only by that", () => {
+  const guard = personGuard({ people: "aztec", lens: "roman" } as never, "roman", "RP")!;
+  const romans = personWords("roman"), aztecs = personWords("aztec");
+  const fixed = guard.fix("Marcus Ford")!;
+  assert.ok(fixed.endsWith(" Ford") && !romans.has(fixed.split(" ")[0]) && aztecs.has(fixed.split(" ")[0]), fixed);
+  assert.equal(guard.fix("Marcus Ford"), guard.fix("Marcus Ford"), "the same text mends the same way");
+  assert.equal(guard.fix("Oak Hill"), "Oak Hill", "a text with nothing to mend is untouched");
+  assert.ok(guard("Marcus Ford") && !guard(fixed), "the strict rule still refuses the unmended text");
+});
+
+test("people dial: the people culture's own person words appear in place stems under Roman naming", () => {
+  const guard = personGuard({ people: "aztec", lens: "roman" } as never, "roman", "RP")!;
+  const romans = personWords("roman"), aztecs = personWords("aztec");
+  const words = (t: string) => t.split(/[^\p{L}'’-]+/u).map((w) => w.replace(/['’]s$/, ""));
+  const rng = mulberry32(5);
+  const drawn = Array.from({ length: 800 }, () => routePlace("roman", "RP" as never, rng, undefined, guard)).filter((t): t is string => !!t);
+  assert.ok(drawn.length > 700, `only ${drawn.length} places`);
+  assert.deepEqual(drawn.filter((t) => words(t).some((w) => romans.has(w))).slice(0, 3), [], "a Roman person word was kept");
+  assert.ok(drawn.some((t) => words(t).some((w) => aztecs.has(w))), "no Aztec person word was substituted");
+});
+
+test("people dial, wilds: Roman naming with Aztec people draws the Aztec person words of the stems", () => {
+  const aztecs = personWords("aztec");
+  const names = [1, 2, 3].flatMap((seed) => ["mountainNames", "lands", "hillsValleys"].flatMap((module) => generateWildsNames({ module: module as never, culture: "norman-british", era: "EM", count: 150, seed, dials: { namingStyle: "roman", people: "aztec" } }).names.map((n) => n.text)));
+  assert.ok(names.some((t) => t.split(/[^\p{L}'’-]+/u).some((w) => aztecs.has(w.replace(/['’]s$/, "")))), "no Aztec person word in a Roman-styled wilds state");
+});
+
+test("holy dial: a place with saint wording takes the dial's saint (or spirit) instead of being dropped", () => {
+  const french = new Set([...saintPool("french", "MD").map(([n]) => n), ...SAINT_DATA.universal, ...SAINT_DATA.colonialUniversal]);
+  const toFrench = personGuard({ holy: "french", lens: "norman-british" } as never, "norman-british", "MD")!;
+  const out = toFrench.fix("Saint Albans")!;
+  assert.ok(out && /^Saint \p{Lu}/u.test(out) && out !== "Saint Albans" && french.has(out.replace(/^Saint /, "")), out);
+  const spirits = personGuard({ holy: "spirits", lens: "norman-british" } as never, "norman-british", "MD")!;
+  const s = spirits.fix("Saint Albans Cross")!;
+  assert.ok(s && !/Saint/.test(s) && /\bCross$/.test(s) && s !== "Saint Albans Cross", s);
+  const holder = personGuard({ holy: "placeholders", lens: "norman-british" } as never, "norman-british", "MD")!;
+  assert.equal(holder.fix("Saint Albans"), undefined, "placeholders keep saint wording out");
+  // In a place engine: the kinds that took saints before are still drawn, now with the dial's.
+  const rng = mulberry32(9);
+  const drawn = Array.from({ length: 1500 }, () => routePlace("norman-british", "EM" as never, rng, undefined, spirits)).filter((t): t is string => !!t);
+  assert.ok(drawn.length > 1300 && !drawn.some((t) => /\bSaint\b|\bSt\b/.test(t)), "saint wording left in");
+});
+
+test("generated Aztec names: default output holds no lone fragment either", () => {
+  const words = new Set<string>();
+  for (const period of ["historic", "modern"] as const) for (const list of ["male", "female", "surnames"] as const) trainingNames("aztec", period, list).forEach((n) => n.split(/\s+/).forEach((w) => words.add(w)));
+  const bad: string[] = [];
+  for (let seed = 1; seed <= 300; seed++) {
+    const t = fillSlots("[personal name]", { culture: "aztec", era: "EM", mode: "generated", rng: mulberry32(seed) });
+    if (t.split(/\s+/).slice(1).some((w) => !words.has(w) && !/^\p{Lu}/u.test(w))) bad.push(t);
+  }
+  assert.deepEqual(bad.slice(0, 5), []);
+});
+
+test("group names: the holy dial gives a spirit for the saint, and a French dial a French saint", () => {
+  const run = (dials?: Record<string, string>) => [1, 2, 3, 4, 5, 6].flatMap((seed) => [{ family: "mystic", type: "holy" }, { family: "martial", type: "chivalric" }, { family: "mystic", type: "school" }].flatMap(({ family, type }) => generateGroupNames({ family, type, tradition: "english", genre: "fantasy", count: 150, seed, people: "generated", ...(dials ? { dials } : {}) } as never).names.map((n) => n.text)));
+  const plain = run();
+  assert.ok(saintsIn(plain).length > 0, "no saint in plain group names");
+  assert.deepEqual(saintsIn(run({ holy: "spirits", lens: "norman-british" })).slice(0, 3), []);
+  const french = new Set([...saintPool("french", "MD").map(([n]) => n), ...SAINT_DATA.universal, ...SAINT_DATA.colonialUniversal]);
+  const drawn = saintsIn(run({ holy: "french", lens: "norman-british" }));
+  assert.ok(drawn.every((n) => [...french].some((f) => f.startsWith(n) || n.startsWith(f))), `not French: ${drawn.slice(0, 4).join(", ")}`);
 });

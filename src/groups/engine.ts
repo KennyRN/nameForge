@@ -20,7 +20,9 @@ import { britishPlaceNamesRecipe } from "../names/recipe";
 import { findTradition, TRIBAL_DATA, traditionForCulture, type TribalTradition } from "../tribes/engine";
 import { applySignature, contentKey, GENRE_ERAS, GROUP_OWN_TRADITIONS, noBracket } from "../north5c";
 import { guildForm } from "../guildForms";
-import { generateWorldPlaceNames } from "../world/engine";
+import { generateWorldPlaceNames, WORLD_CULTURES } from "../world/engine";
+import { breaksDialRules, holyOverridden, peopleCultureOf, personGuard, type FillDials } from "../dials";
+import { engineCulture } from "../lens";
 import { scaleAllows, scaleLabel, type ScaleChoice, type SpaceScale } from "../space/scale";
 import { catalogueWorld, drawStarKind, drawStarOfKind, type DrawStarOptions } from "../space/stars";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -372,6 +374,8 @@ export interface GroupOptions {
   form?: GroupForm;
   front?: GroupFront;
   people?: GroupPeople;
+  /** Brief 8 follow-up: the people and holy dials. The holy dial gives the module's saints (and its settlement's), the people dial its invented people and towns' person words. Unset means the culture. */
+  dials?: FillDials;
   count: number;
   seed?: number;
   /** §12.6: the merged safeguard lists; the built-in lists when absent. */
@@ -443,6 +447,8 @@ interface Ctx {
   /** Brief §16: whose saints, and in which era (the module's band). */
   saintCulture: string;
   saintEra: string;
+  /** Brief 8 follow-up: the people and holy dials of a mixed state (the kit's groups section); unset means the culture. */
+  dials?: FillDials;
   /** The style of the setting (high fantasy in FH), for the style route. */
   style?: string;
 }
@@ -790,11 +796,18 @@ function holyText(ctx: Ctx, type: GroupType, placeholders: boolean): string {
 
 /** A saint where the culture names them, else a holy person by title. */
 function ownHoly(ctx: Ctx, type: GroupType): string {
+  const over = holyOverridden(ctx.dials, ctx.saintCulture, ctx.rng, "[holy person]", (c) => groupSaint(ctx.setting, ctx.rng, c, ctx.saintEra));
+  if (over) return over.value ?? `the ${pick(ctx, "holyTitle", type)}`;
   return groupSaint(ctx.setting, ctx.rng, ctx.saintCulture, ctx.saintEra) ?? `the ${pick(ctx, "holyTitle", type)}`;
 }
 
 /** §8.2: an invented person. */
 function inventedPerson(ctx: Ctx, type: GroupType): string | undefined {
+  // Brief 8 follow-up: with the people dial set away from the tradition's culture, the person is one of that culture's names.
+  if (ctx.dials?.people !== undefined && ctx.dials.people !== ctx.saintCulture && ctx.dials.people !== "placeholders") {
+    const names = (WORLD_CULTURES.find((c) => c.id === engineCulture(peopleCultureOf(ctx.dials, ctx.saintCulture)))?.lists.name ?? []).filter((w) => !w.includes("{")).map((w) => w.split("|")[0].replace(/~$/, ""));
+    if (names.length > 0) return pickOne(names, ctx.rng);
+  }
   const surnames = GROUP_DATA.people.surnameTraditions.includes(ctx.people?.key ?? "general");
   const shapes = surnames ? GROUP_DATA.people.person : GROUP_DATA.people.personOther;
   const pattern = pickWeighted(shapes.map((s): [string, number] => [s.p, s.w]), ctx.rng)!;
@@ -817,7 +830,12 @@ function inventedTown(ctx: Ctx, type: GroupType): string {
   }
   if (source) {
     const names = townPool(source);
-    if (names.length > 0) return fitFor(pickOne(names, rng), names, source);
+    if (names.length > 0) {
+      const town = fitFor(pickOne(names, rng), names, source);
+      const guard = personGuard(ctx.dials, ctx.saintCulture, ctx.saintEra);
+      const mended = guard?.fix ? guard.fix(town) : town;
+      if (mended !== undefined) return mended;
+    }
   }
   return `${pick(ctx, "townPrefix", type)}${pick(ctx, "townSuffix", type)}`;
 }
@@ -840,15 +858,16 @@ function sharedCtx(setting: GroupSetting, rng: () => number, scale: ScaleChoice 
 }
 
 /** One of several sources' settlement names, chosen by a text already drawn: it takes nothing from a batch's stream. */
-export function ownTown(sources: readonly string[], seedText: string, catalogue?: BiomeCatalogue, avoid?: (text: string) => boolean): string {
+export function ownTown(sources: readonly string[], seedText: string, catalogue?: BiomeCatalogue, avoid?: ((text: string) => boolean) & { fix?: (text: string) => string | undefined }): string {
   const hash = hashText(seedText);
   const source = sources[hash % sources.length];
   const names = townPool(source, catalogue);
   const start = Math.floor(hash / sources.length) % names.length;
   // Brief 8 (M4 close): the next town along that the dials allow (the first one, where none is kept out).
   let picked = names[start];
-  if (avoid) for (let i = 0; i < names.length; i++) { const t = names[(start + i) % names.length]; if (!avoid(fitFor(t, names, source))) { picked = t; break; } }
-  return fitFor(picked, names, source).replace(/^The /, "");
+  let mended: string | undefined;
+  if (avoid) for (let i = 0; i < names.length; i++) { const t = names[(start + i) % names.length]; const fitted = fitFor(t, names, source); const m = avoid.fix ? avoid.fix(fitted) : avoid(fitted) ? undefined : fitted; if (m !== undefined) { picked = t; mended = m; break; } }
+  return (mended ?? fitFor(picked, names, source)).replace(/^The /, "");
 }
 
 /** §8.4: an invented place: a pool for a world culture or "britain", else a land compound; SF patterns in SF. */
@@ -1104,7 +1123,7 @@ function acceptable(ctx: Ctx, text: string, formal: boolean): boolean {
   if (BANNED.some((re) => re.test(text))) return false;
   if (ctx.setting === "SF" && hasSpaceBlock(text)) return false;
   if (breaksGroupColourRule(text)) return false;
-  if (breaksSaintsOrStones(text, ctx.saintCulture, ctx.saintEra)) return false;
+  if (ctx.dials ? breaksDialRules(text, ctx.saintCulture, ctx.saintEra, ctx.dials) : breaksSaintsOrStones(text, ctx.saintCulture, ctx.saintEra)) return false;
   // §17: nor a prophet or any sacred word, with neither Andean exception.
   if (noHolyPeople(ctx) && SACRED_WORDS.test(text)) return false;
   return true;
@@ -1372,7 +1391,7 @@ function generateGroupNamesInner(asked: GroupOptions): GroupBatch {
 function generateGroupNamesCore(options: GroupOptions): GroupBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateGroupNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true, saintCulture: options.culture ?? options.tradition, noSacred: options.family === "mystic" && !!sensitiveParent(options.culture ?? options.tradition) });
+  if (fillMode) return fillPeopleBatch(generateGroupNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true, saintCulture: options.culture ?? options.tradition, noSacred: options.family === "mystic" && !!sensitiveParent(options.culture ?? options.tradition), ...(options.dials ? { dials: options.dials } : {}) });
   const family = findFamily(options.family);
   if (!family) throw new Error(`Unknown family “${options.family}”.`);
   if (options.series && !options.type) throw new Error("Series needs a type.");
@@ -1405,6 +1424,7 @@ function generateGroupNamesCore(options: GroupOptions): GroupBatch {
     catalogue: options.catalogue,
     saintCulture: options.culture ?? options.tradition ?? "general",
     saintEra: genre,
+    ...(options.dials ? { dials: options.dials } : {}),
     style: setting === "FH" ? "high-fantasy" : undefined,
   };
   const chosen = options.type ? available.find((t) => t.key === options.type) : undefined;

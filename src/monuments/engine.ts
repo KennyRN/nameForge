@@ -268,7 +268,7 @@ function token(ctx: Ctx, name: string): string | undefined {
     case "battle": {
       if (ctx.mode === "placeholders") return "[battle]";
       // Settlement kit §4: a battle fought at one of the neighbours.
-      return ctx.context ? contextTown(ctx.context, false, ctx.rng) : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
+      return ctx.context ? contextTown(ctx.context, false, ctx.rng) : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era));
     }
     case "bird":
       return gnWord(ctx, "bird");

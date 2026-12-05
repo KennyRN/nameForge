@@ -385,7 +385,7 @@ function destination(ctx: Ctx): string | undefined {
     return t;
   }
   if (ctx.mode === "placeholders") return "[place]";
-  const t = ctx.towns ? pickOne(ctx.towns, ctx.rng) : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
+  const t = ctx.towns ? pickOne(ctx.towns, ctx.rng) : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era));
   if (t) ctx.uses.push(`destination:${t}`);
   return t;
 }
@@ -757,7 +757,7 @@ function generateStreetNamesUnmended(options: StreetOptions): StreetBatch {
   // §10: the town's neighbours, and the one region its dialect words keep to.
   const towns =
     series && mode === "invented"
-      ? [...new Set(Array.from({ length: 30 }, () => routePlace(culture.key, setting, rng, options.catalogue, personGuard(fillDialsOf(options).dials, culture.key))).filter((t): t is string => !!t))].slice(0, STREET_DATA.series.towns)
+      ? [...new Set(Array.from({ length: 30 }, () => routePlace(culture.key, setting, rng, options.catalogue, personGuard(fillDialsOf(options).dials, culture.key, era))).filter((t): t is string => !!t))].slice(0, STREET_DATA.series.towns)
       : undefined;
   let dialectRegion = region;
   if (series && !region && dialectSetting !== "plain") {

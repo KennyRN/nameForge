@@ -66,10 +66,13 @@ export function generatedName(culture: string, period: PeoplePeriod, list: Gener
   for (let attempt = 0; attempt < (words ? 24 : 6); attempt++) {
     const seed = Math.floor(rng() * 0x7fffffff);
     const [name] = model.generate({ count: 1, seed });
-    if (name && !avoid.has(name) && (!words || wholeName(name, words))) return name;
+    if (name && !avoid.has(name) && !FUNCTION_WORD.test(name) && (!words || wholeName(name, words))) return name;
   }
   return undefined;
 }
+
+/** A model can cut a name short at an English function word ("Theodora" to "The"), which then reads as an article in "The The's Hoopoe". */
+const FUNCTION_WORD = /^(?:the|a|an|of|and|or|to|in|on|at|by|for)$/i;
 
 const WORDS = new Map<string, Set<string>>();
 /** The words (split at spaces) of a list's training names. */

@@ -5,7 +5,7 @@
 import { engineCulture } from "./lens";
 import { holyWords, personWords } from "./tableData";
 import NAMES from "./data/tables/names.json";
-import { breaksSacred, breaksSaints, breaksSaintsOrStones, breaksStones, SAINT_WORDING, saintsAllowed, sensitiveParent } from "./saints";
+import { breaksSacred, breaksSaints, breaksSaintsOrStones, breaksStones, drawSaint, SAINT_WORDING, saintsAllowed, sensitiveParent } from "./saints";
 
 /** The holy dial's values besides a culture key. */
 export const HOLY_KINDS = ["spirits", "non-religious", "placeholders"] as const;
@@ -97,21 +97,59 @@ export function holyReaches(culture: string, era: string, dials?: FillDials): bo
   return holyDescribes(dials, culture) || saintsAllowed(dials.holy, era);
 }
 
+export interface PlaceGuard {
+  /** Whether a place text is kept out (the strict rule: it holds a word the dials rule out). */
+  (text: string): boolean;
+  /**
+   * Substitution: the naming culture's own person words become the people culture's, and saint wording becomes the holy dial's own (a saint of its culture, or a spirit, a civic name, a
+   * description). Chosen by the text, so no draw of the batch's stream moves. Undefined where something the dials rule out is left that cannot be swapped.
+   */
+  fix(text: string): string | undefined;
+}
+
+const hashOf = (text: string): number => { let h = 2166136261; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619); return h >>> 0; };
+const seededBy = (text: string): (() => number) => { let a = hashOf(text); return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+/** "Saint Mary" or "St Ives" (the saint's one name after the title). */
+const SAINT_NAMED = /(?:Saint|St\.?) \p{Lu}[\p{L}'’-]*/gu;
+
 /**
- * Brief 8 §23.2: where the people dial is not the naming culture, a place name that holds one of the naming culture's own people words (Roman "Aelius", "Tiberius") is not drawn.
- * Undefined when the people follow the naming culture, so a default state is untouched.
+ * Brief 8 §23.2 and the follow-up: where the people dial is not the naming culture, a place name that holds one of the naming culture's own people words (Roman "Aelius", "Tiberius") takes
+ * the people culture's person word in its place; where the holy dial is set away, a place that names a saint takes the dial's saint (or spirit, civic name or description). Where there
+ * is nothing to take (no person words in the people culture, a saint the era does not allow, placeholders), the strict rule keeps the text out. Undefined when the dials follow the
+ * culture, so a default state is untouched.
  */
-export function personGuard(dials: FillDials | undefined, culture: string): ((text: string) => boolean) | undefined {
+export function personGuard(dials: FillDials | undefined, culture: string, era?: string): PlaceGuard | undefined {
   if (!dials) return undefined;
   const world = engineCulture(culture);
   const people = peopleCultureOf(dials, culture);
   const peopleWords = people === culture || people === "placeholders" ? undefined : personWords(world);
+  const replacements = peopleWords?.size ? [...personWords(engineCulture(people))].filter((w) => !peopleWords.has(w)) : [];
   // The holy dial set away from the naming culture also keeps that culture's own gods and holy words out of a place name ("Shrine of Mars" under spirits).
   const godWords = dials.holy !== undefined && dials.holy !== culture ? holyWords(world) : undefined;
-  if (!(peopleWords?.size) && !(godWords?.size) && !(dials.holy !== undefined && dials.holy !== culture)) return undefined;
-  const tokens = (text: string) => text.split(/[^\p{L}'’-]+/u).map((w) => w.replace(/['’]s$/, ""));
   const noSaints = dials.holy !== undefined && dials.holy !== culture;
-  return (text) => (noSaints && SAINT_WORDING.test(text)) || tokens(text).some((w) => !!peopleWords?.has(w) || !!godWords?.has(w));
+  if (!(peopleWords?.size) && !(godWords?.size) && !noSaints) return undefined;
+  const tokens = (text: string) => text.split(/[^\p{L}'’-]+/u).map((w) => w.replace(/['’]s$/, ""));
+  const strict = (text: string): boolean => (noSaints && SAINT_WORDING.test(text)) || tokens(text).some((w) => !!peopleWords?.has(w) || !!godWords?.has(w));
+  const holyFor = (rng: () => number): string | undefined => {
+    const listed = holyListFill(dials, culture, rng);
+    if (listed !== undefined) return listed;
+    const c = holyCultureOf(dials, culture);
+    const saint = c === undefined ? undefined : drawSaint(c, era, rng);
+    return saint === undefined ? undefined : `Saint ${saint}`;
+  };
+  const rest = (text: string): boolean => (noSaints && SAINT_WORDING.test(text)) || tokens(text).some((w) => !!godWords?.has(w) || (replacements.length === 0 && !!peopleWords?.has(w)));
+  const guard = ((text: string) => strict(text)) as PlaceGuard;
+  guard.fix = (text: string) => {
+    if (!strict(text)) return text;
+    // A saint is swapped for the dial's own (which may itself read "Saint ..."), so the swapped saints are set aside while what is left is checked.
+    const saints: string[] = [];
+    let out = text;
+    if (noSaints && dials.holy !== "placeholders") out = out.replace(SAINT_NAMED, (whole) => { const h = holyFor(seededBy(whole)); if (h === undefined) return whole; saints.push(h); return `\u0001${saints.length - 1}\u0001`; });
+    if (replacements.length > 0) out = out.replace(/[\p{L}'’-]+/gu, (tok) => { const base = tok.replace(/['’]s$/, ""); return peopleWords!.has(base) ? replacements[hashOf(base) % replacements.length] + tok.slice(base.length) : tok; });
+    if (rest(out)) return undefined;
+    return out.replace(/\u0001(\d+)\u0001/g, (_, i) => saints[Number(i)]);
+  };
+  return guard;
 }
 
 /**

@@ -10,7 +10,7 @@ import { PLURAL_GIVEN_S, pluralApostrophes } from "../grammarFix";
 import "../lexiconWiring";
 import LENS from "../data/lens.json";
 import { breaksSacred, breaksStones, drawSaint, SAINT_WORDING, saintFault } from "../saints";
-import { breaksDialRules, personGuard, holyCultureOf, holyListFill, holyReaches, type FillDials } from "../dials";
+import { breaksDialRules, personGuard, type PlaceGuard, holyCultureOf, holyListFill, holyReaches, type FillDials } from "../dials";
 import { WORLD_NAMES_FILE as worldData, extend, lazyArray } from "../tableData";
 import { type Biome, type BiomeCatalogue, biomeTitleCase, biomeWords, BRITAIN, BUILT_IN_BIOMES, pluralOf, shortWords, spaceBiomeFor, terrainWeights } from "../biomes";
 import groupData from "../data/group-names.json";
@@ -246,6 +246,12 @@ export class WorldRenderer {
   private readonly lists: Record<string, string[]>;
   private readonly saints: boolean;
   private readonly saintEra: string | undefined;
+  /** Brief 8 follow-up: the culture's own person words in a name (and its etymology) become the people culture's; undefined where the name cannot be mended. */
+  mended(name: WorldName): WorldName | undefined {
+    if (!this.avoidOwn) return name;
+    const text = this.avoidOwn.fix(name.text);
+    return text === undefined ? undefined : text === name.text ? name : { ...name, text, etymology: this.avoidOwn.fix(name.etymology) ?? name.etymology };
+  }
   /** Whether a finished name uses saint wording its culture and era may not (brief §16). */
   breaksRules(text: string): boolean {
     // Brief 8 (M4 close): while the people or holy dial is set away from this culture, a name that holds the culture's own people or god words is not drawn.
@@ -263,11 +269,11 @@ export class WorldRenderer {
   readonly interstellar: boolean;
   private space: { scale: SpaceScale; biome: Biome; terrain?: string } | undefined;
 
-  private readonly avoidOwn: ((text: string) => boolean) | undefined;
+  private readonly avoidOwn: PlaceGuard | undefined;
 
   constructor(private readonly options: WorldOptions) {
     this.culture = findCulture(options.culture);
-    this.avoidOwn = personGuard(options.dials, options.culture ?? this.culture.id);
+    this.avoidOwn = personGuard(options.dials, options.culture ?? this.culture.id, options.era);
     this.era = findEra(this.culture, options.era);
     this.interstellar = this.era.id === INTERSTELLAR_ERA;
     this.allLists = { ...this.culture.lists, ...(this.era.lists ?? {}) };
@@ -619,7 +625,8 @@ export function generateWorldPlaceNames(options: WorldOptions & { count: number;
   const seen = new Set<string>();
   const names: WorldName[] = [];
   for (let attempt = 0; attempt < count * 50 && names.length < count; attempt++) {
-    const name = renderer.name(rng);
+    const name = renderer.mended(renderer.name(rng));
+    if (!name) continue;
     const key = name.text.toLowerCase();
     if (seen.has(key) || renderer.breaksRules(name.text)) continue;
     // Stellar brief §10: a franchise phrase is redrawn within the attempt cap.

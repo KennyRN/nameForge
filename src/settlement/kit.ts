@@ -516,6 +516,7 @@ export function generateKit(options: KitOptions): Kit {
           form: "any",
           front,
           people: o.people,
+          ...(fillDialsOf(options).dials ? { dials: fillDialsOf(options).dials } : {}),
           tone: o.tone,
           count: 1,
           seed: (seedFor("groups") + index * 31 + t * 104729) >>> 0,

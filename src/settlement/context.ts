@@ -144,10 +144,10 @@ export function buildContext(o: ContextOptions, rng: () => number): SettlementCo
   const taken: string[] = [];
   // Brief 6d fixes §3: `taken` holds the towns as drawn, so that the same draws are refused as before a repair; `mended` gives the name that stands for one that had to be replaced.
   const mended = new Map<string, string>();
-  const avoid = personGuard(o.dials, o.culture);
+  const avoid = personGuard(o.dials, o.culture, o.era);
   const whole = isFuture(o.era) ? [] : settlementTownPool(o.culture, o.size ?? "town", o.region, o.catalogue);
   // Brief 8 (M4 close): towns that hold the naming culture's own people or god words are left out of the pool while those dials are set away.
-  const kept = avoid ? whole.filter((n) => !avoid(n)) : whole;
+  const kept = avoid ? whole.map((n) => avoid.fix(n)).filter((n): n is string => n !== undefined && !avoid(n)) : whole;
   const pool = kept.length > 0 ? kept : whole;
   const holyWords = holyNamesIn(o.culture);
   // §3: a real name even in placeholder mode; in NF–IS, a station or colony name (GN §8.4 SF row).

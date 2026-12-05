@@ -66170,16 +66170,59 @@ function holyReaches(culture, era, dials) {
   if (isHolyKind(dials.holy)) return dials.holy !== "placeholders" || saintsAllowed((_b4 = dials.lens) != null ? _b4 : culture, era);
   return holyDescribes(dials, culture) || saintsAllowed(dials.holy, era);
 }
-function personGuard(dials, culture) {
+var hashOf = (text) => {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return h >>> 0;
+};
+var seededBy = (text) => {
+  let a = hashOf(text);
+  return () => {
+    a = a + 1831565813 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+};
+var SAINT_NAMED = /(?:Saint|St\.?) \p{Lu}[\p{L}'’-]*/gu;
+function personGuard(dials, culture, era) {
   if (!dials) return void 0;
   const world = engineCulture(culture);
   const people2 = peopleCultureOf(dials, culture);
   const peopleWords = people2 === culture || people2 === "placeholders" ? void 0 : personWords(world);
+  const replacements = (peopleWords == null ? void 0 : peopleWords.size) ? [...personWords(engineCulture(people2))].filter((w) => !peopleWords.has(w)) : [];
   const godWords2 = dials.holy !== void 0 && dials.holy !== culture ? holyWords(world) : void 0;
-  if (!(peopleWords == null ? void 0 : peopleWords.size) && !(godWords2 == null ? void 0 : godWords2.size) && !(dials.holy !== void 0 && dials.holy !== culture)) return void 0;
-  const tokens = (text) => text.split(/[^\p{L}'’-]+/u).map((w) => w.replace(/['’]s$/, ""));
   const noSaints = dials.holy !== void 0 && dials.holy !== culture;
-  return (text) => noSaints && SAINT_WORDING.test(text) || tokens(text).some((w) => !!(peopleWords == null ? void 0 : peopleWords.has(w)) || !!(godWords2 == null ? void 0 : godWords2.has(w)));
+  if (!(peopleWords == null ? void 0 : peopleWords.size) && !(godWords2 == null ? void 0 : godWords2.size) && !noSaints) return void 0;
+  const tokens = (text) => text.split(/[^\p{L}'’-]+/u).map((w) => w.replace(/['’]s$/, ""));
+  const strict = (text) => noSaints && SAINT_WORDING.test(text) || tokens(text).some((w) => !!(peopleWords == null ? void 0 : peopleWords.has(w)) || !!(godWords2 == null ? void 0 : godWords2.has(w)));
+  const holyFor = (rng) => {
+    const listed = holyListFill(dials, culture, rng);
+    if (listed !== void 0) return listed;
+    const c = holyCultureOf(dials, culture);
+    const saint = c === void 0 ? void 0 : drawSaint(c, era, rng);
+    return saint === void 0 ? void 0 : `Saint ${saint}`;
+  };
+  const rest = (text) => noSaints && SAINT_WORDING.test(text) || tokens(text).some((w) => !!(godWords2 == null ? void 0 : godWords2.has(w)) || replacements.length === 0 && !!(peopleWords == null ? void 0 : peopleWords.has(w)));
+  const guard = (text) => strict(text);
+  guard.fix = (text) => {
+    if (!strict(text)) return text;
+    const saints = [];
+    let out = text;
+    if (noSaints && dials.holy !== "placeholders") out = out.replace(SAINT_NAMED, (whole) => {
+      const h = holyFor(seededBy(whole));
+      if (h === void 0) return whole;
+      saints.push(h);
+      return `${saints.length - 1}`;
+    });
+    if (replacements.length > 0) out = out.replace(/[\p{L}'’-]+/gu, (tok) => {
+      const base = tok.replace(/['’]s$/, "");
+      return peopleWords.has(base) ? replacements[hashOf(base) % replacements.length] + tok.slice(base.length) : tok;
+    });
+    if (rest(out)) return void 0;
+    return out.replace(/\u0001(\d+)\u0001/g, (_, i) => saints[Number(i)]);
+  };
+  return guard;
 }
 function holyOverridden(dials, culture, rng, placeholder, drawFor) {
   const holy2 = dials == null ? void 0 : dials.holy;
@@ -66299,7 +66342,7 @@ function fillSlots(name, ctx) {
         const reqSaint = ctx.dials && holyRole ? ctx.dials.holy !== void 0 ? reqCulture : (_g = ctx.saintCulture) != null ? _g : reqCulture : ctx.saintCulture;
         fill = holyRole && holyListFill(ctx.dials, ctx.culture, ctx.rng, avoid) || resolver({ standsIn: () => {
           standIn = true;
-        }, label: key2, source: info.source, slot, culture: reqCulture, saintCulture: reqSaint, saintEra: ctx.saintEra, era, period, wholeWords: ((_h = ctx.dials) == null ? void 0 : _h.people) !== void 0, region: ctx.region, biome: (_j = (_i = ctx.dials) == null ? void 0 : _i.land) != null ? _j : ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...plain ? { plain } : {}, ...place4 ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...placeBefore ? { placeBefore } : {}, ...ctx.settlementPlaces ? { settlementPlaces: true } : {} } : {}, avoid });
+        }, label: key2, source: info.source, slot, culture: reqCulture, saintCulture: reqSaint, saintEra: ctx.saintEra, era, period, ...((_h = ctx.dials) == null ? void 0 : _h.people) !== void 0 ? { wholeWords: true } : {}, region: ctx.region, biome: (_j = (_i = ctx.dials) == null ? void 0 : _i.land) != null ? _j : ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...plain ? { plain } : {}, ...place4 ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...placeBefore ? { placeBefore } : {}, ...ctx.settlementPlaces ? { settlementPlaces: true } : {} } : {}, avoid });
         if (fill === void 0 || !avoid.has(fill) && !/\[/.test(fill) && !breaksFill(fill, ctx, era) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive3 && READS_AS_WORD.has(fill.toLowerCase())) && !englishFolk(ctx, info.source, fill)) break;
       }
       if (fill === void 0 || breaksFill(fill, ctx, era) || englishFolk(ctx, info.source, fill)) return whole;
@@ -81673,17 +81716,18 @@ function generatedModel(culture, period, list) {
   }
   return (_a9 = MODELS.get(key2)) != null ? _a9 : void 0;
 }
-function generatedName(culture, period, list, rng, avoid = /* @__PURE__ */ new Set(), wholeWords = false) {
+function generatedName(culture, period, list, rng, avoid = /* @__PURE__ */ new Set(), wholeWords = culture === "aztec") {
   const model = generatedModel(culture, period, list);
   if (!model) return void 0;
   const words = wholeWords ? trainingWords(culture, period, list) : void 0;
   for (let attempt2 = 0; attempt2 < (words ? 24 : 6); attempt2++) {
     const seed = Math.floor(rng() * 2147483647);
     const [name] = model.generate({ count: 1, seed });
-    if (name && !avoid.has(name) && (!words || wholeName(name, words))) return name;
+    if (name && !avoid.has(name) && !FUNCTION_WORD.test(name) && (!words || wholeName(name, words))) return name;
   }
   return void 0;
 }
+var FUNCTION_WORD = /^(?:the|a|an|of|and|or|to|in|on|at|by|for)$/i;
 var WORDS = /* @__PURE__ */ new Map();
 function trainingWords(culture, period, list) {
   const key2 = `${culture}/${period}/${list}`;
@@ -81902,7 +81946,7 @@ function fillPeopleBatch(batch, mode, where2) {
 }
 function fillText(text, mode, where2, rng, series) {
   var _a9, _b4;
-  return fillSlots(text, { culture: (_a9 = where2.culture) != null ? _a9 : "general", era: (_b4 = where2.era) != null ? _b4 : "MD", region: where2.region, mode, rng, series });
+  return fillSlots(text, { culture: (_a9 = where2.culture) != null ? _a9 : "general", era: (_b4 = where2.era) != null ? _b4 : "MD", region: where2.region, mode, rng, series, dials: where2.dials });
 }
 
 // src/deities/hook.ts
@@ -82081,7 +82125,7 @@ var WorldRenderer = class {
     this.swaps = /* @__PURE__ */ new Map();
     var _a9, _b4, _c3, _d3, _e3, _f;
     this.culture = findCulture(options.culture);
-    this.avoidOwn = personGuard(options.dials, (_a9 = options.culture) != null ? _a9 : this.culture.id);
+    this.avoidOwn = personGuard(options.dials, (_a9 = options.culture) != null ? _a9 : this.culture.id, options.era);
     this.era = findEra(this.culture, options.era);
     this.interstellar = this.era.id === INTERSTELLAR_ERA;
     this.allLists = { ...this.culture.lists, ...(_b4 = this.era.lists) != null ? _b4 : {} };
@@ -82117,6 +82161,13 @@ var WorldRenderer = class {
     this.markov = { ...(_e3 = this.culture.markov) != null ? _e3 : {}, ...(_f = this.era.markov) != null ? _f : {} };
     if (this.interstellar && options.biome && !options.biome.space) this.notices.add("The Interstellar era is set in space.");
     if (!this.interstellar) this.buildSwaps();
+  }
+  /** Brief 8 follow-up: the culture's own person words in a name (and its etymology) become the people culture's; undefined where the name cannot be mended. */
+  mended(name) {
+    var _a9;
+    if (!this.avoidOwn) return name;
+    const text = this.avoidOwn.fix(name.text);
+    return text === void 0 ? void 0 : text === name.text ? name : { ...name, text, etymology: (_a9 = this.avoidOwn.fix(name.etymology)) != null ? _a9 : name.etymology };
   }
   /** Whether a finished name uses saint wording its culture and era may not (brief §16). */
   breaksRules(text) {
@@ -82397,7 +82448,8 @@ function generateWorldPlaceNames(options) {
   const seen = /* @__PURE__ */ new Set();
   const names = [];
   for (let attempt2 = 0; attempt2 < count * 50 && names.length < count; attempt2++) {
-    const name = renderer.name(rng);
+    const name = renderer.mended(renderer.name(rng));
+    if (!name) continue;
     const key2 = name.text.toLowerCase();
     if (seen.has(key2) || renderer.breaksRules(name.text)) continue;
     if (renderer.interstellar && hasSpaceBlock(name.text)) continue;
@@ -82880,12 +82932,18 @@ function holyText(ctx, type, placeholders) {
   return ownHoly(ctx, type);
 }
 function ownHoly(ctx, type) {
-  var _a9;
-  return (_a9 = groupSaint(ctx.setting, ctx.rng, ctx.saintCulture, ctx.saintEra)) != null ? _a9 : `the ${pick3(ctx, "holyTitle", type)}`;
+  var _a9, _b4;
+  const over = holyOverridden(ctx.dials, ctx.saintCulture, ctx.rng, "[holy person]", (c) => groupSaint(ctx.setting, ctx.rng, c, ctx.saintEra));
+  if (over) return (_a9 = over.value) != null ? _a9 : `the ${pick3(ctx, "holyTitle", type)}`;
+  return (_b4 = groupSaint(ctx.setting, ctx.rng, ctx.saintCulture, ctx.saintEra)) != null ? _b4 : `the ${pick3(ctx, "holyTitle", type)}`;
 }
 function inventedPerson(ctx, type) {
-  var _a9, _b4;
-  const surnames = GROUP_DATA.people.surnameTraditions.includes((_b4 = (_a9 = ctx.people) == null ? void 0 : _a9.key) != null ? _b4 : "general");
+  var _a9, _b4, _c3, _d3, _e3;
+  if (((_a9 = ctx.dials) == null ? void 0 : _a9.people) !== void 0 && ctx.dials.people !== ctx.saintCulture && ctx.dials.people !== "placeholders") {
+    const names = ((_c3 = (_b4 = WORLD_CULTURES.find((c) => c.id === engineCulture(peopleCultureOf(ctx.dials, ctx.saintCulture)))) == null ? void 0 : _b4.lists.name) != null ? _c3 : []).filter((w) => !w.includes("{")).map((w) => w.split("|")[0].replace(/~$/, ""));
+    if (names.length > 0) return pickOne(names, ctx.rng);
+  }
+  const surnames = GROUP_DATA.people.surnameTraditions.includes((_e3 = (_d3 = ctx.people) == null ? void 0 : _d3.key) != null ? _e3 : "general");
   const shapes = surnames ? GROUP_DATA.people.person : GROUP_DATA.people.personOther;
   const pattern = pickWeighted7(shapes.map((s) => [s.p, s.w]), ctx.rng);
   return renderPattern(ctx, pattern, type);
@@ -82906,7 +82964,12 @@ function inventedTown(ctx, type) {
   }
   if (source) {
     const names = townPool(source);
-    if (names.length > 0) return fitFor(pickOne(names, rng), names, source);
+    if (names.length > 0) {
+      const town5 = fitFor(pickOne(names, rng), names, source);
+      const guard = personGuard(ctx.dials, ctx.saintCulture, ctx.saintEra);
+      const mended = (guard == null ? void 0 : guard.fix) ? guard.fix(town5) : town5;
+      if (mended !== void 0) return mended;
+    }
   }
   return `${pick3(ctx, "townPrefix", type)}${pick3(ctx, "townSuffix", type)}`;
 }
@@ -82929,14 +82992,18 @@ function ownTown(sources2, seedText, catalogue, avoid) {
   const names = townPool(source, catalogue);
   const start = Math.floor(hash2 / sources2.length) % names.length;
   let picked = names[start];
+  let mended;
   if (avoid) for (let i = 0; i < names.length; i++) {
     const t = names[(start + i) % names.length];
-    if (!avoid(fitFor(t, names, source))) {
+    const fitted = fitFor(t, names, source);
+    const m = avoid.fix ? avoid.fix(fitted) : avoid(fitted) ? void 0 : fitted;
+    if (m !== void 0) {
       picked = t;
+      mended = m;
       break;
     }
   }
-  return fitFor(picked, names, source).replace(/^The /, "");
+  return (mended != null ? mended : fitFor(picked, names, source)).replace(/^The /, "");
 }
 function groupTown(setting, source, rng, catalogue, alone = false) {
   const { ctx, type } = sharedCtx(setting, rng);
@@ -83139,7 +83206,7 @@ function acceptable(ctx, text, formal) {
   if (BANNED.some((re) => re.test(text))) return false;
   if (ctx.setting === "SF" && hasSpaceBlock(text)) return false;
   if (breaksGroupColourRule(text)) return false;
-  if (breaksSaintsOrStones(text, ctx.saintCulture, ctx.saintEra)) return false;
+  if (ctx.dials ? breaksDialRules(text, ctx.saintCulture, ctx.saintEra, ctx.dials) : breaksSaintsOrStones(text, ctx.saintCulture, ctx.saintEra)) return false;
   if (noHolyPeople(ctx) && SACRED_WORDS.test(text)) return false;
   return true;
 }
@@ -83352,7 +83419,7 @@ function generateGroupNamesInner(asked) {
 function generateGroupNamesCore(options) {
   var _a9, _b4, _c3, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m;
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateGroupNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true, saintCulture: (_a9 = options.culture) != null ? _a9 : options.tradition, noSacred: options.family === "mystic" && !!sensitiveParent((_b4 = options.culture) != null ? _b4 : options.tradition) });
+  if (fillMode) return fillPeopleBatch(generateGroupNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.tradition === "english" ? "norman-british" : options.tradition, era: options.genre, series: options.series, settlementPlaces: true, saintCulture: (_a9 = options.culture) != null ? _a9 : options.tradition, noSacred: options.family === "mystic" && !!sensitiveParent((_b4 = options.culture) != null ? _b4 : options.tradition), ...options.dials ? { dials: options.dials } : {} });
   const family = findFamily(options.family);
   if (!family) throw new Error(`Unknown family \u201C${options.family}\u201D.`);
   if (options.series && !options.type) throw new Error("Series needs a type.");
@@ -83384,6 +83451,7 @@ function generateGroupNamesCore(options) {
     catalogue: options.catalogue,
     saintCulture: (_k = (_j = options.culture) != null ? _j : options.tradition) != null ? _k : "general",
     saintEra: genre,
+    ...options.dials ? { dials: options.dials } : {},
     style: setting === "FH" ? "high-fantasy" : void 0
   };
   const chosen = options.type ? available.find((t) => t.key === options.type) : void 0;
@@ -97001,8 +97069,9 @@ function routePlace(cultureKey, setting, rng, catalogue, avoid) {
   const source = (culture == null ? void 0 : culture.sensitive) ? void 0 : townSource(engineCulture(cultureKey));
   const holy2 = holyNamesIn(engineCulture(cultureKey));
   for (let i = 0; i < 20; i++) {
-    const t = groupTown(setting, source, rng, catalogue).replace(/^The /, "");
-    if ((!holy2 || !holy2.test(t)) && !(avoid == null ? void 0 : avoid(t))) return t;
+    const drawn = groupTown(setting, source, rng, catalogue).replace(/^The /, "");
+    const t = (avoid == null ? void 0 : avoid.fix) ? avoid.fix(drawn) : (avoid == null ? void 0 : avoid(drawn)) ? void 0 : drawn;
+    if (t !== void 0 && (!holy2 || !holy2.test(t))) return t;
   }
   return void 0;
 }
@@ -97069,7 +97138,7 @@ function token5(ctx, name) {
     case "town":
       if (ctx.borrowed) return gnWord2(ctx, "star");
       if (ctx.turn) return name === "town" ? ctx.turn.next(rng) : ctx.turn.other(rng);
-      return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
+      return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era));
     case "folk":
       return placeholders ? "[folk]" : neutralFolk(() => routeFolk(ctx.culture.key, ctx.rng, ctx.catalogue), { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic });
     case "person":
@@ -99777,19 +99846,23 @@ function anchored(ctx, free) {
 }
 function drawStem(ctx, guard) {
   const st = ctx.stems;
-  const avoid = personGuard(ctx.dials, ctx.culture.key);
+  const avoid = personGuard(ctx.dials, ctx.culture.key, ctx.era);
   for (let i = 0; i < 10; i++) {
     let stem;
     if (st.route) {
-      const t = routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
+      const t = routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era));
       stem = t && stemWeight(t, false) > 0 ? t : void 0;
     } else {
       const entries = st.thin ? [...st.pool, ...st.extras.map((e) => [e, 1])] : st.pool;
       stem = pickWeighted7(entries, ctx.rng);
     }
+    if (stem && (avoid == null ? void 0 : avoid.fix)) stem = avoid.fix(stem);
     if (stem && !(guard && clashes(stem, ctx.generics)) && !(avoid == null ? void 0 : avoid(stem))) return stem;
   }
-  const spare = avoid ? st.extras.filter((e) => !avoid(e)) : st.extras;
+  const spare = avoid ? st.extras.map((e) => {
+    var _a9;
+    return (_a9 = avoid.fix) == null ? void 0 : _a9.call(avoid, e);
+  }).filter((e) => e !== void 0 && !avoid(e)) : st.extras;
   return spare.length > 0 ? pickOne6(spare, ctx.rng) : void 0;
 }
 function listWord5(ctx, list) {
@@ -100030,7 +100103,7 @@ function generateWildsNamesUnmended(options) {
   const sourceReaches = (s) => !!s.delegate || sourceFor(s, { where: where2, culture: culture.key }) !== void 0;
   const where2 = options.where === "new" || options.where === "settled" ? options.where : spaceModule ? "new" : "home";
   const fantastic = !!options.fantastic;
-  const avoidPerson = personGuard(fillDialsOf(options).dials, culture.key);
+  const avoidPerson = personGuard(fillDialsOf(options).dials, culture.key, era);
   const resolved = resolveWildsBiome(module2, culture.key, where2, options.biome, options.catalogue);
   const homeBritish = resolved.homeBritish;
   const homeRegional = !homeBritish && wildsReadsRegion(module2, culture.key, where2);
@@ -100223,7 +100296,8 @@ function generateWildsNamesUnmended(options) {
         });
         if (text !== void 0) {
           if (own && own.text === text) return own;
-          if (acceptable7(text) && !(avoidPerson == null ? void 0 : avoidPerson(text))) return { text, kind: kindKey, shape: "source", era, tones: [], words: [] };
+          const mended = (avoidPerson == null ? void 0 : avoidPerson.fix) ? avoidPerson.fix(text) : text;
+          if (mended !== void 0 && acceptable7(mended) && !(avoidPerson == null ? void 0 : avoidPerson(mended))) return { text: mended, kind: kindKey, shape: "source", era, tones: [], words: [] };
         }
         if (chosenKind) return void 0;
         continue;
@@ -100857,10 +100931,10 @@ function token8(ctx, name) {
       return deityRef(ctx);
     case "place": {
       if (isFuture2(ctx.era)) return groupStarIn("any", "invented", rng);
-      const drawn = routePlace(ctx.culture, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture));
+      const drawn = routePlace(ctx.culture, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture, ctx.era));
       const own = ((_e3 = ctx.shape) == null ? void 0 : _e3.kind) === "place" ? sacredPlaceSources(ctx.culture) : void 0;
       if (!own || drawn === void 0 || own.length === 1 && townSource(engineCulture(ctx.culture)) === own[0]) return drawn;
-      return ownTown(own, drawn, ctx.catalogue, personGuard(ctx.dials, ctx.culture));
+      return ownTown(own, drawn, ctx.catalogue, personGuard(ctx.dials, ctx.culture, ctx.era));
     }
     case "holy": {
       const ov = holyOverridden(ctx.dials, ctx.culture, rng, "[holy person]", (c) => groupSaint(ctx.setting, rng, c, ctx.era));
@@ -101211,7 +101285,7 @@ var CORE_DEPTH = new Set(lens_default.distinctness.general.filter((c) => c !== "
 var ONE_ENTRY_SHAPES = /* @__PURE__ */ new Set(["{archetype}", "{fixed}"]);
 var isLegacyName = (text, shape = "") => ONE_ENTRY_SHAPES.has(shape) || SHARED_DEITY_NAMES.has(text) || BATCH_ONLY_NAMES.has(text);
 var NEW_IN_6D = /* @__PURE__ */ new Set(["andean", "polynesian", "american"]);
-var hashOf = (text) => {
+var hashOf2 = (text) => {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0;
   return h;
@@ -101221,7 +101295,7 @@ function mayGive(culture, text) {
     var _a9, _b4;
     return (_b4 = (_a9 = c.key) != null ? _a9 : c.id) != null ? _b4 : "";
   }).filter((k) => k && !NEW_IN_6D.has(k)).sort();
-  const h = hashOf(text);
+  const h = hashOf2(text);
   const a = h % keys.length;
   const b = (a + 1 + (h >>> 8) % (keys.length - 1)) % keys.length;
   return culture === keys[a] || culture === keys[b];
@@ -107030,7 +107104,7 @@ function token10(ctx, name) {
   const placeholders = ctx.mode === "placeholders";
   switch (name) {
     case "town": {
-      const free = () => placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
+      const free = () => placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era));
       const t = anchored2(ctx, free);
       if (t) ctx.words.push({ pool: "town", word: t });
       return t;
@@ -107305,7 +107379,7 @@ function generateWatersNamesUnmended(options) {
     const ctx = newCtx4(chosenScale);
     const found = [];
     for (let i = 0; i < 40 && found.length < 2; i++) {
-      const value = hyper ? starName({ ...ctx, scale: chosenScale != null ? chosenScale : drawHyperScale() }) : mode === "placeholders" ? void 0 : routePlace(culture.key, ctx.setting, rng, ctx.catalogue, personGuard(fillDialsOf(options).dials, culture.key));
+      const value = hyper ? starName({ ...ctx, scale: chosenScale != null ? chosenScale : drawHyperScale() }) : mode === "placeholders" ? void 0 : routePlace(culture.key, ctx.setting, rng, ctx.catalogue, personGuard(fillDialsOf(options).dials, culture.key, era));
       if (value && !found.includes(value)) found.push(value);
       if (!hyper && mode === "placeholders") break;
     }
@@ -108051,7 +108125,7 @@ function token11(ctx, name) {
       return honouree(ctx, name);
     case "battle": {
       if (ctx.mode === "placeholders") return "[battle]";
-      return ctx.context ? contextTown(ctx.context, false, ctx.rng) : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
+      return ctx.context ? contextTown(ctx.context, false, ctx.rng) : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era));
     }
     case "bird":
       return gnWord5(ctx, "bird");
@@ -108465,7 +108539,7 @@ function destination(ctx) {
     return t2;
   }
   if (ctx.mode === "placeholders") return "[place]";
-  const t = ctx.towns ? pickOne11(ctx.towns, ctx.rng) : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
+  const t = ctx.towns ? pickOne11(ctx.towns, ctx.rng) : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era));
   if (t) ctx.uses.push(`destination:${t}`);
   return t;
 }
@@ -108775,7 +108849,7 @@ function generateStreetNamesUnmended(options) {
   const kindWeights = kindsForSize(size).map((k) => [k.key, k.size[size]]);
   const block = streetBlockSet(options.safeguards);
   const series = !!options.series;
-  const towns = series && mode === "invented" ? [...new Set(Array.from({ length: 30 }, () => routePlace(culture.key, setting, rng, options.catalogue, personGuard(fillDialsOf(options).dials, culture.key))).filter((t) => !!t))].slice(0, STREET_DATA.series.towns) : void 0;
+  const towns = series && mode === "invented" ? [...new Set(Array.from({ length: 30 }, () => routePlace(culture.key, setting, rng, options.catalogue, personGuard(fillDialsOf(options).dials, culture.key, era))).filter((t) => !!t))].slice(0, STREET_DATA.series.towns) : void 0;
   let dialectRegion = region;
   if (series && !region && dialectSetting !== "plain") {
     const regions = [...new Set(((_h = options.vocab) != null ? _h : BUILT_IN_VOCAB).pools.alleyDialect.entries.flatMap((e) => {
@@ -109048,7 +109122,7 @@ function creature2(ctx) {
 var ownerNames = (ctx) => [...personNames(peopleCultureOf(ctx.dials, ctx.culture.key)), ...STREET_DATA.surnameCultures.includes(ctx.culture.key) ? groupListWords("surname", ctx.setting).map(([w]) => w) : []];
 function town3(ctx) {
   var _a9;
-  const t = ctx.turn ? ctx.turn.next(ctx.rng) : (_a9 = ctx.town) != null ? _a9 : ctx.mode === "placeholders" ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
+  const t = ctx.turn ? ctx.turn.next(ctx.rng) : (_a9 = ctx.town) != null ? _a9 : ctx.mode === "placeholders" ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era));
   if (t) ctx.uses.push(`town:${t}`);
   return t;
 }
@@ -109654,7 +109728,7 @@ function token14(ctx, name) {
     case "destination":
     case "town":
       if (ctx.turn) return name === "town" ? ctx.turn.next(rng) : ctx.turn.other(rng);
-      return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key));
+      return placeholders ? "[place]" : routePlace(ctx.culture.key, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era));
     case "holy": {
       const ov = holyOverridden(ctx.dials, ctx.culture.key, rng, "[holy person]", (c) => groupSaint(ctx.setting, rng, c, ctx.era));
       if (ov) return ov.value;
@@ -118509,9 +118583,9 @@ function buildContext(o, rng) {
   const blocked2 = (_b4 = o.blocked) != null ? _b4 : defaultBlocked;
   const taken = [];
   const mended = /* @__PURE__ */ new Map();
-  const avoid = personGuard(o.dials, o.culture);
+  const avoid = personGuard(o.dials, o.culture, o.era);
   const whole = isFuture7(o.era) ? [] : settlementTownPool(o.culture, (_c3 = o.size) != null ? _c3 : "town", o.region, o.catalogue);
-  const kept = avoid ? whole.filter((n) => !avoid(n)) : whole;
+  const kept = avoid ? whole.map((n) => avoid.fix(n)).filter((n) => n !== void 0 && !avoid(n)) : whole;
   const pool3 = kept.length > 0 ? kept : whole;
   const holyWords2 = holyNamesIn(o.culture);
   const place4 = () => {
@@ -118897,6 +118971,7 @@ function generateKit(options) {
           form: "any",
           front,
           people: o.people,
+          ...fillDialsOf(options).dials ? { dials: fillDialsOf(options).dials } : {},
           tone: o.tone,
           count: 1,
           seed: seedFor("groups") + index * 31 + t * 104729 >>> 0,

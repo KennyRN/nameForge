@@ -128,7 +128,7 @@ export const ownerNames = (ctx: BaseCtx) => [...personNames(peopleCultureOf(ctx.
 
 export function town(ctx: BaseCtx): string | undefined {
   // Settlement kit §4: this place, or one of its neighbours.
-  const t = ctx.turn ? ctx.turn.next(ctx.rng) : ctx.town ?? (ctx.mode === "placeholders" ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key)));
+  const t = ctx.turn ? ctx.turn.next(ctx.rng) : ctx.town ?? (ctx.mode === "placeholders" ? "[place]" : routePlace(ctx.culture.key, ctx.setting, ctx.rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture.key, ctx.era)));
   if (t) ctx.uses.push(`town:${t}`);
   return t;
 }
