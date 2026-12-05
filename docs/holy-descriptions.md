@@ -7,7 +7,7 @@ Polynesian and Andean, set on the holy dial, read this table. Every entry is an 
 - **Roles:** Ancestor, Mother, Father, Guardian, Elder, Spirit, Keeper.
 - **Domains:** Sea, Reef, Mountain, Rain, Harvest, Fire, Wind, Forest, Stars, River, Stone.
 - **Forms:** "the {Domain} {Role}" ("the Sea Ancestor", "the Star Elder"), and "the Keeper of the {Domain}".
-- **Entries:** 67.
+- **Entries:** 66.
 - **Checked:** every entry against `src/data/real-places.json` (places, towns, groups and fiction) when the tables are built.
 
 ## Left out
@@ -24,6 +24,7 @@ These pairings read as the English of a particular named deity or sacred class, 
 - the Rain Father: Illapa, the Andean god of rain and thunder
 - the Mountain Spirit: the Apus, the Andean mountain spirits
 - the Stone Spirit: the huacas, the Andean sacred stones
+- the Mountain Mother: female mountain beings in both traditions: too close to a named sacred being (brief 8 §22.5)
 
 ## The table
 
@@ -40,7 +41,6 @@ These pairings read as the English of a particular named deity or sacred class, 
 - the Reef Spirit
 - the Keeper of the Reef
 - the Mountain Ancestor
-- the Mountain Mother
 - the Mountain Father
 - the Mountain Guardian
 - the Mountain Elder

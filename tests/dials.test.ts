@@ -9,8 +9,10 @@ import "../src/fill/batch";
 import "../src/deities/engine";
 import "../src/places/sources";
 import { mulberry32 } from "../src/markov";
-import { breaksSaints } from "../src/saints";
+import { breaksSaints, saintPool } from "../src/saints";
 import { OWN_FILL_CULTURES } from "../src/tier6a";
+import { isLandPool } from "../src/tableData";
+import { BUILT_IN_VOCAB } from "../src/settlement/vocab";
 import { generateWildsNames, WILDS_MODULES } from "../src/wilds/engine";
 import { generateWatersNames } from "../src/waters/engine";
 import { generateInnNames } from "../src/inns/engine";
@@ -81,4 +83,44 @@ test("naming style: a mixed state follows the naming style's shapes and the lens
   const names = generateWildsNames({ module: "mountainNames", culture: "norman-british", era: "EM", count: 30, seed: 3, dials: { namingStyle: "roman" } }).names;
   assert.equal(names.length, 30);
   assert.notDeepEqual(names.map((n) => n.text), generateWildsNames({ module: "mountainNames", culture: "norman-british", era: "EM", count: 30, seed: 3 }).names.map((n) => n.text));
+});
+
+// ── Brief 8 §22 (the 4B fixes) ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+/** The names the forced shape "{holy:poss} Pass" gives over 30 seeds (the shape is drawn once a batch). */
+const forced = (dials: Record<string, string>) => {
+  const out: string[] = [];
+  for (let seed = 1; seed <= 30; seed++) out.push(...generateWildsNames({ module: "mountainNames", kind: "pass", shape: "{holy:poss} Pass", culture: "norman-british", era: "EM", count: 3, seed, people: "generated", dials: dials as never }).names.map((n) => n.text).filter((t) => /'s Pass$/.test(t)));
+  return out;
+};
+const holyHits = (names: string[], list: string[]) => names.filter((t) => list.some((s) => t.toLowerCase().includes(s.toLowerCase())));
+
+test("a forced holy shape reads the holy dial: a French saint, a spirit, a description", () => {
+  const french = forced({ holy: "french" });
+  const saints = saintPool("french", "EM").map(([n]) => n);
+  assert.ok(french.length > 0 && french.every((t) => saints.some((n) => t.includes(n))), `French: ${french.slice(0, 6).join("; ")}`);
+  const british = saintPool("norman-british", "EM").map(([n]) => n);
+  assert.ok(french.every((t) => !british.some((n) => !saints.includes(n) && t.includes(n))), "a British-only saint under holy French");
+  const spirits = forced({ holy: "spirits" });
+  assert.ok(spirits.length > 0 && spirits.every((t) => holyHits([t], HOLY.spirits).length === 1), `spirits: ${spirits.slice(0, 6).join("; ")}`);
+  const polynesian = forced({ holy: "polynesian" });
+  assert.ok(polynesian.length > 0 && polynesian.every((t) => holyHits([t], HOLY.descriptions).length >= 1), `polynesian: ${polynesian.slice(0, 6).join("; ")}`);
+  assert.equal(HOLY.descriptions.includes("the Mountain Mother"), false);
+});
+
+test("mixed land: no animal, tree or plant word is drawn that isn't from the land's biome", () => {
+  const land = generateWildsNames({ module: "forestNames", culture: "chinese", era: "MD", count: 300, seed: 5, dials: { land: "tropical-islands" } }).names;
+  const bad: string[] = [];
+  for (const n of land) for (const w of n.words) {
+    if (!isLandPool(w.pool)) continue;
+    const pool = BUILT_IN_VOCAB.pools[w.pool];
+    const tagged = [...(pool?.entries ?? []), ...Object.values(pool?.cultureExtra ?? {}).flat()].some((e) => e.w === w.word && !!e.bt);
+    if (!tagged) bad.push(`${w.pool}:${w.word}`);
+  }
+  assert.deepEqual(bad.slice(0, 10), []);
+});
+test("mixed people: no person name is drawn from the naming culture's own lists", () => {
+  const roman = new Set(["Aelius", "Tiberius", "Marcus", "Gaius", "Lucius", "Julius", "Claudius"]);
+  const names = generateWildsNames({ module: "mountainNames", culture: "norman-british", era: "EM", count: 200, seed: 3, dials: { namingStyle: "roman", people: "aztec" } }).names.map((n) => n.text);
+  const found = names.filter((t) => [...roman].some((r) => t.includes(r)));
+  assert.deepEqual(found.slice(0, 5), []);
 });

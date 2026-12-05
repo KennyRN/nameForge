@@ -4,7 +4,8 @@
 // and reuses its places, peoples, kingdoms and capitals, the group engine's weighted draws and tone
 // factor, the river and vessel engines, the star draw and the space safeguards. No Obsidian imports.
 
-import { breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
+import { isLandPool } from "../tableData";
+import { peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -339,6 +340,8 @@ function vocabPool(ctx: Ctx, pool: string): [VocabEntry, number][] {
 function vocabPoolAll(ctx: Ctx, pool: string): [VocabEntry, number][] {
   return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, biome: MODULE_BIOME[ctx.module], noOwn: !!ctx.dials?.land })
     .filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t)))
+    // Brief 8 §22.3: with a land chosen, a land word (animal, tree, plant, crop) is drawn only if it is tagged for that biome.
+    .filter(([e]) => !(ctx.dials?.land && isLandPool(pool)) || (!!e.bt && biomeMult(ctx, e.bt) >= 1))
     .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone) * regionMult(ctx, e.rt) * biomeMult(ctx, e.bt)])
     .filter(([, n]) => n > 0);
 }
@@ -364,7 +367,7 @@ function godName(ctx: Ctx): string | undefined {
   const first = hooks.deityTitle({ culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, tone: ctx.tone, rng: ctx.rng, vocab: ctx.vocab });
   if (!first || !collectiveTitle(first)) return first;
   // A collective title is replaced by a person's name drawn from a stream seeded by the title, so that no draw of the batch's stream moves.
-  const people = personNames(ctx.culture.key);
+  const people = personNames(peopleCultureOf(ctx.dials, ctx.culture.key));
   return people.length > 0 ? people[hashText(first) % people.length] : undefined;
 }
 
@@ -489,7 +492,7 @@ function token(ctx: Ctx, name: string): VocabEntry | string | undefined {
       return placeholders ? PLACEHOLDER("folk") : neutralFolk(() => routeFolk(ctx.culture.key, rng, ctx.catalogue), { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic });
     case "person": {
       if (placeholders) return PLACEHOLDER("person");
-      const names = personNames(ctx.culture.key);
+      const names = personNames(peopleCultureOf(ctx.dials, ctx.culture.key));
       return names.length > 0 ? pickOne(names, rng) : undefined;
     }
     case "kingdom":
@@ -586,7 +589,7 @@ function tokensLive(ctx: Ctx, p: string): boolean {
       if (t === "god" && ctx.mode === "invented" && !godAvailable(ctx)) return false;
       if (t === "god" && ctx.mode === "placeholders" && ctx.culture.sensitive) return false;
       if (t === "god" && ctx.mode === "placeholders" && godNames(ctx.culture.key).length === 0 && !deityHooks()?.cultureOffered(ctx.culture.key)) return false;
-      if (t === "person" && ctx.mode === "invented" && personNames(ctx.culture.key).length === 0) return false;
+      if (t === "person" && ctx.mode === "invented" && personNames(peopleCultureOf(ctx.dials, ctx.culture.key)).length === 0) return false;
       if (t === "holy" && !holyReaches(ctx.culture.key, ctx.era, ctx.dials)) return false;
       continue;
     }

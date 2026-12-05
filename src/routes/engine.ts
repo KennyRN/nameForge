@@ -5,7 +5,7 @@
 // factor, places, saints and safeguards, bynames' ranks, the tribal engine's peoples and realms'
 // short names. No Obsidian imports.
 
-import { breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
+import { peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -465,7 +465,7 @@ function token(ctx: Ctx, name: string): string | undefined {
     case "patron": {
       if (name === "founder" && ctx.context) return ctx.context.founder;
       if (placeholders) return `[${name}]`;
-      const names = personNames(ctx.culture.key);
+      const names = personNames(peopleCultureOf(ctx.dials, ctx.culture.key));
       return names.length > 0 ? pickOne(names, rng) : undefined;
     }
     case "figure":
@@ -647,7 +647,7 @@ function shapeWeight(ctx: Ctx, kind: RouteKind, s: RouteShape, anyEra = false): 
   // §12.4: no fantastic shapes, no light or grim shapes, no fixed pilgrim names for the sensitive cultures.
   if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t) || (s.p === "fixed" && kind === "pilgrim"))) return 0;
   // §4.2: invented people only where the culture has a name list.
-  if (ctx.mode === "invented" && PERSON_TOKENS.test(s.p) && personNames(c.key).length === 0) return 0;
+  if (ctx.mode === "invented" && PERSON_TOKENS.test(s.p) && personNames(peopleCultureOf(ctx.dials, c.key)).length === 0) return 0;
   if (s.p.includes("{god}") && godNames(c.key).length === 0) return 0;
   if (namesSaint(s.p) && !holyReaches(c.key, ctx.era, ctx.dials)) return 0;
   if (s.p === "fixed") {

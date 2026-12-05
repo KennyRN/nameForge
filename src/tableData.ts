@@ -21,7 +21,7 @@ const parse = (t: unknown): any => (typeof t === "string" ? JSON.parse(t) : t); 
 // The config and the tag lists are small and read at import (modules, eras, cultures, the names of the pools); the shapes, words and region rows are not.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const CONFIG = parse(configTable) as Record<string, Record<string, any>>;
-const TAGS = parse(tagsTable) as { lists: string[]; biomeDefinitions: unknown; settings: { key: string; module: string }[]; aliases: { pool: string; src?: string }[] };
+const TAGS = parse(tagsTable) as { lists: string[]; biomeDefinitions: unknown; settings: { key: string; module: string }[]; aliases: { pool: string; src?: string; cat?: string }[] };
 
 // The tables are built in three parts, each when first needed: the region rows (small, and the others read their tag names), the shapes, and the words.
 const WATERS_MODULES = ["seasLakes", "coastsIslands", "seaCharts", "hyperCharts"];
@@ -253,6 +253,12 @@ export const NORTH_FILE = file(CONFIG.north5a, {
   waters: () => northSection("waters", "waters", "waters"),
   routes: () => file({}, { cultureShapes: () => shapesPart().cultureRows.routes, regionColumns: empty, regions: empty }),
 });
+/** Brief 8 §22.3: the word categories whose words come from the land (the land dial) and not by culture tag. */
+const LAND_CATEGORIES = new Set(["beast", "bird", "creature", "fish", "tree", "flora", "crop", "livestock"]);
+let landPools: Set<string> | undefined;
+/** Whether a pool holds land words (animals, trees, plants, crops): the pools whose alias is in a land category. */
+export const isLandPool = (pool: string): boolean => (landPools ??= new Set(TAGS.aliases.filter((a) => a.cat && LAND_CATEGORIES.has(a.cat)).map((a) => a.pool))).has(pool);
+
 /**
  * Brief 8 §17.3 (M4): the place words, as a query on the words table: the words of every pool tagged as a place noun pool (the aliases of the north batch: landscape generics,
  * stones and trades), their culture-only extras, and the batch's region tags, capitalised. The people filler reads it to keep an old personal name from reading as a landscape word.

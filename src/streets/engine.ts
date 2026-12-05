@@ -4,7 +4,7 @@
 // places, peoples, people's names, gods and route names come from the route engine, which in turn
 // reuses the group, bynames, tribal and realms engines. No Obsidian imports.
 
-import { breaksDialRules, withDials, fillDialsOf, type Dials } from "../dials";
+import { peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -224,6 +224,8 @@ export interface StreetBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Brief 8 §7 (M4B): the people, holy and land dials of a mixed state. */
+  dials?: FillDials;
   /** Style tables brief §2: the route this name takes. */
   route?: StyleRoute;
   rng: () => number;
@@ -506,7 +508,7 @@ function token(ctx: Ctx, name: string, alt: (dialect: string) => void, pattern: 
     case "founder": {
       if (ctx.options.context) return ctx.options.context.founder;
       if (placeholders) return "[founder]";
-      const names = personNames(ctx.culture.key);
+      const names = personNames(peopleCultureOf(ctx.dials, ctx.culture.key));
       return names.length > 0 ? pickOne(names, rng) : undefined;
     }
     case "surname":
@@ -635,9 +637,9 @@ function shapeWeight(ctx: Ctx, s: StreetShape): number {
   if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
   // §13.4: no trades for indian and west-african.
   if (CASTE.has(c.key) && TRADE_TOKENS.test(s.p)) return 0;
-  if (ctx.mode === "invented" && s.p.includes("{founder}") && personNames(c.key).length === 0) return 0;
+  if (ctx.mode === "invented" && s.p.includes("{founder}") && personNames(peopleCultureOf(ctx.dials, c.key)).length === 0) return 0;
   if (s.p.includes("{god") && godNames(c.key).length === 0) return 0;
-  if (namesSaint(s.p) && !saintsAllowed(c.key, ctx.era)) return 0;
+  if (namesSaint(s.p) && !holyReaches(c.key, ctx.era, ctx.dials)) return 0;
   if (s.p === "{districtFixed}" && !vocabPool(ctx, "districtFixed").some(([e]) => !e.fn || e.fn.includes("any") || (!!ctx.fn && e.fn.includes(ctx.fn)))) return 0;
   const pool = s.p.match(/^\{(\w+)\}$/)?.[1];
   if (pool && ctx.vocab.pools[pool] && vocabPool(ctx, pool).length === 0) return 0;
@@ -767,6 +769,7 @@ function generateStreetNamesUnmended(options: StreetOptions): StreetBatch {
     fantastic,
     mode,
     tone,
+    dials: fillDialsOf(options).dials,
     vocab: options.vocab ?? BUILT_IN_VOCAB,
     catalogue: options.catalogue ?? BUILT_IN_BIOMES,
     region,

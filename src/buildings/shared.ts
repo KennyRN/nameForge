@@ -4,6 +4,7 @@
 // names for the same seed. No Obsidian imports.
 
 import { styleAllows, type StyleRoute } from "../styleLayer";
+import { peopleCultureOf, type FillDials } from "../dials";
 import { namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { freshNouns, noteNoun } from "../northData";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
@@ -36,6 +37,8 @@ const SHARED_LISTS = buildingData.lists as Record<string, string[]>;
 
 /** What a draw needs, in either module. */
 export interface BaseCtx {
+  /** Brief 8 §7 (M4B): the people, holy and land dials of a mixed state. */
+  dials?: FillDials;
   /** Style tables brief §2: the route this name takes. */
   route?: StyleRoute;
   rng: () => number;
@@ -121,7 +124,7 @@ export function creature(ctx: BaseCtx): string | undefined {
 }
 
 /** IT §6.2: `{owner}`: the culture's names or GN surnames. */
-export const ownerNames = (ctx: BaseCtx) => [...personNames(ctx.culture.key), ...(STREET_DATA.surnameCultures.includes(ctx.culture.key) ? groupListWords("surname", ctx.setting).map(([w]) => w) : [])];
+export const ownerNames = (ctx: BaseCtx) => [...personNames(peopleCultureOf(ctx.dials, ctx.culture.key)), ...(STREET_DATA.surnameCultures.includes(ctx.culture.key) ? groupListWords("surname", ctx.setting).map(([w]) => w) : [])];
 
 export function town(ctx: BaseCtx): string | undefined {
   // Settlement kit §4: this place, or one of its neighbours.
@@ -134,7 +137,7 @@ export function founder(ctx: BaseCtx): string | undefined {
   ctx.uses.push("founder");
   if (ctx.founder) return ctx.founder;
   if (ctx.mode === "placeholders") return "[founder]";
-  const names = personNames(ctx.culture.key);
+  const names = personNames(peopleCultureOf(ctx.dials, ctx.culture.key));
   return names.length > 0 ? pickOne(names, ctx.rng) : undefined;
 }
 
@@ -159,7 +162,7 @@ export function commonToken<C extends BaseCtx>(r: Renderer<C>, ctx: C, name: str
     case "owner":
     case "patron": {
       if (placeholders) return `[${name}]`;
-      const names = name === "owner" ? ownerNames(ctx) : personNames(ctx.culture.key);
+      const names = name === "owner" ? ownerNames(ctx) : personNames(peopleCultureOf(ctx.dials, ctx.culture.key));
       return names.length > 0 ? pickOne(names, rng) : undefined;
     }
     case "surname":
@@ -264,8 +267,8 @@ export function shapeAllowed(ctx: BaseCtx, s: ShapeLike): boolean {
   if (!styleAllows(s, ctx)) return false;
   if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return false;
   if (CASTE.has(c.key) && s.p.includes("{trade")) return false;
-  if (ctx.mode === "invented" && !ctx.founder && s.p.includes("{founder") && personNames(c.key).length === 0) return false;
-  if (ctx.mode === "invented" && s.p.includes("{patron") && personNames(c.key).length === 0) return false;
+  if (ctx.mode === "invented" && !ctx.founder && s.p.includes("{founder") && personNames(peopleCultureOf(ctx.dials, c.key)).length === 0) return false;
+  if (ctx.mode === "invented" && s.p.includes("{patron") && personNames(peopleCultureOf(ctx.dials, c.key)).length === 0) return false;
   if (ctx.mode === "invented" && s.p.includes("{owner") && ownerNames(ctx).length === 0) return false;
   if (s.p.includes("{god") && (godNames(c.key).length === 0 || !SHARED_LISTS.godCultures.includes(c.key))) return false;
   if (namesSaint(s.p) && !saintsAllowed(c.key, ctx.era)) return false;

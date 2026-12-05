@@ -5,7 +5,7 @@
 // packs); places, people, gods and figures come from the route engine, creatures and colours from
 // group names, dynasties from realms, and the settings and rendering from inns. No Obsidian imports.
 
-import { breaksDialRules, withDials, fillDialsOf, type Dials } from "../dials";
+import { breaksDialRules, peopleCultureOf, withDials, fillDialsOf, type Dials } from "../dials";
 import { rollStyle, withoutStyle } from "../styleLayer";
 import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
@@ -313,6 +313,7 @@ const newCtx = (s: Setup, kind: BuildingKind, extra: Partial<Ctx> = {}): Ctx => 
   fantastic: s.fantastic,
   mode: s.mode,
   tone: s.options.tone ?? "any",
+  dials: fillDialsOf(s.options).dials,
   vocab: s.options.vocab ?? BUILT_IN_VOCAB,
   catalogue: s.options.catalogue ?? BUILT_IN_BIOMES,
   region: s.region,
@@ -397,7 +398,7 @@ function generateBuildingNamesUnmended(options: BuildingOptions): BuildingBatch 
   if (series && options.context) base.town = options.context.town;
   else if (series) {
     base.town = town(newCtx(s, "defence"));
-    base.founder = s.mode === "placeholders" ? "[founder]" : personNames(culture.key).length > 0 ? pickOne(personNames(culture.key), rng) : undefined;
+    base.founder = s.mode === "placeholders" ? "[founder]" : personNames(peopleCultureOf(fillDialsOf(options).dials, culture.key)).length > 0 ? pickOne(personNames(peopleCultureOf(fillDialsOf(options).dials, culture.key)), rng) : undefined;
   }
 
   const acceptable = (text: string): boolean => {

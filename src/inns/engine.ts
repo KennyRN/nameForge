@@ -5,7 +5,7 @@
 // places, people, gods, figures and routes come from the route engine, trades and goods from the
 // street pools. No Obsidian imports.
 
-import { breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
+import { peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread } from "../styleFaults";
 import { creatureAllowed, rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -332,7 +332,7 @@ const person = (ctx: Ctx, keep?: (w: string) => boolean) => draw(ctx, "innPerson
 
 /** §6.2: `{owner}`: invented from the culture's names or GN surnames; undefined where neither exists. */
 function ownerNames(ctx: Ctx): string[] {
-  return [...personNames(ctx.culture.key), ...(STREET_DATA.surnameCultures.includes(ctx.culture.key) ? groupListWords("surname", ctx.setting).map(([w]) => w) : [])];
+  return [...personNames(peopleCultureOf(ctx.dials, ctx.culture.key)), ...(STREET_DATA.surnameCultures.includes(ctx.culture.key) ? groupListWords("surname", ctx.setting).map(([w]) => w) : [])];
 }
 
 /** §6.3: `{route}`: one route name, kind road, drove or trade, without "the". */
@@ -437,7 +437,7 @@ function token(ctx: Ctx, name: string): string | undefined {
     case "founder": {
       if (name === "founder" && ctx.options.context) return ctx.options.context.founder;
       if (placeholders) return `[${name}]`;
-      const names = name === "owner" ? ownerNames(ctx) : personNames(ctx.culture.key);
+      const names = name === "owner" ? ownerNames(ctx) : personNames(peopleCultureOf(ctx.dials, ctx.culture.key));
       return names.length > 0 ? pickOne(names, rng) : undefined;
     }
     case "surname":
@@ -618,7 +618,7 @@ function shapeWeight(ctx: Ctx, s: InnShape): number {
   if (!styleAllows(s, ctx)) return 0;
   if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
   if (ctx.mode === "invented" && s.p.includes("{owner") && ownerNames(ctx).length === 0) return 0;
-  if (ctx.mode === "invented" && /\{(patron|founder)/.test(s.p) && personNames(c.key).length === 0) return 0;
+  if (ctx.mode === "invented" && /\{(patron|founder)/.test(s.p) && personNames(peopleCultureOf(ctx.dials, c.key)).length === 0) return 0;
   if (s.p.includes("{god") && godNames(c.key).length === 0) return 0;
   if (namesSaint(s.p) && !holyReaches(c.key, ctx.era, ctx.dials)) return 0;
   if (s.p.includes("{trade") && cultureSet("caste").has(c.key)) return 0;

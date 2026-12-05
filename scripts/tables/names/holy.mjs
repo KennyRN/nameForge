@@ -41,6 +41,7 @@ export const LEFT_OUT = [
   ["Father", "Rain", "Illapa, the Andean god of rain and thunder"],
   ["Spirit", "Mountain", "the Apus, the Andean mountain spirits"],
   ["Spirit", "Stone", "the huacas, the Andean sacred stones"],
+  ["Mother", "Mountain", "female mountain beings in both traditions: too close to a named sacred being (brief 8 §22.5)"],
 ];
 const out = new Set(LEFT_OUT.map(([r, d]) => `${r}|${d}`));
 
