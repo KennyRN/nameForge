@@ -18,6 +18,7 @@ test("the switch is offered, off by default, and the dials' clause is closed", (
 test("mixed: the clause opens, each link follows the culture and shows its name muted", () => {
   let s = chooseWilds(defaultWildsState("mountainNames"), "mix", "on", "mountainNames");
   const text = wildsSentenceText(wildsSentence(s, "mountainNames"));
+  assert.match(text, /in [a-z]+.* land, of any tone/, text);
   assert.match(text, /, mixed, named in the .+ style, for .+ people, with .+ for holy names, in .+ land/);
   for (const f of ["mixStyle", "mixPeople", "mixHoly", "mixLand"]) assert.equal(seg(s, f)?.muted, true, f);
   s = chooseWilds(s, "mixHoly", "spirits", "mountainNames");

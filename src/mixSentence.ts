@@ -40,6 +40,8 @@ export const HOLY_CHOICES: MixChoice[] = [
 ];
 const HOLY_TEXT: Record<string, string> = { spirits: "spirits", "non-religious": "non-religious names", placeholders: "placeholders" };
 
+/** A biome's label in running text: "Temperate" reads "temperate"; a name with more capitals ("Salt Marshes") stays as written. */
+const inText = (label: string): string => (/^\p{Lu}[^\p{Lu}]*$/u.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label);
 const labelOf = (list: MixChoice[], id: string | undefined, fallback: string): string => (id === undefined ? fallback : list.find((c) => c.id === id)?.label ?? id);
 
 /** The switch, and (when mixed) the dials' clause, as sentence segments. The switch comes first, so a caller can place it at the end of the lens clause. */
@@ -56,7 +58,7 @@ export function mixSegments(a: MixArgs): (string | MixSegment)[] {
   out.push(" people, with ");
   out.push({ field: "mixHoly", text: d.holy && HOLY_TEXT[d.holy] ? HOLY_TEXT[d.holy] : labelOf(a.cultures, d.holy, a.cultureLabel), title: "Holy: whose saints or gods fill the holy names. Polynesian and Andean give English descriptions only", choices: [follow(a.cultureLabel), ...a.cultures, ...HOLY_CHOICES], current: d.holy, ...(d.holy === undefined ? { muted: true } : {}) });
   out.push(" for holy names, in ");
-  out.push({ field: "mixLand", text: labelOf(a.lands, d.land, a.homelandLabel), title: "Land: where the animals, trees, crops and terrain words come from", choices: [{ id: undefined, label: `${a.homelandLabel} (the culture's land)` }, ...a.lands], current: d.land, ...(d.land === undefined ? { muted: true } : {}) });
+  out.push({ field: "mixLand", text: inText(labelOf(a.lands, d.land, a.homelandLabel)), title: "Land: where the animals, trees, crops and terrain words come from", choices: [{ id: undefined, label: `${a.homelandLabel} (the culture's land)` }, ...a.lands], current: d.land, ...(d.land === undefined ? { muted: true } : {}) });
   out.push(" land");
   return out;
 }
