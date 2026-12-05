@@ -93,7 +93,7 @@ test("§16: settlement names, every world culture and era: a saint, said or name
       const spans = codes[`${culture.id}:${era.id}`] ?? [];
       const allowed = spans.length > 0 && spans.every((code) => saintsAllowed(culture.id, code));
       for (const seed of SEEDS) for (const n of generateWorldPlaceNames({ culture: culture.id, era: era.id, count: 60, seed }).names) {
-        if (!allowed && (SAINT_WORDING.test(n.text) || /\{saint[}:]/.test(n.template))) bad.push(`${culture.id} ${era.id}: ${n.text} (${n.template})`);
+        if (!allowed && (SAINT_WORDING.test(n.text) || /\{(?:saint|holyperson)[}:]/.test(n.template))) bad.push(`${culture.id} ${era.id}: ${n.text} (${n.template})`);
         else if (allowed) { const why = fault(n.text, culture.id, spans[0]); if (why) bad.push(`${culture.id} ${era.id}: ${n.text} (${why})`); }
       }
     }

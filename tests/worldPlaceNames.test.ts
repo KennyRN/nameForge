@@ -45,7 +45,7 @@ test("world: every slot in every template and list entry resolves for its era", 
           continue;
         }
         // Brief §16: {saint} reads the culture's saint list in people.json, not a list of the world's.
-        if (token.key === "saint" && !token.markov) {
+        if ((token.key === "saint" || token.key === "holyperson") && !token.markov) {
           assert.ok(WORLD_DATA.labels.saint, "no label for {saint}");
           continue;
         }

@@ -581,9 +581,9 @@
      "Colony of {emperor} at the Altar of {god}": "tc"
     },
     "medieval": {
-     "Saint {saint}": "hvtc",
-     "Saint {saint} {where}": "hvt",
-     "Borough of Saint {saint}": "vtc",
+     "{holyperson}": "hvtc",
+     "{holyperson} {where}": "hvt",
+     "Borough of {holyperson}": "vtc",
      "Borough of the Holy {holyname}": "vt",
      "{adj} {town}": "hvtc",
      "New {town}": "vtc",
@@ -605,7 +605,7 @@
      "Camp at the {@land}": "hvt",
      "Mouth of the {@land}": "vtc",
      "New {homeland}": "vtcg",
-     "Saint {saint}": "hvtc",
+     "{holyperson}": "hvtc",
      "{@land} of {person}": "hv"
     }
    },
@@ -737,15 +737,15 @@
      "Among the {plant:pl}": "hv"
     },
     "colonial": {
-     "Saint {saint} of {native}": "vtc",
+     "{holyperson} of {native}": "vtc",
      "Our Lady of {native}": "vtc",
-     "Royal Mines of Saint {saint}": "vt",
+     "Royal Mines of {holyperson}": "vt",
      "Rich Town of the {holyname}": "tc",
      "New {homeland}": "tc",
-     "Mission of Saint {saint}": "hv",
+     "Mission of {holyperson}": "hv",
      "City of the {holy2}": "tcg",
      "Town of the {holyname}": "vt",
-     "Saint {saint} of the {animal:pl}": "hv"
+     "{holyperson} of the {animal:pl}": "hv"
     },
     "interstellar": {
      "Place of {animal:pl}": "hvtc",
@@ -821,10 +821,10 @@
      "{monarch:pos} City": "tcg",
      "{monarch:pos} Town": "vt",
      "Glory of {monarch}": "tc",
-     "Saint {saint:pos} City": "cg",
+     "{holyperson:pos} City": "cg",
      "Ruler of the {region}": "tc",
      "Rule the {region}": "tc",
-     "Fortress of Saint {saint}": "vt",
+     "Fortress of {holyperson}": "vt",
      "{monarch:pos} Fort": "vt",
      "Tsar's Town": "vtc",
      "Empress's Village": "hv",

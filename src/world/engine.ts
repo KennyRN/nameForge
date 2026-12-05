@@ -234,7 +234,7 @@ export interface WorldOptions {
 const WORLD_ERA_CODES = (LENS as unknown as { mappings: { eras: { world: Record<string, string[]> } } }).mappings.eras.world;
 /** §15: the American mission names are settlement names. */
 const MISSION_NAMES = "american";
-const namesASaint = (text: string) => /\{saint[}:]/.test(text) || SAINT_WORDING.test(text);
+const namesASaint = (text: string) => /\{(?:saint|holyperson)[}:]/.test(text) || SAINT_WORDING.test(text);
 
 /** Renders names for one culture and era. Holds the batch-level Markov pools. */
 export class WorldRenderer {
@@ -487,6 +487,12 @@ export class WorldRenderer {
       const name = this.markovName(token.key, rng);
       const text = token.form === "pos" ? possessive(name) : name;
       return { text, etym: `[${this.label(token.key)}: ${name}]${token.form === "pos" ? possessiveTail(name) : ""}`, fusable: false };
+    }
+    // Brief 8 §5.2: `{holyperson}` is the holy-person role: the filler returns the whole titled phrase ("Saint Osyth"), where a shape once wrote "Saint {saint}".
+    // It is not `{holy}`, which is the culture's list of holy places. It draws exactly as `{saint}` did, so no name moves.
+    if (token.key === "holyperson") {
+      const inner = this.slot({ ...token, key: "saint" }, rng, depth);
+      return { text: `Saint ${inner.text}`, etym: `Saint ${inner.etym}`, fusable: false };
     }
     const saint = token.key === "saint" ? drawSaint(this.culture.id, this.saintEra, rng) : undefined;
     const list = saint !== undefined ? [saint] : this.lists[token.key];

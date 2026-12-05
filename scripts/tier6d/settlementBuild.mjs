@@ -13,7 +13,7 @@ const isDaySign = (name) => name.toLowerCase().replace(/['\u2019]/g, "").split(/
 const pick = (culture, key, n) => people[culture].historic[key].filter((e) => !e[2] && !(key === "male" && isDaySign(e[0]))).slice(0, n).map((e) => e[0]);
 const TOKEN = /\{(\w+)(?::\w+)?\}/g;
 function check(where, lists, templates) {
-  for (const [p] of templates) for (const m of p.matchAll(TOKEN)) if (m[1] !== "saint" && !(m[1] in lists)) throw new Error(`${where}: "${p}" uses the list {${m[1]}}, which the era does not define`);
+  for (const [p] of templates) for (const m of p.matchAll(TOKEN)) if (m[1] !== "saint" && m[1] !== "holyperson" && !(m[1] in lists)) throw new Error(`${where}: "${p}" uses the list {${m[1]}}, which the era does not define`);
 }
 const LABELS = { hill: "hill word", water: "water word", field: "field word", castle: "fort word", church: "church word", craft: "works word", dike: "dike word", fen: "wet ground word", haven: "harbour word", ridge: "ridge word", mill: "works word", tower: "fort word", commune: "town word", square: "square word", harbour: "harbour word", rank: "status", where: "landmark", land: "landscape word", good: "auspicious word", cape: "cape word", vine: "farm word", fort: "fort word", fishing: "fishing word", god: "deity", city: "settlement word", sacred: "sacred place", island: "island word", plain: "plain word", fortress: "fort word", monastery: "monastery word", imperial: "status", road: "road word", wood: "wood word", farm2: "steading word" };
 const withGreat = (codes) => (codes.includes("c") && !codes.includes("g") ? `${codes}g` : codes);
