@@ -22,5 +22,9 @@ export const SOURCES = [
   { key: "markov", kind: "markov pack", groups: ["people", "holy", "groups", "places"], note: "A name from a Markov pack trained on a culture's names (the invented mode)." },
   { key: "user pack", kind: "user pack", groups: ["people", "holy", "groups", "places"], note: "A name from a vocabulary or biome pack the user wrote in a note." },
   { key: "placeholder", kind: "placeholder", groups: ["people", "holy", "groups", "places", "other"], note: "The bracket stays, such as [holy person], for the user to fill." },
+  // Step 4B (§7.3): the holy lists a state can point the holy dial at (names.json `holy`).
+  { key: "spirits", kind: LIST, groups: ["holy"], list: "spirits", note: "Culture-neutral descriptions of a spirit or an old one (\"the Green Spirit\")." },
+  { key: "non-religious", kind: LIST, groups: ["holy"], list: "civic", note: "Civic and virtue names (\"Liberty\", \"Concord\") in place of a holy person." },
+  { key: "descriptions", kind: LIST, groups: ["holy"], list: "descriptions", note: "English descriptions from a role and a domain (\"the Sea Ancestor\"): the only holy names for Polynesian and Andean (§7.3)." },
 ];
 export const buildSources = () => SOURCES.map((s) => ({ ...s }));

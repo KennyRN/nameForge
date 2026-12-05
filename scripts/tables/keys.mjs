@@ -116,7 +116,7 @@ export const KEY_DOC = {
     resolver: "The filler resolver registered under this key (absent: not a resolver).",
     module: "The module whose engine the resolver runs.",
     groups: "The role groups the source can fill.",
-    list: "The built-in list it draws from, in the words and names tables.",
+    list: "The built-in list it draws from: a key of names.json `holy`.",
     note: "What the source gives.",
   },
 };
