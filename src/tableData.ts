@@ -253,6 +253,21 @@ export const NORTH_FILE = file(CONFIG.north5a, {
   waters: () => northSection("waters", "waters", "waters"),
   routes: () => file({}, { cultureShapes: () => shapesPart().cultureRows.routes, regionColumns: empty, regions: empty }),
 });
+/**
+ * Brief 8 §17.3 (M4): the place words, as a query on the words table: the words of every pool tagged as a place noun pool (the aliases of the north batch: landscape generics,
+ * stones and trades), their culture-only extras, and the batch's region tags, capitalised. The people filler reads it to keep an old personal name from reading as a landscape word.
+ */
+export function placeWordSet(): Set<string> {
+  const out = new Set<string>();
+  const add = (w: unknown) => { if (typeof w === "string") out.add(w.trim()); };
+  for (const name of poolNamesOf("north5a")) {
+    const pool = wordsPart().pools[name];
+    for (const e of pool.entries ?? []) add(e.w);
+    for (const list of Object.values(pool.cultureExtra ?? {})) for (const e of list) add(e.w);
+  }
+  for (const section of [CONFIG.north5a.wilds, CONFIG.north5a.waters]) for (const tag of section.regionTagKeys as string[]) add(tag.charAt(0).toUpperCase() + tag.slice(1));
+  return out;
+}
 /** `settlement-vocab.json` with the pools of `north5a.json` and `north5b.json` in it: every pool, in the old order. */
 export const VOCAB_FILE = file(CONFIG.vocab, { pools: () => poolTable(TAGS.aliases.map((a) => a.pool)) });
 /** Tier 6b–6d: a culture's own words by kind. */

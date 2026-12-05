@@ -10,7 +10,7 @@ import FILL from "../data/fill.json";
 import PEOPLE from "../data/people.json";
 import GROUP_NAMES from "../data/group-names.json";
 import { SAINT_DATA, SAINT_WORDING, saintPool, sensitiveParent } from "../saints";
-import { NORTH } from "../northData";
+import { placeWordSet } from "../tableData";
 import { eraWeights, PERSON_SLOT_FORMS, peopleSourceFor, peopleTable, type PeopleEntry, type PeoplePeriod, type PeopleTable } from "../people";
 import { generatedName, type GeneratedList } from "../peopleGenerated";
 import { hashText } from "../sixD";
@@ -240,15 +240,7 @@ const OLD_NAMES = (FILL as unknown as { oldNames: { default: [string, number][];
  */
 let featureWords: Set<string> | undefined;
 function featureWordSet(): Set<string> {
-  if (featureWords) return featureWords;
-  featureWords = new Set<string>();
-  const add = (w: unknown) => { if (typeof w === "string") featureWords!.add(w.trim()); };
-  for (const pool of Object.values(NORTH.vocab.pools)) {
-    for (const e of pool.entries ?? []) add(e.w);
-    for (const list of Object.values(pool.cultureExtra ?? {})) for (const e of list) add(e.w);
-  }
-  for (const tag of [...Object.keys(NORTH.wilds.regionTags), ...Object.keys(NORTH.waters.regionTags)]) add(tag.charAt(0).toUpperCase() + tag.slice(1));
-  return featureWords;
+  return (featureWords ??= placeWordSet());
 }
 export const oldPersonResolver: Resolver = (req) => {
   const byCulture = OLD_NAMES.cultures[req.culture];
