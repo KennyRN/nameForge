@@ -4,6 +4,7 @@
 // six modules, as segments like the waters sentence. No Obsidian imports.
 
 import { lensCultureLabel } from "../lens";
+import { chooseMix, isMixField, mixHistory, mixSegments, type MixField, type MixSegment, type MixState } from "../mixSentence";
 import { registerRoster } from "../lensRosters";
 import { asSegment, chooseLens } from "../lensSentence";
 import { lensClause } from "../lensView";
@@ -33,6 +34,7 @@ import {
   wildsEras,
   wildsKindsAt,
   wildsModuleData,
+  WILDS_DATA,
   type WildsEra,
   type WildsLikeModule,
   type WildsWhere,
@@ -42,7 +44,7 @@ registerRoster("wilds", ROUTE_CULTURES);
 /** Northern Europe brief 5a: the wild lands and place modules (stars and space excepted) offer Welsh, Scottish, Irish, Cornish, Scandinavian and German. */
 registerRoster("wilds5a", WILDS_CULTURES);
 
-export interface WildsSentenceState {
+export interface WildsSentenceState extends MixState {
   culture: string;
   /** A kind key; undefined is Any. */
   kind?: string;
@@ -66,7 +68,7 @@ export function defaultWildsState(module: WildsLikeModule): WildsSentenceState {
   return { culture: wildsDefaultCulture(module), era: wildsDefaultEra(module), where: wildsDefaultWhere(module), fantastic: false, tone: "any", people: "real", series: false };
 }
 
-export type WildsField = "culture" | "kindClass" | "kind" | "era" | "where" | "scale" | "fantastic" | "region" | "biome" | "tone" | "people" | "series";
+export type WildsField = MixField | "culture" | "kindClass" | "kind" | "era" | "where" | "scale" | "fantastic" | "region" | "biome" | "tone" | "people" | "series";
 
 export interface WildsChoice {
   id: string | undefined;
@@ -79,7 +81,7 @@ export interface WildsChoice {
   heading?: string;
 }
 
-export type WildsSegment = string | { field: WildsField; text: string; title: string; choices: WildsChoice[]; current: string | undefined; fixed?: boolean };
+export type WildsSegment = string | { field: WildsField; text: string; title: string; choices: WildsChoice[]; current: string | undefined; fixed?: boolean; muted?: boolean };
 
 const PEOPLE_TEXT: Record<GroupPeople, string> = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
 const WHERE_TEXT: Record<WildsWhere, string> = { home: "in home country", new: "in newly explored country", settled: "in settled lands" };
@@ -94,6 +96,21 @@ export const wildsRegionText = (region: string | undefined) => (region ? `in ${r
 export function wildsBiomeText(module: WildsLikeModule, biome: string | undefined, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): string {
   const found = wildsBiomes(module, catalogue).find((b) => biomeMatches(b, biome));
   return found ? `in ${found.phrase}` : "in any land";
+}
+
+/** The mix switch and, when mixed, the dials' clause (§21.3). Land offers the module's biomes, marked as the biome menus mark them. */
+function mixClause(state: WildsSentenceState, module: WildsLikeModule, catalogue: BiomeCatalogue, cultureSeg: { choices: { id: string; label: string; group?: string }[]; text: string }): (string | MixSegment)[] {
+  const biomes = wildsBiomes(module, catalogue);
+  const homeland = biomes.find((b) => b.id === WILDS_DATA.homeland[state.culture]) ?? biomes.find((b) => b.id === "temperate");
+  return mixSegments({
+    state,
+    cultureKey: state.culture,
+    cultureLabel: cultureSeg.text,
+    cultures: cultureSeg.choices.map((c) => ({ id: c.id, label: c.label, ...(c.group ? { group: c.group, heading: c.group } : {}) })),
+    lands: biomeMenuItems(biomes, (b) => b.label, biomeClashes([...catalogue.all, ...catalogue.space])).map((b) => ({ id: b.id, label: b.label, ...(b.tip ? { tip: b.tip } : {}), ...(b.heading ? { heading: b.heading } : {}) })),
+    homelandLabel: homeland?.label ?? "temperate",
+    landLabel: (id) => biomes.find((b) => b.id === id)?.label,
+  });
 }
 
 export function wildsSentence(state: WildsSentenceState, module: WildsLikeModule, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): WildsSegment[] {
@@ -153,7 +170,7 @@ export function wildsSentence(state: WildsSentenceState, module: WildsLikeModule
     });
   } else if (lens.region) {
     out.push(asSegment(lens.region, "region"));
-  } else {
+  } else if (!state.mixed) {
     out.push({
       field: "biome",
       text: wildsBiomeText(module, state.biome, catalogue),
@@ -162,6 +179,11 @@ export function wildsSentence(state: WildsSentenceState, module: WildsLikeModule
       current: state.biome,
     });
   }
+  // Brief 8 §21.3: the mix switch ends the lens clause; mixed, it opens the dials' clause.
+  // Mixed, the land link of the dials' clause stands in for the biome link, so the clause may follow the world link directly.
+  const last = out[out.length - 1];
+  if (!(typeof last === "string" && last.endsWith(", "))) out.push(", ");
+  out.push(...mixClause(state, module, catalogue, lens.culture!));
   out.push(", ");
   out.push({
     field: "tone",
@@ -202,6 +224,11 @@ export function wildsSentenceText(segments: WildsSegment[]): string {
 /** §2.3: a state after one choice, with the resets that follow from it. */
 export function chooseWilds(state: WildsSentenceState, field: WildsField, id: string | undefined, module: WildsLikeModule, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): WildsSentenceState {
   let next: WildsSentenceState = { ...state };
+  if (isMixField(field)) {
+    const mixed = chooseMix(state, field, id);
+    // Opening the dials keeps the land the biome link had chosen, as the land dial.
+    return field === "mix" && id === "on" && state.biome && !mixed.dials?.land ? { ...mixed, dials: { ...(mixed.dials ?? {}), land: state.biome } } : mixed;
+  }
   switch (field) {
     case "culture":
       next = chooseLens(module, next, "culture", id ?? wildsDefaultCulture(module));
@@ -276,6 +303,7 @@ export function wildsHistoryLabel(module: WildsLikeModule, state: WildsSentenceS
     ...(!regionShown && biome ? [biome.label] : []),
     ...(kind ? [kind.plural] : state.kindClass ? [state.kindClass] : []),
     ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["series"] : []),
   ].join(" · ");

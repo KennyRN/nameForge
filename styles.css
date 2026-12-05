@@ -1602,6 +1602,10 @@ body .nameforge-modal__results-actions .nameforge-modal__icon-action:hover:not(:
 .nameforge-recipe-editor__sentence-link:hover {
   border-bottom-style: solid;
 }
+/* A dial that still follows the culture shows the culture's name in muted text (brief 8 §21.3). */
+.nameforge-recipe-editor__sentence-link.nameforge-sentence-link--muted {
+  color: var(--text-muted);
+}
 /* The credit line at the foot of the guide windows. */
 .nameforge-guide-modal__credit {
   color: var(--text-muted);

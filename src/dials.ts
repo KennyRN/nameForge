@@ -35,11 +35,12 @@ const holyLists = () => (holyParsed ??= (JSON.parse(NAMES as unknown as string) 
  * The options of an engine, with the naming style as its culture and the lens culture kept in `dials.lens`. Options with no dial set come back as they are, so a default state is
  * untouched. Calling it twice changes nothing more.
  */
-export function withDials<T extends { culture?: string; biome?: string; dials?: Dials }>(options: T): T {
+export function withDials<T extends { culture?: string; biome?: string; people?: string; dials?: Dials }>(options: T): T {
   const d = options.dials;
   if (!d || (d.namingStyle === undefined && d.people === undefined && d.holy === undefined && d.land === undefined)) return options;
   const lens = d.lens ?? options.culture;
-  return { ...options, culture: d.namingStyle ?? options.culture, biome: d.land ?? options.biome, dials: { ...d, lens } };
+  // People set to placeholders leaves every person as a bracket.
+  return { ...options, culture: d.namingStyle ?? options.culture, biome: d.land ?? options.biome, ...(d.people === "placeholders" ? { people: "placeholders" } : {}), dials: { ...d, lens } };
 }
 
 /** What the filler is given: the dials, or nothing for a default state. */

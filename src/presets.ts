@@ -3,6 +3,7 @@
 // presets are recipes (Presets brief §7.1).
 // No Obsidian imports: the frontmatter is flat `key: value` lines.
 
+import type { Dials } from "./dials";
 import { type BiomeCatalogue, BUILT_IN_BIOMES, findBiome, NATURAL_BIOME_IDS, TERRAIN_CHOICES } from "./biomes";
 import { findTradition, TRIBAL_GROUP_TYPES, TRIBAL_PERSPECTIVES, TRIBAL_REGISTERS } from "./tribes/engine";
 import { type TribalSlotFields, tribalSlotFill } from "./tribes/slotFill";
@@ -1572,6 +1573,25 @@ export interface WildsPreset {
   tone: GroupToneChoice;
   people: GroupPeople;
   series: boolean;
+  /** Brief 8 §21.3: the mix switch and the dials (naming style, people, holy, land); absent is ‹as one culture›, and nothing is written for it. */
+  mixed?: boolean;
+  dials?: Dials;
+}
+
+/** The mix switch and the four dials as preset lines: `mix: on`, then `mixStyle`, `mixPeople`, `mixHoly` and `mixLand` for each one set. */
+export function mixPresetLines(mixed: boolean | undefined, dials: Dials | undefined): string[] {
+  if (!mixed) return [];
+  return ["mix: on", ...(dials?.namingStyle ? [`mixStyle: ${dials.namingStyle}`] : []), ...(dials?.people ? [`mixPeople: ${dials.people}`] : []), ...(dials?.holy ? [`mixHoly: ${dials.holy}`] : []), ...(dials?.land ? [`mixLand: ${dials.land}`] : [])];
+}
+/** The switch and dials from a preset's lines; an older preset has none, and reads as ‹as one culture›. */
+export function mixFromPreset(values: Record<string, string>): { mixed?: true; dials?: Dials } {
+  if (!/^(on|true|yes)$/i.test(values.mix ?? "")) return {};
+  const dials: Dials = {};
+  if (values.mixStyle) dials.namingStyle = values.mixStyle;
+  if (values.mixPeople) dials.people = values.mixPeople;
+  if (values.mixHoly) dials.holy = values.mixHoly;
+  if (values.mixLand) dials.land = values.mixLand;
+  return { mixed: true, ...(Object.keys(dials).length ? { dials } : {}) };
 }
 
 function parseWildsPreset(values: Record<string, string>, body: string, fileName: string): { wilds?: WildsPreset; problems: string[] } {
@@ -1620,6 +1640,7 @@ function parseWildsPreset(values: Record<string, string>, body: string, fileName
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       people: pick<GroupPeople>("people", "real", isGroupPeople),
       series: flag("series"),
+      ...mixFromPreset(values),
     },
     problems,
   };
@@ -1644,6 +1665,7 @@ function wildsPresetContent(preset: WildsPreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     `series: ${preset.series}`,
+    ...mixPresetLines(preset.mixed, preset.dials),
     "---",
     "",
     preset.description.trim(),

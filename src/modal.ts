@@ -126,6 +126,7 @@ import { AIR_LAND, generateVesselNames, moduleFunctions, VESSEL_CULTURES, VESSEL
 import { chooseVessel, defaultVesselState, vesselHistory, vesselSentence, vesselSentenceText, type VesselSentenceState } from "./vessels/sentence";
 import { isVesselSafeguardPackContent } from "./vessels/safeguardPacks";
 import { generateWildsNames, wildsDataOf, wildsWordBlocked, type WildsLikeModule } from "./wilds/engine";
+import { dialsOf } from "./mixSentence";
 import { chooseWilds, defaultWildsState, wildsHistoryLabel, wildsSentence, wildsSentenceText, type WildsSentenceState } from "./wilds/sentence";
 import { HyperspaceGuideModal } from "./waters/guide";
 import { generateWatersNames, WATERS_DATA, watersWordBlocked, type WatersModule } from "./waters/engine";
@@ -1666,8 +1667,9 @@ export class NameForgeModal extends Modal {
     choices: () => SentenceChoice[] | Promise<SentenceChoice[]>,
     current: string | undefined,
     choose: (id: string | undefined) => void,
+    muted = false,
   ) {
-    const a = sentence.createEl("a", { cls: "nameforge-recipe-editor__sentence-link", text, attr: { href: "#", role: "button", title } });
+    const a = sentence.createEl("a", { cls: `nameforge-recipe-editor__sentence-link${muted ? " nameforge-sentence-link--muted" : ""}`, text, attr: { href: "#", role: "button", title } });
     a.addEventListener("click", (event) => {
       event.preventDefault();
       void (async () => {
@@ -4410,7 +4412,7 @@ export class NameForgeModal extends Modal {
       }
       this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
         this.wildsStates[module] = chooseWilds(this.wildsState(module), segment.field, id, module, this.catalogue());
-      });
+      }, !!segment.muted);
     }
   }
 
@@ -4429,6 +4431,8 @@ export class NameForgeModal extends Modal {
         tone: p.tone,
         people: p.people,
         series: p.series,
+        ...(p.mixed ? { mixed: true } : {}),
+        ...(p.mixed && p.dials ? { dials: p.dials } : {}),
       },
       "culture",
       p.culture,
@@ -4464,6 +4468,8 @@ export class NameForgeModal extends Modal {
         tone: state.tone,
         people: state.people,
         series: state.series,
+        ...(state.mixed ? { mixed: true } : {}),
+        ...(state.mixed && state.dials ? { dials: state.dials } : {}),
       });
       return this.writePreset(presetName, content, (existing) => parseModulePreset(existing, presetName).wilds?.wildsModule === module);
     }).open();
@@ -4504,6 +4510,7 @@ export class NameForgeModal extends Modal {
       tone: state.tone,
       people: state.people,
       series: state.series,
+      ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,
