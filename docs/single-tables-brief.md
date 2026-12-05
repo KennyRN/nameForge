@@ -405,3 +405,21 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
    - `rg` and `sx`: the existing descriptions are correct.
 3. **`sz` in two forms** (size names on settlement rows, code strings on the older place-shape rows) is accepted until milestone 5, which unifies them on size names.
 4. **Accepted from 3C:** `list` as an index; per-list word rows; the lazy reads; adding urban to the settlement feature; `config-urban.json`'s additions.
+
+## 21. Amendment, 5 December 2026: milestone 4
+
+1. **Accepted from milestone 3:**
+   - the runtime compaction;
+   - grammar categories kept in `grammars.json`;
+   - prefix words kept in `prefixOrders`;
+   - `colonial2` used for both parts in the `affixForm/colonial` pools. Milestone 5 tags part 2 and part 2a apart wherever the grammar knows which part a row belongs to.
+2. **Grammar categories link to roles and word categories.** `grammars.json` gives each category a `fills` field naming the role (`monarch-ruler-or-dynasty` fills `monarch`) or the word category (`wild-animal` fills `beast`) it is filled from. A test checks every category is linked.
+3. **The dials sit behind a mix switch** (Kenny, 5 December). The lens clause gains one link, ‹as one culture›. Set to ‹mixed›, it opens a clause after the lens links:
+
+   > named in the ‹Roman› style, for ‹Aztec› people, with ‹spirits› for holy names, in ‹tropical island› land
+
+   - **Each link defaults to the culture,** and shows the culture's name in muted text while it does.
+   - **Only the §1.1 modules** offer the switch.
+   - **Stored states without the switch** load as ‹as one culture›.
+   - **The switch is saved** with presets and history.
+4. **Milestone 4 runs in two prompts.** 4A and 4B do the engine work, then a report with samples for Kenny. 4C (the mix switch in the UI) and 4D (place colours joining the shared lexicon) come after.
