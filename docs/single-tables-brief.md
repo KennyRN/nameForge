@@ -423,3 +423,20 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
    - **Stored states without the switch** load as ‹as one culture›.
    - **The switch is saved** with presets and history.
 4. **Milestone 4 runs in two prompts.** 4A and 4B do the engine work, then a report with samples for Kenny. 4C (the mix switch in the UI) and 4D (place colours joining the shared lexicon) come after.
+
+## 22. Amendment, 5 December 2026: after steps 4A and 4B
+
+1. **Accepted from 4A and 4B:**
+   - the `{holyperson}` token;
+   - `placeWordSet()`;
+   - the region staying on the lens link rather than the land dial;
+   - the `fills` links in `grammars.json`;
+   - the test edits;
+   - the three shapes left unrewritten.
+2. **The people dial covers every person name.** In 4B it reaches only the filler path. Names the engines draw from their own person lists (Roman "Aelius" and "Tiberius" in a Roman-style, Aztec-people state) also follow the people dial. A list's own culture applies only while the people dial is unset.
+3. **The land dial covers every land word.** In 4B it drops the own fills but leaves culture-tagged pool words, so Japanese cedar, bamboo, tea and monkeys still appear on tropical islands.
+   - **Land categories:** with the land dial set, words in the land categories (beast, bird, creature, fish, tree, flora, crop, livestock) are drawn from the land's biome lists, not by culture tag. A culture-tagged land word is drawn only if it is also tagged for that biome.
+   - **The rest follow naming style:** generics (cove, headland, lagoon), monsters, qualities and figures.
+4. **Streets.** The holy dial gates the streets engine's saint shapes like every other engine.
+5. **"the Mountain Mother" leaves the description table.** Female mountain beings in both traditions make it too close to a named sacred being. It goes in the "left out" list. The other ten exclusions stand, as the agent gave them.
+6. **`CLAUDE.md` is edited by Kenny, not the agent.** Agents can't change their own standing rules.
