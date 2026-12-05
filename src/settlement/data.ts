@@ -77,7 +77,7 @@ export function affixFormAllowed(typeId: string, text: string, size: SizeKey): b
 }
 
 export const worldTemplateAllowed = (cultureId: string, eraId: string, template: string, size: SizeKey): boolean =>
-  sizeAllows(SETTLEMENT_DATA.world[cultureId]?.eras[eraId]?.[template], size);
+  sizeAllows(SETTLEMENT_DATA.world[cultureId]?.eras[eraId]?.[template] ?? SETTLEMENT_DATA.world[cultureId]?.eras[eraId]?.[template.replace(/Saint \{saint(:pos)?\}/g, "{holyperson$1}")], size);
 
 /** A list entry's word, without its "|plural" or trailing "~". */
 export function entryWord(raw: string): string {

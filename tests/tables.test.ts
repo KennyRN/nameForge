@@ -94,7 +94,6 @@ test("tables schema: region rows, features and roles", () => {
     for (const r of rows as Record<string, unknown>[]) {
       for (const k of Object.keys(r)) if (!REGION_KEYS.has(k)) bad.push(`${r.key}: key ${k}`);
       for (const c of Object.keys(r.r as object)) if (!domain.has(c)) bad.push(`${kind} ${r.key}: code ${c}`);
-      for (const c of (r.unset as string[] | undefined) ?? []) if (!domain.has(c)) bad.push(`${kind} ${r.key}: unset ${c}`);
       for (const [c, v] of Object.entries(r.r as Record<string, number>)) if (typeof v !== "number" || v === 1) bad.push(`${kind} ${r.key}: ${c}=${v}`);
     }
   }
@@ -146,7 +145,15 @@ test("parity: the region and biome rows of every old table, rebuilt from regions
   const old = oldRegionViews();
   const nw = viewsFromRegions(regions);
   const norm = (o: Record<string, Record<string, number>>) => stable(Object.fromEntries(Object.entries(o).map(([k, r]) => [k, r])));
-  for (const kind of ["region", "biome"] as const) for (const view of Object.keys(old[kind])) assert.equal(norm(nw[kind][view]), norm(old[kind][view] as never), `${kind} ${view}`);
+  // Brief 8 §16.1 (M4): a code an old row never had is now an explicit 0, and only the nine newer region codes on the 13 British rows ever lacked one.
+  const NEWER = ["DEN", "NOR", "SWE", "ICE", "NDT", "RHN", "MIT", "ALP", "OST"];
+  let zeroed = 0;
+  for (const kind of ["region", "biome"] as const) for (const view of Object.keys(old[kind])) {
+    const was = old[kind][view] as Record<string, Record<string, number>>;
+    for (const [tag, row] of Object.entries(nw[kind][view])) for (const c of Object.keys(row)) if (!(c in was[tag])) { assert.equal(row[c], 0, `${kind} ${view} ${tag} ${c}`); assert.ok(NEWER.includes(c), `${view} ${tag} ${c}`); was[tag][c] = 0; zeroed++; }
+    assert.equal(norm(nw[kind][view]), norm(was as never), `${kind} ${view}`);
+  }
+  assert.ok(zeroed > 0);
   assert.equal(stable(nw.only.wilds), stable(old.only.wilds));
   assert.equal(stable(nw.only.waters), stable(old.only.waters));
 });

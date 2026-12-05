@@ -14,7 +14,7 @@ type Rec = Record<string, unknown>;
 type Row = Record<string, number>;
 interface ShapeRow extends Rec { p: string; feature: string[]; setting: Record<string, number>; c?: string[]; base?: boolean; rt?: string; bt?: string | string[]; rw?: Rec }
 interface WordRow extends Rec { forms: { sg: string; pl?: string }; pool?: string[]; rt?: string; bt?: string | string[]; own?: boolean; fill?: string; setting?: Record<string, number>; c?: string[] }
-interface RegionRow { key: string; views: string[]; as?: Record<string, string>; only?: string[]; r: Row; unset?: string[] }
+interface RegionRow { key: string; views: string[]; as?: Record<string, string>; only?: string[]; r: Row }
 
 // The tables are bundled as text (scripts/esbuild-tables.mjs) and parsed when first used; a bundler without that plugin gives objects.
 const parse = (t: unknown): any => (typeof t === "string" ? JSON.parse(t) : t); // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -36,10 +36,10 @@ function buildRegions() {
   type View = "wilds" | "places" | "waters" | "routes";
   const viewOfModule = (m: string): View => (WATERS_MODULES.includes(m) ? "waters" : m === "routeNames" ? "routes" : PLACE_MODULES.includes(m) ? "places" : "wilds");
 
-  /** A row with its values in every code of the domain but those the old row never had (`unset`: it reads 1 in `regionMult`, and 0 where a region is tested for weight). */
+  /** A row with its value in every code of the domain (a missing one reads 1; §16.1 gave the rows that lacked codes explicit zeros). */
   const fullRow = (row: RegionRow, domain: string[]): Row => {
     const out: Row = {};
-    for (const c of domain) if (!row.unset?.includes(c)) out[c] = row.r[c] ?? 1;
+    for (const c of domain) out[c] = row.r[c] ?? 1;
     return out;
   };
   const views: { region: Record<View, Record<string, Row>>; biome: Record<View, Record<string, Row>>; only: Record<"wilds" | "waters", Record<string, string[]>> } = {

@@ -101,7 +101,6 @@ export const KEY_DOC = {
     as: "The tag's old key in a view where it differs.",
     only: "Cultures the tag is limited to.",
     r: "Weights by region or biome code (a missing code reads 1).",
-    unset: "Codes the old row never had (read 1 in regionMult, 0 in regionWeighted).",
   },
   name: {
     key: "Unique key of the role.",

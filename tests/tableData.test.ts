@@ -56,6 +56,10 @@ test("tableData: every culture's shapes, and each mix's, come out of the joined 
 });
 
 test("tableData: the region and biome rows, merged as the engines merge them, are the old rows", () => {
+  // Brief 8 §16.1 (M4): a code an old row never had (the nine newer region codes, on 13 British rows) is now an explicit 0.
+  for (const rows of [W.regionTags, P.regionTags, T.regionTags, R.regions] as Record<string, Record<string, number>>[]) {
+    for (const row of Object.values(rows)) for (const c of ["DEN", "NOR", "SWE", "ICE", "NDT", "RHN", "MIT", "ALP", "OST"]) if (!(c in row)) row[c] = 0;
+  }
   assert.equal(stable(merge(WILDS_FILE.regionTags, NORTH_FILE.wilds.regionColumns, NORTH_FILE.wilds.regionTags)), stable(merge(W.regionTags, N.wilds.regionColumns, N.wilds.regionTags)));
   assert.equal(stable(WILDS_FILE.biomeTags), stable(W.biomeTags));
   assert.equal(stable({ ...merge(WILDS_FILE.regionTags, NORTH_FILE.wilds.regionColumns, NORTH_FILE.wilds.regionTags), ...PLACES_FILE.regionTags }), stable({ ...merge(W.regionTags, N.wilds.regionColumns, N.wilds.regionTags), ...P.regionTags }));
