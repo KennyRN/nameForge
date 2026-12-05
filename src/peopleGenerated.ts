@@ -59,7 +59,7 @@ export const generatedModelCount = (): number => [...MODELS.values()].filter((m)
  * One generated name, drawing its seed from the batch's stream; names in `avoid` are skipped. Undefined
  * when the list has no model: the filler then uses the real list.
  */
-export function generatedName(culture: string, period: PeoplePeriod, list: GeneratedList, rng: () => number, avoid: ReadonlySet<string> = new Set(), wholeWords = false): string | undefined {
+export function generatedName(culture: string, period: PeoplePeriod, list: GeneratedList, rng: () => number, avoid: ReadonlySet<string> = new Set(), wholeWords = culture === "aztec"): string | undefined {
   const model = generatedModel(culture, period, list);
   if (!model) return undefined;
   const words = wholeWords ? trainingWords(culture, period, list) : undefined;
@@ -80,7 +80,7 @@ function trainingWords(culture: string, period: PeoplePeriod, list: GeneratedLis
   return set;
 }
 /**
- * Brief 8 (M4 close): with the people dial set, a generated name made of several words is whole: every word after the first is a word of the training names or starts with a capital.
- * A fragment such as "Ce toni ol" (the Markov model joining the pieces of "Ome Tochtli" and "Chicuace Xochitl") is not drawn.
+ * Brief 8 (M4 close and follow-up): a generated name made of several words is whole: every word after the first is a word of the training names or starts with a capital.
+ * A fragment such as "Ce toni ol" (the Markov model joining the pieces of "Ome Tochtli" and "Chicuace Xochitl") is not drawn. By default only Aztec is held to this (the other cultures' output is unchanged); the people dial holds every culture to it.
  */
 const wholeName = (name: string, words: ReadonlySet<string>): boolean => name.split(/\s+/).slice(1).every((w) => words.has(w) || /^\p{Lu}/u.test(w) && w.length > 2);
