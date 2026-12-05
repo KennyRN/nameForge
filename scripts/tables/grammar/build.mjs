@@ -46,12 +46,41 @@ const PARTS = {
 };
 const oldFile = (name) => { const { $comment: _c, version: _v, ...rest } = readJson(`src/data/${PARTS[name].file}.json`); return rest; };
 
+/**
+ * Brief 8 §21.2: what each grammar category is filled from: a role of `names.json` (`{ role }`), or a word category of `tags.json` (`{ cat }`). A test checks that every category is linked.
+ * The old files have no such field, so `oldFilesFromParts` and the loader leave it out again.
+ */
+export const FILLS = {
+  placeShapes: {
+    "personal-name": { role: "person" }, "folk-group": { role: "folk" }, "status-or-role": { cat: "figure" }, "ethnic-or-cultural-group": { role: "folk" },
+    "saint-or-holy-person": { role: "holy person" }, deity: { role: "deity" }, "supernatural-being": { cat: "monster" },
+    "domestic-animal": { cat: "livestock" }, "wild-animal": { cat: "beast" }, bird: { cat: "bird" }, "fish-and-other-creatures": { cat: "creature" },
+    tree: { cat: "tree" }, "wild-plant": { cat: "flora" }, crop: { cat: "crop" },
+    "river-or-stream-name": { role: "river" }, landform: { cat: "land generic" }, "water-or-wetland-feature": { cat: "water generic" }, "soil-or-ground": { cat: "land generic" },
+    "built-feature": { cat: "built generic" }, "earlier-or-district-name": { role: "earlier or district name" },
+    colour: { cat: "colour" }, size: { cat: "quality" }, age: { cat: "quality" }, "position-or-direction": { cat: "direction" }, shape: { cat: "quality" }, "quality-or-condition": { cat: "quality" }, number: { cat: "number" },
+    activity: { cat: "work" }, produce: { cat: "goods" }, "religious-association": { cat: "sacred" }, "assembly-or-law": { cat: "event" }, season: { cat: "season" },
+    "empty-slot": { none: true },
+  },
+  colonialShapes: {
+    "monarch-ruler-or-dynasty": { role: "monarch" }, "royal-woman": { role: "royal woman" }, "honorific-title": { cat: "figure" }, "official-patron-or-sponsor": { role: "official" },
+    "commander-or-conqueror": { role: "commander" }, "explorer-or-founder": { role: "explorer" }, "settler-group": { role: "folk" },
+    "native-place-name": { role: "place" }, "native-people-or-tribe": { role: "tribal name" }, "calendar-date-or-feast": { cat: "time" },
+    "colonial-deity": { role: "colonial deity" }, "local-deity": { role: "local deity" }, "homeland-place-name": { role: "homeland place name" },
+    "classical-biblical-or-legendary-name": { role: "hero" }, ship: { role: "ship" }, "event-or-incident": { role: "event" },
+    "emotion-or-aspiration": { cat: "quality" }, "imperial-claim": { cat: "fixed" }, resource: { cat: "goods" }, "distance-or-survey-mark": { cat: "number" },
+  },
+};
 /** The grammars as the old files held them, without the words that are rows: the place-shapes affixes lose their `forms` and the colonial `affixTypes` theirs. */
 function grammarOf(name) {
   const f = oldFile(name);
   for (const k of PARTS[name].drop) delete f[k];
   if (name === "placeShapes") f.affixes = f.affixes.map(({ forms: _f, ...a }) => a);
   if (name === "colonialShapes") f.affixTypes = Object.fromEntries(Object.entries(f.affixTypes).map(([k, { forms: _f, ...a }]) => [k, a]));
+  if (FILLS[name]) f.categories = f.categories.map((c) => {
+    if (!FILLS[name][c.id]) throw new Error(`grammar category ${name}/${c.id} has no fills link (brief 8 §21.2)`);
+    return { ...c, fills: FILLS[name][c.id] };
+  });
   return f;
 }
 
@@ -124,7 +153,9 @@ export function oldFilesFromParts(grammars, reference, rows, categories) {
   const w = wordsFromRows(rows);
   const place = putReference(grammars.placeShapes, reference.placeShapes);
   place.affixes = place.affixes.map((a) => ({ ...a, forms: w.placeAffixForms[a.id] }));
-  const colonial = putReference(grammars.colonialShapes, reference.colonialShapes);
+  const noFills = (g) => ({ ...g, categories: g.categories.map(({ fills: _f, ...c }) => c) });
+  Object.assign(place, noFills(place));
+  const colonial = noFills(putReference(grammars.colonialShapes, reference.colonialShapes));
   colonial.affixTypes = Object.fromEntries(Object.entries(colonial.affixTypes).map(([k, a]) => [k, { ...a, forms: w.colonialAffixForms[k] }]));
   const names = putReference(grammars.nameWords, reference.nameWords);
   return { placeShapes: place, colonialShapes: colonial, nameWords: { categories, ...names, colonialGenerics: w.colonialGenerics, prefixForms: w.prefixForms, prefixVariantForms: w.prefixVariantForms, linkingWords: w.linkingWords } };

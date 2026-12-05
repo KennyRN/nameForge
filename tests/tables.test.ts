@@ -84,7 +84,7 @@ test("tables keys: every key a row may carry has a one-line description in tags.
   for (const [group, doc] of Object.entries(tags.keys as Record<string, Record<string, string>>)) {
     for (const [k, text] of Object.entries(doc)) assert.ok(typeof text === "string" && /^\S.*[.)]$/.test(text) && !text.includes("\n"), `${group}.${k}: a one-line sentence`);
   }
-  assert.deepEqual(Object.keys(tags.keys).sort(), ["form", "name", "region", "shape", "word"]);
+  assert.deepEqual(Object.keys(tags.keys).sort(), ["form", "name", "nameSource", "region", "shape", "word"]);
 });
 
 test("tables schema: region rows, features and roles", () => {
@@ -251,4 +251,50 @@ test("grammars.json holds no reference text, and the files on disk are what the 
   const built = buildGrammars();
   assert.deepEqual(built.grammars, grammarsTable);
   assert.deepEqual(built.reference, reference);
+});
+
+// ── Brief 8 §21 (milestone 4, step 4A): the name sources and the grammar category links ────────────────────────────────────────────────────
+import { readdirSync } from "node:fs";
+const NAME_SOURCE_KEYS = described("nameSource");
+
+function engineFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? engineFiles(`${dir}/${e.name}`) : e.name.endsWith(".ts") ? [`${dir}/${e.name}`] : []));
+}
+
+test("names.json: every resolver the filler registers is a source, and every role's source is listed", () => {
+  const registered = new Set<string>();
+  for (const f of engineFiles("src")) for (const m of readFileSync(f, "utf8").matchAll(/registerResolver\("([A-Za-z]+)"/g)) registered.add(m[1]);
+  const listed = new Set<string>(names.sources.flatMap((s: { resolver?: string }) => (s.resolver ? [s.resolver] : [])));
+  assert.deepEqual([...registered].filter((k) => !listed.has(k)), [], "a registered resolver is missing from names.json");
+  assert.deepEqual([...listed].filter((k) => !registered.has(k)), [], "names.json lists a resolver nothing registers");
+  for (const r of names.roles) assert.ok(listed.has(r.source), `role "${r.key}" is filled by "${r.source}", which is not a source`);
+  const groups = new Set<string>(tags.roleGroups);
+  const keys = new Set<string>();
+  for (const s of names.sources) {
+    for (const k of Object.keys(s)) assert.ok(NAME_SOURCE_KEYS.has(k), `source ${s.key}: key ${k} is not described`);
+    assert.ok(!keys.has(s.key), `source ${s.key} twice`);
+    keys.add(s.key);
+    for (const g of s.groups) assert.ok(groups.has(g), `source ${s.key}: group ${g}`);
+  }
+  // A role is filled by a source of its own group.
+  for (const r of names.roles) {
+    const src = names.sources.find((s: { resolver?: string }) => s.resolver === r.source);
+    assert.ok(src.groups.includes(r.group), `role "${r.key}" (${r.group}) is filled by "${src.key}", which fills ${src.groups.join(", ")}`);
+  }
+});
+
+test("grammars.json: every category is linked to a role or a word category (§21.2)", () => {
+  const roles = new Set<string>(names.roles.map((r: { key: string }) => r.key));
+  const cats = new Set<string>(tags.categories.map((c: { key: string }) => c.key));
+  const bad: string[] = [];
+  for (const part of ["placeShapes", "colonialShapes"]) {
+    for (const c of (grammarsTable as never as Record<string, { categories: { id: string; family: string; fills?: { role?: string; cat?: string; none?: boolean } }[] }>)[part].categories) {
+      const f = c.fills;
+      if (!f) bad.push(`${part}/${c.id}: no fills`);
+      else if (f.role !== undefined) { if (!roles.has(f.role)) bad.push(`${part}/${c.id}: role ${f.role}`); }
+      else if (f.cat !== undefined) { if (!cats.has(f.cat)) bad.push(`${part}/${c.id}: category ${f.cat}`); }
+      else if (!(f.none && c.family === "pseudo-category")) bad.push(`${part}/${c.id}: fills nothing`);
+    }
+  }
+  assert.deepEqual(bad, []);
 });

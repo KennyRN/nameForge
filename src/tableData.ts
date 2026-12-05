@@ -454,16 +454,18 @@ const borrowedWords = (): BorrowedWords => {
 };
 let grammarsParsed: Record<string, any> | undefined; // eslint-disable-line @typescript-eslint/no-explicit-any
 const grammarsPart = (name: string): Record<string, any> => ((grammarsParsed ??= parse(grammarsTable)) as Record<string, Record<string, any>>)[name]; // eslint-disable-line @typescript-eslint/no-explicit-any
+/** Brief 8 §21.2: `fills` links a category to its role or word category; the old file format has no such field. */
+const withoutFills = (g: Record<string, any>): Record<string, any> => ({ ...g, categories: (g.categories as Rec[]).map(({ fills: _f, ...c }) => c) }); // eslint-disable-line @typescript-eslint/no-explicit-any
 /** `place-shapes.json`: the grammar with the affix forms put back (no reference text). */
 export const PLACE_SHAPES_FILE: Record<string, any> = lazy(() => { // eslint-disable-line @typescript-eslint/no-explicit-any
-  const g = grammarsPart("placeShapes");
+  const g = withoutFills(grammarsPart("placeShapes"));
   return { ...g, affixes: (g.affixes as Rec[]).map((a) => ({ ...a, forms: borrowedWords().placeAffixForms[a.id as string] })) };
 });
 /** `place-shape-words.json`: the shape words, rewrites and variants. */
 export const PLACE_SHAPE_WORDS_FILE: Record<string, any> = lazy(() => borrowedWords().shapeWords); // eslint-disable-line @typescript-eslint/no-explicit-any
 /** `colonial-shapes.json`: the grammar with the colonial affix forms put back. */
 export const COLONIAL_FILE: Record<string, any> = lazy(() => { // eslint-disable-line @typescript-eslint/no-explicit-any
-  const g = grammarsPart("colonialShapes");
+  const g = withoutFills(grammarsPart("colonialShapes"));
   return { ...g, affixTypes: Object.fromEntries(Object.entries(g.affixTypes as Record<string, Rec>).map(([k, a]) => [k, { ...a, forms: borrowedWords().colonialAffixForms[k] }])) };
 });
 /** `name-words.json`: the category words, the fusion rules, the colonial generics, the prefix forms and the linking words. */

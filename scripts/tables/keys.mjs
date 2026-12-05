@@ -110,4 +110,13 @@ export const KEY_DOC = {
     slot: "The slot label of fill.json.",
     added: "Added by a later milestone, not in fill.json.",
   },
+  nameSource: {
+    key: "Unique key of the source.",
+    kind: "What sort of source it is: a people table, a module, a built-in list, a Markov pack, a user pack or a placeholder.",
+    resolver: "The filler resolver registered under this key (absent: not a resolver).",
+    module: "The module whose engine the resolver runs.",
+    groups: "The role groups the source can fill.",
+    list: "The built-in list it draws from, in the words and names tables.",
+    note: "What the source gives.",
+  },
 };
