@@ -92,7 +92,7 @@ interface Ctx {
 /** One given name of a sex, real or generated (a list with no model falls back to the real list). */
 function given(c: Ctx, sex: "male" | "female"): string {
   if (c.req.mode === "generated") {
-    const g = generatedName(c.culture, c.period, sex, c.req.rng, c.req.avoid);
+    const g = generatedName(c.culture, c.period, sex, c.req.rng, c.req.avoid, c.req.wholeWords);
     if (g) return g;
   }
   return draw(c.table[sex], c.req.era, c.req.rng, c.req.avoid, CAPPED.has(c.culture));
@@ -101,7 +101,7 @@ function given(c: Ctx, sex: "male" | "female"): string {
 function surname(c: Ctx, sex: "male" | "female"): string {
   if (!c.table.surnames) return given(c, sex);
   if (c.req.mode === "generated") {
-    const g = generatedName(c.culture, c.period, "surnames" satisfies GeneratedList, c.req.rng, c.req.avoid);
+    const g = generatedName(c.culture, c.period, "surnames" satisfies GeneratedList, c.req.rng, c.req.avoid, c.req.wholeWords);
     if (g) return g;
   }
   return draw(c.table.surnames, c.req.era, c.req.rng, c.req.avoid, CAPPED.has(c.culture));

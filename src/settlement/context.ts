@@ -3,6 +3,7 @@
 // runs through each engine's optional `context` option. Also the small helpers the engines share for
 // it: which `{town}` is this place, and the ×4 weights for the context's words. No Obsidian imports.
 
+import { holyOverridden, peopleCultureOf, personGuard, type FillDials } from "../dials";
 import { breaksSaintsOrStones } from "../saints";
 import { fitFor, townList } from "../sixD";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
@@ -34,6 +35,8 @@ export * from "./contextShared";
 // ── Building the context (§3) ───────────────────────────────────────────────
 
 export interface ContextOptions {
+  /** Brief 8 §7 (M4B): the dials of a mixed state; the town is not drawn if it holds the naming culture's own people or god words while those dials are set away. */
+  dials?: FillDials;
   /** Wizard retirement brief §5: the biome lookups the town and realm pools draw from (a pack can replace a built-in); the built-ins when absent. */
   catalogue?: BiomeCatalogue;
   culture: string;
@@ -141,7 +144,11 @@ export function buildContext(o: ContextOptions, rng: () => number): SettlementCo
   const taken: string[] = [];
   // Brief 6d fixes §3: `taken` holds the towns as drawn, so that the same draws are refused as before a repair; `mended` gives the name that stands for one that had to be replaced.
   const mended = new Map<string, string>();
-  const pool = isFuture(o.era) ? [] : settlementTownPool(o.culture, o.size ?? "town", o.region, o.catalogue);
+  const avoid = personGuard(o.dials, o.culture);
+  const whole = isFuture(o.era) ? [] : settlementTownPool(o.culture, o.size ?? "town", o.region, o.catalogue);
+  // Brief 8 (M4 close): towns that hold the naming culture's own people or god words are left out of the pool while those dials are set away.
+  const kept = avoid ? whole.filter((n) => !avoid(n)) : whole;
+  const pool = kept.length > 0 ? kept : whole;
   const holyWords = holyNamesIn(o.culture);
   // §3: a real name even in placeholder mode; in NF–IS, a station or colony name (GN §8.4 SF row).
   const place = (): string => {
@@ -150,8 +157,8 @@ export function buildContext(o: ContextOptions, rng: () => number): SettlementCo
       const t = isFuture(o.era)
         ? groupTown("SF", undefined, rng, o.catalogue)
         : pool.length > 0
-          ? ((n) => (holyWords && holyWords.test(n) ? undefined : n))(pool[Math.floor(rng() * pool.length)])
-          : routePlace(o.culture, setting, rng, o.catalogue);
+          ? ((n) => ((holyWords && holyWords.test(n)) || avoid?.(n) ? undefined : n))(pool[Math.floor(rng() * pool.length)])
+          : routePlace(o.culture, setting, rng, o.catalogue, avoid);
       // Brief §16: the town pool is not drawn by era, so a town keeps the kit's own saint and standing-stone rules here.
       if (t && !t.includes("[") && !blocked(t) && (o.culture === "american" || !breaksSaintsOrStones(t, o.culture, o.era)) && !taken.some((x) => x.toLowerCase() === t.toLowerCase())) {
         taken.push(t);
@@ -194,10 +201,12 @@ export function buildContext(o: ContextOptions, rng: () => number): SettlementCo
   }
 
   // §3: the founder: invented where the culture has people's names, else the placeholder.
-  const people = personNames(o.culture);
+  const people = personNames(peopleCultureOf(o.dials, o.culture));
   const founder = o.people === "invented" && people.length > 0 ? people[Math.floor(rng() * people.length)] : "[founder]";
 
-  const holy = groupSaint(setting, rng, o.culture, o.era) ?? null;
+  // Brief 8 (M4 close): the holy dial, where it is set away from the naming culture, gives the settlement's saint.
+  const overridden = holyOverridden(o.dials, o.culture, rng, "[holy person]", (c) => groupSaint(setting, rng, c, o.era));
+  const holy = (overridden ? overridden.value : groupSaint(setting, rng, o.culture, o.era)) ?? null;
   const trades = CASTE.has(o.culture) ? null : twoWords(vocab, "streetTrades", o, rng);
   const goods = twoWords(vocab, "streetGoods", o, rng, vocab.pools.routeGoods?.cultureExtra?.[o.culture] ?? []);
   // Deities brief §10.4: one deity for the faith group and building (drawn last, so the rest stay put);

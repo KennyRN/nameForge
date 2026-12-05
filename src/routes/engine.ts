@@ -5,7 +5,7 @@
 // factor, places, saints and safeguards, bynames' ranks, the tribal engine's peoples and realms'
 // short names. No Obsidian imports.
 
-import { personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
+import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -473,10 +473,14 @@ function token(ctx: Ctx, name: string): string | undefined {
     case "kingdom":
       return placeholders ? "[kingdom]" : kingdom(ctx);
     case "holy": {
+      const ov = holyOverridden(ctx.dials, ctx.culture.key, rng, "[holy person]", (c) => groupSaint(ctx.setting, rng, c, ctx.era));
+      if (ov) return ov.value;
       const other = () => (placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.culture.key, ctx.era));
       return ctx.context ? contextSaint(ctx.context, other, rng) : other();
     }
     case "god": {
+      const ov = holyOverridden(ctx.dials, ctx.culture.key, rng, "[deity]", (c) => { const g = godNames(c); return g.length > 0 ? pickOne(g, rng) : undefined; });
+      if (ov) return ov.value;
       const gods = godNames(ctx.culture.key);
       return gods.length > 0 ? pickOne(gods, rng) : undefined;
     }

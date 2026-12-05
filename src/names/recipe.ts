@@ -45,7 +45,7 @@ export interface RecipeSettings {
   /** `biome` (Tribal brief §19.1): a biome id, or "unknown" for native placeholders. */
   /** `terrain` (Land brief §4.1): a terrain id, a custom terrain id or "any". A biome pack is a
    * link, "[[Salt Marshes]]". */
-  shape: { part: ShapePart; region: string; tradition: string; context: string; biome: string; terrain: string; feature: string; /** Stellar brief §5.8: alien life under a space biome (absent: none). */ aliens?: boolean; /** Urban brief §8: a settlement names preset's size key; draws settlement names at that size. */ settlement?: string };
+  shape: { part: ShapePart; region: string; tradition: string; context: string; biome: string; terrain: string; feature: string; /** Stellar brief §5.8: alien life under a space biome (absent: none). */ aliens?: boolean; /** Urban brief §8: a settlement names preset's size key; draws settlement names at that size. */ settlement?: string; /** Brief 8 §21.3 and M4 close: the mix switch and the four dials (naming style, people, holy, land); absent is as one culture, so older presets load unchanged. */ mix?: boolean; dials?: { namingStyle?: string; people?: string; holy?: string; land?: string } };
   slots: Record<string, SlotSetting>;
   generics: Record<string, string>;
   register: Register;
@@ -205,6 +205,16 @@ export function readRecipe(fm: Record<string, unknown>, catalogue: BiomeCatalogu
     const settlement = str(fm.shape.settlement);
     if (settlement && SETTLEMENT_SIZES.some((s) => s.key === settlement)) shape.settlement = settlement;
     else if (settlement) problems.push(`Unknown settlement size “${settlement}”.`);
+    // Brief 8: the mix switch and the dials, each optional; an older preset has none and reads as one culture.
+    if (bool(fm.shape.mix) === true) {
+      shape.mix = true;
+      if (isObject(fm.shape.dials)) {
+        const d = fm.shape.dials as Record<string, unknown>;
+        const dials: NonNullable<typeof shape.dials> = {};
+        for (const k of ["namingStyle", "people", "holy", "land"] as const) { const v = str(d[k]); if (v) dials[k] = v; }
+        if (Object.keys(dials).length > 0) shape.dials = dials;
+      }
+    }
     recipe.shape = shape;
   }
   if (isObject(fm.slots)) {

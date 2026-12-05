@@ -2153,7 +2153,7 @@ export class NameForgeModal extends Modal {
     const context = colonialPart ? s.context[colonialPart] : undefined;
     const aliens = !!colonialPart && !!found?.space && s.aliens[colonialPart];
     // The one slots field holds the sources of the setting being saved (wizard retirement brief §4).
-    const recipe = settlementPresetRecipe({ size: s.size, part: colonialPart, region: s.region, tradition, context, biome, terrain: land.terrain, aliens, sources: s.slots[s.setting] });
+    const recipe = settlementPresetRecipe({ mixed: s.mixed, dials: s.dials, size: s.size, part: colonialPart, region: s.region, tradition, context, biome, terrain: land.terrain, aliens, sources: s.slots[s.setting] });
     const nameParts = colonialPart
       ? (() => {
           const t = COLONIAL_TRADITIONS.find((x) => x.id === (tradition ?? "general"))!;
@@ -2176,6 +2176,9 @@ export class NameForgeModal extends Modal {
   private async openSettlementPreset(shape: Partial<RecipeSettings["shape"]>, recipeSlots: Record<string, SlotSetting> | undefined, from: string) {
     const s = this.settlementState;
     s.size = (SETTLEMENT_SIZES.find((x) => x.key === shape.settlement)?.key ?? "any");
+    // Brief 8: the mix switch and dials the preset saved; an older preset has none and reads as one culture.
+    s.mixed = shape.mix ? true : undefined;
+    s.dials = shape.mix ? shape.dials : undefined;
     let biome: string | undefined = shape.biome && shape.biome !== "unknown" ? shape.biome : undefined;
     if (biome?.startsWith("[[")) {
       const name = biome.slice(2, -2);

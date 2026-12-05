@@ -15,11 +15,17 @@ test("the switch is offered, off by default, and the dials' clause is closed", (
   assert.equal(dialsOf(s), undefined);
 });
 
-test("mixed: the clause opens, each link follows the culture and shows its name muted", () => {
+test("mixed: while every dial follows the culture the four clauses are one; opened, each link shows the culture's name muted", () => {
   let s = chooseWilds(defaultWildsState("mountainNames"), "mix", "on", "mountainNames");
+  const off = wildsSentenceText(wildsSentence(defaultWildsState("mountainNames"), "mountainNames"));
+  const collapsed = wildsSentenceText(wildsSentence(s, "mountainNames"));
+  assert.match(collapsed, /, mixed, with everything following Norman & British, of any tone/);
+  assert.notEqual(collapsed, off, "the switched-on sentence differs from the all-follow sentence");
+  for (const f of ["mixStyle", "mixPeople", "mixHoly", "mixLand"]) assert.equal(seg(s, f), undefined, f);
+  s = chooseWilds(s, "mixAll", "split", "mountainNames");
   const text = wildsSentenceText(wildsSentence(s, "mountainNames"));
-  assert.match(text, /in [a-z]+.* land, of any tone/, text);
-  assert.match(text, /, mixed, named in the .+ style, for .+ people, with .+ for holy names, in .+ land/);
+  assert.match(text, /, mixed, named in the .+ style, for .+ people, with .+ for holy names, in .+ land, of any tone/);
+  assert.notEqual(text, collapsed);
   for (const f of ["mixStyle", "mixPeople", "mixHoly", "mixLand"]) assert.equal(seg(s, f)?.muted, true, f);
   s = chooseWilds(s, "mixHoly", "spirits", "mountainNames");
   s = chooseWilds(s, "mixStyle", "roman", "mountainNames");
@@ -28,6 +34,10 @@ test("mixed: the clause opens, each link follows the culture and shows its name 
   assert.deepEqual(dialsOf(s), { holy: "spirits", namingStyle: "roman" });
   assert.deepEqual(seg(s, "mixHoly")?.choices.slice(-3).map((c) => c.id), ["spirits", "non-religious", "placeholders"]);
   assert.ok(seg(s, "mixPeople")?.choices.some((c) => c.id === "placeholders"));
+  // A built-in biome keeps its capital: the land link reads "in Temperate land", as the label is a proper adjective.
+  const land = seg(s, "mixLand")!.choices.find((c) => c.id === "temperate")!.label;
+  assert.match(land, /^[A-Z]/);
+  assert.match(wildsSentenceText(wildsSentence(chooseWilds(s, "mixLand", "temperate", "mountainNames"), "mountainNames")), new RegExp(`in ${land} land`));
   // Setting a dial back to the culture removes it; switching off forgets them.
   s = chooseWilds(s, "mixHoly", undefined, "mountainNames");
   assert.deepEqual(dialsOf(s), { namingStyle: "roman" });
@@ -95,9 +105,13 @@ test("every module's sentence offers the switch: off by default, the dials' clau
     for (const f of ["mixStyle", "mixPeople", "mixHoly", "mixLand"]) assert.equal(find(off, f), undefined, `${m.name} ${f} closed`);
     const on = m.on();
     assert.equal(find(on, "mix")?.text, "mixed", m.name);
-    for (const f of ["mixStyle", "mixPeople", "mixHoly", "mixLand"]) assert.equal(find(on, f)?.muted, true, `${m.name} ${f} follows the culture`);
-    assert.match(textOf(on), /mixed, named in the .+ style, for .+ people, with .+ for holy names, in .+ land/, m.name);
-    assert.equal(find(m.dialled(), "mixHoly")?.text, "spirits", m.name);
+    assert.ok(find(on, "mixAll"), `${m.name}: the four clauses are one while every dial follows the culture`);
+    assert.match(textOf(on), /mixed, with everything following /, m.name);
+    assert.notEqual(textOf(on), textOf(off), `${m.name}: switched on reads differently`);
+    const dialled = m.dialled();
+    assert.equal(find(dialled, "mixHoly")?.text, "spirits", m.name);
+    for (const f of ["mixStyle", "mixPeople", "mixLand"]) assert.equal(find(dialled, f)?.muted, true, `${m.name} ${f} follows the culture`);
+    assert.match(textOf(dialled), /mixed, named in the .+ style, for .+ people, with spirits for holy names, in .+ land/, m.name);
   }
 });
 
@@ -115,4 +129,27 @@ test("a preset saved mixed loads back mixed, in every module that has a preset",
     const back = again.route ?? again.street ?? again.inn ?? again.building ?? again.monument ?? again.kit ?? again.waters ?? again.deity ?? again.wilds;
     assert.deepEqual(back?.dials, preset!.dials, `${module} round trip`);
   }
+});
+
+// ── Settlement names presets: the recipe format carries the switch and dials, optional and defaulting to the culture ───────────────────────────────────────
+import { readRecipe, recipeToFrontmatter } from "../src/names/recipe";
+import { settlementPresetRecipe } from "../src/names/placeRun";
+import { freshSlotSources } from "../src/names/slotSentence";
+
+test("settlement names presets round-trip the switch and dials; an older preset loads as one culture", () => {
+  const base = { size: "town", part: undefined, region: undefined, tradition: undefined, context: undefined, biome: undefined, terrain: "any", aliens: false, sources: freshSlotSources("real") } as never;
+  const mixed = settlementPresetRecipe({ ...(base as object), mixed: true, dials: { namingStyle: "roman", holy: "french", land: "temperate" } } as never);
+  const fm = recipeToFrontmatter(mixed);
+  const back = readRecipe(JSON.parse(JSON.stringify(fm)) as Record<string, unknown>).recipe;
+  assert.equal(back.shape?.mix, true);
+  assert.deepEqual(back.shape?.dials, { namingStyle: "roman", holy: "french", land: "temperate" });
+  const colonial = settlementPresetRecipe({ ...(base as object), part: "2", mixed: true, dials: { people: "aztec" } } as never);
+  assert.deepEqual(readRecipe(JSON.parse(JSON.stringify(recipeToFrontmatter(colonial)))).recipe.shape?.dials, { people: "aztec" });
+  // Not mixed: nothing is written, and a preset without the fields reads as one culture.
+  const plain = settlementPresetRecipe(base);
+  const written = recipeToFrontmatter(plain);
+  assert.ok(!JSON.stringify(written).includes("mix") && !JSON.stringify(written).includes("dials"));
+  const old = readRecipe(JSON.parse(JSON.stringify(written))).recipe;
+  assert.equal(old.shape?.mix, undefined);
+  assert.equal(old.shape?.dials, undefined);
 });

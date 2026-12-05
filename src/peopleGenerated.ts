@@ -59,13 +59,28 @@ export const generatedModelCount = (): number => [...MODELS.values()].filter((m)
  * One generated name, drawing its seed from the batch's stream; names in `avoid` are skipped. Undefined
  * when the list has no model: the filler then uses the real list.
  */
-export function generatedName(culture: string, period: PeoplePeriod, list: GeneratedList, rng: () => number, avoid: ReadonlySet<string> = new Set()): string | undefined {
+export function generatedName(culture: string, period: PeoplePeriod, list: GeneratedList, rng: () => number, avoid: ReadonlySet<string> = new Set(), wholeWords = false): string | undefined {
   const model = generatedModel(culture, period, list);
   if (!model) return undefined;
-  for (let attempt = 0; attempt < 6; attempt++) {
+  const words = wholeWords ? trainingWords(culture, period, list) : undefined;
+  for (let attempt = 0; attempt < (words ? 24 : 6); attempt++) {
     const seed = Math.floor(rng() * 0x7fffffff);
     const [name] = model.generate({ count: 1, seed });
-    if (name && !avoid.has(name)) return name;
+    if (name && !avoid.has(name) && (!words || wholeName(name, words))) return name;
   }
   return undefined;
 }
+
+const WORDS = new Map<string, Set<string>>();
+/** The words (split at spaces) of a list's training names. */
+function trainingWords(culture: string, period: PeoplePeriod, list: GeneratedList): Set<string> {
+  const key = `${culture}/${period}/${list}`;
+  let set = WORDS.get(key);
+  if (!set) WORDS.set(key, (set = new Set(trainingNames(culture, period, list).flatMap((n) => n.split(/\s+/)))));
+  return set;
+}
+/**
+ * Brief 8 (M4 close): with the people dial set, a generated name made of several words is whole: every word after the first is a word of the training names or starts with a capital.
+ * A fragment such as "Ce toni ol" (the Markov model joining the pieces of "Ome Tochtli" and "Chicuace Xochitl") is not drawn.
+ */
+const wholeName = (name: string, words: ReadonlySet<string>): boolean => name.split(/\s+/).slice(1).every((w) => words.has(w) || /^\p{Lu}/u.test(w) && w.length > 2);

@@ -3,7 +3,7 @@
 // with every dial unset draws exactly as before. No Obsidian imports.
 
 import { engineCulture } from "./lens";
-import { personWords } from "./tableData";
+import { holyWords, personWords } from "./tableData";
 import NAMES from "./data/tables/names.json";
 import { breaksSacred, breaksSaints, breaksSaintsOrStones, breaksStones, SAINT_WORDING, saintsAllowed, sensitiveParent } from "./saints";
 
@@ -102,10 +102,35 @@ export function holyReaches(culture: string, era: string, dials?: FillDials): bo
  * Undefined when the people follow the naming culture, so a default state is untouched.
  */
 export function personGuard(dials: FillDials | undefined, culture: string): ((text: string) => boolean) | undefined {
-  if (!dials || (dials.people === undefined && dials.lens === undefined)) return undefined;
+  if (!dials) return undefined;
+  const world = engineCulture(culture);
   const people = peopleCultureOf(dials, culture);
-  if (people === culture || people === "placeholders") return undefined;
-  const words = personWords(engineCulture(culture));
-  if (words.size === 0) return undefined;
-  return (text) => text.split(/[^\p{L}'’-]+/u).some((w) => words.has(w.replace(/['’]s$/, "")));
+  const peopleWords = people === culture || people === "placeholders" ? undefined : personWords(world);
+  // The holy dial set away from the naming culture also keeps that culture's own gods and holy words out of a place name ("Shrine of Mars" under spirits).
+  const godWords = dials.holy !== undefined && dials.holy !== culture ? holyWords(world) : undefined;
+  if (!(peopleWords?.size) && !(godWords?.size) && !(dials.holy !== undefined && dials.holy !== culture)) return undefined;
+  const tokens = (text: string) => text.split(/[^\p{L}'’-]+/u).map((w) => w.replace(/['’]s$/, ""));
+  const noSaints = dials.holy !== undefined && dials.holy !== culture;
+  return (text) => (noSaints && SAINT_WORDING.test(text)) || tokens(text).some((w) => !!peopleWords?.has(w) || !!godWords?.has(w));
+}
+
+/**
+ * Brief 8 (M4 close): an engine's own god and holy-person draws give way to the holy dial where it is set away from the naming culture: a list (spirits, non-religious names, a
+ * description), placeholders, or another culture's own draw (`drawFor`). Undefined where the dial follows the culture (unset, or the naming culture itself): the engine keeps its own
+ * lists, so a default state draws as before.
+ */
+export function holyOverridden(
+  dials: FillDials | undefined,
+  culture: string,
+  rng: () => number,
+  placeholder: string,
+  drawFor: (holyCulture: string) => string | undefined,
+): { value: string | undefined } | undefined {
+  const holy = dials?.holy;
+  if (holy === undefined || holy === culture) return undefined;
+  if (holy === "placeholders") return { value: placeholder };
+  const listed = holyListFill(dials, culture, rng);
+  if (listed !== undefined) return { value: listed };
+  if (isHolyKind(holy)) return { value: undefined };
+  return { value: drawFor(holy) };
 }

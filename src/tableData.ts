@@ -270,6 +270,17 @@ export function personWords(culture: string): ReadonlySet<string> {
   return set;
 }
 
+/** Brief 8 (M4 close): the god and holy-thing words of a world culture's lists (category deity or holy), which the holy dial keeps out of a place name when it is set away from the naming culture. */
+const holyWordCache = new Map<string, ReadonlySet<string>>();
+export function holyWords(culture: string): ReadonlySet<string> {
+  let set = holyWordCache.get(culture);
+  if (!set) {
+    set = new Set(wordRows().filter((r) => ((r as { cat?: string }).cat === "deity" || (r as { cat?: string }).cat === "holy") && r.list !== undefined && r.c?.includes(culture) && !r.forms.sg.includes("{")).map((r) => r.forms.sg));
+    holyWordCache.set(culture, set);
+  }
+  return set;
+}
+
 /** Brief 8 §22.3: the word categories whose words come from the land (the land dial) and not by culture tag. */
 const LAND_CATEGORIES = new Set(["beast", "bird", "creature", "fish", "tree", "flora", "crop", "livestock"]);
 let landPools: Set<string> | undefined;

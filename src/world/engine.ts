@@ -10,7 +10,7 @@ import { PLURAL_GIVEN_S, pluralApostrophes } from "../grammarFix";
 import "../lexiconWiring";
 import LENS from "../data/lens.json";
 import { breaksSacred, breaksStones, drawSaint, SAINT_WORDING, saintFault } from "../saints";
-import { breaksDialRules, holyCultureOf, holyListFill, holyReaches, type FillDials } from "../dials";
+import { breaksDialRules, personGuard, holyCultureOf, holyListFill, holyReaches, type FillDials } from "../dials";
 import { WORLD_NAMES_FILE as worldData, extend, lazyArray } from "../tableData";
 import { type Biome, type BiomeCatalogue, biomeTitleCase, biomeWords, BRITAIN, BUILT_IN_BIOMES, pluralOf, shortWords, spaceBiomeFor, terrainWeights } from "../biomes";
 import groupData from "../data/group-names.json";
@@ -248,6 +248,8 @@ export class WorldRenderer {
   private readonly saintEra: string | undefined;
   /** Whether a finished name uses saint wording its culture and era may not (brief §16). */
   breaksRules(text: string): boolean {
+    // Brief 8 (M4 close): while the people or holy dial is set away from this culture, a name that holds the culture's own people or god words is not drawn.
+    if (this.avoidOwn?.(text)) return true;
     if (this.options.dials) return this.culture.id !== MISSION_NAMES ? breaksDialRules(text, this.culture.id, this.saintEra, this.options.dials) : breaksStones(text, this.culture.id);
     return breaksSacred(text, this.culture.id, this.saintEra) || breaksStones(text, this.culture.id) || (this.culture.id !== MISSION_NAMES && SAINT_WORDING.test(text) && (!this.saints || saintFault(text, this.culture.id, this.saintEra) !== undefined));
   }
@@ -261,8 +263,11 @@ export class WorldRenderer {
   readonly interstellar: boolean;
   private space: { scale: SpaceScale; biome: Biome; terrain?: string } | undefined;
 
+  private readonly avoidOwn: ((text: string) => boolean) | undefined;
+
   constructor(private readonly options: WorldOptions) {
     this.culture = findCulture(options.culture);
+    this.avoidOwn = personGuard(options.dials, options.culture ?? this.culture.id);
     this.era = findEra(this.culture, options.era);
     this.interstellar = this.era.id === INTERSTELLAR_ERA;
     this.allLists = { ...this.culture.lists, ...(this.era.lists ?? {}) };

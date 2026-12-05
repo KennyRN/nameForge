@@ -4,7 +4,7 @@
 // Words come from the shared settlement pools (settlement/vocab.ts, with vocabulary packs); colours
 // from group names, saints from group names, places from the route engine. No Obsidian imports.
 
-import { fillDialsOf, withDials, type Dials } from "../dials";
+import { fillDialsOf, holyOverridden, peopleCultureOf, personGuard, withDials, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -215,6 +215,8 @@ export interface DeityBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Brief 8 §7 (M4B): the people, holy and land dials of a mixed state. */
+  dials?: FillDials;
   /** Style tables brief §2: the route this name takes. */
   route?: StyleRoute;
   rng: () => number;
@@ -294,7 +296,7 @@ function deityRef(ctx: Ctx): string | undefined {
   if (!title) return undefined;
   // "They Who Walk Beneath" and "She Who Weaves" never own a place. A title that would have been replaced gives way to a person of the culture, chosen by the title's own text; where the title
   // is the series' own deity, the sacred place must name a deity of the batch (§8 rule 4), so the shape is refused, as it was before.
-  if (collectiveTitle(title)) return ctx.deityRef ? undefined : titlePerson(ctx.culture, ctx.era, title);
+  if (collectiveTitle(title)) return ctx.deityRef ? undefined : titlePerson(peopleCultureOf(ctx.dials, ctx.culture), ctx.era, title);
   // "Grove of She Who Remembers"; "Mountain of the Storm Bringer".
   if (/^(He|She|They) Who /.test(title)) return title;
   return `the ${title.replace(/^the /, "")}`;
@@ -351,14 +353,16 @@ function token(ctx: Ctx, name: string): string | undefined {
     case "place": {
       if (isFuture(ctx.era)) return groupStarIn("any", "invented", rng);
       // Brief §16: a sacred place takes its place from the culture's own settlement names.
-      const drawn = routePlace(ctx.culture, ctx.setting, rng, ctx.catalogue);
+      const drawn = routePlace(ctx.culture, ctx.setting, rng, ctx.catalogue, personGuard(ctx.dials, ctx.culture));
       const own = ctx.shape?.kind === "place" ? sacredPlaceSources(ctx.culture) : undefined;
       // Where the route engine already reads the culture's own names, its draw stands. Otherwise one of the culture's own takes its place, chosen by the text drawn, so no draw is added.
       if (!own || drawn === undefined || (own.length === 1 && townSource(engineCulture(ctx.culture)) === own[0])) return drawn;
-      return ownTown(own, drawn, ctx.catalogue);
+      return ownTown(own, drawn, ctx.catalogue, personGuard(ctx.dials, ctx.culture));
     }
-    case "holy":
-      return groupSaint(ctx.setting, rng, ctx.culture, ctx.era);
+    case "holy": {
+      const ov = holyOverridden(ctx.dials, ctx.culture, rng, "[holy person]", (c) => groupSaint(ctx.setting, rng, c, ctx.era));
+      return ov ? ov.value : groupSaint(ctx.setting, rng, ctx.culture, ctx.era);
+    }
     case "fixed":
       return fromPool(ctx, `deityFixed:${ctx.shape!.kind}`);
     case "sacredLand":
@@ -570,6 +574,7 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
   const names = options.names ?? "titles";
 
   const base: Ctx = {
+    dials: fillDialsOf(options).dials,
     rng,
     culture,
     era,

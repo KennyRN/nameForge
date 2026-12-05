@@ -80,6 +80,8 @@ export interface FillRequest {
   sex?: "male" | "female";
   /** Northern Europe brief 5a §11.6: the fill follows a bare generic ("Lake [holy person]"): a holy fill takes "Saint {n}" or the bare name, a person fill no title. */
   plain?: boolean;
+  /** Brief 8 (M4 close): the people dial is set, so a generated name must be made of whole words (see peopleGenerated.ts). */
+  wholeWords?: boolean;
   /** Brief 5b §12.3: the rest of the name around the bracket, other brackets left out ("Coast of", "Hanse Quay"); only for place sources. */
   rest?: string;
   /** Brief 5b §12.3: the name already holds a place fill: a name takes at most one, so this one is a single word. */
@@ -268,7 +270,7 @@ export function fillSlots(name: string, ctx: FillContext): string {
         // §7.2: each role group reads its own dial: people for the people roles, holy for the holy roles, the naming style (the state's culture) for the rest.
         const reqCulture = !ctx.dials ? ctx.culture : holyRole ? holyCultureOf(ctx.dials, ctx.culture) ?? ctx.culture : PEOPLE_SOURCES.has(info.source) ? peopleCultureOf(ctx.dials, ctx.culture) : ctx.culture;
         const reqSaint = ctx.dials && holyRole ? (ctx.dials.holy !== undefined ? reqCulture : ctx.saintCulture ?? reqCulture) : ctx.saintCulture;
-        fill = (holyRole && holyListFill(ctx.dials, ctx.culture, ctx.rng, avoid)) || resolver({ standsIn: () => { standIn = true; }, label: key, source: info.source, slot, culture: reqCulture, saintCulture: reqSaint, saintEra: ctx.saintEra, era, period, region: ctx.region, biome: ctx.dials?.land ?? ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...(plain ? { plain } : {}), ...(place ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...(placeBefore ? { placeBefore } : {}), ...(ctx.settlementPlaces ? { settlementPlaces: true } : {}) } : {}), avoid });
+        fill = (holyRole && holyListFill(ctx.dials, ctx.culture, ctx.rng, avoid)) || resolver({ standsIn: () => { standIn = true; }, label: key, source: info.source, slot, culture: reqCulture, saintCulture: reqSaint, saintEra: ctx.saintEra, era, period, wholeWords: ctx.dials?.people !== undefined, region: ctx.region, biome: ctx.dials?.land ?? ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...(plain ? { plain } : {}), ...(place ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...(placeBefore ? { placeBefore } : {}), ...(ctx.settlementPlaces ? { settlementPlaces: true } : {}) } : {}), avoid });
         if (fill === undefined || (!avoid.has(fill) && !/\[/.test(fill) && !breaksFill(fill, ctx, era) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive && READS_AS_WORD.has(fill.toLowerCase())) && !englishFolk(ctx, info.source, fill))) break;
       }
       if (fill === undefined || breaksFill(fill, ctx, era) || englishFolk(ctx, info.source, fill)) return whole;

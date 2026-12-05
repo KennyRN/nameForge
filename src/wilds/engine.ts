@@ -6,7 +6,7 @@
 // fixtures can't move. No Obsidian imports.
 
 import { isLandPool } from "../tableData";
-import { personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
+import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, neutralFolk, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -702,10 +702,16 @@ function token(ctx: Ctx, name: string): VocabEntry | string | undefined {
     }
     case "kingdom":
       return placeholders ? PLACEHOLDER("kingdom") : routeKingdom(ctx.culture.key, ctx.era, rng, ctx.catalogue);
-    case "holy":
+    case "holy": {
+      const ov = holyOverridden(ctx.dials, ctx.culture.key, rng, "[holy person]", (c) => groupSaint(ctx.setting, rng, c, ctx.era));
+      if (ov) return ov.value;
       return placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.culture.key, ctx.era);
-    case "god":
+    }
+    case "god": {
+      const ov = holyOverridden(ctx.dials, ctx.culture.key, rng, "[deity]", (c) => { const g = godNames(c); return g.length > 0 ? pickOne(g, rng) : undefined; });
+      if (ov) return ov.value;
       return placeholders ? "[deity]" : godName(ctx);
+    }
     case "river":
       return riverName(ctx);
     case "beast":

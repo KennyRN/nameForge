@@ -840,11 +840,14 @@ function sharedCtx(setting: GroupSetting, rng: () => number, scale: ScaleChoice 
 }
 
 /** One of several sources' settlement names, chosen by a text already drawn: it takes nothing from a batch's stream. */
-export function ownTown(sources: readonly string[], seedText: string, catalogue?: BiomeCatalogue): string {
+export function ownTown(sources: readonly string[], seedText: string, catalogue?: BiomeCatalogue, avoid?: (text: string) => boolean): string {
   const hash = hashText(seedText);
   const source = sources[hash % sources.length];
   const names = townPool(source, catalogue);
-  const picked = names[Math.floor(hash / sources.length) % names.length];
+  const start = Math.floor(hash / sources.length) % names.length;
+  // Brief 8 (M4 close): the next town along that the dials allow (the first one, where none is kept out).
+  let picked = names[start];
+  if (avoid) for (let i = 0; i < names.length; i++) { const t = names[(start + i) % names.length]; if (!avoid(fitFor(t, names, source))) { picked = t; break; } }
   return fitFor(picked, names, source).replace(/^The /, "");
 }
 

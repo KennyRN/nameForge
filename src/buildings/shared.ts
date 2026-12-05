@@ -4,7 +4,7 @@
 // names for the same seed. No Obsidian imports.
 
 import { styleAllows, type StyleRoute } from "../styleLayer";
-import { personGuard, peopleCultureOf, type FillDials } from "../dials";
+import { holyOverridden, personGuard, peopleCultureOf, type FillDials } from "../dials";
 import { namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { freshNouns, noteNoun } from "../northData";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
@@ -170,6 +170,8 @@ export function commonToken<C extends BaseCtx>(r: Renderer<C>, ctx: C, name: str
     case "dynasty":
       return placeholders || !DYNASTY_CULTURES.includes(ctx.culture.key) ? "[dynasty]" : gnWord(ctx, "house");
     case "holy": {
+      const ov = holyOverridden(ctx.dials, ctx.culture.key, rng, "[holy person]", (c) => groupSaint(ctx.setting, rng, c, ctx.era));
+      if (ov) return ov.value;
       const other = () => (placeholders ? "[holy person]" : groupSaint(ctx.setting, rng, ctx.culture.key, ctx.era));
       return ctx.context ? contextSaint(ctx.context, other, rng) : other();
     }
@@ -182,6 +184,8 @@ export function commonToken<C extends BaseCtx>(r: Renderer<C>, ctx: C, name: str
     case "figure":
       return routeFigure(ctx.culture.key, ctx.setting, rng);
     case "god": {
+      const ov = holyOverridden(ctx.dials, ctx.culture.key, rng, "[deity]", (c) => { const g = godNames(c); return g.length > 0 ? pickOne(g, rng) : undefined; });
+      if (ov) return ov.value;
       const gods = godNames(ctx.culture.key);
       return gods.length > 0 ? pickOne(gods, rng) : undefined;
     }
