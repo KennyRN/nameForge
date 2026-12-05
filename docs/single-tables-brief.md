@@ -440,3 +440,29 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
 4. **Streets.** The holy dial gates the streets engine's saint shapes like every other engine.
 5. **"the Mountain Mother" leaves the description table.** Female mountain beings in both traditions make it too close to a named sacred being. It goes in the "left out" list. The other ten exclusions stand, as the agent gave them.
 6. **`CLAUDE.md` is edited by Kenny, not the agent.** Agents can't change their own standing rules.
+
+## 23. Amendment, 5 December 2026: finishing milestone 4
+
+1. **4D is accepted.** Kenny's side checked the re-recorded `lens-baseline`: of the 2,331 changed names, 2,141 differ only by a colour or direction word. The other 190 are later draws in the same batch, moved along by one place. They are all in the colour-reading modules.
+2. **Why "Aelius" and "Tiberius" survived.** Milestone 1 gave the world settlement lists of people the category `word`. The people dial looks for person categories, so it never saw them:
+   - `person` (109 rows), `emperor` (22), `founder` (34), `king` (40), `lord` (8), `monarch` (22), `pharaoh` (30) and `surname` (27) become person categories;
+   - `holyname` (12) becomes holy.
+
+   Check every other world, tier and settlement list for people under a non-person category the same way, and list what you recategorised. The people test then checks every person-category word, not a small set of Roman names.
+3. **The land dial covers the waters engine:** its shape words, generics and land-category words, as §22.3 sets out.
+4. **The Mountain domain leaves the description table.** The Andean Apus are mountain lords, guardians and ancestors, and both traditions have mountain deities. So every Mountain pairing goes:
+   - Ancestor;
+   - Father;
+   - Guardian;
+   - Elder;
+   - Keeper of the Mountain.
+
+   The left-out list gives the reason once.
+5. **The mix switch reaches every §1.1 module:**
+   - seas and bays, coasts and islands, sea charts;
+   - routes, sacred places;
+   - streets, inns, buildings, monuments;
+   - settlement names and the settlement kit.
+
+   Each is wired as `src/wilds/sentence.ts` is: state, sentence and presets.
+6. **Kenny checks the switch in Obsidian.** Agents can't open the app. He reports anything that looks wrong.
