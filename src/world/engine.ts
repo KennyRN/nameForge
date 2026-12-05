@@ -9,7 +9,8 @@
 import { PLURAL_GIVEN_S, pluralApostrophes } from "../grammarFix";
 import "../lexiconWiring";
 import LENS from "../data/lens.json";
-import { breaksSacred, breaksStones, drawSaint, SAINT_WORDING, saintFault, saintsAllowed } from "../saints";
+import { breaksSacred, breaksStones, drawSaint, SAINT_WORDING, saintFault } from "../saints";
+import { breaksDialRules, holyCultureOf, holyListFill, holyReaches, type FillDials } from "../dials";
 import { WORLD_NAMES_FILE as worldData, extend, lazyArray } from "../tableData";
 import { type Biome, type BiomeCatalogue, biomeTitleCase, biomeWords, BRITAIN, BUILT_IN_BIOMES, pluralOf, shortWords, spaceBiomeFor, terrainWeights } from "../biomes";
 import groupData from "../data/group-names.json";
@@ -216,6 +217,8 @@ function modelFor(source: MarkovSource): MarkovModel {
 const titleWord = (w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
 
 export interface WorldOptions {
+  /** Brief 8 §7 (M4B): the people, holy and land dials of a mixed state; absent, every dial is the culture. */
+  dials?: FillDials;
   culture: string;
   era?: string;
   /** Land brief §7: a chosen biome (undefined is Homeland) and terrain ("any" by default). */
@@ -245,6 +248,7 @@ export class WorldRenderer {
   private readonly saintEra: string | undefined;
   /** Whether a finished name uses saint wording its culture and era may not (brief §16). */
   breaksRules(text: string): boolean {
+    if (this.options.dials) return this.culture.id !== MISSION_NAMES ? breaksDialRules(text, this.culture.id, this.saintEra, this.options.dials) : breaksStones(text, this.culture.id);
     return breaksSacred(text, this.culture.id, this.saintEra) || breaksStones(text, this.culture.id) || (this.culture.id !== MISSION_NAMES && SAINT_WORDING.test(text) && (!this.saints || saintFault(text, this.culture.id, this.saintEra) !== undefined));
   }
   /** The culture's lists before any settlement filter: biome swaps weigh their slots against these. */
@@ -280,7 +284,7 @@ export class WorldRenderer {
     // names of their own (§15) and stay.
     const codes = WORLD_ERA_CODES[`${this.culture.id}:${this.era.id}`] ?? [];
     this.saintEra = codes[0];
-    this.saints = codes.length > 0 && codes.every((code) => saintsAllowed(this.culture.id, code));
+    this.saints = codes.length > 0 && codes.every((code) => holyReaches(this.culture.id, code, options.dials));
     this.templates = withRegion(this.era.templates);
     if (settlement) {
       // Urban brief §6.2: the era's templates cut to those listed at the size, and each listed list filtered.
@@ -432,7 +436,9 @@ export class WorldRenderer {
     const template = pickWeighted(this.templates, rng);
     const piece = this.render(template, rng, 0);
     const text = piece.text.charAt(0).toUpperCase() + piece.text.slice(1);
-    return { text, etymology: piece.etym, template, ...(scale ? { scale } : {}) };
+    // The recorded template is the one the data used to hold ("Saint {saint}"), so the baselines stay as they were; a holy dial that reads a list has no such template.
+    const shown = this.options.dials ? template : template.replace(/\{holyperson(:pos)?\}/g, "Saint {saint$1}");
+    return { text, etymology: piece.etym, template: shown, ...(scale ? { scale } : {}) };
   }
 
   private label(key: string): string {
@@ -490,11 +496,19 @@ export class WorldRenderer {
     }
     // Brief 8 §5.2: `{holyperson}` is the holy-person role: the filler returns the whole titled phrase ("Saint Osyth"), where a shape once wrote "Saint {saint}".
     // It is not `{holy}`, which is the culture's list of holy places. It draws exactly as `{saint}` did, so no name moves.
+    if (token.key === "holyperson" || token.key === "saint") {
+      // The holy dial (§7.3): spirits, non-religious names and descriptions are whole phrases, a culture's saints are drawn from its own list.
+      const listed = holyListFill(this.options.dials, this.culture.id, rng);
+      if (listed !== undefined) {
+        const text = token.form === "pos" ? possessive(listed) : listed;
+        return { text, etym: `[holy person: ${listed}]${token.form === "pos" ? possessiveTail(listed) : ""}`, fusable: false };
+      }
+    }
     if (token.key === "holyperson") {
       const inner = this.slot({ ...token, key: "saint" }, rng, depth);
-      return { text: `Saint ${inner.text}`, etym: `Saint ${inner.etym}`, fusable: false };
+      return { text: `Saint ${inner.text}`, etym: `saint ${inner.etym}`, fusable: false };
     }
-    const saint = token.key === "saint" ? drawSaint(this.culture.id, this.saintEra, rng) : undefined;
+    const saint = token.key === "saint" ? drawSaint(holyCultureOf(this.options.dials, this.culture.id) ?? this.culture.id, this.saintEra, rng) : undefined;
     const list = saint !== undefined ? [saint] : this.lists[token.key];
     if (!list || list.length === 0) {
       this.notices.add(`No word list "${token.key}" for ${this.culture.label}.`);

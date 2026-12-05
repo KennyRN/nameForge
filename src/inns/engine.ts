@@ -5,6 +5,7 @@
 // places, people, gods, figures and routes come from the route engine, trades and goods from the
 // street pools. No Obsidian imports.
 
+import { breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread } from "../styleFaults";
 import { creatureAllowed, rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -161,6 +162,8 @@ export const defaultInnSafeguards = (): GroupSafeguards => ({ block: INN_DATA.sa
 // ── Options and results ─────────────────────────────────────────────────────
 
 export interface InnOptions {
+  /** Brief 8 §7 (M4B): the four dials of a mixed state; unset means the culture. */
+  dials?: Dials;
   /** Wizard retirement brief §5: the biome lookups the town pools draw from; the built-ins when absent. */
   catalogue?: BiomeCatalogue;
   culture?: string;
@@ -221,6 +224,8 @@ export interface InnBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Brief 8 §7 (M4B): the people, holy and land dials of a mixed state. */
+  dials?: FillDials;
   /** Style tables brief §2: the route this name takes. */
   route?: StyleRoute;
   rng: () => number;
@@ -615,7 +620,7 @@ function shapeWeight(ctx: Ctx, s: InnShape): number {
   if (ctx.mode === "invented" && s.p.includes("{owner") && ownerNames(ctx).length === 0) return 0;
   if (ctx.mode === "invented" && /\{(patron|founder)/.test(s.p) && personNames(c.key).length === 0) return 0;
   if (s.p.includes("{god") && godNames(c.key).length === 0) return 0;
-  if (namesSaint(s.p) && !saintsAllowed(c.key, ctx.era)) return 0;
+  if (namesSaint(s.p) && !holyReaches(c.key, ctx.era, ctx.dials)) return 0;
   if (s.p.includes("{trade") && cultureSet("caste").has(c.key)) return 0;
   return s.w * toneFactor(s.t ?? [], ctx.tone);
 }
@@ -676,9 +681,10 @@ export function generateInnNames(options: InnOptions): InnBatch {
 
 /** §7: a batch of unique inn names. */
 function generateInnNamesUnmended(options: InnOptions): InnBatch {
+  options = withDials(options);
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateInnNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateInnNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series, ...fillDialsOf(options) });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(regionOf(options.culture ?? "", options.region) ? regionSeed(seed, options.region!, "innNames") : seed);
   const notices: string[] = [];
@@ -708,6 +714,7 @@ function generateInnNamesUnmended(options: InnOptions): InnBatch {
     fantastic,
     mode,
     tone: options.tone ?? "any",
+    dials: fillDialsOf(options).dials,
     vocab: options.vocab ?? BUILT_IN_VOCAB,
     catalogue: options.catalogue ?? BUILT_IN_BIOMES,
     region,
@@ -802,7 +809,7 @@ function generateInnNamesUnmended(options: InnOptions): InnBatch {
     if (breaksInnWords(text)) return false;
     if (isFuture(era) && hasSpaceBlock(text)) return false;
     if (hasChristianSign(text) && !cultureAllowed(["christian"], culture.key, era)) return false;
-    if (breaksSaintsOrStones(text, culture.key, era)) return false;
+    if (breaksDialRules(text, culture.key, era, fillDialsOf(options).dials)) return false;
     return true;
   }
 

@@ -4,6 +4,7 @@
 // places, peoples, people's names, gods and route names come from the route engine, which in turn
 // reuses the group, bynames, tribal and realms engines. No Obsidian imports.
 
+import { breaksDialRules, withDials, fillDialsOf, type Dials } from "../dials";
 import { WordSpread } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -160,6 +161,8 @@ export const defaultStreetSafeguards = (): GroupSafeguards => ({
 // ── Options and results ─────────────────────────────────────────────────────
 
 export interface StreetOptions {
+  /** Brief 8 §7 (M4B): the four dials of a mixed state; unset means the culture. */
+  dials?: Dials;
   /** Wizard retirement brief §5: the biome lists and lookups, passed on to the pools this draws from (a pack can replace a built-in); the built-ins when absent. */
   catalogue?: BiomeCatalogue;
   culture?: string;
@@ -711,9 +714,10 @@ export function generateStreetNames(options: StreetOptions): StreetBatch {
 
 /** §8: a batch of unique street, square and district names. */
 function generateStreetNamesUnmended(options: StreetOptions): StreetBatch {
+  options = withDials(options);
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateStreetNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateStreetNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series, ...fillDialsOf(options) });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(regionOf(options.culture ?? "", options.region) ? regionSeed(seed, options.region!, "streetNames") : seed);
   const notices: string[] = [];
@@ -797,7 +801,7 @@ function generateStreetNamesUnmended(options: StreetOptions): StreetBatch {
       if (block.has(routeNorm(text)) || breaksStreetWords(text)) return false;
       if (isFuture(era) && hasSpaceBlock(text)) return false;
       if (hasChristianWord(text) && !cultureAllowed(["christian"], culture.key, era)) return false;
-      if (breaksSaintsOrStones(text, culture.key, era)) return false;
+      if (breaksDialRules(text, culture.key, era, fillDialsOf(options).dials)) return false;
     }
     return true;
   };

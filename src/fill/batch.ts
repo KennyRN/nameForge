@@ -5,6 +5,7 @@
 import { isBritish, isHighFantasy } from "../styleFaults";
 import { mulberry32 } from "../markov";
 import { fillSlots, type FillMode } from "./index";
+import type { FillDials } from "../dials";
 import { registerPeopleResolvers } from "./people";
 
 registerPeopleResolvers();
@@ -33,6 +34,8 @@ export interface FillWhere {
   fantastic?: boolean;
   /** §17: no saint and no sacred word in any fill. */
   noSacred?: boolean;
+  /** Brief 8 §7 (M4B): the dials of a mixed state. */
+  dials?: FillDials;
 }
 
 const sexOf = (n: object): "male" | "female" | undefined => {
@@ -48,7 +51,7 @@ export function fillPeopleBatch<T extends { names: { text: string }[]; seed: num
   const batchSeen = series ? undefined : new Map<string, Set<string>>();
   return {
     ...batch,
-    names: batch.names.map((n) => ({ ...n, text: fillSlots(n.text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, biome: where.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where.personAsFounder, onlyLabels: where.onlyLabels, settlementPlaces: where.settlementPlaces, saintCulture: where.saintCulture, saintEra: where.saintEra, noSacred: where.noSacred, neutralFolk: isHighFantasy(where) && !isBritish(where.culture ?? "general") }) })),
+    names: batch.names.map((n) => ({ ...n, text: fillSlots(n.text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, biome: where.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where.personAsFounder, onlyLabels: where.onlyLabels, settlementPlaces: where.settlementPlaces, saintCulture: where.saintCulture, saintEra: where.saintEra, noSacred: where.noSacred, dials: where.dials, neutralFolk: isHighFantasy(where) && !isBritish(where.culture ?? "general") }) })),
   };
 }
 

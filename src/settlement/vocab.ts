@@ -140,6 +140,8 @@ export interface VocabWhere {
   scale?: ScaleChoice;
   /** Brief 6d A1: the biome code of the land or water module asking (see MODULE_BIOME); a fill tagged for other biomes only is left out. */
   biome?: string;
+  /** Brief 8 §7.2 (M4B): the state's land dial is set, so a culture's own fills (`own: true`) drop out and the land's words are drawn. */
+  noOwn?: boolean;
 }
 
 /** Streets brief §3.1: the region a culture reads entries for (British cultures only). */
@@ -223,7 +225,7 @@ export function poolEntries(vocab: Vocabulary, name: string, where: VocabWhere):
   // Second pass (brief §12 §3): a 6b culture's plant, tree, bird and beast fills are its own lists' words (a mix's, its halves'), never the shared English ones; the fantastic pools stay as they are.
   const kind = FILL_KIND[name];
   const halvesOf = MIX_HALVES[where.culture];
-  const ownWords = OWN_FILL_CULTURES.includes(where.culture) && FILL_POOLS.includes(name) && !pool.entries.some((e) => e.sty) ? (halvesOf ? halvesOf.flatMap((h) => TIER6B_FILLS[h]?.[kind] ?? []) : TIER6B_FILLS[where.culture]?.[kind] ?? []) : [];
+  const ownWords = !where.noOwn && OWN_FILL_CULTURES.includes(where.culture) && FILL_POOLS.includes(name) && !pool.entries.some((e) => e.sty) ? (halvesOf ? halvesOf.flatMap((h) => TIER6B_FILLS[h]?.[kind] ?? []) : TIER6B_FILLS[where.culture]?.[kind] ?? []) : [];
   if (ownWords.length > 0) {
     const fits = (raw: string) => { const { biomes } = splitFill(raw); return !biomes || !where.biome || biomes.includes(where.biome); };
     // A culture with nothing for this biome reads all its words rather than none.

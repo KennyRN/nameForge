@@ -5,6 +5,7 @@
 // packs); places, people, gods and figures come from the route engine, creatures and colours from
 // group names, dynasties from realms, and the settings and rendering from inns. No Obsidian imports.
 
+import { breaksDialRules, withDials, fillDialsOf, type Dials } from "../dials";
 import { rollStyle, withoutStyle } from "../styleLayer";
 import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
@@ -113,6 +114,8 @@ export const defaultBuildingSafeguards = (): GroupSafeguards => ({
 // ── Options and results ─────────────────────────────────────────────────────
 
 export interface BuildingOptions {
+  /** Brief 8 §7 (M4B): the four dials of a mixed state; unset means the culture. */
+  dials?: Dials;
   /** Wizard retirement brief §5: the biome lookups the town pools draw from; the built-ins when absent. */
   catalogue?: BiomeCatalogue;
   culture?: string;
@@ -369,9 +372,10 @@ export function generateBuildingNames(options: BuildingOptions): BuildingBatch {
 
 /** §7: a batch of unique building and landmark names. */
 function generateBuildingNamesUnmended(options: BuildingOptions): BuildingBatch {
+  options = withDials(options);
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateBuildingNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateBuildingNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series, ...fillDialsOf(options) });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const s = setup(options, seed);
   const { rng, culture, era } = s;
@@ -405,7 +409,7 @@ function generateBuildingNamesUnmended(options: BuildingOptions): BuildingBatch 
     if (isFuture(era) && hasSpaceBlock(text)) return false;
     if (hasChristianBuilding(text) && !cultureAllowed(["christian"], culture.key, era)) return false;
     // §16: "Sun Temple of {town}" stays Andean's faith building, as §15 kept it; the rest of the name is held to the sacred words.
-    if (breaksSaintsOrStones(culture.key === "andean" ? text.replace(/^Sun Temple of /, "") : text, culture.key, era)) return false;
+    if (breaksDialRules(culture.key === "andean" ? text.replace(/^Sun Temple of /, "") : text, culture.key, era, fillDialsOf(options).dials)) return false;
     return true;
   };
 

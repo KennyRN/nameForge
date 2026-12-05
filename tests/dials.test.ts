@@ -1,0 +1,84 @@
+// Brief 8 §7 and §21 (milestone 4B): the four dials. Every dial unset draws as before; a mixed state draws land words from the land and holy names from the holy dial;
+// Polynesian and Andean on the holy dial give descriptions and no real name.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import REAL from "../src/data/real-places.json";
+import { fillSlots } from "../src/fill";
+import "../src/fill/batch";
+import "../src/deities/engine";
+import "../src/places/sources";
+import { mulberry32 } from "../src/markov";
+import { breaksSaints } from "../src/saints";
+import { OWN_FILL_CULTURES } from "../src/tier6a";
+import { generateWildsNames, WILDS_MODULES } from "../src/wilds/engine";
+import { generateWatersNames } from "../src/waters/engine";
+import { generateInnNames } from "../src/inns/engine";
+import { LEFT_OUT, ROLES, DOMAINS } from "../scripts/tables/names/holy.mjs";
+
+const HOLY = (JSON.parse(readFileSync("src/data/tables/names.json", "utf8")) as { holy: { spirits: string[]; civic: string[]; descriptions: string[] } }).holy;
+const fillHoly = (dials: Record<string, string | undefined>, seed: number, culture = "norman-british", era = "MD") =>
+  fillSlots("Chapel of [holy person]", { culture, era, mode: "generated", rng: mulberry32(seed), dials: dials as never });
+const holyOf = (text: string) => text.replace(/^Chapel of /, "");
+
+test("dials: an empty dials object draws exactly as no dials at all", () => {
+  const wilds = { module: WILDS_MODULES[0], culture: "norman-british", era: "MD" as const, count: 25, seed: 3 };
+  assert.deepEqual(generateWildsNames({ ...wilds, dials: {} }).names, generateWildsNames(wilds).names);
+  const waters = { module: "seasLakes" as never, culture: "norman-british", era: "MD" as never, count: 25, seed: 3 };
+  assert.deepEqual(generateWatersNames({ ...waters, dials: {} }).names, generateWatersNames(waters).names);
+  const inns = { culture: "norman-british", era: "MD" as never, count: 25, seed: 3 } as never;
+  assert.deepEqual(generateInnNames({ ...(inns as object), dials: {} } as never).names, generateInnNames(inns).names);
+});
+
+test("holy dial: spirits and non-religious names come from their own lists, placeholders leave the bracket", () => {
+  for (let seed = 1; seed <= 40; seed++) {
+    assert.ok(HOLY.spirits.includes(holyOf(fillHoly({ holy: "spirits" }, seed)).replace(/^The /, "the ")), fillHoly({ holy: "spirits" }, seed));
+    assert.ok(HOLY.civic.includes(holyOf(fillHoly({ holy: "non-religious" }, seed))), fillHoly({ holy: "non-religious" }, seed));
+    assert.equal(fillHoly({ holy: "placeholders" }, seed), "Chapel of [holy person]");
+  }
+});
+
+test("holy dial: by default a culture's saints, never another culture's; set to a culture it reads that culture's list", () => {
+  for (let seed = 1; seed <= 80; seed++) {
+    const own = fillHoly({ lens: "french" }, seed, "norman-british", "MD");
+    assert.ok(!breaksSaints(own, "french", "MD") || !/Saint/.test(own), own);
+    const other = fillHoly({ holy: "french" }, seed, "norman-british", "MD");
+    assert.ok(!/Saint/.test(other) || !breaksSaints(other, "french", "MD"), other);
+  }
+});
+
+test("Polynesian and Andean on the holy dial give descriptions, never a real or translated name", () => {
+  const real = new Set([...REAL.places, ...REAL.towns, ...REAL.groups, ...REAL.fiction].map((s: string) => s.toLowerCase()));
+  for (const holy of ["polynesian", "andean"]) {
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 120; seed++) {
+      const text = holyOf(fillHoly({ holy }, seed, "japanese", "MD"));
+      assert.ok(HOLY.descriptions.some((d) => d.toLowerCase() === text.toLowerCase()), `${holy}: ${text}`);
+      assert.ok(!real.has(text.toLowerCase()), text);
+      seen.add(text);
+    }
+    assert.ok(seen.size > 10, `${holy}: ${seen.size} different descriptions`);
+  }
+  // Every entry is a role and a domain, and no left-out pairing is in the table.
+  for (const d of HOLY.descriptions) assert.ok(ROLES.some((r: string) => d.endsWith(r) || d.startsWith("the Keeper of")) && DOMAINS.some((m: string) => d.includes(m === "Stars" ? "Star" : m)), d);
+  for (const [role, domain] of LEFT_OUT as [string, string][]) assert.ok(!HOLY.descriptions.includes(`the ${domain} ${role}`), `${domain} ${role}`);
+});
+
+test("land dial: a culture's own fills drop out and the land's words are drawn", () => {
+  const own = OWN_FILL_CULTURES.find((c) => c === "chinese") ?? OWN_FILL_CULTURES[0];
+  const biomeWords = (dials?: { land: string }) => {
+    let n = 0;
+    for (let seed = 1; seed <= 6; seed++) {
+      for (const name of generateWildsNames({ module: "forestNames", culture: own, era: "MD", count: 60, seed, ...(dials ? { dials } : {}) }).names) n += name.words.filter((w) => w.pool === "biome").length;
+    }
+    return n;
+  };
+  assert.equal(biomeWords(), 0, "an own-fill culture reads no biome words by default");
+  assert.ok(biomeWords({ land: "temperate" }) > 0, "with a land chosen, the biome's words are drawn");
+});
+
+test("naming style: a mixed state follows the naming style's shapes and the lens culture for the unset dials", () => {
+  const names = generateWildsNames({ module: "mountainNames", culture: "norman-british", era: "EM", count: 30, seed: 3, dials: { namingStyle: "roman" } }).names;
+  assert.equal(names.length, 30);
+  assert.notDeepEqual(names.map((n) => n.text), generateWildsNames({ module: "mountainNames", culture: "norman-british", era: "EM", count: 30, seed: 3 }).names.map((n) => n.text));
+});

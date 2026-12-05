@@ -2,6 +2,7 @@
 // with its `settlement` option. No Obsidian imports; the modal and the settlement kit both call it.
 
 import { type Biome, type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
+import { fillDialsOf, type Dials } from "../dials";
 import { fillPeopleBatch } from "../fill/batch";
 import { mulberry32 } from "../markov";
 import { type GeneratedName, generatePlaceNames, type NameGenerateResult, type ResolvedSlot } from "../names/engine";
@@ -41,6 +42,8 @@ export interface SettlementNamesOptions {
   catalogue?: BiomeCatalogue;
   /** Wizard retirement brief §3.5: name slots resolved by the host (British, new lands and settled lands); none is every slot as before. */
   slots?: Record<string, ResolvedSlot>;
+  /** Brief 8 §7 (M4B): the four dials of a mixed state; unset means the culture. Naming style is a settlement culture ("britain" or a world culture id) or the lens key of one. */
+  dials?: Dials;
   /** Wild lands brief §10.4: false stops the wild-lands branch (the terrain modules' native branch passes it). Default true. */
   wilds?: boolean;
 }
@@ -61,6 +64,14 @@ function cultureLabel(options: SettlementNamesOptions): string {
   return !options.culture || options.culture === "britain" ? "British" : findCulture(options.culture).label;
 }
 
+/** Brief 8 §7: the naming style as the settlement culture ("english" and "norman-british" read as "britain"), the land as the biome, and the lens culture kept for every unset dial. */
+function withSettlementDials(options: SettlementNamesOptions): SettlementNamesOptions {
+  const d = options.dials;
+  if (!d || (d.namingStyle === undefined && d.people === undefined && d.holy === undefined && d.land === undefined)) return options;
+  const style = d.namingStyle === undefined ? undefined : /^(english|norman-british|britain)$/.test(d.namingStyle) ? "britain" : d.namingStyle;
+  return { ...options, culture: style ?? options.culture, biome: d.land ?? options.biome, dials: { ...d, lens: d.lens ?? options.culture ?? "britain" } };
+}
+
 function generateAt(options: SettlementNamesOptions, size: SizeKey): NameGenerateResult {
   const { count, seed, faithfulness, strictness } = options;
   const settlement = { size };
@@ -77,6 +88,7 @@ function generateAt(options: SettlementNamesOptions, size: SizeKey): NameGenerat
       faithfulness,
       strictness,
       settlement,
+      ...fillDialsOf(options),
     });
     return {
       names: result.names.map((n) => ({ text: n.text, hasPlaceholder: false, etymology: n.etymology }) as GeneratedName),
@@ -198,6 +210,7 @@ function generateWithWilds(options: SettlementNamesOptions, size: SizeKey, seed:
  * down the fallback order, with a notice (§4).
  */
 export function generateSettlementNames(options: SettlementNamesOptions): SettlementNamesResult {
+  options = withSettlementDials(options);
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   let failure: unknown;
   for (const size of sizesToTry(options.size)) {
@@ -227,6 +240,9 @@ export function fillSettlementNames<T extends NameGenerateResult>(result: T, opt
   const mapped = options.setting === "native" ? undefined : link.colonialToCulture[options.tradition ?? "general"] ?? link.colonialToCulture.general;
   const where = { culture: mapped?.culture ?? "norman-british", era: mapped?.era ?? "MD", region: options.setting === "native" ? options.region : undefined };
   let out = result;
-  for (const step of plan) out = fillPeopleBatch(out, step.mode, { ...where, onlyLabels: step.labels });
+  // Brief 8 §7: the people and holy dials fill the people and holy roles; each unset one follows the culture the setting reads its people from.
+  const d = options.dials;
+  const dials = d && (d.people !== undefined || d.holy !== undefined || d.land !== undefined) ? { people: d.people, holy: d.holy, land: d.land, lens: where.culture } : undefined;
+  for (const step of plan) out = fillPeopleBatch(out, step.mode, { ...where, ...(dials ? { dials } : {}), onlyLabels: step.labels });
   return out;
 }

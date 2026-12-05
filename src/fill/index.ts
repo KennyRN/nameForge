@@ -9,6 +9,7 @@
 import { ENGLISH_LAND } from "../styleFaults";
 import FILL from "../data/fill.json";
 import { breaksSaintsOrStones, SACRED_WORDS, SAINT_WORDING } from "../saints";
+import { breaksDialRules, holyCultureOf, holyListFill, peopleCultureOf, type FillDials } from "../dials";
 
 export type FillMode = "real" | "generated";
 export type FillPeriod = "historic" | "modern";
@@ -55,6 +56,8 @@ export interface FillContext {
   nested?: boolean;
   /** The sources' resolvers; the registered ones when absent. */
   resolvers?: Resolvers;
+  /** Brief 8 §7 (M4B): the people, holy and land dials of a mixed state, and the lens culture each unset one follows. Absent: every dial is the culture. */
+  dials?: FillDials;
 }
 
 /** What a resolver is asked for. */
@@ -207,7 +210,7 @@ const BARE_TITLE = new RegExp(`^(${Object.keys(NAME_TITLES).join("|")})(?=['’]
 
 /** §16: a fill keeps the saint and standing-stone rules of the state it fills; American mission names are settlement names (§15). */
 const breaksFill = (fill: string, ctx: FillContext, era: FillEra): boolean =>
-  (!!ctx.noSacred && (SACRED_WORDS.test(fill) || SAINT_WORDING.test(fill))) || (ctx.culture !== "american" && breaksSaintsOrStones(fill, ctx.saintCulture ?? ctx.culture, ctx.saintEra ?? era));
+  (!!ctx.noSacred && (SACRED_WORDS.test(fill) || SAINT_WORDING.test(fill))) || (ctx.culture !== "american" && (ctx.dials ? breaksDialRules(fill, ctx.culture, ctx.saintEra ?? era, ctx.dials) : breaksSaintsOrStones(fill, ctx.saintCulture ?? ctx.culture, ctx.saintEra ?? era)));
 
 /**
  * Replaces each bracket in a name that a registered source can fill, by the rules of brief §5.3:
@@ -218,6 +221,8 @@ const breaksFill = (fill: string, ctx: FillContext, era: FillEra): boolean =>
  * - labels with no source, no resolver, or on the stay-bracketed list are left as they are.
  */
 const englishFolk = (ctx: FillContext, source: string, fill: string) => !!ctx.neutralFolk && source === "folk" && ENGLISH_LAND.test(fill);
+
+const PEOPLE_SOURCES = new Set(["person", "surname", "oldPerson"]);
 
 export function fillSlots(name: string, ctx: FillContext): string {
   const resolvers = ctx.resolvers ?? REGISTERED;
@@ -237,6 +242,9 @@ export function fillSlots(name: string, ctx: FillContext): string {
     // Northern Europe brief 5a §11.6: a holy or person fill straight after a bare generic is plain; a folk fill never is (a person takes its place).
     const plain = (info.source === "holy" || info.source === "person" || info.source === "folk") && followsBareGeneric(name.slice(0, offset), name.slice(offset + whole.length));
     if (plain && info.source === "folk") info = { source: "person", slot: "founder" };
+    // §7.3: the holy dial on placeholders leaves the holy roles as brackets.
+    const holyRole = info.source === "holy" || info.source === "deity";
+    if (holyRole && ctx.dials?.holy === "placeholders") return whole;
     let fill = ctx.series?.get(key);
     let standInFill = false;
     if (fill === undefined) {
@@ -257,7 +265,10 @@ export function fillSlots(name: string, ctx: FillContext): string {
       let standIn = false;
       for (let attempt = 0; attempt < tries; attempt++) {
         standIn = false;
-        fill = resolver({ standsIn: () => { standIn = true; }, label: key, source: info.source, slot, culture: ctx.culture, saintCulture: ctx.saintCulture, saintEra: ctx.saintEra, era, period, region: ctx.region, biome: ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...(plain ? { plain } : {}), ...(place ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...(placeBefore ? { placeBefore } : {}), ...(ctx.settlementPlaces ? { settlementPlaces: true } : {}) } : {}), avoid });
+        // §7.2: each role group reads its own dial: people for the people roles, holy for the holy roles, the naming style (the state's culture) for the rest.
+        const reqCulture = !ctx.dials ? ctx.culture : holyRole ? holyCultureOf(ctx.dials, ctx.culture) ?? ctx.culture : PEOPLE_SOURCES.has(info.source) ? peopleCultureOf(ctx.dials, ctx.culture) : ctx.culture;
+        const reqSaint = ctx.dials && holyRole ? (ctx.dials.holy !== undefined ? reqCulture : ctx.saintCulture ?? reqCulture) : ctx.saintCulture;
+        fill = (holyRole && holyListFill(ctx.dials, ctx.culture, ctx.rng, avoid)) || resolver({ standsIn: () => { standIn = true; }, label: key, source: info.source, slot, culture: reqCulture, saintCulture: reqSaint, saintEra: ctx.saintEra, era, period, region: ctx.region, biome: ctx.dials?.land ?? ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...(plain ? { plain } : {}), ...(place ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...(placeBefore ? { placeBefore } : {}), ...(ctx.settlementPlaces ? { settlementPlaces: true } : {}) } : {}), avoid });
         if (fill === undefined || (!avoid.has(fill) && !/\[/.test(fill) && !breaksFill(fill, ctx, era) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive && READS_AS_WORD.has(fill.toLowerCase())) && !englishFolk(ctx, info.source, fill))) break;
       }
       if (fill === undefined || breaksFill(fill, ctx, era) || englishFolk(ctx, info.source, fill)) return whole;

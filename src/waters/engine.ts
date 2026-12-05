@@ -4,6 +4,7 @@
 // and reuses its places, peoples, kingdoms and capitals, the group engine's weighted draws and tone
 // factor, the river and vessel engines, the star draw and the space safeguards. No Obsidian imports.
 
+import { breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -201,6 +202,8 @@ export const HYPER_FORBIDDEN_POOLS = ["spaceLand", "spacePrefix", "spaceHazard"]
 // ── Options and results ─────────────────────────────────────────────────────
 
 export interface WatersOptions {
+  /** Brief 8 §7 (M4B): the four dials of a mixed state; unset means the culture. */
+  dials?: Dials;
   module: WatersModule;
   culture?: string;
   /** A kind key; undefined is Any. */
@@ -257,6 +260,8 @@ export interface WatersBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Brief 8 §7 (M4B): the people, holy and land dials of a mixed state. */
+  dials?: FillDials;
   /** Style tables brief §2: the route this name takes. */
   route?: StyleRoute;
   rng: () => number;
@@ -332,7 +337,7 @@ function vocabPool(ctx: Ctx, pool: string): [VocabEntry, number][] {
 }
 
 function vocabPoolAll(ctx: Ctx, pool: string): [VocabEntry, number][] {
-  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, biome: MODULE_BIOME[ctx.module] })
+  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, biome: MODULE_BIOME[ctx.module], noOwn: !!ctx.dials?.land })
     .filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t)))
     .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone) * regionMult(ctx, e.rt) * biomeMult(ctx, e.bt)])
     .filter(([, n]) => n > 0);
@@ -582,7 +587,7 @@ function tokensLive(ctx: Ctx, p: string): boolean {
       if (t === "god" && ctx.mode === "placeholders" && ctx.culture.sensitive) return false;
       if (t === "god" && ctx.mode === "placeholders" && godNames(ctx.culture.key).length === 0 && !deityHooks()?.cultureOffered(ctx.culture.key)) return false;
       if (t === "person" && ctx.mode === "invented" && personNames(ctx.culture.key).length === 0) return false;
-      if (t === "holy" && !saintsAllowed(ctx.culture.key, ctx.era)) return false;
+      if (t === "holy" && !holyReaches(ctx.culture.key, ctx.era, ctx.dials)) return false;
       continue;
     }
     if (vocabPool(ctx, t).length === 0) return false;
@@ -640,11 +645,12 @@ export function generateWatersNames(options: WatersOptions): WatersBatch {
 
 /** §7: a batch of unique names for one of the four modules. */
 function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
+  options = withDials(options);
   // Northern Europe brief 5a §3.1: a stored Celtic state with a nation's region reads as that nation.
   if (options.culture === "celtic" && options.region && options.region !== "all") options = { ...options, ...readCelticView("celtic", options.region) };
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateWatersNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: !!options.era && ["ST", "MO", "NF", "IS"].includes(options.era) });
+  if (fillMode) return fillPeopleBatch(generateWatersNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: !!options.era && ["ST", "MO", "NF", "IS"].includes(options.era), ...fillDialsOf(options) });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   let rng = mulberry32(seed);
   const notices: string[] = [];
@@ -687,6 +693,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
     biome,
     mode,
     tone: options.tone ?? "any",
+    dials: fillDialsOf(options).dials,
     vocab: options.vocab ?? BUILT_IN_VOCAB,
     catalogue: options.catalogue ?? BUILT_IN_BIOMES,
     scale,
@@ -791,7 +798,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
     if (repeatsContent(counted)) return false;
     const n = routeNorm(text);
     if (block.has(n) || block.has(stripThe(n))) return false;
-    if (breaksRouteWords(text) || hasBannedWord(text) || breaksSaintsOrStones(text, culture.key, era)) return false;
+    if (breaksRouteWords(text) || hasBannedWord(text) || breaksDialRules(text, culture.key, era, fillDialsOf(options).dials)) return false;
     if (hyper && hasSpaceBlock(text)) return false;
     // Brief 5b §12.3: a name that is a real town ("South Bath") is drawn again.
     if (!hyper && isRealTownName(text)) return false;

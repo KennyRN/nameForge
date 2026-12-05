@@ -5,6 +5,7 @@
 // factor, places, saints and safeguards, bynames' ranks, the tribal engine's peoples and realms'
 // short names. No Obsidian imports.
 
+import { breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -199,6 +200,8 @@ export function showsFtl(era: RouteEra, kind: string | undefined, scale: ScaleCh
 // ── Options and results ─────────────────────────────────────────────────────
 
 export interface RouteOptions {
+  /** Brief 8 §7 (M4B): the four dials of a mixed state; unset means the culture. */
+  dials?: Dials;
   /** Wizard retirement brief §5: the biome lists and lookups, passed on to the pools this draws from (a pack can replace a built-in); the built-ins when absent. */
   catalogue?: BiomeCatalogue;
   culture?: string;
@@ -252,6 +255,8 @@ export interface RouteBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Brief 8 §7 (M4B): the people, holy and land dials of a mixed state. */
+  dials?: FillDials;
   /** Style tables brief §2: the route this name takes. */
   route?: StyleRoute;
   rng: () => number;
@@ -644,7 +649,7 @@ function shapeWeight(ctx: Ctx, kind: RouteKind, s: RouteShape, anyEra = false): 
   // §4.2: invented people only where the culture has a name list.
   if (ctx.mode === "invented" && PERSON_TOKENS.test(s.p) && personNames(c.key).length === 0) return 0;
   if (s.p.includes("{god}") && godNames(c.key).length === 0) return 0;
-  if (namesSaint(s.p) && !saintsAllowed(c.key, ctx.era)) return 0;
+  if (namesSaint(s.p) && !holyReaches(c.key, ctx.era, ctx.dials)) return 0;
   if (s.p === "fixed") {
     const prev = ctx.shape;
     ctx.shape = s;
@@ -751,11 +756,12 @@ export function generateRouteNames(options: RouteOptions): RouteBatch {
 
 /** §7: a batch of unique route names. */
 function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
+  options = withDials(options);
   // Northern Europe brief 5a §3.1: a stored Celtic state with a nation's region reads as that nation.
   if (options.culture === "celtic" && options.region) options = { ...options, ...readCelticView("celtic", options.region) };
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateRouteNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateRouteNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, series: options.series, ...fillDialsOf(options) });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   let rng = mulberry32(seed);
   const notices: string[] = [];
@@ -795,6 +801,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
     fantastic,
     mode: options.people ?? "placeholders",
     tone: options.tone ?? "any",
+    dials: fillDialsOf(options).dials,
     vocab: options.vocab ?? BUILT_IN_VOCAB,
     catalogue: options.catalogue ?? BUILT_IN_BIOMES,
     region: readsRegions(culture.key) && options.region && options.region !== "all" ? options.region : undefined,
@@ -852,7 +859,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
         const plan = choosePlan(ctx, kind);
         if (!plan) break;
         const built = renderPlan(ctx, plan);
-        if (built && acceptable(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era) && !(isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text))) return built;
+        if (built && acceptable(built, block, future) && !breaksDialRules(built.text, culture.key, era, fillDialsOf(options).dials) && !(isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text))) return built;
       }
     }
     return undefined;
@@ -896,7 +903,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
     const draw = (hooks: Hooks, p = plan) => {
       const ctx = newCtx(plan.scale);
       const built = renderPlan(ctx, p, hooks);
-      return built && acceptable(built, block, future) && !breaksSaintsOrStones(built.text, culture.key, era) && !(isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text)) ? built : undefined;
+      return built && acceptable(built, block, future) && !breaksDialRules(built.text, culture.key, era, fillDialsOf(options).dials) && !(isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text)) ? built : undefined;
     };
     const fill = (next: () => RouteName | undefined) => {
       for (let idle = 0; idle < 30 && names.length < count; ) idle = add(next()) ? 0 : idle + 1;

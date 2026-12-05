@@ -5,6 +5,7 @@
 // tone factor, and the river engine. The helpers are mirrored from the waters engine so that its
 // fixtures can't move. No Obsidian imports.
 
+import { breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, neutralFolk, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -239,6 +240,8 @@ const PLURAL_POOLS = new Set<string>();
 // ── Options and results ─────────────────────────────────────────────────────
 
 export interface WildsOptions {
+  /** Brief 8 §7 (M4B): the four dials of a mixed state; unset means the culture. */
+  dials?: Dials;
   module: WildsLikeModule;
   culture?: string;
   /** A kind key; undefined is Any. */
@@ -435,6 +438,8 @@ export interface WildsBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** Brief 8 §7 (M4B): the people, holy and land dials of a mixed state. */
+  dials?: FillDials;
   /** Style tables brief §2: the route this name takes. */
   route?: StyleRoute;
   rng: () => number;
@@ -525,7 +530,7 @@ function vocabPool(ctx: Ctx, pool: string): [VocabEntry, number][] {
 }
 
 function vocabPoolAll(ctx: Ctx, pool: string): [VocabEntry, number][] {
-  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, biome: MODULE_BIOME[ctx.module] })
+  return poolEntries(ctx.vocab, pool, { culture: ctx.culture.key, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route, biome: MODULE_BIOME[ctx.module], noOwn: !!ctx.dials?.land })
     .filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t)))
     .filter(([e]) => !(ctx.homeBritish && isHighFantasy(ctx) && NOT_BRITISH_ANIMALS.test(e.w) && /Beast$/.test(pool)))
     .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone) * regionMult(ctx, e.rt) * biomeMult(ctx, e.bt)])
@@ -647,7 +652,7 @@ function biomeWord(ctx: Ctx, lists: Record<string, number>): VocabEntry | undefi
 }
 
 /** Second pass (brief §12 §3): a 6b culture's creature and tree fills are its own pools' entries; the biome's English lists are not read for it. */
-const biomeHas = (ctx: Ctx, lists: Record<string, number>) => !OWN_FILL_CULTURES.includes(ctx.culture.key) && Object.keys(lists).some((l) => biomeWords(ctx.biome, l as BiomeList).length > 0);
+const biomeHas = (ctx: Ctx, lists: Record<string, number>) => (!OWN_FILL_CULTURES.includes(ctx.culture.key) || !!ctx.dials?.land) && Object.keys(lists).some((l) => biomeWords(ctx.biome, l as BiomeList).length > 0);
 
 /** §4: `{beast}` 60% from the module's creature pool, 40% from the biome; `{tree}` 50/50; `{stock}` the biome's livestock. */
 function creature(ctx: Ctx, name: "beast" | "tree" | "stock"): VocabEntry | undefined {
@@ -781,7 +786,7 @@ function tokensLive(ctx: Ctx, p: string): boolean {
       if (t === "god" && ctx.mode === "placeholders" && ctx.culture.sensitive) return false;
       if (t === "god" && ctx.mode === "placeholders" && godNames(ctx.culture.key).length === 0 && !deityHooks()?.cultureOffered(ctx.culture.key)) return false;
       if (t === "person" && ctx.mode === "invented" && personNames(ctx.culture.key).length === 0) return false;
-      if (t === "holy" && !saintsAllowed(ctx.culture.key, ctx.era)) return false;
+      if (t === "holy" && !holyReaches(ctx.culture.key, ctx.era, ctx.dials)) return false;
       if (t === "beast" || t === "tree" || t === "stock") {
         const src = WILDS_DATA.sources[t];
         const pool = t === "beast" ? wildsDataOf(ctx.module).beastPools[ctx.module] : t === "tree" ? "wildTree" : undefined;
@@ -875,11 +880,12 @@ export function generateWildsNames(options: WildsOptions): WildsBatch {
 
 /** §7: a batch of unique names for one of the six modules. */
 function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
+  options = withDials(options);
   // Northern Europe brief 5a §3.1: a stored Celtic state with a nation's region reads as that nation, and a nation always has its region.
   if (options.culture === "celtic" && options.region && options.region !== "all") options = { ...options, ...readCelticView("celtic", options.region) };
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateWildsNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: placePersonsAsFounders(options.module, options.era) });
+  if (fillMode) return fillPeopleBatch(generateWildsNamesUnmended({ ...options, people: "placeholders", oldNames: true }), fillMode, { culture: options.culture, era: options.era, fantastic: options.fantastic, region: options.region, biome: biomeForFill(options.biome, options.where, options.culture), series: options.series, personAsFounder: placePersonsAsFounders(options.module, options.era), ...fillDialsOf(options) });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   let rng = mulberry32(seed);
   const notices: string[] = [];
@@ -925,6 +931,7 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
     biomeTags: resolved.tags,
     mode,
     tone: options.tone ?? "any",
+    dials: fillDialsOf(options).dials,
     vocab: options.vocab ?? BUILT_IN_VOCAB,
     catalogue: options.catalogue ?? BUILT_IN_BIOMES,
     drawn: new Set(),
@@ -1010,7 +1017,7 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
     if (repeatsContent(counted)) return false;
     const n = routeNorm(text);
     if (block.has(n) || block.has(stripThe(n))) return false;
-    if (breaksRouteWords(text) || hasBannedWord(text) || hasWildsBanned(text) || breaksSaintsOrStones(text, newCtx().culture.key, newCtx().era)) return false;
+    if (breaksRouteWords(text) || hasBannedWord(text) || hasWildsBanned(text) || breaksDialRules(text, newCtx().culture.key, newCtx().era, fillDialsOf(options).dials)) return false;
     // Brief 5b §12.3: a name that is a real town ("South Bath") is drawn again.
     if (isRealTownName(text)) return false;
     if (OWN_FILL_CULTURES.includes(newCtx().culture.key) && hasEnglishRank(text)) return false;

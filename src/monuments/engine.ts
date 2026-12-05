@@ -6,6 +6,7 @@
 // the name the places around it take (§8), and streets, squares, districts, inns and the settlement
 // kit draw monuments back from here (§11–§12). No Obsidian imports.
 
+import { breaksDialRules, withDials, fillDialsOf, type Dials } from "../dials";
 import { rollStyle, withoutStyle } from "../styleLayer";
 import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
@@ -135,6 +136,8 @@ export const defaultMonumentSafeguards = (): GroupSafeguards => ({
 // ── Options and results ─────────────────────────────────────────────────────
 
 export interface MonumentOptions {
+  /** Brief 8 §7 (M4B): the four dials of a mixed state; unset means the culture. */
+  dials?: Dials;
   /** Wizard retirement brief §5: the biome lookups the town pools draw from; the built-ins when absent. */
   catalogue?: BiomeCatalogue;
   culture?: string;
@@ -499,9 +502,10 @@ export function generateMonumentNames(options: MonumentOptions): MonumentBatch {
 
 /** §4–§9: a batch of unique monument and statue names. */
 function generateMonumentNamesUnmended(options: MonumentOptions): MonumentBatch {
+  options = withDials(options);
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateMonumentNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series });
+  if (fillMode) return fillPeopleBatch(generateMonumentNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era, region: options.region, series: options.series, ...fillDialsOf(options) });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const s = setup(options, seed);
   const { rng, culture, era } = s;
@@ -536,7 +540,7 @@ function generateMonumentNamesUnmended(options: MonumentOptions): MonumentBatch 
     if (hasHonouree(s.honourees, text)) return false;
     if (isFuture(era) && hasSpaceBlock(text)) return false;
     if (hasChristianBuilding(text) && !cultureAllowed(["christian"], culture.key, era)) return false;
-    if (breaksSaintsOrStones(text, culture.key, era)) return false;
+    if (breaksDialRules(text, culture.key, era, fillDialsOf(options).dials)) return false;
     return true;
   };
 
