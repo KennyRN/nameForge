@@ -57,3 +57,62 @@ test("history names a mixed state", () => {
   assert.match(wildsHistoryLabel("mountainNames", s, "mountains"), /mixed · holy spirits/);
   assert.doesNotMatch(wildsHistoryLabel("mountainNames", defaultWildsState("mountainNames"), "mountains"), /mixed/);
 });
+
+// ── Brief 8 §23.5: every §1.1 module offers the switch ──────────────────────────────────────────────────────────────────────────────────────
+import { watersSentence, defaultWatersState, chooseWaters } from "../src/waters/sentence";
+import { routeSentence, DEFAULT_ROUTE_STATE, chooseRoute } from "../src/routes/sentence";
+import { streetSentence, DEFAULT_STREET_STATE, chooseStreet } from "../src/streets/sentence";
+import { innSentence, DEFAULT_INN_STATE, chooseInn } from "../src/inns/sentence";
+import { buildingSentence, DEFAULT_BUILDING_STATE, chooseBuilding } from "../src/buildings/sentence";
+import { monumentSentence, DEFAULT_MONUMENT_STATE, chooseMonument } from "../src/monuments/sentence";
+import { kitSentence, DEFAULT_KIT_STATE, chooseKit } from "../src/settlement/kitSentence";
+import { sacredPlaceSentence, DEFAULT_SACRED_PLACE_STATE, chooseSacredPlace } from "../src/deities/sentence";
+
+type AnySeg = string | { field: string; text: string; current?: string; muted?: boolean };
+const find = (segs: AnySeg[], field: string) => segs.find((s) => typeof s !== "string" && s.field === field) as Exclude<AnySeg, string> | undefined;
+const textOf = (segs: AnySeg[]) => segs.map((s) => (typeof s === "string" ? s : s.text)).join("");
+
+const MODULES: { name: string; off: () => AnySeg[]; on: () => AnySeg[]; dialled: () => AnySeg[] }[] = [
+  ...(["seasLakes", "coastsIslands", "seaCharts"] as const).map((m) => ({
+    name: m,
+    off: () => watersSentence(defaultWatersState(m), m) as AnySeg[],
+    on: () => watersSentence(chooseWaters(defaultWatersState(m), "mix", "on", m), m) as AnySeg[],
+    dialled: () => watersSentence(chooseWaters(chooseWaters(defaultWatersState(m), "mix", "on", m), "mixHoly", "spirits", m), m) as AnySeg[],
+  })),
+  { name: "routeNames", off: () => routeSentence(DEFAULT_ROUTE_STATE) as AnySeg[], on: () => routeSentence(chooseRoute(DEFAULT_ROUTE_STATE, "mix", "on")) as AnySeg[], dialled: () => routeSentence(chooseRoute(chooseRoute(DEFAULT_ROUTE_STATE, "mix", "on"), "mixHoly", "spirits")) as AnySeg[] },
+  { name: "streetNames", off: () => streetSentence(DEFAULT_STREET_STATE) as AnySeg[], on: () => streetSentence(chooseStreet(DEFAULT_STREET_STATE, "mix", "on")) as AnySeg[], dialled: () => streetSentence(chooseStreet(chooseStreet(DEFAULT_STREET_STATE, "mix", "on"), "mixHoly", "spirits")) as AnySeg[] },
+  { name: "innNames", off: () => innSentence(DEFAULT_INN_STATE) as AnySeg[], on: () => innSentence(chooseInn(DEFAULT_INN_STATE, "mix", "on")) as AnySeg[], dialled: () => innSentence(chooseInn(chooseInn(DEFAULT_INN_STATE, "mix", "on"), "mixHoly", "spirits")) as AnySeg[] },
+  { name: "buildingNames", off: () => buildingSentence(DEFAULT_BUILDING_STATE) as AnySeg[], on: () => buildingSentence(chooseBuilding(DEFAULT_BUILDING_STATE, "mix", "on")) as AnySeg[], dialled: () => buildingSentence(chooseBuilding(chooseBuilding(DEFAULT_BUILDING_STATE, "mix", "on"), "mixHoly", "spirits")) as AnySeg[] },
+  { name: "monumentNames", off: () => monumentSentence(DEFAULT_MONUMENT_STATE) as AnySeg[], on: () => monumentSentence(chooseMonument(DEFAULT_MONUMENT_STATE, "mix", "on")) as AnySeg[], dialled: () => monumentSentence(chooseMonument(chooseMonument(DEFAULT_MONUMENT_STATE, "mix", "on"), "mixHoly", "spirits")) as AnySeg[] },
+  { name: "settlementKit", off: () => kitSentence(DEFAULT_KIT_STATE) as AnySeg[], on: () => kitSentence(chooseKit(DEFAULT_KIT_STATE, "mix", "on")) as AnySeg[], dialled: () => kitSentence(chooseKit(chooseKit(DEFAULT_KIT_STATE, "mix", "on"), "mixHoly", "spirits")) as AnySeg[] },
+  { name: "sacredPlaces", off: () => sacredPlaceSentence(DEFAULT_SACRED_PLACE_STATE) as AnySeg[], on: () => sacredPlaceSentence(chooseSacredPlace(DEFAULT_SACRED_PLACE_STATE, "mix", "on")) as AnySeg[], dialled: () => sacredPlaceSentence(chooseSacredPlace(chooseSacredPlace(DEFAULT_SACRED_PLACE_STATE, "mix", "on"), "mixHoly", "spirits")) as AnySeg[] },
+];
+
+test("every module's sentence offers the switch: off by default, the dials' clause opens when mixed", () => {
+  for (const m of MODULES) {
+    const off = m.off();
+    assert.equal(find(off, "mix")?.text, "as one culture", `${m.name} offers the switch`);
+    for (const f of ["mixStyle", "mixPeople", "mixHoly", "mixLand"]) assert.equal(find(off, f), undefined, `${m.name} ${f} closed`);
+    const on = m.on();
+    assert.equal(find(on, "mix")?.text, "mixed", m.name);
+    for (const f of ["mixStyle", "mixPeople", "mixHoly", "mixLand"]) assert.equal(find(on, f)?.muted, true, `${m.name} ${f} follows the culture`);
+    assert.match(textOf(on), /mixed, named in the .+ style, for .+ people, with .+ for holy names, in .+ land/, m.name);
+    assert.equal(find(m.dialled(), "mixHoly")?.text, "spirits", m.name);
+  }
+});
+
+test("a preset saved mixed loads back mixed, in every module that has a preset", () => {
+  const lines = "mix: on\nmixStyle: roman\nmixHoly: spirits\nmixLand: tropical-islands";
+  for (const module of ["route-names", "street-names", "inn-names", "building-names", "monument-names", "settlement-kit", "waters", "deity-names", "mountain-names"]) {
+    const extra = module === "waters" ? "watersModule: seasLakes\n" : "";
+    const content = `---\ntype: module-preset\nmodule: ${module}\npackName: P\nsetting: \nculture: general\n${extra}${lines}\n---\n\nbody\n`;
+    const parsed = parseModulePreset(content, "P") as Record<string, { mixed?: boolean; dials?: unknown } | undefined>;
+    const preset = parsed.route ?? parsed.street ?? parsed.inn ?? parsed.building ?? parsed.monument ?? parsed.kit ?? parsed.waters ?? parsed.deity ?? parsed.wilds;
+    assert.ok(preset, module);
+    assert.equal(preset!.mixed, true, module);
+    assert.deepEqual(preset!.dials, { namingStyle: "roman", holy: "spirits", land: "tropical-islands" }, module);
+    const again = parseModulePreset(modulePresetContent(preset as never), "P") as Record<string, { mixed?: boolean; dials?: unknown } | undefined>;
+    const back = again.route ?? again.street ?? again.inn ?? again.building ?? again.monument ?? again.kit ?? again.waters ?? again.deity ?? again.wilds;
+    assert.deepEqual(back?.dials, preset!.dials, `${module} round trip`);
+  }
+});

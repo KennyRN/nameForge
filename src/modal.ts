@@ -126,7 +126,9 @@ import { AIR_LAND, generateVesselNames, moduleFunctions, VESSEL_CULTURES, VESSEL
 import { chooseVessel, defaultVesselState, vesselHistory, vesselSentence, vesselSentenceText, type VesselSentenceState } from "./vessels/sentence";
 import { isVesselSafeguardPackContent } from "./vessels/safeguardPacks";
 import { generateWildsNames, wildsDataOf, wildsWordBlocked, type WildsLikeModule } from "./wilds/engine";
-import { dialsOf } from "./mixSentence";
+import { chooseMix, dialsOf } from "./mixSentence";
+import { mixClauseFor } from "./mixClause";
+import type { Dials } from "./dials";
 import { chooseWilds, defaultWildsState, wildsHistoryLabel, wildsSentence, wildsSentenceText, type WildsSentenceState } from "./wilds/sentence";
 import { HyperspaceGuideModal } from "./waters/guide";
 import { generateWatersNames, WATERS_DATA, watersWordBlocked, type WatersModule } from "./waters/engine";
@@ -148,7 +150,7 @@ import { chooseThings, DEFAULT_THING_STATE, normaliseThings, ownerSectionRequest
 import { findTimeCulture, findTimeKind, generateTimeSkyNames, TIME_SKY, timeWordBlocked } from "./timesky/engine";
 import { chooseTime, DEFAULT_CALENDAR_STATE, DEFAULT_SKY_STATE, normaliseTime, timeBiomeResetNotice, timeHistoryLabel, timeSentence, timeSentenceText, type TimeSentenceLimits, type TimeSentenceState } from "./timesky/calendarSentence";
 import { DEITY_CULTURES, DEITY_DATA, DEITY_KINDS, deityWordBlocked, generateDeityNames } from "./deities/engine";
-import { chooseDeity, chooseSacredPlace, DEFAULT_DEITY_STATE, DEFAULT_SACRED_PLACE_STATE, DEITIES_MODULE_KINDS, deityHistoryLabel, deityPresetModule, deitySentence, deitySentenceText, effectiveDeityState, sacredPlaceAsDeityState, sacredPlaceHistoryLabel, sacredPlaceSentence, type DeitySentenceState, type SacredPlaceSentenceState } from "./deities/sentence";
+import { type SacredPlaceField, chooseDeity, chooseSacredPlace, DEFAULT_DEITY_STATE, DEFAULT_SACRED_PLACE_STATE, DEITIES_MODULE_KINDS, deityHistoryLabel, deityPresetModule, deitySentence, deitySentenceText, effectiveDeityState, sacredPlaceAsDeityState, sacredPlaceHistoryLabel, sacredPlaceSentence, type DeitySentenceState, type SacredPlaceSentenceState } from "./deities/sentence";
 import { chooseEvent, DEFAULT_EVENT_STATE, eventHistoryLabel, eventSentence, eventSentenceText, type EventSentenceState } from "./events/sentence";
 import { generateKit, rerollKit, type Kit, type KitSafeguards, type KitSectionKey } from "./settlement/kit";
 import { freeNotePath, kitMarkdown, kitNoteContent, type KitNoteSettings } from "./settlement/kitFormat";
@@ -804,6 +806,9 @@ export class NameForgeModal extends Modal {
     tradition: { "2": undefined, "2a": undefined } as Record<ColonialPart, string | undefined>,
     context: { "2": CONTEXT_PHRASES["2"][0][0], "2a": CONTEXT_PHRASES["2a"][0][0] } as Record<ColonialPart, string | undefined>,
     aliens: { "2": false, "2a": false } as Record<ColonialPart, boolean>,
+    /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›. Session only (a settlement names preset is a recipe, which has no place for them yet). */
+    mixed: undefined as boolean | undefined,
+    dials: undefined as Dials | undefined,
     /** Wizard retirement brief §3.1: slot sources for its British, new lands and settled lands settings. */
     // Northern Europe brief 5c §13.1: a new settlement names state draws real-world names, as every module's people link does; a stored preset runs as saved.
     slots: { native: freshSlotSources("real"), "new-lands": freshSlotSources("real"), "settled-lands": freshSlotSources("real") } as Record<SettlementSetting, SlotSources>,
@@ -2028,6 +2033,7 @@ export class NameForgeModal extends Modal {
       const cultures: SentenceChoice[] = [{ id: PLACE_BRITAIN, label: "British" }, ...WORLD_CULTURES.map((c) => ({ id: c.id, label: c.label, title: c.guide }))];
       const culture = cultures.find((c) => c.id === s.culture) ?? cultures[0];
       this.sentenceLink(sentence, culture.label, "Culture", () => cultures, s.culture, (id) => (s.culture = id ?? PLACE_BRITAIN));
+      this.renderSettlementMix(sentence, culture.label, cultures);
       this.nativeClauses(sentence, {
         britain: culture.id === PLACE_BRITAIN,
         cultureId: s.culture,
@@ -2051,7 +2057,25 @@ export class NameForgeModal extends Modal {
       setAliens: (on) => (s.aliens[part] = on),
       landKey: `settlement:colonial:${part}`,
     });
+    this.renderSettlementMix(sentence, "British", [{ id: PLACE_BRITAIN, label: "British" }, ...WORLD_CULTURES.map((c) => ({ id: c.id, label: c.label, title: c.guide }))]);
     this.renderSlotChoices(row, sentence, slotPartOf(part), () => s.slots[s.setting], (next) => (s.slots[s.setting] = next), true);
+  }
+
+  /** Brief 8 §21.3 and §23.5: the mix switch (and, mixed, the dials' clause) at the end of the settlement names culture clause. */
+  private renderSettlementMix(sentence: HTMLElement, cultureLabel: string, cultures: SentenceChoice[]) {
+    const s = this.settlementState;
+    sentence.appendText(", ");
+    for (const seg of mixClauseFor({ culture: s.culture, mixed: s.mixed, dials: s.dials }, { text: cultureLabel, choices: cultures.map((c) => ({ id: c.id, label: c.label })) }, this.catalogue())) {
+      if (typeof seg === "string") {
+        sentence.appendText(seg);
+        continue;
+      }
+      this.sentenceLink(sentence, seg.text, seg.title, () => seg.choices, seg.current, (id) => {
+        const next = chooseMix({ mixed: s.mixed, dials: s.dials }, seg.field, id);
+        s.mixed = next.mixed;
+        s.dials = next.dials;
+      }, !!seg.muted);
+    }
   }
 
   /** Whether the settlement names setup can be saved as a preset: British, in new lands or in settled lands (urban brief §8). */
@@ -2080,7 +2104,7 @@ export class NameForgeModal extends Modal {
           sourcePart === "organic" ? britishPlaceNamesRecipe(s.region) : colonialPlaceNamesRecipe(sourcePart, s.tradition[s.setting === "new-lands" ? "2" : "2a"], s.context[s.setting === "new-lands" ? "2" : "2a"]),
         )
       : { slots: {}, notices: [] };
-    const base = { size: s.size, count: this.generationCount, seed: seedOverride, faithfulness: this.plugin.settings.faithfulness, strictness: this.plugin.settings.strictness, slots: own.slots, catalogue };
+    const base = { ...(dialsOf(s) ? { dials: dialsOf(s) } : {}), size: s.size, count: this.generationCount, seed: seedOverride, faithfulness: this.plugin.settings.faithfulness, strictness: this.plugin.settings.strictness, slots: own.slots, catalogue };
     if (s.setting === "native" && s.culture === PLACE_BRITAIN) {
       const land = this.land(SETTLEMENT_LAND_KEYS.britain);
       const biome = await this.readyBiome(this.catalogue().find(land.biome));
@@ -2788,6 +2812,8 @@ export class NameForgeModal extends Modal {
         tone: p.tone,
         people: p.people,
         series: p.series,
+        ...(p.mixed ? { mixed: true } : {}),
+        ...(p.mixed && p.dials ? { dials: p.dials } : {}),
         scale: p.scale ?? "any",
         ftl: p.ftl ?? "any",
       },
@@ -2799,14 +2825,14 @@ export class NameForgeModal extends Modal {
   /** §2: the sentence. */
   private renderRouteSentence(row: HTMLElement) {
     const sentence = row.createDiv({ cls: "nameforge-modal__tribal-sentence" });
-    for (const segment of routeSentence(this.routeState)) {
+    for (const segment of routeSentence(this.routeState, this.catalogue())) {
       if (typeof segment === "string" || segment.fixed) {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
       this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
         this.routeState = chooseRoute(this.routeState, segment.field, id);
-      });
+      }, !!segment.muted);
     }
   }
 
@@ -2825,6 +2851,7 @@ export class NameForgeModal extends Modal {
       tone: state.tone,
       people: state.people,
       series: state.series,
+      ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
       scale: state.scale,
       ftl: state.ftl,
       count: this.generationCount,
@@ -2879,6 +2906,8 @@ export class NameForgeModal extends Modal {
       tone: p.tone,
       people: p.people,
       series: p.series,
+        ...(p.mixed ? { mixed: true } : {}),
+        ...(p.mixed && p.dials ? { dials: p.dials } : {}),
     };
     return chooseInn(base, "kind", base.kind);
   }
@@ -2886,14 +2915,14 @@ export class NameForgeModal extends Modal {
   /** §2: the sentence. */
   private renderInnSentence(row: HTMLElement) {
     const sentence = row.createDiv({ cls: "nameforge-modal__tribal-sentence" });
-    for (const segment of innSentence(this.innState)) {
+    for (const segment of innSentence(this.innState, this.catalogue())) {
       if (typeof segment === "string" || segment.fixed) {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
       this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
         this.innState = chooseInn(this.innState, segment.field, id);
-      });
+      }, !!segment.muted);
     }
   }
 
@@ -2916,6 +2945,7 @@ export class NameForgeModal extends Modal {
       tone: state.tone,
       people: state.people,
       series: state.series,
+      ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,
@@ -2960,6 +2990,8 @@ export class NameForgeModal extends Modal {
         tone: state.tone,
         people: state.people,
         series: state.series,
+        ...(state.mixed ? { mixed: true } : {}),
+        ...(state.mixed && state.dials ? { dials: state.dials } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).inn);
     }).open();
@@ -3000,21 +3032,21 @@ export class NameForgeModal extends Modal {
 
   /** Line-up brief §2.5: a place preset's choices for the sacred places module. */
   private sacredPlacePresetState(p: DeityPreset): SacredPlaceSentenceState {
-    const base: SacredPlaceSentenceState = { culture: p.culture, domain: p.domain === "any" ? undefined : p.domain, era: p.era, fantastic: p.fantastic, tone: p.tone };
+    const base: SacredPlaceSentenceState = { culture: p.culture, domain: p.domain === "any" ? undefined : p.domain, era: p.era, fantastic: p.fantastic, tone: p.tone, ...(p.mixed ? { mixed: true } : {}), ...(p.mixed && p.dials ? { dials: p.dials } : {}) };
     return chooseSacredPlace(base, "domain", base.domain);
   }
 
   /** Line-up brief §2.3: the sacred places sentence (no kind, gender, names, pack or series links). */
   private renderSacredPlaceSentence(row: HTMLElement) {
     const sentence = row.createDiv({ cls: "nameforge-modal__tribal-sentence" });
-    for (const segment of sacredPlaceSentence(this.sacredPlaceState)) {
+    for (const segment of sacredPlaceSentence(this.sacredPlaceState, this.catalogue())) {
       if (typeof segment === "string" || segment.fixed) {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
       this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
-        this.sacredPlaceState = chooseSacredPlace(this.sacredPlaceState, segment.field as "culture" | "domain" | "era" | "fantastic" | "tone", id);
-      });
+        this.sacredPlaceState = chooseSacredPlace(this.sacredPlaceState, segment.field as SacredPlaceField, id);
+      }, !!segment.muted);
     }
   }
 
@@ -3085,6 +3117,7 @@ export class NameForgeModal extends Modal {
       names: s.names === "pack" && !pack.draw ? "placeholder" : s.names,
       drawName: pack.draw,
       series: s.series,
+      ...(dialsOf(s) ? { dials: dialsOf(s) } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,
@@ -3126,6 +3159,8 @@ export class NameForgeModal extends Modal {
         names: state.names,
         ...(state.names === "pack" && state.pack ? { pack: state.pack } : {}),
         series: state.series,
+        ...(places && state.mixed ? { mixed: true } : {}),
+        ...(places && state.mixed && state.dials ? { dials: state.dials } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).deity);
     }).open();
@@ -3652,6 +3687,8 @@ export class NameForgeModal extends Modal {
       contents: p.contents,
       detail: p.detail,
       people: p.people,
+      ...(p.mixed ? { mixed: true } : {}),
+      ...(p.mixed && p.dials ? { dials: p.dials } : {}),
     };
     return chooseKit(base, "culture", base.culture);
   }
@@ -3659,14 +3696,14 @@ export class NameForgeModal extends Modal {
   /** §2: the sentence. */
   private renderKitSentence(row: HTMLElement) {
     const sentence = row.createDiv({ cls: "nameforge-modal__tribal-sentence" });
-    for (const segment of kitSentence(this.kitState)) {
+    for (const segment of kitSentence(this.kitState, this.catalogue())) {
       if (typeof segment === "string" || segment.fixed) {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
       this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
         this.kitState = chooseKit(this.kitState, segment.field, id);
-      });
+      }, !!segment.muted);
     }
   }
 
@@ -3696,7 +3733,7 @@ export class NameForgeModal extends Modal {
   private async runKit(state = this.kitState, label?: string, problems: string[] = [], seed?: number) {
     const seedOverride = seed ?? (this.seedLocked ? parseSeedInput(this.seedInputEl?.value) : undefined);
     const inputs = await this.kitInputs();
-    const kit = generateKit({ catalogue: await this.readyCatalogue(), ...state, seed: seedOverride, safeguards: inputs.safeguards, honourees: inputs.honourees, vocab: inputs.vocab.vocab });
+    const kit = generateKit({ catalogue: await this.readyCatalogue(), ...state, dials: dialsOf(state), seed: seedOverride, safeguards: inputs.safeguards, honourees: inputs.honourees, vocab: inputs.vocab.vocab });
     this.currentSeed = kit.options.seed;
     this.currentKit = kit;
     this.renderKitResult(kit);
@@ -3843,6 +3880,8 @@ export class NameForgeModal extends Modal {
         contents: state.contents,
         detail: state.detail,
         people: state.people,
+        ...(state.mixed ? { mixed: true } : {}),
+        ...(state.mixed && state.dials ? { dials: state.dials } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).kit);
     }).open();
@@ -3876,6 +3915,8 @@ export class NameForgeModal extends Modal {
       tone: p.tone,
       people: p.people,
       series: p.series,
+        ...(p.mixed ? { mixed: true } : {}),
+        ...(p.mixed && p.dials ? { dials: p.dials } : {}),
     };
     return chooseBuilding(base, "kind", base.kind);
   }
@@ -3883,14 +3924,14 @@ export class NameForgeModal extends Modal {
   /** §2: the sentence. */
   private renderBuildingSentence(row: HTMLElement) {
     const sentence = row.createDiv({ cls: "nameforge-modal__tribal-sentence" });
-    for (const segment of buildingSentence(this.buildingState)) {
+    for (const segment of buildingSentence(this.buildingState, this.catalogue())) {
       if (typeof segment === "string" || segment.fixed) {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
       this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
         this.buildingState = chooseBuilding(this.buildingState, segment.field, id);
-      });
+      }, !!segment.muted);
     }
   }
 
@@ -3910,6 +3951,7 @@ export class NameForgeModal extends Modal {
       tone: state.tone,
       people: state.people,
       series: state.series,
+      ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,
@@ -3949,6 +3991,8 @@ export class NameForgeModal extends Modal {
         tone: state.tone,
         people: state.people,
         series: state.series,
+        ...(state.mixed ? { mixed: true } : {}),
+        ...(state.mixed && state.dials ? { dials: state.dials } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).building);
     }).open();
@@ -3994,6 +4038,8 @@ export class NameForgeModal extends Modal {
       people: p.people,
       nearby: p.nearby,
       series: p.series,
+        ...(p.mixed ? { mixed: true } : {}),
+        ...(p.mixed && p.dials ? { dials: p.dials } : {}),
     };
     return chooseMonument(base, "kind", base.kind);
   }
@@ -4001,14 +4047,14 @@ export class NameForgeModal extends Modal {
   /** §2: the sentence. */
   private renderMonumentSentence(row: HTMLElement) {
     const sentence = row.createDiv({ cls: "nameforge-modal__tribal-sentence" });
-    for (const segment of monumentSentence(this.monumentState)) {
+    for (const segment of monumentSentence(this.monumentState, this.catalogue())) {
       if (typeof segment === "string" || segment.fixed) {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
       this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
         this.monumentState = chooseMonument(this.monumentState, segment.field, id);
-      });
+      }, !!segment.muted);
     }
   }
 
@@ -4032,6 +4078,7 @@ export class NameForgeModal extends Modal {
       people: state.people,
       nearby: state.nearby,
       series: state.series,
+      ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,
@@ -4078,6 +4125,8 @@ export class NameForgeModal extends Modal {
         people: state.people,
         nearby: state.nearby,
         series: state.series,
+        ...(state.mixed ? { mixed: true } : {}),
+        ...(state.mixed && state.dials ? { dials: state.dials } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).monument);
     }).open();
@@ -4113,6 +4162,8 @@ export class NameForgeModal extends Modal {
       tone: p.tone,
       people: p.people,
       series: p.series,
+        ...(p.mixed ? { mixed: true } : {}),
+        ...(p.mixed && p.dials ? { dials: p.dials } : {}),
     };
     return chooseStreet(base, "function", base.function);
   }
@@ -4120,14 +4171,14 @@ export class NameForgeModal extends Modal {
   /** §2: the sentence. */
   private renderStreetSentence(row: HTMLElement) {
     const sentence = row.createDiv({ cls: "nameforge-modal__tribal-sentence" });
-    for (const segment of streetSentence(this.streetState)) {
+    for (const segment of streetSentence(this.streetState, this.catalogue())) {
       if (typeof segment === "string" || segment.fixed) {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
       this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
         this.streetState = chooseStreet(this.streetState, segment.field, id);
-      });
+      }, !!segment.muted);
     }
   }
 
@@ -4151,6 +4202,7 @@ export class NameForgeModal extends Modal {
       tone: state.tone,
       people: state.people,
       series: state.series,
+      ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,
@@ -4196,6 +4248,8 @@ export class NameForgeModal extends Modal {
         tone: state.tone,
         people: state.people,
         series: state.series,
+        ...(state.mixed ? { mixed: true } : {}),
+        ...(state.mixed && state.dials ? { dials: state.dials } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).street);
     }).open();
@@ -4240,6 +4294,8 @@ export class NameForgeModal extends Modal {
         tone: state.tone,
         people: state.people,
         series: state.series,
+        ...(state.mixed ? { mixed: true } : {}),
+        ...(state.mixed && state.dials ? { dials: state.dials } : {}),
         ...(state.scale && state.scale !== "any" ? { scale: state.scale } : {}),
         ...(state.ftl && state.ftl !== "any" ? { ftl: state.ftl } : {}),
       });
@@ -4283,6 +4339,8 @@ export class NameForgeModal extends Modal {
         tone: p.tone,
         people: p.people,
         series: p.series,
+        ...(p.mixed ? { mixed: true } : {}),
+        ...(p.mixed && p.dials ? { dials: p.dials } : {}),
         scale: p.scale,
         medium: p.medium,
         register: p.register,
@@ -4304,7 +4362,7 @@ export class NameForgeModal extends Modal {
       }
       this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
         this.watersStates[module] = chooseWaters(this.watersState(module), segment.field, id, module);
-      });
+      }, !!segment.muted);
     }
   }
 
@@ -4327,6 +4385,7 @@ export class NameForgeModal extends Modal {
       tone: state.tone,
       people: state.people,
       series: state.series,
+      ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
       scale: state.scale,
       medium: state.medium,
       register: state.register,
@@ -4371,6 +4430,8 @@ export class NameForgeModal extends Modal {
         tone: state.tone,
         people: state.people,
         series: state.series,
+        ...(state.mixed ? { mixed: true } : {}),
+        ...(state.mixed && state.dials ? { dials: state.dials } : {}),
         scale: state.scale ?? "any",
         medium: state.medium,
         register: state.register,

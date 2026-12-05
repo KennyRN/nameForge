@@ -100,11 +100,11 @@ test("sentence: the link sits before the kind link; modules without one read as 
   );
   assert.equal(
     watersSentenceText(watersSentence(defaultWatersState("seaCharts"), "seaCharts")),
-    "Norman & British all chart features of any kind of the medieval era, on home shores, in a historic or low fantasy world, across all of Britain, of any tone, with real-world names for people and places, each one separate.",
+    "Norman & British all chart features of any kind of the medieval era, on home shores, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   assert.equal(
     watersSentenceText(watersSentence(defaultWatersState("coastsIslands"), "coastsIslands")),
-    "Norman & British coast features of any kind of the medieval era, on home shores, in a historic or low fantasy world, across all of Britain, of any tone, with real-world names for people and places, each one separate.",
+    "Norman & British coast features of any kind of the medieval era, on home shores, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   const withClass = wildsSentence({ ...defaultWildsState("forestNames"), kindClass: "managed" }, "forestNames");
   assert.match(wildsSentenceText(withClass), /^Norman & British managed forest features of any kind of the medieval era/);

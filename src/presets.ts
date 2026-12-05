@@ -534,6 +534,9 @@ function realmPresetContent(preset: RealmPreset): string {
 export const ROUTE_PRESET_MODULE = "route-names";
 
 export interface RoutePreset {
+  /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
+  mixed?: boolean;
+  dials?: Dials;
   packName: string;
   setting: string;
   description: string;
@@ -588,6 +591,7 @@ function parseRoutePreset(values: Record<string, string>, body: string, fileName
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       people: pick<GroupPeople>("people", "real", isGroupPeople),
       series: flag("series"),
+      ...mixFromPreset(values),
       ...(values.scale ? { scale: pick<ScaleChoice>("scale", "any", (v) => scalesFor(era === "NF" || era === "IS" ? era : undefined).includes(v as ScaleChoice)) } : {}),
       ...(values.ftl ? { ftl: pick<RouteFtl>("ftl", "any", (v) => ROUTE_FTL.some((f) => f.id === v)) } : {}),
     },
@@ -610,6 +614,7 @@ function routePresetContent(preset: RoutePreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     `series: ${preset.series}`,
+    ...mixPresetLines(preset.mixed, preset.dials),
     ...(preset.scale && preset.scale !== "any" ? [`scale: ${preset.scale}`] : []),
     ...(preset.ftl && preset.ftl !== "any" ? [`ftl: ${preset.ftl}`] : []),
     "---",
@@ -624,6 +629,9 @@ function routePresetContent(preset: RoutePreset): string {
 export const STREET_PRESET_MODULE = "street-names";
 
 export interface StreetPreset {
+  /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
+  mixed?: boolean;
+  dials?: Dials;
   packName: string;
   setting: string;
   description: string;
@@ -681,6 +689,7 @@ function parseStreetPreset(values: Record<string, string>, body: string, fileNam
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       people: pick<GroupPeople>("people", "real", isGroupPeople),
       series: flag("series"),
+      ...mixFromPreset(values),
     },
     problems,
   };
@@ -704,6 +713,7 @@ function streetPresetContent(preset: StreetPreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     `series: ${preset.series}`,
+    ...mixPresetLines(preset.mixed, preset.dials),
     "---",
     "",
     preset.description.trim(),
@@ -716,6 +726,9 @@ function streetPresetContent(preset: StreetPreset): string {
 export const INN_PRESET_MODULE = "inn-names";
 
 export interface InnPreset {
+  /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
+  mixed?: boolean;
+  dials?: Dials;
   packName: string;
   setting: string;
   description: string;
@@ -770,6 +783,7 @@ function parseInnPreset(values: Record<string, string>, body: string, fileName: 
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       people: pick<GroupPeople>("people", "real", isGroupPeople),
       series: flag("series"),
+      ...mixFromPreset(values),
     },
     problems,
   };
@@ -791,6 +805,7 @@ function innPresetContent(preset: InnPreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     `series: ${preset.series}`,
+    ...mixPresetLines(preset.mixed, preset.dials),
     "---",
     "",
     preset.description.trim(),
@@ -803,6 +818,9 @@ function innPresetContent(preset: InnPreset): string {
 export const BUILDING_PRESET_MODULE = "building-names";
 
 export interface BuildingPreset {
+  /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
+  mixed?: boolean;
+  dials?: Dials;
   packName: string;
   setting: string;
   description: string;
@@ -858,6 +876,7 @@ function parseBuildingPreset(values: Record<string, string>, body: string, fileN
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       people: pick<GroupPeople>("people", "real", isGroupPeople),
       series: flag("series"),
+      ...mixFromPreset(values),
     },
     problems,
   };
@@ -878,6 +897,7 @@ function buildingPresetContent(preset: BuildingPreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     `series: ${preset.series}`,
+    ...mixPresetLines(preset.mixed, preset.dials),
     "---",
     "",
     preset.description.trim(),
@@ -890,6 +910,9 @@ function buildingPresetContent(preset: BuildingPreset): string {
 export const MONUMENT_PRESET_MODULE = "monument-names";
 
 export interface MonumentPreset {
+  /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
+  mixed?: boolean;
+  dials?: Dials;
   packName: string;
   setting: string;
   description: string;
@@ -946,6 +969,7 @@ function parseMonumentPreset(values: Record<string, string>, body: string, fileN
       people: pick<GroupPeople>("people", "real", isGroupPeople),
       nearby: flag("nearby"),
       series: flag("series"),
+      ...mixFromPreset(values),
     },
     problems,
   };
@@ -967,6 +991,7 @@ function monumentPresetContent(preset: MonumentPreset): string {
     `people: ${preset.people}`,
     `nearby: ${preset.nearby}`,
     `series: ${preset.series}`,
+    ...mixPresetLines(preset.mixed, preset.dials),
     "---",
     "",
     preset.description.trim(),
@@ -979,6 +1004,9 @@ function monumentPresetContent(preset: MonumentPreset): string {
 export const KIT_PRESET_MODULE = "settlement-kit";
 
 export interface KitPreset {
+  /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
+  mixed?: boolean;
+  dials?: Dials;
   packName: string;
   setting: string;
   description: string;
@@ -1021,6 +1049,7 @@ function parseKitPreset(values: Record<string, string>, body: string, fileName: 
       contents: pick<KitContents>("contents", "whole", (v) => v in KIT_CONTENTS),
       detail: pick<KitDetail>("detail", "standard", (v) => KIT_DETAILS.includes(v as KitDetail)),
       people: pick<GroupPeople>("people", "real", isGroupPeople),
+      ...mixFromPreset(values),
     },
     problems,
   };
@@ -1042,6 +1071,7 @@ function kitPresetContent(preset: KitPreset): string {
     `contents: ${preset.contents}`,
     `detail: ${preset.detail}`,
     `people: ${preset.people}`,
+    ...mixPresetLines(preset.mixed, preset.dials),
     "---",
     "",
     preset.description.trim(),
@@ -1213,6 +1243,9 @@ function moneyPresetContent(preset: MoneyPreset): string {
 export const DEITY_PRESET_MODULE = "deity-names";
 
 export interface DeityPreset {
+  /** Brief 8 §21.3: the mix switch and the dials (sacred places); absent is ‹as one culture›, and nothing is written for it. */
+  mixed?: boolean;
+  dials?: Dials;
   packName: string;
   setting: string;
   description: string;
@@ -1267,6 +1300,7 @@ function parseDeityPreset(values: Record<string, string>, body: string, fileName
       ...(values.pack ? { pack: values.pack } : {}),
       ...(values.section ? { section: values.section } : {}),
       series: flag("series"),
+      ...mixFromPreset(values),
     },
     problems,
   };
@@ -1289,6 +1323,7 @@ function deityPresetContent(preset: DeityPreset): string {
     ...(preset.pack ? [`pack: ${preset.pack}`] : []),
     ...(preset.section ? [`section: ${preset.section}`] : []),
     `series: ${preset.series}`,
+    ...mixPresetLines(preset.mixed, preset.dials),
     "---",
     "",
     preset.description.trim(),
@@ -1416,6 +1451,9 @@ function vesselPresetContent(preset: VesselPreset): string {
 export const WATERS_PRESET_MODULE = "waters";
 
 export interface WatersPreset {
+  /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
+  mixed?: boolean;
+  dials?: Dials;
   packName: string;
   setting: string;
   description: string;
@@ -1501,6 +1539,7 @@ function parseWatersPreset(values: Record<string, string>, body: string, fileNam
       series: watersHasSeries(module) ? flag("series") : false,
       scale,
       medium: hyper ? pick<HyperMedium>("medium", "sea", (v) => WATERS_MEDIA.some((m) => m.id === v)) : "sea",
+      ...(hyper ? {} : mixFromPreset(values)),
       register: hyper ? pick<HyperRegister>("register", "any", (v) => WATERS_REGISTERS.some((r) => r.id === v)) : "any",
     },
     problems,
@@ -1525,6 +1564,7 @@ function watersPresetContent(preset: WatersPreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     ...(watersHasSeries(preset.watersModule) ? [`series: ${preset.series}`] : []),
+    ...mixPresetLines(preset.mixed, preset.dials),
     "---",
     "",
     preset.description.trim(),

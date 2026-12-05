@@ -429,12 +429,12 @@ test("§15.12: monuments wears the old buildings icon unchanged; buildings wears
 test("§15.13: the default sentence's plain text; kinds reset with the era; the region goes away from the British cultures", () => {
   assert.equal(
     monumentSentenceText(monumentSentence(DEFAULT_MONUMENT_STATE)),
-    "Norman & British monuments and statues of any kind of the medieval era, in a historic or low fantasy world, across all of Britain, anywhere, of any tone, with real-world names for people and places, on their own, each one separate.",
+    "Norman & British monuments and statues of any kind of the medieval era, in a historic or low fantasy world, across all of Britain, anywhere, as one culture, of any tone, with real-world names for people and places, on their own, each one separate.",
   );
   const downland = [["era", "ST"], ["region", "WCY"], ["setting", "country"], ["people", "invented"], ["nearby", "on"], ["series", "on"]].reduce((st, [f, id]) => chooseMonument(st, f as never, id), DEFAULT_MONUMENT_STATE);
   assert.equal(
     monumentSentenceText(monumentSentence(downland)),
-    "Norman & British monuments and statues of any kind of the steam age era, in a realistic world, in the West Country, in the country, of any tone, with invented people and places, with what's named after them, as one town.",
+    "Norman & British monuments and statues of any kind of the steam age era, in a realistic world, in the West Country, in the country, as one culture, of any tone, with invented people and places, with what's named after them, as one town.",
   );
   assert.equal(monumentHistoryLabel(downland), "monuments and statues · steam age · Norman & British · in the country · the West Country · one town · named after");
   // A kind the era doesn't offer resets to Any; a non-British culture loses its region.
@@ -442,7 +442,7 @@ test("§15.13: the default sentence's plain text; kinds reset with the era; the 
   assert.equal(chooseMonument({ ...DEFAULT_MONUMENT_STATE, region: "COR" }, "culture", "japanese").region, undefined);
   // Every field offers the choices the brief lists.
   const fields = monumentSentence(DEFAULT_MONUMENT_STATE).filter((x): x is Exclude<typeof x, string> => typeof x !== "string");
-  assert.deepEqual(fields.map((f) => f.field), ["culture", "kind", "era", "fantastic", "region", "setting", "tone", "people", "nearby", "series"]);
+  assert.deepEqual(fields.map((f) => f.field), ["culture", "kind", "era", "fantastic", "region", "setting", "mix", "tone", "people", "nearby", "series"]);
   // The kind menu is Any, then the kinds the era offers (no follies in the medieval era), by menu label.
   assert.deepEqual(fields.find((f) => f.field === "kind")!.choices.map((c) => c.label), ["Any", "Crosses", "Columns and pillars", "Obelisks and needles", "Arches and gateways", "Statues and figures", "Standing stones and stelae", "Tombs and mounds", "Memorials and fountains", "Hill figures and mazes"]);
 });
@@ -451,7 +451,7 @@ test("§14.5: the Downland preset parses, a preset round-trips, and a kind the e
   const note = [
     "---", "type: module-preset", "module: monument-names", "packName: Downland monuments", "culture: norman-british", "region: WCY", "kind: any", "era: ST",
     "fantastic: false", "setting: country", "tone: any", "people: invented", "nearby: true", "series: true", "---", "",
-    "Norman & British monuments and statues of any kind of the steam age era, in a realistic world, in the West Country, in the country, of any tone, with invented people and places, with what's named after them, as one town.",
+    "Norman & British monuments and statues of any kind of the steam age era, in a realistic world, in the West Country, in the country, as one culture, of any tone, with invented people and places, with what's named after them, as one town.",
   ].join("\n");
   const parsed = parseModulePreset(note, "x");
   assert.deepEqual(parsed.problems, []);

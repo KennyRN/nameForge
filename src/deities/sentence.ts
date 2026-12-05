@@ -3,6 +3,9 @@
 // ‹each one separate›"; and, since the line-up brief's split (§2.3), the sacred places sentence on the
 // same engine. Built as segments like the event sentence. No Obsidian imports.
 
+import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
+import { chooseMix, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { mixClauseFor } from "../mixClause";
 import { lensCultureLabel } from "../lens";
 import { registerRoster } from "../lensRosters";
 import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
@@ -16,7 +19,7 @@ registerRoster("deity", DEITY_CULTURES);
 /** Northern Europe brief 5a: sacred places also offer Welsh, Scottish, Irish, Cornish, Scandinavian and German. */
 registerRoster("deity5a", DEITY5A_CULTURES);
 
-export interface DeitySentenceState {
+export interface DeitySentenceState extends MixState {
   culture: string;
   /** A kind key; undefined is Any. */
   kind?: DeityKind;
@@ -42,7 +45,7 @@ export const DEFAULT_DEITY_STATE: DeitySentenceState = {
   series: false,
 };
 
-export type DeityField = "culture" | "kind" | "domain" | "gender" | "era" | "fantastic" | "tone" | "names" | "pack" | "series";
+export type DeityField = MixField | "culture" | "kind" | "domain" | "gender" | "era" | "fantastic" | "tone" | "names" | "pack" | "series";
 
 export interface DeityChoice {
   id: string | undefined;
@@ -51,7 +54,7 @@ export interface DeityChoice {
   heading?: string;
 }
 
-export type DeitySegment = string | { field: DeityField; text: string; title: string; choices: DeityChoice[]; current: string | undefined; fixed?: boolean };
+export type DeitySegment = string | { field: DeityField; text: string; title: string; choices: DeityChoice[]; current: string | undefined; fixed?: boolean; muted?: boolean };
 
 export const GENDER_TEXT: Record<DeityGender, string> = { any: "of any gender", male: "male", female: "female", neither: "neither male nor female" };
 export const NAMES_TEXT: Record<DeityNames, string> = { titles: "as titles only", placeholder: "with placeholder names", pack: "with names from" };
@@ -219,7 +222,7 @@ export function deityHistoryLabel(state: DeitySentenceState): string {
 // ── Sacred places (line-up brief §2.3) ─────────────────────────────────────
 
 /** "‹General›-themed sacred places of ‹any domain›, of the ‹medieval› era, in a ‹realistic› world, ‹of any tone›." */
-export interface SacredPlaceSentenceState {
+export interface SacredPlaceSentenceState extends MixState {
   culture: string;
   /** A domain key; undefined is any. */
   domain?: string;
@@ -230,7 +233,7 @@ export interface SacredPlaceSentenceState {
 
 export const DEFAULT_SACRED_PLACE_STATE: SacredPlaceSentenceState = { culture: "general", era: "MD", fantastic: false, tone: "any" };
 
-export type SacredPlaceField = "culture" | "domain" | "era" | "fantastic" | "tone";
+export type SacredPlaceField = MixField | "culture" | "domain" | "era" | "fantastic" | "tone";
 
 /** The deity state the engine runs for sacred places: always places, any gender, titles, no series. */
 export const sacredPlaceAsDeityState = (state: SacredPlaceSentenceState): DeitySentenceState => ({
@@ -243,7 +246,8 @@ export const sacredPlaceAsDeityState = (state: SacredPlaceSentenceState): DeityS
 
 const SACRED_PLACE_FIELDS: SacredPlaceField[] = ["culture", "domain", "era", "fantastic", "tone"];
 
-export function sacredPlaceSentence(state: SacredPlaceSentenceState): DeitySegment[] {
+
+export function sacredPlaceSentence(state: SacredPlaceSentenceState, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): DeitySegment[] {
   // The deity sentence for places already hides gender and names; drop its kind and series links too.
   const out: DeitySegment[] = [];
   for (const seg of deitySentence(sacredPlaceAsDeityState(state))) {
@@ -255,13 +259,18 @@ export function sacredPlaceSentence(state: SacredPlaceSentenceState): DeitySegme
   }
   // The series link went last; drop the ", " left before it.
   while (typeof out[out.length - 1] === "string" && (out[out.length - 1] as string).trim() === ",") out.pop();
+  // Brief 8 §21.3 and §23.5: the mix switch ends the lens clause, before the tone link.
+  const culture = out.find((seg) => typeof seg !== "string" && seg.field === "culture");
+  const at = out.findIndex((seg) => typeof seg !== "string" && seg.field === "tone");
+  if (culture && typeof culture !== "string" && at > 0) out.splice(at, 0, ...mixClauseFor(state, culture, catalogue), ", ");
   return out;
 }
 
 /** A sacred places state after one choice, with the deity sentence's resets. */
 export function chooseSacredPlace(state: SacredPlaceSentenceState, field: SacredPlaceField, id: string | undefined): SacredPlaceSentenceState {
+  if (isMixField(field)) return chooseMix(state, field, id);
   const next = chooseDeity(sacredPlaceAsDeityState(state), field, id);
-  return { culture: next.culture, ...(next.domain ? { domain: next.domain } : {}), era: next.era, fantastic: next.fantastic, tone: next.tone };
+  return { ...(state.mixed ? { mixed: true as const } : {}), ...(state.dials ? { dials: state.dials } : {}), culture: next.culture, ...(next.domain ? { domain: next.domain } : {}), era: next.era, fantastic: next.fantastic, tone: next.tone };
 }
 
 /** "sacred places · {era} · {culture}", then domain, steampunk or fantastic and tone. */
@@ -274,6 +283,7 @@ export function sacredPlaceHistoryLabel(state: SacredPlaceSentenceState): string
     culture,
     ...(domain ? [domain.label] : []),
     ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
   ].join(" · ");
 }

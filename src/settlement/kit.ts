@@ -3,6 +3,7 @@
 // settlement context once (context.ts) and running the modules already built with it, in order (§6),
 // then applying the kit's rules (§8). The kit has no word lists of its own. No Obsidian imports.
 
+import { fillDialsOf, withDials, type Dials } from "../dials";
 import { fantasyClosed } from "../fantasyGate";
 import { fillModeOf, fillText } from "../fill/batch";
 import type { BiomeCatalogue } from "../biomes";
@@ -94,6 +95,8 @@ export interface KitSafeguards {
 }
 
 export interface KitOptions {
+  /** Brief 8 §7 (M4B): the four dials of a mixed state; unset means the culture. */
+  dials?: Dials;
   /** Wizard retirement brief §5: the biome lookups the kit's pools draw from (a pack can replace a built-in); the built-ins when absent. */
   catalogue?: BiomeCatalogue;
   culture?: string;
@@ -228,6 +231,7 @@ export function kitSummary(o: ResolvedKitOptions, realm: string | null): string 
 
 /** §6: the whole kit. Same options and seed give the same kit. */
 export function generateKit(options: KitOptions): Kit {
+  options = withDials(options);
   // Shared tables brief §6: `real` and `generated` run as placeholders, then one filler pass names the settlement's
   // people, with each label filled once so the founder and saint are the same throughout.
   const fillMode = fillModeOf(options.people);
@@ -235,7 +239,7 @@ export function generateKit(options: KitOptions): Kit {
     const kit = generateKit({ ...options, people: "placeholders" });
     const rng = mulberry32((kit.options.seed ^ 0x5eed5eed) >>> 0);
     const series = new Map<string, string>();
-    const where = { culture: kit.options.culture, era: kit.options.era, region: kit.options.region };
+    const where = { culture: kit.options.culture, era: kit.options.era, region: kit.options.region, ...fillDialsOf(options) };
     const say = (t: string) => fillText(t, fillMode, where, rng, series);
     return {
       ...kit,
@@ -263,7 +267,7 @@ export function generateKit(options: KitOptions): Kit {
   const keep = sectionsFor(o.contents, o.position, o.era);
   // Stellar brief §8: in the future eras the position sets the scale - a station is a star system, anywhere else a planet.
   const kitScale: "Pl" | "Sy" | undefined = isFuture(o.era) ? (o.position === "crossroads" ? "Sy" : "Pl") : undefined;
-  const common = { culture: o.culture, era: o.era, fantastic: o.fantastic, region: o.region, tone: o.tone, people: o.people, vocab: options.vocab, catalogue: options.catalogue, context, ...(kitScale ? { scale: kitScale } : {}) };
+  const common = { dials: options.dials, culture: o.culture, era: o.era, fantastic: o.fantastic, region: o.region, tone: o.tone, people: o.people, vocab: options.vocab, catalogue: options.catalogue, context, ...(kitScale ? { scale: kitScale } : {}) };
 
   // §8.1: no name twice across sections (the road through town and the landmark back-links are
   // the same places by design, §8.2).

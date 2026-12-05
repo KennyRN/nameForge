@@ -5,6 +5,8 @@
 // ‹in any words›, ‹of any tone›, with ‹placeholders for› people". Built as segments like the route
 // sentence. No Obsidian imports.
 
+import { chooseMix, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { mixClauseFor } from "../mixClause";
 import { findColonialCulture } from "../places/colonialCultures";
 import { lensCultureLabel } from "../lens";
 import { registerRoster } from "../lensRosters";
@@ -45,7 +47,7 @@ import {
 registerRoster("waters", WATERS_CULTURES);
 registerRoster("waters5a", WATERS_CULTURES);
 
-export interface WatersSentenceState {
+export interface WatersSentenceState extends MixState {
   culture: string;
   /** A kind key; undefined is Any. */
   kind?: string;
@@ -82,7 +84,7 @@ export function defaultWatersState(module: WatersModule): WatersSentenceState {
   };
 }
 
-export type WatersField = "culture" | "kindClass" | "kind" | "era" | "where" | "fantastic" | "region" | "biome" | "tone" | "people" | "series" | "scale" | "medium" | "register";
+export type WatersField = MixField | "culture" | "kindClass" | "kind" | "era" | "where" | "fantastic" | "region" | "biome" | "tone" | "people" | "series" | "scale" | "medium" | "register";
 
 export interface WatersChoice {
   id: string | undefined;
@@ -96,7 +98,7 @@ export interface WatersChoice {
   group?: string;
 }
 
-export type WatersSegment = string | { field: WatersField; text: string; title: string; choices: WatersChoice[]; current: string | undefined; fixed?: boolean };
+export type WatersSegment = string | { field: WatersField; text: string; title: string; choices: WatersChoice[]; current: string | undefined; fixed?: boolean; muted?: boolean };
 
 const PEOPLE_TEXT: Record<GroupPeople, string> = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
 const WHERE_TEXT: Record<WatersWhere, string> = { home: "on home shores", new: "on newly explored shores", settled: "on settled shores" };
@@ -194,7 +196,7 @@ export function watersSentence(state: WatersSentenceState, module: WatersModule,
     else out.push(", ");
     if (lens!.region) {
       out.push(asSegment(lens!.region, "region"));
-    } else {
+    } else if (!state.mixed) {
       out.push({
         field: "biome",
         text: watersBiomeText(state.biome, catalogue),
@@ -203,8 +205,11 @@ export function watersSentence(state: WatersSentenceState, module: WatersModule,
         current: state.biome,
       });
     }
-    out.push(", ");
+    // Mixed, the land link of the dials' clause stands in for the biome link.
+    if (!(state.mixed && !lens!.region)) out.push(", ");
   }
+  // Brief 8 §21.3: the mix switch ends the lens clause; mixed, it opens the dials' clause.
+  if (lens) out.push(...mixClauseFor(state, lens.culture!, catalogue), ", ");
   out.push({
     field: "tone",
     text: TONE_PHRASES[state.tone],
@@ -246,6 +251,7 @@ export function watersSentenceText(segments: WatersSegment[]): string {
 
 /** §2.4: a state after one choice, with the resets that follow from it. */
 export function chooseWaters(state: WatersSentenceState, field: WatersField, id: string | undefined, module: WatersModule): WatersSentenceState {
+  if (isMixField(field)) return chooseMix(state, field, id);
   let next: WatersSentenceState = { ...state };
   const hyper = module === "hyperspaceCharts";
   const regionShown = showsWatersRegion(state.culture, state.where);
@@ -327,7 +333,8 @@ export function watersHistoryLabel(module: WatersModule, state: WatersSentenceSt
       ...(state.register !== "any" && register ? [register.label] : []),
       ...(state.medium === "wind" ? ["like the wind"] : state.medium === "both" ? ["sea or wind"] : []),
       ...(kind ? [kind.plural] : []),
-      ...(state.tone !== "any" ? [state.tone] : []),
+      ...mixHistory(state),
+    ...(state.tone !== "any" ? [state.tone] : []),
       ...(state.series ? ["series"] : []),
     ].join(" · ");
   }

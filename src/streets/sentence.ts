@@ -3,6 +3,9 @@
 // words as variants›, ‹of any tone›, with ‹placeholders for› people and places, ‹each one separate›".
 // Built as segments like the route sentence. No Obsidian imports.
 
+import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
+import { chooseMix, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { mixClauseFor } from "../mixClause";
 import { lensCultureLabel } from "../lens";
 import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
 import { lensClause } from "../lensView";
@@ -13,7 +16,7 @@ import { findRouteCulture, ROUTE_CULTURES, ROUTE_ERAS, routeEraLabel, type Route
 import { fantasticWords, routeRegionText, showsRegion, showsRouteRegion } from "../routes/sentence";
 import { functionsForSize, kindsForSize, sizeLabel, STREET_ANY, STREET_FUNCTIONS, STREET_KINDS, STREET_SIZES, type StreetDialect, type StreetKind, type StreetSize } from "./engine";
 
-export interface StreetSentenceState {
+export interface StreetSentenceState extends MixState {
   culture: string;
   /** A kind key; undefined is Any. */
   kind?: StreetKind;
@@ -40,7 +43,7 @@ export const DEFAULT_STREET_STATE: StreetSentenceState = {
   series: false,
 };
 
-export type StreetField = "culture" | "kind" | "function" | "era" | "fantastic" | "region" | "size" | "dialect" | "tone" | "people" | "series";
+export type StreetField = MixField | "culture" | "kind" | "function" | "era" | "fantastic" | "region" | "size" | "dialect" | "tone" | "people" | "series";
 
 export interface StreetChoice {
   id: string | undefined;
@@ -50,7 +53,7 @@ export interface StreetChoice {
   heading?: string;
 }
 
-export type StreetSegment = string | { field: StreetField; text: string; title: string; choices: StreetChoice[]; current: string | undefined; fixed?: boolean };
+export type StreetSegment = string | { field: StreetField; text: string; title: string; choices: StreetChoice[]; current: string | undefined; fixed?: boolean; muted?: boolean };
 
 const PEOPLE_TEXT: Record<GroupPeople, string> = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
 const SERIES_TEXT = { off: "each one separate", on: "as one town" };
@@ -64,7 +67,7 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? "an" : "a");
 /** §2.2: the kind segment's text ("districts" before its function link). */
 const kindText = (kind: StreetKind | undefined) => (!kind ? STREET_ANY : kind === "districts" ? "districts" : STREET_KINDS.find((k) => k.key === kind)!.plural);
 
-export function streetSentence(state: StreetSentenceState): StreetSegment[] {
+export function streetSentence(state: StreetSentenceState, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): StreetSegment[] {
   const out: StreetSegment[] = [];
   const lens = lensClause("streetNames", state, { cultureTitle: "Naming culture: whose customs the streets follow", regionTitle: "Weights the names towards a region's customs" });
   out.push(asSegment(lens.culture!, "culture"));
@@ -117,6 +120,8 @@ export function streetSentence(state: StreetSentenceState): StreetSegment[] {
     });
     out.push(", ");
   }
+  // Brief 8 §21.3: the mix switch ends the lens clause; mixed, it opens the dials' clause.
+  if (lens) out.push(...mixClauseFor(state, lens.culture!, catalogue), ", ");
   out.push({
     field: "tone",
     text: TONE_PHRASES[state.tone],
@@ -154,6 +159,7 @@ export function streetSentenceText(segments: StreetSegment[]): string {
 
 /** §2.3: a state after one choice, with the resets that follow from it. */
 export function chooseStreet(state: StreetSentenceState, field: StreetField, id: string | undefined): StreetSentenceState {
+  if (isMixField(field)) return chooseMix(state, field, id);
   let next: StreetSentenceState = { ...state };
   switch (field) {
     case "culture":
@@ -209,6 +215,7 @@ export function streetHistoryLabel(state: StreetSentenceState): string {
     sizeLabel(state.size, state.era),
     ...(state.region && showsRouteRegion(state) ? [regionPhrase(state.region)] : []),
     ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["one town"] : []),
   ].join(" · ");

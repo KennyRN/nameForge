@@ -4,6 +4,7 @@
 // Words come from the shared settlement pools (settlement/vocab.ts, with vocabulary packs); colours
 // from group names, saints from group names, places from the route engine. No Obsidian imports.
 
+import { fillDialsOf, withDials, type Dials } from "../dials";
 import { WordSpread, isHighFantasy, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
@@ -163,6 +164,8 @@ export const defaultDeitySafeguards = (): GroupSafeguards => ({ block: DEITY_DAT
 // ── Options and results ─────────────────────────────────────────────────────
 
 export interface DeityOptions {
+  /** Brief 8 §7 (M4B): the four dials of a mixed state; unset means the culture. */
+  dials?: Dials;
   /** Northern Europe brief 5d: false keeps the module's own draw (the other modules that read this one for their pools). */
   signature?: boolean;
   /** Wizard retirement brief §5: the biome lookups the town pools draw from; the built-ins when absent. */
@@ -519,6 +522,7 @@ const takesFrames = (options: DeityOptions): boolean => !(options.signature === 
 
 /** §7: a batch of unique deity, pantheon and sacred place names; with series on, one pantheon (§8). */
 function generateDeityNamesUnmended(options: DeityOptions): DeityBatch {
+  options = withDials(options);
   const batch = generateDeityNamesCore(options);
   // Northern Europe brief 5d: a core culture's own frames take their share of the deities' names. A chosen kind (a pantheon, a sacred place), a
   // domain, a gender, a name pack or placeholders, a pantheon (series) and the tests' forms keep the module's own draw.
@@ -535,7 +539,7 @@ function generateDeityNamesUnmended(options: DeityOptions): DeityBatch {
     let out = text;
     // A settlement name that carries a real god's name or a blocked word ("Shrine of Mars") is drawn again.
     for (let k = 0; k < 12; k++) {
-      out = fillSlots(text.replace(/\[place\]/g, "[town]"), { culture: requested, era, mode: "real", rng: mulberry32((batch.seed ^ ((i + 1) * 2654435761) ^ (k * 40503)) >>> 0), settlementPlaces: true } as never);
+      out = fillSlots(text.replace(/\[place\]/g, "[town]"), { culture: requested, era, mode: "real", rng: mulberry32((batch.seed ^ ((i + 1) * 2654435761) ^ (k * 40503)) >>> 0), settlementPlaces: true, ...fillDialsOf(options) } as never);
       if (ok(deityCapitals(out))) return out;
     }
     return out;

@@ -3,6 +3,9 @@
 // ‹anywhere›, ‹of any tone›, with ‹placeholders for› people and places, ‹each one separate›".
 // Built as segments like the inn sentence. No Obsidian imports.
 
+import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
+import { chooseMix, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { mixClauseFor } from "../mixClause";
 import { lensCultureLabel } from "../lens";
 import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
 import { lensClause } from "../lensView";
@@ -14,7 +17,7 @@ import { findRouteCulture, ROUTE_CULTURES, ROUTE_ERAS, routeEraLabel, type Route
 import { fantasticWords, routeRegionText, showsRouteRegion } from "../routes/sentence";
 import { BUILDING_ANY, BUILDING_KINDS, buildingKindsOffered, type BuildingKind } from "./engine";
 
-export interface BuildingSentenceState {
+export interface BuildingSentenceState extends MixState {
   culture: string;
   /** A kind key; undefined is Any. */
   kind?: BuildingKind;
@@ -37,7 +40,7 @@ export const DEFAULT_BUILDING_STATE: BuildingSentenceState = {
   series: false,
 };
 
-export type BuildingField = "culture" | "kind" | "era" | "fantastic" | "region" | "setting" | "tone" | "people" | "series";
+export type BuildingField = MixField | "culture" | "kind" | "era" | "fantastic" | "region" | "setting" | "tone" | "people" | "series";
 
 export interface BuildingChoice {
   id: string | undefined;
@@ -47,13 +50,13 @@ export interface BuildingChoice {
   heading?: string;
 }
 
-export type BuildingSegment = string | { field: BuildingField; text: string; title: string; choices: BuildingChoice[]; current: string | undefined; fixed?: boolean };
+export type BuildingSegment = string | { field: BuildingField; text: string; title: string; choices: BuildingChoice[]; current: string | undefined; fixed?: boolean; muted?: boolean };
 
 const PEOPLE_TEXT: Record<GroupPeople, string> = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
 const SERIES_TEXT = { off: "each one separate", on: "as one town" };
 const settingText = (key: InnSetting) => INN_SETTINGS.find((s) => s.key === key)!.text;
 
-export function buildingSentence(state: BuildingSentenceState): BuildingSegment[] {
+export function buildingSentence(state: BuildingSentenceState, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): BuildingSegment[] {
   const out: BuildingSegment[] = [];
   const lens = lensClause("buildingNames", state, { cultureTitle: "Naming culture: whose customs the buildings follow", regionTitle: "Weights the names towards a region's customs" });
   out.push(asSegment(lens.culture!, "culture"));
@@ -82,6 +85,8 @@ export function buildingSentence(state: BuildingSentenceState): BuildingSegment[
     current: state.setting,
   });
   out.push(", ");
+  // Brief 8 §21.3: the mix switch ends the lens clause; mixed, it opens the dials' clause.
+  if (lens) out.push(...mixClauseFor(state, lens.culture!, catalogue), ", ");
   out.push({
     field: "tone",
     text: TONE_PHRASES[state.tone],
@@ -119,6 +124,7 @@ export function buildingSentenceText(segments: BuildingSegment[]): string {
 
 /** §2.3: a state after one choice, with the resets that follow from it. */
 export function chooseBuilding(state: BuildingSentenceState, field: BuildingField, id: string | undefined): BuildingSentenceState {
+  if (isMixField(field)) return chooseMix(state, field, id);
   let next: BuildingSentenceState = { ...state };
   switch (field) {
     case "culture":
@@ -167,6 +173,7 @@ export function buildingHistoryLabel(state: BuildingSentenceState): string {
     ...(state.setting !== "anywhere" ? [settingText(state.setting)] : []),
     ...(state.region && showsRouteRegion(state) ? [regionPhrase(state.region)] : []),
     ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["one town"] : []),
   ].join(" · ");

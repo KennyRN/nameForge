@@ -3,6 +3,9 @@
 // ‹the whole settlement› in ‹standard› detail, with ‹placeholders for› people and places".
 // Built as segments like the route, street, inn and building sentences. No Obsidian imports.
 
+import { chooseMix, isMixField, type MixField, type MixState } from "../mixSentence";
+import { mixClauseFor } from "../mixClause";
+import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { lensCultureLabel } from "../lens";
 import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
 import { lensClause } from "../lensView";
@@ -13,7 +16,7 @@ import { fantasticWords, routeRegionText, showsRouteRegion } from "../routes/sen
 import { sizeLabel } from "../streets/engine";
 import { KIT_CONTENTS, KIT_DETAILS, KIT_POSITIONS, KIT_SIZES, positionText, type KitContents, type KitDetail, type KitPosition, type KitSize } from "./kit";
 
-export interface KitSentenceState {
+export interface KitSentenceState extends MixState {
   culture: string;
   era: RouteEra;
   fantastic: boolean;
@@ -38,7 +41,7 @@ export const DEFAULT_KIT_STATE: KitSentenceState = {
   people: "real",
 };
 
-export type KitField = "culture" | "era" | "fantastic" | "region" | "size" | "position" | "tone" | "contents" | "detail" | "people";
+export type KitField = MixField | "culture" | "era" | "fantastic" | "region" | "size" | "position" | "tone" | "contents" | "detail" | "people";
 
 export interface KitChoice {
   id: string | undefined;
@@ -48,11 +51,11 @@ export interface KitChoice {
   heading?: string;
 }
 
-export type KitSegment = string | { field: KitField; text: string; title: string; choices: KitChoice[]; current: string | undefined; fixed?: boolean };
+export type KitSegment = string | { field: KitField; text: string; title: string; choices: KitChoice[]; current: string | undefined; fixed?: boolean; muted?: boolean };
 
 const PEOPLE_TEXT: Record<GroupPeople, string> = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
 
-export function kitSentence(state: KitSentenceState): KitSegment[] {
+export function kitSentence(state: KitSentenceState, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): KitSegment[] {
   const out: KitSegment[] = [];
   const lens = lensClause("settlementKit", state, { cultureTitle: "Naming culture: whose customs the settlement follows", regionTitle: "Weights the names towards a region's customs" });
   // §2.2: "A" becomes "An" before a vowel.
@@ -80,7 +83,8 @@ export function kitSentence(state: KitSentenceState): KitSegment[] {
     choices: KIT_POSITIONS.map((p) => ({ id: p.key, label: positionText(p.key, state.era) })),
     current: state.position,
   });
-  out.push(", ");
+  // Brief 8 §21.3 and §23.5: the mix switch ends the lens clause.
+  out.push(", ", ...mixClauseFor(state, lens.culture!, catalogue), ", ");
   out.push({
     field: "tone",
     text: TONE_PHRASES[state.tone],
@@ -124,6 +128,7 @@ export function kitSentenceText(segments: KitSegment[]): string {
 
 /** §2: a state after one choice, with the resets that follow from it. */
 export function chooseKit(state: KitSentenceState, field: KitField, id: string | undefined): KitSentenceState {
+  if (isMixField(field)) return chooseMix(state, field, id);
   let next: KitSentenceState = { ...state };
   switch (field) {
     case "culture":

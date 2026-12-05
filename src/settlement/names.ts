@@ -242,7 +242,9 @@ export function fillSettlementNames<T extends NameGenerateResult>(result: T, opt
   let out = result;
   // Brief 8 §7: the people and holy dials fill the people and holy roles; each unset one follows the culture the setting reads its people from.
   const d = options.dials;
-  const dials = d && (d.people !== undefined || d.holy !== undefined || d.land !== undefined) ? { people: d.people, holy: d.holy, land: d.land, lens: where.culture } : undefined;
+  // "britain" is the settlement names' own key for the British; the people and holy tables know it as Norman & British.
+  const lensKey = (k: string | undefined) => (k === "britain" ? "norman-british" : k);
+  const dials = d && (d.people !== undefined || d.holy !== undefined || d.land !== undefined) ? { people: lensKey(d.people), holy: lensKey(d.holy), land: d.land, lens: where.culture } : undefined;
   for (const step of plan) out = fillPeopleBatch(out, step.mode, { ...where, ...(dials ? { dials } : {}), onlyLabels: step.labels });
   return out;
 }

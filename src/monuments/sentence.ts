@@ -3,6 +3,9 @@
 // tone›, with ‹placeholders for› people and places, ‹on their own›, ‹each one separate›". Built as
 // segments like the buildings sentence. No Obsidian imports.
 
+import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
+import { chooseMix, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { mixClauseFor } from "../mixClause";
 import { lensCultureLabel } from "../lens";
 import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
 import { lensClause } from "../lensView";
@@ -15,7 +18,7 @@ import { fantasticWords, routeRegionText, showsRouteRegion } from "../routes/sen
 import { MONUMENT_ANY, MONUMENT_KINDS, monumentKindsOffered, type MonumentKind } from "./engine";
 import { MONUMENT_NAMES_HISTORY_NAME } from "../sections";
 
-export interface MonumentSentenceState {
+export interface MonumentSentenceState extends MixState {
   culture: string;
   /** A kind key; undefined is Any. */
   kind?: MonumentKind;
@@ -41,7 +44,7 @@ export const DEFAULT_MONUMENT_STATE: MonumentSentenceState = {
   series: false,
 };
 
-export type MonumentField = "culture" | "kind" | "era" | "fantastic" | "region" | "setting" | "tone" | "people" | "nearby" | "series";
+export type MonumentField = MixField | "culture" | "kind" | "era" | "fantastic" | "region" | "setting" | "tone" | "people" | "nearby" | "series";
 
 export interface MonumentChoice {
   id: string | undefined;
@@ -51,14 +54,14 @@ export interface MonumentChoice {
   heading?: string;
 }
 
-export type MonumentSegment = string | { field: MonumentField; text: string; title: string; choices: MonumentChoice[]; current: string | undefined; fixed?: boolean };
+export type MonumentSegment = string | { field: MonumentField; text: string; title: string; choices: MonumentChoice[]; current: string | undefined; fixed?: boolean; muted?: boolean };
 
 const PEOPLE_TEXT: Record<GroupPeople, string> = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
 const NEARBY_TEXT = { off: "on their own", on: "with what's named after them" };
 const SERIES_TEXT = { off: "each one separate", on: "as one town" };
 const settingText = (key: InnSetting) => INN_SETTINGS.find((s) => s.key === key)!.text;
 
-export function monumentSentence(state: MonumentSentenceState): MonumentSegment[] {
+export function monumentSentence(state: MonumentSentenceState, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): MonumentSegment[] {
   const out: MonumentSegment[] = [];
   const lens = lensClause("monumentNames", state, { cultureTitle: "Naming culture: whose customs the monuments follow", regionTitle: "Weights the names towards a region's customs" });
   out.push(asSegment(lens.culture!, "culture"));
@@ -87,6 +90,8 @@ export function monumentSentence(state: MonumentSentenceState): MonumentSegment[
     current: state.setting,
   });
   out.push(", ");
+  // Brief 8 §21.3: the mix switch ends the lens clause; mixed, it opens the dials' clause.
+  if (lens) out.push(...mixClauseFor(state, lens.culture!, catalogue), ", ");
   out.push({
     field: "tone",
     text: TONE_PHRASES[state.tone],
@@ -135,6 +140,7 @@ export function monumentSentenceText(segments: MonumentSegment[]): string {
 
 /** §2.3: a state after one choice, with the resets that follow from it. */
 export function chooseMonument(state: MonumentSentenceState, field: MonumentField, id: string | undefined): MonumentSentenceState {
+  if (isMixField(field)) return chooseMix(state, field, id);
   let next: MonumentSentenceState = { ...state };
   switch (field) {
     case "culture":
@@ -187,6 +193,7 @@ export function monumentHistoryLabel(state: MonumentSentenceState): string {
     ...(state.setting !== "anywhere" ? [settingText(state.setting)] : []),
     ...(state.region && showsRouteRegion(state) ? [regionPhrase(state.region)] : []),
     ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["one town"] : []),
     ...(state.nearby ? ["named after"] : []),

@@ -337,9 +337,9 @@ test("line-up §2.2: the deities kind link has no sacred places; kind Any never 
 });
 
 test("line-up §2.3: the sacred places sentence; a domain the era lacks resets", () => {
-  assert.equal(deitySentenceText(sacredPlaceSentence(DEFAULT_SACRED_PLACE_STATE)), "General-themed sacred places of any domain, of the medieval era, in a historic or low fantasy world, of any tone.");
+  assert.equal(deitySentenceText(sacredPlaceSentence(DEFAULT_SACRED_PLACE_STATE)), "General-themed sacred places of any domain, of the medieval era, in a historic or low fantasy world, as one culture, of any tone.");
   const fields = sacredPlaceSentence(DEFAULT_SACRED_PLACE_STATE).filter((s) => typeof s !== "string").map((s) => (s as { field: string }).field);
-  assert.deepEqual(fields, ["culture", "domain", "era", "fantastic", "tone"]);
+  assert.deepEqual(fields, ["culture", "domain", "era", "fantastic", "mix", "tone"]);
   assert.equal(chooseSacredPlace({ ...DEFAULT_SACRED_PLACE_STATE, era: "ST", fantastic: true, domain: "steampunk" }, "era", "MD").domain, undefined);
 });
 

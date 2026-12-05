@@ -3,6 +3,9 @@
 // house word›, ‹of any tone›, with ‹placeholders for› people and places, ‹each one separate›".
 // Built as segments like the route and street sentences. No Obsidian imports.
 
+import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
+import { chooseMix, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { mixClauseFor } from "../mixClause";
 import { lensCultureLabel } from "../lens";
 import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
 import { lensClause } from "../lensView";
@@ -13,7 +16,7 @@ import { findRouteCulture, ROUTE_CULTURES, ROUTE_ERAS, routeEraLabel, type Route
 import { fantasticWords, routeRegionText, showsRouteRegion } from "../routes/sentence";
 import { hasSignTradition, INN_ANY, INN_FORMS, INN_KINDS, INN_SETTINGS, innKindsOffered, type InnForm, type InnKind, type InnSetting } from "./engine";
 
-export interface InnSentenceState {
+export interface InnSentenceState extends MixState {
   culture: string;
   /** A kind key; undefined is Any. */
   kind?: InnKind;
@@ -38,7 +41,7 @@ export const DEFAULT_INN_STATE: InnSentenceState = {
   series: false,
 };
 
-export type InnField = "culture" | "kind" | "era" | "fantastic" | "region" | "setting" | "form" | "tone" | "people" | "series";
+export type InnField = MixField | "culture" | "kind" | "era" | "fantastic" | "region" | "setting" | "form" | "tone" | "people" | "series";
 
 export interface InnChoice {
   id: string | undefined;
@@ -48,7 +51,7 @@ export interface InnChoice {
   heading?: string;
 }
 
-export type InnSegment = string | { field: InnField; text: string; title: string; choices: InnChoice[]; current: string | undefined; fixed?: boolean };
+export type InnSegment = string | { field: InnField; text: string; title: string; choices: InnChoice[]; current: string | undefined; fixed?: boolean; muted?: boolean };
 
 const PEOPLE_TEXT: Record<GroupPeople, string> = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
 const SERIES_TEXT = { off: "each one separate", on: "as one town" };
@@ -57,7 +60,7 @@ const settingText = (key: InnSetting) => INN_SETTINGS.find((s) => s.key === key)
 /** §2.2: the form link shows for cultures with an English sign tradition. */
 export const showsForm = (state: Pick<InnSentenceState, "culture">) => hasSignTradition(state.culture);
 
-export function innSentence(state: InnSentenceState): InnSegment[] {
+export function innSentence(state: InnSentenceState, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): InnSegment[] {
   const out: InnSegment[] = [];
   const lens = lensClause("innNames", state, { cultureTitle: "Naming culture: whose customs the houses follow", regionTitle: "Weights the names towards a region's customs" });
   out.push(asSegment(lens.culture!, "culture"));
@@ -96,6 +99,8 @@ export function innSentence(state: InnSentenceState): InnSegment[] {
     });
     out.push(", ");
   }
+  // Brief 8 §21.3: the mix switch ends the lens clause; mixed, it opens the dials' clause.
+  if (lens) out.push(...mixClauseFor(state, lens.culture!, catalogue), ", ");
   out.push({
     field: "tone",
     text: TONE_PHRASES[state.tone],
@@ -133,6 +138,7 @@ export function innSentenceText(segments: InnSegment[]): string {
 
 /** §2.3: a state after one choice, with the resets that follow from it. */
 export function chooseInn(state: InnSentenceState, field: InnField, id: string | undefined): InnSentenceState {
+  if (isMixField(field)) return chooseMix(state, field, id);
   let next: InnSentenceState = { ...state };
   switch (field) {
     case "culture":
@@ -187,6 +193,7 @@ export function innHistoryLabel(state: InnSentenceState): string {
     ...(state.setting !== "anywhere" ? [settingText(state.setting)] : []),
     ...(state.region && showsRouteRegion(state) ? [regionPhrase(state.region)] : []),
     ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["one town"] : []),
   ].join(" · ");

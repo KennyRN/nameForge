@@ -3,6 +3,9 @@
 // for› people and places, ‹each one separate›". Built as segments like the group sentence.
 // No Obsidian imports.
 
+import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
+import { chooseMix, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { mixClauseFor } from "../mixClause";
 import { lensCultureLabel } from "../lens";
 import { regionPhrase } from "../colonialSentence";
 import { registerRoster } from "../lensRosters";
@@ -33,7 +36,7 @@ registerRoster("route", ROUTE_CULTURES);
 /** Northern Europe brief 5a: route names also offer Welsh, Scottish, Irish, Cornish, Scandinavian and German. */
 registerRoster("route5a", NORTH_CULTURES);
 
-export interface RouteSentenceState {
+export interface RouteSentenceState extends MixState {
   culture: string;
   /** A kind key; undefined is Any. */
   kind?: string;
@@ -59,7 +62,7 @@ export const DEFAULT_ROUTE_STATE: RouteSentenceState = {
   series: false,
 };
 
-export type RouteField = "scale" | "ftl" | "culture" | "kind" | "era" | "fantastic" | "region" | "tone" | "people" | "series";
+export type RouteField = MixField | "scale" | "ftl" | "culture" | "kind" | "era" | "fantastic" | "region" | "tone" | "people" | "series";
 
 export interface RouteChoice {
   id: string | undefined;
@@ -70,7 +73,7 @@ export interface RouteChoice {
   heading?: string;
 }
 
-export type RouteSegment = string | { field: RouteField; text: string; title: string; choices: RouteChoice[]; current: string | undefined; fixed?: boolean };
+export type RouteSegment = string | { field: RouteField; text: string; title: string; choices: RouteChoice[]; current: string | undefined; fixed?: boolean; muted?: boolean };
 
 const PEOPLE_TEXT: Record<GroupPeople, string> = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
 const SERIES_TEXT = { off: "each one separate", on: "as one network" };
@@ -86,7 +89,7 @@ export const showsRouteRegion = (state: Pick<RouteSentenceState, "culture">) => 
 /** §2.2: "across all of Britain", or "in the North". */
 export const routeRegionText = (region: string | undefined) => (region ? `in ${regionPhrase(region)}` : "across all of Britain");
 
-export function routeSentence(state: RouteSentenceState): RouteSegment[] {
+export function routeSentence(state: RouteSentenceState, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): RouteSegment[] {
   const out: RouteSegment[] = [];
   const lens = lensClause("routeNames", state, { cultureTitle: "Naming culture: whose customs the routes follow", regionTitle: "Weights the routes towards a region's customs" });
   out.push(asSegment(lens.culture!, "culture"));
@@ -131,6 +134,8 @@ export function routeSentence(state: RouteSentenceState): RouteSegment[] {
     out.push(asSegment(lens.region, "region"));
     out.push(", ");
   }
+  // Brief 8 §21.3: the mix switch ends the lens clause; mixed, it opens the dials' clause.
+  if (lens) out.push(...mixClauseFor(state, lens.culture!, catalogue), ", ");
   out.push({
     field: "tone",
     text: TONE_PHRASES[state.tone],
@@ -168,6 +173,7 @@ export function routeSentenceText(segments: RouteSegment[]): string {
 
 /** §2.3: a state after one choice, with the resets that follow from it. */
 export function chooseRoute(state: RouteSentenceState, field: RouteField, id: string | undefined): RouteSentenceState {
+  if (isMixField(field)) return chooseMix(state, field, id);
   let next: RouteSentenceState = { ...state };
   switch (field) {
     case "culture":
@@ -221,6 +227,7 @@ export function routeHistoryLabel(state: RouteSentenceState): string {
     ...(state.region && showsRouteRegion(state) ? [regionPhrase(state.region)] : []),
     ...(kind ? [kind.plural] : []),
     ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["network"] : []),
     ...(showsScale(state.era, state.kind) && state.scale && state.scale !== "any" ? [scaleLabel(state.scale).toLowerCase()] : []),

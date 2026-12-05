@@ -282,12 +282,12 @@ const field = (state: RouteSentenceState, f: string) => routeSentence(state).fin
 test("§15.8: the default sentence's plain text", () => {
   assert.equal(
     routeSentenceText(routeSentence(DEFAULT_ROUTE_STATE)),
-    "Norman & British routes of any kind of the medieval era, in a historic or low fantasy world, across all of Britain, of any tone, with real-world names for people and places, each one separate.",
+    "Norman & British routes of any kind of the medieval era, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   const north = chooseRoute(chooseRoute(chooseRoute(chooseRoute(DEFAULT_ROUTE_STATE, "region", "NTH"), "kind", "drove"), "people", "invented"), "series", "on");
   assert.equal(
     routeSentenceText(routeSentence(north)),
-    "Norman & British droves and tracks of the medieval era, in a historic or low fantasy world, in the North, of any tone, with invented people and places, as one network.",
+    "Norman & British droves and tracks of the medieval era, in a historic or low fantasy world, in the North, as one culture, of any tone, with invented people and places, as one network.",
   );
 });
 
@@ -340,7 +340,7 @@ test("§15.8: presets round-trip; a kind not offered in the era is reported and 
   const preset: RoutePreset = {
     packName: "Northern droves",
     setting: "",
-    description: "Norman & British droves and tracks of the medieval era, in a realistic world, in the North, of any tone, with invented people and places, each one separate.",
+    description: "Norman & British droves and tracks of the medieval era, in a realistic world, in the North, as one culture, of any tone, with invented people and places, each one separate.",
     culture: "norman-british",
     region: "NTH",
     routeKind: "drove",
