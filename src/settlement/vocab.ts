@@ -3,6 +3,8 @@
 // words to them. Route names reads these pools, and every later settlement module will too.
 // No Obsidian imports.
 
+import LENS from "../data/lens.json";
+import { isHighFantasy } from "../styleFaults";
 import { creatureAllowed, styleAllows, styleFor, styleWords, type StyleRoute } from "../styleLayer";
 import { VOCAB_FILE as vocabData } from "../tableData";
 import { CELTIC_MIX, CELTIC_MIX_WEIGHT } from "../northData";
@@ -42,6 +44,8 @@ export interface VocabEntry {
   rt?: string;
   /** Seas and coasts brief §3.4: a biome tag, weighted by the chosen biome (and the region tag `rt` by region). */
   bt?: string;
+  /** Brief 8 §4.4: a colour's register, `plain` or `rich`; rich colours are drawn at `lexicon.richPlaceShare` outside high fantasy and the grand and strange tones. */
+  reg?: "plain" | "rich";
   /** Streets brief §7.2: the district functions a fixed district name serves ("any": every one). */
   fn?: string[];
   /** Inns brief §3: themes (rural, urban, maritime, road, magical). */
@@ -422,3 +426,8 @@ export const VOCABULARY_PACK_TEMPLATE = [
   "",
   ...POOL_NAMES.flatMap((p) => [`## ${p}`, ""]),
 ].join("\n");
+
+/** Brief 8 §4.4 (M4D): the weight multiplier of a rich colour in place names: full in high fantasy and under the grand or strange tone, a fifth otherwise. */
+const RICH_SHARE = (LENS as unknown as { lexicon: { richPlaceShare: number } }).lexicon.richPlaceShare;
+export const richPlaceX = (e: { reg?: string }, where: { era?: string; fantastic?: boolean; tone?: string }): number =>
+  e.reg === "rich" && !isHighFantasy(where) && where.tone !== "grand" && where.tone !== "strange" ? RICH_SHARE : 1;

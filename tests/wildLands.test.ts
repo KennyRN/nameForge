@@ -103,7 +103,8 @@ test("pools: every pool of wilds-pools.json is in settlement-vocab.json, unchang
   const added = JSON.parse(readFileSync("tests/fixtures/wilds-pools.json", "utf8")).pools as Record<string, { entries: unknown[] }>;
   assert.equal(Object.keys(added).length, 51);
   // Style tables brief, batch 7a-1: the fixture's old `h: true` mark now reads as the styles that draw the entry (tested in styleLayer.test.ts); everything else is unchanged.
-  const unmarked = (entries: unknown[]) => entries.map((e) => { const { h, sty, ...rest } = e as { h?: boolean; sty?: string[] }; return { ...rest, ...(h === false ? { h } : {}), ...(h || sty ? { fantastic: true } : {}) }; });
+  // Brief 8 §4.4 (M4D): the plain and rich register of the place colours; the rich colours are new words, so the comparison keeps the plain ones and leaves the `reg` mark out.
+  const unmarked = (entries: unknown[]) => entries.filter((e) => (e as { reg?: string }).reg !== "rich").map((e) => { const { h, sty, reg: _reg, ...rest } = e as { h?: boolean; sty?: string[]; reg?: string }; return { ...rest, ...(h === false ? { h } : {}), ...(h || sty ? { fantastic: true } : {}) }; });
   for (const [name, pool] of Object.entries(added)) assert.deepEqual(unmarked(pools[name].entries), unmarked(pool.entries), name);
   // 253 earlier pools, the 51 wild pools, and monuments and statues' 27 less the two building monument pools it took over
   // (docs/monuments-and-statues-brief.md §4, §10).
@@ -150,7 +151,7 @@ test("sentence: the default reads as the brief's example, and resets follow §2.
   const state = defaultWildsState("mountainNames");
   assert.equal(
     wildsSentenceText(wildsSentence(state, "mountainNames")),
-    "Norman & British all mountain features of any kind of the medieval era, in home country, in a historic or low fantasy world, across all of Britain, of any tone, with real-world names for people and places, each one separate.",
+    "Norman & British all mountain features of any kind of the medieval era, in home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   assert.equal(defaultWildsState("desertNames").culture, "general");
   // Biome shows instead of region for other cultures and for new country, and never offers a biome the module doesn't.

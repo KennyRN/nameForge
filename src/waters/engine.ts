@@ -44,7 +44,7 @@ import { NORTH_CULTURES, readsRegions, ROUTE_ERAS, routePlace, routeFolk, routeK
 import { hasSpaceBlock } from "../space/safeguards";
 import { SPACE_DATA, type ScaleChoice, type SpaceScale } from "../space/scale";
 import { dropStarWord, drawStarOfKind, type StarKind } from "../space/stars";
-import { BUILT_IN_VOCAB, cultureAllowed, poolEntries, type VocabEntry, type Vocabulary } from "../settlement/vocab";
+import { BUILT_IN_VOCAB, cultureAllowed, poolEntries, richPlaceX, type VocabEntry, type Vocabulary } from "../settlement/vocab";
 import { generateVesselNames } from "../vessels/engine";
 import { kindInClass, type PlaceClass } from "../places/classes";
 import { biomeForFill, drawKind, sourceFor, type KindSources } from "../places/sources";
@@ -342,7 +342,7 @@ function vocabPoolAll(ctx: Ctx, pool: string): [VocabEntry, number][] {
     .filter(([e]) => !(ctx.culture.sensitive && LIGHT_OR_GRIM(e.t)))
     // Brief 8 §22.3: with a land chosen, a land word (animal, tree, plant, crop) is drawn only if it is tagged for that biome.
     .filter(([e]) => !(ctx.dials?.land && isLandPool(pool)) || (!!e.bt && biomeMult(ctx, e.bt) >= 1))
-    .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone) * regionMult(ctx, e.rt) * biomeMult(ctx, e.bt)])
+    .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone) * regionMult(ctx, e.rt) * biomeMult(ctx, e.bt) * richPlaceX(e, ctx)])
     .filter(([, n]) => n > 0);
 }
 

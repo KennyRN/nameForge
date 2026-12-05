@@ -4876,5 +4876,9 @@
    ],
    "reason": "Indian family names are made from the son-of and daughter-of forms and place forms, so that no caste-marking surname gets in (the caste safeguard); the module has no surname list of its own for Indian."
   }
+ },
+ "lexicon": {
+  "$comment": "Brief 8 §4.4 and §15 (M4D): the rich place colours (the lexicon's heraldic and jewel colours) are drawn at this share of their weight in place names, except in high fantasy and under the grand or strange tone.",
+  "richPlaceShare": 0.2
  }
 }

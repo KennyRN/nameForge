@@ -131,10 +131,12 @@ function buildWords() {
   const WORDS = wordRows();
   // ── Words: the vocabulary pools, and the own fills of the 6b–6d cultures ───────────────────────────────────────────────────────────────────
 
-  const wordEntry = (row: WordRow): Rec => {
+  const wordEntry = (row: WordRow, poolName?: string): Rec => {
     const { forms, id: _id, cat: _cat, pool: _pool, ...rest } = row as WordRow & { id?: string; cat?: string };
-    const e: Rec = { w: forms.sg };
-    if (forms.pl !== undefined) e.pl = forms.pl;
+    // Brief 8 §4.4: a direction is one concept with forms; the `directionAdj` pool reads its adjective.
+    const adj = poolName === "directionAdj" ? (forms as { adj?: string }).adj : undefined;
+    const e: Rec = { w: adj ?? forms.sg };
+    if (forms.pl !== undefined && adj === undefined) e.pl = forms.pl;
     if (typeof rest.rt === "string") rest.rt = oldTag("region", rest.rt);
     if (rest.bt !== undefined) rest.bt = oldTag("biome", rest.bt as string | string[]);
     return { ...e, ...rest };
@@ -148,8 +150,8 @@ function buildWords() {
       const [name, culture] = p.split("@");
       const pool = pools[name];
       if (!pool) continue;
-      if (culture) ((pool.cultureExtra ??= {})[culture] ??= []).push(wordEntry(row));
-      else pool.entries.push(wordEntry(row));
+      if (culture) ((pool.cultureExtra ??= {})[culture] ??= []).push(wordEntry(row, name));
+      else pool.entries.push(wordEntry(row, name));
     }
   }
   /** Tier 6b–6d: a culture's own words by kind ("Oak@ft": the landscapes it is drawn in, as the module letters). */

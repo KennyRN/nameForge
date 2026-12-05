@@ -63,6 +63,7 @@ export const KEY_DOC = {
     christian: "true: only Christian states; false: never Christian.",
   },
   word: {
+    reg: "The register of a colour: plain (the colours real place names use) or rich (the lexicon's heraldic and jewel colours, drawn at a fifth of their weight outside high fantasy and the grand and strange tones).",
     pos: "Where an affix form goes in a name, before or after (British affixes and the colonial city affix).",
     slot: "The slot category an affix form fills (British affix forms that name one).",
     var: "The variant word a colonial prefix form goes with (\"strath\" for the prefix \"Strath\").",

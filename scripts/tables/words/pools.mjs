@@ -77,6 +77,27 @@ export function rowToEntry(row) {
 }
 const ROW_ONLY = ["id", "cat", "pool", "forms"];
 
+/**
+ * Brief 8 §4.4 (M4D): directions are one concept with forms: "North" holds the adjective "Northern", which the `directionAdj` pool reads. The adjective rows fold into the
+ * rows of the same direction, in the order of the `direction` pool, so both pools draw as before.
+ */
+const ADJ_OF = { North: "Northern", South: "Southern", East: "Eastern", West: "Western" };
+function mergeDirections(rows) {
+  const adjRows = new Map();
+  for (const r of rows) if (r.owners.length === 1 && r.owners[0] === "directionAdj") adjRows.set(r.entry.forms.sg, r);
+  const out = [];
+  for (const r of rows) {
+    if (adjRows.has(r.entry.forms.sg) && r.owners.length === 1 && r.owners[0] === "directionAdj") continue;
+    const adj = r.owners.length === 1 && r.owners[0] === "direction" ? ADJ_OF[r.entry.forms.sg] : undefined;
+    if (adj && adjRows.has(adj)) {
+      const a = adjRows.get(adj);
+      if (JSON.stringify({ ...a.entry, forms: 0 }) !== JSON.stringify({ ...r.entry, forms: 0 })) throw new Error(`direction ${r.entry.forms.sg} and ${adj} differ in more than their form`);
+      out.push({ ...r, entry: { ...r.entry, forms: { ...r.entry.forms, adj } }, owners: [...r.owners, "directionAdj"] });
+    } else out.push(r);
+  }
+  return out;
+}
+
 export function buildPoolWords() {
   const { pools, source } = oldPools();
   const items = [];
@@ -87,7 +108,7 @@ export function buildPoolWords() {
     for (const e of v.entries) { items.push({ owner: pool, group: cat, entry: entryToRow(e, pool) }); count++; }
     for (const [culture, list] of Object.entries(v.cultureExtra ?? {})) for (const e of list) { items.push({ owner: `${pool}@${culture}`, group: cat, entry: entryToRow(e, pool) }); count++; }
   }
-  const rows = collapse(items);
+  const rows = mergeDirections(collapse(items));
   const nextId = ids();
   const out = rows.map(({ entry, owners, group }) => {
     const { forms, ...rest } = entry;
@@ -102,6 +123,8 @@ export function buildPoolWords() {
 
 /** The pools as `poolEntries` would see them, rebuilt from the rows: { name: { entries, cultureExtra? } }, with the pool names from `poolNames`. */
 export function poolsFromRows(rows, poolNames) {
+  // A direction's adjective form is the word of the `directionAdj` pool (§4.4).
+  rows = rows.flatMap((r) => (r.forms?.adj !== undefined && r.pool.includes("directionAdj") ? [{ ...r, forms: { sg: r.forms.sg }, pool: r.pool.filter((p) => p !== "directionAdj") }, { ...r, forms: { sg: r.forms.adj }, pool: ["directionAdj"] }] : [r]));
   const lists = expand(rows.map((r) => ({ entry: rowToEntry(Object.fromEntries(Object.entries(r).filter(([k]) => !["id", "cat", "pool"].includes(k)))), owners: r.pool, group: "" })));
   const out = {};
   for (const name of poolNames) out[name] = { entries: lists.get(`${name}\u0001`) ?? [] };

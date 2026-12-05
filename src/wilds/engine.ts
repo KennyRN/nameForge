@@ -42,7 +42,7 @@ import { mulberry32 } from "../markov";
 import { riverFill, type RiverSetting } from "../rivers/engine";
 import { townSource } from "../bynames/engine";
 import { BRITISH_CULTURES, breaksRouteWords, countedWords, godNames, NORTH_CULTURES, personNames, readsRegions, ROUTE_CULTURES, ROUTE_ERAS, routeCapitals, routeFolk, routeKingdom, routeNorm, routePlace, routeSetting, type RouteCulture, type RouteEra } from "../routes/engine";
-import { BUILT_IN_VOCAB, cultureAllowed, poolEntries, type VocabEntry, type Vocabulary } from "../settlement/vocab";
+import { BUILT_IN_VOCAB, cultureAllowed, poolEntries, richPlaceX, type VocabEntry, type Vocabulary } from "../settlement/vocab";
 import { generateSettlementNames, type SettlementNamesOptions } from "../settlement/names";
 import { kindInClass, type PlaceClass } from "../places/classes";
 import { biomeForFill, drawKind, sourceFor, type KindSources } from "../places/sources";
@@ -536,7 +536,7 @@ function vocabPoolAll(ctx: Ctx, pool: string): [VocabEntry, number][] {
     .filter(([e]) => !(ctx.homeBritish && isHighFantasy(ctx) && NOT_BRITISH_ANIMALS.test(e.w) && /Beast$/.test(pool)))
     // Brief 8 §22.3: with a land chosen, a land word (animal, tree, plant, crop) is drawn only if it is tagged for that biome.
     .filter(([e]) => !(ctx.dials?.land && isLandPool(pool)) || (!!e.bt && biomeMult(ctx, e.bt) >= 1))
-    .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone) * regionMult(ctx, e.rt) * biomeMult(ctx, e.bt)])
+    .map(([e, w]): [VocabEntry, number] => [e, w * toneFactor(e.t ?? [], ctx.tone) * regionMult(ctx, e.rt) * biomeMult(ctx, e.bt) * richPlaceX(e, ctx)])
     .filter(([, n]) => n > 0);
 }
 
