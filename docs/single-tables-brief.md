@@ -498,3 +498,13 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
 7. **Held outside brief 8:**
    - the epithets cell (Anglo-Saxon and Indian share one English epithet vocabulary), which needs Indian epithet content in a later bynames prompt;
    - a mix switch for the group names modal.
+
+## 25. Amendment, 10 December 2026: the collapse is dropped
+
+Item 8 of 5A is dropped. Merging rows that differ only in `c` reorders eight culture lists. That moves nearly every baseline and fails 21 tests, five of them statistical, and the gain is small. Load (96 ms) and size (9.33 MB) are already well within budget, and byte-identical baselines are the main safety net for the rest of brief 8. §16.4's collapse is withdrawn. Milestone 1's order-preserving collapse stays as it is.
+
+5A closes at `9b8b8fa` (items 1–7), after a full suite and a push.
+
+The tagging pass (5C) tags groups, not single rows. A tag applied to a shape goes to every row that shares its pattern, feature and setting, whatever its `c`. One decision then covers every culture's copy, which is what the collapse was meant to make easier.
+
+Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French and Italian. Each of those four cultures gets street words of its own.
