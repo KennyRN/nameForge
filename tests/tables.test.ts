@@ -101,6 +101,11 @@ test("tables schema: every sz is a list of size names (§20.3), and every urban 
   }
 });
 
+test("tables schema: no word row is left in the fallback category (§24.4)", () => {
+  const stray = words.filter((r) => r.cat === "word").map((r) => `${(r.forms as { sg: string }).sg} (${JSON.stringify(r.pool ?? r.list)})`);
+  assert.deepEqual(stray.slice(0, 10), [], `${stray.length} word rows still have cat "word"`);
+});
+
 test("tables schema: region rows, features and roles", () => {
   const bad: string[] = [];
   const codes = has(regions.regionCodes), biomes = has(regions.biomeCodes);

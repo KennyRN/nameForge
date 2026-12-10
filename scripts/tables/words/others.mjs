@@ -2,6 +2,7 @@
 // Rows from these sources carry `from`. A source's rows are written in its own order, so each owner's list keeps its old order (see `collapse`).
 import { collapse, expand, readJson } from "../lib.mjs";
 import { grammarWords } from "../grammar/build.mjs";
+import { catOfPool } from "./cats.mjs";
 
 const title = (s) => s.replace(/(^|[ -])([a-z])/g, (_m, a, b) => a + b.toUpperCase());
 const ordered = (obj) => Object.entries(obj);
@@ -108,7 +109,7 @@ export const biomes = {
       }
     }
     const rows = collapse(items).map(({ entry, owners }) => ({ ...entry, pool: owners, from: "biomes" }));
-    for (const [k, v] of Object.entries(readJson("src/data/biomes.json").irregularPlurals)) rows.push({ cat: "word", forms: { sg: title(k), pl: title(v) }, lc: true, pool: ["biomes/irregularPlurals"], from: "biomes" });
+    for (const [k, v] of Object.entries(readJson("src/data/biomes.json").irregularPlurals)) rows.push({ cat: catOfPool("biomes/irregularPlurals"), forms: { sg: title(k), pl: title(v) }, lc: true, pool: ["biomes/irregularPlurals"], from: "biomes" });
     return rows;
   },
   old: () => ({ lists: Object.fromEntries(Object.entries(oldBiomeLists()).map(([p, l]) => [p, l.items])), irregular: readJson("src/data/biomes.json").irregularPlurals }),
@@ -128,7 +129,7 @@ export const biomes = {
 
 // ── name-words.json categories ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-const NAME_CAT = { "domestic-animal": "livestock", "wild-animal": "beast", bird: "bird", "fish-and-other-creatures": "creature", tree: "tree", "wild-plant": "flora", crop: "crop", colour: "colour", size: "quality", age: "quality", "position-or-direction": "direction", shape: "quality", "quality-or-condition": "quality", number: "number", landform: "land generic", "water-or-wetland-feature": "water generic", "soil-or-ground": "substance", "built-feature": "built generic", activity: "trade", produce: "goods", "religious-association": "sacred", season: "season", "supernatural-being": "monster", resource: "material", "ethnic-or-cultural-group": "folk", "settler-group": "folk", "status-or-role": "figure", ship: "object" };
+const NAME_CAT = { "domestic-animal": "livestock", "wild-animal": "beast", bird: "bird", "fish-and-other-creatures": "creature", tree: "tree", "wild-plant": "flora", crop: "crop", colour: "colour", size: "quality", age: "quality", "position-or-direction": "direction", shape: "quality", "quality-or-condition": "quality", number: "number", landform: "land generic", "water-or-wetland-feature": "water generic", "soil-or-ground": "substance", "built-feature": "built generic", activity: "trade", produce: "goods", "religious-association": "sacred", season: "season", "supernatural-being": "monster", resource: "material", "ethnic-or-cultural-group": "folk", "settler-group": "folk", "status-or-role": "figure", ship: "object", "assembly-or-law": "place", "emotion-or-aspiration": "ideal", "event-or-incident": "event", "calendar-date-or-feast": "festival", "imperial-claim": "ideal", "classical-biblical-or-legendary-name": "place", "honorific-title": "title", "distance-or-survey-mark": "number" };
 export const nameWords = {
   name: "name-words.json categories",
   before: () => Object.values(readJson("src/data/name-words.json").categories).reduce((n, l) => n + l.length, 0),

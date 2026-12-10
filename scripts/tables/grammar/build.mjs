@@ -3,6 +3,7 @@
 // prefix forms, linking words: word rows, `grammarWords` below; the category words and the shape words were rows already) and without their reference-only text
 // (examples, senses, source elements: `scripts/tables/reference/`). The old files are rebuilt from the three parts by `oldFilesFromParts`, which the parity test runs.
 import { readJson } from "../lib.mjs";
+import { catOfPool } from "../words/cats.mjs";
 
 /** The keys whose values are reference text only: no engine reads them (checked against src/placeShapes.ts, src/colonialShapes.ts and src/names/). */
 export const REFERENCE_KEYS = new Set(["sense", "sourceElements", "examples", "covers", "semanticForm", "frequency", "notes", "section"]);
@@ -118,12 +119,12 @@ export const grammarWords = {
     const o = oldWords();
     const rows = [];
     const from = "borrowed-grammars";
-    for (const [id, forms] of Object.entries(o.placeAffixForms)) for (const f of forms) rows.push({ cat: "word", forms: { sg: f.text }, pool: [`affixForm/place/${id}`], pos: f.position, ...slotOf(f), src: "british", from });
-    for (const [id, forms] of Object.entries(o.colonialAffixForms)) for (const f of forms) rows.push({ cat: "word", forms: { sg: f.text }, pool: [`affixForm/colonial/${id}`], pos: f.position, ...slotOf(f), src: "colonial2", from });
+    for (const [id, forms] of Object.entries(o.placeAffixForms)) for (const f of forms) rows.push({ cat: catOfPool(`affixForm/place/${id}`), forms: { sg: f.text }, pool: [`affixForm/place/${id}`], pos: f.position, ...slotOf(f), src: "british", from });
+    for (const [id, forms] of Object.entries(o.colonialAffixForms)) for (const f of forms) rows.push({ cat: catOfPool(`affixForm/colonial/${id}`), forms: { sg: f.text }, pool: [`affixForm/colonial/${id}`], pos: f.position, ...slotOf(f), src: "colonial2", from });
     for (const [id, list] of Object.entries(o.colonialGenerics)) for (const w of list) rows.push({ cat: "generic", forms: { sg: w }, pool: [`colonialGeneric/${id}`], src: "colonial2", from });
-    for (const [id, prefix] of Object.entries(o.prefixForms)) rows.push({ cat: "word", forms: { sg: prefix }, pool: ["prefixForm"], of: id, src: "colonial2", from });
-    for (const [id, v] of Object.entries(o.prefixVariantForms)) rows.push({ cat: "word", forms: { sg: v.prefix }, pool: ["prefixVariant"], of: id, var: v.variant, src: "colonial2", from });
-    for (const w of o.linkingWords) rows.push({ cat: "word", forms: { sg: w }, pool: ["linkingWord"], src: "colonial2", from });
+    for (const [id, prefix] of Object.entries(o.prefixForms)) rows.push({ cat: catOfPool("prefixForm"), forms: { sg: prefix }, pool: ["prefixForm"], of: id, src: "colonial2", from });
+    for (const [id, v] of Object.entries(o.prefixVariantForms)) rows.push({ cat: catOfPool("prefixVariant"), forms: { sg: v.prefix }, pool: ["prefixVariant"], of: id, var: v.variant, src: "colonial2", from });
+    for (const w of o.linkingWords) rows.push({ cat: catOfPool("linkingWord"), forms: { sg: w }, pool: ["linkingWord"], src: "colonial2", from });
     return rows;
   },
   old: oldWords,

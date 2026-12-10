@@ -4,6 +4,7 @@
 // ("tier6a:settlement.sizes.french.eras.medieval"), and rows follow the old key order. What remains of each file (the cultures' labels and guides, the era maps,
 // the Markov corpora, the labels) is module configuration (§18.2), kept in config-urban.json with each extracted list left as a null.
 import { ids, readJson, slug } from "../lib.mjs";
+import { LIST_KIND_CAT } from "../words/cats.mjs";
 
 export const SETTLEMENT_FILES = ["tier6a", "tier6b", "tier6c", "tier6d", "settlement-names", "world-place-names", "north5b", "inn-signs"];
 /** The size codes of a template or a word, and the tags they stand for (§18.4). */
@@ -20,6 +21,9 @@ export const rawOf = (r) => `${r.forms.sg}${r.forms.pl !== undefined ? `|${r.for
 /** The word categories of the old list kinds (as the world lists were converted in milestone 1). */
 // Brief 8 §23.2 (M4): the world lists of people are person categories (and the lists of peoples, gods and holy things their own), so the people and holy dials see them.
 const LIST_CAT = { person: "person", emperor: "person", founder: "person", king: "person", lord: "person", monarch: "person", pharaoh: "person", surname: "person", prince: "person", sage: "person", raja: "person", tribe: "folk", people: "folk", ggod: "deity", holyname: "holy", spirit: "holy", colours: "colour", creatures: "creature", descriptions: "quality", objects: "object", persons: "person", places: "place", trades: "trade", domestic: "livestock", wild: "beast", bird: "bird", tree: "tree", plant: "flora", adj: "quality", colour: "colour", size: "quality", animal: "beast", name: "person", god: "deity", holy: "sacred", church: "built generic", water: "water generic", hill: "land generic", field: "land generic", castle: "built generic", craft: "trade", town: "built generic", river: "water generic", valley: "land generic", farm: "built generic", spring: "water generic", chapel: "built generic", mine: "built generic", mead: "land generic", saint: "holy", fort: "built generic", han: "built generic", bazaar: "built generic", mosque: "built generic", baths: "built generic", pasture: "land generic", steppe: "land generic", spec: "word", gen: "generic" };
+
+/** The category of a list kind: the first table's where it names one, else the §24.4 table. */
+const listCat = (kind) => (LIST_CAT[kind] && LIST_CAT[kind] !== "word" ? LIST_CAT[kind] : LIST_KIND_CAT[kind] ?? "word");
 
 const isStrs = (a) => a.length > 0 && a.every((x) => typeof x === "string");
 const isPairs = (a) => a.length > 0 && a.every((x) => Array.isArray(x) && x.length === 2 && typeof x[0] === "string" && typeof x[1] === "number");
@@ -90,11 +94,11 @@ export function buildSettlement() {
       if (type === "pairs") for (const [p, w] of entries) shapes.push({ id: base(p), p, feature: ["settlement"], setting: { urban: 1 }, ...(culture ? { c: [culture] } : {}), ...(e ? { e } : {}), w, src, list, from: list });
       else if (type === "sizemap" && tpl) for (const [p, code] of Object.entries(entries)) shapes.push({ id: base(p), p, feature: ["settlement"], setting: { urban: 1 }, ...(culture ? { c: [culture] } : {}), ...(e ? { e } : {}), sz: [...code].map((k) => SIZE_CODE[k]), w: 1, src, list, from: list });
       else if (type === "sizemap") {
-        const cat = path.includes("generics") ? "generic" : path.includes("affixes") ? "quality" : LIST_CAT[kind] ?? "word";
+        const cat = path.includes("generics") ? "generic" : path.includes("affixes") ? "quality" : listCat(kind);
         for (const [w, code] of Object.entries(entries)) words.push({ id: base(w), cat, forms: { sg: w }, ...(culture ? { c: [culture] } : {}), sz: [...code].map((k) => SIZE_CODE[k]), src, list, from: list });
       } else for (const s of entries) {
         const { forms, nf } = wordOf(s);
-        words.push({ id: base(forms.sg), cat: LIST_CAT[kind] ?? "word", forms, ...(nf ? { nf: true } : {}), ...(culture ? { c: [culture] } : {}), src, list, from: list });
+        words.push({ id: base(forms.sg), cat: listCat(kind), forms, ...(nf ? { nf: true } : {}), ...(culture ? { c: [culture] } : {}), src, list, from: list });
       }
     }
   }
