@@ -48,7 +48,7 @@ export function buildAll() {
     r.list = idx;
   }
   const words = [...pools.rows.map((r) => ({ ...r, id: nextId(r.id) })), ...Object.values(others).flatMap((o, i) => o.rows.map((r) => ({ id: nextId(`${Object.keys(others)[i]}.${r.forms.sg.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x"}`), ...r }))), ...settlement.words.map((r) => ({ ...r, id: nextId(r.id) }))];
-  const tags = buildTags({ shapes: shapes.rows, urban: [...urban.rows, ...settlement.shapes], poolSources, regions: regions.table, roles });
+  const tags = buildTags({ shapes: shapes.rows, urban: [...urban.rows, ...settlement.shapes], urbanParents: urban.parents, poolSources, regions: regions.table, roles });
   tags.lists = listNames;
   const config = buildConfig();
   return {

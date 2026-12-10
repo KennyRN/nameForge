@@ -12,7 +12,7 @@ const PARENTS = { combe: "valley", tarn: "lake", gorge: "valley", ravine: "valle
 const MAIN_OVERRIDE = { hill: "hill", ridge: "hill", pool: "river", deep: "chart" };
 const SETTING_ORDER = Object.values(MODULE_SETTING);
 
-export function buildTags({ shapes, urban = [], poolSources, regions, roles }) {
+export function buildTags({ shapes, urban = [], urbanParents = {}, poolSources, regions, roles }) {
   const lens = readJson("src/data/lens.json");
   const W = readJson("src/data/wilds.json"), T = readJson("src/data/waters.json"), P = readJson("src/data/places.json"), B = readJson("src/data/biomes.json"), V = readJson("src/data/settlement-vocab.json");
   // Features: every kind, with the settings it appears in, by total shape weight; the heaviest setting is its default main one.
@@ -41,10 +41,11 @@ export function buildTags({ shapes, urban = [], poolSources, regions, roles }) {
     return row;
   });
   // The urban modules' rows (§18.6): one setting, urban, and a feature each for streets, inns, buildings and monuments.
-  for (const f of new Set(urban.map((r) => r.feature[0]))) {
+  // §19.1: each urban row's kind is a feature of its own, with the feature of its file as its parent (e.g. tavern is a kind of inn).
+  for (const f of new Set(urban.flatMap((r) => r.feature))) {
     const home = f === "sacred" ? "sacred" : "urban";
     const have = features.find((x) => x.key === f);
-    if (have) { if (!have.settings.includes(home)) have.settings.push(home); } else features.push({ key: f, main: home, settings: [home], contains: [] });
+    if (have) { if (!have.settings.includes(home)) have.settings.push(home); } else features.push({ key: f, ...(urbanParents[f] ? { parent: urbanParents[f] } : {}), main: home, settings: [home], contains: [] });
   }
   features.sort((a, b) => a.key.localeCompare(b.key));
   const settings = [...Object.entries(MODULE_SETTING).map(([module, key]) => ({ key, module })), { key: "urban", module: "urbanNames" }, { key: "sacred", module: "sacredPlaces" }];

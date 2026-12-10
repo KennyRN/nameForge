@@ -26,7 +26,7 @@ export const KEY_DOC = {
   shape: {
     ...COMMON,
     p: "The pattern: text with {slots} filled from words, names or categories.",
-    feature: "What the shape names (a feature key from the features list); a placeholder until milestone 5 for the urban kinds.",
+    feature: "What the shape names (feature keys from the features list). An urban row names the features of its kind or kinds (tavern, chapel, fort), or its file's feature where it has none.",
     setting: "The settings the shape fits, with weights; milestone 1 tags each row with its origin module's setting alone.",
     w: "Weight of the shape within its list.",
     f: "Family: the group of shapes that share a share of the draws.",
