@@ -9,7 +9,28 @@ import { KEY_DOC } from "./keys.mjs";
 /** A narrower feature and the feature it is a form of (brief §3.2). Each must be a feature of the shapes. */
 const PARENTS = { combe: "valley", tarn: "lake", gorge: "valley", ravine: "valley", clough: "valley", cove: "bay", firth: "inlet", fjord: "inlet", spring: "stream", falls: "stream", marsh: "bog", swamp: "marsh", grove: "forest", clearing: "forest", dune: "desert", oasis: "desert" };
 /** Where the heaviest base shapes put a feature in a setting that is not its natural home, the home is named here (judgement; milestone 5 reviews it). */
-const MAIN_OVERRIDE = { hill: "hill", ridge: "hill", pool: "river", deep: "chart" };
+const MAIN_OVERRIDE = { hill: "hill", pool: "river", deep: "chart" };
+/** §27.2: the settings a setting offers as extras ("by ‹…›"). The link offers a neighbour only once the module has rows tagged with it (§26.3). */
+export const NEIGHBOURS = {
+  mountain: ["forest", "river", "hill", "moor", "grassland", "desert", "coast"],
+  forest: ["river", "hill", "mountain", "wetland", "farmland", "grassland", "coast"],
+  desert: ["mountain", "river", "coast", "grassland"],
+  moor: ["hill", "river", "wetland", "mountain", "forest", "coast"],
+  wetland: ["river", "coast", "forest", "farmland", "moor", "grassland"],
+  grassland: ["river", "hill", "forest", "farmland", "desert", "wetland"],
+  hill: ["forest", "river", "farmland", "moor", "grassland", "mountain"],
+  farmland: ["river", "hill", "forest", "grassland", "wetland", "moor"],
+  river: ["mountain", "forest", "hill", "moor", "wetland", "grassland", "farmland", "desert", "urban", "coast"],
+  lands: ["mountain", "forest", "desert", "moor", "wetland", "grassland", "river", "coast", "hill", "farmland"],
+  sea: ["coast", "river", "mountain", "forest"],
+  coast: ["sea", "river", "wetland", "mountain", "forest", "grassland", "moor", "urban"],
+  chart: ["sea", "coast"],
+  urban: ["river", "coast", "hill", "forest", "farmland", "mountain"],
+  route: ["mountain", "forest", "moor", "river", "hill", "coast", "desert", "wetland", "grassland", "farmland"],
+  sacred: ["mountain", "forest", "river", "hill", "coast", "moor", "wetland", "desert"],
+  space: [],
+  hyperspace: [],
+};
 const SETTING_ORDER = Object.values(MODULE_SETTING);
 
 export function buildTags({ shapes, urban = [], urbanParents = {}, poolSources, regions, roles }) {
@@ -56,6 +77,7 @@ export function buildTags({ shapes, urban = [], urbanParents = {}, poolSources, 
     // §19.4: one line for every key a row may carry (scripts/tables/keys.mjs).
     keys: KEY_DOC,
     settings,
+    neighbours: NEIGHBOURS,
     features,
     biomes: [...W.biomes, ...B.spaceBiomes.map((b) => b.id)],
     // §18.3: the definition of each biome (biomes.json without its word lists, each a null that the loader fills from the word rows).

@@ -5,7 +5,7 @@
 // tone factor, and the river engine. The helpers are mirrored from the waters engine so that its
 // fixtures can't move. No Obsidian imports.
 
-import { isLandPool, withExtras, type ExtrasOption } from "../tableData";
+import { extraFactor, isLandPool, wordExtraSettings, withExtras, type ExtrasOption } from "../tableData";
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, neutralFolk, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
@@ -651,7 +651,9 @@ function biomeWord(ctx: Ctx, lists: Record<string, number>): VocabEntry | undefi
     if (total === 0) continue;
     for (const [word, w] of words) {
       const lowered = word.toLowerCase();
-      entries.push([{ w: biomeTitleCase(lowered), pl: biomeTitleCase(pluralOf(lowered)) }, (share * w) / total]);
+      // §27.5: a word that evokes a chosen extra setting is boosted (one unchanged weight when no extra is chosen).
+      const fits = wordExtraSettings(lowered);
+      entries.push([{ w: biomeTitleCase(lowered), pl: biomeTitleCase(pluralOf(lowered)) }, ((share * w) / total) * (fits ? extraFactor(fits) : 1)]);
     }
   }
   const e = pickWeighted(entries, ctx.rng);

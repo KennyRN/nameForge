@@ -19,9 +19,11 @@ const merge = (base: Record<string, Record<string, number>>, cols?: Record<strin
 type Shape = { culture?: string; c?: string[]; module?: string; kind?: string; w: number };
 const KEYS = ["welsh", "scottish", "irish", "cornish", "celtic", "spanish", "portuguese", "iberian", "greek", "byzantine", "greek-byzantine", "turkic", "mongol", "steppe", "arabic", "persian", "arabic-persian", "german", "norse", "scandinavian", "norman-british", "anglo-saxon", "roman", "japanese", "general", "english", "french", "italian", "dutch", "slavic", "chinese", "korean", "indian", "aztec", "maya", "egyptian", "bantu"];
 
+// Milestone 5C (§27.4): the shapes written for the extras link (family "ext", drawn only while an extra is chosen) are new, so the old lists are compared without them.
+const withoutExt = (shapes: Record<string, Record<string, { f?: string }[]>>) => Object.fromEntries(Object.entries(shapes).map(([m, kinds]) => [m, Object.fromEntries(Object.entries(kinds).map(([k, list]) => [k, list.filter((s) => s.f !== "ext")]))]));
 test("tableData: the base shapes of every module and kind are the old lists, in order, and kinds keep their order", () => {
   for (const [name, file, wanted] of [["wilds", WILDS_FILE, W.shapes], ["places", PLACES_FILE, P.shapes], ["waters", WATERS_FILE, T.shapes]] as const) {
-    assert.equal(stable(file.shapes), stable(wanted), name);
+    assert.equal(stable(withoutExt(file.shapes as never)), stable(wanted), name);
     for (const m of Object.keys(wanted)) assert.deepEqual(Object.keys((file.shapes as Record<string, object>)[m]), Object.keys(wanted[m]), `${name} ${m} kind order`);
   }
   assert.equal(stable(WATERS_FILE.hyper.shapes), stable(T.hyper.shapes));
@@ -94,7 +96,8 @@ test("tableData: the rest of each old file is unchanged", () => {
 
 test("tableData: the vocabulary pools are the old pools, entry by entry in the old order, and the own fills are the old fills", () => {
   const wanted = { ...V.pools, ...N.vocab.pools, ...old("north5b").vocab.pools };
-  assert.deepEqual(Object.keys(VOCAB_FILE.pools), Object.keys(wanted));
+  // Milestone 5C: the pools of evoking words (evRiver and the rest) are new.
+  assert.deepEqual(Object.keys(VOCAB_FILE.pools).filter((k) => !/^ev[A-Z]/.test(k)), Object.keys(wanted));
   const bad: string[] = [];
   for (const [name, pool] of Object.entries(wanted) as [string, { entries: unknown[]; cultureExtra?: object }][]) {
     if (stable({ entries: pool.entries, cultureExtra: pool.cultureExtra ?? null }) !== stable({ entries: VOCAB_FILE.pools[name].entries, cultureExtra: VOCAB_FILE.pools[name].cultureExtra ?? null })) bad.push(name);

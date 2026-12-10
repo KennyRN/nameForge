@@ -106,17 +106,21 @@ export function extraFactor(fits: readonly string[]): number {
   return f;
 }
 /** `entry` with its `field` (a weight) multiplied by the batch's extras where the row fits any; an entry that fits none is returned as it is. */
-function boosted<T extends Rec>(entry: T, field: "w" | "x", fits: readonly string[]): T {
+function boosted<T extends Rec>(entry: T, field: "w" | "x", fits: readonly string[], onlyWith?: readonly string[]): T {
   if (fits.length === 0) return entry;
   const base = (entry[field] as number | undefined) ?? 1;
-  Object.defineProperty(entry, field, { get: () => base * extraFactor(fits), enumerable: true, configurable: true });
+  // §27.4: a shape written for the extras link has no weight at all unless one of its settings is chosen as an extra.
+  // A weight the entry did not hold (a word's `x`) is added as a hidden property, so the entry still reads as the old file's.
+  const enumerable = field in entry;
+  if (onlyWith) Object.defineProperty(entry, field, { get: () => (activeExtras.some((e) => onlyWith.includes(e)) ? base * extraFactor(fits) : 0), enumerable, configurable: true });
+  else Object.defineProperty(entry, field, { get: () => base * extraFactor(fits), enumerable, configurable: true });
   return entry;
 }
 /** The settings of a row besides `main`. */
 const otherSettings = (setting: Record<string, number> | undefined, main: string | undefined): string[] => Object.keys(setting ?? {}).filter((k) => k !== main);
 /**
  * §26.3 (milestone 5B): the settings a module's extras link offers: those other than the module's main setting that carry at least one shape row the module admits, or one word row of
- * its slots (a pool word with a setting). `module` is a wild, place, waters or route module key, or `streets`, `inns`, `buildings`, `monuments`, `sacred` or `settlement`.
+ * its slots (a pool word with a setting: not counted from milestone 5C, see below). `module` is a wild, place, waters or route module key, or `streets`, `inns`, `buildings`, `monuments`, `sacred` or `settlement`.
  * A culture's own fills (strings in `fills`) are not counted: the boost does not reach them. Read when the sentence is built, once for each module.
  */
 const URBAN_LIST_KEY: Record<string, string> = { streets: "streets", inns: "inns", buildings: "buildings", monuments: "monuments", sacred: "deities" };
@@ -128,10 +132,10 @@ export function offeredExtras(moduleKey: string): string[] {
   const found = new Set<string>();
   const urban = module in URBAN_LIST_KEY || module === "settlement";
   const main = urban ? (module === "sacred" ? "sacred" : "urban") : TAGS.settings.find((s) => s.module === module)?.key;
-  const add = (setting: Record<string, number> | undefined) => { for (const k of Object.keys(setting ?? {})) if (k !== main) found.add(k); };
+  const add = (setting: Record<string, number> | undefined, onlyWith?: readonly string[]) => { for (const k of [...Object.keys(setting ?? {}), ...(onlyWith ?? [])]) if (k !== main) found.add(k); };
   for (const r of shapeRows()) {
     if (r.list === undefined) {
-      if (!urban && main !== undefined && r.setting[main] !== undefined) add(r.setting);
+      if (!urban && main !== undefined && Object.keys(r.setting)[0] === main) add(r.setting, (r as { onlyWith?: string[] }).onlyWith);
       continue;
     }
     const src = r.src as string;
@@ -141,10 +145,32 @@ export function offeredExtras(moduleKey: string): string[] {
     const key = path[0] === "north5b" ? path[1].split(".")[0] : path[0];
     if (key === URBAN_LIST_KEY[module]) add(r.setting);
   }
-  if (!urban && main !== undefined) for (const w of wordRows()) if (!w.own && !w.list && w.pool && w.setting && w.setting[main] !== undefined) add(w.setting);
+  // §27.5: tagged words lean the names while an extra is chosen, but they do not make a module offer one (the words are shared by every module that reads their pool).
+  // §27.2: only the neighbours of the main setting are offered.
+  const near = main === undefined ? undefined : (TAGS as unknown as { neighbours: Record<string, string[]> }).neighbours[main];
+  for (const k of [...found]) if (near && !near.includes(k)) found.delete(k);
   const out = [...found].sort((a, b) => TAGS.settings.findIndex((s) => s.key === a) - TAGS.settings.findIndex((s) => s.key === b));
   offeredCache.set(module, out);
   return out;
+}
+/**
+ * §27.5: the settings a word evokes, by the word as the engines read it (lower case), from the word rows that carry a `setting` and are not a culture's own fills. The slot words of
+ * the biome lists are boosted by it while an extra is chosen.
+ */
+let wordSettingsBuilt: Map<string, string[]> | undefined;
+export function wordExtraSettings(word: string): readonly string[] | undefined {
+  if (!wordSettingsBuilt) {
+    const m = new Map<string, string[]>();
+    for (const r of wordRows()) {
+      if (r.own || !r.setting || r.list !== undefined) continue;
+      const key = r.forms.sg.toLowerCase();
+      const have = m.get(key) ?? [];
+      for (const k of Object.keys(r.setting)) if (!have.includes(k)) have.push(k);
+      m.set(key, have);
+    }
+    wordSettingsBuilt = m;
+  }
+  return wordSettingsBuilt.get(word);
 }
 /** A test seam: changes the rows as they are first expanded (before any engine has read them). */
 let rowHook: ((row: Rec, table: "shapes" | "words") => void) | undefined;
@@ -163,7 +189,7 @@ function buildShapes() {
   const SHAPES = shapeRows().filter((r) => r.list === undefined);
   // ── Shapes ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-  const ownKeys = new Set(["id", "feature", "setting", "src", "base"]);
+  const ownKeys = new Set(["id", "feature", "setting", "src", "base", "onlyWith"]);
   const oldShape = (row: ShapeRow, module: string): Rec => {
     const out: Rec = {};
     for (const [k, v] of Object.entries(row)) if (!ownKeys.has(k)) out[k] = v;
@@ -183,14 +209,16 @@ function buildShapes() {
   const cultureRows: { wilds: Rec[]; waters: Rec[]; routes: Rec[] } = { wilds: [], waters: [], routes: [] };
   for (const row of SHAPES) {
     const kind = row.feature[0];
-    // Brief 8 §24.2: a row is served to the module of each setting it is tagged for (its main setting is a hard filter); the settings it also fits are its extras there.
-    for (const main of Object.keys(row.setting)) {
+    // Brief 8 §24.2 and §27.4: a row is served to the module of its first setting, the one it was written for (the main setting is a hard filter); the settings it is tagged with after it are the
+    // extras it fits there. Tagging a row with a neighbour never admits it to the neighbour's own module, so a default state draws what it drew.
+    for (const main of [Object.keys(row.setting)[0]]) {
       const module = SETTING_MODULE[main];
       if (module === undefined) continue;
       const old = oldShape(row, module);
-      const fits = otherSettings(row.setting, main);
+      const gate = (row as { onlyWith?: string[] }).onlyWith;
+      const fits = [...otherSettings(row.setting, main), ...(gate ?? [])];
       if (!row.c || row.base) {
-        const one = boosted(old, "w", fits);
+        const one = boosted(old, "w", fits, gate);
         if (module === "hyperCharts") (hyperShapes[kind] ??= []).push(one);
         else ((baseShapes[module] ??= {})[kind] ??= []).push(one);
         continue;
@@ -198,7 +226,7 @@ function buildShapes() {
       const family = module === "routeNames" ? cultureRows.routes : WATERS_MODULES.includes(module) ? cultureRows.waters : cultureRows.wilds;
       const { c, ...rest } = old as Rec & { c: string[] };
       // A culture's own shapes: one entry for each culture of the row, with the module and kind the old list carried (the route lists carried only the kind).
-      for (const culture of row.c) family.push(boosted(module === "routeNames" ? { ...rest, culture, kind } : { ...rest, culture, module, kind }, "w", fits));
+      for (const culture of row.c) family.push(boosted(module === "routeNames" ? { ...rest, culture, kind } : { ...rest, culture, module, kind }, "w", fits, gate));
       void c;
     }
   }
@@ -216,14 +244,15 @@ function buildWords() {
   // ── Words: the vocabulary pools, and the own fills of the 6b–6d cultures ───────────────────────────────────────────────────────────────────
 
   const wordEntry = (row: WordRow, poolName?: string): Rec => {
-    const { forms, id: _id, cat: _cat, pool: _pool, ...rest } = row as WordRow & { id?: string; cat?: string };
+    const { forms, id: _id, cat: _cat, pool: _pool, setting: evoked, ...rest } = row as WordRow & { id?: string; cat?: string };
     // Brief 8 §4.4: a direction is one concept with forms; the `directionAdj` pool reads its adjective.
     const adj = poolName === "directionAdj" ? (forms as { adj?: string }).adj : undefined;
     const e: Rec = { w: adj ?? forms.sg };
     if (forms.pl !== undefined && adj === undefined) e.pl = forms.pl;
     if (typeof rest.rt === "string") rest.rt = oldTag("region", rest.rt);
     if (rest.bt !== undefined) rest.bt = oldTag("biome", rest.bt as string | string[]);
-    return boosted({ ...e, ...rest }, "x", Object.keys((rest as { setting?: Record<string, number> }).setting ?? {}));
+    // The settings the word evokes are not part of the old entry: they only boost its weight while an extra is chosen.
+    return boosted({ ...e, ...rest }, "x", Object.keys(evoked ?? {}));
   };
   // (TablePool is declared below)
   const pools: Record<string, TablePool> = {};
@@ -556,7 +585,7 @@ const borrowedWords = (): BorrowedWords => {
     if (head !== 110 && head !== 115 && head !== 97 && head !== 99 && head !== 112 && head !== 108) continue;
     const f = row.forms as { sg: string; pl?: string; alt?: string[]; trad?: string; tradForms?: string[] };
     if (pool.startsWith("name-words/")) {
-      const { forms: _f, cat: _c, pool: _p, ...rest } = row as Rec;
+      const { forms: _f, cat: _c, pool: _p, setting: _s, ...rest } = row as Rec;
       const e: Rec = { modern: f.sg };
       if (f.pl !== undefined) e.plural = f.pl;
       e.forms = f.alt;

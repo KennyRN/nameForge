@@ -12,7 +12,7 @@ tagRowsForTest((row, table) => {
   if (table !== "shapes") return;
   const setting = row.setting as Record<string, number>;
   // The compact table shares one setting object between rows, so give this row its own.
-  if (row.p === FOREST && setting.mountain) row.setting = { ...setting, forest: 1 };
+  if (row.p === FOREST && setting.mountain) row.setting = { ...setting, farmland: 1 };
 });
 const { generateWildsNames } = await import("../src/wilds/engine");
 
@@ -53,9 +53,9 @@ test("with no extras a state draws exactly as before", () => {
 
 test("rows that fit the extra are drawn more often in a forced state", () => {
   const plain = count(undefined);
-  const boosted = count(["forest"]);
+  const boosted = count(["farmland"]);
   assert.ok(boosted.hits > plain.hits * 1.5, `tagged shape: ${plain.hits} of ${plain.total} without, ${boosted.hits} of ${boosted.total} with the extra`);
-  assert.equal(count(["river"]).hits, plain.hits, "an extra no row fits changes nothing");
+  assert.equal(count(["urban"]).hits, plain.hits, "an extra no mountain row fits changes nothing");
 });
 
 test("the main setting stays a hard filter: an extra admits no row that is not also tagged for the main setting", () => {

@@ -118,6 +118,7 @@ const RULES = [
   [/^innFeature$/, "body"],
   [/^drainFeet$/, "number"],
   [/^biomes\/irregularPlurals$/, "animal"],
+  [/^ev[A-Z]/, "feature"],
   [/^hf/, "word"],
   [/^n[A-Z]|^nb[A-Z]/, "generic"],
 ];

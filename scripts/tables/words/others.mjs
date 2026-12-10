@@ -152,7 +152,7 @@ export const nameWords = {
     const out = {};
     for (const [k, list] of lists) {
       out[k.split("\u0001")[0].replace("name-words/", "")] = list.map((r) => {
-        const { forms, id: _i, cat: _c, pool: _p, from: _f, ...rest } = r;
+        const { forms, id: _i, cat: _c, pool: _p, from: _f, setting: _s, ...rest } = r;
         const e = { modern: forms.sg };
         if (forms.pl !== undefined) e.plural = forms.pl;
         e.forms = forms.alt;

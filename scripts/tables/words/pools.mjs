@@ -68,7 +68,8 @@ export function entryToRow(e, pool) {
   return { forms, ...rest };
 }
 export function rowToEntry(row) {
-  const { forms, ...rest } = row;
+  // `setting` (milestone 5C) says which settings a word evokes; the old pools have no such field.
+  const { forms, setting: _setting, ...rest } = row;
   const e = { w: forms.sg };
   if (forms.pl !== undefined) e.pl = forms.pl;
   if (typeof rest.rt === "string") rest.rt = unmapTag("region", rest.rt);

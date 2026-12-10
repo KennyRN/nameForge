@@ -37,6 +37,7 @@ export const KEY_DOC = {
     nb: "Weight 0 on British home shores.",
     sig: "A signature shape of a core culture, which takes a share of the draws.",
     grp: "A group frame, not counted towards a cell.",
+    onlyWith: "A shape written for the extras link (milestone 5C): it is drawn only while one of these settings is chosen as an extra, so a state without extras never draws it.",
     in: "Anchor shapes for contents only (milestone 6).",
     base: "A base-list shape that carries a culture list of its own.",
     reg: "A region of the shape (a Norse region code, or a space region letter).",
