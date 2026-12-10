@@ -466,3 +466,35 @@ Each milestone ends with the full suite, the build, the sweep and the pairs chec
 
    Each is wired as `src/wilds/sentence.ts` is: state, sentence and presets.
 6. **Kenny checks the switch in Obsidian.** Agents can't open the app. He reports anything that looks wrong.
+
+## 24. Amendment, 10 December 2026: milestone 5 plan
+
+1. **Milestone 4 is closed** (`a7d3930`–`3ec3d63`), including follow-ups 1–4:
+   - whole Aztec names;
+   - the refused "The";
+   - substitution under the people and holy dials;
+   - the dials in group names and the kit's groups.
+2. **The loader stays as the engines' data layer.** §17.1's plan for every engine to query the tables directly is dropped. It would mean rewriting about twenty engines for no gain in output. The loader becomes the permanent **selection layer**: it serves each engine its rows in the shape that engine expects, and applies a state's extra settings and dials there. Milestone 7 still retires the old JSON files, `config.json` and `config-urban.json`.
+3. **Mode 1 is the module sentence with extras.** A module stays the entry point, its setting is the main one, and its kinds are the features. The sentence gains the optional "by ‹…› and ‹…›" link (§6.2). Drawing features from other settings is mode 2's job (milestone 6).
+4. **Milestone 5 runs in four steps:**
+   - **5A, preparation:**
+     - the extras in the selection layer;
+     - urban kinds become features;
+     - `sz` is unified;
+     - the fallback `word` category is sorted;
+     - colonial parts 2 and 2a are tagged apart;
+     - Maya names are whole;
+     - the pairs check is steadier;
+     - rows that differ only in `c` are collapsed.
+   - **5B, the sentence:** the "by" link, presets, and the review of the four main-setting overrides.
+   - **5C, the tagging pass:** §6.3's target of a quarter, reviewed in `docs/single-tables-tagging.md`.
+   - **5D, the held work:**
+     - Parts B and C for the §1.1 modules;
+     - the Chinese sacred places and British grasslands faults;
+     - the 15 "phrase after a preposition" lines;
+     - French and Italian street words for the streets pair.
+5. **Maya generated names are whole,** as Aztec's are now. Fragments such as "Ek b" and "Jun umajun k" are faults.
+6. **The pairs check runs on 30 fresh seeds, not 5.** On five seeds, three of the five cells over their limit were noise. Report the mean over seeds 21–50. A cell only counts as over its limit if it's over on that mean.
+7. **Held outside brief 8:**
+   - the epithets cell (Anglo-Saxon and Indian share one English epithet vocabulary), which needs Indian epithet content in a later bynames prompt;
+   - a mix switch for the group names modal.
