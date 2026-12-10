@@ -579,3 +579,40 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    - the shapes tagged, by group;
    - the new shapes;
    - the word categories tagged.
+
+## 28. Amendment, 10 December 2026: a lean you can see
+
+1. **Batch 1 is accepted as built.**
+   - That covers the admission fix, offers counting shapes only, the `ext` family and the `ev…` pools.
+   - The lean is too weak, though. Kenny's side measured it on 2,000 names per state (Norman & British, medieval, seeds 1–200). This is the share of names drawn from a shape that fits a chosen extra:
+
+   | State | Names from a fitting shape |
+   |---|---|
+   | mountains, by forest and river | 22% |
+   | mountains, by forest | 10% |
+   | mountains, by river | 20% |
+   | mountains, pass, by forest | 0% |
+   | forests, by river | 21% |
+   | deserts, by mountain | 21% |
+   | moors, by wetland | 20% |
+
+   - **Why it's weak:**
+     - The borrowed source route (the British grammar and settlement names) gives 25–40% of names and can't lean.
+     - A weight share of a quarter, boosted ×3, reaches only about a third of the shape route.
+     - Kinds outside the three main ones, such as pass, get nothing.
+2. **The target becomes the lean itself, measured, not a weight share.** It replaces §27.3.
+   - **How it's measured:** at kind Any, and at each target kind (point 3), over seeds 1–200, for Norman & British and for one second-tier culture of the module's choosing.
+   - **What it must reach:**
+     - **one extra:** at least **45%** of names come from a shape that fits it;
+     - **two extras:** at least **60%** fit one or the other.
+   - **No default may move.**
+3. **Target kinds:** the module's three main kinds, **plus every kind with at least 20 shapes** in the module. Mountain pass is one of them.
+4. **The source route steps back.** While any extra is chosen, the share of names a module draws from its borrowed source route is multiplied by `lens.json` → `settings.sourceShareWithExtras`, starting at **0.5**. With no extras, nothing changes.
+5. **New shapes take varied forms.** Not only "‹word› ‹noun›" ("Water Peak", "Falls Pike") but also:
+   - the "of the" order Kenny likes ("Pike of the Falls", "Glade of the Otters");
+   - place prepositions ("Gap above the Beck", "Crag over the Woods");
+   - compounds where English makes them ("Beckhead Pike", "Woodend Gap").
+
+   No one form may hold more than half of a cell's new shapes.
+6. **The boost stays ×3.** Tune with tags, shapes and the source share, not the boost.
+7. **The measure is a test.** Add a test of §28.2 for every module tagged so far. It runs on fewer seeds if it must, but no fewer than 100.
