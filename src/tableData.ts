@@ -9,6 +9,7 @@ import tagsTable from "./data/tables/tags.json";
 import configTable from "./data/tables/config.json";
 import urbanTable from "./data/tables/config-urban.json";
 import grammarsTable from "./data/tables/grammars.json";
+import lensData from "./data/lens.json";
 
 type Rec = Record<string, unknown>;
 type Row = Record<string, number>;
@@ -78,8 +79,51 @@ export function expandRows(name: "shapes" | "words", table: { dict: Record<strin
     return out;
   });
 }
+// ── A state's extra settings (brief 8 §6.1 and §24.2, milestone 5A) ─────────────────────────────────────────────────────────────────────────────
+// The loader is the selection layer. A state may name up to two extra settings. The main setting stays a hard filter (a shape row is served to a module only when its setting is that
+// module's); a row or word that also fits an extra has its weight multiplied by `lens.json` → `settings.extraBoost`, once for each extra it fits. The multiplier is applied where the
+// engines read the weight (`w` on a shape, `x` on a word), by an accessor that reads the extras of the batch being drawn. A row that fits no extra has no accessor, and with no extras set
+// every weight is the stored one, so a default state draws exactly as before.
+const EXTRA_RULES = (lensData as unknown as { settings: { extraBoost: number; maxExtras: number } }).settings;
+let activeExtras: readonly string[] = [];
+/** Engine options may carry the state's extra settings. */
+export interface ExtrasOption { extras?: readonly string[] }
+/**
+ * Runs one batch with the state's extras in force. A call without `extras` inherits the batch that called it (the settlement kit's inns); `extras: []` clears them. Synchronous, and put
+ * back afterwards, so a batch never sees another's.
+ */
+export function withExtras<T>(options: ExtrasOption, run: () => T): T {
+  if (options.extras === undefined) return run();
+  const next = Array.from(new Set(options.extras)).slice(0, EXTRA_RULES.maxExtras);
+  const before = activeExtras;
+  activeExtras = next;
+  try { return run(); } finally { activeExtras = before; }
+}
+/** The weight multiplier of a row that also fits the settings `fits`: `extraBoost` for each active extra among them. */
+export function extraFactor(fits: readonly string[]): number {
+  let f = 1;
+  for (const e of activeExtras) if (fits.includes(e)) f *= EXTRA_RULES.extraBoost;
+  return f;
+}
+/** `entry` with its `field` (a weight) multiplied by the batch's extras where the row fits any; an entry that fits none is returned as it is. */
+function boosted<T extends Rec>(entry: T, field: "w" | "x", fits: readonly string[]): T {
+  if (fits.length === 0) return entry;
+  const base = (entry[field] as number | undefined) ?? 1;
+  Object.defineProperty(entry, field, { get: () => base * extraFactor(fits), enumerable: true, configurable: true });
+  return entry;
+}
+/** The settings of a row besides `main`. */
+const otherSettings = (setting: Record<string, number> | undefined, main: string | undefined): string[] => Object.keys(setting ?? {}).filter((k) => k !== main);
+/** A test seam: changes the rows as they are first expanded (before any engine has read them). */
+let rowHook: ((row: Rec, table: "shapes" | "words") => void) | undefined;
+export function tagRowsForTest(hook: (row: Rec, table: "shapes" | "words") => void): void {
+  if (shapeRowsParsed || wordRowsParsed) throw new Error("tagRowsForTest: the tables were already read.");
+  rowHook = hook;
+}
+
 let shapeRowsParsed: ShapeRow[] | undefined;
-const shapeRows = (): ShapeRow[] => (shapeRowsParsed ??= expandRows("shapes", parse(shapesTable)) as ShapeRow[]);
+const shapeRows = (): ShapeRow[] => (shapeRowsParsed ??= tagged(expandRows("shapes", parse(shapesTable)), "shapes") as ShapeRow[]);
+const tagged = (rows: Rec[], table: "shapes" | "words"): Rec[] => { if (rowHook) for (const r of rows) rowHook(r, table); return rows; };
 let shapesBuilt: ReturnType<typeof buildShapes> | undefined;
 const shapesPart = (): ReturnType<typeof buildShapes> => (shapesBuilt ??= buildShapes());
 function buildShapes() {
@@ -104,26 +148,32 @@ function buildShapes() {
   const hyperShapes: Record<string, Rec[]> = {};
   const cultureRows: { wilds: Rec[]; waters: Rec[]; routes: Rec[] } = { wilds: [], waters: [], routes: [] };
   for (const row of SHAPES) {
-    const module = SETTING_MODULE[Object.keys(row.setting)[0]];
     const kind = row.feature[0];
-    const old = oldShape(row, module);
-    if (!row.c || row.base) {
-      if (module === "hyperCharts") (hyperShapes[kind] ??= []).push(old);
-      else ((baseShapes[module] ??= {})[kind] ??= []).push(old);
-      continue;
+    // Brief 8 §24.2: a row is served to the module of each setting it is tagged for (its main setting is a hard filter); the settings it also fits are its extras there.
+    for (const main of Object.keys(row.setting)) {
+      const module = SETTING_MODULE[main];
+      if (module === undefined) continue;
+      const old = oldShape(row, module);
+      const fits = otherSettings(row.setting, main);
+      if (!row.c || row.base) {
+        const one = boosted(old, "w", fits);
+        if (module === "hyperCharts") (hyperShapes[kind] ??= []).push(one);
+        else ((baseShapes[module] ??= {})[kind] ??= []).push(one);
+        continue;
+      }
+      const family = module === "routeNames" ? cultureRows.routes : WATERS_MODULES.includes(module) ? cultureRows.waters : cultureRows.wilds;
+      const { c, ...rest } = old as Rec & { c: string[] };
+      // A culture's own shapes: one entry for each culture of the row, with the module and kind the old list carried (the route lists carried only the kind).
+      for (const culture of row.c) family.push(boosted(module === "routeNames" ? { ...rest, culture, kind } : { ...rest, culture, module, kind }, "w", fits));
+      void c;
     }
-    const family = module === "routeNames" ? cultureRows.routes : WATERS_MODULES.includes(module) ? cultureRows.waters : cultureRows.wilds;
-    const { c, ...rest } = old as Rec & { c: string[] };
-    // A culture's own shapes: one entry for each culture of the row, with the module and kind the old list carried (the route lists carried only the kind).
-    for (const culture of row.c) family.push(module === "routeNames" ? { ...rest, culture, kind } : { ...rest, culture, module, kind });
-    void c;
   }
   const shapesOfModules = (modules: string[]): Record<string, Record<string, Rec[]>> => Object.fromEntries(modules.map((m) => [m, baseShapes[m] ?? {}]));
 
   return { baseShapes, hyperShapes, cultureRows };
 }
 let wordRowsParsed: WordRow[] | undefined;
-const wordRows = (): WordRow[] => (wordRowsParsed ??= expandRows("words", parse(wordsTable)) as WordRow[]);
+const wordRows = (): WordRow[] => (wordRowsParsed ??= tagged(expandRows("words", parse(wordsTable)), "words") as WordRow[]);
 let wordsBuilt: ReturnType<typeof buildWords> | undefined;
 const wordsPart = (): ReturnType<typeof buildWords> => (wordsBuilt ??= buildWords());
 function buildWords() {
@@ -139,7 +189,7 @@ function buildWords() {
     if (forms.pl !== undefined && adj === undefined) e.pl = forms.pl;
     if (typeof rest.rt === "string") rest.rt = oldTag("region", rest.rt);
     if (rest.bt !== undefined) rest.bt = oldTag("biome", rest.bt as string | string[]);
-    return { ...e, ...rest };
+    return boosted({ ...e, ...rest }, "x", Object.keys((rest as { setting?: Record<string, number> }).setting ?? {}));
   };
   // (TablePool is declared below)
   const pools: Record<string, TablePool> = {};
@@ -328,7 +378,7 @@ const urbanLists = (): Map<string, Rec[]> => {
     }
     let l = out.get(list);
     if (!l) out.set(list, (l = []));
-    l.push(e);
+    l.push(boosted(e, "w", otherSettings(r.setting as Record<string, number> | undefined, "urban")));
   }
   return (urbanBuilt = out);
 };

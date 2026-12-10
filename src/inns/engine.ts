@@ -12,7 +12,7 @@ import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { creatureWord, creaturesFor } from "../creatures";
-import { INN_SIGNS_FILE as INN_SIGNS } from "../tableData";
+import { INN_SIGNS_FILE as INN_SIGNS, withExtras, type ExtrasOption } from "../tableData";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -679,8 +679,8 @@ function eraPlans(ctx: Ctx, only?: string): [Plan, number][] {
 // ── Batches ─────────────────────────────────────────────────────────────────
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
-export function generateInnNames(options: InnOptions): InnBatch {
-  return mendBatch(generateInnNamesUnmended(withoutFantasy(options)));
+export function generateInnNames(options: InnOptions & ExtrasOption): InnBatch {
+  return withExtras(options, () => mendBatch(generateInnNamesUnmended(withoutFantasy(options))));
 }
 
 /** §7: a batch of unique inn names. */

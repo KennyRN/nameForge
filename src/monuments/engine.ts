@@ -15,7 +15,7 @@ import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
-import { MONUMENT_FILE as monumentData } from "../tableData";
+import { MONUMENT_FILE as monumentData, withExtras, type ExtrasOption } from "../tableData";
 import { BUILDING_DATA, breaksBuildingWords, hasChristianBuilding } from "../buildings/engine";
 import {
   type BaseCtx,
@@ -497,8 +497,8 @@ function siteOf(shape: MonumentShape, text: string, values: Record<string, strin
 }
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
-export function generateMonumentNames(options: MonumentOptions): MonumentBatch {
-  return mendBatch(generateMonumentNamesUnmended(withoutFantasy(options)));
+export function generateMonumentNames(options: MonumentOptions & ExtrasOption): MonumentBatch {
+  return withExtras(options, () => mendBatch(generateMonumentNamesUnmended(withoutFantasy(options))));
 }
 
 /** §4–§9: a batch of unique monument and statue names. */

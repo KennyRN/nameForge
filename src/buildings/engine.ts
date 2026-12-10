@@ -14,7 +14,7 @@ import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
-import { BUILDING_FILE as buildingData } from "../tableData";
+import { BUILDING_FILE as buildingData, withExtras, type ExtrasOption } from "../tableData";
 import {
   type GroupPeople,
   type GroupSafeguards,
@@ -367,8 +367,8 @@ function setup(options: BuildingOptions, seed = 0): Setup {
 }
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
-export function generateBuildingNames(options: BuildingOptions): BuildingBatch {
-  return mendBatch(generateBuildingNamesUnmended(withoutFantasy(options)));
+export function generateBuildingNames(options: BuildingOptions & ExtrasOption): BuildingBatch {
+  return withExtras(options, () => mendBatch(generateBuildingNamesUnmended(withoutFantasy(options))));
 }
 
 /** §7: a batch of unique building and landmark names. */

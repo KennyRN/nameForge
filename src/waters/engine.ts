@@ -4,7 +4,7 @@
 // and reuses its places, peoples, kingdoms and capitals, the group engine's weighted draws and tone
 // factor, the river and vessel engines, the star draw and the space safeguards. No Obsidian imports.
 
-import { isLandPool } from "../tableData";
+import { isLandPool, withExtras, type ExtrasOption } from "../tableData";
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
@@ -648,8 +648,8 @@ const SERIES_MODULES = new Set<WatersModule>(["coastsIslands", "seaCharts", "hyp
 export const watersHasSeries = (module: WatersModule) => SERIES_MODULES.has(module);
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
-export function generateWatersNames(options: WatersOptions): WatersBatch {
-  return mendBatch(generateWatersNamesUnmended(withoutFantasy(options)));
+export function generateWatersNames(options: WatersOptions & ExtrasOption): WatersBatch {
+  return withExtras(options, () => mendBatch(generateWatersNamesUnmended(withoutFantasy(options))));
 }
 
 /** §7: a batch of unique names for one of the four modules. */

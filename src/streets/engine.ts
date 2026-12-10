@@ -13,7 +13,7 @@ import { mendBatch } from "../grammarFix";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
-import { STREET_FILE as streetData } from "../tableData";
+import { STREET_FILE as streetData, withExtras, type ExtrasOption } from "../tableData";
 import {
   type GroupPeople,
   type GroupSafeguards,
@@ -714,8 +714,8 @@ interface Built {
 }
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
-export function generateStreetNames(options: StreetOptions): StreetBatch {
-  return mendBatch(generateStreetNamesUnmended(withoutFantasy(options)));
+export function generateStreetNames(options: StreetOptions & ExtrasOption): StreetBatch {
+  return withExtras(options, () => mendBatch(generateStreetNamesUnmended(withoutFantasy(options))));
 }
 
 /** §8: a batch of unique street, square and district names. */

@@ -4880,5 +4880,10 @@
  "lexicon": {
   "$comment": "Brief 8 §4.4 and §15 (M4D): the rich place colours (the lexicon's heraldic and jewel colours) are drawn at this share of their weight in place names, except in high fantasy and under the grand or strange tone.",
   "richPlaceShare": 0.2
+ },
+ "settings": {
+  "$comment": "Brief 8 §6.1 and §24 (M5A): a state's extra settings (up to two). The main setting stays a hard filter; a row or word that also fits an extra setting has its weight multiplied by extraBoost, once for each extra it fits.",
+  "extraBoost": 3,
+  "maxExtras": 2
  }
 }

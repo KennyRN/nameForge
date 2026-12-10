@@ -5,7 +5,7 @@
 // tone factor, and the river engine. The helpers are mirrored from the waters engine so that its
 // fixtures can't move. No Obsidian imports.
 
-import { isLandPool } from "../tableData";
+import { isLandPool, withExtras, type ExtrasOption } from "../tableData";
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, isHighFantasy, neutralFolk, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
 import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
@@ -890,8 +890,8 @@ function kindShapes(ctx: Ctx, kind: string): WildsShape[] {
 // ── Batches ─────────────────────────────────────────────────────────────────
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
-export function generateWildsNames(options: WildsOptions): WildsBatch {
-  return mendBatch(generateWildsNamesUnmended(withoutFantasy(options)));
+export function generateWildsNames(options: WildsOptions & ExtrasOption): WildsBatch {
+  return withExtras(options, () => mendBatch(generateWildsNamesUnmended(withoutFantasy(options))));
 }
 
 /** §7: a batch of unique names for one of the six modules. */

@@ -15,7 +15,7 @@ import { mendBatch } from "../grammarFix";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { drawSeed, registerResolver } from "../fill";
 import type { BiomeCatalogue } from "../biomes";
-import { DEITY_FILE as deityData, extend } from "../tableData";
+import { DEITY_FILE as deityData, extend, withExtras, type ExtrasOption } from "../tableData";
 import { BYNAME_CULTURES_5C } from "../bynames/engine";
 import { applySignature } from "../north5c";
 import deityShared from "../data/deity-shared.json";
@@ -518,8 +518,8 @@ export function deityCulture(key: string | undefined): { culture: string; notice
 }
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
-export function generateDeityNames(options: DeityOptions): DeityBatch {
-  return mendBatch(generateDeityNamesUnmended(withoutFantasy(options)));
+export function generateDeityNames(options: DeityOptions & ExtrasOption): DeityBatch {
+  return withExtras(options, () => mendBatch(generateDeityNamesUnmended(withoutFantasy(options))));
 }
 
 const takesFrames = (options: DeityOptions): boolean => !(options.signature === false || (options.kind && options.kind !== "deity") || (options.kinds && !options.kinds.includes("deity")) || options.domain || (options.gender && options.gender !== "any") || (options.names && options.names !== "titles") || options.series || options.forms || options.shape);

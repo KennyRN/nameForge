@@ -11,7 +11,7 @@ import "../lexiconWiring";
 import LENS from "../data/lens.json";
 import { breaksSacred, breaksStones, drawSaint, SAINT_WORDING, saintFault } from "../saints";
 import { breaksDialRules, personGuard, type PlaceGuard, holyCultureOf, holyListFill, holyReaches, type FillDials } from "../dials";
-import { WORLD_NAMES_FILE as worldData, extend, lazyArray } from "../tableData";
+import { WORLD_NAMES_FILE as worldData, extend, lazyArray, withExtras, type ExtrasOption } from "../tableData";
 import { type Biome, type BiomeCatalogue, biomeTitleCase, biomeWords, BRITAIN, BUILT_IN_BIOMES, pluralOf, shortWords, spaceBiomeFor, terrainWeights } from "../biomes";
 import groupData from "../data/group-names.json";
 import { MarkovModel, mulberry32 } from "../markov";
@@ -615,7 +615,10 @@ export interface WorldBatchResult {
 }
 
 /** `count` distinct names (case-insensitive), at most count × 50 attempts. Same seed = same batch. */
-export function generateWorldPlaceNames(options: WorldOptions & { count: number; seed?: number }): WorldBatchResult {
+export function generateWorldPlaceNames(options: WorldOptions & { count: number; seed?: number } & ExtrasOption): WorldBatchResult {
+  return withExtras(options, () => generateWorldPlaceNamesScoped(options));
+}
+function generateWorldPlaceNamesScoped(options: WorldOptions & { count: number; seed?: number }): WorldBatchResult {
   const seed =
     options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const renderer = new WorldRenderer(options);

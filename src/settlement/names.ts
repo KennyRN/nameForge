@@ -3,6 +3,7 @@
 
 import { type Biome, type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { fillDialsOf, type Dials } from "../dials";
+import { withExtras, type ExtrasOption } from "../tableData";
 import { fillPeopleBatch } from "../fill/batch";
 import { mulberry32 } from "../markov";
 import { type GeneratedName, generatePlaceNames, type NameGenerateResult, type ResolvedSlot } from "../names/engine";
@@ -209,7 +210,10 @@ function generateWithWilds(options: SettlementNamesOptions, size: SizeKey, seed:
  * Settlement names for a setting at a size. A size the engine can't fill ("No eligible …") steps
  * down the fallback order, with a notice (§4).
  */
-export function generateSettlementNames(options: SettlementNamesOptions): SettlementNamesResult {
+export function generateSettlementNames(options: SettlementNamesOptions & ExtrasOption): SettlementNamesResult {
+  return withExtras(options, () => generateSettlementNamesScoped(options));
+}
+function generateSettlementNamesScoped(options: SettlementNamesOptions): SettlementNamesResult {
   options = withSettlementDials(options);
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   let failure: unknown;
