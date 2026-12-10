@@ -508,3 +508,20 @@ Item 8 of 5A is dropped. Merging rows that differ only in `c` reorders eight cul
 The tagging pass (5C) tags groups, not single rows. A tag applied to a shape goes to every row that shares its pattern, feature and setting, whatever its `c`. One decision then covers every culture's copy, which is what the collapse was meant to make easier.
 
 Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French and Italian. Each of those four cultures gets street words of its own.
+
+## 26. Amendment, 10 December 2026: step 5B
+
+1. **5A is closed** at `12f8d28`: 1,795 tests pass, with the two known todos.
+2. **The extras link.**
+   - **Where it sits:** straight after the module's feature words.
+   - **Default:** it reads ‹by nothing else›, in muted text.
+   - **Choosing a setting** gives "by ‹forest›", and a second link appears: "and ‹nothing else›", muted.
+   - **Choosing a second** gives "by ‹forest› and ‹river›".
+   - **Clearing:** setting either link back to ‹nothing else› clears that extra.
+   - **Example:**
+
+     > Norman & British all mountain features of any kind, by ‹forest› and ‹river›, of the medieval era, …
+3. **What it offers.** Only settings other than the main one that the module's own rows can tell apart: settings carried by at least one shape row the module admits, or by a word row its slots read. A module with nothing to offer shows no link. The menu grows as 5C tags rows.
+4. **Which modules:** every §1.1 module, as with the mix switch.
+5. **Saving.** Presets and history store the extras. Older states load with none.
+6. **The four main-setting overrides** (hill, ridge, pool, deep) are reviewed in milestone 6, because a feature's default main setting matters only to mode 2's contents. 5B lists them for Kenny with the agent's reasons.
