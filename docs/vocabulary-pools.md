@@ -363,6 +363,15 @@ A pool's `cultureExtra` adds words for one culture at ×3 (a word already in the
 | `wetQuality` | wetland adjectives: Black, Still, Wide, Sour | x, t | wild lands |
 | `wetNoun` | what a wetland holds: Mists, Reeds, Whispers, Lights | t | wild lands |
 | `wetFlora` | wetland plants: Reed, Rush, Sedge, Willow, Cypress | x, bt | wild lands, rivers and inland waters |
+| `evRiver` | words that evoke the river, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
+| `evHill` | words that evoke the hill, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
+| `evMoor` | words that evoke the moor, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
+| `evWetland` | words that evoke the wetland, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
+| `evGrassland` | words that evoke the grassland, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
+| `evDesert` | words that evoke the desert, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
+| `evMountain` | words that evoke the mountain, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
+| `evCoast` | words that evoke the coast, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
+| `evFarmland` | words that evoke the farmland, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
 | `wetWork` | wetland trades: Reed Cutters', Eelers', Fowlers' | x, t | wild lands |
 | `wetBeast` | wetland creatures: Heron, Bittern, Crane, Eel, Frog | x, bt, e, pl, t | wild lands |
 | `drainFeet` | widths of a drain: Forty, Twenty, Sixteen, Hundred | x | wild lands |

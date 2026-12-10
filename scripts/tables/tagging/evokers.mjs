@@ -5,7 +5,7 @@
 export const EVOKERS = {
   river: { pool: "evRiver", words: ["Water", "Stream", "Brook", "Ford", "Spring", "Weir", "Rill", "Falls", "Pool", "Eddy"] },
   hill: { pool: "evHill", words: ["Hill", "Down", "Knoll", "Rise", "Brow", "Barrow", "Slope", "Hillock"] },
-  moor: { pool: "evMoor", words: ["Heather", "Peat", "Gorse", "Bracken", "Moss", "Bilberry"] },
+  moor: { pool: "evMoor", words: ["Heather", "Peat", "Gorse", "Bracken", "Moss", "Bilberry", "Curlew", "Grouse"] },
   wetland: { pool: "evWetland", words: ["Reed", "Rush", "Sedge", "Mire", "Fen", "Marsh", "Mud", "Heron"] },
   grassland: { pool: "evGrassland", words: ["Meadow", "Pasture", "Clover", "Lea", "Field", "Green", "Common", "Daisy", "Hay"] },
   desert: { pool: "evDesert", words: ["Sand", "Dust", "Salt", "Dune", "Stone", "Sun", "Scorch", "Bone"] },

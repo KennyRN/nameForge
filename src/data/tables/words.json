@@ -45323,6 +45323,8 @@
     {"id":"tagging.evMoor.bracken","cat":"feature","forms":{"sg":"Bracken"},"pool":["evMoor"],"setting":{"moor":1}},
     {"id":"tagging.evMoor.moss","cat":"feature","forms":{"sg":"Moss"},"pool":["evMoor"],"setting":{"moor":1}},
     {"id":"tagging.evMoor.bilberry","cat":"feature","forms":{"sg":"Bilberry"},"pool":["evMoor"],"setting":{"moor":1}},
+    {"id":"tagging.evMoor.curlew","cat":"feature","forms":{"sg":"Curlew"},"pool":["evMoor"],"setting":{"moor":1}},
+    {"id":"tagging.evMoor.grouse","cat":"feature","forms":{"sg":"Grouse"},"pool":["evMoor"],"setting":{"moor":1}},
     {"id":"tagging.evWetland.reed","cat":"feature","forms":{"sg":"Reed"},"pool":["evWetland"],"setting":{"wetland":1}},
     {"id":"tagging.evWetland.rush","cat":"feature","forms":{"sg":"Rush"},"pool":["evWetland"],"setting":{"wetland":1}},
     {"id":"tagging.evWetland.sedge","cat":"feature","forms":{"sg":"Sedge"},"pool":["evWetland"],"setting":{"wetland":1}},

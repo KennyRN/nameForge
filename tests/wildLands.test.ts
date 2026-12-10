@@ -71,7 +71,7 @@ test("data: tags, cultures and sizes are valid", () => {
     if (shape.st) assert.match(shape.st, /^[hvtcg]+$/, where);
     if (shape.sz) assert.equal(kind, "settlement", `${where}: sz only on settlement shapes`);
     if (shape.st) assert.notEqual(kind, "settlement", `${where}: st only on feature shapes`);
-    assert.ok(WILDS_DATA.cultureMult.general && (shape.f in { ...WILDS_DATA.where, ...Object.fromEntries(["qual", "twn", "col", "dir", "ppl", "per", "god", "crt", "flora", "shp", "sai", "unc", "work", "fixed", "mood", "myth", "alien", "riv", "set"].map((f) => [f, 1])) }), `${where} family ${shape.f}`);
+    assert.ok(WILDS_DATA.cultureMult.general && (shape.f in { ...WILDS_DATA.where, ...Object.fromEntries(["qual", "twn", "col", "dir", "ppl", "per", "god", "crt", "flora", "shp", "sai", "unc", "work", "fixed", "mood", "myth", "alien", "riv", "set", "ext"].map((f) => [f, 1])) }), `${where} family ${shape.f}`);
   }
   // Northern Europe brief 5a §4: every tag also has the nine Scandinavian and German region columns.
   for (const [tag, row] of Object.entries(WILDS_DATA.regionTags)) assert.deepEqual(Object.keys(row), [...WILDS_DATA.regions, "DEN", "NOR", "SWE", "ICE", "NDT", "RHN", "MIT", "ALP", "OST"], tag);
@@ -111,7 +111,8 @@ test("pools: every pool of wilds-pools.json is in settlement-vocab.json, unchang
   // Northern Europe brief 5a adds 61 pools: a noun pool for each module kind and the shared group pools (§11).
   // Northern Europe brief 5b adds 16: three noun pools and a region pool for each of its four modules.
   // Style tables brief, batch 7a-2 adds 4: high fantasy's shared words (hfAdj, hfOwner, hfFolk, hfMark).
-  assert.equal(Object.keys(pools).length, 253 + 51 + 27 - 2 + 61 + 16 + 4);
+  // Brief 8 milestone 5C adds 9: the pools of words that evoke a neighbouring setting (evRiver and the rest).
+  assert.equal(Object.keys(pools).length, 253 + 51 + 27 - 2 + 61 + 16 + 4 + 9);
   for (const name of ["direction", "directionAdj", "explorerMood", "folkUncanny", "devilFeature", "gateWord", "lakeQuality", "lakeCreature", "lakeFuse", "lakeShape", "stackGroup", "fordBeast", "mariaWord"]) assert.ok(pools[name], name);
 });
 
@@ -151,7 +152,7 @@ test("sentence: the default reads as the brief's example, and resets follow §2.
   const state = defaultWildsState("mountainNames");
   assert.equal(
     wildsSentenceText(wildsSentence(state, "mountainNames")),
-    "Norman & British all mountain features of any kind of the medieval era, in home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
+    "Norman & British all mountain features of any kind, by nothing else, of the medieval era, in home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   assert.equal(defaultWildsState("desertNames").culture, "general");
   // Biome shows instead of region for other cultures and for new country, and never offers a biome the module doesn't.

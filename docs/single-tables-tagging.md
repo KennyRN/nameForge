@@ -339,14 +339,14 @@ Word rows carry the settings they evoke in `setting` (§27.5). They lean the nam
 | forest | 309 | tree 178, beast 62, flora 28, bird 18, land generic 17, water generic 4, animal 2 |
 | desert | 52 | land generic 13, beast 11, feature 8, bird 6, creature 4, tree 3, flora 2, livestock 2, water generic 2, animal 1 |
 | river | 118 | creature 39, water generic 26, beast 23, bird 12, feature 10, land generic 4, animal 4 |
-| moor | 54 | flora 16, beast 8, livestock 8, bird 7, feature 6, water generic 4, land generic 2, animal 2, crop 1 |
+| moor | 56 | flora 16, beast 8, livestock 8, feature 8, bird 7, water generic 4, land generic 2, animal 2, crop 1 |
 | farmland | 31 | crop 16, feature 9, flora 3, tree 3 |
 
 ### Pools of evoking words (new)
 
 - `evRiver`: Water, Stream, Brook, Ford, Spring, Weir, Rill, Falls, Pool, Eddy
 - `evHill`: Hill, Down, Knoll, Rise, Brow, Barrow, Slope, Hillock
-- `evMoor`: Heather, Peat, Gorse, Bracken, Moss, Bilberry
+- `evMoor`: Heather, Peat, Gorse, Bracken, Moss, Bilberry, Curlew, Grouse
 - `evWetland`: Reed, Rush, Sedge, Mire, Fen, Marsh, Mud, Heron
 - `evGrassland`: Meadow, Pasture, Clover, Lea, Field, Green, Common, Daisy, Hay
 - `evDesert`: Sand, Dust, Salt, Dune, Stone, Sun, Scorch, Bone

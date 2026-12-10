@@ -96,7 +96,7 @@ test("link: shows only where a module has kinds in at least two classes; seas an
 test("sentence: the link sits before the kind link; modules without one read as before", () => {
   assert.equal(
     wildsSentenceText(wildsSentence(defaultWildsState("mountainNames"), "mountainNames")),
-    "Norman & British all mountain features of any kind of the medieval era, in home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
+    "Norman & British all mountain features of any kind, by nothing else, of the medieval era, in home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   assert.equal(
     watersSentenceText(watersSentence(defaultWatersState("seaCharts"), "seaCharts")),
@@ -107,7 +107,7 @@ test("sentence: the link sits before the kind link; modules without one read as 
     "Norman & British coast features of any kind of the medieval era, on home shores, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   const withClass = wildsSentence({ ...defaultWildsState("forestNames"), kindClass: "managed" }, "forestNames");
-  assert.match(wildsSentenceText(withClass), /^Norman & British managed forest features of any kind of the medieval era/);
+  assert.match(wildsSentenceText(withClass), /^Norman & British managed forest features of any kind, by nothing else, of the medieval era/);
 });
 
 test("kind menu: keeps the kinds of the chosen class; a stored kind outside it is shown and kept", () => {
