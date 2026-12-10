@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import lens from "../src/data/lens.json";
-import { tagRowsForTest, withExtras, extraFactor } from "../src/tableData";
+import { tagRowsForTest, withExtras, extraFactor, sourceShareFactor } from "../src/tableData";
 
 // No row is tagged for an extra yet (the tagging pass is 5C), so the test tags some: every mountain shape for "The {wildColour} Mountains" fits forest, and the fixed
 // "{beast} Crag" shape fits forest and river. Done before any engine reads the tables.
@@ -55,10 +55,19 @@ test("rows that fit the extra are drawn more often in a forced state", () => {
   const plain = count(undefined);
   const boosted = count(["farmland"]);
   assert.ok(boosted.hits > plain.hits * 1.5, `tagged shape: ${plain.hits} of ${plain.total} without, ${boosted.hits} of ${boosted.total} with the extra`);
-  assert.equal(count(["urban"]).hits, plain.hits, "an extra no mountain row fits changes nothing");
+  // §28.4: any chosen extra steps the borrowed source route back, so even an extra no row fits changes the draws; the boosted rows still rise with the extra they fit.
+  assert.ok(boosted.hits > count(["urban"]).hits, "an extra no row fits does not lean towards the tagged shape");
 });
 
 test("the main setting stays a hard filter: an extra admits no row that is not also tagged for the main setting", () => {
   const forest = generateWildsNames({ module: "forestNames", culture: "general", era: "MD", where: "new", count: 20, seed: 1, extras: ["mountain"] } as never);
   for (const n of forest.names as { text: string }[]) assert.ok(!/^The \w+ Mountains$/.test(n.text), n.text);
+});
+
+test("while an extra is chosen the borrowed source route steps back by settings.sourceShareWithExtras (§28.4)", () => {
+  const step = (lens as unknown as { settings: { sourceShareWithExtras: number } }).settings.sourceShareWithExtras;
+  assert.equal(step, 0.5);
+  assert.equal(sourceShareFactor(), 1, "no extras: nothing changes");
+  withExtras({ extras: ["forest"] }, () => assert.equal(sourceShareFactor(), step));
+  withExtras({ extras: [] }, () => assert.equal(sourceShareFactor(), 1));
 });

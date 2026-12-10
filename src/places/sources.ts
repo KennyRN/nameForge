@@ -5,6 +5,7 @@
 // every roll comes from the stream the module passes in.
 
 import { isRealPlace } from "../realPlaces";
+import { sourceShareFactor } from "../tableData";
 import { SIX_D_TOWNS, foreignGod, hashText, unfitTown } from "../sixD";
 import { mulberry32 } from "../markov";
 import { legacyWeightOf } from "../northData";
@@ -109,7 +110,7 @@ export function sourceFor(kind: KindSources, ctx: Pick<SourceContext, "where" | 
 }
 
 /** Sibling-distinctness brief: a culture that reads the British native source along with its siblings takes it at its legacy weight (lens.json `shares.legacy`). */
-const shareOf = (where: PlaceWhere, kind?: KindSources, culture?: string): number => (kind?.share?.[where] ?? SOURCE_SHARES[where].share) * (where === "home" && !(culture && OWN_SETTLEMENT_ONLY.has(culture)) ? legacyWeightOf(culture) ?? 1 : 1);
+const shareOf = (where: PlaceWhere, kind?: KindSources, culture?: string): number => (kind?.share?.[where] ?? SOURCE_SHARES[where].share) * (where === "home" && !(culture && OWN_SETTLEMENT_ONLY.has(culture)) ? legacyWeightOf(culture) ?? 1 : 1) * sourceShareFactor();
 
 /** One name from a source, or undefined where it can give nothing for this kind and state. */
 export function drawFromSource(kind: KindSources, source: "native" | "colonial", ctx: SourceContext): string | undefined {

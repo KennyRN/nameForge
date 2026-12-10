@@ -4884,6 +4884,7 @@
  "settings": {
   "$comment": "Brief 8 §6.1 and §24 (M5A): a state's extra settings (up to two). The main setting stays a hard filter; a row or word that also fits an extra setting has its weight multiplied by extraBoost, once for each extra it fits.",
   "extraBoost": 3,
-  "maxExtras": 2
+  "maxExtras": 2,
+  "sourceShareWithExtras": 0.5
  }
 }

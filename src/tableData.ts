@@ -84,7 +84,7 @@ export function expandRows(name: "shapes" | "words", table: { dict: Record<strin
 // module's); a row or word that also fits an extra has its weight multiplied by `lens.json` → `settings.extraBoost`, once for each extra it fits. The multiplier is applied where the
 // engines read the weight (`w` on a shape, `x` on a word), by an accessor that reads the extras of the batch being drawn. A row that fits no extra has no accessor, and with no extras set
 // every weight is the stored one, so a default state draws exactly as before.
-const EXTRA_RULES = (lensData as unknown as { settings: { extraBoost: number; maxExtras: number } }).settings;
+const EXTRA_RULES = (lensData as unknown as { settings: { extraBoost: number; maxExtras: number; sourceShareWithExtras: number } }).settings;
 let activeExtras: readonly string[] = [];
 /** Engine options may carry the state's extra settings. */
 export interface ExtrasOption { extras?: readonly string[] }
@@ -99,6 +99,11 @@ export function withExtras<T>(options: ExtrasOption, run: () => T): T {
   activeExtras = next;
   try { return run(); } finally { activeExtras = before; }
 }
+/**
+ * Brief 8 §28.4: while any extra is chosen, the share of names a module draws from its borrowed source route (the British grammar, the colonial patterns, settlement names) is multiplied
+ * by this; the route cannot lean towards an extra, so it steps back. 1 with no extras, so a default state is untouched.
+ */
+export const sourceShareFactor = (): number => (activeExtras.length > 0 ? EXTRA_RULES.sourceShareWithExtras : 1);
 /** The weight multiplier of a row that also fits the settings `fits`: `extraBoost` for each active extra among them. */
 export function extraFactor(fits: readonly string[]): number {
   let f = 1;

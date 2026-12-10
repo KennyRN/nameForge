@@ -7702,7 +7702,8 @@ var lens_default = {
   settings: {
     $comment: "Brief 8 \xA76.1 and \xA724 (M5A): a state's extra settings (up to two). The main setting stays a hard filter; a row or word that also fits an extra setting has its weight multiplied by extraBoost, once for each extra it fits.",
     extraBoost: 3,
-    maxExtras: 2
+    maxExtras: 2,
+    sourceShareWithExtras: 0.5
   }
 };
 
@@ -7773,6 +7774,7 @@ function withExtras(options, run) {
     activeExtras = before;
   }
 }
+var sourceShareFactor = () => activeExtras.length > 0 ? EXTRA_RULES.sourceShareWithExtras : 1;
 function extraFactor(fits) {
   let f = 1;
   for (const e of activeExtras) if (fits.includes(e)) f *= EXTRA_RULES.extraBoost;
@@ -99510,7 +99512,7 @@ function sourceFor(kind, ctx) {
 }
 var shareOf = (where2, kind, culture) => {
   var _a9, _b4, _c3;
-  return ((_b4 = (_a9 = kind == null ? void 0 : kind.share) == null ? void 0 : _a9[where2]) != null ? _b4 : SOURCE_SHARES[where2].share) * (where2 === "home" && !(culture && OWN_SETTLEMENT_ONLY.has(culture)) ? (_c3 = legacyWeightOf(culture)) != null ? _c3 : 1 : 1);
+  return ((_b4 = (_a9 = kind == null ? void 0 : kind.share) == null ? void 0 : _a9[where2]) != null ? _b4 : SOURCE_SHARES[where2].share) * (where2 === "home" && !(culture && OWN_SETTLEMENT_ONLY.has(culture)) ? (_c3 = legacyWeightOf(culture)) != null ? _c3 : 1 : 1) * sourceShareFactor();
 };
 function drawFromSource(kind, source, ctx) {
   var _a9, _b4, _c3, _d3;
