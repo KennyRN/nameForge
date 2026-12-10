@@ -112,6 +112,22 @@ const oldWords = () => {
     linkingWords: w.linkingWords,
   };
 };
+/**
+ * §21.1 and §24.4 (milestone 5A): the part of the colonial generator a colonial word belongs to, where the grammar says. A generic id is listed in the groups of colonial-shapes.json,
+ * as a plain string (both parts) or with the parts it serves; the parts it serves anywhere are the union. Part 2 only is `colonial2`, part 2a only `colonial2a`, and a word the grammar
+ * does not tie to one part (both parts, and every affix, prefix and linking word) is `colonial`.
+ */
+function genericParts() {
+  const use = new Map();
+  for (const g of readJson("src/data/colonial-shapes.json").groups) for (const e of g.generics) {
+    const id = typeof e === "string" ? e : e.id;
+    const parts = typeof e === "string" ? ["2", "2a"] : e.parts;
+    use.set(id, new Set([...(use.get(id) ?? []), ...parts]));
+  }
+  return use;
+}
+const colonialSrc = (parts) => (parts && parts.size === 1 ? (parts.has("2") ? "colonial2" : "colonial2a") : "colonial");
+
 export const grammarWords = {
   name: "borrowed grammars: affix forms, colonial generics, prefix forms, linking words",
   before: () => { const o = oldWords(); return Object.values(o.placeAffixForms).flat().length + Object.values(o.colonialAffixForms).flat().length + Object.values(o.colonialGenerics).flat().length + Object.keys(o.prefixForms).length + Object.keys(o.prefixVariantForms).length + o.linkingWords.length; },
@@ -120,11 +136,12 @@ export const grammarWords = {
     const rows = [];
     const from = "borrowed-grammars";
     for (const [id, forms] of Object.entries(o.placeAffixForms)) for (const f of forms) rows.push({ cat: catOfPool(`affixForm/place/${id}`), forms: { sg: f.text }, pool: [`affixForm/place/${id}`], pos: f.position, ...slotOf(f), src: "british", from });
-    for (const [id, forms] of Object.entries(o.colonialAffixForms)) for (const f of forms) rows.push({ cat: catOfPool(`affixForm/colonial/${id}`), forms: { sg: f.text }, pool: [`affixForm/colonial/${id}`], pos: f.position, ...slotOf(f), src: "colonial2", from });
-    for (const [id, list] of Object.entries(o.colonialGenerics)) for (const w of list) rows.push({ cat: "generic", forms: { sg: w }, pool: [`colonialGeneric/${id}`], src: "colonial2", from });
-    for (const [id, prefix] of Object.entries(o.prefixForms)) rows.push({ cat: catOfPool("prefixForm"), forms: { sg: prefix }, pool: ["prefixForm"], of: id, src: "colonial2", from });
-    for (const [id, v] of Object.entries(o.prefixVariantForms)) rows.push({ cat: catOfPool("prefixVariant"), forms: { sg: v.prefix }, pool: ["prefixVariant"], of: id, var: v.variant, src: "colonial2", from });
-    for (const w of o.linkingWords) rows.push({ cat: catOfPool("linkingWord"), forms: { sg: w }, pool: ["linkingWord"], src: "colonial2", from });
+    for (const [id, forms] of Object.entries(o.colonialAffixForms)) for (const f of forms) rows.push({ cat: catOfPool(`affixForm/colonial/${id}`), forms: { sg: f.text }, pool: [`affixForm/colonial/${id}`], pos: f.position, ...slotOf(f), src: "colonial", from });
+    const parts = genericParts();
+    for (const [id, list] of Object.entries(o.colonialGenerics)) for (const w of list) rows.push({ cat: "generic", forms: { sg: w }, pool: [`colonialGeneric/${id}`], src: colonialSrc(parts.get(id)), from });
+    for (const [id, prefix] of Object.entries(o.prefixForms)) rows.push({ cat: catOfPool("prefixForm"), forms: { sg: prefix }, pool: ["prefixForm"], of: id, src: "colonial", from });
+    for (const [id, v] of Object.entries(o.prefixVariantForms)) rows.push({ cat: catOfPool("prefixVariant"), forms: { sg: v.prefix }, pool: ["prefixVariant"], of: id, var: v.variant, src: "colonial", from });
+    for (const w of o.linkingWords) rows.push({ cat: catOfPool("linkingWord"), forms: { sg: w }, pool: ["linkingWord"], src: "colonial", from });
     return rows;
   },
   old: oldWords,

@@ -15,7 +15,7 @@ const COMMON = {
   g: "Gender or group: a person's gender for divine words, or the trades or kinds a shape draws from.",
   rx: "Region multipliers by region code (British cultures).",
   rw: "A region tag on one word of a token, or the rewrite a place-shape word makes.",
-  src: "Where the row came from: own, british, colonial2, colonial2a, world, river or settlement.",
+  src: "Where the row came from: own, british, colonial (the colonial generator, both parts), colonial2 (part 2 only), colonial2a (part 2a only), world, river or settlement.",
   list: "Index into tags.json `lists`: the place of the row in its old file, so the loader can put the list back; temporary until milestone 7.",
   sz: "The settlement sizes the row suits: a list of hamlet, village, town, city and great.",
   s: "A fixed word or placeholder the shape fills one slot with.",
