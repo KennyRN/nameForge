@@ -141,6 +141,8 @@ function buildShapes() {
       if (out.rw && typeof (out.rw as Rec).r === "string") out.rw = { ...(out.rw as Rec), r: oldTag("region", (out.rw as Rec).r as string) };
     } else if (typeof out.rt === "string") out.rt = oldTag("region", out.rt);
     if (out.bt !== undefined) out.bt = oldTag("biome", out.bt as string | string[]);
+    // §20.3: the table holds size names; the place engines read the old string of codes.
+    if (Array.isArray(out.sz)) out.sz = (out.sz as string[]).map((x) => SIZE_LETTER[x]).join("");
     return out;
   };
 

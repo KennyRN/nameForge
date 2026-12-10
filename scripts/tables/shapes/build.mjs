@@ -61,6 +61,11 @@ function keyMaps() {
   return { fwd, rev };
 }
 
+/** §20.3 (milestone 5A): the sizes of a place shape are size names, as the settlement rows hold them (the old files wrote a string of codes). */
+export const SIZE_NAMES = { h: "hamlet", v: "village", t: "town", c: "city", g: "great" };
+const sizesOf = (codes) => [...codes].map((c) => { if (!SIZE_NAMES[c]) throw new Error(`unknown size code ${c}`); return SIZE_NAMES[c]; });
+const codesOf = (names) => names.map((n) => Object.keys(SIZE_NAMES).find((c) => SIZE_NAMES[c] === n)).join("");
+
 /** A culture list's entries lose `culture` (the row's `c` names it); a route shape's `r` is its region tag (`rt`). Both module and kind are in the row's setting and feature. */
 function toRow(list, entry, maps) {
   const view = VIEW_OF_MODULE(list.module);
@@ -71,6 +76,7 @@ function toRow(list, entry, maps) {
     if (e.rw && typeof e.rw === "object" && typeof e.rw.r === "string") e.rw = { ...e.rw, r: maps.fwd("region", "routes", e.rw.r) };
   } else if (typeof e.rt === "string") e.rt = maps.fwd("region", view, e.rt);
   if (typeof e.bt === "string") e.bt = maps.fwd("biome", view, e.bt);
+  if (typeof e.sz === "string") e.sz = sizesOf(e.sz);
   return e;
 }
 function toOld(list, e, maps) {
@@ -81,6 +87,7 @@ function toOld(list, e, maps) {
     if (out.rw && typeof out.rw === "object" && typeof out.rw.r === "string") out.rw = { ...out.rw, r: maps.rev("region", "routes", out.rw.r) };
   } else if (typeof out.rt === "string") out.rt = maps.rev("region", view, out.rt);
   if (typeof out.bt === "string") out.bt = maps.rev("biome", view, out.bt);
+  if (Array.isArray(out.sz)) out.sz = codesOf(out.sz);
   return out;
 }
 

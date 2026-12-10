@@ -17,7 +17,7 @@ const COMMON = {
   rw: "A region tag on one word of a token, or the rewrite a place-shape word makes.",
   src: "Where the row came from: own, british, colonial2, colonial2a, world, river or settlement.",
   list: "Index into tags.json `lists`: the place of the row in its old file, so the loader can put the list back; temporary until milestone 7.",
-  sz: "The settlement sizes the row suits: a list of hamlet, village, town, city and great (a place shape still holds a string of codes h v t c g).",
+  sz: "The settlement sizes the row suits: a list of hamlet, village, town, city and great.",
   s: "A fixed word or placeholder the shape fills one slot with.",
   v: "The value tiers the word fits (high, middle, low).",
   x: "Weight of a word within its list (1 when absent).",

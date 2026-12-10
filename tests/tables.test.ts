@@ -87,6 +87,20 @@ test("tables keys: every key a row may carry has a one-line description in tags.
   assert.deepEqual(Object.keys(tags.keys).sort(), ["form", "name", "nameSource", "region", "shape", "word"]);
 });
 
+test("tables schema: every sz is a list of size names (§20.3), and every urban kind is a feature with a parent (§19.1)", () => {
+  const sizes = new Set(["hamlet", "village", "town", "city", "great"]);
+  for (const r of [...shapes, ...words]) if ("sz" in r) assert.ok(Array.isArray(r.sz) && (r.sz as string[]).every((x) => sizes.has(x)), `${r.id}: sz ${JSON.stringify(r.sz)}`);
+  const features = new Map((tags.features as { key: string; parent?: string }[]).map((f) => [f.key, f]));
+  for (const r of shapes) {
+    if (!(r.setting as Record<string, number>).urban || r.list === undefined) continue;
+    for (const f of r.feature as string[]) assert.ok(features.has(f), `${r.id}: ${f} is not a feature`);
+    const kinds = ((r.kinds as string[] | undefined) ?? (r.kind ? [r.kind as string] : [])).length;
+    // A kind of the file's feature names a feature that has the file's feature as its parent, or is a feature already (street, inn).
+    if (kinds === 0) continue;
+    for (const f of r.feature as string[]) assert.ok(features.get(f)!.parent || ["street", "inn", "building", "monument"].includes(f), `${r.id}: ${f} has no parent`);
+  }
+});
+
 test("tables schema: region rows, features and roles", () => {
   const bad: string[] = [];
   const codes = has(regions.regionCodes), biomes = has(regions.biomeCodes);
