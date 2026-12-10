@@ -536,6 +536,8 @@ export const ROUTE_PRESET_MODULE = "route-names";
 export interface RoutePreset {
   /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
   mixed?: boolean;
+  /** Brief 8 §26: the extra settings, up to two. */
+  extras?: string[];
   dials?: Dials;
   packName: string;
   setting: string;
@@ -614,7 +616,7 @@ function routePresetContent(preset: RoutePreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     `series: ${preset.series}`,
-    ...mixPresetLines(preset.mixed, preset.dials),
+    ...mixPresetLines(preset.mixed, preset.dials, preset.extras),
     ...(preset.scale && preset.scale !== "any" ? [`scale: ${preset.scale}`] : []),
     ...(preset.ftl && preset.ftl !== "any" ? [`ftl: ${preset.ftl}`] : []),
     "---",
@@ -631,6 +633,8 @@ export const STREET_PRESET_MODULE = "street-names";
 export interface StreetPreset {
   /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
   mixed?: boolean;
+  /** Brief 8 §26: the extra settings, up to two. */
+  extras?: string[];
   dials?: Dials;
   packName: string;
   setting: string;
@@ -713,7 +717,7 @@ function streetPresetContent(preset: StreetPreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     `series: ${preset.series}`,
-    ...mixPresetLines(preset.mixed, preset.dials),
+    ...mixPresetLines(preset.mixed, preset.dials, preset.extras),
     "---",
     "",
     preset.description.trim(),
@@ -728,6 +732,8 @@ export const INN_PRESET_MODULE = "inn-names";
 export interface InnPreset {
   /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
   mixed?: boolean;
+  /** Brief 8 §26: the extra settings, up to two. */
+  extras?: string[];
   dials?: Dials;
   packName: string;
   setting: string;
@@ -805,7 +811,7 @@ function innPresetContent(preset: InnPreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     `series: ${preset.series}`,
-    ...mixPresetLines(preset.mixed, preset.dials),
+    ...mixPresetLines(preset.mixed, preset.dials, preset.extras),
     "---",
     "",
     preset.description.trim(),
@@ -820,6 +826,8 @@ export const BUILDING_PRESET_MODULE = "building-names";
 export interface BuildingPreset {
   /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
   mixed?: boolean;
+  /** Brief 8 §26: the extra settings, up to two. */
+  extras?: string[];
   dials?: Dials;
   packName: string;
   setting: string;
@@ -897,7 +905,7 @@ function buildingPresetContent(preset: BuildingPreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     `series: ${preset.series}`,
-    ...mixPresetLines(preset.mixed, preset.dials),
+    ...mixPresetLines(preset.mixed, preset.dials, preset.extras),
     "---",
     "",
     preset.description.trim(),
@@ -912,6 +920,8 @@ export const MONUMENT_PRESET_MODULE = "monument-names";
 export interface MonumentPreset {
   /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
   mixed?: boolean;
+  /** Brief 8 §26: the extra settings, up to two. */
+  extras?: string[];
   dials?: Dials;
   packName: string;
   setting: string;
@@ -991,7 +1001,7 @@ function monumentPresetContent(preset: MonumentPreset): string {
     `people: ${preset.people}`,
     `nearby: ${preset.nearby}`,
     `series: ${preset.series}`,
-    ...mixPresetLines(preset.mixed, preset.dials),
+    ...mixPresetLines(preset.mixed, preset.dials, preset.extras),
     "---",
     "",
     preset.description.trim(),
@@ -1006,6 +1016,8 @@ export const KIT_PRESET_MODULE = "settlement-kit";
 export interface KitPreset {
   /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
   mixed?: boolean;
+  /** Brief 8 §26: the extra settings, up to two. */
+  extras?: string[];
   dials?: Dials;
   packName: string;
   setting: string;
@@ -1071,7 +1083,7 @@ function kitPresetContent(preset: KitPreset): string {
     `contents: ${preset.contents}`,
     `detail: ${preset.detail}`,
     `people: ${preset.people}`,
-    ...mixPresetLines(preset.mixed, preset.dials),
+    ...mixPresetLines(preset.mixed, preset.dials, preset.extras),
     "---",
     "",
     preset.description.trim(),
@@ -1245,6 +1257,8 @@ export const DEITY_PRESET_MODULE = "deity-names";
 export interface DeityPreset {
   /** Brief 8 §21.3: the mix switch and the dials (sacred places); absent is ‹as one culture›, and nothing is written for it. */
   mixed?: boolean;
+  /** Brief 8 §26: the extra settings, up to two. */
+  extras?: string[];
   dials?: Dials;
   packName: string;
   setting: string;
@@ -1323,7 +1337,7 @@ function deityPresetContent(preset: DeityPreset): string {
     ...(preset.pack ? [`pack: ${preset.pack}`] : []),
     ...(preset.section ? [`section: ${preset.section}`] : []),
     `series: ${preset.series}`,
-    ...mixPresetLines(preset.mixed, preset.dials),
+    ...mixPresetLines(preset.mixed, preset.dials, preset.extras),
     "---",
     "",
     preset.description.trim(),
@@ -1453,6 +1467,8 @@ export const WATERS_PRESET_MODULE = "waters";
 export interface WatersPreset {
   /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›, and nothing is written for it. */
   mixed?: boolean;
+  /** Brief 8 §26: the extra settings, up to two. */
+  extras?: string[];
   dials?: Dials;
   packName: string;
   setting: string;
@@ -1564,7 +1580,7 @@ function watersPresetContent(preset: WatersPreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     ...(watersHasSeries(preset.watersModule) ? [`series: ${preset.series}`] : []),
-    ...mixPresetLines(preset.mixed, preset.dials),
+    ...mixPresetLines(preset.mixed, preset.dials, preset.extras),
     "---",
     "",
     preset.description.trim(),
@@ -1615,23 +1631,28 @@ export interface WildsPreset {
   series: boolean;
   /** Brief 8 §21.3: the mix switch and the dials (naming style, people, holy, land); absent is ‹as one culture›, and nothing is written for it. */
   mixed?: boolean;
+  /** Brief 8 §26: the extra settings, up to two. */
+  extras?: string[];
   dials?: Dials;
 }
 
 /** The mix switch and the four dials as preset lines: `mix: on`, then `mixStyle`, `mixPeople`, `mixHoly` and `mixLand` for each one set. */
-export function mixPresetLines(mixed: boolean | undefined, dials: Dials | undefined): string[] {
-  if (!mixed) return [];
-  return ["mix: on", ...(dials?.namingStyle ? [`mixStyle: ${dials.namingStyle}`] : []), ...(dials?.people ? [`mixPeople: ${dials.people}`] : []), ...(dials?.holy ? [`mixHoly: ${dials.holy}`] : []), ...(dials?.land ? [`mixLand: ${dials.land}`] : [])];
+export function mixPresetLines(mixed: boolean | undefined, dials: Dials | undefined, extras?: readonly string[]): string[] {
+  const by = extras && extras.length > 0 ? [`extras: ${extras.join(", ")}`] : [];
+  if (!mixed) return by;
+  return [...by, "mix: on", ...(dials?.namingStyle ? [`mixStyle: ${dials.namingStyle}`] : []), ...(dials?.people ? [`mixPeople: ${dials.people}`] : []), ...(dials?.holy ? [`mixHoly: ${dials.holy}`] : []), ...(dials?.land ? [`mixLand: ${dials.land}`] : [])];
 }
-/** The switch and dials from a preset's lines; an older preset has none, and reads as ‹as one culture›. */
-export function mixFromPreset(values: Record<string, string>): { mixed?: true; dials?: Dials } {
-  if (!/^(on|true|yes)$/i.test(values.mix ?? "")) return {};
+/** The switch, dials and extras from a preset's lines; an older preset has none, and reads as ‹as one culture› with no extra settings. */
+export function mixFromPreset(values: Record<string, string>): { mixed?: true; dials?: Dials; extras?: string[] } {
+  const extras = (values.extras ?? "").split(",").map((e) => e.trim()).filter((e, i, all) => e && all.indexOf(e) === i).slice(0, 2);
+  const by = extras.length > 0 ? { extras } : {};
+  if (!/^(on|true|yes)$/i.test(values.mix ?? "")) return by;
   const dials: Dials = {};
   if (values.mixStyle) dials.namingStyle = values.mixStyle;
   if (values.mixPeople) dials.people = values.mixPeople;
   if (values.mixHoly) dials.holy = values.mixHoly;
   if (values.mixLand) dials.land = values.mixLand;
-  return { mixed: true, ...(Object.keys(dials).length ? { dials } : {}) };
+  return { ...by, mixed: true, ...(Object.keys(dials).length ? { dials } : {}) };
 }
 
 function parseWildsPreset(values: Record<string, string>, body: string, fileName: string): { wilds?: WildsPreset; problems: string[] } {
@@ -1705,7 +1726,7 @@ function wildsPresetContent(preset: WildsPreset): string {
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,
     `series: ${preset.series}`,
-    ...mixPresetLines(preset.mixed, preset.dials),
+    ...mixPresetLines(preset.mixed, preset.dials, preset.extras),
     "---",
     "",
     preset.description.trim(),

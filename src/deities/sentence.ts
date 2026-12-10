@@ -4,7 +4,8 @@
 // same engine. Built as segments like the event sentence. No Obsidian imports.
 
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
-import { chooseMix, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { chooseMix, extrasClause, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { offeredExtras } from "../tableData";
 import { mixClauseFor } from "../mixClause";
 import { lensCultureLabel } from "../lens";
 import { registerRoster } from "../lensRosters";
@@ -252,7 +253,7 @@ export function sacredPlaceSentence(state: SacredPlaceSentenceState, catalogue: 
   const out: DeitySegment[] = [];
   for (const seg of deitySentence(sacredPlaceAsDeityState(state))) {
     if (typeof seg !== "string" && !SACRED_PLACE_FIELDS.includes(seg.field as SacredPlaceField)) {
-      if (seg.field === "kind") out.push("sacred places");
+      if (seg.field === "kind") out.push("sacred places", ...extrasClause(state, offeredExtras("sacred")));
       continue;
     }
     out.push(seg);
@@ -270,7 +271,7 @@ export function sacredPlaceSentence(state: SacredPlaceSentenceState, catalogue: 
 export function chooseSacredPlace(state: SacredPlaceSentenceState, field: SacredPlaceField, id: string | undefined): SacredPlaceSentenceState {
   if (isMixField(field)) return chooseMix(state, field, id);
   const next = chooseDeity(sacredPlaceAsDeityState(state), field, id);
-  return { ...(state.mixed ? { mixed: true as const } : {}), ...(state.dials ? { dials: state.dials } : {}), culture: next.culture, ...(next.domain ? { domain: next.domain } : {}), era: next.era, fantastic: next.fantastic, tone: next.tone };
+  return { ...(state.mixed ? { mixed: true as const } : {}), ...(state.dials ? { dials: state.dials } : {}), ...(state.extras?.length ? { extras: state.extras } : {}), culture: next.culture, ...(next.domain ? { domain: next.domain } : {}), era: next.era, fantastic: next.fantastic, tone: next.tone };
 }
 
 /** "sacred places · {era} · {culture}", then domain, steampunk or fantastic and tone. */

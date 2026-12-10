@@ -3,8 +3,9 @@
 // ‹anywhere›, ‹of any tone›, with ‹placeholders for› people and places, ‹each one separate›".
 // Built as segments like the inn sentence. No Obsidian imports.
 
+import { offeredExtras } from "../tableData";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
-import { chooseMix, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { chooseMix, isMixField, mixHistory, type MixField, type MixState, extrasClause } from "../mixSentence";
 import { mixClauseFor } from "../mixClause";
 import { lensCultureLabel } from "../lens";
 import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
@@ -70,6 +71,7 @@ export function buildingSentence(state: BuildingSentenceState, catalogue: BiomeC
     choices: [{ id: undefined, label: "Any" }, ...offered.map((k) => ({ id: k.key, label: k.menu, title: k.description }))],
     current: kind?.key,
   });
+  out.push(...extrasClause(state, offeredExtras("buildings")));
   const time = eraWorldSegments(lens, "era", "fantastic");
   out.push(...time);
   if (time.length > 0) out.push(", ");

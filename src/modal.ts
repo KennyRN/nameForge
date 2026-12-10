@@ -126,7 +126,8 @@ import { AIR_LAND, generateVesselNames, moduleFunctions, VESSEL_CULTURES, VESSEL
 import { chooseVessel, defaultVesselState, vesselHistory, vesselSentence, vesselSentenceText, type VesselSentenceState } from "./vessels/sentence";
 import { isVesselSafeguardPackContent } from "./vessels/safeguardPacks";
 import { generateWildsNames, wildsDataOf, wildsWordBlocked, type WildsLikeModule } from "./wilds/engine";
-import { chooseMix, dialsOf } from "./mixSentence";
+import { chooseMix, dialsOf, extrasSegments } from "./mixSentence";
+import { offeredExtras } from "./tableData";
 import { mixClauseFor } from "./mixClause";
 import type { Dials } from "./dials";
 import { chooseWilds, defaultWildsState, wildsHistoryLabel, wildsSentence, wildsSentenceText, type WildsSentenceState } from "./wilds/sentence";
@@ -809,6 +810,8 @@ export class NameForgeModal extends Modal {
     /** Brief 8 §21.3: the mix switch and the dials; absent is ‹as one culture›. Session only (a settlement names preset is a recipe, which has no place for them yet). */
     mixed: undefined as boolean | undefined,
     dials: undefined as Dials | undefined,
+    /** Brief 8 §26: the extra settings of the settlement names sentence (session only, like the mix switch). */
+    extras: undefined as string[] | undefined,
     /** Wizard retirement brief §3.1: slot sources for its British, new lands and settled lands settings. */
     // Northern Europe brief 5c §13.1: a new settlement names state draws real-world names, as every module's people link does; a stored preset runs as saved.
     slots: { native: freshSlotSources("real"), "new-lands": freshSlotSources("real"), "settled-lands": freshSlotSources("real") } as Record<SettlementSetting, SlotSources>,
@@ -2064,6 +2067,11 @@ export class NameForgeModal extends Modal {
   /** Brief 8 §21.3 and §23.5: the mix switch (and, mixed, the dials' clause) at the end of the settlement names culture clause. */
   private renderSettlementMix(sentence: HTMLElement, cultureLabel: string, cultures: SentenceChoice[]) {
     const s = this.settlementState;
+    // §26.2: the extras link comes first here (this sentence is built by the modal, with no feature words of its own to follow).
+    for (const seg of extrasSegments({ extras: s.extras }, offeredExtras("settlement"))) {
+      if (typeof seg === "string") { sentence.appendText(seg); continue; }
+      this.sentenceLink(sentence, seg.text, seg.title, () => seg.choices, seg.current, (id) => { s.extras = chooseMix({ extras: s.extras }, seg.field, id).extras; }, !!seg.muted);
+    }
     sentence.appendText(", ");
     for (const seg of mixClauseFor({ culture: s.culture, mixed: s.mixed, dials: s.dials }, { text: cultureLabel, choices: cultures.map((c) => ({ id: c.id, label: c.label })) }, this.catalogue())) {
       if (typeof seg === "string") {
@@ -2104,7 +2112,7 @@ export class NameForgeModal extends Modal {
           sourcePart === "organic" ? britishPlaceNamesRecipe(s.region) : colonialPlaceNamesRecipe(sourcePart, s.tradition[s.setting === "new-lands" ? "2" : "2a"], s.context[s.setting === "new-lands" ? "2" : "2a"]),
         )
       : { slots: {}, notices: [] };
-    const base = { ...(dialsOf(s) ? { dials: dialsOf(s) } : {}), size: s.size, count: this.generationCount, seed: seedOverride, faithfulness: this.plugin.settings.faithfulness, strictness: this.plugin.settings.strictness, slots: own.slots, catalogue };
+    const base = { ...(dialsOf(s) ? { dials: dialsOf(s) } : {}), ...(s.extras?.length ? { extras: s.extras } : {}), size: s.size, count: this.generationCount, seed: seedOverride, faithfulness: this.plugin.settings.faithfulness, strictness: this.plugin.settings.strictness, slots: own.slots, catalogue };
     if (s.setting === "native" && s.culture === PLACE_BRITAIN) {
       const land = this.land(SETTLEMENT_LAND_KEYS.britain);
       const biome = await this.readyBiome(this.catalogue().find(land.biome));
@@ -2153,7 +2161,7 @@ export class NameForgeModal extends Modal {
     const context = colonialPart ? s.context[colonialPart] : undefined;
     const aliens = !!colonialPart && !!found?.space && s.aliens[colonialPart];
     // The one slots field holds the sources of the setting being saved (wizard retirement brief §4).
-    const recipe = settlementPresetRecipe({ mixed: s.mixed, dials: s.dials, size: s.size, part: colonialPart, region: s.region, tradition, context, biome, terrain: land.terrain, aliens, sources: s.slots[s.setting] });
+    const recipe = settlementPresetRecipe({ mixed: s.mixed, dials: s.dials, extras: s.extras, size: s.size, part: colonialPart, region: s.region, tradition, context, biome, terrain: land.terrain, aliens, sources: s.slots[s.setting] });
     const nameParts = colonialPart
       ? (() => {
           const t = COLONIAL_TRADITIONS.find((x) => x.id === (tradition ?? "general"))!;
@@ -2177,6 +2185,7 @@ export class NameForgeModal extends Modal {
     const s = this.settlementState;
     s.size = (SETTLEMENT_SIZES.find((x) => x.key === shape.settlement)?.key ?? "any");
     // Brief 8: the mix switch and dials the preset saved; an older preset has none and reads as one culture.
+    s.extras = shape.extras && shape.extras.length > 0 ? shape.extras : undefined;
     s.mixed = shape.mix ? true : undefined;
     s.dials = shape.mix ? shape.dials : undefined;
     let biome: string | undefined = shape.biome && shape.biome !== "unknown" ? shape.biome : undefined;
@@ -2817,6 +2826,7 @@ export class NameForgeModal extends Modal {
         series: p.series,
         ...(p.mixed ? { mixed: true } : {}),
         ...(p.mixed && p.dials ? { dials: p.dials } : {}),
+        ...(p.extras?.length ? { extras: p.extras } : {}),
         scale: p.scale ?? "any",
         ftl: p.ftl ?? "any",
       },
@@ -2855,6 +2865,7 @@ export class NameForgeModal extends Modal {
       people: state.people,
       series: state.series,
       ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
+      ...(state.extras?.length ? { extras: state.extras } : {}),
       scale: state.scale,
       ftl: state.ftl,
       count: this.generationCount,
@@ -2911,6 +2922,7 @@ export class NameForgeModal extends Modal {
       series: p.series,
         ...(p.mixed ? { mixed: true } : {}),
         ...(p.mixed && p.dials ? { dials: p.dials } : {}),
+        ...(p.extras?.length ? { extras: p.extras } : {}),
     };
     return chooseInn(base, "kind", base.kind);
   }
@@ -2949,6 +2961,7 @@ export class NameForgeModal extends Modal {
       people: state.people,
       series: state.series,
       ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
+      ...(state.extras?.length ? { extras: state.extras } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,
@@ -2995,6 +3008,7 @@ export class NameForgeModal extends Modal {
         series: state.series,
         ...(state.mixed ? { mixed: true } : {}),
         ...(state.mixed && state.dials ? { dials: state.dials } : {}),
+        ...(state.extras?.length ? { extras: state.extras } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).inn);
     }).open();
@@ -3035,7 +3049,7 @@ export class NameForgeModal extends Modal {
 
   /** Line-up brief §2.5: a place preset's choices for the sacred places module. */
   private sacredPlacePresetState(p: DeityPreset): SacredPlaceSentenceState {
-    const base: SacredPlaceSentenceState = { culture: p.culture, domain: p.domain === "any" ? undefined : p.domain, era: p.era, fantastic: p.fantastic, tone: p.tone, ...(p.mixed ? { mixed: true } : {}), ...(p.mixed && p.dials ? { dials: p.dials } : {}) };
+    const base: SacredPlaceSentenceState = { culture: p.culture, domain: p.domain === "any" ? undefined : p.domain, era: p.era, fantastic: p.fantastic, tone: p.tone, ...(p.mixed ? { mixed: true } : {}), ...(p.mixed && p.dials ? { dials: p.dials } : {}), ...(p.extras?.length ? { extras: p.extras } : {}) };
     return chooseSacredPlace(base, "domain", base.domain);
   }
 
@@ -3121,6 +3135,7 @@ export class NameForgeModal extends Modal {
       drawName: pack.draw,
       series: s.series,
       ...(dialsOf(s) ? { dials: dialsOf(s) } : {}),
+      ...(s.extras?.length ? { extras: s.extras } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,
@@ -3164,6 +3179,7 @@ export class NameForgeModal extends Modal {
         series: state.series,
         ...(places && state.mixed ? { mixed: true } : {}),
         ...(places && state.mixed && state.dials ? { dials: state.dials } : {}),
+        ...(state.extras?.length ? { extras: state.extras } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).deity);
     }).open();
@@ -3692,6 +3708,7 @@ export class NameForgeModal extends Modal {
       people: p.people,
       ...(p.mixed ? { mixed: true } : {}),
       ...(p.mixed && p.dials ? { dials: p.dials } : {}),
+      ...(p.extras?.length ? { extras: p.extras } : {}),
     };
     return chooseKit(base, "culture", base.culture);
   }
@@ -3885,6 +3902,7 @@ export class NameForgeModal extends Modal {
         people: state.people,
         ...(state.mixed ? { mixed: true } : {}),
         ...(state.mixed && state.dials ? { dials: state.dials } : {}),
+        ...(state.extras?.length ? { extras: state.extras } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).kit);
     }).open();
@@ -3920,6 +3938,7 @@ export class NameForgeModal extends Modal {
       series: p.series,
         ...(p.mixed ? { mixed: true } : {}),
         ...(p.mixed && p.dials ? { dials: p.dials } : {}),
+        ...(p.extras?.length ? { extras: p.extras } : {}),
     };
     return chooseBuilding(base, "kind", base.kind);
   }
@@ -3955,6 +3974,7 @@ export class NameForgeModal extends Modal {
       people: state.people,
       series: state.series,
       ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
+      ...(state.extras?.length ? { extras: state.extras } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,
@@ -3996,6 +4016,7 @@ export class NameForgeModal extends Modal {
         series: state.series,
         ...(state.mixed ? { mixed: true } : {}),
         ...(state.mixed && state.dials ? { dials: state.dials } : {}),
+        ...(state.extras?.length ? { extras: state.extras } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).building);
     }).open();
@@ -4043,6 +4064,7 @@ export class NameForgeModal extends Modal {
       series: p.series,
         ...(p.mixed ? { mixed: true } : {}),
         ...(p.mixed && p.dials ? { dials: p.dials } : {}),
+        ...(p.extras?.length ? { extras: p.extras } : {}),
     };
     return chooseMonument(base, "kind", base.kind);
   }
@@ -4082,6 +4104,7 @@ export class NameForgeModal extends Modal {
       nearby: state.nearby,
       series: state.series,
       ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
+      ...(state.extras?.length ? { extras: state.extras } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,
@@ -4130,6 +4153,7 @@ export class NameForgeModal extends Modal {
         series: state.series,
         ...(state.mixed ? { mixed: true } : {}),
         ...(state.mixed && state.dials ? { dials: state.dials } : {}),
+        ...(state.extras?.length ? { extras: state.extras } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).monument);
     }).open();
@@ -4167,6 +4191,7 @@ export class NameForgeModal extends Modal {
       series: p.series,
         ...(p.mixed ? { mixed: true } : {}),
         ...(p.mixed && p.dials ? { dials: p.dials } : {}),
+        ...(p.extras?.length ? { extras: p.extras } : {}),
     };
     return chooseStreet(base, "function", base.function);
   }
@@ -4206,6 +4231,7 @@ export class NameForgeModal extends Modal {
       people: state.people,
       series: state.series,
       ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
+      ...(state.extras?.length ? { extras: state.extras } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,
@@ -4253,6 +4279,7 @@ export class NameForgeModal extends Modal {
         series: state.series,
         ...(state.mixed ? { mixed: true } : {}),
         ...(state.mixed && state.dials ? { dials: state.dials } : {}),
+        ...(state.extras?.length ? { extras: state.extras } : {}),
       });
       return this.writePreset(presetName, content, (existing) => !!parseModulePreset(existing, presetName).street);
     }).open();
@@ -4299,6 +4326,7 @@ export class NameForgeModal extends Modal {
         series: state.series,
         ...(state.mixed ? { mixed: true } : {}),
         ...(state.mixed && state.dials ? { dials: state.dials } : {}),
+        ...(state.extras?.length ? { extras: state.extras } : {}),
         ...(state.scale && state.scale !== "any" ? { scale: state.scale } : {}),
         ...(state.ftl && state.ftl !== "any" ? { ftl: state.ftl } : {}),
       });
@@ -4344,6 +4372,7 @@ export class NameForgeModal extends Modal {
         series: p.series,
         ...(p.mixed ? { mixed: true } : {}),
         ...(p.mixed && p.dials ? { dials: p.dials } : {}),
+        ...(p.extras?.length ? { extras: p.extras } : {}),
         scale: p.scale,
         medium: p.medium,
         register: p.register,
@@ -4389,6 +4418,7 @@ export class NameForgeModal extends Modal {
       people: state.people,
       series: state.series,
       ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
+      ...(state.extras?.length ? { extras: state.extras } : {}),
       scale: state.scale,
       medium: state.medium,
       register: state.register,
@@ -4435,6 +4465,7 @@ export class NameForgeModal extends Modal {
         series: state.series,
         ...(state.mixed ? { mixed: true } : {}),
         ...(state.mixed && state.dials ? { dials: state.dials } : {}),
+        ...(state.extras?.length ? { extras: state.extras } : {}),
         scale: state.scale ?? "any",
         medium: state.medium,
         register: state.register,
@@ -4497,6 +4528,7 @@ export class NameForgeModal extends Modal {
         series: p.series,
         ...(p.mixed ? { mixed: true } : {}),
         ...(p.mixed && p.dials ? { dials: p.dials } : {}),
+        ...(p.extras?.length ? { extras: p.extras } : {}),
       },
       "culture",
       p.culture,
@@ -4534,6 +4566,7 @@ export class NameForgeModal extends Modal {
         series: state.series,
         ...(state.mixed ? { mixed: true } : {}),
         ...(state.mixed && state.dials ? { dials: state.dials } : {}),
+        ...(state.extras?.length ? { extras: state.extras } : {}),
       });
       return this.writePreset(presetName, content, (existing) => parseModulePreset(existing, presetName).wilds?.wildsModule === module);
     }).open();
@@ -4575,6 +4608,7 @@ export class NameForgeModal extends Modal {
       people: state.people,
       series: state.series,
       ...(dialsOf(state) ? { dials: dialsOf(state) } : {}),
+      ...(state.extras?.length ? { extras: state.extras } : {}),
       count: this.generationCount,
       seed: seedOverride,
       safeguards: guards.safeguards,

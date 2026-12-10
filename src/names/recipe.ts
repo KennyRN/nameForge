@@ -45,7 +45,7 @@ export interface RecipeSettings {
   /** `biome` (Tribal brief §19.1): a biome id, or "unknown" for native placeholders. */
   /** `terrain` (Land brief §4.1): a terrain id, a custom terrain id or "any". A biome pack is a
    * link, "[[Salt Marshes]]". */
-  shape: { part: ShapePart; region: string; tradition: string; context: string; biome: string; terrain: string; feature: string; /** Stellar brief §5.8: alien life under a space biome (absent: none). */ aliens?: boolean; /** Urban brief §8: a settlement names preset's size key; draws settlement names at that size. */ settlement?: string; /** Brief 8 §21.3 and M4 close: the mix switch and the four dials (naming style, people, holy, land); absent is as one culture, so older presets load unchanged. */ mix?: boolean; dials?: { namingStyle?: string; people?: string; holy?: string; land?: string } };
+  shape: { part: ShapePart; region: string; tradition: string; context: string; biome: string; terrain: string; feature: string; /** Stellar brief §5.8: alien life under a space biome (absent: none). */ aliens?: boolean; /** Urban brief §8: a settlement names preset's size key; draws settlement names at that size. */ settlement?: string; /** Brief 8 §21.3 and M4 close: the mix switch and the four dials (naming style, people, holy, land); absent is as one culture, so older presets load unchanged. */ mix?: boolean; dials?: { namingStyle?: string; people?: string; holy?: string; land?: string }; /** Brief 8 §26: the extra settings (up to two); absent is none. */ extras?: string[] };
   slots: Record<string, SlotSetting>;
   generics: Record<string, string>;
   register: Register;
@@ -214,6 +214,10 @@ export function readRecipe(fm: Record<string, unknown>, catalogue: BiomeCatalogu
         for (const k of ["namingStyle", "people", "holy", "land"] as const) { const v = str(d[k]); if (v) dials[k] = v; }
         if (Object.keys(dials).length > 0) shape.dials = dials;
       }
+    }
+    if (Array.isArray(fm.shape.extras)) {
+      const extras = (fm.shape.extras as unknown[]).filter((e): e is string => typeof e === "string" && e.length > 0).filter((e, i, all) => all.indexOf(e) === i).slice(0, 2);
+      if (extras.length > 0) shape.extras = extras;
     }
     recipe.shape = shape;
   }

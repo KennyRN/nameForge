@@ -5,7 +5,8 @@
 // ‹in any words›, ‹of any tone›, with ‹placeholders for› people". Built as segments like the route
 // sentence. No Obsidian imports.
 
-import { chooseMix, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { offeredExtras } from "../tableData";
+import { chooseMix, isMixField, mixHistory, type MixField, type MixState, extrasClause } from "../mixSentence";
 import { mixClauseFor } from "../mixClause";
 import { findColonialCulture } from "../places/colonialCultures";
 import { lensCultureLabel } from "../lens";
@@ -153,6 +154,7 @@ export function watersSentence(state: WatersSentenceState, module: WatersModule,
     choices: [{ id: undefined, label: "Any" }, ...offered.map((k) => ({ id: k.key, label: k.menu }))],
     current: kind?.key,
   });
+  out.push(...extrasClause(state, offeredExtras(module)));
   if (hyper) {
     const scale = state.scale && hyperScales().includes(state.scale) ? state.scale : "any";
     out.push(" across ");

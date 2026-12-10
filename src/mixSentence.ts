@@ -11,10 +11,12 @@ export interface MixState {
   dials?: Dials;
   /** Session only: the user opened the four dial links although every one still follows the culture. */
   split?: boolean;
+  /** Brief 8 §26 (milestone 5B): up to two extra settings ("by ‹forest› and ‹river›"). Absent: none. Independent of the mix switch. */
+  extras?: string[];
 }
 
-export type MixField = "mix" | "mixAll" | "mixStyle" | "mixPeople" | "mixHoly" | "mixLand";
-export const MIX_FIELDS: readonly MixField[] = ["mix", "mixAll", "mixStyle", "mixPeople", "mixHoly", "mixLand"];
+export type MixField = "mix" | "mixAll" | "mixStyle" | "mixPeople" | "mixHoly" | "mixLand" | "extra1" | "extra2";
+export const MIX_FIELDS: readonly MixField[] = ["mix", "mixAll", "mixStyle", "mixPeople", "mixHoly", "mixLand", "extra1", "extra2"];
 export const isMixField = (f: string): f is MixField => (MIX_FIELDS as readonly string[]).includes(f);
 
 export interface MixChoice { id: string | undefined; label: string; title?: string; group?: string; tip?: string; heading?: string }
@@ -70,6 +72,7 @@ export function mixSegments(a: MixArgs): (string | MixSegment)[] {
 
 /** The state after a switch or dial choice. A dial set back to the culture is removed, and a state with no dial left is ‹as one culture› again only when the user says so. */
 export function chooseMix<S extends MixState>(state: S, field: MixField, id: string | undefined): S {
+  if (field === "extra1" || field === "extra2") return chooseExtra(state, field === "extra1" ? 0 : 1, id);
   if (field === "mix") {
     const next = { ...state };
     if (id === "on") next.mixed = true;
@@ -87,11 +90,51 @@ export function chooseMix<S extends MixState>(state: S, field: MixField, id: str
   return next;
 }
 
+/** §26.2: the state after one extras link. ‹nothing else› clears that extra (a second one moves up); a setting already chosen in the other link is not taken twice. */
+export function chooseExtra<S extends MixState>(state: S, index: 0 | 1, id: string | undefined): S {
+  const extras = [...(state.extras ?? [])];
+  if (id === undefined) extras.splice(index, 1);
+  else extras[index] = id;
+  const next: S = { ...state };
+  const kept = extras.filter((e, i) => e !== undefined && extras.indexOf(e) === i).slice(0, 2);
+  if (kept.length > 0) next.extras = kept;
+  else delete next.extras;
+  return next;
+}
+
+/** §26.2: the extras link, straight after a module's feature words. Nothing when the module offers no setting (and has none stored). `offers` are setting keys. */
+export function extrasSegments(state: MixState, offers: readonly string[]): (string | MixSegment)[] {
+  const chosen = state.extras ?? [];
+  const all = [...new Set([...chosen, ...offers])];
+  if (all.length === 0) return [];
+  const label = (id: string): string => SETTING_LABEL[id] ?? id;
+  const choices = (except: string | undefined): MixChoice[] => [{ id: undefined, label: "nothing else" }, ...all.filter((e) => e !== except).map((e) => ({ id: e, label: label(e) }))];
+  const out: (string | MixSegment)[] = [", by "];
+  out.push({ field: "extra1", text: chosen[0] ? label(chosen[0]) : "nothing else", title: "An extra setting: names lean towards words and shapes that also fit it, without leaving the main setting", choices: choices(chosen[1]), current: chosen[0], ...(chosen[0] ? {} : { muted: true }) });
+  if (chosen[0]) {
+    out.push(" and ", { field: "extra2", text: chosen[1] ? label(chosen[1]) : "nothing else", title: "A second extra setting", choices: choices(chosen[0]), current: chosen[1], ...(chosen[1] ? {} : { muted: true }) });
+  }
+  return out;
+}
+
+/** The extras link and the comma that closes it, or nothing: it is pushed straight after a module's feature words, and what follows begins with a space. */
+export const extrasClause = (state: MixState, offers: readonly string[]): (string | MixSegment)[] => {
+  const seg = extrasSegments(state, offers);
+  return seg.length > 0 ? [...seg, ","] : [];
+};
+
+/** The words the extras link shows for each setting. */
+const SETTING_LABEL: Record<string, string> = { mountain: "mountain", forest: "forest", desert: "desert", moor: "moor", wetland: "wetland", grassland: "grassland", sea: "sea", coast: "coast", chart: "sea chart", lands: "lands", river: "river", hill: "hill", farmland: "farmland", space: "space", hyperspace: "hyperspace", urban: "town", route: "road", sacred: "sacred ground" };
+
+/** The extras an engine is given: only the state's own, and none when it has none. */
+export const extrasOf = (state: MixState): { extras?: string[] } => (state.extras && state.extras.length > 0 ? { extras: state.extras } : {});
+
 /** The dials an engine is given: none unless the state is mixed (a stored dial under ‹as one culture› is never read). */
 export const dialsOf = (state: MixState): Dials | undefined => (state.mixed && state.dials && Object.keys(state.dials).length > 0 ? state.dials : undefined);
 
 /** A short history word for a mixed state: "mixed", then each dial that is set. */
 export function mixHistory(state: MixState): string[] {
   const d = dialsOf(state);
-  return state.mixed ? ["mixed", ...(d ? Object.entries(d).filter(([k]) => k !== "lens").map(([k, v]) => `${k === "namingStyle" ? "style" : k} ${v}`) : [])] : [];
+  const by = state.extras && state.extras.length > 0 ? [`by ${state.extras.map((e) => SETTING_LABEL[e] ?? e).join(" and ")}`] : [];
+  return [...by, ...(state.mixed ? ["mixed", ...(d ? Object.entries(d).filter(([k]) => k !== "lens").map(([k, v]) => `${k === "namingStyle" ? "style" : k} ${v}`) : [])] : [])];
 }

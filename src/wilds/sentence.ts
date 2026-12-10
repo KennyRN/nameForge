@@ -3,8 +3,9 @@
 // ‹of any tone›, with ‹placeholders for› people and places, ‹each one separate›." One builder for all
 // six modules, as segments like the waters sentence. No Obsidian imports.
 
+import { offeredExtras } from "../tableData";
 import { lensCultureLabel } from "../lens";
-import { chooseMix, isMixField, mixHistory, mixSegments, type MixField, type MixSegment, type MixState } from "../mixSentence";
+import { chooseMix, isMixField, mixHistory, mixSegments, type MixField, type MixSegment, type MixState, extrasClause } from "../mixSentence";
 import { registerRoster } from "../lensRosters";
 import { asSegment, chooseLens } from "../lensSentence";
 import { lensClause } from "../lensView";
@@ -136,6 +137,7 @@ export function wildsSentence(state: WildsSentenceState, module: WildsLikeModule
     choices: [{ id: undefined, label: "Any" }, ...offered.map((k) => ({ id: k.key, label: k.menu }))],
     current: kind?.key,
   });
+  out.push(...extrasClause(state, offeredExtras(module)));
   if (lens.era) out.push(" of the ", asSegment(lens.era, "era"), " era, ");
   else out.push(" ");
   if (space) {

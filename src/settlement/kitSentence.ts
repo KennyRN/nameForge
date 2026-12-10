@@ -3,7 +3,8 @@
 // ‹the whole settlement› in ‹standard› detail, with ‹placeholders for› people and places".
 // Built as segments like the route, street, inn and building sentences. No Obsidian imports.
 
-import { chooseMix, isMixField, type MixField, type MixState } from "../mixSentence";
+import { chooseMix, extrasClause, isMixField, type MixField, type MixState } from "../mixSentence";
+import { offeredExtras } from "../tableData";
 import { mixClauseFor } from "../mixClause";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { lensCultureLabel } from "../lens";
@@ -69,6 +70,7 @@ export function kitSentence(state: KitSentenceState, catalogue: BiomeCatalogue =
     choices: KIT_SIZES.map((s) => ({ id: s, label: sizeLabel(s, state.era) })),
     current: state.size,
   });
+  out.push(...extrasClause(state, offeredExtras("settlement")));
   const time = eraWorldSegments(lens, "era", "fantastic");
   out.push(...time);
   if (time.length > 0) out.push(", ");

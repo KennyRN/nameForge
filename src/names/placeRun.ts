@@ -158,6 +158,8 @@ export function colonialPresetOf(part: ColonialPart, state: ColonialPlaceState, 
 /** What a settlement names preset saves: the setting it is saved with and that setting's slot sources. */
 export interface SettlementPresetInput {
   /** Brief 8: the mix switch and dials, saved with the recipe when mixed. */
+  /** Brief 8 §26: the extra settings. */
+  extras?: string[];
   mixed?: boolean;
   dials?: { namingStyle?: string; people?: string; holy?: string; land?: string };
   size: string;
@@ -183,6 +185,7 @@ export function settlementPresetRecipe(i: SettlementPresetInput): RecipeSettings
     ? colonialPlaceNamesRecipe(i.part === "2" ? "new-land" : "established", i.tradition, i.context, i.biome, i.terrain, i.aliens)
     : britishPlaceNamesRecipe(i.region, i.biome, i.terrain);
   recipe.shape.settlement = i.size;
+  if (i.extras && i.extras.length > 0) recipe.shape.extras = i.extras.slice(0, 2);
   if (i.mixed) {
     recipe.shape.mix = true;
     if (i.dials && Object.keys(i.dials).length > 0) recipe.shape.dials = i.dials;

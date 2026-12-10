@@ -114,6 +114,38 @@ function boosted<T extends Rec>(entry: T, field: "w" | "x", fits: readonly strin
 }
 /** The settings of a row besides `main`. */
 const otherSettings = (setting: Record<string, number> | undefined, main: string | undefined): string[] => Object.keys(setting ?? {}).filter((k) => k !== main);
+/**
+ * §26.3 (milestone 5B): the settings a module's extras link offers: those other than the module's main setting that carry at least one shape row the module admits, or one word row of
+ * its slots (a pool word with a setting). `module` is a wild, place, waters or route module key, or `streets`, `inns`, `buildings`, `monuments`, `sacred` or `settlement`.
+ * A culture's own fills (strings in `fills`) are not counted: the boost does not reach them. Read when the sentence is built, once for each module.
+ */
+const URBAN_LIST_KEY: Record<string, string> = { streets: "streets", inns: "inns", buildings: "buildings", monuments: "monuments", sacred: "deities" };
+const offeredCache = new Map<string, string[]>();
+export function offeredExtras(moduleKey: string): string[] {
+  const module = moduleKey === "hyperspaceCharts" ? "hyperCharts" : moduleKey;
+  const hit = offeredCache.get(module);
+  if (hit) return hit;
+  const found = new Set<string>();
+  const urban = module in URBAN_LIST_KEY || module === "settlement";
+  const main = urban ? (module === "sacred" ? "sacred" : "urban") : TAGS.settings.find((s) => s.module === module)?.key;
+  const add = (setting: Record<string, number> | undefined) => { for (const k of Object.keys(setting ?? {})) if (k !== main) found.add(k); };
+  for (const r of shapeRows()) {
+    if (r.list === undefined) {
+      if (!urban && main !== undefined && r.setting[main] !== undefined) add(r.setting);
+      continue;
+    }
+    const src = r.src as string;
+    if (module === "settlement") { if (src === "settlement" || src === "world") add(r.setting); continue; }
+    if (!urban || src === "settlement" || src === "world") continue;
+    const path = TAGS.lists[r.list as number].split(":");
+    const key = path[0] === "north5b" ? path[1].split(".")[0] : path[0];
+    if (key === URBAN_LIST_KEY[module]) add(r.setting);
+  }
+  if (!urban && main !== undefined) for (const w of wordRows()) if (!w.own && !w.list && w.pool && w.setting && w.setting[main] !== undefined) add(w.setting);
+  const out = [...found].sort((a, b) => TAGS.settings.findIndex((s) => s.key === a) - TAGS.settings.findIndex((s) => s.key === b));
+  offeredCache.set(module, out);
+  return out;
+}
 /** A test seam: changes the rows as they are first expanded (before any engine has read them). */
 let rowHook: ((row: Rec, table: "shapes" | "words") => void) | undefined;
 export function tagRowsForTest(hook: (row: Rec, table: "shapes" | "words") => void): void {

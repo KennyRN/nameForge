@@ -3,8 +3,9 @@
 // for› people and places, ‹each one separate›". Built as segments like the group sentence.
 // No Obsidian imports.
 
+import { offeredExtras } from "../tableData";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
-import { chooseMix, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
+import { chooseMix, isMixField, mixHistory, type MixField, type MixState, extrasClause } from "../mixSentence";
 import { mixClauseFor } from "../mixClause";
 import { lensCultureLabel } from "../lens";
 import { regionPhrase } from "../colonialSentence";
@@ -103,6 +104,7 @@ export function routeSentence(state: RouteSentenceState, catalogue: BiomeCatalog
     choices: [{ id: undefined, label: "Any" }, ...offered.map((k) => ({ id: k.key, label: k.menu, title: k.description }))],
     current: kind?.key,
   });
+  out.push(...extrasClause(state, offeredExtras("routeNames")));
   // Stellar brief §6.1: space lanes are drawn at a scale.
   if (showsScale(state.era, state.kind)) {
     const scale = validScale(state.scale, state.era === "NF" || state.era === "IS" ? state.era : undefined);
