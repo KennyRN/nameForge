@@ -525,3 +525,57 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
 4. **Which modules:** every §1.1 module, as with the mix switch.
 5. **Saving.** Presets and history store the extras. Older states load with none.
 6. **The four main-setting overrides** (hill, ridge, pool, deep) are reviewed in milestone 6, because a feature's default main setting matters only to mode 2's contents. 5B lists them for Kenny with the agent's reasons.
+
+## 27. Amendment, 10 December 2026: the tagging pass
+
+1. **Accepted from 5B:**
+   - the `extra1`/`extra2` fields;
+   - own fills not counted as offers;
+   - the link's place in the settlement names and sacred places sentences;
+   - hyperspace charts with no extras.
+
+   The ridge feature's main setting becomes **mountain**, settled now. Hill, pool and deep stay as they are.
+2. **Neighbours.** A setting offers as extras only its neighbours, listed in `tags.json` → `neighbours`:
+
+   | Setting | Neighbours |
+   |---|---|
+   | mountain | forest, river, hill, moor, grassland, desert, coast |
+   | forest | river, hill, mountain, wetland, farmland, grassland, coast |
+   | desert | mountain, river, coast, grassland |
+   | moor | hill, river, wetland, mountain, forest, coast |
+   | wetland | river, coast, forest, farmland, moor, grassland |
+   | grassland | river, hill, forest, farmland, desert, wetland |
+   | hill | forest, river, farmland, moor, grassland, mountain |
+   | farmland | river, hill, forest, grassland, wetland, moor |
+   | river | mountain, forest, hill, moor, wetland, grassland, farmland, desert, urban, coast |
+   | lands | mountain, forest, desert, moor, wetland, grassland, river, coast, hill, farmland |
+   | sea | coast, river, mountain, forest |
+   | coast | sea, river, wetland, mountain, forest, grassland, moor, urban |
+   | chart | sea, coast |
+   | urban | river, coast, hill, forest, farmland, mountain |
+   | route | mountain, forest, moor, river, hill, coast, desert, wetland, grassland, farmland |
+   | sacred | mountain, forest, river, hill, coast, moor, wetland, desert |
+   | space, hyperspace | none |
+
+   The link offers a neighbour only once the module has rows tagged with it (§26.3).
+3. **Target.** For each module's **three main kinds**, and each neighbour of its setting, shape rows fitting that neighbour hold **at least a quarter** of the kind's weight while that extra is chosen. That share is counted before the ×3 boost. Other kinds are tagged where a shape truly fits, with no target. This narrows §6.3's "each feature".
+4. **Two ways to meet it:**
+   - **Tag existing shapes** that truly fit a neighbour. Tags go by group, as §25.3 sets out. Tagging an existing row changes nothing at defaults.
+   - **Write new shapes** where too few fit. A new shape carries `onlyWith: [settings]` and is drawn only while one of those extras is chosen, so **defaults never change**. Describe `onlyWith` in `tags.json` → `keys`.
+5. **Words.** Tag word rows with the settings they evoke, by category first: trees and woodland plants with forest; water generics, river fish and waterbirds with river and wetland; seabirds and shore words with coast; and so on. Then review the edges by hand. Word tags only change states with extras. They count towards the lean in the samples, not towards the target.
+6. **New shapes follow every content rule in `CLAUDE.md`:**
+   - English output;
+   - no real or fiction names (check `real-places.json`);
+   - loanwords checked;
+   - tones and eras tagged;
+   - shared (no `c`) unless a shape is truly a single culture's.
+7. **Batches, each reviewed before the next:**
+   1. the six wild lands;
+   2. lands, rivers, hills and farmland;
+   3. seas, coasts and charts;
+   4. routes, sacred places, the urban modules and settlement names.
+8. **Review.** `docs/single-tables-tagging.md` gives, per module, main kind and neighbour:
+   - the share before and after;
+   - the shapes tagged, by group;
+   - the new shapes;
+   - the word categories tagged.
