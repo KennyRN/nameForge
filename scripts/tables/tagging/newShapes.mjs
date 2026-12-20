@@ -4,7 +4,7 @@
 // The nouns are the module's own: the words its present shared shapes put after a slot. The weights give the neighbour's shapes about as much weight as the rest of the kind has, so that with the
 // boost and the source route stepping back, most names lean (§28.2).
 import { readFileSync } from "node:fs";
-import { MODULES, EVOKERS, POLITICAL_KINDS, SKIP_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS, SECOND_CULTURE, slotOf, slotAfterThe, compoundPool } from "./evokers.mjs";
+import { MODULES, EVOKERS, POLITICAL_KINDS, dialectCultures, dialectExclusions, allCultures, SKIP_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS, SECOND_CULTURE, slotOf, slotAfterThe, compoundPool } from "./evokers.mjs";
 import { kindsOf, targetKinds, weightsOf, firstSetting } from "./share.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -91,7 +91,7 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
             prep2: prep(pool ? 2 * (kindIndex % 3) + 1 : i),
             compound: `${the}{${compoundPool(neighbour)}} ${noun}`,
           };
-          for (const form of forms) out.push({ id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: patterns[form], feature: [kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}) });
+          for (const form of forms) out.push({ id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: patterns[form], feature: [kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}), ...(!pool && dialectExclusions(noun) ? { base: true, c: dialectExclusions(noun) } : {}) });
         });
       }
     }
@@ -105,9 +105,9 @@ export function evokerWords() {
   const out = [];
   // §29.2: the same seed would hand every culture the same word of a pool, and a name like "Reed Marsh by the Pines" would then be the same name in two cultures. Each culture is given about half of a
   // pool (by a fixed hash of culture and word, no random draw), so the lists differ, the picks differ, and the names with them.
-  const cultures = [...new Set([...JSON.parse(readFileSync("src/data/lens.json", "utf8")).distinctness.general, "general", "celtic", "norman-british"])];
+  const cultures = allCultures();
   const hash = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
-  const some = (w) => ({ c: cultures.filter((k) => hash(`${k}|${w}`) >= 0.5).map((k) => `!${k}`) }); // exclusions read as open in the coverage count, and the engine honours them
+  const some = (w) => { const allowed = dialectCultures(w); return { c: cultures.filter((k) => (allowed && !allowed.includes(k)) || hash(`${k}|${w}`) >= 0.5).map((k) => `!${k}`) }; }; // exclusions read as open in the coverage count, and the engine honours them
   for (const [setting, { pool, words, compounds }] of Object.entries(EVOKERS)) {
     for (const w of words) out.push({ id: `tagging.${pool}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [pool], setting: { [setting]: 1 }, ...some(w) });
     for (const w of compounds) out.push({ id: `tagging.${compoundPool(setting)}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [compoundPool(setting)], setting: { [setting]: 1 }, ...some(w) });

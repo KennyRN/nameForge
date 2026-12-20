@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Brief 8 §27 and §28 (milestone 5C): the words that evoke a neighbouring setting, and the modules the tagging pass covers. Plain English throughout: no loanwords, no real or fictional names,
 // so nothing needs a dictionary look-up (docs/loanwords.md records that).
 
@@ -38,3 +39,34 @@ export const WATER_KINDS = new Set(["stream", "river", "falls", "spring", "pool"
 export const WATER_SKIP_NEIGHBOURS = new Set(["river"]);
 /** §29.7: kinds that are political units, not terrain: a lands name like "Weir Realm" or "Eddy Hundred" does not read. They get no new shapes and are not in the lean target; Marches and the folk's lands keep theirs ("March of the Alders"). */
 export const POLITICAL_KINDS = { lands: new Set(["country", "shire", "province", "parish"]) };
+
+/** §30.2: dialect words belong to the cultures that use them. The British group (and General, the English default) take all of them; Norse and Scandinavian also take the Norse-rooted kin; every other
+ *  culture draws the plain words (stream, brook, spring, falls, pool). A compound is a dialect word when its stem is one ("Burnside"). */
+export const BRITISH_GROUP = ["general", "english", "british", "norman-british", "anglo-saxon", "celtic", "welsh", "scottish", "irish", "cornish"];
+export const NORSE_GROUP = ["norse", "scandinavian"];
+export const DIALECT_NORSE = ["Beck", "Force", "Gill", "Fell", "Howe", "Rigg", "Scar", "Carr", "Garth", "Ling", "Fen"];
+export const DIALECT_BRITISH = ["Burn", "Bourne", "Rill", "Leat", "Weir", "Brae", "Law", "Tump", "Tor", "Pike", "Whin", "Bent", "Lea", "Glebe", "Quag", "Byre", "Fold", "Hause", "Nick", ...DIALECT_NORSE];
+/** The cultures that may draw a word or a compound: undefined when it is plain English for everyone. */
+export function dialectCultures(word) {
+  const stem = word.replace(/(side|head|foot|end)$/, "");
+  const norse = DIALECT_NORSE.includes(word) || DIALECT_NORSE.includes(stem);
+  if (norse) return [...BRITISH_GROUP, ...NORSE_GROUP];
+  if (DIALECT_BRITISH.includes(word) || DIALECT_BRITISH.includes(stem)) return BRITISH_GROUP;
+  return undefined;
+}
+
+/** Every culture key the lens knows (the distinctness list, the lens roster and the ones the tagging pass names). */
+export function allCultures() {
+  const lens = JSON.parse(readFileSync("src/data/lens.json", "utf8"));
+  return [...new Set([...lens.distinctness.general, ...lens.cultures.map((c) => c.key), "general", "celtic", "norman-british"])];
+}
+/** The words English calls land by, in the sweep's list (src/styleFaults.ts ENGLISH_LAND), and the dialect words above: a new shape whose noun is one of them is the British group's and the Norse lands' only. */
+export const LAND_WORDS = ["Fen", "Burn", "Beck", "Wold", "Weald", "Dale", "Fell", "Tor", "Shire", "Parish", "Mere", "Tarn", "Combe", "Howe", "Haugh", "Holm", "Moss", "Law", "Hause", "Nick"];
+/** The exclusions that keep a dialect noun to the cultures that use it; undefined for a plain noun. */
+export function dialectExclusions(noun) {
+  const bare = noun.replace(/^The /, "").replace(/s$/, "");
+  const w = LAND_WORDS.includes(bare) || LAND_WORDS.includes(noun) || DIALECT_BRITISH.includes(bare) ? bare : undefined;
+  if (!w) return undefined;
+  const allowed = dialectCultures(w) ?? (DIALECT_NORSE.includes(w) ? [...BRITISH_GROUP, ...NORSE_GROUP] : BRITISH_GROUP);
+  return allCultures().filter((c) => !allowed.includes(c)).map((c) => `!${c}`);
+}
