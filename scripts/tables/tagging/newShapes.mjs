@@ -107,7 +107,7 @@ export function evokerWords() {
   // pool (by a fixed hash of culture and word, no random draw), so the lists differ, the picks differ, and the names with them.
   const cultures = [...new Set([...JSON.parse(readFileSync("src/data/lens.json", "utf8")).distinctness.general, "general", "celtic", "norman-british"])];
   const hash = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
-  const some = (w) => ({ c: cultures.filter((k) => hash(`${k}|${w}`) < 0.5) });
+  const some = (w) => ({ c: cultures.filter((k) => hash(`${k}|${w}`) >= 0.5).map((k) => `!${k}`) }); // exclusions read as open in the coverage count, and the engine honours them
   for (const [setting, { pool, words, compounds }] of Object.entries(EVOKERS)) {
     for (const w of words) out.push({ id: `tagging.${pool}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [pool], setting: { [setting]: 1 }, ...some(w) });
     for (const w of compounds) out.push({ id: `tagging.${compoundPool(setting)}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [compoundPool(setting)], setting: { [setting]: 1 }, ...some(w) });

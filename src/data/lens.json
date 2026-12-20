@@ -4886,6 +4886,6 @@
   "extraBoost": 3,
   "maxExtras": 2,
   "sourceShareWithExtras": 0.4,
-  "signatureShareWithExtras": 0.3
+  "signatureShareWithExtras": 0.25
  }
 }

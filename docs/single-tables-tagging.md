@@ -19,25 +19,25 @@ Main kinds: peak, range, ridge.
 |---|---|---|---|---|---|---|---|---|
 | peak | forest | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
 | peak | river | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
-| peak | hill | 0% | 4% | 85% | 10% | 82% | 82% | 5 |
+| peak | hill | 0% | 4% | 78% | 10% | 73% | 73% | 5 |
 | peak | moor | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
 | peak | grassland | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
 | peak | desert | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
 | peak | coast | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
 | range | forest | 0% | 0% | 87% | 0% | 81% | 81% | 5 |
 | range | river | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
-| range | hill | 0% | 8% | 88% | 14% | 83% | 83% | 5 |
+| range | hill | 0% | 8% | 81% | 14% | 75% | 75% | 5 |
 | range | moor | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
 | range | grassland | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
 | range | desert | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
 | range | coast | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
 | ridge | forest | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
-| ridge | river | 0% | 0% | 85% | 0% | 77% | 77% | 5 |
-| ridge | hill | 0% | 0% | 85% | 9% | 79% | 79% | 5 |
-| ridge | moor | 0% | 0% | 85% | 0% | 77% | 77% | 5 |
-| ridge | grassland | 0% | 0% | 85% | 0% | 77% | 77% | 5 |
-| ridge | desert | 0% | 0% | 85% | 0% | 77% | 77% | 5 |
-| ridge | coast | 0% | 0% | 85% | 0% | 77% | 77% | 5 |
+| ridge | river | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
+| ridge | hill | 0% | 0% | 78% | 9% | 70% | 70% | 5 |
+| ridge | moor | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
+| ridge | grassland | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
+| ridge | desert | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
+| ridge | coast | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
 
 ### Shapes tagged, by group
 
@@ -130,27 +130,27 @@ Main kinds: forest, grove, clearing.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| forest | river | 0% | 0% | 89% | 0% | 86% | 78% | 5 |
-| forest | hill | 0% | 0% | 89% | 0% | 86% | 78% | 5 |
-| forest | mountain | 0% | 0% | 89% | 0% | 86% | 78% | 5 |
-| forest | wetland | 0% | 0% | 89% | 0% | 86% | 78% | 5 |
-| forest | farmland | 0% | 0% | 89% | 0% | 86% | 78% | 5 |
-| forest | grassland | 0% | 0% | 89% | 0% | 86% | 78% | 5 |
-| forest | coast | 0% | 0% | 89% | 0% | 86% | 78% | 5 |
-| grove | river | 0% | 0% | 87% | 0% | 83% | 71% | 5 |
-| grove | hill | 0% | 0% | 87% | 0% | 83% | 71% | 5 |
-| grove | mountain | 0% | 0% | 87% | 0% | 83% | 71% | 5 |
-| grove | wetland | 0% | 0% | 87% | 0% | 83% | 71% | 5 |
-| grove | farmland | 0% | 0% | 87% | 0% | 83% | 71% | 5 |
-| grove | grassland | 0% | 0% | 87% | 0% | 83% | 71% | 5 |
-| grove | coast | 0% | 0% | 87% | 0% | 83% | 71% | 5 |
-| clearing | river | 0% | 0% | 88% | 0% | 83% | 71% | 5 |
-| clearing | hill | 0% | 0% | 88% | 0% | 83% | 71% | 5 |
-| clearing | mountain | 0% | 0% | 88% | 0% | 83% | 71% | 5 |
-| clearing | wetland | 0% | 0% | 88% | 0% | 83% | 71% | 5 |
-| clearing | farmland | 0% | 0% | 88% | 0% | 83% | 71% | 5 |
-| clearing | grassland | 0% | 0% | 88% | 0% | 83% | 71% | 5 |
-| clearing | coast | 0% | 0% | 88% | 0% | 83% | 71% | 5 |
+| forest | river | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
+| forest | hill | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
+| forest | mountain | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
+| forest | wetland | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
+| forest | farmland | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
+| forest | grassland | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
+| forest | coast | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
+| grove | river | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
+| grove | hill | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
+| grove | mountain | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
+| grove | wetland | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
+| grove | farmland | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
+| grove | grassland | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
+| grove | coast | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
+| clearing | river | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
+| clearing | hill | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
+| clearing | mountain | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
+| clearing | wetland | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
+| clearing | farmland | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
+| clearing | grassland | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
+| clearing | coast | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
 
 ### Shapes tagged, by group
 
@@ -292,23 +292,23 @@ Main kinds: moor, hill, stone.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| moor | hill | 0% | 1% | 86% | 1% | 85% | 74% | 5 |
-| moor | river | 0% | 0% | 86% | 0% | 85% | 74% | 5 |
-| moor | wetland | 0% | 1% | 86% | 1% | 85% | 80% | 5 |
-| moor | mountain | 0% | 0% | 86% | 0% | 85% | 74% | 5 |
-| moor | forest | 0% | 2% | 84% | 2% | 84% | 72% | 5 |
-| moor | coast | 0% | 0% | 86% | 0% | 85% | 74% | 5 |
+| moor | hill | 0% | 1% | 85% | 1% | 84% | 73% | 5 |
+| moor | river | 0% | 0% | 85% | 0% | 84% | 73% | 5 |
+| moor | wetland | 0% | 1% | 85% | 1% | 84% | 80% | 5 |
+| moor | mountain | 0% | 0% | 85% | 0% | 84% | 73% | 5 |
+| moor | forest | 0% | 2% | 85% | 2% | 84% | 73% | 5 |
+| moor | coast | 0% | 0% | 85% | 0% | 84% | 73% | 5 |
 | hill | hill | 0% | 63% | 63% | 58% | 58% | 31% | 0 |
-| hill | river | 0% | 0% | 79% | 0% | 78% | 65% | 5 |
-| hill | wetland | 0% | 0% | 79% | 0% | 78% | 74% | 5 |
-| hill | mountain | 0% | 19% | 89% | 18% | 88% | 78% | 5 |
-| hill | forest | 0% | 0% | 78% | 1% | 77% | 63% | 5 |
-| hill | coast | 0% | 0% | 79% | 0% | 78% | 65% | 5 |
-| stone | hill | 0% | 6% | 87% | 5% | 86% | 86% | 5 |
+| hill | river | 0% | 0% | 79% | 0% | 77% | 64% | 5 |
+| hill | wetland | 0% | 0% | 79% | 0% | 77% | 74% | 5 |
+| hill | mountain | 0% | 19% | 88% | 18% | 87% | 77% | 5 |
+| hill | forest | 0% | 0% | 72% | 1% | 71% | 56% | 5 |
+| hill | coast | 0% | 0% | 79% | 0% | 77% | 64% | 5 |
+| stone | hill | 0% | 6% | 87% | 5% | 85% | 85% | 5 |
 | stone | river | 0% | 0% | 87% | 0% | 86% | 86% | 5 |
 | stone | wetland | 0% | 0% | 87% | 0% | 86% | 86% | 5 |
 | stone | mountain | 0% | 0% | 87% | 0% | 86% | 86% | 5 |
-| stone | forest | 0% | 4% | 85% | 5% | 84% | 84% | 5 |
+| stone | forest | 0% | 4% | 77% | 5% | 75% | 75% | 5 |
 | stone | coast | 0% | 0% | 87% | 0% | 86% | 86% | 5 |
 
 ### Shapes tagged, by group
@@ -374,15 +374,15 @@ Main kinds: marsh, bog, swamp.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| marsh | river | 0% | 0% | 83% | 0% | 78% | 68% | 5 |
-| marsh | coast | 0% | 0% | 83% | 0% | 78% | 68% | 5 |
-| marsh | forest | 0% | 0% | 81% | 0% | 76% | 65% | 5 |
-| marsh | farmland | 0% | 0% | 83% | 0% | 78% | 68% | 5 |
-| marsh | moor | 0% | 2% | 84% | 1% | 79% | 69% | 5 |
-| marsh | grassland | 0% | 0% | 83% | 0% | 78% | 68% | 5 |
+| marsh | river | 0% | 0% | 82% | 0% | 76% | 66% | 5 |
+| marsh | coast | 0% | 0% | 82% | 0% | 76% | 66% | 5 |
+| marsh | forest | 0% | 0% | 82% | 0% | 76% | 66% | 5 |
+| marsh | farmland | 0% | 0% | 82% | 0% | 76% | 66% | 5 |
+| marsh | moor | 0% | 2% | 83% | 1% | 77% | 67% | 5 |
+| marsh | grassland | 0% | 0% | 82% | 0% | 76% | 66% | 5 |
 | bog | river | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
 | bog | coast | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
-| bog | forest | 0% | 0% | 85% | 1% | 78% | 65% | 5 |
+| bog | forest | 0% | 0% | 85% | 1% | 78% | 66% | 5 |
 | bog | farmland | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
 | bog | moor | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
 | bog | grassland | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
@@ -463,15 +463,15 @@ Main kinds: plain, down, meadow.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| plain | river | 0% | 0% | 85% | 0% | 84% | 84% | 5 |
-| plain | hill | 0% | 1% | 86% | 1% | 84% | 84% | 5 |
+| plain | river | 0% | 0% | 85% | 0% | 84% | 83% | 5 |
+| plain | hill | 0% | 1% | 85% | 1% | 84% | 83% | 5 |
 | plain | forest | 0% | 0% | 85% | 0% | 84% | 83% | 5 |
-| plain | farmland | 0% | 1% | 86% | 1% | 84% | 84% | 5 |
-| plain | desert | 0% | 0% | 85% | 0% | 84% | 84% | 5 |
-| plain | wetland | 0% | 0% | 85% | 0% | 84% | 84% | 5 |
+| plain | farmland | 0% | 1% | 85% | 1% | 84% | 83% | 5 |
+| plain | desert | 0% | 0% | 85% | 0% | 84% | 83% | 5 |
+| plain | wetland | 0% | 0% | 85% | 0% | 84% | 83% | 5 |
 | down | river | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
-| down | hill | 0% | 53% | 92% | 37% | 85% | 72% | 5 |
-| down | forest | 0% | 0% | 74% | 1% | 67% | 53% | 5 |
+| down | hill | 0% | 53% | 91% | 37% | 84% | 71% | 5 |
+| down | forest | 0% | 0% | 75% | 1% | 68% | 55% | 5 |
 | down | farmland | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
 | down | desert | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
 | down | wetland | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
@@ -633,26 +633,26 @@ Main kinds: river, stream, lake.
 | river | desert | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | river | urban | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | river | coast | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
-| stream | mountain | 0% | 0% | 80% | 0% | 65% | 58% | 5 |
-| stream | forest | 0% | 3% | 79% | 2% | 63% | 56% | 5 |
-| stream | hill | 0% | 0% | 80% | 0% | 65% | 58% | 5 |
-| stream | moor | 0% | 0% | 80% | 0% | 65% | 58% | 5 |
-| stream | wetland | 0% | 0% | 80% | 0% | 65% | 58% | 5 |
-| stream | grassland | 0% | 0% | 80% | 0% | 65% | 58% | 5 |
-| stream | farmland | 0% | 0% | 80% | 0% | 65% | 58% | 5 |
-| stream | desert | 0% | 0% | 80% | 0% | 65% | 58% | 5 |
-| stream | urban | 0% | 0% | 80% | 0% | 65% | 58% | 5 |
-| stream | coast | 0% | 0% | 80% | 0% | 65% | 58% | 5 |
-| lake | mountain | 0% | 0% | 77% | 0% | 76% | 75% | 5 |
-| lake | forest | 0% | 0% | 75% | 1% | 74% | 73% | 5 |
-| lake | hill | 0% | 0% | 77% | 0% | 76% | 75% | 5 |
-| lake | moor | 0% | 0% | 77% | 0% | 76% | 75% | 5 |
-| lake | wetland | 0% | 0% | 77% | 0% | 76% | 75% | 5 |
-| lake | grassland | 0% | 0% | 77% | 0% | 76% | 75% | 5 |
-| lake | farmland | 0% | 0% | 77% | 0% | 76% | 75% | 5 |
-| lake | desert | 0% | 0% | 77% | 0% | 76% | 75% | 5 |
-| lake | urban | 0% | 0% | 77% | 0% | 76% | 75% | 5 |
-| lake | coast | 0% | 1% | 77% | 1% | 76% | 75% | 5 |
+| stream | mountain | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
+| stream | forest | 0% | 3% | 79% | 2% | 64% | 56% | 5 |
+| stream | hill | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
+| stream | moor | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
+| stream | wetland | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
+| stream | grassland | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
+| stream | farmland | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
+| stream | desert | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
+| stream | urban | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
+| stream | coast | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
+| lake | mountain | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
+| lake | forest | 0% | 0% | 69% | 1% | 68% | 67% | 5 |
+| lake | hill | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
+| lake | moor | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
+| lake | wetland | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
+| lake | grassland | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
+| lake | farmland | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
+| lake | desert | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
+| lake | urban | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
+| lake | coast | 0% | 1% | 76% | 1% | 74% | 73% | 5 |
 
 ### Shapes tagged, by group
 
@@ -743,23 +743,23 @@ Main kinds: hill, valley, ridge.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| hill | forest | 0% | 4% | 81% | 8% | 60% | 56% | 5 |
-| hill | river | 0% | 0% | 84% | 0% | 63% | 62% | 5 |
-| hill | farmland | 0% | 0% | 84% | 0% | 63% | 62% | 5 |
-| hill | moor | 0% | 0% | 84% | 0% | 63% | 62% | 5 |
-| hill | grassland | 0% | 0% | 84% | 3% | 65% | 62% | 5 |
-| hill | mountain | 0% | 10% | 86% | 6% | 66% | 64% | 5 |
-| valley | forest | 0% | 2% | 82% | 7% | 63% | 59% | 5 |
-| valley | river | 0% | 0% | 85% | 0% | 65% | 65% | 5 |
-| valley | farmland | 0% | 0% | 85% | 0% | 65% | 64% | 5 |
-| valley | moor | 0% | 0% | 85% | 0% | 65% | 64% | 5 |
-| valley | grassland | 0% | 0% | 85% | 3% | 66% | 64% | 5 |
-| valley | mountain | 0% | 0% | 85% | 3% | 66% | 65% | 5 |
-| ridge | forest | 0% | 3% | 83% | 8% | 61% | 58% | 5 |
+| hill | forest | 0% | 4% | 79% | 8% | 57% | 52% | 5 |
+| hill | river | 0% | 0% | 83% | 0% | 61% | 59% | 5 |
+| hill | farmland | 0% | 0% | 83% | 0% | 61% | 59% | 5 |
+| hill | moor | 0% | 0% | 83% | 0% | 61% | 59% | 5 |
+| hill | grassland | 0% | 0% | 82% | 3% | 61% | 59% | 5 |
+| hill | mountain | 0% | 10% | 84% | 6% | 63% | 61% | 5 |
+| valley | forest | 0% | 2% | 77% | 7% | 55% | 51% | 5 |
+| valley | river | 0% | 0% | 83% | 0% | 62% | 62% | 5 |
+| valley | farmland | 0% | 0% | 83% | 0% | 62% | 61% | 5 |
+| valley | moor | 0% | 0% | 83% | 0% | 62% | 61% | 5 |
+| valley | grassland | 0% | 0% | 83% | 3% | 63% | 61% | 5 |
+| valley | mountain | 0% | 0% | 83% | 3% | 63% | 62% | 5 |
+| ridge | forest | 0% | 3% | 78% | 8% | 52% | 49% | 5 |
 | ridge | river | 0% | 0% | 85% | 0% | 61% | 60% | 5 |
 | ridge | farmland | 0% | 0% | 85% | 0% | 61% | 60% | 5 |
 | ridge | moor | 0% | 0% | 85% | 0% | 61% | 60% | 5 |
-| ridge | grassland | 0% | 0% | 84% | 3% | 61% | 59% | 5 |
+| ridge | grassland | 0% | 0% | 84% | 3% | 62% | 59% | 5 |
 | ridge | mountain | 0% | 3% | 85% | 4% | 63% | 62% | 5 |
 
 ### Shapes tagged, by group
@@ -817,22 +817,22 @@ Main kinds: field, farm, enclosure.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| field | river | 0% | 0% | 85% | 0% | 60% | 60% | 5 |
-| field | hill | 0% | 0% | 85% | 0% | 60% | 60% | 5 |
-| field | forest | 0% | 0% | 85% | 0% | 60% | 60% | 5 |
-| field | grassland | 0% | 23% | 81% | 14% | 51% | 51% | 5 |
-| field | wetland | 0% | 0% | 85% | 0% | 60% | 60% | 5 |
-| field | moor | 0% | 0% | 85% | 0% | 60% | 60% | 5 |
+| field | river | 0% | 0% | 86% | 0% | 60% | 60% | 5 |
+| field | hill | 0% | 0% | 86% | 0% | 60% | 60% | 5 |
+| field | forest | 0% | 0% | 86% | 0% | 60% | 60% | 5 |
+| field | grassland | 0% | 23% | 76% | 14% | 45% | 45% | 5 |
+| field | wetland | 0% | 0% | 86% | 0% | 60% | 60% | 5 |
+| field | moor | 0% | 0% | 86% | 0% | 60% | 60% | 5 |
 | farm | river | 0% | 0% | 84% | 0% | 60% | 60% | 5 |
 | farm | hill | 0% | 0% | 84% | 0% | 60% | 60% | 5 |
 | farm | forest | 0% | 3% | 83% | 1% | 58% | 58% | 5 |
-| farm | grassland | 0% | 3% | 84% | 8% | 61% | 61% | 5 |
+| farm | grassland | 0% | 3% | 79% | 8% | 54% | 54% | 5 |
 | farm | wetland | 0% | 0% | 84% | 0% | 60% | 60% | 5 |
 | farm | moor | 0% | 0% | 84% | 0% | 60% | 60% | 5 |
 | enclosure | river | 0% | 0% | 86% | 0% | 58% | 58% | 5 |
 | enclosure | hill | 0% | 0% | 86% | 0% | 58% | 58% | 5 |
 | enclosure | forest | 0% | 5% | 86% | 1% | 56% | 56% | 5 |
-| enclosure | grassland | 0% | 0% | 86% | 8% | 62% | 62% | 5 |
+| enclosure | grassland | 0% | 0% | 81% | 8% | 53% | 53% | 5 |
 | enclosure | wetland | 0% | 0% | 86% | 0% | 58% | 58% | 5 |
 | enclosure | moor | 0% | 0% | 86% | 0% | 58% | 58% | 5 |
 
