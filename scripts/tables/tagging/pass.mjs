@@ -2,20 +2,23 @@
 // "Grey Gap", "Crow Gap"). A pool of plain English words, four to six for each culture, replaces the fixed word in the pass shapes (the 5C shapes take the slot the same way, §29.3). No loanword:
 // Nick (a narrow gap, Collins), Gap, Pass, Gate, Neck, Saddle, Notch, Cleft, Throat, Door, Step, Stile, Cut, Stair are all English words.
 export const PASS_POOL = "nMountainPass";
-const E = ["Nick", "Gap", "Pass", "Gate", "Neck"];
-/** The words each culture draws, in the order of its list. A culture not named takes the fallback list. */
+/** The words each culture draws, in the order of its list: five each, at least two outside the fallback (Pass, Gap, Gate, Neck, Saddle). A culture not named takes the fallback list. */
 export const PASS_WORDS = {
-  "norman-british": E, british: E, "anglo-saxon": ["Gap", "Gate", "Neck", "Nick", "Step"], celtic: ["Pass", "Gap", "Neck", "Saddle", "Gate"], welsh: ["Gap", "Pass", "Neck", "Door", "Saddle"],
-  scottish: ["Pass", "Gap", "Neck", "Gate", "Door"], irish: ["Gap", "Pass", "Neck", "Door", "Gate"], cornish: ["Gap", "Pass", "Neck", "Stile", "Gate"], general: ["Pass", "Gap", "Gate", "Saddle", "Notch"],
-  norse: ["Neck", "Gate", "Pass", "Saddle", "Cleft"], scandinavian: ["Neck", "Gate", "Pass", "Saddle", "Throat"], german: ["Saddle", "Pass", "Gate", "Neck", "Step"], french: ["Gate", "Neck", "Saddle", "Notch", "Pass"],
-  spanish: ["Gate", "Door", "Pass", "Neck", "Saddle"], portuguese: ["Door", "Gate", "Neck", "Pass", "Cut"], iberian: ["Gate", "Door", "Neck", "Pass", "Cut"], italian: ["Gate", "Door", "Saddle", "Notch", "Pass"],
-  roman: ["Gate", "Door", "Throat", "Pass", "Step"], greek: ["Gate", "Door", "Throat", "Pass", "Neck"], byzantine: ["Gate", "Door", "Pass", "Step", "Throat"], "greek-byzantine": ["Gate", "Door", "Throat", "Pass", "Step"],
-  dutch: ["Gap", "Gate", "Saddle", "Step", "Pass"], slavic: ["Gate", "Saddle", "Neck", "Pass", "Door"], turkic: ["Gate", "Throat", "Saddle", "Neck", "Pass"], mongol: ["Neck", "Saddle", "Pass", "Gate", "Step"],
-  steppe: ["Neck", "Saddle", "Gate", "Pass", "Step"], arabic: ["Gate", "Throat", "Door", "Pass", "Neck"], persian: ["Gate", "Throat", "Pass", "Door", "Step"], "arabic-persian": ["Gate", "Throat", "Door", "Pass", "Step"],
-  egyptian: ["Gate", "Door", "Throat", "Step", "Pass"], ethiopian: ["Gate", "Neck", "Step", "Throat", "Pass"], bantu: ["Neck", "Gate", "Saddle", "Step", "Pass"], "west-african": ["Neck", "Gate", "Step", "Cut", "Pass"],
-  indian: ["Gate", "Door", "Step", "Pass", "Saddle"], chinese: ["Gate", "Door", "Pass", "Throat", "Step"], japanese: ["Pass", "Gate", "Saddle", "Neck", "Step"], korean: ["Pass", "Gate", "Door", "Neck", "Step"],
-  aztec: ["Door", "Step", "Neck", "Throat", "Gate"], maya: ["Door", "Step", "Neck", "Gate", "Cut"],
-  american: ["Gap", "Notch", "Pass", "Saddle", "Gate"],
+  general: ["Pass", "Gap", "Notch", "Saddle", "Cut"],
+  "norman-british": ["Nick", "Gap", "Pass", "Notch", "Neck"], british: ["Nick", "Gap", "Pass", "Notch", "Neck"], "anglo-saxon": ["Gap", "Nick", "Neck", "Step", "Stile"],
+  celtic: ["Pass", "Cut", "Neck", "Notch", "Saddle"], welsh: ["Gap", "Door", "Neck", "Stile", "Pass"], scottish: ["Pass", "Nick", "Door", "Cleft", "Gap"],
+  irish: ["Gap", "Cut", "Step", "Pass", "Door"], cornish: ["Gap", "Stile", "Nick", "Gate", "Cut"],
+  norse: ["Neck", "Cleft", "Throat", "Pass", "Step"], scandinavian: ["Neck", "Notch", "Cleft", "Gate", "Saddle"], german: ["Saddle", "Pass", "Step", "Notch", "Gate"],
+  french: ["Gate", "Door", "Notch", "Saddle", "Cut"], dutch: ["Gap", "Cut", "Step", "Gate", "Saddle"], spanish: ["Gate", "Door", "Pass", "Throat", "Neck"],
+  portuguese: ["Door", "Cut", "Gate", "Notch", "Pass"], iberian: ["Gate", "Door", "Cut", "Neck", "Step"], italian: ["Gate", "Door", "Saddle", "Notch", "Throat"],
+  roman: ["Gate", "Throat", "Step", "Cut", "Pass"], greek: ["Gate", "Door", "Throat", "Pass", "Cleft"], byzantine: ["Gate", "Door", "Pass", "Step", "Throat"],
+  "greek-byzantine": ["Gate", "Throat", "Pass", "Step", "Cleft"], slavic: ["Gate", "Saddle", "Neck", "Door", "Cleft"], turkic: ["Throat", "Saddle", "Gate", "Neck", "Step"],
+  mongol: ["Neck", "Saddle", "Step", "Cut", "Pass"], steppe: ["Neck", "Saddle", "Step", "Cleft", "Gate"], arabic: ["Gate", "Throat", "Door", "Pass", "Cleft"],
+  persian: ["Throat", "Door", "Step", "Gate", "Pass"], "arabic-persian": ["Gate", "Throat", "Door", "Cleft", "Step"], egyptian: ["Gate", "Door", "Throat", "Step", "Cut"],
+  ethiopian: ["Gate", "Neck", "Step", "Throat", "Cleft"], bantu: ["Neck", "Saddle", "Step", "Cut", "Gate"], "west-african": ["Neck", "Step", "Cut", "Door", "Gap"],
+  indian: ["Gate", "Door", "Step", "Pass", "Notch"], chinese: ["Gate", "Door", "Throat", "Step", "Pass"], japanese: ["Pass", "Step", "Saddle", "Cut", "Notch"],
+  korean: ["Pass", "Door", "Step", "Neck", "Notch"], aztec: ["Door", "Step", "Throat", "Cut", "Gate"], maya: ["Door", "Step", "Neck", "Cut", "Cleft"],
+  american: ["Gap", "Notch", "Pass", "Cut", "Saddle"],
 };
 /** The fallback: every culture the table does not name. */
 export const PASS_FALLBACK = ["Pass", "Gap", "Gate", "Neck", "Saddle"];
