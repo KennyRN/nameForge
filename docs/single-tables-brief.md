@@ -644,3 +644,33 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
 6. **The distinctness limit holds under extras.** With one extra and with two, no non-sibling pair of cultures may share more than **30%** of its names in any tagged module. Sibling pairs are allowed 60%, as before. This is measured on seeds 1–100 and tested beside the lean test.
 7. **Political kinds in lands** (realm, shire, march and the like) are not terrain. List ten of the odd names, then take the new shapes out of those kinds unless a shape reads well. Political kinds leave the lean target.
 8. **Pairs check.** Use the standard check on seeds 21–50 (§24.6), not seeds 11–15.
+
+## 30. Amendment, 20 December 2026: after the culture fix
+
+1. **The culture fix is accepted.** That covers:
+   - the shares (source 0.4, signature 0.25);
+   - the larger evoking pools, split between cultures by hash;
+   - the political kinds of lands;
+   - the deserts exclusion;
+   - the dropped real-place words.
+
+   Kenny's side read mountain names at seed 7. At kind Any the cultures keep their character under extras: Japanese "Crane Range Above the Fount" and "Samurai Range of the Lonely Zelkova", Norse "Juniper Troll Hills" and "Springfoot Fell", Scottish "Birchside Highlands".
+2. **British dialect words have leaked to every culture.** The evoking pools give every culture beck, bourne, burn, rill, leat, weir and force. So Japanese and Norse get "Beck Gap", "Bourne Gap" and "Burnside Corrie".
+   - Dialect words are limited to the cultures that use them: the British group, plus Norse and Scandinavian for beck, force and their kin.
+   - Every other culture draws the plain words (stream, brook, spring, falls, pool).
+   - The sweep's "English land word" check runs on states with extras, and passes.
+3. **Mountain pass gets per-culture words.** Pass names are alike across cultures even with no extras ("Bear Gap", "Grey Gap", "Crow Gap"), because no culture has pass words of its own.
+   - Add a per-culture pass pool of plain English words, four to six each. Examples: Hause, Nick, Gap and Pass for the English; Saddle, Gate and Notch where they suit.
+   - No loanwords.
+   - Give the pool slot to the pass shapes, both the existing ones and the new ones from 5C, as §29.3 does for other kinds.
+   - **This changes default pass names.** Commit it on its own, and list the change by culture.
+   - List the words in `docs/single-tables-tagging.md` for Kenny to review.
+4. **Batch 3 follows §28 and §29 from the start:**
+   - the measured lean (45% with one extra, 60% with two);
+   - target kinds;
+   - culture generic slots;
+   - the four forms;
+   - the distinctness limit under extras;
+   - dialect words only where they belong.
+
+   Kinds that aren't geography, like lands' political kinds, leave the target.
