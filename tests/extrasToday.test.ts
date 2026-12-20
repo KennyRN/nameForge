@@ -18,7 +18,7 @@ test("the tagged modules (batches 1 and 2) offer neighbours, and only neighbours
 });
 
 test("the modules of later batches offer nothing yet", () => {
-  for (const m of ["seasLakes", "coastsIslands", "seaCharts", "hyperCharts", "starsSpace", "routeNames", "streets", "inns", "buildings", "monuments", "sacred", "settlement"]) {
+  for (const m of ["hyperCharts", "starsSpace", "routeNames", "streets", "inns", "buildings", "monuments", "sacred", "settlement"]) {
     assert.deepEqual(offeredExtras(m), [], m);
   }
   const text = wildsSentence(defaultWildsState("starsSpace"), "starsSpace").map((s) => (typeof s === "string" ? s : s.text)).join("");

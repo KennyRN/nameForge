@@ -72,7 +72,7 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
         const used = new Set([...EVOKERS[neighbour].words, ...EVOKERS[neighbour].compounds].map((w) => w.toLowerCase()));
         const nouns = allNouns.filter((n) => pool || !used.has(n.toLowerCase()));
         if (nouns.length === 0) continue;
-        if (WATER_KINDS.has(kind) && WATER_SKIP_NEIGHBOURS.has(neighbour)) continue;
+        if (MODULES[module].file !== "waters" && WATER_KINDS.has(kind) && WATER_SKIP_NEIGHBOURS.has(neighbour)) continue;
         // The rest of the kind's weight while this neighbour is chosen, for the larger of two cultures (Norman & British, and the module's second one).
         const rest = Math.max(...[culture, SECOND_CULTURE].map((c) => { const w = weightsOf(module, kind, neighbour, c, rows); return w.total - w.fit; }));
         const have = Math.max(...[culture, SECOND_CULTURE].map((c) => weightsOf(module, kind, neighbour, c, rows).fit));

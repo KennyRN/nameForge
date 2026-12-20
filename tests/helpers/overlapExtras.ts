@@ -4,7 +4,7 @@ import "../../src/lensRosterSources";
 import "../../src/fill/batch";
 import "../../src/places/sources";
 import lens from "../../src/data/lens.json";
-import { generateWildsNames } from "../../src/wilds/engine";
+import { generateAny } from "./generate";
 import { probeOfferedCultures, probeSpecs } from "../fixtures/lensOffersProbe";
 
 const d = (lens as unknown as { distinctness: { general: string[]; siblings: string[][]; excludedCells?: string[] } }).distinctness;
@@ -25,7 +25,7 @@ export function overlapsWith(module: string, extras: string[], seeds: readonly n
   const cultures = measuredCultures(module);
   const names: Record<string, string[][]> = {};
   for (const c of cultures) {
-    names[c] = seeds.map((seed) => (generateWildsNames({ module, culture: c, era: "MD", where: "home", people: "real", count: 10, seed, extras, ...(kind ? { kind } : {}) } as never).names as { text: string }[]).map((n) => n.text));
+    names[c] = seeds.map((seed) => (generateAny({ module, culture: c, era: "MD", where: "home", people: "real", count: 10, seed, extras, ...(kind ? { kind } : {}) } as never).names as { text: string }[]).map((n) => n.text));
   }
   const share = (a: string, b: string) => {
     let total = 0, shared = 0;

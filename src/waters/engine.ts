@@ -648,6 +648,9 @@ const SERIES_MODULES = new Set<WatersModule>(["coastsIslands", "seaCharts", "hyp
 export const watersHasSeries = (module: WatersModule) => SERIES_MODULES.has(module);
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
+/** Brief 8 §28 (milestone 5C) test seam, as wildsHooks.onPlans: the weights of the shapes a name is drawn from, "kind|pattern", the weight, whether it is the culture's signature shape, and whether it is region-bound. */
+export const watersHooks: { onPlans?: (plans: [string, number, boolean, boolean][]) => void } = {};
+
 export function generateWatersNames(options: WatersOptions & ExtrasOption): WatersBatch {
   return withExtras(options, () => mendBatch(generateWatersNamesUnmended(withoutFantasy(options))));
 }
@@ -827,6 +830,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
       ctx.stars = [];
       const routed = routePlans(list, (p) => p.shape, { era, fantastic, culture: culture.key }, rng);
       ctx.route = routed.route;
+      watersHooks.onPlans?.(routed.list.map(([p, w]) => [`${p.kind}|${p.shape.p}`, w, isOwnSig(p.shape, culture.key), !!(p.shape as { rt?: string }).rt] as [string, number, boolean, boolean]));
       const plan = pickWeighted(routed.list, rng);
       if (!plan) break;
       ctx.shape = plan.shape;
@@ -900,6 +904,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
         } else {
           const routed = routePlans(list!, (p) => p.shape, { era, fantastic, culture: culture.key }, rng);
           ctx.route = routed.route;
+          watersHooks.onPlans?.(routed.list.map(([p, w]) => [`${p.kind}|${p.shape.p}`, w, isOwnSig(p.shape, culture.key), !!(p.shape as { rt?: string }).rt] as [string, number, boolean, boolean]));
           plan = pickWeighted(routed.list, rng);
           if (!plan) break;
           ctx.shape = plan.shape;

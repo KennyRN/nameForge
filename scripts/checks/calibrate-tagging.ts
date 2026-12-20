@@ -2,7 +2,7 @@
 // SHAPE_SHARE of the shape route for Norman & British and for the module's second culture. It reads weights, never draws a name from a seed, so no seed is tuned against. Run:
 //   npm run check calibrate-tagging      (then npm run tables, and again until it prints nothing to change)
 import { readFileSync, writeFileSync } from "node:fs";
-import { generateWildsNames, wildsHooks } from "../../src/wilds/engine";
+import { generateAny, withPlanHook } from "../../tests/helpers/generate";
 import { MODULES, SECOND_CULTURE, SKIP_KINDS, POLITICAL_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS } from "../tables/tagging/evokers.mjs";
 import { targetKinds } from "../tables/tagging/share.mjs";
 import { SHAPE_SHARE } from "../tables/tagging/newShapes.mjs";
@@ -24,7 +24,7 @@ for (const [module, { setting }] of Object.entries(MODULES)) {
   for (const kind of Object.values(config[MODULES[module as keyof typeof MODULES].file].modules[module].kinds as { key: string }[]).map((k) => k.key)) {
     if (SKIP_KINDS.has(kind) || (POLITICAL_KINDS as Record<string, Set<string>>)[module]?.has(kind)) continue;
     for (const neighbour of tags.neighbours[setting]) {
-      if (WATER_KINDS.has(kind) && WATER_SKIP_NEIGHBOURS.has(neighbour)) continue;
+      if (MODULES[module as keyof typeof MODULES].file !== "waters" && WATER_KINDS.has(kind) && WATER_SKIP_NEIGHBOURS.has(neighbour)) continue;
       const mine = shapes.filter((r) => !r.list && first(r) === setting && r.feature[0] === kind && r.onlyWith?.includes(neighbour));
       if (mine.length === 0) continue;
       const rawNew = mine.reduce((a, r) => a + r.w, 0);
@@ -33,9 +33,8 @@ for (const [module, { setting }] of Object.entries(MODULES)) {
       let scale = 0;
       for (const culture of ["norman-british", SECOND_CULTURE]) {
         let seen: [string, number, boolean, boolean][] | undefined;
-        wildsHooks.onPlans = (plans) => { seen ??= plans; };
-        generateWildsNames({ module, culture, era: "MD", where: "home", people: "placeholders", count: 1, seed: 1, kind, extras: [neighbour] } as never);
-        wildsHooks.onPlans = undefined;
+        // A kind with a borrowed source may draw from the source first: the weights are read from the first draw that reaches the shapes (the weights do not depend on the seed).
+        for (let seed = 1; seed <= 200 && !seen; seed++) withPlanHook((plans) => { seen ??= plans; }, () => generateAny({ module, culture, era: "MD", where: "home", people: "placeholders", count: 1, seed, kind, extras: [neighbour] }));
         if (!seen) continue;
         // The weights as the draw holds them: signature shapes are kept at a fixed share of the plain ones, so they grow with the new shapes. fitNew, fitOld, rest are the plain shapes; sig is the signature
         // shapes (sigFit of which fit); reg the region-bound ones, which keep their own weight on top.

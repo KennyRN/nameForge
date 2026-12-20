@@ -4886,6 +4886,9 @@
   "extraBoost": 3,
   "maxExtras": 2,
   "sourceShareWithExtras": 0.4,
-  "signatureShareWithExtras": 0.25
+  "signatureShareWithExtras": 0.25,
+  "watersSourceShareWithExtras": 0.4,
+  "watersSignatureShareWithExtras": 0.3,
+  "watersModules": ["seasLakes", "coastsIslands", "seaCharts"]
  }
 }

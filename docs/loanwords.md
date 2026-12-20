@@ -707,3 +707,7 @@ The new shapes and evoking words of the six wild lands are plain English: no loa
 ## Tagging pass, batch 2 and the top-up of batch 1 (brief 8 §28, milestone 5C)
 
 The new shapes, compounds and evoking words of lands, riversInland, hillsValleys and farmland, and the top-up of the six wild lands, are plain English (the compound pools join two English words, such as a stream word and "head"). No loanword was introduced, so nothing was looked up and nothing was replaced.
+
+## Tagging pass, batch 3 and §30 (brief 8, milestone 5C)
+
+The words of batch 3 (the open sea's evoking pool: Wave, Swell, Breaker, Brine, Foam, Squall, Gale, Tide and the rest, and its compounds) and the mountain pass words (Nick, Gap, Pass, Gate, Neck, Saddle, Notch, Cleft, Throat, Door, Step, Stile, Cut) are plain English. No loanword was introduced, so nothing was looked up and nothing was replaced. "Col" and "Hause" stay only where they were: "Col" in the pass shapes' fixed form is replaced by the pool, and the Hause shapes of the region tag `hause` are untouched.

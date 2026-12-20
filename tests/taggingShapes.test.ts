@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { EVOKERS, MODULES, compoundPool } from "../scripts/tables/tagging/evokers.mjs";
-import { WILDS_FILE, PLACES_FILE, withExtras } from "../src/tableData";
+import { WILDS_FILE, PLACES_FILE, WATERS_FILE, withExtras } from "../src/tableData";
 import { FICTION_NAMES, isRealGroup, isRealPlace, isRealTownName, containsRealGroup } from "../src/realPlaces";
 
 type Row = { id: string; p: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; f?: string; list?: number };
@@ -16,10 +16,10 @@ for (const [setting, { pool }] of Object.entries(EVOKERS)) { POOL_NEIGHBOUR[pool
 const neighbourOf = (p: string): string | undefined => { const m = /\{(ev[A-Za-z]+)(?::pl)?\}/.exec(p); return m ? POOL_NEIGHBOUR[m[1]] : undefined; };
 
 test("every new shape names its neighbour, and has no weight unless that extra is chosen", () => {
-  const files = { wilds: WILDS_FILE.shapes as Record<string, Record<string, { p: string; f?: string; w: number }[]>>, places: PLACES_FILE.shapes as Record<string, Record<string, { p: string; f?: string; w: number }[]>> };
+  const files = { wilds: WILDS_FILE.shapes as Record<string, Record<string, { p: string; f?: string; w: number }[]>>, places: PLACES_FILE.shapes as Record<string, Record<string, { p: string; f?: string; w: number }[]>>, waters: WATERS_FILE.shapes as Record<string, Record<string, { p: string; f?: string; w: number }[]>> };
   let seen = 0;
   for (const [module, { file }] of Object.entries(MODULES)) {
-    for (const list of Object.values(files[file as "wilds" | "places"][module])) for (const s of list) {
+    for (const list of Object.values(files[file as "wilds" | "places" | "waters"][module])) for (const s of list) {
       if (s.f !== "ext") continue;
       seen++;
       const n = neighbourOf(s.p);

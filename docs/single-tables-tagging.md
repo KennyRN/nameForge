@@ -547,6 +547,181 @@ Main kinds: plain, down, meadow.
 - **landmark by desert**: bare 2 (e.g. `{evDesert} Barrow`); of 2 (e.g. `Barrow of the {evDesert}`); prep 2 (e.g. `Barrow above the {evDesert}`); compound 2 (e.g. `{evDesertCompound} Barrow`)
 - **landmark by wetland**: bare 3 (e.g. `{evWetland} Barrow`); of 3 (e.g. `Barrow of the {evWetland}`); prep 3 (e.g. `Barrow above the {evWetland}`); compound 3 (e.g. `{evWetlandCompound} Barrow`)
 
+## seasLakes (sea)
+
+Main kinds: sea, bay, lake.
+
+| Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
+|---|---|---|---|---|---|---|---|---|
+| sea | coast | 0% | 94% | 94% | 94% | 94% | 88% | 0 |
+| sea | river | 0% | 1% | 62% | 1% | 62% | 61% | 4 |
+| sea | mountain | 0% | 0% | 60% | 0% | 60% | 59% | 4 |
+| sea | forest | 0% | 0% | 60% | 0% | 60% | 59% | 4 |
+| bay | coast | 0% | 81% | 81% | 57% | 57% | 57% | 0 |
+| bay | river | 0% | 0% | 89% | 0% | 81% | 81% | 5 |
+| bay | mountain | 0% | 0% | 89% | 0% | 81% | 81% | 5 |
+| bay | forest | 0% | 0% | 89% | 0% | 81% | 81% | 5 |
+| lake | coast | 0% | 0% | 51% | 0% | 51% | 32% | 8 |
+| lake | river | 0% | 34% | 77% | 34% | 77% | 55% | 8 |
+| lake | mountain | 0% | 0% | 51% | 0% | 51% | 31% | 8 |
+| lake | forest | 0% | 0% | 51% | 0% | 51% | 34% | 8 |
+
+### Shapes tagged, by group
+
+- **coast** (71 patterns, 104 rows): `{direction} Sea`, `{directionAdj} Sea`, `{seaColour} Sea`, `{seaQuality} Sea`, `{folk} Sea`, `Sea of the {folk}`, `Sea of {town}`, `{town} Sea`, `{person} Sea`, `Sea of {person}`, `Sea of {god}`, `{seaCreature} Sea`, `{euphemism} Sea`, `{river} Sea`, `Sea of {mariaWord}`, `{seaMonster} Sea`, `The {hfAdj} Sea`, `The {hfMark} Sea`, `Sea of the {hfFolk}`, `The Sea of the Dawn Crown`, `The Sea of Drowned Banners`, `The Bubbling Sprite Sea`, `The Sea That Dreams`, `{town} Bay`, `Bay of {town}`, `{seaCreature} Bay`, `{bayQuality} Bay`, `{seaColour} Bay`, `{direction} Bay`, `Bay of {kingdom}`, `{holy:poss} Bay`, `{person:poss} Bay`, `{explorerMood} Bay`, `Bay of {explorerMood}`, `False Bay`, `{folkUncanny} Bay`, `{seaMonster} Bay`, `The {hfAdj} Bay`, `{hfMark} Bay`, `{hfOwner:poss} Haven`, `The Bay of the Golden Fleet of Elves`, `Sea-Dragon Anchorage`, `Wreckwyrm Bay`, `Sea Maiden's Cradle`, `Dolphin Frolic Bay`, `Merrow Frolic Bay`, `The Bay Where Tides Stand Still`, `Our Sea`, `Fore Sea`, `Sea of Islands`, `Sea of Darkness`, `{lakeShape} Sea`, `The Four Seas`, `Inland Sea`, `Sea of the {skyPath}`, `Mother Sea`, `{seaColour} Mudflat Bay`, `{town} Brick Haven`, `{seaCreature} Haven`, `{town} Haven`, `{seaColour} Haven`, `Haven of {person}`, `{person:poss} Haven`, `Haven of {town}`, `{seaCreature} Harbour`, `{town} Harbour`, `{seaColour} Harbour`, `Harbour of {person}`, `{person:poss} Harbour`, `Harbour of {town}`, `{town} Ferry Bay`
+- **river** (18 patterns, 19 rows): `{river} Sea`, `Firth of {river}`, `{river} Estuary`, `{river} Mouth`, `{lakeCreature} Lake`, `Lake of the {lakeCreature:pl}`, `{lakeQuality} Lake`, `Loch of the {lakeCreature:pl}`, `{town} Water`, `{lakeFuse}water`, `{lakeFuse}mere`, `{lakeQuality} Tarn`, `{fordBeast} Ford`, `Great Water`, `Sky Water`, `Divine Water`, `{seaColour} Gorge Water`, `{town} Spring Lake`
+- **forest** (2 patterns, 2 rows): `Forest Lake of {town}`, `{seaCreature} Forest Mere`
+
+### New shapes (by form)
+
+115 new shapes.
+
+- **ocean by coast**: bare 1 (e.g. `{evCoast} Ocean`); of 1 (e.g. `Ocean of the {evCoast}`); prep 1 (e.g. `Ocean above the {evCoast}`); compound 1 (e.g. `{evCoastCompound} Ocean`)
+- **ocean by river**: bare 1 (e.g. `{evRiver} Ocean`); of 1 (e.g. `Ocean of the {evRiver}`); prep 1 (e.g. `Ocean above the {evRiver}`); compound 1 (e.g. `{evRiverCompound} Ocean`)
+- **ocean by mountain**: bare 1 (e.g. `{evMountain} Ocean`); of 1 (e.g. `Ocean of the {evMountain}`); prep 1 (e.g. `Ocean above the {evMountain}`); compound 1 (e.g. `{evMountainCompound} Ocean`)
+- **ocean by forest**: bare 1 (e.g. `{evForest} Ocean`); of 1 (e.g. `Ocean of the {evForest:pl}`); prep 1 (e.g. `Ocean above the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} Ocean`)
+- **sea by river**: bare 1 (e.g. `{evRiver} Sea`); of 1 (e.g. `Sea of the {evRiver}`); prep 1 (e.g. `Sea above the {evRiver}`); compound 1 (e.g. `{evRiverCompound} Sea`)
+- **sea by mountain**: bare 1 (e.g. `{evMountain} Sea`); of 1 (e.g. `Sea of the {evMountain}`); prep 1 (e.g. `Sea above the {evMountain}`); compound 1 (e.g. `{evMountainCompound} Sea`)
+- **sea by forest**: bare 1 (e.g. `{evForest} Sea`); of 1 (e.g. `Sea of the {evForest:pl}`); prep 1 (e.g. `Sea above the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} Sea`)
+- **bay by river**: bare 1 (e.g. `{evRiver} {nSeaBay}`); of 1 (e.g. `{nSeaBay} of the {evRiver}`); prep 1 (e.g. `{nSeaBay} beside the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nSeaBay}`); prep2 1 (e.g. `{nSeaBay} below the {evRiver}`)
+- **bay by mountain**: bare 1 (e.g. `{evMountain} {nSeaBay}`); of 1 (e.g. `{nSeaBay} of the {evMountain}`); prep 1 (e.g. `{nSeaBay} beside the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nSeaBay}`); prep2 1 (e.g. `{nSeaBay} below the {evMountain}`)
+- **bay by forest**: bare 1 (e.g. `{evForest} {nSeaBay}`); of 1 (e.g. `{nSeaBay} of the {evForest:pl}`); prep 1 (e.g. `{nSeaBay} beside the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nSeaBay}`); prep2 1 (e.g. `{nSeaBay} below the {evForest:pl}`)
+- **inlet by coast**: bare 1 (e.g. `{evCoast} {nSeaInlet}`); of 1 (e.g. `{nSeaInlet} of the {evCoast}`); prep 1 (e.g. `{nSeaInlet} above the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nSeaInlet}`); prep2 1 (e.g. `{nSeaInlet} over the {evCoast}`)
+- **inlet by river**: bare 1 (e.g. `{evRiver} {nSeaInlet}`); of 1 (e.g. `{nSeaInlet} of the {evRiver}`); prep 1 (e.g. `{nSeaInlet} above the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nSeaInlet}`); prep2 1 (e.g. `{nSeaInlet} over the {evRiver}`)
+- **inlet by mountain**: bare 1 (e.g. `{evMountain} {nSeaInlet}`); of 1 (e.g. `{nSeaInlet} of the {evMountain}`); prep 1 (e.g. `{nSeaInlet} above the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nSeaInlet}`); prep2 1 (e.g. `{nSeaInlet} over the {evMountain}`)
+- **inlet by forest**: bare 1 (e.g. `{evForest} {nSeaInlet}`); of 1 (e.g. `{nSeaInlet} of the {evForest:pl}`); prep 1 (e.g. `{nSeaInlet} above the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nSeaInlet}`); prep2 1 (e.g. `{nSeaInlet} over the {evForest:pl}`)
+- **strait by coast**: bare 1 (e.g. `{evCoast} {nSeaStrait}`); of 1 (e.g. `{nSeaStrait} of the {evCoast}`); prep 1 (e.g. `{nSeaStrait} above the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nSeaStrait}`); prep2 1 (e.g. `{nSeaStrait} over the {evCoast}`)
+- **strait by river**: bare 1 (e.g. `{evRiver} {nSeaStrait}`); of 1 (e.g. `{nSeaStrait} of the {evRiver}`); prep 1 (e.g. `{nSeaStrait} above the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nSeaStrait}`); prep2 1 (e.g. `{nSeaStrait} over the {evRiver}`)
+- **strait by mountain**: bare 1 (e.g. `{evMountain} {nSeaStrait}`); of 1 (e.g. `{nSeaStrait} of the {evMountain}`); prep 1 (e.g. `{nSeaStrait} above the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nSeaStrait}`); prep2 1 (e.g. `{nSeaStrait} over the {evMountain}`)
+- **strait by forest**: bare 1 (e.g. `{evForest} {nSeaStrait}`); of 1 (e.g. `{nSeaStrait} of the {evForest:pl}`); prep 1 (e.g. `{nSeaStrait} above the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nSeaStrait}`); prep2 1 (e.g. `{nSeaStrait} over the {evForest:pl}`)
+- **lake by coast**: bare 2 (e.g. `{evCoast} Reservoir`); of 2 (e.g. `Reservoir of the {evCoast}`); prep 2 (e.g. `Reservoir above the {evCoast}`); compound 2 (e.g. `{evCoastCompound} Reservoir`)
+- **lake by river**: bare 2 (e.g. `{evRiver} Reservoir`); of 2 (e.g. `Reservoir of the {evRiver}`); prep 2 (e.g. `Reservoir above the {evRiver}`); compound 2 (e.g. `{evRiverCompound} Reservoir`)
+- **lake by mountain**: bare 2 (e.g. `{evMountain} Reservoir`); of 2 (e.g. `Reservoir of the {evMountain}`); prep 2 (e.g. `Reservoir above the {evMountain}`); compound 2 (e.g. `{evMountainCompound} Reservoir`)
+- **lake by forest**: bare 2 (e.g. `{evForest} Reservoir`); of 2 (e.g. `Reservoir of the {evForest:pl}`); prep 2 (e.g. `Reservoir above the {evForest:pl}`); compound 2 (e.g. `{evForestCompound} Reservoir`)
+
+## coastsIslands (coast)
+
+Main kinds: island, headland, cove.
+
+| Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
+|---|---|---|---|---|---|---|---|---|
+| island | sea | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
+| island | river | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
+| island | wetland | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
+| island | mountain | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
+| island | forest | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
+| island | grassland | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
+| island | moor | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
+| island | urban | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
+| headland | sea | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
+| headland | river | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
+| headland | wetland | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
+| headland | mountain | 0% | 1% | 85% | 1% | 84% | 84% | 5 |
+| headland | forest | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
+| headland | grassland | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
+| headland | moor | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
+| headland | urban | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
+| cove | sea | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
+| cove | river | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
+| cove | wetland | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
+| cove | mountain | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
+| cove | forest | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
+| cove | grassland | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
+| cove | moor | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
+| cove | urban | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
+
+### Shapes tagged, by group
+
+- **mountain** (9 patterns, 10 rows): `Horn of {town}`, `{seaColour} Cliffs`, `{town} Cliffs`, `{seaCreature} Cliffs`, `{shoreQuality} Cliffs`, `{town} Crag`, `{town} Scar`, `{seaCreature} Bird Cliff`, `Bird Cliff of {town}`
+- **wetland** (1 patterns, 1 rows): `{town} Salt Marsh Coast`
+
+### New shapes (by form)
+
+400 new shapes.
+
+- **headland by sea**: bare 1 (e.g. `{evSea} {nCoastHeadland}`); of 1 (e.g. `{nCoastHeadland} of the {evSea}`); prep 1 (e.g. `{nCoastHeadland} beside the {evSea}`); compound 1 (e.g. `{evSeaCompound} {nCoastHeadland}`); prep2 1 (e.g. `{nCoastHeadland} below the {evSea}`)
+- **headland by river**: bare 1 (e.g. `{evRiver} {nCoastHeadland}`); of 1 (e.g. `{nCoastHeadland} of the {evRiver}`); prep 1 (e.g. `{nCoastHeadland} beside the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nCoastHeadland}`); prep2 1 (e.g. `{nCoastHeadland} below the {evRiver}`)
+- **headland by wetland**: bare 1 (e.g. `{evWetland} {nCoastHeadland}`); of 1 (e.g. `{nCoastHeadland} of the {evWetland}`); prep 1 (e.g. `{nCoastHeadland} beside the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} {nCoastHeadland}`); prep2 1 (e.g. `{nCoastHeadland} below the {evWetland}`)
+- **headland by mountain**: bare 1 (e.g. `{evMountain} {nCoastHeadland}`); of 1 (e.g. `{nCoastHeadland} of the {evMountain}`); prep 1 (e.g. `{nCoastHeadland} beside the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nCoastHeadland}`); prep2 1 (e.g. `{nCoastHeadland} below the {evMountain}`)
+- **headland by forest**: bare 1 (e.g. `{evForest} {nCoastHeadland}`); of 1 (e.g. `{nCoastHeadland} of the {evForest:pl}`); prep 1 (e.g. `{nCoastHeadland} beside the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nCoastHeadland}`); prep2 1 (e.g. `{nCoastHeadland} below the {evForest:pl}`)
+- **headland by grassland**: bare 1 (e.g. `{evGrassland} {nCoastHeadland}`); of 1 (e.g. `{nCoastHeadland} of the {evGrassland}`); prep 1 (e.g. `{nCoastHeadland} beside the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nCoastHeadland}`); prep2 1 (e.g. `{nCoastHeadland} below the {evGrassland}`)
+- **headland by moor**: bare 1 (e.g. `{evMoor} {nCoastHeadland}`); of 1 (e.g. `{nCoastHeadland} of the {evMoor}`); prep 1 (e.g. `{nCoastHeadland} beside the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {nCoastHeadland}`); prep2 1 (e.g. `{nCoastHeadland} below the {evMoor}`)
+- **headland by urban**: bare 1 (e.g. `{evTown} {nCoastHeadland}`); of 1 (e.g. `{nCoastHeadland} of the {evTown}`); prep 1 (e.g. `{nCoastHeadland} beside the {evTown}`); compound 1 (e.g. `{evTownCompound} {nCoastHeadland}`); prep2 1 (e.g. `{nCoastHeadland} below the {evTown}`)
+- **cliff by sea**: bare 3 (e.g. `{evSea} Rock`); of 3 (e.g. `Rock of the {evSea}`); prep 3 (e.g. `Rock above the {evSea}`); compound 3 (e.g. `{evSeaCompound} Rock`)
+- **cliff by river**: bare 3 (e.g. `{evRiver} Rock`); of 3 (e.g. `Rock of the {evRiver}`); prep 3 (e.g. `Rock above the {evRiver}`); compound 3 (e.g. `{evRiverCompound} Rock`)
+- **cliff by wetland**: bare 3 (e.g. `{evWetland} Rock`); of 3 (e.g. `Rock of the {evWetland}`); prep 3 (e.g. `Rock above the {evWetland}`); compound 3 (e.g. `{evWetlandCompound} Rock`)
+- **cliff by mountain**: bare 1 (e.g. `The {evMountain} Stones`); of 1 (e.g. `Stones of the {evMountain}`); prep 1 (e.g. `Stones above the {evMountain}`); compound 1 (e.g. `The {evMountainCompound} Stones`)
+- **cliff by forest**: bare 3 (e.g. `{evForest} Rock`); of 3 (e.g. `Rock of the {evForest:pl}`); prep 3 (e.g. `Rock above the {evForest:pl}`); compound 3 (e.g. `{evForestCompound} Rock`)
+- **cliff by grassland**: bare 3 (e.g. `{evGrassland} Rock`); of 3 (e.g. `Rock of the {evGrassland}`); prep 3 (e.g. `Rock above the {evGrassland}`); compound 3 (e.g. `{evGrasslandCompound} Rock`)
+- **cliff by moor**: bare 3 (e.g. `{evMoor} Rock`); of 3 (e.g. `Rock of the {evMoor}`); prep 3 (e.g. `Rock above the {evMoor}`); compound 3 (e.g. `{evMoorCompound} Rock`)
+- **cliff by urban**: bare 3 (e.g. `{evTown} Rock`); of 3 (e.g. `Rock of the {evTown}`); prep 3 (e.g. `Rock above the {evTown}`); compound 3 (e.g. `{evTownCompound} Rock`)
+- **beach by sea**: bare 3 (e.g. `{evSea} Beach`); of 3 (e.g. `Beach of the {evSea}`); prep 3 (e.g. `Beach above the {evSea}`); compound 3 (e.g. `{evSeaCompound} Beach`)
+- **beach by river**: bare 3 (e.g. `{evRiver} Beach`); of 3 (e.g. `Beach of the {evRiver}`); prep 3 (e.g. `Beach above the {evRiver}`); compound 3 (e.g. `{evRiverCompound} Beach`)
+- **beach by wetland**: bare 3 (e.g. `{evWetland} Beach`); of 3 (e.g. `Beach of the {evWetland}`); prep 3 (e.g. `Beach above the {evWetland}`); compound 3 (e.g. `{evWetlandCompound} Beach`)
+- **beach by mountain**: bare 3 (e.g. `{evMountain} Beach`); of 3 (e.g. `Beach of the {evMountain}`); prep 3 (e.g. `Beach above the {evMountain}`); compound 3 (e.g. `{evMountainCompound} Beach`)
+- **beach by forest**: bare 3 (e.g. `{evForest} Beach`); of 3 (e.g. `Beach of the {evForest:pl}`); prep 3 (e.g. `Beach above the {evForest:pl}`); compound 3 (e.g. `{evForestCompound} Beach`)
+- **beach by grassland**: bare 3 (e.g. `{evGrassland} Beach`); of 3 (e.g. `Beach of the {evGrassland}`); prep 3 (e.g. `Beach above the {evGrassland}`); compound 3 (e.g. `{evGrasslandCompound} Beach`)
+- **beach by moor**: bare 3 (e.g. `{evMoor} Beach`); of 3 (e.g. `Beach of the {evMoor}`); prep 3 (e.g. `Beach above the {evMoor}`); compound 3 (e.g. `{evMoorCompound} Beach`)
+- **beach by urban**: bare 3 (e.g. `{evTown} Beach`); of 3 (e.g. `Beach of the {evTown}`); prep 3 (e.g. `Beach above the {evTown}`); compound 3 (e.g. `{evTownCompound} Beach`)
+- **cove by sea**: bare 1 (e.g. `{evSea} {nCoastCove}`); of 1 (e.g. `{nCoastCove} of the {evSea}`); prep 1 (e.g. `{nCoastCove} above the {evSea}`); compound 1 (e.g. `{evSeaCompound} {nCoastCove}`); prep2 1 (e.g. `{nCoastCove} over the {evSea}`)
+- **cove by river**: bare 1 (e.g. `{evRiver} {nCoastCove}`); of 1 (e.g. `{nCoastCove} of the {evRiver}`); prep 1 (e.g. `{nCoastCove} above the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nCoastCove}`); prep2 1 (e.g. `{nCoastCove} over the {evRiver}`)
+- **cove by wetland**: bare 1 (e.g. `{evWetland} {nCoastCove}`); of 1 (e.g. `{nCoastCove} of the {evWetland}`); prep 1 (e.g. `{nCoastCove} above the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} {nCoastCove}`); prep2 1 (e.g. `{nCoastCove} over the {evWetland}`)
+- **cove by mountain**: bare 1 (e.g. `{evMountain} {nCoastCove}`); of 1 (e.g. `{nCoastCove} of the {evMountain}`); prep 1 (e.g. `{nCoastCove} above the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nCoastCove}`); prep2 1 (e.g. `{nCoastCove} over the {evMountain}`)
+- **cove by forest**: bare 1 (e.g. `{evForest} {nCoastCove}`); of 1 (e.g. `{nCoastCove} of the {evForest:pl}`); prep 1 (e.g. `{nCoastCove} above the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nCoastCove}`); prep2 1 (e.g. `{nCoastCove} over the {evForest:pl}`)
+- **cove by grassland**: bare 1 (e.g. `{evGrassland} {nCoastCove}`); of 1 (e.g. `{nCoastCove} of the {evGrassland}`); prep 1 (e.g. `{nCoastCove} above the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nCoastCove}`); prep2 1 (e.g. `{nCoastCove} over the {evGrassland}`)
+- **cove by moor**: bare 1 (e.g. `{evMoor} {nCoastCove}`); of 1 (e.g. `{nCoastCove} of the {evMoor}`); prep 1 (e.g. `{nCoastCove} above the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {nCoastCove}`); prep2 1 (e.g. `{nCoastCove} over the {evMoor}`)
+- **cove by urban**: bare 1 (e.g. `{evTown} {nCoastCove}`); of 1 (e.g. `{nCoastCove} of the {evTown}`); prep 1 (e.g. `{nCoastCove} above the {evTown}`); compound 1 (e.g. `{evTownCompound} {nCoastCove}`); prep2 1 (e.g. `{nCoastCove} over the {evTown}`)
+- **island by sea**: bare 1 (e.g. `{evSea} {nCoastIsland}`); of 1 (e.g. `{nCoastIsland} of the {evSea}`); prep 1 (e.g. `{nCoastIsland} beyond the {evSea}`); compound 1 (e.g. `{evSeaCompound} {nCoastIsland}`); prep2 1 (e.g. `{nCoastIsland} by the {evSea}`)
+- **island by river**: bare 1 (e.g. `{evRiver} {nCoastIsland}`); of 1 (e.g. `{nCoastIsland} of the {evRiver}`); prep 1 (e.g. `{nCoastIsland} beyond the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nCoastIsland}`); prep2 1 (e.g. `{nCoastIsland} by the {evRiver}`)
+- **island by wetland**: bare 1 (e.g. `{evWetland} {nCoastIsland}`); of 1 (e.g. `{nCoastIsland} of the {evWetland}`); prep 1 (e.g. `{nCoastIsland} beyond the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} {nCoastIsland}`); prep2 1 (e.g. `{nCoastIsland} by the {evWetland}`)
+- **island by mountain**: bare 1 (e.g. `{evMountain} {nCoastIsland}`); of 1 (e.g. `{nCoastIsland} of the {evMountain}`); prep 1 (e.g. `{nCoastIsland} beyond the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nCoastIsland}`); prep2 1 (e.g. `{nCoastIsland} by the {evMountain}`)
+- **island by forest**: bare 1 (e.g. `{evForest} {nCoastIsland}`); of 1 (e.g. `{nCoastIsland} of the {evForest:pl}`); prep 1 (e.g. `{nCoastIsland} beyond the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nCoastIsland}`); prep2 1 (e.g. `{nCoastIsland} by the {evForest:pl}`)
+- **island by grassland**: bare 1 (e.g. `{evGrassland} {nCoastIsland}`); of 1 (e.g. `{nCoastIsland} of the {evGrassland}`); prep 1 (e.g. `{nCoastIsland} beyond the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nCoastIsland}`); prep2 1 (e.g. `{nCoastIsland} by the {evGrassland}`)
+- **island by moor**: bare 1 (e.g. `{evMoor} {nCoastIsland}`); of 1 (e.g. `{nCoastIsland} of the {evMoor}`); prep 1 (e.g. `{nCoastIsland} beyond the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {nCoastIsland}`); prep2 1 (e.g. `{nCoastIsland} by the {evMoor}`)
+- **island by urban**: bare 1 (e.g. `{evTown} {nCoastIsland}`); of 1 (e.g. `{nCoastIsland} of the {evTown}`); prep 1 (e.g. `{nCoastIsland} beyond the {evTown}`); compound 1 (e.g. `{evTownCompound} {nCoastIsland}`); prep2 1 (e.g. `{nCoastIsland} by the {evTown}`)
+- **coast by sea**: bare 3 (e.g. `{evSea} Coast`); of 3 (e.g. `Coast of the {evSea}`); prep 3 (e.g. `Coast above the {evSea}`); compound 3 (e.g. `{evSeaCompound} Coast`)
+- **coast by river**: bare 3 (e.g. `{evRiver} Coast`); of 3 (e.g. `Coast of the {evRiver}`); prep 3 (e.g. `Coast above the {evRiver}`); compound 3 (e.g. `{evRiverCompound} Coast`)
+- **coast by wetland**: bare 3 (e.g. `{evWetland} Coast`); of 3 (e.g. `Coast of the {evWetland}`); prep 3 (e.g. `Coast above the {evWetland}`); compound 3 (e.g. `{evWetlandCompound} Coast`)
+- **coast by mountain**: bare 3 (e.g. `{evMountain} Coast`); of 3 (e.g. `Coast of the {evMountain}`); prep 3 (e.g. `Coast above the {evMountain}`); compound 3 (e.g. `{evMountainCompound} Coast`)
+- **coast by forest**: bare 3 (e.g. `{evForest} Coast`); of 3 (e.g. `Coast of the {evForest:pl}`); prep 3 (e.g. `Coast above the {evForest:pl}`); compound 3 (e.g. `{evForestCompound} Coast`)
+- **coast by grassland**: bare 3 (e.g. `{evGrassland} Coast`); of 3 (e.g. `Coast of the {evGrassland}`); prep 3 (e.g. `Coast above the {evGrassland}`); compound 3 (e.g. `{evGrasslandCompound} Coast`)
+- **coast by moor**: bare 3 (e.g. `{evMoor} Coast`); of 3 (e.g. `Coast of the {evMoor}`); prep 3 (e.g. `Coast above the {evMoor}`); compound 3 (e.g. `{evMoorCompound} Coast`)
+- **coast by urban**: bare 3 (e.g. `{evTown} Coast`); of 3 (e.g. `Coast of the {evTown}`); prep 3 (e.g. `Coast above the {evTown}`); compound 3 (e.g. `{evTownCompound} Coast`)
+
+## seaCharts (chart)
+
+Main kinds: bank, reef, race.
+
+| Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
+|---|---|---|---|---|---|---|---|---|
+| bank | sea | 0% | 0% | 88% | 0% | 78% | 75% | 5 |
+| bank | coast | 0% | 0% | 88% | 0% | 78% | 75% | 5 |
+| reef | sea | 0% | 0% | 86% | 0% | 85% | 85% | 5 |
+| reef | coast | 0% | 1% | 87% | 1% | 86% | 86% | 5 |
+| race | sea | 0% | 0% | 55% | 0% | 55% | 55% | 8 |
+| race | coast | 0% | 0% | 55% | 0% | 55% | 55% | 12 |
+
+### Shapes tagged, by group
+
+- **coast** (2 patterns, 2 rows): `The Coral Crown of the Sea King`, `{town} Haven`
+
+### New shapes (by form)
+
+94 new shapes.
+
+- **bank by sea**: bare 1 (e.g. `{evSea} {nChartBank}`); of 1 (e.g. `{nChartBank} of the {evSea}`); prep 1 (e.g. `{nChartBank} beside the {evSea}`); compound 1 (e.g. `{evSeaCompound} {nChartBank}`); prep2 1 (e.g. `{nChartBank} below the {evSea}`)
+- **bank by coast**: bare 1 (e.g. `{evCoast} {nChartBank}`); of 1 (e.g. `{nChartBank} of the {evCoast}`); prep 1 (e.g. `{nChartBank} beside the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nChartBank}`); prep2 1 (e.g. `{nChartBank} below the {evCoast}`)
+- **reef by sea**: bare 1 (e.g. `{evSea} {nChartReef}`); of 1 (e.g. `{nChartReef} of the {evSea}`); prep 1 (e.g. `{nChartReef} beside the {evSea}`); compound 1 (e.g. `{evSeaCompound} {nChartReef}`); prep2 1 (e.g. `{nChartReef} below the {evSea}`)
+- **reef by coast**: bare 1 (e.g. `{evCoast} {nChartReef}`); of 1 (e.g. `{nChartReef} of the {evCoast}`); prep 1 (e.g. `{nChartReef} beside the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nChartReef}`); prep2 1 (e.g. `{nChartReef} below the {evCoast}`)
+- **deep by sea**: bare 2 (e.g. `{evSea} Hole`); of 2 (e.g. `Hole of the {evSea}`); prep 2 (e.g. `Hole above the {evSea}`); compound 2 (e.g. `{evSeaCompound} Hole`)
+- **deep by coast**: bare 3 (e.g. `{evCoast} Deep`); of 3 (e.g. `Deep of the {evCoast}`); prep 3 (e.g. `Deep above the {evCoast}`); compound 3 (e.g. `{evCoastCompound} Deep`)
+- **race by sea**: bare 2 (e.g. `{evSea} Race`); of 2 (e.g. `Race of the {evSea}`); prep 2 (e.g. `Race above the {evSea}`); compound 2 (e.g. `{evSeaCompound} Race`)
+- **race by coast**: bare 3 (e.g. `{evCoast} Current`); of 3 (e.g. `Current of the {evCoast}`); prep 3 (e.g. `Current above the {evCoast}`); compound 3 (e.g. `{evCoastCompound} Current`)
+- **roads by sea**: bare 3 (e.g. `{evSea} Anchorage`); of 3 (e.g. `Anchorage of the {evSea}`); prep 3 (e.g. `Anchorage above the {evSea}`); compound 3 (e.g. `{evSeaCompound} Anchorage`)
+- **roads by coast**: bare 3 (e.g. `{evCoast} Anchorage`); of 3 (e.g. `Anchorage of the {evCoast}`); prep 3 (e.g. `Anchorage above the {evCoast}`); compound 3 (e.g. `{evCoastCompound} Anchorage`)
+- **channel by sea**: bare 1 (e.g. `{evSea} {nChartChannel}`); of 1 (e.g. `{nChartChannel} of the {evSea}`); prep 1 (e.g. `{nChartChannel} above the {evSea}`); compound 1 (e.g. `{evSeaCompound} {nChartChannel}`); prep2 1 (e.g. `{nChartChannel} over the {evSea}`)
+- **channel by coast**: bare 1 (e.g. `{evCoast} {nChartChannel}`); of 1 (e.g. `{nChartChannel} of the {evCoast}`); prep 1 (e.g. `{nChartChannel} above the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nChartChannel}`); prep2 1 (e.g. `{nChartChannel} over the {evCoast}`)
+
 ## lands (lands)
 
 Main kinds: shire, parish, country.
@@ -899,6 +1074,7 @@ Word rows carry the settings they evoke in `setting` (§27.5). They lean the nam
 | river | 173 | feature 65, creature 39, water generic 26, beast 23, bird 12, land generic 4, animal 4 |
 | moor | 107 | feature 59, flora 16, beast 8, livestock 8, bird 7, water generic 4, land generic 2, animal 2, crop 1 |
 | farmland | 79 | feature 57, crop 16, flora 3, tree 3 |
+| sea | 66 | feature 66 |
 | urban | 62 | feature 62 |
 
 ### Pools of evoking words (new)
@@ -917,6 +1093,8 @@ Word rows carry the settings they evoke in `setting` (§27.5). They lean the nam
 - `evDesertCompound`: Duneside, Sandhead, Dunehead, Stonehead, Dustside, Sandfoot, Sandside, Stoneside, Dunefoot, Duneend, Sandend, Dusthead, Dustfoot, Dustend, Stonefoot, Stoneend, Flintside, Flinthead, Flintfoot, Flintend, Gravelside, Gravelhead, Gravelfoot, Gravelend, Shaleside, Shalehead, Shalefoot, Shaleend
 - `evMountain`: Crag, Cliff, Scree, Snow, Summit, Spur, Granite, Slate, Peak, Pinnacle, Tor, Fell, Boulder, Ledge, Gully, Chasm, Rock, Eagle, Raven, Glacier, Frost, Ice, Pike, Scar, Buttress, Hawk, Gale, Thunder
 - `evMountainCompound`: Cragside, Cliffside, Screehead, Snowfoot, Spurhead, Cragfoot, Slatehead, Graniteside, Craghead, Cragend, Cliffhead, Clifffoot, Cliffend, Screeside, Screefoot, Screeend, Snowside, Snowhead, Snowend, Spurside, Spurfoot, Spurend, Slateside, Slatefoot, Slateend, Torside, Torhead, Torfoot, Torend, Fellside, Fellhead, Fellfoot, Fellend, Peakside, Peakhead, Peakfoot, Peakend
+- `evSea`: Wave, Swell, Breaker, Brine, Foam, Squall, Gale, Tide, Current, Whitecap, Roller, Billow, Deep, Spindrift, Wind, Fog, Swirl, Ripple, Calm, Storm, Gleam, Drift, Haze, Ebb, Flow, Fathom
+- `evSeaCompound`: Wavecrest, Waveline, Waverun, Wavebreak, Tidecrest, Tideline, Tiderun, Tidebreak, Foamcrest, Foamline, Foamrun, Foambreak, Brinecrest, Brineline, Brinerun, Brinebreak, Swellcrest, Swellline, Swellrun, Swellbreak, Galecrest, Galeline, Galerun, Galebreak, Deepcrest, Deepline, Deeprun, Deepbreak, Fogline, Fogbank, Windline, Windrun, Stormline, Stormrun, Stormbreak, Driftline, Driftrun, Ebbline, Ebbrun, Fathomline
 - `evCoast`: Sea, Shore, Strand, Bay, Cove, Spray, Gull, Tide, Surf, Harbour, Wave, Breaker, Reef, Beach, Pebble, Shingle, Wreck, Foam, Brine, Gannet, Tern, Seal, Driftwood, Kelp, Limpet, Mussel, Anchor
 - `evCoastCompound`: Seaside, Shoreside, Bayhead, Covehead, Covefoot, Seahead, Shorehead, Bayside, Seafoot, Seaend, Shorefoot, Shoreend, Bayfoot, Bayend, Coveside, Coveend, Strandside, Strandhead, Strandfoot, Strandend, Beachside, Beachhead, Beachfoot, Beachend, Reefside, Reefhead, Reeffoot, Reefend, Tideside, Tidehead, Tidefoot, Tideend
 - `evFarmland`: Field, Plough, Barn, Farm, Orchard, Mill, Hay, Furrow, Hedge, Barley, Wheat, Oat, Flax, Hop, Apple, Pear, Granary, Dairy, Haystack, Scythe, Sheaf, Byre, Dovecote, Cart, Churn

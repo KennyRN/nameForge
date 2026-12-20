@@ -9,7 +9,9 @@ import { lean, outsideKinds, range } from "../../tests/helpers/lean";
 const [out, from, to] = [process.argv[2] ?? "/dev/stdout", Number(process.argv[3] ?? 1), Number(process.argv[4] ?? 100)];
 const seeds = range(from, to);
 const result: Record<string, Record<string, { any1: number; any2: number; kind1: number; kind1Kind: string; kind2: number; kind2Kind: string }>> = {};
+const only = process.argv[5] ? process.argv[5].split(",") : undefined;
 for (const [module, { setting }] of Object.entries(MODULES)) {
+  if (only && !only.includes(module)) continue;
   const offers = offeredExtras(module);
   const kinds = (targetKinds(module) as string[]).filter((k) => !outsideKinds().has(`${module}|${k}`));
   result[module] = {};

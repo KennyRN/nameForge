@@ -1697,6 +1697,8 @@
     {"pool":"evDesertCompound","cat":"feature","src":"settlement-vocab"},
     {"pool":"evMountain","cat":"feature","src":"settlement-vocab"},
     {"pool":"evMountainCompound","cat":"feature","src":"settlement-vocab"},
+    {"pool":"evSea","cat":"feature","src":"settlement-vocab"},
+    {"pool":"evSeaCompound","cat":"feature","src":"settlement-vocab"},
     {"pool":"evCoast","cat":"feature","src":"settlement-vocab"},
     {"pool":"evCoastCompound","cat":"feature","src":"settlement-vocab"},
     {"pool":"evFarmland","cat":"feature","src":"settlement-vocab"},

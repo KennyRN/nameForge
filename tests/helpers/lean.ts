@@ -1,7 +1,7 @@
 // Brief 8 §28.2 (milestone 5C): the lean of a state, measured. The share of names that come from a shape that fits a chosen extra: the shape is a row of the module (its first setting is the
 // module's) that carries the extra in `setting` or in `onlyWith`. Names from the borrowed source route and from fixed lists do not count.
 import { readFileSync } from "node:fs";
-import { generateWildsNames } from "../../src/wilds/engine";
+import { generateAny } from "./generate";
 import { POLITICAL_KINDS } from "../../scripts/tables/tagging/evokers.mjs";
 
 const load = (name: string) => JSON.parse(readFileSync(`src/data/tables/${name}.json`, "utf8"));
@@ -25,7 +25,7 @@ export const outsideKinds = (): Set<string> => {
   if (outsideCache) return outsideCache;
   const config = load("config") as Record<string, { modules?: Record<string, { kinds: { key: string; sources?: { delegate?: unknown } }[] }> }>;
   const out = new Set<string>(["settlement"]);
-  for (const file of ["wilds", "places"]) for (const [m, mod] of Object.entries(config[file].modules ?? {})) for (const k of mod.kinds) if (k.sources?.delegate) out.add(`${m}|${k.key}`);
+  for (const file of ["wilds", "places", "waters"]) for (const [m, mod] of Object.entries(config[file].modules ?? {})) for (const k of mod.kinds) if (k.sources?.delegate) out.add(`${m}|${k.key}`);
   for (const [m, kinds] of Object.entries(POLITICAL_KINDS)) for (const k of kinds) out.add(`${m}|${k}`);
   return (outsideCache = out);
 };
@@ -37,9 +37,9 @@ export function lean(s: LeanState): number {
   const outside = outsideKinds();
   let hits = 0, total = 0;
   for (const seed of s.seeds) {
-    const batch = generateWildsNames({ module: s.module, culture: s.culture, era: s.era ?? "MD", where: "home", people: "real", count: 10, seed, ...(s.kind ? { kind: s.kind } : {}), extras: s.extras } as never);
+    const batch = generateAny({ module: s.module, culture: s.culture, era: s.era ?? "MD", where: "home", people: "real", count: 10, seed, ...(s.kind ? { kind: s.kind } : {}), extras: s.extras } as never);
     for (const n of batch.names as { kind?: string; shape: string }[]) {
-      if (outside.has("settlement") && (n.kind === "settlement" || outside.has(`${s.module}|${n.kind}`))) continue;
+      if (n.shape === "fixed" || (outside.has("settlement") && (n.kind === "settlement" || outside.has(`${s.module}|${n.kind}`)))) continue;
       total++;
       if (fit.has(`${n.kind}|${n.shape}`)) hits++;
     }

@@ -84,8 +84,10 @@ export function expandRows(name: "shapes" | "words", table: { dict: Record<strin
 // module's); a row or word that also fits an extra has its weight multiplied by `lens.json` → `settings.extraBoost`, once for each extra it fits. The multiplier is applied where the
 // engines read the weight (`w` on a shape, `x` on a word), by an accessor that reads the extras of the batch being drawn. A row that fits no extra has no accessor, and with no extras set
 // every weight is the stored one, so a default state draws exactly as before.
-const EXTRA_RULES = (lensData as unknown as { settings: { extraBoost: number; maxExtras: number; sourceShareWithExtras: number; signatureShareWithExtras: number } }).settings;
+const EXTRA_RULES = (lensData as unknown as { settings: { extraBoost: number; maxExtras: number; sourceShareWithExtras: number; signatureShareWithExtras: number; watersSourceShareWithExtras: number; watersSignatureShareWithExtras: number; watersModules: string[] } }).settings;
 let activeExtras: readonly string[] = [];
+/** Whether the batch being drawn is one of the waters modules (seas, coasts, charts), which keep their own two shares (§30.4). */
+let activeWaters = false;
 /** Engine options may carry the state's extra settings. */
 export interface ExtrasOption { extras?: readonly string[] }
 /**
@@ -95,20 +97,22 @@ export interface ExtrasOption { extras?: readonly string[] }
 export function withExtras<T>(options: ExtrasOption, run: () => T): T {
   if (options.extras === undefined) return run();
   const next = Array.from(new Set(options.extras)).slice(0, EXTRA_RULES.maxExtras);
-  const before = activeExtras;
+  const before = activeExtras, beforeWaters = activeWaters;
   activeExtras = next;
-  try { return run(); } finally { activeExtras = before; }
+  const module = (options as { module?: string }).module;
+  if (module !== undefined) activeWaters = EXTRA_RULES.watersModules.includes(module);
+  try { return run(); } finally { activeExtras = before; activeWaters = beforeWaters; }
 }
 /**
  * Brief 8 §28.4: while any extra is chosen, the share of names a module draws from its borrowed source route (the British grammar, the colonial patterns, settlement names) is multiplied
  * by this; the route cannot lean towards an extra, so it steps back. 1 with no extras, so a default state is untouched.
  */
-export const sourceShareFactor = (): number => (activeExtras.length > 0 ? EXTRA_RULES.sourceShareWithExtras : 1);
+export const sourceShareFactor = (): number => (activeExtras.length > 0 ? (activeWaters ? EXTRA_RULES.watersSourceShareWithExtras : EXTRA_RULES.sourceShareWithExtras) : 1);
 /**
  * Brief 8 §28.2 (milestone 5C, a lever §28 does not name): a culture's signature shapes hold a fixed share of its own-shape draws (0.6 for Norman & British, up to 0.98 in some modules), and a
  * shape written for an extra is one of the plain rest, so the signature share caps the lean. While any extra is chosen the share is multiplied by this; 1 with no extras, and 1 turns it off.
  */
-export const signatureShareFactor = (): number => (activeExtras.length > 0 ? EXTRA_RULES.signatureShareWithExtras : 1);
+export const signatureShareFactor = (): number => (activeExtras.length > 0 ? (activeWaters ? EXTRA_RULES.watersSignatureShareWithExtras : EXTRA_RULES.signatureShareWithExtras) : 1);
 /** The weight multiplier of a row that also fits the settings `fits`: `extraBoost` for each active extra among them. */
 export function extraFactor(fits: readonly string[]): number {
   let f = 1;
