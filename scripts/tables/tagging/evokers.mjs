@@ -58,17 +58,20 @@ export function dialectCultures(word) {
 }
 
 /** Every culture key the lens knows (the distinctness list, the lens roster and the ones the tagging pass names). */
-export function allCultures() {
+export function allCultures(file) {
   const lens = JSON.parse(readFileSync("src/data/lens.json", "utf8"));
-  return [...new Set([...lens.distinctness.general, ...lens.cultures.filter((c) => c.tier !== "local").map((c) => c.key), "general", "celtic", "norman-british", "anglo-saxon"])];
+  // The waters engine reads the settlement vocabulary's cultures (German is not one of them); the wild lands and places read the lens' own.
+  const sv = file === "waters" ? JSON.parse(readFileSync("src/data/settlement-vocab.json", "utf8")) : undefined;
+  const vocab = sv ? new Set(sv.cultures.filter((c) => !(sv.moneyOnly ?? []).includes(c))) : undefined;
+  return [...new Set([...lens.distinctness.general, ...lens.cultures.filter((c) => c.tier !== "local" && c.key !== "english").map((c) => c.key), "general", "celtic", "norman-british", "anglo-saxon"])].filter((c) => !vocab || vocab.has(c));
 }
 /** The words English calls land by, in the sweep's list (src/styleFaults.ts ENGLISH_LAND), and the dialect words above: a new shape whose noun is one of them is the British group's and the Norse lands' only. */
 export const LAND_WORDS = ["Fen", "Burn", "Beck", "Wold", "Weald", "Dale", "Fell", "Tor", "Shire", "Parish", "Mere", "Tarn", "Combe", "Howe", "Haugh", "Holm", "Moss", "Law", "Hause", "Nick"];
 /** The exclusions that keep a dialect noun to the cultures that use it; undefined for a plain noun. */
-export function dialectExclusions(noun) {
+export function dialectExclusions(noun, file) {
   const bare = noun.replace(/^The /, "").replace(/s$/, "");
   const w = LAND_WORDS.includes(bare) || LAND_WORDS.includes(noun) || DIALECT_BRITISH.includes(bare) ? bare : undefined;
   if (!w) return undefined;
   const allowed = dialectCultures(w) ?? (DIALECT_NORSE.includes(w) ? [...BRITISH_GROUP, ...NORSE_GROUP] : BRITISH_GROUP);
-  return allCultures().filter((c) => !allowed.includes(c)).map((c) => `!${c}`);
+  return allCultures(file).filter((c) => !allowed.includes(c)).map((c) => `!${c}`);
 }

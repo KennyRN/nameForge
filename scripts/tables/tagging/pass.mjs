@@ -5,7 +5,7 @@ export const PASS_POOL = "nMountainPass";
 const E = ["Nick", "Gap", "Pass", "Gate", "Neck"];
 /** The words each culture draws, in the order of its list. A culture not named takes the fallback list. */
 export const PASS_WORDS = {
-  "norman-british": E, british: E, english: E, "anglo-saxon": ["Gap", "Gate", "Neck", "Nick", "Step"], celtic: ["Pass", "Gap", "Neck", "Saddle", "Gate"], welsh: ["Gap", "Pass", "Neck", "Door", "Saddle"],
+  "norman-british": E, british: E, "anglo-saxon": ["Gap", "Gate", "Neck", "Nick", "Step"], celtic: ["Pass", "Gap", "Neck", "Saddle", "Gate"], welsh: ["Gap", "Pass", "Neck", "Door", "Saddle"],
   scottish: ["Pass", "Gap", "Neck", "Gate", "Door"], irish: ["Gap", "Pass", "Neck", "Door", "Gate"], cornish: ["Gap", "Pass", "Neck", "Stile", "Gate"], general: ["Pass", "Gap", "Gate", "Saddle", "Notch"],
   norse: ["Neck", "Gate", "Pass", "Saddle", "Cleft"], scandinavian: ["Neck", "Gate", "Pass", "Saddle", "Throat"], german: ["Saddle", "Pass", "Gate", "Neck", "Step"], french: ["Gate", "Neck", "Saddle", "Notch", "Pass"],
   spanish: ["Gate", "Door", "Pass", "Neck", "Saddle"], portuguese: ["Door", "Gate", "Neck", "Pass", "Cut"], iberian: ["Gate", "Door", "Neck", "Pass", "Cut"], italian: ["Gate", "Door", "Saddle", "Notch", "Pass"],
@@ -14,7 +14,7 @@ export const PASS_WORDS = {
   steppe: ["Neck", "Saddle", "Gate", "Pass", "Step"], arabic: ["Gate", "Throat", "Door", "Pass", "Neck"], persian: ["Gate", "Throat", "Pass", "Door", "Step"], "arabic-persian": ["Gate", "Throat", "Door", "Pass", "Step"],
   egyptian: ["Gate", "Door", "Throat", "Step", "Pass"], ethiopian: ["Gate", "Neck", "Step", "Throat", "Pass"], bantu: ["Neck", "Gate", "Saddle", "Step", "Pass"], "west-african": ["Neck", "Gate", "Step", "Cut", "Pass"],
   indian: ["Gate", "Door", "Step", "Pass", "Saddle"], chinese: ["Gate", "Door", "Pass", "Throat", "Step"], japanese: ["Pass", "Gate", "Saddle", "Neck", "Step"], korean: ["Pass", "Gate", "Door", "Neck", "Step"],
-  aztec: ["Door", "Step", "Neck", "Throat", "Gate"], maya: ["Door", "Step", "Neck", "Gate", "Cut"], andean: ["Saddle", "Neck", "Step", "Gate", "Door"], polynesian: ["Door", "Neck", "Cut", "Step", "Gate"],
+  aztec: ["Door", "Step", "Neck", "Throat", "Gate"], maya: ["Door", "Step", "Neck", "Gate", "Cut"],
   american: ["Gap", "Notch", "Pass", "Saddle", "Gate"],
 };
 /** The fallback: every culture the table does not name. */
@@ -22,11 +22,12 @@ export const PASS_FALLBACK = ["Pass", "Gap", "Gate", "Neck", "Saddle"];
 const slug = (s) => s.toLowerCase();
 
 /** The pool's entries, in the form of the old pool files (src/data/north5a.json vocab.pools): one entry for each word with the cultures that use it, and the fallback entries for the cultures not named. */
-export function passEntries(allCultureKeys) {
+export function passEntries() {
   const byWord = new Map();
   for (const [culture, words] of Object.entries(PASS_WORDS)) for (const w of words) byWord.set(w, [...(byWord.get(w) ?? []), culture]);
   const entries = [...byWord].map(([w, c]) => ({ w, c }));
-  const others = allCultureKeys.filter((k) => !(k in PASS_WORDS));
-  for (const w of PASS_FALLBACK) entries.push({ w, c: others });
+  // Written as exclusions, which the coverage count reads as open: Polynesian and Andean (the sensitive cultures) take the fallback words without gaining counted ones.
+  const named = Object.keys(PASS_WORDS).map((k) => `!${k}`);
+  for (const w of PASS_FALLBACK) entries.push({ w, c: named });
   return entries;
 }

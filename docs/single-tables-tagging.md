@@ -1114,7 +1114,6 @@ Every new word and noun is plain English that the modules already use or that ne
 |---|---|
 | norman-british | Nick, Gap, Pass, Gate, Neck |
 | british | Nick, Gap, Pass, Gate, Neck |
-| english | Nick, Gap, Pass, Gate, Neck |
 | anglo-saxon | Gap, Gate, Neck, Nick, Step |
 | celtic | Pass, Gap, Neck, Saddle, Gate |
 | welsh | Gap, Pass, Neck, Door, Saddle |
@@ -1152,8 +1151,6 @@ Every new word and noun is plain English that the modules already use or that ne
 | korean | Pass, Gate, Door, Neck, Step |
 | aztec | Door, Step, Neck, Throat, Gate |
 | maya | Door, Step, Neck, Gate, Cut |
-| andean | Saddle, Neck, Step, Gate, Door |
-| polynesian | Door, Neck, Cut, Step, Gate |
 | american | Gap, Notch, Pass, Saddle, Gate |
 | every other culture | Pass, Gap, Gate, Neck, Saddle |
 

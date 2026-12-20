@@ -394,7 +394,7 @@ A pool's `cultureExtra` adds words for one culture at ×3 (a word already in the
 | `grsFlora` | grassland plants: Grass, Clover, Cowslip, Poppy | x, bt | wild lands, farmland and countryside, hills and valleys, lands and territories |
 | `grsWork` | grassland trades: Drovers', Shepherds', Herders' | x | wild lands, farmland and countryside |
 | `grsBeast` | grassland creatures: Horse, Hare, Lark, Bison | x, bt, pl | wild lands, farmland and countryside, lands and territories |
-| `nMountainPass` | a culture's own words for a mountain pass (Nick, Gap, Saddle, Neck: brief 8 §30.3; four to six for each culture, plain English; the cultures not named take a fallback list; tagged `c`; counted) | x, e, t, c, h | mountains |
+| `nMountainPass` | a culture's own words for a mountain pass (Nick, Gap, Saddle, Neck: brief 8 §30.3; four to six for each culture, plain English; every other culture takes a fallback list; tagged `c` with their culture; counted) | x, c | mountains |
 | `nMountainPeak` | a culture's own peak nouns for mountains (batch 5a; tagged `c` with their culture; counted) | x, e, t, c, h | mountains |
 | `nMountainRidge` | a culture's own ridge nouns for mountains (batch 5a; tagged `c` with their culture; counted) | x, e, t, c, h | mountains |
 | `nMountainRange` | a culture's own range nouns for mountains (batch 5a; tagged `c` with their culture; counted) | x, e, t, c, h | mountains |

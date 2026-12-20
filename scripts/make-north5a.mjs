@@ -232,7 +232,7 @@ writeFileSync(new URL("../docs/northern-europe-5a.md", import.meta.url), `${md.j
   for (const key of Object.keys(out.deities.styles)) swap(out.deities.styles[key], SIX_D.has(key));
 }
 // Brief 8 §30.3 (milestone 5C): the words of a mountain pass, for each culture (the shapes of wilds.json take the slot).
-out.vocab.pools[PASS_POOL] = { entries: passEntries(JSON.parse(readFileSync(new URL("../src/data/lens.json", import.meta.url), "utf8")).cultures.map((c) => c.key)) };
+out.vocab.pools[PASS_POOL] = { entries: passEntries() };
 writeFileSync(new URL("../src/data/north5a.json", import.meta.url), `${JSON.stringify(closeSensitive(out))}\n`);
 await import("./north5a/patchPools.mjs");
 // Style tables brief, batch 7a-1: the fantastic entries name their styles.
