@@ -355,7 +355,11 @@ function clashes(stem: string, generics: string[]): boolean {
 }
 
 /** Test seam (§16.5): called with the settlement names options each time the native branch asks for a batch. */
-export const wildsHooks: { onNativeCall?: (options: SettlementNamesOptions) => void } = {};
+export const wildsHooks: {
+  onNativeCall?: (options: SettlementNamesOptions) => void;
+  /** Brief 8 §28 (milestone 5C): the weights of the shapes a name is drawn from, as the draw sees them: "kind|pattern", the weight, whether it is the culture's signature shape and whether it is region-bound, for the calibration of the new shapes. Never set in the plugin. */
+  onPlans?: (plans: [string, number, boolean, boolean][]) => void;
+} = {};
 
 /**
  * §10.1: the terrain modules a settlement names terrain and biome send names to, with weights; undefined for
@@ -1076,6 +1080,7 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
       ctx.forceAnchor = parent;
       const routed = routePlans(list, (p) => p.shape, { era, fantastic, culture: culture.key }, rng);
       ctx.route = routed.route;
+      wildsHooks.onPlans?.(routed.list.map(([p, w]) => [`${p.kind}|${p.shape.p}`, w, isOwnSig(p.shape, culture.key), !!(p.shape as { rt?: string }).rt] as [string, number, boolean, boolean]));
       const plan = pickWeighted(routed.list, rng);
       if (!plan) break;
       ctx.shape = plan.shape;

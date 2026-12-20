@@ -1,29 +1,38 @@
-// Brief 8 §27.3 (milestone 5C): the share of a kind's shape weight that fits a neighbour setting, for a module's main kinds. Read from the tables as built (shapes.json, config.json, tags.json).
-// A kind's shapes for a culture are its shared shapes (no `c`, or a base-list row) plus that culture's own rows; a row fits a neighbour when it carries it in `setting` or in `onlyWith`.
+// Brief 8 §27.3 and §28 (milestone 5C): the shape weight of a module's kinds that fits a neighbouring setting, read from the tables as built. A kind's shapes for a culture are its shared shapes
+// (no `c`, or a base-list row) plus that culture's own rows; a row fits a neighbour when it carries it in `setting` or in `onlyWith`; a row written for other extras has no weight while this one is chosen.
 import { readFileSync } from "node:fs";
+import { MODULES, SKIP_KINDS } from "./evokers.mjs";
 
 const load = (name) => JSON.parse(readFileSync(`src/data/tables/${name}.json`, "utf8"));
 
-/** The six wild lands (batch 1): module key, setting. */
-export const WILD_LANDS = { mountainNames: "mountain", forestNames: "forest", desertNames: "desert", moorNames: "moor", wetlandNames: "wetland", grasslandNames: "grassland" };
-
+export const firstSetting = (row) => Object.keys(row.setting)[0];
 export const fitsSetting = (row, setting) => row.setting[setting] !== undefined || (row.onlyWith ?? []).includes(setting);
+
+/** The module's kinds, with their weights, as its configuration lists them. */
+export const kindsOf = (module, config = load("config")) => config[MODULES[module].file].modules[module].kinds;
 
 /** The module's three main kinds: the heaviest by the module's own kind weights, ties broken by the weight of the kind's shared shapes. */
 export function mainKinds(module, shapes = load("shapes").shapes, config = load("config")) {
-  const setting = WILD_LANDS[module];
+  const setting = MODULES[module].setting;
   const shared = {};
-  for (const r of shapes) if (r.list === undefined && Object.keys(r.setting)[0] === setting && (!r.c || r.base) && !r.onlyWith) shared[r.feature[0]] = (shared[r.feature[0]] ?? 0) + (r.w ?? 0);
-  return [...config.wilds.modules[module].kinds].sort((a, b) => b.weight - a.weight || (shared[b.key] ?? 0) - (shared[a.key] ?? 0)).slice(0, 3).map((k) => k.key);
+  for (const r of shapes) if (r.list === undefined && firstSetting(r) === setting && (!r.c || r.base) && !r.onlyWith) shared[r.feature[0]] = (shared[r.feature[0]] ?? 0) + (r.w ?? 0);
+  return [...kindsOf(module, config)].sort((a, b) => b.weight - a.weight || (shared[b.key] ?? 0) - (shared[a.key] ?? 0)).slice(0, 3).map((k) => k.key);
+}
+
+/** The module's target kinds (§28.3): the main three, and every kind with at least 20 shapes in the module (the new ones written for extras do not count). */
+export function targetKinds(module, shapes = load("shapes").shapes, config = load("config")) {
+  const setting = MODULES[module].setting;
+  const count = {};
+  for (const r of shapes) if (r.list === undefined && firstSetting(r) === setting && !r.onlyWith) count[r.feature[0]] = (count[r.feature[0]] ?? 0) + 1;
+  return [...new Set([...mainKinds(module, shapes, config), ...kindsOf(module, config).map((k) => k.key).filter((k) => (count[k] ?? 0) >= 20)])].filter((k) => !SKIP_KINDS.has(k));
 }
 
 /** { total, fit } weights of a module's kind for a culture (undefined: the shared shapes only) and a neighbour. */
 export function weightsOf(module, kind, neighbour, culture, shapes = load("shapes").shapes) {
-  const setting = WILD_LANDS[module];
+  const setting = MODULES[module].setting;
   let total = 0, fit = 0;
   for (const r of shapes) {
-    if (r.list !== undefined || Object.keys(r.setting)[0] !== setting || r.feature[0] !== kind) continue;
-    // A row written for other extras has no weight while this one is chosen.
+    if (r.list !== undefined || firstSetting(r) !== setting || r.feature[0] !== kind) continue;
     if (r.onlyWith && !r.onlyWith.includes(neighbour)) continue;
     const shared = !r.c || r.base;
     if (!shared && !(culture && r.c.includes(culture))) continue;
@@ -33,13 +42,3 @@ export function weightsOf(module, kind, neighbour, culture, shapes = load("shape
   return { total, fit };
 }
 export const shareOf = (w) => (w.total === 0 ? 0 : w.fit / w.total);
-
-/** Every cell of the batch: { module, kind, neighbour, shared, british } shares. */
-export function cells(modules = Object.keys(WILD_LANDS), culture = "norman-british") {
-  const tags = load("tags"), shapes = load("shapes").shapes, config = load("config");
-  const out = [];
-  for (const module of modules) for (const kind of mainKinds(module, shapes, config)) for (const neighbour of tags.neighbours[WILD_LANDS[module]]) {
-    out.push({ module, kind, neighbour, shared: shareOf(weightsOf(module, kind, neighbour, undefined, shapes)), british: shareOf(weightsOf(module, kind, neighbour, culture, shapes)), ...{ totalShared: weightsOf(module, kind, neighbour, undefined, shapes).total, totalBritish: weightsOf(module, kind, neighbour, culture, shapes).total } });
-  }
-  return out;
-}

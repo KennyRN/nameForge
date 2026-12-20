@@ -3,7 +3,7 @@
 
 import lensData from "./data/lens.json";
 import { MIX_HALF_WEIGHT, MIX_HALVES } from "./tier6a";
-import { NORTH_FILE as north } from "./tableData";
+import { NORTH_FILE as north, signatureShareFactor } from "./tableData";
 import { NORTH5B_FILE as north5b } from "./tableData";
 
 type Row = Record<string, number>;
@@ -87,7 +87,7 @@ export function balanceSignature<T>(plans: [T, number][], isSig: (p: T) => boole
   // A shape that belongs to a region (fell and dale words, the Corpse Road) keeps its own weight on top: the share is of the plain shapes.
   for (const [p, w] of plans) if (isSig(p)) sig += w; else if (!isRegional(p)) rest += w;
   if (sig <= 0 || rest <= 0) return plans;
-  const share = signatureShareFor(culture, module);
+  const share = signatureShareFor(culture, module) * signatureShareFactor();
   const k = (share / (1 - share)) * (rest / sig);
   return plans.map(([p, w]): [T, number] => [p, isSig(p) ? w * k : w]);
 }

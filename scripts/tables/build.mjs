@@ -18,8 +18,7 @@ import { writeRuntime } from "./runtime.mjs";
 import { buildGrammars } from "./grammar/build.mjs";
 import { tagShapes, tagWords } from "./tagging/rules.mjs";
 import { newShapes, evokerWords } from "./tagging/newShapes.mjs";
-import { EVOKERS } from "./tagging/evokers.mjs";
-import { WILD_LANDS } from "./tagging/share.mjs";
+import { EVOKERS, MODULES, compoundPool } from "./tagging/evokers.mjs";
 import { NEIGHBOURS } from "./tags.mjs";
 
 /** The tables as the plugin loads them, and the provenance file the build and the parity test read: `from` names the old file or section of each row (§16.6). */
@@ -55,12 +54,12 @@ export function buildAll() {
   const words = [...pools.rows.map((r) => ({ ...r, id: nextId(r.id) })), ...Object.values(others).flatMap((o, i) => o.rows.map((r) => ({ id: nextId(`${Object.keys(others)[i]}.${r.forms.sg.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x"}`), ...r }))), ...settlement.words.map((r) => ({ ...r, id: nextId(r.id) }))];
   // Milestone 5C (§27): batch 1 tags the six wild lands' shapes and words with the neighbouring settings they fit, and adds the shapes and evoking words the target needs.
   const config = buildConfig();
-  const taggingCounts = tagShapes(shapes.rows, Object.values(WILD_LANDS), NEIGHBOURS);
+  const taggingCounts = tagShapes(shapes.rows, Object.values(MODULES).map((m) => m.setting), NEIGHBOURS);
   const added = newShapes(shapes.rows, NEIGHBOURS, config);
   shapes.rows.push(...added);
   words.push(...evokerWords().map((r) => ({ ...r, id: nextId(r.id) })));
   const wordTags = tagWords(words);
-  for (const { pool } of Object.values(EVOKERS)) poolSources[pool] = "settlement-vocab";
+  for (const [setting, { pool }] of Object.entries(EVOKERS)) { if (pool) poolSources[pool] = "settlement-vocab"; poolSources[compoundPool(setting)] = "settlement-vocab"; }
   const tags = buildTags({ shapes: shapes.rows, urban: [...urban.rows, ...settlement.shapes], urbanParents: urban.parents, poolSources, regions: regions.table, roles });
   tags.lists = listNames;
   return {

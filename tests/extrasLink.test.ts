@@ -10,7 +10,6 @@ tagRowsForTest((row, table) => {
   if (table !== "shapes") return;
   const setting = row.setting as Record<string, number>;
   const main = Object.keys(setting)[0];
-  if (main === "farmland") return; // farmland is not in batch 1 (5C): the module that offers nothing
   const key = row.list === undefined ? main : `${main}:${row.list}`;
   if (seen.has(key)) return;
   seen.add(key);
@@ -44,7 +43,7 @@ const waters = (m: string): Mod => ({
   choose: (e, f, id) => chooseWaters({ ...defaultWatersState(m as never), ...(e ? { extras: e } : {}) }, f as never, id, m as never).extras,
 });
 const MODULES: Mod[] = [
-  ...["mountainNames", "forestNames", "farmland", "moorNames", "wetlandNames", "grasslandNames", "lands", "riversInland", "hillsValleys", "farmland"].map(wilds),
+  ...["mountainNames", "forestNames", "desertNames", "moorNames", "wetlandNames", "grasslandNames", "lands", "riversInland", "hillsValleys", "farmland", "starsSpace"].map(wilds),
   ...["seasLakes", "coastsIslands", "seaCharts"].map(waters),
   { name: "routeNames", offers: "routeNames", sentence: (e) => routeSentence({ ...DEFAULT_ROUTE_STATE, ...(e ? { extras: e } : {}) }) as Seg[], choose: (e, f, id) => chooseRoute({ ...DEFAULT_ROUTE_STATE, ...(e ? { extras: e } : {}) }, f as never, id).extras },
   { name: "streetNames", offers: "streets", sentence: (e) => streetSentence({ ...DEFAULT_STREET_STATE, ...(e ? { extras: e } : {}) }) as Seg[], choose: (e, f, id) => chooseStreet({ ...DEFAULT_STREET_STATE, ...(e ? { extras: e } : {}) }, f as never, id).extras },
@@ -55,11 +54,11 @@ const MODULES: Mod[] = [
   { name: "sacredPlaces", offers: "sacred", sentence: (e) => sacredPlaceSentence({ ...DEFAULT_SACRED_PLACE_STATE, ...(e ? { extras: e } : {}) }) as Seg[], choose: (e, f, id) => chooseSacredPlace({ ...DEFAULT_SACRED_PLACE_STATE, ...(e ? { extras: e } : {}) }, f as never, id).extras },
 ];
 
-test("a module whose rows carry another setting offers the link; one with none shows no link", () => {
+test("a module whose rows carry a neighbouring setting offers the link; one with no neighbours shows none", () => {
   for (const m of MODULES) {
     const offered = offeredExtras(m.offers);
     const link = find(m.sentence(), "extra1");
-    if (m.name === "farmland") {
+    if (m.name === "starsSpace") { // no neighbours (§27.2): it offers nothing, whatever is tagged
       assert.deepEqual(offered, [], m.name);
       assert.equal(link, undefined, `${m.name} shows no link`);
       assert.equal(find(m.sentence(), "extra2"), undefined);
@@ -74,11 +73,6 @@ test("a module whose rows carry another setting offers the link; one with none s
   }
 });
 
-test("stars and space have no neighbours, so they offer nothing", () => {
-  assert.deepEqual(offeredExtras("starsSpace"), []);
-  assert.equal(find(wildsSentence(defaultWildsState("starsSpace"), "starsSpace") as Seg[], "extra1"), undefined);
-});
-
 test("the link sits straight after the feature words, and the two links read as the example", () => {
   const text = wildsSentenceText(wildsSentence({ ...defaultWildsState("mountainNames"), extras: ["forest", "river"] }, "mountainNames") as never);
   assert.match(text, /features of any kind, by forest and river, of the .+ era, /);
@@ -87,7 +81,7 @@ test("the link sits straight after the feature words, and the two links read as 
 });
 
 test("choosing fills the links in turn, and ‹nothing else› clears that extra", () => {
-  for (const m of MODULES.filter((x) => x.name !== "farmland")) {
+  for (const m of MODULES.filter((x) => x.name !== "starsSpace")) {
     const [a, b] = offeredExtras(m.offers).length > 1 ? offeredExtras(m.offers) : [offeredExtras(m.offers)[0], "desert"];
     assert.deepEqual(m.choose(undefined, "extra1", a), [a], m.name);
     assert.deepEqual(m.choose([a], "extra2", b), [a, b], m.name);

@@ -363,15 +363,28 @@ A pool's `cultureExtra` adds words for one culture at ×3 (a word already in the
 | `wetQuality` | wetland adjectives: Black, Still, Wide, Sour | x, t | wild lands |
 | `wetNoun` | what a wetland holds: Mists, Reeds, Whispers, Lights | t | wild lands |
 | `wetFlora` | wetland plants: Reed, Rush, Sedge, Willow, Cypress | x, bt | wild lands, rivers and inland waters |
-| `evRiver` | words that evoke the river, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
-| `evHill` | words that evoke the hill, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
-| `evMoor` | words that evoke the moor, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
-| `evWetland` | words that evoke the wetland, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
-| `evGrassland` | words that evoke the grassland, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
-| `evDesert` | words that evoke the desert, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
-| `evMountain` | words that evoke the mountain, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
-| `evCoast` | words that evoke the coast, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
-| `evFarmland` | words that evoke the farmland, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands |
+| `evRiver` | words that evoke the river, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evHill` | words that evoke the hill, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evMoor` | words that evoke the moor, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evWetland` | words that evoke the wetland, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evGrassland` | words that evoke the grassland, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evDesert` | words that evoke the desert, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evMountain` | words that evoke the mountain, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evCoast` | words that evoke the coast, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evFarmland` | words that evoke the farmland, for the shapes written for the extras link ("‹word› ‹noun›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evRiverCompound` | compounds that evoke the river ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evHillCompound` | compounds that evoke the hill ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evMoorCompound` | compounds that evoke the moor ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evWetlandCompound` | compounds that evoke the wetland ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evGrasslandCompound` | compounds that evoke the grassland ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evDesertCompound` | compounds that evoke the desert ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evMountainCompound` | compounds that evoke the mountain ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evCoastCompound` | compounds that evoke the coast ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evFarmlandCompound` | compounds that evoke the farmland ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evTown` | words that evoke the town, for the shapes written for the extras link ("‹word› ‹noun›", "‹noun› of the ‹word›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evTownCompound` | compounds that evoke the town ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evForest` | words that evoke the forest (trees), for the shapes written for the extras link ("‹word› ‹noun›", "‹noun› of the ‹word›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
+| `evForestCompound` | compounds that evoke the forest (trees) ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside |
 | `wetWork` | wetland trades: Reed Cutters', Eelers', Fowlers' | x, t | wild lands |
 | `wetBeast` | wetland creatures: Heron, Bittern, Crane, Eel, Frog | x, bt, e, pl, t | wild lands |
 | `drainFeet` | widths of a drain: Forty, Twenty, Sixteen, Hundred | x | wild lands |
