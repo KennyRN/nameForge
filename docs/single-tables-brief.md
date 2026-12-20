@@ -616,3 +616,31 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    No one form may hold more than half of a cell's new shapes.
 6. **The boost stays ×3.** Tune with tags, shapes and the source share, not the boost.
 7. **The measure is a test.** Add a test of §28.2 for every module tagged so far. It runs on fewer seeds if it must, but no fewer than 100.
+
+## 29. Amendment, 20 December 2026: a lean that keeps the culture
+
+1. **Accepted from the batch 1 top-up and batch 2:**
+   - the lean targets met (58–92%);
+   - the four forms;
+   - the era fix for Walk;
+   - Celtic as the second culture;
+   - settlement and delegated kinds left out of the measure;
+   - the test restructure.
+2. **The fault: the extras wash the culture out.** Kenny's side measured mountain names, 1,000 per culture (seeds 1–100, medieval, home), overlap between cultures:
+
+   | Extras | Range across pairs | Highest pair |
+   |---|---|---|
+   | none | 3–20% | Norse/German 20% |
+   | by forest | 37–51% | Scottish/Japanese 51% |
+   | by forest and river | 28–42% | Scottish/Japanese 42% |
+
+   **There are three causes:**
+   - The 5,408 new shapes are shared, with fixed English generics ("Gap Over the Hollies", "Col Beside the Ashes"), so every culture draws the same ones.
+   - `signatureShareWithExtras` (0.3) cuts the culture's own shapes.
+   - `sourceShareWithExtras` (0.25) cuts the culture's borrowed grammar.
+3. **New shapes take the culture's generic.** Where a module has per-culture generic pools (the `n…` noun pools, such as `nMountainPeak`), a new shape uses the pool's slot in place of a fixed generic: "{nMountainPass} Over the {tree:pl}", not "Gap Over the Hollies". A culture then gets its own Hause, Bealach or Skarth. Fixed generics stay only where no pool exists.
+4. **Tag the culture's own shapes too.** Culture shapes that truly fit a neighbour are tagged by group (§25.3), so the culture route leans as well.
+5. **The levers are the minimum needed.** Raise `signatureShareWithExtras` and `sourceShareWithExtras` back towards 1 as far as the lean targets (§28.2) still hold. Report the values you end on. Start from **0.7** and **0.5**.
+6. **The distinctness limit holds under extras.** With one extra and with two, no non-sibling pair of cultures may share more than **30%** of its names in any tagged module. Sibling pairs are allowed 60%, as before. This is measured on seeds 1–100 and tested beside the lean test.
+7. **Political kinds in lands** (realm, shire, march and the like) are not terrain. List ten of the odd names, then take the new shapes out of those kinds unless a shape reads well. Political kinds leave the lean target.
+8. **Pairs check.** Use the standard check on seeds 21–50 (§24.6), not seeds 11–15.
