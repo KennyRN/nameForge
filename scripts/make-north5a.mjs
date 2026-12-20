@@ -9,6 +9,7 @@ import { columns, NORDIC_WATERS, NORDIC_WILDS } from "./north5a/regionColumns.mj
 import { LAND_MODULES, ownFrames, ownRouteFrames, ownSacredFrames, parseList, ROUTE_MODULE, SACRED_MODULE, SHARED, WATER_MODULES } from "./north5a/lib.mjs";
 import { GERMAN_LAKES, REGION_TAGS as REGION_TAGS_BASE, ROUTE_REGIONS } from "./north5a/regions.mjs";
 import { packTags } from "./north5a/regionPacks.mjs";
+import { PASS_POOL, passEntries } from "./tables/tagging/pass.mjs";
 const REGION_TAGS = [...REGION_TAGS_BASE, ...packTags()];
 import celtic from "./north5a/celtic.mjs";
 import cornish from "./north5a/cornish.mjs";
@@ -230,6 +231,8 @@ writeFileSync(new URL("../docs/northern-europe-5a.md", import.meta.url), `${md.j
   const swap = (o, six) => { if (Array.isArray(o)) o.forEach((x) => swap(x, six)); else if (o && typeof o === "object") { if (typeof o.p === "string") { o.p = o.p.replace(/ beside /g, " near "); if (six) o.p = o.p.replace(/\{deityRef(:poss)?\}/g, "{place$1}"); } Object.values(o).forEach((x) => swap(x, six)); } };
   for (const key of Object.keys(out.deities.styles)) swap(out.deities.styles[key], SIX_D.has(key));
 }
+// Brief 8 §30.3 (milestone 5C): the words of a mountain pass, for each culture (the shapes of wilds.json take the slot).
+out.vocab.pools[PASS_POOL] = { entries: passEntries(JSON.parse(readFileSync(new URL("../src/data/lens.json", import.meta.url), "utf8")).cultures.map((c) => c.key)) };
 writeFileSync(new URL("../src/data/north5a.json", import.meta.url), `${JSON.stringify(closeSensitive(out))}\n`);
 await import("./north5a/patchPools.mjs");
 // Style tables brief, batch 7a-1: the fantastic entries name their styles.

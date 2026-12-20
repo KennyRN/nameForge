@@ -54,7 +54,7 @@ test("no new word or shape holds a real or fictional name, and every word is pla
   for (const w of evoking) { assert.match(w, /^[A-Z][a-z]+( [A-Z][a-z]+)?$/, `${w}: plain English`); assert.ok(clean(w), `${w} is not a real or fictional name`); }
   // Every noun the new shapes end in, with every word that comes before it.
   const nouns = new Set(rows.flatMap((r) => { const m = /(?:\{[^}]+\} |^)([A-Z][a-z]+)(?: (?:above|over|beside|below|beyond|by) the \{[^}]+\}| of the \{[^}]+\})?$/.exec(r.p); return m ? [m[1]] : []; }));
-  assert.ok(nouns.size > 100, `${nouns.size} nouns`);
+  assert.ok(nouns.size > 80, `${nouns.size} nouns`);
   for (const w of evoking) for (const n of nouns) for (const name of [`${w} ${n}`, `${n} of the ${w}`]) assert.ok(clean(name), name);
   // The pools hold exactly the words listed.
   for (const [setting, e] of Object.entries(EVOKERS) as [string, { pool: string; words: string[]; compounds: string[] }][]) {

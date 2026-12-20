@@ -64,6 +64,7 @@ export const POOL_READER_TEXT: Readonly<Record<string, string>> = {
   "fx": "\u2013",
   "ts": "\u2013",
   // Northern Europe brief 5a: the signature words of the cultures in the batch modules.
+  "nMountainPass": "mountains",
   "nMountainPeak": "mountains",
   "nMountainRidge": "mountains",
   "nMountainRange": "mountains",

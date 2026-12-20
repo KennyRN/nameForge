@@ -1,6 +1,7 @@
 // Brief 8 §27.8 (milestone 5C): writes docs/single-tables-tagging.md for the batches done so far, from the tables as built.
 //   node scripts/make-tagging-doc.mjs
 import { readFileSync, writeFileSync } from "node:fs";
+import { PASS_WORDS, PASS_FALLBACK } from "./tables/tagging/pass.mjs";
 import { MODULES } from "./tables/tagging/evokers.mjs";
 import { mainKinds, weightsOf, shareOf, fitsSetting } from "./tables/tagging/share.mjs";
 
@@ -67,6 +68,9 @@ const ev = {};
 for (const w of tagged) for (const p of w.pool ?? []) if (/^ev[A-Z]/.test(p)) (ev[p] ??= []).push(w.forms.sg);
 for (const [p, ws] of Object.entries(ev)) out.push(`- \`${p}\`: ${ws.join(", ")}`);
 out.push("", "Every new word and noun is plain English that the modules already use or that needs no dictionary look-up; none is a real or fictional name (`tests/taggingShapes.test.ts`).", "");
+out.push("## Mountain pass words (§30.3), for review", "", "`{nMountainPass}` is the slot of the pass shapes, existing and new. Every word is plain English; none is a loanword. A culture not named takes the fallback list.", "", "| Culture | Words |", "|---|---|");
+for (const [c, ws] of Object.entries(PASS_WORDS)) out.push(`| ${c} | ${ws.join(", ")} |`);
+out.push(`| every other culture | ${PASS_FALLBACK.join(", ")} |`, "");
 void ofKind; void fitsSetting;
 writeFileSync("docs/single-tables-tagging.md", `${out.join("\n")}\n`);
 console.log("written", out.length, "lines");

@@ -111,8 +111,8 @@ test("pools: every pool of wilds-pools.json is in settlement-vocab.json, unchang
   // Northern Europe brief 5a adds 61 pools: a noun pool for each module kind and the shared group pools (§11).
   // Northern Europe brief 5b adds 16: three noun pools and a region pool for each of its four modules.
   // Style tables brief, batch 7a-2 adds 4: high fantasy's shared words (hfAdj, hfOwner, hfFolk, hfMark).
-  // Brief 8 milestone 5C adds 22: the pools of words, and of compounds, that evoke a neighbouring setting (evRiver, evRiverCompound and the rest).
-  assert.equal(Object.keys(pools).length, 253 + 51 + 27 - 2 + 61 + 16 + 4 + 22);
+  // Brief 8 milestone 5C adds 1 more, the pass words nMountainPass (§30.3), and 22: the pools of words, and of compounds, that evoke a neighbouring setting (evRiver, evRiverCompound and the rest).
+  assert.equal(Object.keys(pools).length, 253 + 51 + 27 - 2 + 61 + 16 + 4 + 22 + 1);
   for (const name of ["direction", "directionAdj", "explorerMood", "folkUncanny", "devilFeature", "gateWord", "lakeQuality", "lakeCreature", "lakeFuse", "lakeShape", "stackGroup", "fordBeast", "mariaWord"]) assert.ok(pools[name], name);
 });
 

@@ -2673,64 +2673,64 @@
    ],
    "pass": [
     {
-     "p": "{beast} Pass",
+     "p": "{beast} {nMountainPass}",
      "w": 8,
      "f": "crt"
     },
     {
-     "p": "Pass of the {beast:pl}",
+     "p": "{nMountainPass} of the {beast:pl}",
      "w": 4,
      "f": "crt",
      "of": true
     },
     {
-     "p": "{town} Pass",
+     "p": "{town} {nMountainPass}",
      "w": 8,
      "f": "twn"
     },
     {
-     "p": "Pass of {town}",
+     "p": "{nMountainPass} of {town}",
      "w": 4,
      "f": "twn",
      "of": true
     },
     {
-     "p": "{wildColour} Pass",
+     "p": "{wildColour} {nMountainPass}",
      "w": 5,
      "f": "col"
     },
     {
-     "p": "{wildQuality} Pass",
+     "p": "{wildQuality} {nMountainPass}",
      "w": 4,
      "f": "qual"
     },
     {
-     "p": "{wildWeather} Pass",
+     "p": "{wildWeather} {nMountainPass}",
      "w": 4,
      "f": "qual"
     },
     {
-     "p": "{wildColour} Gap",
+     "p": "{wildColour} {nMountainPass}",
      "w": 5,
      "f": "col"
     },
     {
-     "p": "{town} Gap",
+     "p": "{town} {nMountainPass}",
      "w": 4,
      "f": "twn"
     },
     {
-     "p": "{beast} Gap",
+     "p": "{beast} {nMountainPass}",
      "w": 3,
      "f": "crt"
     },
     {
-     "p": "{wildWeather} Gap",
+     "p": "{wildWeather} {nMountainPass}",
      "w": 2,
      "f": "qual"
     },
     {
-     "p": "{town} Col",
+     "p": "{town} {nMountainPass}",
      "w": 3,
      "f": "twn",
      "e": [
@@ -2741,7 +2741,7 @@
      ]
     },
     {
-     "p": "{direction} Col",
+     "p": "{direction} {nMountainPass}",
      "w": 2,
      "f": "dir",
      "e": [
@@ -2764,12 +2764,12 @@
      "rt": "hause"
     },
     {
-     "p": "{mtWork} Pass",
+     "p": "{mtWork} {nMountainPass}",
      "w": 4,
      "f": "work"
     },
     {
-     "p": "{mtWork} Gap",
+     "p": "{mtWork} {nMountainPass}",
      "w": 2,
      "f": "work"
     },
@@ -2788,12 +2788,12 @@
      ]
     },
     {
-     "p": "{person:poss} Pass",
+     "p": "{person:poss} {nMountainPass}",
      "w": 3,
      "f": "per"
     },
     {
-     "p": "{person} Pass",
+     "p": "{person} {nMountainPass}",
      "w": 2,
      "f": "per",
      "e": [
@@ -2805,7 +2805,7 @@
      ]
     },
     {
-     "p": "{explorerMood} Pass",
+     "p": "{explorerMood} {nMountainPass}",
      "w": 3,
      "f": "mood"
     },
@@ -2815,12 +2815,12 @@
      "f": "unc"
     },
     {
-     "p": "{holy:poss} Pass",
+     "p": "{holy:poss} {nMountainPass}",
      "w": 2,
      "f": "sai"
     },
     {
-     "p": "{mythBeast} Pass",
+     "p": "{mythBeast} {nMountainPass}",
      "w": 2,
      "f": "myth",
      "sty": ["high-fantasy"]

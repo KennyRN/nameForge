@@ -58,7 +58,7 @@ export function dialectCultures(word) {
 /** Every culture key the lens knows (the distinctness list, the lens roster and the ones the tagging pass names). */
 export function allCultures() {
   const lens = JSON.parse(readFileSync("src/data/lens.json", "utf8"));
-  return [...new Set([...lens.distinctness.general, ...lens.cultures.map((c) => c.key), "general", "celtic", "norman-british"])];
+  return [...new Set([...lens.distinctness.general, ...lens.cultures.filter((c) => c.tier !== "local").map((c) => c.key), "general", "celtic", "norman-british", "anglo-saxon"])];
 }
 /** The words English calls land by, in the sweep's list (src/styleFaults.ts ENGLISH_LAND), and the dialect words above: a new shape whose noun is one of them is the British group's and the Norse lands' only. */
 export const LAND_WORDS = ["Fen", "Burn", "Beck", "Wold", "Weald", "Dale", "Fell", "Tor", "Shire", "Parish", "Mere", "Tarn", "Combe", "Howe", "Haugh", "Holm", "Moss", "Law", "Hause", "Nick"];

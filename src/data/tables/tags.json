@@ -1666,6 +1666,7 @@
     {"pool":"nDesertDesert","cat":"generic","src":"north5a"},
     {"pool":"nDesertDune","cat":"generic","src":"north5a"},
     {"pool":"nDesertRock","cat":"generic","src":"north5a"},
+    {"pool":"nMountainPass","cat":"generic","src":"north5a"},
     {"pool":"nbStreetStreet","cat":"generic","src":"north5b"},
     {"pool":"nbStreetSquare","cat":"generic","src":"north5b"},
     {"pool":"nbStreetDistrict","cat":"generic","src":"north5b"},

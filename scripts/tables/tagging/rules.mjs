@@ -5,7 +5,7 @@ import { readJson } from "../lib.mjs";
 /** The settings a slot or pool token evokes. */
 const TOKEN_FITS = {
   tree: "forest", treeFunc: "forest", fstFlora: "forest", fstPond: "forest", nWoodForest: "forest", nWoodGrove: "forest", nWoodClearing: "forest",
-  nMountainPeak: "mountain", nMountainRange: "mountain", nMountainRidge: "mountain",
+  nMountainPass: "mountain", nMountainPeak: "mountain", nMountainRange: "mountain", nMountainRidge: "mountain",
   nMoorMoor: "moor", nMoorHill: "moor", nMoorStone: "moor",
   nWetMarsh: "wetland", nWetBog: "wetland", nWetIsle: "wetland", wetFlora: "wetland",
   nGrassPlain: "grassland", nGrassDown: "grassland", nGrassVale: "grassland", grsFlora: "grassland",

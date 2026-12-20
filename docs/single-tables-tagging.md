@@ -47,7 +47,7 @@ Main kinds: peak, range, ridge.
 
 ### New shapes (by form)
 
-717 new shapes.
+668 new shapes.
 
 - **range by forest**: bare 1 (e.g. `{evForest} {nMountainRange}`); of 1 (e.g. `{nMountainRange} of the {evForest:pl}`); prep 1 (e.g. `{nMountainRange} above the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nMountainRange}`); prep2 1 (e.g. `{nMountainRange} over the {evForest:pl}`)
 - **range by river**: bare 1 (e.g. `{evRiver} {nMountainRange}`); of 1 (e.g. `{nMountainRange} of the {evRiver}`); prep 1 (e.g. `{nMountainRange} above the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nMountainRange}`); prep2 1 (e.g. `{nMountainRange} over the {evRiver}`)
@@ -70,13 +70,13 @@ Main kinds: peak, range, ridge.
 - **ridge by grassland**: bare 1 (e.g. `{evGrassland} {nMountainRidge}`); of 1 (e.g. `{nMountainRidge} of the {evGrassland}`); prep 1 (e.g. `{nMountainRidge} beside the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nMountainRidge}`); prep2 1 (e.g. `{nMountainRidge} below the {evGrassland}`)
 - **ridge by desert**: bare 1 (e.g. `{evDesert} {nMountainRidge}`); of 1 (e.g. `{nMountainRidge} of the {evDesert}`); prep 1 (e.g. `{nMountainRidge} beside the {evDesert}`); compound 1 (e.g. `{evDesertCompound} {nMountainRidge}`); prep2 1 (e.g. `{nMountainRidge} below the {evDesert}`)
 - **ridge by coast**: bare 1 (e.g. `{evCoast} {nMountainRidge}`); of 1 (e.g. `{nMountainRidge} of the {evCoast}`); prep 1 (e.g. `{nMountainRidge} beside the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nMountainRidge}`); prep2 1 (e.g. `{nMountainRidge} below the {evCoast}`)
-- **pass by forest**: bare 3 (e.g. `{evForest} Pass`); of 3 (e.g. `Pass of the {evForest:pl}`); prep 3 (e.g. `Pass above the {evForest:pl}`); compound 3 (e.g. `{evForestCompound} Pass`)
-- **pass by river**: bare 3 (e.g. `{evRiver} Pass`); of 3 (e.g. `Pass of the {evRiver}`); prep 3 (e.g. `Pass above the {evRiver}`); compound 3 (e.g. `{evRiverCompound} Pass`)
-- **pass by hill**: bare 3 (e.g. `{evHill} Pass`); of 3 (e.g. `Pass of the {evHill}`); prep 3 (e.g. `Pass above the {evHill}`); compound 3 (e.g. `{evHillCompound} Pass`)
-- **pass by moor**: bare 3 (e.g. `{evMoor} Pass`); of 3 (e.g. `Pass of the {evMoor}`); prep 3 (e.g. `Pass above the {evMoor}`); compound 3 (e.g. `{evMoorCompound} Pass`)
-- **pass by grassland**: bare 3 (e.g. `{evGrassland} Pass`); of 3 (e.g. `Pass of the {evGrassland}`); prep 3 (e.g. `Pass above the {evGrassland}`); compound 3 (e.g. `{evGrasslandCompound} Pass`)
-- **pass by desert**: bare 3 (e.g. `{evDesert} Pass`); of 3 (e.g. `Pass of the {evDesert}`); prep 3 (e.g. `Pass above the {evDesert}`); compound 3 (e.g. `{evDesertCompound} Pass`)
-- **pass by coast**: bare 3 (e.g. `{evCoast} Pass`); of 3 (e.g. `Pass of the {evCoast}`); prep 3 (e.g. `Pass above the {evCoast}`); compound 3 (e.g. `{evCoastCompound} Pass`)
+- **pass by forest**: bare 1 (e.g. `{evForest} {nMountainPass}`); of 1 (e.g. `{nMountainPass} of the {evForest:pl}`); prep 1 (e.g. `{nMountainPass} beside the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nMountainPass}`); prep2 1 (e.g. `{nMountainPass} below the {evForest:pl}`)
+- **pass by river**: bare 1 (e.g. `{evRiver} {nMountainPass}`); of 1 (e.g. `{nMountainPass} of the {evRiver}`); prep 1 (e.g. `{nMountainPass} beside the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nMountainPass}`); prep2 1 (e.g. `{nMountainPass} below the {evRiver}`)
+- **pass by hill**: bare 1 (e.g. `{evHill} {nMountainPass}`); of 1 (e.g. `{nMountainPass} of the {evHill}`); prep 1 (e.g. `{nMountainPass} beside the {evHill}`); compound 1 (e.g. `{evHillCompound} {nMountainPass}`); prep2 1 (e.g. `{nMountainPass} below the {evHill}`)
+- **pass by moor**: bare 1 (e.g. `{evMoor} {nMountainPass}`); of 1 (e.g. `{nMountainPass} of the {evMoor}`); prep 1 (e.g. `{nMountainPass} beside the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {nMountainPass}`); prep2 1 (e.g. `{nMountainPass} below the {evMoor}`)
+- **pass by grassland**: bare 1 (e.g. `{evGrassland} {nMountainPass}`); of 1 (e.g. `{nMountainPass} of the {evGrassland}`); prep 1 (e.g. `{nMountainPass} beside the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nMountainPass}`); prep2 1 (e.g. `{nMountainPass} below the {evGrassland}`)
+- **pass by desert**: bare 1 (e.g. `{evDesert} {nMountainPass}`); of 1 (e.g. `{nMountainPass} of the {evDesert}`); prep 1 (e.g. `{nMountainPass} beside the {evDesert}`); compound 1 (e.g. `{evDesertCompound} {nMountainPass}`); prep2 1 (e.g. `{nMountainPass} below the {evDesert}`)
+- **pass by coast**: bare 1 (e.g. `{evCoast} {nMountainPass}`); of 1 (e.g. `{nMountainPass} of the {evCoast}`); prep 1 (e.g. `{nMountainPass} beside the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nMountainPass}`); prep2 1 (e.g. `{nMountainPass} below the {evCoast}`)
 - **gorge by forest**: bare 3 (e.g. `{evForest} Gorge`); of 3 (e.g. `Gorge of the {evForest:pl}`); prep 3 (e.g. `Gorge above the {evForest:pl}`); compound 3 (e.g. `{evForestCompound} Gorge`)
 - **gorge by river**: bare 3 (e.g. `{evRiver} Gorge`); of 3 (e.g. `Gorge of the {evRiver}`); prep 3 (e.g. `Gorge above the {evRiver}`); compound 3 (e.g. `{evRiverCompound} Gorge`)
 - **gorge by hill**: bare 3 (e.g. `{evHill} Gorge`); of 3 (e.g. `Gorge of the {evHill}`); prep 3 (e.g. `Gorge above the {evHill}`); compound 3 (e.g. `{evHillCompound} Gorge`)
@@ -927,4 +927,55 @@ Word rows carry the settings they evoke in `setting` (§27.5). They lean the nam
 - `evForestCompound`: Woodside, Woodend, Woodhead, Woodfoot, Wildwood, Greenwood, Forestside, Copseside, Oakside, Oakhead, Oakfoot, Oakend, Ashside, Ashhead, Ashfoot, Ashend, Elmside, Elmhead, Elmfoot, Elmend, Birchside, Birchhead, Birchfoot, Birchend, Hazelside, Hazelhead, Hazelfoot, Hazelend, Beechside, Beechhead, Beechfoot, Beechend, Pineside, Pinehead, Pinefoot, Pineend, Hollyside, Hollyhead, Hollyfoot, Hollyend
 
 Every new word and noun is plain English that the modules already use or that needs no dictionary look-up; none is a real or fictional name (`tests/taggingShapes.test.ts`).
+
+## Mountain pass words (§30.3), for review
+
+`{nMountainPass}` is the slot of the pass shapes, existing and new. Every word is plain English; none is a loanword. A culture not named takes the fallback list.
+
+| Culture | Words |
+|---|---|
+| norman-british | Nick, Gap, Pass, Gate, Neck |
+| british | Nick, Gap, Pass, Gate, Neck |
+| english | Nick, Gap, Pass, Gate, Neck |
+| anglo-saxon | Gap, Gate, Neck, Nick, Step |
+| celtic | Pass, Gap, Neck, Saddle, Gate |
+| welsh | Gap, Pass, Neck, Door, Saddle |
+| scottish | Pass, Gap, Neck, Gate, Door |
+| irish | Gap, Pass, Neck, Door, Gate |
+| cornish | Gap, Pass, Neck, Stile, Gate |
+| general | Pass, Gap, Gate, Saddle, Notch |
+| norse | Neck, Gate, Pass, Saddle, Cleft |
+| scandinavian | Neck, Gate, Pass, Saddle, Throat |
+| german | Saddle, Pass, Gate, Neck, Step |
+| french | Gate, Neck, Saddle, Notch, Pass |
+| spanish | Gate, Door, Pass, Neck, Saddle |
+| portuguese | Door, Gate, Neck, Pass, Cut |
+| iberian | Gate, Door, Neck, Pass, Cut |
+| italian | Gate, Door, Saddle, Notch, Pass |
+| roman | Gate, Door, Throat, Pass, Step |
+| greek | Gate, Door, Throat, Pass, Neck |
+| byzantine | Gate, Door, Pass, Step, Throat |
+| greek-byzantine | Gate, Door, Throat, Pass, Step |
+| dutch | Gap, Gate, Saddle, Step, Pass |
+| slavic | Gate, Saddle, Neck, Pass, Door |
+| turkic | Gate, Throat, Saddle, Neck, Pass |
+| mongol | Neck, Saddle, Pass, Gate, Step |
+| steppe | Neck, Saddle, Gate, Pass, Step |
+| arabic | Gate, Throat, Door, Pass, Neck |
+| persian | Gate, Throat, Pass, Door, Step |
+| arabic-persian | Gate, Throat, Door, Pass, Step |
+| egyptian | Gate, Door, Throat, Step, Pass |
+| ethiopian | Gate, Neck, Step, Throat, Pass |
+| bantu | Neck, Gate, Saddle, Step, Pass |
+| west-african | Neck, Gate, Step, Cut, Pass |
+| indian | Gate, Door, Step, Pass, Saddle |
+| chinese | Gate, Door, Pass, Throat, Step |
+| japanese | Pass, Gate, Saddle, Neck, Step |
+| korean | Pass, Gate, Door, Neck, Step |
+| aztec | Door, Step, Neck, Throat, Gate |
+| maya | Door, Step, Neck, Gate, Cut |
+| andean | Saddle, Neck, Step, Gate, Door |
+| polynesian | Door, Neck, Cut, Step, Gate |
+| american | Gap, Notch, Pass, Saddle, Gate |
+| every other culture | Pass, Gap, Gate, Neck, Saddle |
 
