@@ -87,10 +87,10 @@ test("naming style: a mixed state follows the naming style's shapes and the lens
 });
 
 // ── Brief 8 §22 (the 4B fixes) ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
-/** The names the forced shape "{holy:poss} Pass" gives over 30 seeds (the shape is drawn once a batch). */
+/** The names the forced shape "{holy:poss} {nMountainPass}" gives over 30 seeds (the shape is drawn once a batch). */
 const forced = (dials: Record<string, string>) => {
   const out: string[] = [];
-  for (let seed = 1; seed <= 30; seed++) out.push(...generateWildsNames({ module: "mountainNames", kind: "pass", shape: "{holy:poss} Pass", culture: "norman-british", era: "EM", count: 3, seed, people: "generated", dials: dials as never }).names.map((n) => n.text).filter((t) => /'s Pass$/.test(t)));
+  for (let seed = 1; seed <= 30; seed++) out.push(...generateWildsNames({ module: "mountainNames", kind: "pass", shape: "{holy:poss} {nMountainPass}", culture: "norman-british", era: "EM", count: 3, seed, people: "generated", dials: dials as never }).names.map((n) => n.text).filter((t) => /'s Pass$/.test(t)));
   return out;
 };
 const holyHits = (names: string[], list: string[]) => names.filter((t) => list.some((s) => t.toLowerCase().includes(s.toLowerCase())));
