@@ -66,7 +66,7 @@ test("the main setting stays a hard filter: an extra admits no row that is not a
 
 test("while an extra is chosen the borrowed source route steps back by settings.sourceShareWithExtras (§28.4)", () => {
   const step = (lens as unknown as { settings: { sourceShareWithExtras: number } }).settings.sourceShareWithExtras;
-  assert.equal(step, 0.25);
+  assert.equal(step, 0.4);
   assert.equal(sourceShareFactor(), 1, "no extras: nothing changes");
   withExtras({ extras: ["forest"] }, () => assert.equal(sourceShareFactor(), step));
   withExtras({ extras: [] }, () => assert.equal(sourceShareFactor(), 1));

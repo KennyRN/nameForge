@@ -2,6 +2,7 @@
 // module's) that carries the extra in `setting` or in `onlyWith`. Names from the borrowed source route and from fixed lists do not count.
 import { readFileSync } from "node:fs";
 import { generateWildsNames } from "../../src/wilds/engine";
+import { POLITICAL_KINDS } from "../../scripts/tables/tagging/evokers.mjs";
 
 const load = (name: string) => JSON.parse(readFileSync(`src/data/tables/${name}.json`, "utf8"));
 interface Row { p: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; list?: number }
@@ -25,6 +26,7 @@ export const outsideKinds = (): Set<string> => {
   const config = load("config") as Record<string, { modules?: Record<string, { kinds: { key: string; sources?: { delegate?: unknown } }[] }> }>;
   const out = new Set<string>(["settlement"]);
   for (const file of ["wilds", "places"]) for (const [m, mod] of Object.entries(config[file].modules ?? {})) for (const k of mod.kinds) if (k.sources?.delegate) out.add(`${m}|${k.key}`);
+  for (const [m, kinds] of Object.entries(POLITICAL_KINDS)) for (const k of kinds) out.add(`${m}|${k}`);
   return (outsideCache = out);
 };
 

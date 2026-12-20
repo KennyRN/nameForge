@@ -3,7 +3,7 @@
 //   npm run check calibrate-tagging      (then npm run tables, and again until it prints nothing to change)
 import { readFileSync, writeFileSync } from "node:fs";
 import { generateWildsNames, wildsHooks } from "../../src/wilds/engine";
-import { MODULES, SECOND_CULTURE, SKIP_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS } from "../tables/tagging/evokers.mjs";
+import { MODULES, SECOND_CULTURE, SKIP_KINDS, POLITICAL_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS } from "../tables/tagging/evokers.mjs";
 import { targetKinds } from "../tables/tagging/share.mjs";
 import { SHAPE_SHARE } from "../tables/tagging/newShapes.mjs";
 
@@ -22,7 +22,7 @@ const only = process.argv[2];
 for (const [module, { setting }] of Object.entries(MODULES)) {
   if (only && only !== module) continue;
   for (const kind of Object.values(config[MODULES[module as keyof typeof MODULES].file].modules[module].kinds as { key: string }[]).map((k) => k.key)) {
-    if (SKIP_KINDS.has(kind)) continue;
+    if (SKIP_KINDS.has(kind) || (POLITICAL_KINDS as Record<string, Set<string>>)[module]?.has(kind)) continue;
     for (const neighbour of tags.neighbours[setting]) {
       if (WATER_KINDS.has(kind) && WATER_SKIP_NEIGHBOURS.has(neighbour)) continue;
       const mine = shapes.filter((r) => !r.list && first(r) === setting && r.feature[0] === kind && r.onlyWith?.includes(neighbour));

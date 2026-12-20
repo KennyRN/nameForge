@@ -10,7 +10,8 @@ const TOKEN_FITS = {
   nWetMarsh: "wetland", nWetBog: "wetland", nWetIsle: "wetland", wetFlora: "wetland",
   nGrassPlain: "grassland", nGrassDown: "grassland", nGrassVale: "grassland", grsFlora: "grassland",
   nDesertDesert: "desert", nDesertDune: "desert", nDesertRock: "desert", dsrOasisWord: "desert",
-  lakeCreature: "river",
+  lakeCreature: "river", lakeQuality: "river", lakeFuse: "river", river: "river", moor: "moor",
+  wetQuality: "wetland", grsQuality: "grassland", dsrQuality: "desert", fstQuality: "forest",
 };
 /** Plain words in a pattern that evoke a setting. */
 const LITERAL_FITS = {

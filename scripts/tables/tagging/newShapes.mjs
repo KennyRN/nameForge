@@ -4,7 +4,7 @@
 // The nouns are the module's own: the words its present shared shapes put after a slot. The weights give the neighbour's shapes about as much weight as the rest of the kind has, so that with the
 // boost and the source route stepping back, most names lean (§28.2).
 import { readFileSync } from "node:fs";
-import { MODULES, EVOKERS, SKIP_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS, SECOND_CULTURE, slotOf, slotAfterThe, compoundPool } from "./evokers.mjs";
+import { MODULES, EVOKERS, POLITICAL_KINDS, SKIP_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS, SECOND_CULTURE, slotOf, slotAfterThe, compoundPool } from "./evokers.mjs";
 import { kindsOf, targetKinds, weightsOf, firstSetting } from "./share.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -19,17 +19,37 @@ const FORMS = ["bare", "of", "prep", "compound"];
 /** A module kind's nouns: the words after a slot in its shared shapes (not region-bound, not an evoking word), the heaviest three. */
 export function nounsOf(rows, module, kind) {
   const setting = MODULES[module].setting;
-  const evokers = new Set(Object.values(EVOKERS).flatMap((e) => e.words.map((w) => w.toLowerCase())));
   const plain = new Map(), regional = new Map();
   for (const r of rows) {
     if (r.list !== undefined || firstSetting(r) !== setting || r.feature[0] !== kind || r.onlyWith || (r.c && !r.base) || r.bt || r.sty || r.nb) continue;
     const m = /^(?:The )?\{[A-Za-z:@]+\} ([A-Z][a-z]+)$/.exec(r.p);
-    if (!m || evokers.has(m[1].toLowerCase())) continue;
+    if (!m) continue;
     (r.rt ? regional : plain).set(m[1], ((r.rt ? regional : plain).get(m[1]) ?? 0) + (r.w ?? 0));
   }
   const top = (m) => [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([n]) => n);
   // A kind with fewer than two plain nouns also takes the heaviest region-bound ones (Haugh, Lea): they are ordinary words of the module's shapes.
   return [...top(plain), ...top(regional).filter((n) => !plain.has(n))].slice(0, plain.size >= 2 ? 3 : Math.max(2, plain.size));
+}
+/** A kind's own generic pool (§29.3): the per-culture noun pool (`nMountainPeak`) its shared and cultural shapes use most, so a new shape takes the culture's own Hause, Bealach or Skarth. The shared
+ *  land pools (nLandB to nLandDOld) hold names of things, not the kind's generic, and are left out. */
+let poolCulturesCache;
+/** The cultures a pool has words for (a word with no `c` is every culture's), by pool. */
+function poolCultures() {
+  if (poolCulturesCache) return poolCulturesCache;
+  const out = {};
+  for (const w of JSON.parse(readFileSync("src/data/tables/words.json", "utf8")).words) for (const p of w.pool ?? []) if (/^n[A-Z]/.test(p)) { const set = (out[p] ??= new Set()); for (const c of w.c?.length ? w.c : ["*"]) set.add(c); };
+  return (poolCulturesCache = out);
+}
+/** A pool serves a kind when the two cultures the lean is measured for (and every culture without its own) have words in it; a pool without them is no pool for the kind, and its shapes would be dead. */
+const served = (pool) => { const c = poolCultures()[pool]; return !!c && (c.has("*") || [SECOND_CULTURE, "norman-british"].every((x) => c.has(x))); };
+export function poolOf(rows, module, kind) {
+  const setting = MODULES[module].setting;
+  const sum = new Map();
+  for (const r of rows) {
+    if (r.list !== undefined || firstSetting(r) !== setting || r.feature[0] !== kind || r.onlyWith) continue;
+    for (const m of r.p.matchAll(/\{(n[A-Z][A-Za-z]*)(?::[a-z]+)?\}/g)) if (!/^nLand[A-D]/.test(m[1]) && !/^nb/.test(m[1])) sum.set(m[1], (sum.get(m[1]) ?? 0) + (r.w ?? 0));
+  }
+  return [...sum.entries()].filter(([p]) => served(p)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
 }
 /** A noun that is a plural reads with "The" ("The Water Fells"). */
 const isPlural = (n) => /s$/.test(n) && !/(ss|us|is)$/.test(n);
@@ -39,29 +59,39 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
   const out = [];
   for (const module of modules) {
     const main = MODULES[module].setting;
-    for (const kind of kindsOf(module, config).map((k) => k.key).filter((k) => !SKIP_KINDS.has(k))) {
-      const nouns = nounsOf(rows, module, kind);
+    for (const kind of kindsOf(module, config).map((k) => k.key).filter((k) => !SKIP_KINDS.has(k) && !POLITICAL_KINDS[module]?.has(k))) {
+      const pool = poolOf(rows, module, kind);
+      const kindIndex = [...kind].reduce((a, c) => a + c.charCodeAt(0), 0);
+      const allNouns = pool ? [`{${pool}}`] : nounsOf(rows, module, kind);
       // A kind that only some eras have (Walk: not the ancient) keeps those eras, so the new shapes do not make it live elsewhere.
       const own = rows.filter((r) => r.list === undefined && firstSetting(r) === main && r.feature[0] === kind && !r.onlyWith);
       const eras = own.length > 0 && own.every((r) => r.e) ? [...new Set(own.flatMap((r) => r.e))] : undefined;
-      if (nouns.length === 0) continue;
+      if (allNouns.length === 0) continue;
       for (const neighbour of neighbours[main]) {
+        // A noun the neighbour's own pool holds would read twice ("Bog Bog"): the neighbour's cell leaves it out.
+        const used = new Set([...EVOKERS[neighbour].words, ...EVOKERS[neighbour].compounds].map((w) => w.toLowerCase()));
+        const nouns = allNouns.filter((n) => pool || !used.has(n.toLowerCase()));
+        if (nouns.length === 0) continue;
         if (WATER_KINDS.has(kind) && WATER_SKIP_NEIGHBOURS.has(neighbour)) continue;
         // The rest of the kind's weight while this neighbour is chosen, for the larger of two cultures (Norman & British, and the module's second one).
         const rest = Math.max(...[culture, SECOND_CULTURE].map((c) => { const w = weightsOf(module, kind, neighbour, c, rows); return w.total - w.fit; }));
         const have = Math.max(...[culture, SECOND_CULTURE].map((c) => weightsOf(module, kind, neighbour, c, rows).fit));
         const need = calibrated[`${module}|${kind}|${neighbour}`] ?? Math.max(0, rest * GAIN - have);
         if (need === 0) continue;
-        const per = need / (nouns.length * FORMS.length);
+        // A pooled kind has one noun (the culture's pool) and two prepositions; a kind without a pool has its own literal nouns (three at most), each in the four forms.
+        const forms = pool ? [...FORMS, "prep2"] : FORMS;
+        const per = need / (nouns.length * forms.length);
         nouns.forEach((noun, i) => {
-          const the = isPlural(noun) ? "The " : "";
+          const the = !pool && isPlural(noun) ? "The " : "";
+          const prep = (n) => `${noun} ${PREPS[n % PREPS.length]} the ${slotAfterThe(neighbour)}`;
           const patterns = {
             bare: `${the}${slotOf(neighbour)} ${noun}`,
             of: `${noun} of the ${slotAfterThe(neighbour)}`,
-            prep: `${noun} ${PREPS[i % PREPS.length]} the ${slotAfterThe(neighbour)}`,
+            prep: prep(pool ? 2 * (kindIndex % 3) : i),
+            prep2: prep(pool ? 2 * (kindIndex % 3) + 1 : i),
             compound: `${the}{${compoundPool(neighbour)}} ${noun}`,
           };
-          for (const form of FORMS) out.push({ id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: patterns[form], feature: [kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}) });
+          for (const form of forms) out.push({ id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: patterns[form], feature: [kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}) });
         });
       }
     }
@@ -73,9 +103,14 @@ void targetKinds;
 /** The evoking words, and the compounds, as word rows: one pool for each neighbour and one of compounds. */
 export function evokerWords() {
   const out = [];
+  // §29.2: the same seed would hand every culture the same word of a pool, and a name like "Reed Marsh by the Pines" would then be the same name in two cultures. Each culture is given about half of a
+  // pool (by a fixed hash of culture and word, no random draw), so the lists differ, the picks differ, and the names with them.
+  const cultures = [...new Set([...JSON.parse(readFileSync("src/data/lens.json", "utf8")).distinctness.general, "general", "celtic", "norman-british"])];
+  const hash = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
+  const some = (w) => ({ c: cultures.filter((k) => hash(`${k}|${w}`) < 0.5) });
   for (const [setting, { pool, words, compounds }] of Object.entries(EVOKERS)) {
-    for (const w of words) out.push({ id: `tagging.${pool}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [pool], setting: { [setting]: 1 } });
-    for (const w of compounds) out.push({ id: `tagging.${compoundPool(setting)}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [compoundPool(setting)], setting: { [setting]: 1 } });
+    for (const w of words) out.push({ id: `tagging.${pool}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [pool], setting: { [setting]: 1 }, ...some(w) });
+    for (const w of compounds) out.push({ id: `tagging.${compoundPool(setting)}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [compoundPool(setting)], setting: { [setting]: 1 }, ...some(w) });
   }
   return out;
 }
