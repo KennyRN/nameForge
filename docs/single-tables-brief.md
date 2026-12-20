@@ -674,3 +674,23 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    - dialect words only where they belong.
 
    Kinds that aren't geography, like lands' political kinds, leave the target.
+
+## 31. Amendment, 20 December 2026: after batch 3
+
+1. **Batch 3 is accepted.** That covers:
+   - the waters shares (source 0.4, signature 0.3);
+   - the waters dialect list;
+   - fixed names left out of the lean measure;
+   - German "Dale" (a plain English rendering of *Tal*), which is not a fault.
+2. **The 5d `bookNames` wobble is checked before anything else.** A first recapture changed `bookNames` entries that nothing in the batch touched, and a second didn't. With tables built lazily on first use, output may depend on which module ran first in a process. That would be a real fault.
+   - Add a test that draws the recorded fixture states in a fresh process, then again after drawing every other module first. The two must match byte for byte.
+   - Find the cause of any difference and fix it.
+3. **Pass words, per culture.** Only Norman & British and British have pass words of their own, and every other culture shares one fallback list. So Scottish and Japanese passes still read alike ("Eagle Neck", "Wind Neck").
+   - Give each core culture (§1 of the Northern Europe brief) and each second-tier culture a subset of plain English pass words that suits it, with at least two not in the fallback. Candidates include Gap, Pass, Nick, Notch, Saddle, Neck, Gate, Cleft, Slack, Step, Col, Defile, and Skarth, an English dialect word in Lake District names.
+   - No loanwords outside `docs/loanwords.md`'s rules. Polynesian and Andean keep the fallback.
+   - List them in the tagging doc for Kenny. This changes default pass names: commit it on its own.
+4. **Batch 4 follows §28–§30:** routes, sacred places, streets, inns, buildings, monuments, settlement names and the settlement kit.
+   - **Urban kinds that aren't tied to place leave the target, with a listed reason.** These include civic, learning, confinement, club and bar, in the same way as lands' political kinds.
+   - **Settlement names are in scope.** "By river" should lean to fords, bridges and mouths, "by coast" to havens and sea-towns, "by hill" to heads and tops.
+   - **The settlement kit** passes its extras through to each section's module.
+5. **After batch 4, 5C is complete,** and 5D (the held work) follows.
