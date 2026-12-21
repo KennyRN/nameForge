@@ -721,3 +721,15 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    - the distinctness limit under extras;
    - dialect words only where they belong;
    - shares tuned to the minimum needed, on seeds 301–400.
+
+## 33. Amendment, 21 December 2026: after group 1
+
+1. **Accepted:**
+   - the §32.2 pass words;
+   - group 1's tooling, including the source-list case, the plan hooks and the lean helper aliases;
+   - the `!polynesian`/`!andean` exclusions;
+   - rail, motor and space routes left out of the target.
+2. **New sacred places must read as sacred.** Group 1's samples ("Mountain Beside the Sycamores", "Woodside Cliff", "Birchfoot Tree") read as plain landscape. At least half of each culture's new sacred-place shapes carry either a sacred word (Holy, Hallowed, Blessed, Shrine, Chapel, Sanctuary, Sacred) or a holy role slot (`{holyperson}`, `{god}`), for example "Holy Well Beside the Aspens" or "Shrine of the Rowans". Rewrite group 1's 40 accordingly. This changes only states with extras.
+3. **A ceiling on the lean.** Extras should lean most names, not all. No cell may pass **85%**, with one or two extras. Retune the cells above it (deserts, sea charts, the Celtic route and sacred-place cells) by weight. The lean test checks the ceiling as well as the floors (45% and 60%).
+4. **Group 2 needs a kind mapping per module.** Streets, inns, buildings and monuments keep their kinds in list names, `kind` or `feature`. Map each module's kinds to the features of §24.4 before tagging.
+5. **Dialect words.** "Torfoot" for Scottish routes shows that Tor, a south-western English word, reaches Scotland. Apply §30.2's dialect limits to route and sacred-place words too.
