@@ -733,3 +733,20 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
 3. **A ceiling on the lean.** Extras should lean most names, not all. No cell may pass **85%**, with one or two extras. Retune the cells above it (deserts, sea charts, the Celtic route and sacred-place cells) by weight. The lean test checks the ceiling as well as the floors (45% and 60%).
 4. **Group 2 needs a kind mapping per module.** Streets, inns, buildings and monuments keep their kinds in list names, `kind` or `feature`. Map each module's kinds to the features of §24.4 before tagging.
 5. **Dialect words.** "Torfoot" for Scottish routes shows that Tor, a south-western English word, reaches Scotland. Apply §30.2's dialect limits to route and sacred-place words too.
+
+## 34. Amendment, 21 December 2026: after the group 1 fixes
+
+1. **Accepted:**
+   - §33.2's sacred-place shapes, with literal sacred words rather than `{holyperson}` or `{god}` slots, so the sensitive gates stay closed;
+   - Chapel left out, since it is a Christian word every culture would receive (§33.2 listed it in error);
+   - §33.3's per-cell goals, the 0.6 lower bound on goals, and the retune tools (`retune-ceiling.mjs`, `retune-floor.mjs`, `lean-max.ts`);
+   - two kinds exempt from the ceiling as inherent: a water kind with the river as an extra, and sea-chart roads;
+   - §33.5's dialect limits, held in the shared dialect table for every module;
+   - §33.2, §33.3 and §33.5 in one commit, and `scripts/checks/sample.ts`.
+2. **Spread the sacred words.** All 40 new shapes now carry one, which is fine, but Celtic at seed 3 gives Sanctuary in four of ten names, three of them as "X-end/X-head Sanctuary". Across the 40 new shapes, and in the shapes each culture can reach:
+   - no single sacred word appears in more than a quarter of them (a third for a culture that reaches fewer than eight);
+   - all six words (Holy, Hallowed, Blessed, Sacred, Shrine, Sanctuary) are used across the 40, and every culture reaches at least three;
+   - Shrine leans to the East Asian cultures, and Hallowed and Blessed to the British and Celtic ones, by weight, not exclusively.
+   This changes only states with extras. Commit it on its own, before group 2, and keep §33.3's ceiling and floors.
+3. **Pairs over the limit stay held.** streetNames French/Italian (36%) and Dutch/Slavic (36%) belong to 5D's street words for those cultures. Group 2 does not tune for them, but reports them again. epithets Anglo-Saxon/Indian (34%) is added to 5D's held list.
+4. **Groups 2 and 3 go ahead as §32.3 and §33.4 set out.** Group 2 is a session of its own: stopping after it is expected.
