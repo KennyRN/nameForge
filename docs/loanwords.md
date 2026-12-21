@@ -715,3 +715,7 @@ The words of batch 3 (the open sea's evoking pool: Wave, Swell, Breaker, Brine, 
 ### Brief 8 §31.3: pass words for each culture
 
 The pass words stay within the plain English words already in the pool (Nick, Gap, Pass, Gate, Neck, Saddle, Notch, Cleft, Throat, Door, Step, Stile, Cut). "Col", "Defile", "Slack" and "Skarth" were candidates, but Collins refused the lookup (403) and the OED returned nothing, so they were not decided from memory and are not used. Nothing was replaced.
+
+### Brief 8 §32.2: Col, Defile and Slack
+
+Decided by Kenny (§32.2): **Col** and **Defile** are standard English words in every general dictionary and need no lookup; **Slack** is northern English and Scots for a hollow or pass. All three are plain English and nothing is replaced. Col goes to French, Italian, German and General; Defile to the desert and steppe cultures (Turkic, Mongol, steppe, Arabic, Persian, Arabic-Persian, Egyptian); Slack to Scottish and Norman & British only. **Skarth** is left out.
