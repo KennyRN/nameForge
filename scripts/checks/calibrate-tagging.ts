@@ -32,14 +32,15 @@ for (const [module, { setting }] of Object.entries(MODULES)) {
       if (mine.length === 0) continue;
       // A sacred cell has rows for three groups of cultures (§34.2): a culture reads the rows that admit it, so the cell's weight is the most any one culture gets.
       const admits = (r: { c?: string[] }, culture: string) => { const pos = (r.c ?? []).filter((x) => !x.startsWith("!")); return (pos.length === 0 || pos.includes(culture)) && !(r.c ?? []).includes(`!${culture}`); };
-      const rawNew = (MODULES[module as keyof typeof MODULES] as { holy?: boolean }).holy ? Math.max(...["norman-british", SECOND_CULTURE].map((c) => mine.filter((r) => admits(r as never, c)).reduce((a, r) => a + r.w, 0))) : mine.reduce((a, r) => a + r.w, 0);
+      const lists = (MODULES[module as keyof typeof MODULES] as { insert?: Record<string, string[]> }).insert?.[kind]?.length ?? 1;
+      const rawNew = (MODULES[module as keyof typeof MODULES] as { holy?: boolean }).holy ? Math.max(...["norman-british", SECOND_CULTURE].map((c) => mine.filter((r) => admits(r as never, c)).reduce((a, r) => a + r.w, 0))) : mine.reduce((a, r) => a + r.w, 0) / lists;
       const newPatterns = new Set(mine.map((r) => `${kind}|${r.p}`));
       const oldFit = new Set(shapes.filter((r) => inModule(r, module) && kindOfRow(r, module) === kind && !r.onlyWith && r.setting[neighbour] !== undefined).map((r) => `${kind}|${r.p}`));
       let scale = 0;
       for (const culture of ["norman-british", SECOND_CULTURE]) {
         let seen: [string, number, boolean, boolean][] | undefined;
         // A kind with a borrowed source may draw from the source first: the weights are read from the first draw that reaches the shapes (the weights do not depend on the seed).
-        for (let seed = 1; seed <= 200 && !seen; seed++) withPlanHook((plans) => { seen ??= plans; }, () => generateAny({ module, culture, era: "MD", where: "home", people: "placeholders", count: 1, seed, kind, extras: [neighbour] }));
+        for (let seed = 1; seed <= 200 && !seen; seed++) withPlanHook((plans) => { seen ??= plans; }, () => generateAny({ module, culture, era: "MD", where: "home", people: "placeholders", count: 1, seed, kind, extras: [neighbour], ...((MODULES[module as keyof typeof MODULES] as { calibrate?: Record<string, object> }).calibrate?.[kind] ?? {}) }));
         if (!seen) continue;
         // The weights as the draw holds them: signature shapes are kept at a fixed share of the plain ones, so they grow with the new shapes. fitNew, fitOld, rest are the plain shapes; sig is the signature
         // shapes (sigFit of which fit); reg the region-bound ones, which keep their own weight on top.

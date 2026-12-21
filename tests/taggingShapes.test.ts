@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { EVOKERS, MODULES, compoundPool } from "../scripts/tables/tagging/evokers.mjs";
-import { WILDS_FILE, PLACES_FILE, WATERS_FILE, ROUTE_FILE, DEITY_FILE, withExtras } from "../src/tableData";
+import { WILDS_FILE, PLACES_FILE, WATERS_FILE, ROUTE_FILE, DEITY_FILE, STREET_FILE, withExtras } from "../src/tableData";
 import { FICTION_NAMES, isRealGroup, isRealPlace, isRealTownName, containsRealGroup } from "../src/realPlaces";
 
 type Row = { id: string; p: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; f?: string; list?: number };
@@ -15,14 +15,17 @@ const POOL_NEIGHBOUR: Record<string, string> = {};
 for (const [setting, { pool }] of Object.entries(EVOKERS)) { POOL_NEIGHBOUR[pool] = setting; POOL_NEIGHBOUR[compoundPool(setting)] = setting; }
 const neighbourOf = (p: string): string | undefined => { const m = /\{(ev[A-Za-z]+)(?::pl)?\}/.exec(p); return m ? POOL_NEIGHBOUR[m[1]] : undefined; };
 
+/** Every array of shapes (objects with a pattern `p`) anywhere in a file. */
+const lists_of = (roots: unknown[]): { p: string; f?: string; w: number }[][] => { const out: { p: string; f?: string; w: number }[][] = []; const walk = (v: unknown) => { if (Array.isArray(v)) { if (v.some((x) => x && typeof x === "object" && typeof (x as { p?: unknown }).p === "string")) out.push(v.filter((x) => x && typeof x === "object" && typeof (x as { p?: unknown }).p === "string") as never); v.forEach(walk); } else if (v && typeof v === "object") Object.values(v).forEach(walk); }; roots.forEach(walk); return out; };
+
 test("every new shape names its neighbour, and has no weight unless that extra is chosen", () => {
   const files = { wilds: WILDS_FILE.shapes as Record<string, Record<string, { p: string; f?: string; w: number }[]>>, places: PLACES_FILE.shapes as Record<string, Record<string, { p: string; f?: string; w: number }[]>>, waters: WATERS_FILE.shapes as Record<string, Record<string, { p: string; f?: string; w: number }[]>> };
   let seen = 0;
   for (const [module, { file }] of Object.entries(MODULES)) {
     // The route shapes are lists by kind; a module of source lists (sacred places) has its rows in the deities file's one list, and its new rows are the ones that name an evoking pool.
-    const lists = file === "routes" ? Object.values(ROUTE_FILE.shapes as Record<string, { p: string; f?: string; w: number }[]>) : file === "deities" ? [(DEITY_FILE.shapes as { p: string; f?: string; w: number; kind?: string }[]).filter((x) => x.kind === "place")] : Object.values(files[file as "wilds" | "places" | "waters"][module]);
+    const lists = file === "routes" ? Object.values(ROUTE_FILE.shapes as Record<string, { p: string; f?: string; w: number }[]>) : file === "streets" ? lists_of([STREET_FILE]) : file === "deities" ? [(DEITY_FILE.shapes as { p: string; f?: string; w: number; kind?: string }[]).filter((x) => x.kind === "place")] : Object.values(files[file as "wilds" | "places" | "waters"][module]);
     for (const list of lists) for (const s of list) {
-      if (s.f !== "ext" && !(file === "deities" && /\{ev[A-Z]/.test(s.p))) continue;
+      if (s.f !== "ext" && !((file === "deities" || file === "streets") && /\{ev[A-Z]/.test(s.p))) continue;
       seen++;
       const n = neighbourOf(s.p);
       assert.ok(n, `${module}: ${s.p} names its neighbour`);

@@ -87,7 +87,7 @@ export function balanceSignature<T>(plans: [T, number][], isSig: (p: T) => boole
   // A shape that belongs to a region (fell and dale words, the Corpse Road) keeps its own weight on top: the share is of the plain shapes.
   for (const [p, w] of plans) if (isSig(p)) sig += w; else if (!isRegional(p)) rest += w;
   if (sig <= 0 || rest <= 0) return plans;
-  const share = signatureShareFor(culture, module) * signatureShareFactor();
+  const share = signatureShareFor(culture, module) * signatureShareFactor(module);
   const k = (share / (1 - share)) * (rest / sig);
   return plans.map(([p, w]): [T, number] => [p, isSig(p) ? w * k : w]);
 }

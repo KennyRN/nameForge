@@ -3,6 +3,7 @@ import { generateWildsNames, wildsHooks } from "../../src/wilds/engine";
 import { generateWatersNames, watersHooks } from "../../src/waters/engine";
 import { generateRouteNames, routesHooks } from "../../src/routes/engine";
 import { generateDeityNames, deitiesHooks } from "../../src/deities/engine";
+import { generateStreetNames, streetsHooks } from "../../src/streets/engine";
 import { MODULES } from "../../scripts/tables/tagging/evokers.mjs";
 
 type Opts = Record<string, unknown> & { module: string };
@@ -10,11 +11,12 @@ const isWaters = (module: string): boolean => (MODULES as Record<string, { file:
 /** The names of a state: `{ names: { text, kind?, shape }[] }`. */
 export function generateAny(options: Opts): { names: { text: string; kind?: string; shape: string }[] } {
   if (options.module === "sacredPlaces") return generateDeityNames({ ...options, kind: "place", names: "titles" } as never) as never;
+  if (options.module === "streetNames") return generateStreetNames(options as never) as never;
   if (options.module === "routeNames") return generateRouteNames(options as never) as never;
   return (isWaters(options.module) ? generateWatersNames(options as never) : generateWildsNames(options as never)) as never;
 }
 /** Runs `fn` with the plan hook of the engine set. */
 export function withPlanHook<T>(hook: (plans: [string, number, boolean, boolean][]) => void, fn: () => T): T {
-  wildsHooks.onPlans = hook; watersHooks.onPlans = hook; routesHooks.onPlans = hook; deitiesHooks.onPlans = hook;
-  try { return fn(); } finally { wildsHooks.onPlans = undefined; watersHooks.onPlans = undefined; routesHooks.onPlans = undefined; deitiesHooks.onPlans = undefined; }
+  wildsHooks.onPlans = hook; watersHooks.onPlans = hook; routesHooks.onPlans = hook; deitiesHooks.onPlans = hook; streetsHooks.onPlans = hook;
+  try { return fn(); } finally { wildsHooks.onPlans = undefined; watersHooks.onPlans = undefined; routesHooks.onPlans = undefined; deitiesHooks.onPlans = undefined; streetsHooks.onPlans = undefined; }
 }

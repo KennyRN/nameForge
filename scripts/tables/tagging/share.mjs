@@ -18,7 +18,7 @@ export function inModule(r, module) {
   return r.list !== undefined && new RegExp(m.lists).test(listNames()[r.list]);
 }
 /** The kind a row is for: a source-list module's rows name it in `kind`, the others in their feature. */
-export const kindOfRow = (r, module) => (MODULES[module].lists ? r.kind ?? r.feature[0] : r.feature[0]);
+export const kindOfRow = (r, module) => (MODULES[module].kindOfList ? MODULES[module].kindOfList(listNames()[r.list]) : MODULES[module].lists ? r.kind ?? r.feature[0] : r.feature[0]);
 /** A row every culture may draw (no `c`, a base row, or only exclusions in `c`, which weightsOf then applies to the culture). */
 export const isShared = (r) => !r.c || r.base || r.c.every((x) => x.startsWith("!"));
 export const fitsSetting = (row, setting) => row.setting[setting] !== undefined || (row.onlyWith ?? []).includes(setting);
@@ -27,6 +27,7 @@ export const fitsSetting = (row, setting) => row.setting[setting] !== undefined 
 export const kindsOf = (module, config = load("config")) => {
   const file = MODULES[module].file;
   // The route kinds live in config.routes.kinds, weighted by their eras (the module has no `modules` entry).
+  if (MODULES[module].kinds) return MODULES[module].kinds;
   if (MODULES[module].lists) return [{ key: MODULES[module].row.kind, weight: 1 }];
   if (file === "routes") return config.routes.kinds.map((k) => ({ ...k, weight: Object.values(k.era ?? {}).reduce((a, b) => a + b, 0) }));
   return config[file].modules[module].kinds;

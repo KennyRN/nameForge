@@ -23,6 +23,7 @@ import {
   groupListWords,
   groupStarIn,
   groupPossessive,
+  groupPlural,
   groupSaint,
   ordinalText,
   pickWeighted,
@@ -131,6 +132,8 @@ interface StreetData {
   safeguards: { block: string[]; flag: string[]; flagListBlocks: boolean; banned: string[]; religious: string[]; christian: string[] };
 }
 
+/** Brief 8 §35 (milestone 5C) test seam, as routesHooks.onPlans: the weights of the shapes a name is drawn from, "kind|pattern", the weight, whether it is the culture's signature shape and whether it is region-bound. */
+export const streetsHooks: { onPlans?: (plans: [string, number, boolean, boolean][]) => void } = {};
 export const STREET_DATA = streetData as unknown as StreetData;
 export const STREET_KINDS = STREET_DATA.kinds;
 export const STREET_SIZES = STREET_DATA.sizes;
@@ -593,7 +596,7 @@ function renderPattern(ctx: Ctx, pattern: string): { plain: string; dialect?: st
       failed = true;
       break;
     }
-    const form = (text: string) => (mod === "poss" ? groupPossessive(text, name === "trade") : text);
+    const form = (text: string) => (mod === "poss" ? groupPossessive(text, name === "trade") : mod === "pl" ? groupPlural(text) : text);
     plainParts.push(form(piece));
     dialectParts.push(form(alt ?? piece));
     if (alt) hasDialect = true;
@@ -826,6 +829,7 @@ function generateStreetNamesUnmended(options: StreetOptions): StreetBatch {
       if (!s) {
         const routed = routePlans(shapesFor(ctx, k), (x) => x, { era, fantastic, culture: culture.key }, rng);
         ctx.route = routed.route;
+        streetsHooks.onPlans?.(routed.list.map(([x, w]) => [`${k}|${x.p}`, w, isOwnSig(x, culture.key), !!(x as { rg?: boolean }).rg && !!ctx.region] as [string, number, boolean, boolean]));
         s = pickWeighted(routed.list, rng);
       }
       if (!s) continue;

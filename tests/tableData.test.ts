@@ -111,7 +111,9 @@ test("tableData: the urban files and north5b.json come out as the old files gave
     // north5b.json's `vocab` (the pools) is served by VOCAB_FILE.
     const { vocab: _v, ...rest } = wanted as Record<string, unknown>;
     const { vocab: _w, ...mine } = file as Record<string, unknown>;
-    assert.equal(stable(name === "north5b" ? mine : file) === stable(name === "north5b" ? rest : wanted), true, name);
+    // Milestone 5C (§35): shapes written for the extras link (they name an evoking pool) are new, so the old files are compared without them.
+    const old5 = (v: unknown): unknown => (Array.isArray(v) ? v.filter((x) => !(x && typeof x === "object" && /\{ev[A-Z]/.test((x as { p?: string }).p ?? ""))).map(old5) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, old5(x)])) : v);
+    assert.equal(stable(old5(name === "north5b" ? mine : file)) === stable(name === "north5b" ? rest : wanted), true, name);
   }
 });
 

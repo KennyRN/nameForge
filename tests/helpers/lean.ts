@@ -2,7 +2,7 @@
 // module's) that carries the extra in `setting` or in `onlyWith`. Names from the borrowed source route and from fixed lists do not count.
 import { readFileSync } from "node:fs";
 import { generateAny } from "./generate";
-import { POLITICAL_KINDS } from "../../scripts/tables/tagging/evokers.mjs";
+import { POLITICAL_KINDS, LEFT_FUNCTIONS } from "../../scripts/tables/tagging/evokers.mjs";
 import { inModule, kindOfRow } from "../../scripts/tables/tagging/share.mjs";
 
 const load = (name: string) => JSON.parse(readFileSync(`src/data/tables/${name}.json`, "utf8"));
@@ -39,7 +39,8 @@ export function lean(s: LeanState): number {
   let hits = 0, total = 0;
   for (const seed of s.seeds) {
     const batch = generateAny({ module: s.module, culture: s.culture, era: s.era ?? "MD", where: "home", people: "real", count: 10, seed, ...(s.kind ? { kind: s.kind } : {}), extras: s.extras } as never);
-    for (const n of batch.names as { kind?: string; shape: string }[]) {
+    for (const n of batch.names as { kind?: string; shape: string; function?: string }[]) {
+      if (n.function && (LEFT_FUNCTIONS as Record<string, Set<string>>)[s.module]?.has(n.function)) continue;
       if (n.shape === "fixed" || (outside.has("settlement") && (n.kind === "settlement" || outside.has(`${s.module}|${n.kind}`)))) continue;
       total++;
       if (fit.has(`${n.kind}|${n.shape}`)) hits++;

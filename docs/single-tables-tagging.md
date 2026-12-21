@@ -836,20 +836,63 @@ Main kinds: space, road, trade.
 - **sea by grassland**: bare 1 (e.g. `{evGrassland} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evGrassland}`); prep 1 (e.g. `{nRouteB} beside the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evGrassland}`)
 - **sea by farmland**: bare 1 (e.g. `{evFarmland} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evFarmland}`); prep 1 (e.g. `{nRouteB} beside the {evFarmland}`); compound 1 (e.g. `{evFarmlandCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evFarmland}`)
 
+## streetNames (urban)
+
+Main kinds: streets, districts, squares.
+
+**Kind mapping (§33.4).** A street row has the one feature `street`; the engine's kind comes from its list. **streets** ← `streets`, `cultureStreets`, `scifiStreets`; **squares** ← `squares`; **districts** ← the ten function lists, `cultureDistricts`, `fantasyDistricts`, `steampunkDistricts`, `scifiDistricts` and `monumentDistricts`. New district shapes go into the lists of the functions that stay (commercial, craft, industrial, foreign, poor, elite), each with the cell's whole weight.
+
+**Left out of the target (§35.4).** District functions **religious** (named from the faith), **rule** (from the ruler or the court), **learning** (from the school) and **military** (from the garrison): the name comes from the function, not from the setting. They get no new shapes and their names are not counted in the lean. Commercial, craft, industrial, foreign, poor and elite districts stay: a market by the river, a tanners' row by the water, a hillside quarter. The `monumentNeighbours` list is not a street shape list and is outside the module.
+
+| Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
+|---|---|---|---|---|---|---|---|---|
+| streets | river | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
+| streets | coast | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
+| streets | hill | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
+| streets | forest | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
+| streets | farmland | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
+| streets | mountain | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
+| districts | river | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
+| districts | coast | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
+| districts | hill | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
+| districts | forest | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
+| districts | farmland | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
+| districts | mountain | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
+| squares | river | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
+| squares | coast | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
+| squares | hill | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
+| squares | forest | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
+| squares | farmland | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
+| squares | mountain | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
+
+### Shapes tagged, by group
+
+
+### New shapes (by form)
+
+240 new shapes.
+
+- **street by river**: bare 8 (e.g. `{evRiver} {sw}`); of 8 (e.g. `{sw} of the {evRiver}`); prep 8 (e.g. `{sw} beside the {evRiver}`); compound 8 (e.g. `{evRiverCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiver}`)
+- **street by coast**: bare 8 (e.g. `{evCoast} {sw}`); of 8 (e.g. `{sw} of the {evCoast}`); prep 8 (e.g. `{sw} beside the {evCoast}`); compound 8 (e.g. `{evCoastCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evCoast}`)
+- **street by hill**: bare 8 (e.g. `{evHill} {sw}`); of 8 (e.g. `{sw} of the {evHill}`); prep 8 (e.g. `{sw} beside the {evHill}`); compound 8 (e.g. `{evHillCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evHill}`)
+- **street by forest**: bare 8 (e.g. `{evForest} {sw}`); of 8 (e.g. `{sw} of the {evForest:pl}`); prep 8 (e.g. `{sw} beside the {evForest:pl}`); compound 8 (e.g. `{evForestCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evForest:pl}`)
+- **street by farmland**: bare 8 (e.g. `{evFarmland} {sw}`); of 8 (e.g. `{sw} of the {evFarmland}`); prep 8 (e.g. `{sw} beside the {evFarmland}`); compound 8 (e.g. `{evFarmlandCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evFarmland}`)
+- **street by mountain**: bare 8 (e.g. `{evMountain} {sw}`); of 8 (e.g. `{sw} of the {evMountain}`); prep 8 (e.g. `{sw} beside the {evMountain}`); compound 8 (e.g. `{evMountainCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evMountain}`)
+
 ## sacredPlaces (sacred)
 
 Main kinds: place.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| place | mountain | 0% | 0% | 34% | 0% | 34% | 0% | 0 |
-| place | forest | 0% | 0% | 28% | 0% | 28% | 0% | 0 |
-| place | river | 0% | 0% | 32% | 0% | 32% | 0% | 0 |
-| place | hill | 0% | 0% | 32% | 0% | 32% | 0% | 0 |
-| place | coast | 0% | 0% | 59% | 0% | 59% | 0% | 0 |
-| place | moor | 0% | 0% | 59% | 0% | 59% | 0% | 0 |
-| place | wetland | 0% | 0% | 59% | 0% | 59% | 0% | 0 |
-| place | desert | 0% | 0% | 58% | 0% | 58% | 0% | 0 |
+| place | mountain | 0% | 0% | 34% | 0% | 34% | 0% | 15 |
+| place | forest | 0% | 0% | 28% | 0% | 28% | 0% | 15 |
+| place | river | 0% | 0% | 32% | 0% | 32% | 0% | 15 |
+| place | hill | 0% | 0% | 32% | 0% | 32% | 0% | 15 |
+| place | coast | 0% | 0% | 59% | 0% | 59% | 0% | 15 |
+| place | moor | 0% | 0% | 59% | 0% | 59% | 0% | 15 |
+| place | wetland | 0% | 0% | 59% | 0% | 59% | 0% | 15 |
+| place | desert | 0% | 0% | 58% | 0% | 58% | 0% | 15 |
 
 ### Shapes tagged, by group
 

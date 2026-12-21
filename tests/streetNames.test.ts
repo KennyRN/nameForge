@@ -245,14 +245,14 @@ const set = (state: StreetSentenceState, ...pairs: [Parameters<typeof chooseStre
 test("§16.8: the default sentence's plain text", () => {
   assert.equal(
     streetSentenceText(streetSentence(DEFAULT_STREET_STATE)),
-    "Norman & British streets, squares and districts of the medieval era, in a historic or low fantasy world, across all of Britain, for a town, with dialect words as variants, as one culture, of any tone, with real-world names for people and places, each one separate.",
+    "Norman & British streets, squares and districts, by nothing else, of the medieval era, in a historic or low fantasy world, across all of Britain, for a town, with dialect words as variants, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   const crafty = set(DEFAULT_STREET_STATE, ["kind", "districts"], ["function", "craft"], ["region", "NTH"], ["series", "on"]);
   assert.equal(
     streetSentenceText(streetSentence(crafty)),
-    "Norman & British districts for craft of the medieval era, in a historic or low fantasy world, in the North, for a town, with dialect words as variants, as one culture, of any tone, with real-world names for people and places, as one town.",
+    "Norman & British districts, by nothing else, for craft of the medieval era, in a historic or low fantasy world, in the North, for a town, with dialect words as variants, as one culture, of any tone, with real-world names for people and places, as one town.",
   );
-  assert.ok(streetSentenceText(streetSentence(set(DEFAULT_STREET_STATE, ["kind", "districts"]))).startsWith("Norman & British districts of any function of the"));
+  assert.ok(streetSentenceText(streetSentence(set(DEFAULT_STREET_STATE, ["kind", "districts"]))).startsWith("Norman & British districts, by nothing else, of any function of the"));
 });
 
 test("§16.8: the function link only with districts; the dialect link hidden for japanese; size labels change in the near future", () => {

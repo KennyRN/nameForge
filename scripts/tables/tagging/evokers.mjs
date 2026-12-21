@@ -32,6 +32,12 @@ export const MODULES = {
   seasLakes: { setting: "sea", file: "waters", batch: 3 }, coastsIslands: { setting: "coast", file: "waters", batch: 3 }, seaCharts: { setting: "chart", file: "waters", batch: 3 },
   routeNames: { setting: "route", file: "routes", batch: 4 },
   // A module whose shapes are rows of source lists (`lists`: the list names, as a pattern) reads only those rows; `feature` and `row` are what its new rows carry besides the shape.
+  streetNames: { setting: "urban", file: "streets", batch: 4, lists: "^streets:(streets|cultureStreets|scifiStreets\\.shapes|squares|districts\\..+|cultureDistricts|fantasyDistricts|steampunkDistricts|scifiDistricts\\.shapes|monumentDistricts)$", feature: "street", row: { src: "own" },
+    mapping: "A street row has the one feature `street`; the engine's kind comes from its list. **streets** ← `streets`, `cultureStreets`, `scifiStreets`; **squares** ← `squares`; **districts** ← the ten function lists, `cultureDistricts`, `fantasyDistricts`, `steampunkDistricts`, `scifiDistricts` and `monumentDistricts`. New district shapes go into the lists of the functions that stay (commercial, craft, industrial, foreign, poor, elite), each with the cell's whole weight.",
+    leftOut: "District functions **religious** (named from the faith), **rule** (from the ruler or the court), **learning** (from the school) and **military** (from the garrison): the name comes from the function, not from the setting. They get no new shapes and their names are not counted in the lean. Commercial, craft, industrial, foreign, poor and elite districts stay: a market by the river, a tanners' row by the water, a hillside quarter. The `monumentNeighbours` list is not a street shape list and is outside the module.",
+    kinds: [{ key: "streets", weight: 6 }, { key: "squares", weight: 2 }, { key: "districts", weight: 3 }], pool: { streets: "sw", squares: "jw", districts: "dw" },
+    kindOfList: (l) => (/^streets:(streets|cultureStreets|scifiStreets)/.test(l) ? "streets" : /^streets:squares/.test(l) ? "squares" : "districts"),
+    insert: { streets: ["streets:streets"], squares: ["streets:squares"], districts: ["commercial", "craft", "industrial", "foreign", "poor", "elite"].map((f) => `streets:districts.${f}`) }, calibrate: { districts: { function: "commercial" } } },
   sacredPlaces: { setting: "sacred", file: "deities", batch: 4, lists: "^deities:shapes$", pool: "sacredLand", feature: "sacred", holy: true, row: { kind: "place", form: "L2", src: "own", c: ["!polynesian", "!andean"] } }, lands: { setting: "lands", file: "places", batch: 2 }, riversInland: { setting: "river", file: "places", batch: 2 }, hillsValleys: { setting: "hill", file: "places", batch: 2 }, farmland: { setting: "farmland", file: "places", batch: 2 },
 };
 /** The culture the lean is also measured for, as the second-tier culture of every module (§28.2). Celtic is a mix: its signature shapes hold 0.4 of the draws, where a nation's (Welsh and the rest) hold 0.9 to 0.98, which no shape of ours can lean against. */
@@ -42,6 +48,8 @@ export const WATER_KINDS = new Set(["stream", "river", "falls", "spring", "pool"
 /** The neighbours a water kind takes no new shapes for ("Water Beck"). */
 export const WATER_SKIP_NEIGHBOURS = new Set(["river"]);
 /** §29.7: kinds that are political units, not terrain: a lands name like "Weir Realm" or "Eddy Hundred" does not read. They get no new shapes and are not in the lean target; Marches and the folk's lands keep theirs ("March of the Alders"). */
+/** §35.4: district functions whose names come from the function or the ruler, not from the setting: they leave the target of the streets, and get no new shapes. */
+export const LEFT_FUNCTIONS = { streetNames: new Set(["religious", "rule", "learning", "military"]) };
 export const POLITICAL_KINDS = { lands: new Set(["country", "shire", "province", "parish"]), routeNames: new Set(["rail", "motor", "space"]) };
 
 /** §30.2: dialect words belong to the cultures that use them. The British group (and General, the English default) take all of them; Norse and Scandinavian also take the Norse-rooted kin; every other

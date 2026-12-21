@@ -4889,6 +4889,9 @@
   "signatureShareWithExtras": 0.25,
   "watersSourceShareWithExtras": 0.4,
   "watersSignatureShareWithExtras": 0.3,
+  "$urban": "Brief 8 §35 (milestone 5C): the urban modules keep more of their own shapes while extras are chosen (a street name is the culture's own first), so the cultures stay distinct; the lean is still met by the new shapes.",
+  "urbanSignatureShareWithExtras": 0.5,
+  "urbanModules": ["streetNames", "innNames", "buildingNames", "monumentNames"],
   "watersModules": ["seasLakes", "coastsIslands", "seaCharts"]
  }
 }

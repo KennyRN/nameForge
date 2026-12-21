@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { PASS_WORDS, PASS_FALLBACK } from "./tables/tagging/pass.mjs";
 import { MODULES } from "./tables/tagging/evokers.mjs";
-import { mainKinds, weightsOf, shareOf, fitsSetting } from "./tables/tagging/share.mjs";
+import { mainKinds, weightsOf, shareOf, fitsSetting, inModule, kindOfRow } from "./tables/tagging/share.mjs";
 
 const load = (n) => JSON.parse(readFileSync(`src/data/tables/${n}.json`, "utf8"));
 const tags = load("tags"), shapes = load("shapes").shapes, words = load("words").words, config = load("config");
@@ -30,12 +30,14 @@ const out = [
 const ofKind = (module, kind) => mainKinds(module, shapes, config).includes(kind);
 for (const [module, { setting }] of Object.entries(MODULES)) {
   out.push(`## ${module} (${setting})`, "", "Main kinds: " + mainKinds(module, shapes, config).join(", ") + ".", "");
+  if (MODULES[module].mapping) out.push(`**Kind mapping (§33.4).** ${MODULES[module].mapping}`, "");
+  if (MODULES[module].leftOut) out.push(`**Left out of the target (§35.4).** ${MODULES[module].leftOut}`, "");
   out.push("| Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |", "|---|---|---|---|---|---|---|---|---|");
   for (const kind of mainKinds(module, shapes, config)) for (const n of tags.neighbours[setting]) {
     const tagged = shareOf(weightsOf(module, kind, n, undefined, without)), taggedB = shareOf(weightsOf(module, kind, n, "norman-british", without));
     const after = shareOf(weightsOf(module, kind, n, undefined, shapes)), afterB = shareOf(weightsOf(module, kind, n, "norman-british", shapes));
     const low = Math.min(...cultures.map((c) => shareOf(weightsOf(module, kind, n, c, shapes))));
-    const added = shapes.filter((r) => r.onlyWith?.includes(n) && r.feature[0] === kind && r.setting[setting] !== undefined).length;
+    const added = shapes.filter((r) => r.onlyWith?.includes(n) && inModule(r, module) && kindOfRow(r, module) === kind).length;
     out.push(`| ${kind} | ${n} | 0% | ${pct(tagged)} | ${pct(after)} | ${pct(taggedB)} | ${pct(afterB)} | ${pct(low)} | ${added} |`);
   }
   out.push("");

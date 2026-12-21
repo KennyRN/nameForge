@@ -68,7 +68,7 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
   for (const module of modules) {
     const main = MODULES[module].setting;
     for (const kind of kindsOf(module, config).map((k) => k.key).filter((k) => !SKIP_KINDS.has(k) && !POLITICAL_KINDS[module]?.has(k))) {
-      const pool = MODULES[module].pool ?? poolOf(rows, module, kind);
+      const pool = (typeof MODULES[module].pool === "object" ? MODULES[module].pool[kind] : MODULES[module].pool) ?? poolOf(rows, module, kind);
       const kindIndex = [...kind].reduce((a, c) => a + c.charCodeAt(0), 0);
       const allNouns = pool ? [`{${pool}}`] : nounsOf(rows, module, kind);
       // A kind that only some eras have (Walk: not the ancient) keeps those eras, so the new shapes do not make it live elsewhere.
@@ -106,7 +106,13 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
           for (const form of forms) {
             const row = { id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: patterns[form], feature: [MODULES[module].feature ?? kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}), ...(!pool && dialectExclusions(noun, MODULES[module].file) ? { base: true, c: dialectExclusions(noun, MODULES[module].file) } : {}) };
             // A module of source lists puts its rows in a list of its own file, with the fields that file's rows carry.
-            if (MODULES[module].lists) { delete row.f; delete row.base; Object.assign(row, { list: listNames().findIndex((n) => new RegExp(MODULES[module].lists).test(n)), ...MODULES[module].row, c: [...(MODULES[module].row.c ?? []), ...(row.c ?? [])] }); if (row.c.length === 0) delete row.c; }
+            if (MODULES[module].lists) {
+              delete row.f; delete row.base; Object.assign(row, MODULES[module].row, { c: [...(MODULES[module].row.c ?? []), ...(row.c ?? [])] }); if (row.c.length === 0) delete row.c;
+              // A kind may go into several lists (a district shape into each staying function's list), each with the cell's whole weight.
+              const targets = MODULES[module].insert?.[kind] ?? [listNames().find((n) => new RegExp(MODULES[module].lists).test(n))];
+              for (const t of targets) out.push({ ...row, ...(targets.length > 1 ? { id: `${row.id}.${slug(t)}` } : {}), list: listNames().indexOf(t) });
+              continue;
+            }
             out.push(row);
           }
         });
