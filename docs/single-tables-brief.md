@@ -750,3 +750,18 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    This changes only states with extras. Commit it on its own, before group 2, and keep §33.3's ceiling and floors.
 3. **Pairs over the limit stay held.** streetNames French/Italian (36%) and Dutch/Slavic (36%) belong to 5D's street words for those cultures. Group 2 does not tune for them, but reports them again. epithets Anglo-Saxon/Indian (34%) is added to 5D's held list.
 4. **Groups 2 and 3 go ahead as §32.3 and §33.4 set out.** Group 2 is a session of its own: stopping after it is expected.
+
+## 35. Amendment, 21 December 2026: group 2 by module
+
+1. **Accepted:**
+   - §34.2 as built: three culture groups (East Asian, British, the others), 120 rows, and doubled weights normalised to each cell's total;
+   - the kind mapping so far, with club, bar, civic, learning and confinement leaving the target.
+2. **Held for 5D:** "Spring of Morwenna's Holy Well" puts a name that already ends in a water word into a water shape. A water-kind shape must not take a name whose last word is itself a water feature (Well, Spring, Pool, Burn and the like).
+3. **Group 2 runs module by module, with a commit and a short report after each:** streets, then inns, then buildings, then monuments. Stopping after any module is expected. For each:
+   - write its `MODULES` entry, with a list regex and a kind function;
+   - add the plan hook at the engine's draw point (streets: `routePlans` in `src/streets/engine.ts`);
+   - generate shapes as in group 1, within §33.3's ceiling and floors and §30.2's dialect limits;
+   - the lean helper measures rows tied to source lists.
+4. **Which kinds stay in the target.** A kind stays when the place plausibly shapes its name: a street by the river (Bridge Street, Quay Lane), an inn by the coast, a mill by water, a cairn on a hill. It leaves with a listed reason, as in §31.4, when the name comes from its function or its owner rather than its setting. Apply this to street district functions and monument kinds too. Statues, memorials and tombs probably leave, and crosses, stones, follies and figures probably stay, but judge from the lists.
+5. **Monuments** are scanned at the start of their own step, not ahead of it.
+6. **Group 3** (settlement names and the kit) follows group 2 unchanged, in its own session.
