@@ -30,7 +30,9 @@ export const MODULES = {
   mountainNames: { setting: "mountain", file: "wilds", batch: 1 }, forestNames: { setting: "forest", file: "wilds", batch: 1 }, desertNames: { setting: "desert", file: "wilds", batch: 1 },
   moorNames: { setting: "moor", file: "wilds", batch: 1 }, wetlandNames: { setting: "wetland", file: "wilds", batch: 1 }, grasslandNames: { setting: "grassland", file: "wilds", batch: 1 },
   seasLakes: { setting: "sea", file: "waters", batch: 3 }, coastsIslands: { setting: "coast", file: "waters", batch: 3 }, seaCharts: { setting: "chart", file: "waters", batch: 3 },
-  lands: { setting: "lands", file: "places", batch: 2 }, riversInland: { setting: "river", file: "places", batch: 2 }, hillsValleys: { setting: "hill", file: "places", batch: 2 }, farmland: { setting: "farmland", file: "places", batch: 2 },
+  routeNames: { setting: "route", file: "routes", batch: 4 },
+  // A module whose shapes are rows of source lists (`lists`: the list names, as a pattern) reads only those rows; `feature` and `row` are what its new rows carry besides the shape.
+  sacredPlaces: { setting: "sacred", file: "deities", batch: 4, lists: "^deities:shapes$", pool: "sacredLand", feature: "sacred", row: { kind: "place", form: "L2", src: "own", c: ["!polynesian", "!andean"] } }, lands: { setting: "lands", file: "places", batch: 2 }, riversInland: { setting: "river", file: "places", batch: 2 }, hillsValleys: { setting: "hill", file: "places", batch: 2 }, farmland: { setting: "farmland", file: "places", batch: 2 },
 };
 /** The culture the lean is also measured for, as the second-tier culture of every module (§28.2). Celtic is a mix: its signature shapes hold 0.4 of the draws, where a nation's (Welsh and the rest) hold 0.9 to 0.98, which no shape of ours can lean against. */
 export const SECOND_CULTURE = "celtic";
@@ -40,7 +42,7 @@ export const WATER_KINDS = new Set(["stream", "river", "falls", "spring", "pool"
 /** The neighbours a water kind takes no new shapes for ("Water Beck"). */
 export const WATER_SKIP_NEIGHBOURS = new Set(["river"]);
 /** §29.7: kinds that are political units, not terrain: a lands name like "Weir Realm" or "Eddy Hundred" does not read. They get no new shapes and are not in the lean target; Marches and the folk's lands keep theirs ("March of the Alders"). */
-export const POLITICAL_KINDS = { lands: new Set(["country", "shire", "province", "parish"]) };
+export const POLITICAL_KINDS = { lands: new Set(["country", "shire", "province", "parish"]), routeNames: new Set(["rail", "motor", "space"]) };
 
 /** §30.2: dialect words belong to the cultures that use them. The British group (and General, the English default) take all of them; Norse and Scandinavian also take the Norse-rooted kin; every other
  *  culture draws the plain words (stream, brook, spring, falls, pool). A compound is a dialect word when its stem is one ("Burnside"). */
@@ -63,7 +65,9 @@ export function allCultures(file) {
   // The waters engine reads the settlement vocabulary's cultures (German is not one of them); the wild lands and places read the lens' own.
   const sv = file === "waters" ? JSON.parse(readFileSync("src/data/settlement-vocab.json", "utf8")) : undefined;
   const vocab = sv ? new Set(sv.cultures.filter((c) => !(sv.moneyOnly ?? []).includes(c))) : undefined;
-  return [...new Set([...lens.distinctness.general, ...lens.cultures.filter((c) => c.tier !== "local" && c.key !== "english").map((c) => c.key), "general", "celtic", "norman-british", "anglo-saxon"])].filter((c) => !vocab || vocab.has(c));
+  // The route shapes name the cultures the routes engine reads; a key it has never seen would fail the culture-key test.
+  const routeKeys = file === "routes" ? new Set(JSON.parse(readFileSync("src/data/tables/shapes.json", "utf8")).shapes.filter((r) => r.list === undefined && Object.keys(r.setting)[0] === "route").flatMap((r) => (r.c ?? []).map((c) => c.replace(/^!/, "")))) : undefined;
+  return [...new Set([...lens.distinctness.general, ...lens.cultures.filter((c) => c.tier !== "local" && c.key !== "english").map((c) => c.key), "general", "celtic", "norman-british", "anglo-saxon"])].filter((c) => (!vocab || vocab.has(c)) && (!routeKeys || (routeKeys.has(c) && c !== "polynesian" && c !== "andean")));
 }
 /** The words English calls land by, in the sweep's list (src/styleFaults.ts ENGLISH_LAND), and the dialect words above: a new shape whose noun is one of them is the British group's and the Norse lands' only. */
 export const LAND_WORDS = ["Fen", "Burn", "Beck", "Wold", "Weald", "Dale", "Fell", "Tor", "Shire", "Parish", "Mere", "Tarn", "Combe", "Howe", "Haugh", "Holm", "Moss", "Law", "Hause", "Nick"];

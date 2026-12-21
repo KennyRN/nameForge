@@ -760,6 +760,9 @@ export function generateRouteNames(options: RouteOptions & ExtrasOption): RouteB
   return withExtras(options, () => mendBatch(generateRouteNamesUnmended(withoutFantasy(options))));
 }
 
+/** Brief 8 §28 (milestone 5C) test seam, as wildsHooks.onPlans: the weights of the shapes a name is drawn from, "kind|pattern", the weight, whether it is the culture's signature shape and whether it is region-bound. */
+export const routesHooks: { onPlans?: (plans: [string, number, boolean, boolean][]) => void } = {};
+
 /** §7: a batch of unique route names. */
 function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
   options = withDials(options);
@@ -837,6 +840,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
     }
     const all = kindPlans(ctx, kind, options.shape);
     const rest = own(all);
+    routesHooks.onPlans?.((rest.length > 0 ? rest : all).map(([p, w]) => [`${p.kind}|${p.shape.p}`, w, isOwnSig(p.shape, culture.key), !!p.shape.r] as [string, number, boolean, boolean]));
     return pickWeighted(rest.length > 0 ? rest : all, rng);
   };
 

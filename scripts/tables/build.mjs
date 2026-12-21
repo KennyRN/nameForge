@@ -18,6 +18,7 @@ import { writeRuntime } from "./runtime.mjs";
 import { buildGrammars } from "./grammar/build.mjs";
 import { tagShapes, tagWords } from "./tagging/rules.mjs";
 import { newShapes, evokerWords } from "./tagging/newShapes.mjs";
+import { setLists } from "./tagging/share.mjs";
 import { EVOKERS, MODULES, compoundPool } from "./tagging/evokers.mjs";
 import { NEIGHBOURS } from "./tags.mjs";
 
@@ -55,7 +56,9 @@ export function buildAll() {
   // Milestone 5C (§27): batch 1 tags the six wild lands' shapes and words with the neighbouring settings they fit, and adds the shapes and evoking words the target needs.
   const config = buildConfig();
   const taggingCounts = tagShapes(shapes.rows, Object.values(MODULES).map((m) => m.setting), NEIGHBOURS);
-  const added = newShapes(shapes.rows, NEIGHBOURS, config);
+  setLists(listNames);
+  // The modules of source lists (sacred places, the urban modules) read the urban rows too; the new rows join the shapes either way.
+  const added = newShapes([...shapes.rows, ...urban.rows, ...settlement.shapes], NEIGHBOURS, config);
   shapes.rows.push(...added);
   words.push(...evokerWords().map((r) => ({ ...r, id: nextId(r.id) })));
   const wordTags = tagWords(words);

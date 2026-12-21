@@ -5,7 +5,7 @@
 // boost and the source route stepping back, most names lean (§28.2).
 import { readFileSync } from "node:fs";
 import { MODULES, EVOKERS, POLITICAL_KINDS, dialectCultures, dialectExclusions, allCultures, SKIP_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS, SECOND_CULTURE, slotOf, slotAfterThe, compoundPool } from "./evokers.mjs";
-import { kindsOf, targetKinds, weightsOf, firstSetting } from "./share.mjs";
+import { kindsOf, targetKinds, weightsOf, firstSetting, inModule, kindOfRow, isShared, listNames } from "./share.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const PREPS = ["above", "over", "beside", "below", "beyond", "by"];
@@ -21,7 +21,7 @@ export function nounsOf(rows, module, kind) {
   const setting = MODULES[module].setting;
   const plain = new Map(), regional = new Map();
   for (const r of rows) {
-    if (r.list !== undefined || firstSetting(r) !== setting || r.feature[0] !== kind || r.onlyWith || (r.c && !r.base) || r.bt || r.sty || r.nb) continue;
+    if (!inModule(r, module) || kindOfRow(r, module) !== kind || r.onlyWith || !isShared(r) || r.bt || r.sty || r.nb) continue;
     const m = /^(?:The )?\{[A-Za-z:@]+\} ([A-Z][a-z]+)$/.exec(r.p);
     if (!m) continue;
     (r.rt ? regional : plain).set(m[1], ((r.rt ? regional : plain).get(m[1]) ?? 0) + (r.w ?? 0));
@@ -46,7 +46,7 @@ export function poolOf(rows, module, kind) {
   const setting = MODULES[module].setting;
   const sum = new Map();
   for (const r of rows) {
-    if (r.list !== undefined || firstSetting(r) !== setting || r.feature[0] !== kind || r.onlyWith) continue;
+    if (!inModule(r, module) || kindOfRow(r, module) !== kind || r.onlyWith) continue;
     for (const m of r.p.matchAll(/\{(n[A-Z][A-Za-z]*)(?::[a-z]+)?\}/g)) if (!/^nLand[A-D]/.test(m[1]) && !/^nb/.test(m[1])) sum.set(m[1], (sum.get(m[1]) ?? 0) + (r.w ?? 0));
   }
   return [...sum.entries()].filter(([p]) => served(p)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
@@ -60,11 +60,11 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
   for (const module of modules) {
     const main = MODULES[module].setting;
     for (const kind of kindsOf(module, config).map((k) => k.key).filter((k) => !SKIP_KINDS.has(k) && !POLITICAL_KINDS[module]?.has(k))) {
-      const pool = poolOf(rows, module, kind);
+      const pool = MODULES[module].pool ?? poolOf(rows, module, kind);
       const kindIndex = [...kind].reduce((a, c) => a + c.charCodeAt(0), 0);
       const allNouns = pool ? [`{${pool}}`] : nounsOf(rows, module, kind);
       // A kind that only some eras have (Walk: not the ancient) keeps those eras, so the new shapes do not make it live elsewhere.
-      const own = rows.filter((r) => r.list === undefined && firstSetting(r) === main && r.feature[0] === kind && !r.onlyWith);
+      const own = rows.filter((r) => inModule(r, module) && kindOfRow(r, module) === kind && !r.onlyWith);
       const eras = own.length > 0 && own.every((r) => r.e) ? [...new Set(own.flatMap((r) => r.e))] : undefined;
       if (allNouns.length === 0) continue;
       for (const neighbour of neighbours[main]) {
@@ -91,7 +91,12 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
             prep2: prep(pool ? 2 * (kindIndex % 3) + 1 : i),
             compound: `${the}{${compoundPool(neighbour)}} ${noun}`,
           };
-          for (const form of forms) out.push({ id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: patterns[form], feature: [kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}), ...(!pool && dialectExclusions(noun, MODULES[module].file) ? { base: true, c: dialectExclusions(noun, MODULES[module].file) } : {}) });
+          for (const form of forms) {
+            const row = { id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: patterns[form], feature: [MODULES[module].feature ?? kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}), ...(!pool && dialectExclusions(noun, MODULES[module].file) ? { base: true, c: dialectExclusions(noun, MODULES[module].file) } : {}) };
+            // A module of source lists puts its rows in a list of its own file, with the fields that file's rows carry.
+            if (MODULES[module].lists) { delete row.f; delete row.base; Object.assign(row, { list: listNames().findIndex((n) => new RegExp(MODULES[module].lists).test(n)), ...MODULES[module].row, c: [...(MODULES[module].row.c ?? []), ...(row.c ?? [])] }); if (row.c.length === 0) delete row.c; }
+            out.push(row);
+          }
         });
       }
     }

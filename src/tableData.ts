@@ -138,9 +138,11 @@ const otherSettings = (setting: Record<string, number> | undefined, main: string
  * A culture's own fills (strings in `fills`) are not counted: the boost does not reach them. Read when the sentence is built, once for each module.
  */
 const URBAN_LIST_KEY: Record<string, string> = { streets: "streets", inns: "inns", buildings: "buildings", monuments: "monuments", sacred: "deities" };
+/** The module keys of the settings and the engines, as the urban lists name them. */
+const URBAN_ALIAS: Record<string, string> = { sacredPlaces: "sacred", streetNames: "streets", innNames: "inns", buildingNames: "buildings", monumentNames: "monuments", settlementNames: "settlement" };
 const offeredCache = new Map<string, string[]>();
 export function offeredExtras(moduleKey: string): string[] {
-  const module = moduleKey === "hyperspaceCharts" ? "hyperCharts" : moduleKey;
+  const module = moduleKey === "hyperspaceCharts" ? "hyperCharts" : (URBAN_ALIAS[moduleKey] ?? moduleKey);
   const hit = offeredCache.get(module);
   if (hit) return hit;
   const found = new Set<string>();
@@ -157,7 +159,7 @@ export function offeredExtras(moduleKey: string): string[] {
     if (!urban || src === "settlement" || src === "world") continue;
     const path = TAGS.lists[r.list as number].split(":");
     const key = path[0] === "north5b" ? path[1].split(".")[0] : path[0];
-    if (key === URBAN_LIST_KEY[module]) add(r.setting);
+    if (key === URBAN_LIST_KEY[module]) add(r.setting, (r as { onlyWith?: string[] }).onlyWith);
   }
   // §27.5: tagged words lean the names while an extra is chosen, but they do not make a module offer one (the words are shared by every module that reads their pool).
   // §27.2: only the neighbours of the main setting are offered.
@@ -449,13 +451,16 @@ const urbanLists = (): Map<string, Rec[]> => {
     const mapped = path.length > 1 && path[path.length - 2] === "cultureShapes";
     const e: Rec = {};
     for (const [k, v] of Object.entries(r)) {
-      if (k === "id" || k === "feature" || k === "setting" || k === "list" || k === "src") continue;
+      if (k === "id" || k === "feature" || k === "setting" || k === "list" || k === "src" || k === "onlyWith") continue;
       if (k === "c" && (field || mapped)) { if (field) e.culture = (v as string[])[0]; continue; }
       e[k] = v;
     }
     let l = out.get(list);
     if (!l) out.set(list, (l = []));
-    l.push(boosted(e, "w", otherSettings(r.setting as Record<string, number> | undefined, "urban")));
+    // Brief 8 §32: a row written for an extra (`onlyWith`) has no weight unless that extra is chosen; the rows of a module's own setting ("sacred") are boosted by the others.
+    const gate = (r as { onlyWith?: string[] }).onlyWith;
+    const main = Object.keys((r.setting as Record<string, number>) ?? { urban: 1 })[0];
+    l.push(boosted(e, "w", [...otherSettings(r.setting as Record<string, number> | undefined, main), ...(gate ?? [])], gate));
   }
   return (urbanBuilt = out);
 };

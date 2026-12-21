@@ -3,18 +3,19 @@
 import { readFileSync } from "node:fs";
 import { generateAny } from "./generate";
 import { POLITICAL_KINDS } from "../../scripts/tables/tagging/evokers.mjs";
+import { inModule, kindOfRow } from "../../scripts/tables/tagging/share.mjs";
 
 const load = (name: string) => JSON.parse(readFileSync(`src/data/tables/${name}.json`, "utf8"));
-interface Row { p: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; list?: number }
+interface Row { p: string; kind?: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; list?: number }
 let rowsCache: Row[] | undefined;
-const rows = (): Row[] => (rowsCache ??= (load("shapes").shapes as Row[]).filter((r) => r.list === undefined));
+const rows = (): Row[] => (rowsCache ??= load("shapes").shapes as Row[]);
 
 /** The patterns of a module's kind (every kind when undefined) that fit at least one of the extras. */
-export function fittingShapes(setting: string, extras: readonly string[], kind?: string): Set<string> {
+export function fittingShapes(module: string, extras: readonly string[], kind?: string): Set<string> {
   const out = new Set<string>();
   for (const r of rows()) {
-    if (Object.keys(r.setting)[0] !== setting || (kind && r.feature[0] !== kind)) continue;
-    if (extras.some((e) => r.setting[e] !== undefined || (r.onlyWith ?? []).includes(e))) out.add(`${r.feature[0]}|${r.p}`);
+    if (!inModule(r, module) || (kind && kindOfRow(r, module) !== kind)) continue;
+    if (extras.some((e) => r.setting[e] !== undefined || (r.onlyWith ?? []).includes(e))) out.add(`${kindOfRow(r, module)}|${r.p}`);
   }
   return out;
 }
@@ -33,7 +34,7 @@ export const outsideKinds = (): Set<string> => {
 export interface LeanState { module: string; setting: string; culture: string; kind?: string; extras: string[]; seeds: number[]; era?: string }
 /** The share of names drawn from a shape that fits one of the extras. Ten names a seed. */
 export function lean(s: LeanState): number {
-  const fit = fittingShapes(s.setting, s.extras, s.kind);
+  const fit = fittingShapes(s.module, s.extras, s.kind);
   const outside = outsideKinds();
   let hits = 0, total = 0;
   for (const seed of s.seeds) {

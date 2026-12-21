@@ -719,3 +719,7 @@ The pass words stay within the plain English words already in the pool (Nick, Ga
 ### Brief 8 §32.2: Col, Defile and Slack
 
 Decided by Kenny (§32.2): **Col** and **Defile** are standard English words in every general dictionary and need no lookup; **Slack** is northern English and Scots for a hollow or pass. All three are plain English and nothing is replaced. Col goes to French, Italian, German and General; Defile to the desert and steppe cultures (Turkic, Mongol, steppe, Arabic, Persian, Arabic-Persian, Egyptian); Slack to Scottish and Norman & British only. **Skarth** is left out.
+
+### Brief 8 §32, group 1: routes and sacred places
+
+The new route and sacred-place shapes draw the evoking pools already recorded and each culture's own road and sacred-land nouns. No loanword was introduced, so nothing was looked up and nothing was replaced.

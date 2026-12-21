@@ -19,14 +19,14 @@ Main kinds: peak, range, ridge.
 |---|---|---|---|---|---|---|---|---|
 | peak | forest | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
 | peak | river | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
-| peak | hill | 0% | 4% | 78% | 10% | 73% | 73% | 5 |
+| peak | hill | 0% | 4% | 79% | 10% | 74% | 74% | 5 |
 | peak | moor | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
 | peak | grassland | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
 | peak | desert | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
 | peak | coast | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
 | range | forest | 0% | 0% | 87% | 0% | 81% | 81% | 5 |
 | range | river | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
-| range | hill | 0% | 8% | 81% | 14% | 75% | 75% | 5 |
+| range | hill | 0% | 8% | 82% | 14% | 75% | 75% | 5 |
 | range | moor | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
 | range | grassland | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
 | range | desert | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
@@ -228,14 +228,14 @@ Main kinds: desert, oasis, canyon.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| desert | mountain | 0% | 0% | 57% | 0% | 57% | 53% | 12 |
-| desert | river | 0% | 0% | 57% | 0% | 57% | 53% | 12 |
-| desert | coast | 0% | 5% | 54% | 5% | 54% | 51% | 12 |
-| desert | grassland | 0% | 0% | 57% | 0% | 57% | 53% | 12 |
-| oasis | mountain | 0% | 0% | 66% | 0% | 66% | 66% | 12 |
+| desert | mountain | 0% | 0% | 57% | 0% | 57% | 54% | 12 |
+| desert | river | 0% | 0% | 57% | 0% | 57% | 54% | 12 |
+| desert | coast | 0% | 5% | 55% | 5% | 55% | 52% | 12 |
+| desert | grassland | 0% | 0% | 57% | 0% | 57% | 54% | 12 |
+| oasis | mountain | 0% | 0% | 67% | 0% | 67% | 67% | 12 |
 | oasis | river | 0% | 18% | 67% | 18% | 67% | 67% | 12 |
-| oasis | coast | 0% | 0% | 66% | 0% | 66% | 66% | 12 |
-| oasis | grassland | 0% | 0% | 66% | 0% | 66% | 66% | 12 |
+| oasis | coast | 0% | 0% | 67% | 0% | 67% | 67% | 12 |
+| oasis | grassland | 0% | 0% | 67% | 0% | 67% | 67% | 12 |
 | canyon | mountain | 0% | 0% | 40% | 0% | 40% | 40% | 8 |
 | canyon | river | 0% | 0% | 39% | 0% | 39% | 39% | 12 |
 | canyon | coast | 0% | 0% | 39% | 0% | 39% | 39% | 12 |
@@ -475,12 +475,12 @@ Main kinds: plain, down, meadow.
 | down | farmland | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
 | down | desert | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
 | down | wetland | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
-| meadow | river | 0% | 0% | 86% | 0% | 81% | 70% | 12 |
-| meadow | hill | 0% | 0% | 86% | 0% | 81% | 70% | 12 |
-| meadow | forest | 0% | 0% | 86% | 0% | 81% | 70% | 12 |
-| meadow | farmland | 0% | 0% | 86% | 0% | 81% | 70% | 12 |
-| meadow | desert | 0% | 0% | 86% | 0% | 81% | 70% | 12 |
-| meadow | wetland | 0% | 0% | 86% | 0% | 81% | 70% | 12 |
+| meadow | river | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
+| meadow | hill | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
+| meadow | forest | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
+| meadow | farmland | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
+| meadow | desert | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
+| meadow | wetland | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
 
 ### Shapes tagged, by group
 
@@ -554,17 +554,17 @@ Main kinds: sea, bay, lake.
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
 | sea | coast | 0% | 94% | 94% | 94% | 94% | 88% | 0 |
-| sea | river | 0% | 1% | 62% | 1% | 62% | 61% | 4 |
-| sea | mountain | 0% | 0% | 60% | 0% | 60% | 59% | 4 |
-| sea | forest | 0% | 0% | 60% | 0% | 60% | 59% | 4 |
+| sea | river | 0% | 1% | 63% | 1% | 63% | 62% | 4 |
+| sea | mountain | 0% | 0% | 62% | 0% | 62% | 60% | 4 |
+| sea | forest | 0% | 0% | 62% | 0% | 62% | 60% | 4 |
 | bay | coast | 0% | 81% | 81% | 57% | 57% | 57% | 0 |
 | bay | river | 0% | 0% | 89% | 0% | 81% | 81% | 5 |
 | bay | mountain | 0% | 0% | 89% | 0% | 81% | 81% | 5 |
 | bay | forest | 0% | 0% | 89% | 0% | 81% | 81% | 5 |
-| lake | coast | 0% | 0% | 51% | 0% | 51% | 32% | 8 |
-| lake | river | 0% | 34% | 77% | 34% | 77% | 55% | 8 |
-| lake | mountain | 0% | 0% | 51% | 0% | 51% | 31% | 8 |
-| lake | forest | 0% | 0% | 51% | 0% | 51% | 34% | 8 |
+| lake | coast | 0% | 0% | 52% | 0% | 52% | 34% | 8 |
+| lake | river | 0% | 34% | 78% | 34% | 78% | 56% | 8 |
+| lake | mountain | 0% | 0% | 52% | 0% | 52% | 33% | 8 |
+| lake | forest | 0% | 0% | 52% | 0% | 52% | 35% | 8 |
 
 ### Shapes tagged, by group
 
@@ -721,6 +721,151 @@ Main kinds: bank, reef, race.
 - **roads by coast**: bare 3 (e.g. `{evCoast} Anchorage`); of 3 (e.g. `Anchorage of the {evCoast}`); prep 3 (e.g. `Anchorage above the {evCoast}`); compound 3 (e.g. `{evCoastCompound} Anchorage`)
 - **channel by sea**: bare 1 (e.g. `{evSea} {nChartChannel}`); of 1 (e.g. `{nChartChannel} of the {evSea}`); prep 1 (e.g. `{nChartChannel} above the {evSea}`); compound 1 (e.g. `{evSeaCompound} {nChartChannel}`); prep2 1 (e.g. `{nChartChannel} over the {evSea}`)
 - **channel by coast**: bare 1 (e.g. `{evCoast} {nChartChannel}`); of 1 (e.g. `{nChartChannel} of the {evCoast}`); prep 1 (e.g. `{nChartChannel} above the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nChartChannel}`); prep2 1 (e.g. `{nChartChannel} over the {evCoast}`)
+
+## routeNames (route)
+
+Main kinds: space, road, trade.
+
+| Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
+|---|---|---|---|---|---|---|---|---|
+| space | mountain | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
+| space | forest | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
+| space | moor | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
+| space | river | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
+| space | hill | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
+| space | coast | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
+| space | desert | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
+| space | wetland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
+| space | grassland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
+| space | farmland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
+| road | mountain | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
+| road | forest | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
+| road | moor | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
+| road | river | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
+| road | hill | 0% | 1% | 88% | 1% | 86% | 83% | 5 |
+| road | coast | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
+| road | desert | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
+| road | wetland | 0% | 0% | 79% | 2% | 77% | 73% | 5 |
+| road | grassland | 0% | 0% | 79% | 2% | 77% | 72% | 5 |
+| road | farmland | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
+| trade | mountain | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
+| trade | forest | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
+| trade | moor | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
+| trade | river | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
+| trade | hill | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
+| trade | coast | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
+| trade | desert | 0% | 0% | 85% | 0% | 82% | 82% | 5 |
+| trade | wetland | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
+| trade | grassland | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
+| trade | farmland | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
+
+### Shapes tagged, by group
+
+- **hill** (3 patterns, 3 rows): `Road Under the Hill`, `The Barefoot Barrow Path`, `Hill Pilgrim Way`
+- **coast** (5 patterns, 6 rows): `Sea Road to {destination}`, `{nRouteB} Sea Road`, `Kelp Shore Track`, `Lake Shore Track`, `Lake Shore Way`
+- **river** (3 patterns, 3 rows): `River Road to {destination}`, `Hot Spring Path`, `Spring Path`
+- **wetland** (4 patterns, 5 rows): `Fen Causeway`, `Marsh Drove`, `Bog Causeway`, `Marsh Causeway`
+- **grassland** (2 patterns, 2 rows): `Wolds Way`, `High Pasture Track`
+- **moor** (2 patterns, 3 rows): `Peat Road`, `Heath Road`
+- **forest** (3 patterns, 3 rows): `Beech Wood Way`, `Forest Road`, `Forest Ridge Road`
+- **desert** (5 patterns, 5 rows): `Dune Track`, `Black Sand Way`, `Salt Road`, `Alpine Salt Road`, `Sand Track`
+- **farmland** (1 patterns, 1 rows): `Summer Farm Track`
+
+### New shapes (by form)
+
+300 new shapes.
+
+- **road by mountain**: bare 1 (e.g. `{evMountain} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evMountain}`); prep 1 (e.g. `{nRouteRoad} beyond the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evMountain}`)
+- **road by forest**: bare 1 (e.g. `{evForest} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evForest:pl}`); prep 1 (e.g. `{nRouteRoad} beyond the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evForest:pl}`)
+- **road by moor**: bare 1 (e.g. `{evMoor} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evMoor}`); prep 1 (e.g. `{nRouteRoad} beyond the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evMoor}`)
+- **road by river**: bare 1 (e.g. `{evRiver} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evRiver}`); prep 1 (e.g. `{nRouteRoad} beyond the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evRiver}`)
+- **road by hill**: bare 1 (e.g. `{evHill} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evHill}`); prep 1 (e.g. `{nRouteRoad} beyond the {evHill}`); compound 1 (e.g. `{evHillCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evHill}`)
+- **road by coast**: bare 1 (e.g. `{evCoast} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evCoast}`); prep 1 (e.g. `{nRouteRoad} beyond the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evCoast}`)
+- **road by desert**: bare 1 (e.g. `{evDesert} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evDesert}`); prep 1 (e.g. `{nRouteRoad} beyond the {evDesert}`); compound 1 (e.g. `{evDesertCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evDesert}`)
+- **road by wetland**: bare 1 (e.g. `{evWetland} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evWetland}`); prep 1 (e.g. `{nRouteRoad} beyond the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evWetland}`)
+- **road by grassland**: bare 1 (e.g. `{evGrassland} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evGrassland}`); prep 1 (e.g. `{nRouteRoad} beyond the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evGrassland}`)
+- **road by farmland**: bare 1 (e.g. `{evFarmland} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evFarmland}`); prep 1 (e.g. `{nRouteRoad} beyond the {evFarmland}`); compound 1 (e.g. `{evFarmlandCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evFarmland}`)
+- **trade by mountain**: bare 1 (e.g. `{evMountain} {nRouteTrade}`); of 1 (e.g. `{nRouteTrade} of the {evMountain}`); prep 1 (e.g. `{nRouteTrade} above the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nRouteTrade}`); prep2 1 (e.g. `{nRouteTrade} over the {evMountain}`)
+- **trade by forest**: bare 1 (e.g. `{evForest} {nRouteTrade}`); of 1 (e.g. `{nRouteTrade} of the {evForest:pl}`); prep 1 (e.g. `{nRouteTrade} above the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nRouteTrade}`); prep2 1 (e.g. `{nRouteTrade} over the {evForest:pl}`)
+- **trade by moor**: bare 1 (e.g. `{evMoor} {nRouteTrade}`); of 1 (e.g. `{nRouteTrade} of the {evMoor}`); prep 1 (e.g. `{nRouteTrade} above the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {nRouteTrade}`); prep2 1 (e.g. `{nRouteTrade} over the {evMoor}`)
+- **trade by river**: bare 1 (e.g. `{evRiver} {nRouteTrade}`); of 1 (e.g. `{nRouteTrade} of the {evRiver}`); prep 1 (e.g. `{nRouteTrade} above the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nRouteTrade}`); prep2 1 (e.g. `{nRouteTrade} over the {evRiver}`)
+- **trade by hill**: bare 1 (e.g. `{evHill} {nRouteTrade}`); of 1 (e.g. `{nRouteTrade} of the {evHill}`); prep 1 (e.g. `{nRouteTrade} above the {evHill}`); compound 1 (e.g. `{evHillCompound} {nRouteTrade}`); prep2 1 (e.g. `{nRouteTrade} over the {evHill}`)
+- **trade by coast**: bare 1 (e.g. `{evCoast} {nRouteTrade}`); of 1 (e.g. `{nRouteTrade} of the {evCoast}`); prep 1 (e.g. `{nRouteTrade} above the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nRouteTrade}`); prep2 1 (e.g. `{nRouteTrade} over the {evCoast}`)
+- **trade by desert**: bare 1 (e.g. `{evDesert} {nRouteTrade}`); of 1 (e.g. `{nRouteTrade} of the {evDesert}`); prep 1 (e.g. `{nRouteTrade} above the {evDesert}`); compound 1 (e.g. `{evDesertCompound} {nRouteTrade}`); prep2 1 (e.g. `{nRouteTrade} over the {evDesert}`)
+- **trade by wetland**: bare 1 (e.g. `{evWetland} {nRouteTrade}`); of 1 (e.g. `{nRouteTrade} of the {evWetland}`); prep 1 (e.g. `{nRouteTrade} above the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} {nRouteTrade}`); prep2 1 (e.g. `{nRouteTrade} over the {evWetland}`)
+- **trade by grassland**: bare 1 (e.g. `{evGrassland} {nRouteTrade}`); of 1 (e.g. `{nRouteTrade} of the {evGrassland}`); prep 1 (e.g. `{nRouteTrade} above the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nRouteTrade}`); prep2 1 (e.g. `{nRouteTrade} over the {evGrassland}`)
+- **trade by farmland**: bare 1 (e.g. `{evFarmland} {nRouteTrade}`); of 1 (e.g. `{nRouteTrade} of the {evFarmland}`); prep 1 (e.g. `{nRouteTrade} above the {evFarmland}`); compound 1 (e.g. `{evFarmlandCompound} {nRouteTrade}`); prep2 1 (e.g. `{nRouteTrade} over the {evFarmland}`)
+- **pilgrim by mountain**: bare 1 (e.g. `{evMountain} {nRoutePilgrim}`); of 1 (e.g. `{nRoutePilgrim} of the {evMountain}`); prep 1 (e.g. `{nRoutePilgrim} above the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nRoutePilgrim}`); prep2 1 (e.g. `{nRoutePilgrim} over the {evMountain}`)
+- **pilgrim by forest**: bare 1 (e.g. `{evForest} {nRoutePilgrim}`); of 1 (e.g. `{nRoutePilgrim} of the {evForest:pl}`); prep 1 (e.g. `{nRoutePilgrim} above the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nRoutePilgrim}`); prep2 1 (e.g. `{nRoutePilgrim} over the {evForest:pl}`)
+- **pilgrim by moor**: bare 1 (e.g. `{evMoor} {nRoutePilgrim}`); of 1 (e.g. `{nRoutePilgrim} of the {evMoor}`); prep 1 (e.g. `{nRoutePilgrim} above the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {nRoutePilgrim}`); prep2 1 (e.g. `{nRoutePilgrim} over the {evMoor}`)
+- **pilgrim by river**: bare 1 (e.g. `{evRiver} {nRoutePilgrim}`); of 1 (e.g. `{nRoutePilgrim} of the {evRiver}`); prep 1 (e.g. `{nRoutePilgrim} above the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nRoutePilgrim}`); prep2 1 (e.g. `{nRoutePilgrim} over the {evRiver}`)
+- **pilgrim by hill**: bare 1 (e.g. `{evHill} {nRoutePilgrim}`); of 1 (e.g. `{nRoutePilgrim} of the {evHill}`); prep 1 (e.g. `{nRoutePilgrim} above the {evHill}`); compound 1 (e.g. `{evHillCompound} {nRoutePilgrim}`); prep2 1 (e.g. `{nRoutePilgrim} over the {evHill}`)
+- **pilgrim by coast**: bare 1 (e.g. `{evCoast} {nRoutePilgrim}`); of 1 (e.g. `{nRoutePilgrim} of the {evCoast}`); prep 1 (e.g. `{nRoutePilgrim} above the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nRoutePilgrim}`); prep2 1 (e.g. `{nRoutePilgrim} over the {evCoast}`)
+- **pilgrim by desert**: bare 1 (e.g. `{evDesert} {nRoutePilgrim}`); of 1 (e.g. `{nRoutePilgrim} of the {evDesert}`); prep 1 (e.g. `{nRoutePilgrim} above the {evDesert}`); compound 1 (e.g. `{evDesertCompound} {nRoutePilgrim}`); prep2 1 (e.g. `{nRoutePilgrim} over the {evDesert}`)
+- **pilgrim by wetland**: bare 1 (e.g. `{evWetland} {nRoutePilgrim}`); of 1 (e.g. `{nRoutePilgrim} of the {evWetland}`); prep 1 (e.g. `{nRoutePilgrim} above the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} {nRoutePilgrim}`); prep2 1 (e.g. `{nRoutePilgrim} over the {evWetland}`)
+- **pilgrim by grassland**: bare 1 (e.g. `{evGrassland} {nRoutePilgrim}`); of 1 (e.g. `{nRoutePilgrim} of the {evGrassland}`); prep 1 (e.g. `{nRoutePilgrim} above the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nRoutePilgrim}`); prep2 1 (e.g. `{nRoutePilgrim} over the {evGrassland}`)
+- **pilgrim by farmland**: bare 1 (e.g. `{evFarmland} {nRoutePilgrim}`); of 1 (e.g. `{nRoutePilgrim} of the {evFarmland}`); prep 1 (e.g. `{nRoutePilgrim} above the {evFarmland}`); compound 1 (e.g. `{evFarmlandCompound} {nRoutePilgrim}`); prep2 1 (e.g. `{nRoutePilgrim} over the {evFarmland}`)
+- **military by mountain**: bare 1 (e.g. `{evMountain} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evMountain}`); prep 1 (e.g. `{nRouteRoad} beyond the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evMountain}`)
+- **military by forest**: bare 1 (e.g. `{evForest} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evForest:pl}`); prep 1 (e.g. `{nRouteRoad} beyond the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evForest:pl}`)
+- **military by moor**: bare 1 (e.g. `{evMoor} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evMoor}`); prep 1 (e.g. `{nRouteRoad} beyond the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evMoor}`)
+- **military by river**: bare 1 (e.g. `{evRiver} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evRiver}`); prep 1 (e.g. `{nRouteRoad} beyond the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evRiver}`)
+- **military by hill**: bare 1 (e.g. `{evHill} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evHill}`); prep 1 (e.g. `{nRouteRoad} beyond the {evHill}`); compound 1 (e.g. `{evHillCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evHill}`)
+- **military by coast**: bare 1 (e.g. `{evCoast} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evCoast}`); prep 1 (e.g. `{nRouteRoad} beyond the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evCoast}`)
+- **military by desert**: bare 1 (e.g. `{evDesert} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evDesert}`); prep 1 (e.g. `{nRouteRoad} beyond the {evDesert}`); compound 1 (e.g. `{evDesertCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evDesert}`)
+- **military by wetland**: bare 1 (e.g. `{evWetland} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evWetland}`); prep 1 (e.g. `{nRouteRoad} beyond the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evWetland}`)
+- **military by grassland**: bare 1 (e.g. `{evGrassland} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evGrassland}`); prep 1 (e.g. `{nRouteRoad} beyond the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evGrassland}`)
+- **military by farmland**: bare 1 (e.g. `{evFarmland} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evFarmland}`); prep 1 (e.g. `{nRouteRoad} beyond the {evFarmland}`); compound 1 (e.g. `{evFarmlandCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} by the {evFarmland}`)
+- **drove by mountain**: bare 1 (e.g. `{evMountain} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evMountain}`); prep 1 (e.g. `{nRouteRoad} beside the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} below the {evMountain}`)
+- **drove by forest**: bare 1 (e.g. `{evForest} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evForest:pl}`); prep 1 (e.g. `{nRouteRoad} beside the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} below the {evForest:pl}`)
+- **drove by moor**: bare 1 (e.g. `{evMoor} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evMoor}`); prep 1 (e.g. `{nRouteRoad} beside the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} below the {evMoor}`)
+- **drove by river**: bare 1 (e.g. `{evRiver} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evRiver}`); prep 1 (e.g. `{nRouteRoad} beside the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} below the {evRiver}`)
+- **drove by hill**: bare 1 (e.g. `{evHill} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evHill}`); prep 1 (e.g. `{nRouteRoad} beside the {evHill}`); compound 1 (e.g. `{evHillCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} below the {evHill}`)
+- **drove by coast**: bare 1 (e.g. `{evCoast} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evCoast}`); prep 1 (e.g. `{nRouteRoad} beside the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} below the {evCoast}`)
+- **drove by desert**: bare 1 (e.g. `{evDesert} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evDesert}`); prep 1 (e.g. `{nRouteRoad} beside the {evDesert}`); compound 1 (e.g. `{evDesertCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} below the {evDesert}`)
+- **drove by wetland**: bare 1 (e.g. `{evWetland} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evWetland}`); prep 1 (e.g. `{nRouteRoad} beside the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} below the {evWetland}`)
+- **drove by grassland**: bare 1 (e.g. `{evGrassland} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evGrassland}`); prep 1 (e.g. `{nRouteRoad} beside the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} below the {evGrassland}`)
+- **drove by farmland**: bare 1 (e.g. `{evFarmland} {nRouteRoad}`); of 1 (e.g. `{nRouteRoad} of the {evFarmland}`); prep 1 (e.g. `{nRouteRoad} beside the {evFarmland}`); compound 1 (e.g. `{evFarmlandCompound} {nRouteRoad}`); prep2 1 (e.g. `{nRouteRoad} below the {evFarmland}`)
+- **sea by mountain**: bare 1 (e.g. `{evMountain} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evMountain}`); prep 1 (e.g. `{nRouteB} beside the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evMountain}`)
+- **sea by forest**: bare 1 (e.g. `{evForest} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evForest:pl}`); prep 1 (e.g. `{nRouteB} beside the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evForest:pl}`)
+- **sea by moor**: bare 1 (e.g. `{evMoor} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evMoor}`); prep 1 (e.g. `{nRouteB} beside the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evMoor}`)
+- **sea by river**: bare 1 (e.g. `{evRiver} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evRiver}`); prep 1 (e.g. `{nRouteB} beside the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evRiver}`)
+- **sea by hill**: bare 1 (e.g. `{evHill} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evHill}`); prep 1 (e.g. `{nRouteB} beside the {evHill}`); compound 1 (e.g. `{evHillCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evHill}`)
+- **sea by coast**: bare 1 (e.g. `{evCoast} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evCoast}`); prep 1 (e.g. `{nRouteB} beside the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evCoast}`)
+- **sea by desert**: bare 1 (e.g. `{evDesert} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evDesert}`); prep 1 (e.g. `{nRouteB} beside the {evDesert}`); compound 1 (e.g. `{evDesertCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evDesert}`)
+- **sea by wetland**: bare 1 (e.g. `{evWetland} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evWetland}`); prep 1 (e.g. `{nRouteB} beside the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evWetland}`)
+- **sea by grassland**: bare 1 (e.g. `{evGrassland} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evGrassland}`); prep 1 (e.g. `{nRouteB} beside the {evGrassland}`); compound 1 (e.g. `{evGrasslandCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evGrassland}`)
+- **sea by farmland**: bare 1 (e.g. `{evFarmland} {nRouteB}`); of 1 (e.g. `{nRouteB} of the {evFarmland}`); prep 1 (e.g. `{nRouteB} beside the {evFarmland}`); compound 1 (e.g. `{evFarmlandCompound} {nRouteB}`); prep2 1 (e.g. `{nRouteB} below the {evFarmland}`)
+
+## sacredPlaces (sacred)
+
+Main kinds: place.
+
+| Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
+|---|---|---|---|---|---|---|---|---|
+| place | mountain | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
+| place | forest | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
+| place | river | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
+| place | hill | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
+| place | coast | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
+| place | moor | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
+| place | wetland | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
+| place | desert | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
+
+### Shapes tagged, by group
+
+
+### New shapes (by form)
+
+40 new shapes.
+
+- **sacred by mountain**: bare 1 (e.g. `{evMountain} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evMountain}`); prep 1 (e.g. `{sacredLand} beside the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evMountain}`)
+- **sacred by forest**: bare 1 (e.g. `{evForest} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evForest:pl}`); prep 1 (e.g. `{sacredLand} beside the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evForest:pl}`)
+- **sacred by river**: bare 1 (e.g. `{evRiver} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evRiver}`); prep 1 (e.g. `{sacredLand} beside the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evRiver}`)
+- **sacred by hill**: bare 1 (e.g. `{evHill} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evHill}`); prep 1 (e.g. `{sacredLand} beside the {evHill}`); compound 1 (e.g. `{evHillCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evHill}`)
+- **sacred by coast**: bare 1 (e.g. `{evCoast} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evCoast}`); prep 1 (e.g. `{sacredLand} beside the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evCoast}`)
+- **sacred by moor**: bare 1 (e.g. `{evMoor} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evMoor}`); prep 1 (e.g. `{sacredLand} beside the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evMoor}`)
+- **sacred by wetland**: bare 1 (e.g. `{evWetland} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evWetland}`); prep 1 (e.g. `{sacredLand} beside the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evWetland}`)
+- **sacred by desert**: bare 1 (e.g. `{evDesert} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evDesert}`); prep 1 (e.g. `{sacredLand} beside the {evDesert}`); compound 1 (e.g. `{evDesertCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evDesert}`)
 
 ## lands (lands)
 

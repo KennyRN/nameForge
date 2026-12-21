@@ -4,11 +4,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { generateAny, withPlanHook } from "../../tests/helpers/generate";
 import { MODULES, SECOND_CULTURE, SKIP_KINDS, POLITICAL_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS } from "../tables/tagging/evokers.mjs";
-import { targetKinds } from "../tables/tagging/share.mjs";
+import { inModule, kindOfRow, kindsOf, targetKinds } from "../tables/tagging/share.mjs";
 import { SHAPE_SHARE } from "../tables/tagging/newShapes.mjs";
 
 const load = (n: string) => JSON.parse(readFileSync(`src/data/tables/${n}.json`, "utf8"));
-const shapes = load("shapes").shapes as { p: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; list?: number }[];
+const shapes = load("shapes").shapes as { p: string; kind?: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; list?: number }[];
 const tags = load("tags") as { neighbours: Record<string, string[]> };
 const config = load("config");
 const weightsFile = "scripts/tables/tagging/weights.json";
@@ -21,15 +21,15 @@ const unreachable: string[] = [];
 const only = process.argv[2];
 for (const [module, { setting }] of Object.entries(MODULES)) {
   if (only && only !== module) continue;
-  for (const kind of Object.values(config[MODULES[module as keyof typeof MODULES].file].modules[module].kinds as { key: string }[]).map((k) => k.key)) {
+  for (const kind of (kindsOf(module, config) as { key: string }[]).map((k) => k.key)) {
     if (SKIP_KINDS.has(kind) || (POLITICAL_KINDS as Record<string, Set<string>>)[module]?.has(kind)) continue;
     for (const neighbour of tags.neighbours[setting]) {
       if (MODULES[module as keyof typeof MODULES].file !== "waters" && WATER_KINDS.has(kind) && WATER_SKIP_NEIGHBOURS.has(neighbour)) continue;
-      const mine = shapes.filter((r) => !r.list && first(r) === setting && r.feature[0] === kind && r.onlyWith?.includes(neighbour));
+      const mine = shapes.filter((r) => inModule(r, module) && kindOfRow(r, module) === kind && r.onlyWith?.includes(neighbour));
       if (mine.length === 0) continue;
       const rawNew = mine.reduce((a, r) => a + r.w, 0);
       const newPatterns = new Set(mine.map((r) => `${kind}|${r.p}`));
-      const oldFit = new Set(shapes.filter((r) => !r.list && first(r) === setting && r.feature[0] === kind && !r.onlyWith && r.setting[neighbour] !== undefined).map((r) => `${kind}|${r.p}`));
+      const oldFit = new Set(shapes.filter((r) => inModule(r, module) && kindOfRow(r, module) === kind && !r.onlyWith && r.setting[neighbour] !== undefined).map((r) => `${kind}|${r.p}`));
       let scale = 0;
       for (const culture of ["norman-british", SECOND_CULTURE]) {
         let seen: [string, number, boolean, boolean][] | undefined;

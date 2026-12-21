@@ -480,6 +480,9 @@ function shapesFor(ctx: Ctx, kind: DeityKind, forms?: string[], only?: string): 
   return balanceSignature(live, (s) => isOwnSig(s, ctx.culture), undefined, ctx.culture, "deityNames");
 }
 
+/** Brief 8 §28 (milestone 5C) test seam, as wildsHooks.onPlans: the weights of the shapes a name is drawn from, "kind|pattern", the weight, whether it is the culture's signature shape and whether it is region-bound (never, here). */
+export const deitiesHooks: { onPlans?: (plans: [string, number, boolean, boolean][]) => void } = {};
+
 /** One deity title with these forms (back-links, sacred places). */
 function deityTitleIn(ctx: Ctx, forms: string[]): string | undefined {
   for (let i = 0; i < 20; i++) {
@@ -601,6 +604,7 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
       if (!extra.domain) ctx.domain = chosenDomain ?? pickWeighted(domainWeights(ctx), rng)!;
       const routed = routePlans(shapesFor(ctx, kind, options.forms, options.shape), (x) => x, { era, fantastic, culture: ctx.culture }, rng);
       ctx.route = routed.route;
+      deitiesHooks.onPlans?.(routed.list.map(([x, w]) => [`${kind}|${x.p}`, w, isOwnSig(x, ctx.culture), false] as [string, number, boolean, boolean]));
       const s = pickWeighted(routed.list, rng);
       if (!s) return undefined;
       ctx.shape = s;

@@ -6,16 +6,37 @@ import { MODULES, SKIP_KINDS, POLITICAL_KINDS } from "./evokers.mjs";
 const load = (name) => JSON.parse(readFileSync(`src/data/tables/${name}.json`, "utf8"));
 
 export const firstSetting = (row) => Object.keys(row.setting)[0];
+let LISTS;
+/** The list names of tags.json, in order (the build sets them before the tags are written). */
+export const setLists = (lists) => { LISTS = lists; };
+export const listNames = () => (LISTS ??= load("tags").lists);
+/** Whether a shape row is one of a module's: its first setting is the module's, and a module of source lists (`lists`) takes the rows of those lists, the others the rows of none. */
+export function inModule(r, module) {
+  const m = MODULES[module];
+  if (firstSetting(r) !== m.setting) return false;
+  if (!m.lists) return r.list === undefined;
+  return r.list !== undefined && new RegExp(m.lists).test(listNames()[r.list]);
+}
+/** The kind a row is for: a source-list module's rows name it in `kind`, the others in their feature. */
+export const kindOfRow = (r, module) => (MODULES[module].lists ? r.kind ?? r.feature[0] : r.feature[0]);
+/** A row every culture may draw (no `c`, a base row, or only exclusions in `c`, which weightsOf then applies to the culture). */
+export const isShared = (r) => !r.c || r.base || r.c.every((x) => x.startsWith("!"));
 export const fitsSetting = (row, setting) => row.setting[setting] !== undefined || (row.onlyWith ?? []).includes(setting);
 
 /** The module's kinds, with their weights, as its configuration lists them. */
-export const kindsOf = (module, config = load("config")) => config[MODULES[module].file].modules[module].kinds;
+export const kindsOf = (module, config = load("config")) => {
+  const file = MODULES[module].file;
+  // The route kinds live in config.routes.kinds, weighted by their eras (the module has no `modules` entry).
+  if (MODULES[module].lists) return [{ key: MODULES[module].row.kind, weight: 1 }];
+  if (file === "routes") return config.routes.kinds.map((k) => ({ ...k, weight: Object.values(k.era ?? {}).reduce((a, b) => a + b, 0) }));
+  return config[file].modules[module].kinds;
+};
 
 /** The module's three main kinds: the heaviest by the module's own kind weights, ties broken by the weight of the kind's shared shapes. */
 export function mainKinds(module, shapes = load("shapes").shapes, config = load("config")) {
   const setting = MODULES[module].setting;
   const shared = {};
-  for (const r of shapes) if (r.list === undefined && firstSetting(r) === setting && (!r.c || r.base) && !r.onlyWith) shared[r.feature[0]] = (shared[r.feature[0]] ?? 0) + (r.w ?? 0);
+  for (const r of shapes) if (inModule(r, module) && isShared(r) && !r.onlyWith) shared[kindOfRow(r, module)] = (shared[kindOfRow(r, module)] ?? 0) + (r.w ?? 0);
   return [...kindsOf(module, config)].sort((a, b) => b.weight - a.weight || (shared[b.key] ?? 0) - (shared[a.key] ?? 0)).slice(0, 3).map((k) => k.key);
 }
 
@@ -23,7 +44,7 @@ export function mainKinds(module, shapes = load("shapes").shapes, config = load(
 export function targetKinds(module, shapes = load("shapes").shapes, config = load("config")) {
   const setting = MODULES[module].setting;
   const count = {};
-  for (const r of shapes) if (r.list === undefined && firstSetting(r) === setting && !r.onlyWith) count[r.feature[0]] = (count[r.feature[0]] ?? 0) + 1;
+  for (const r of shapes) if (inModule(r, module) && !r.onlyWith) count[kindOfRow(r, module)] = (count[kindOfRow(r, module)] ?? 0) + 1;
   return [...new Set([...mainKinds(module, shapes, config), ...kindsOf(module, config).map((k) => k.key).filter((k) => (count[k] ?? 0) >= 20)])].filter((k) => !SKIP_KINDS.has(k) && !POLITICAL_KINDS[module]?.has(k));
 }
 
@@ -32,9 +53,10 @@ export function weightsOf(module, kind, neighbour, culture, shapes = load("shape
   const setting = MODULES[module].setting;
   let total = 0, fit = 0;
   for (const r of shapes) {
-    if (r.list !== undefined || firstSetting(r) !== setting || r.feature[0] !== kind) continue;
+    if (!inModule(r, module) || kindOfRow(r, module) !== kind) continue;
     if (r.onlyWith && !r.onlyWith.includes(neighbour)) continue;
-    const shared = !r.c || r.base;
+    const shared = isShared(r);
+    if (r.c?.some((x) => x === `!${culture}`)) continue;
     if (!shared && !(culture && r.c.includes(culture))) continue;
     total += r.w ?? 0;
     if (fitsSetting(r, neighbour) && neighbour !== setting) fit += r.w ?? 0;

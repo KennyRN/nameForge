@@ -28,7 +28,7 @@ test("tableData: the base shapes of every module and kind are the old lists, in 
   }
   assert.equal(stable(WATERS_FILE.hyper.shapes), stable(T.hyper.shapes));
   assert.deepEqual(Object.keys(WATERS_FILE.hyper.shapes), Object.keys(T.hyper.shapes));
-  assert.equal(stable(ROUTE_FILE.shapes), stable(R.shapes));
+  assert.equal(stable(withoutExt({ routes: ROUTE_FILE.shapes as never }).routes), stable(R.shapes));
   assert.deepEqual(Object.keys(ROUTE_FILE.shapes), Object.keys(R.shapes));
 });
 
@@ -117,10 +117,12 @@ test("tableData: the urban files and north5b.json come out as the old files gave
 
 test("tableData: deity-names.json comes out as the old file, each kind's shapes in their old order (the sacred places' shapes are rows)", () => {
   const was = old("deity-names");
-  const sh = (d: { shapes: { kind: string }[] }, kind: string) => d.shapes.filter((s) => s.kind === kind);
+  // Milestone 5C (§32): the sacred places' shapes written for the extras link (they name an evoking pool, and are drawn only while an extra is chosen) are new, so the old file is compared without them.
+  const isNew = (s: { p?: string }) => /\{ev[A-Z]/.test(s.p ?? "");
+  const sh = (d: { shapes: { kind: string }[] }, kind: string) => d.shapes.filter((s) => s.kind === kind && !isNew(s));
   assert.equal(stable({ ...DEITY_FILE, shapes: 0 }), stable({ ...was, shapes: 0 }));
   for (const kind of ["deity", "pantheon", "place"]) assert.equal(stable(sh(DEITY_FILE as never, kind)), stable(sh(was, kind)), kind);
-  assert.equal(DEITY_FILE.shapes.length, was.shapes.length);
+  assert.equal(DEITY_FILE.shapes.filter((s: { p?: string }) => !isNew(s)).length, was.shapes.length);
 });
 
 test("tableData: biomes.json comes out as the old file: the definitions from tags.json, the word lists from the word rows, in order", () => {

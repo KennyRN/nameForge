@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { EVOKERS, MODULES, compoundPool } from "../scripts/tables/tagging/evokers.mjs";
-import { WILDS_FILE, PLACES_FILE, WATERS_FILE, withExtras } from "../src/tableData";
+import { WILDS_FILE, PLACES_FILE, WATERS_FILE, ROUTE_FILE, DEITY_FILE, withExtras } from "../src/tableData";
 import { FICTION_NAMES, isRealGroup, isRealPlace, isRealTownName, containsRealGroup } from "../src/realPlaces";
 
 type Row = { id: string; p: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; f?: string; list?: number };
@@ -19,8 +19,10 @@ test("every new shape names its neighbour, and has no weight unless that extra i
   const files = { wilds: WILDS_FILE.shapes as Record<string, Record<string, { p: string; f?: string; w: number }[]>>, places: PLACES_FILE.shapes as Record<string, Record<string, { p: string; f?: string; w: number }[]>>, waters: WATERS_FILE.shapes as Record<string, Record<string, { p: string; f?: string; w: number }[]>> };
   let seen = 0;
   for (const [module, { file }] of Object.entries(MODULES)) {
-    for (const list of Object.values(files[file as "wilds" | "places" | "waters"][module])) for (const s of list) {
-      if (s.f !== "ext") continue;
+    // The route shapes are lists by kind; a module of source lists (sacred places) has its rows in the deities file's one list, and its new rows are the ones that name an evoking pool.
+    const lists = file === "routes" ? Object.values(ROUTE_FILE.shapes as Record<string, { p: string; f?: string; w: number }[]>) : file === "deities" ? [(DEITY_FILE.shapes as { p: string; f?: string; w: number; kind?: string }[]).filter((x) => x.kind === "place")] : Object.values(files[file as "wilds" | "places" | "waters"][module]);
+    for (const list of lists) for (const s of list) {
+      if (s.f !== "ext" && !(file === "deities" && /\{ev[A-Z]/.test(s.p))) continue;
       seen++;
       const n = neighbourOf(s.p);
       assert.ok(n, `${module}: ${s.p} names its neighbour`);
