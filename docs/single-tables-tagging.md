@@ -856,16 +856,16 @@ Main kinds: place.
 
 ### New shapes (by form)
 
-40 new shapes.
+120 new shapes.
 
-- **sacred by mountain**: bare 1 (e.g. `Hallowed {evMountain} {sacredLand}`); of 1 (e.g. `Shrine of the {evMountain}`); prep 1 (e.g. `Sacred {sacredLand} above the {evMountain}`); compound 1 (e.g. `{evMountainCompound} Shrine`); prep2 1 (e.g. `Hallowed {sacredLand} over the {evMountain}`)
-- **sacred by forest**: bare 1 (e.g. `Blessed {evForest} {sacredLand}`); of 1 (e.g. `Sanctuary of the {evForest:pl}`); prep 1 (e.g. `Holy {sacredLand} beside the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} Sanctuary`); prep2 1 (e.g. `Blessed {sacredLand} below the {evForest:pl}`)
-- **sacred by river**: bare 1 (e.g. `Sacred {evRiver} {sacredLand}`); of 1 (e.g. `Shrine of the {evRiver}`); prep 1 (e.g. `Hallowed {sacredLand} beyond the {evRiver}`); compound 1 (e.g. `{evRiverCompound} Shrine`); prep2 1 (e.g. `Sacred {sacredLand} by the {evRiver}`)
-- **sacred by hill**: bare 1 (e.g. `Holy {evHill} {sacredLand}`); of 1 (e.g. `Sanctuary of the {evHill}`); prep 1 (e.g. `Blessed {sacredLand} above the {evHill}`); compound 1 (e.g. `{evHillCompound} Sanctuary`); prep2 1 (e.g. `Holy {sacredLand} over the {evHill}`)
-- **sacred by coast**: bare 1 (e.g. `Hallowed {evCoast} {sacredLand}`); of 1 (e.g. `Shrine of the {evCoast}`); prep 1 (e.g. `Sacred {sacredLand} beside the {evCoast}`); compound 1 (e.g. `{evCoastCompound} Shrine`); prep2 1 (e.g. `Hallowed {sacredLand} below the {evCoast}`)
-- **sacred by moor**: bare 1 (e.g. `Blessed {evMoor} {sacredLand}`); of 1 (e.g. `Sanctuary of the {evMoor}`); prep 1 (e.g. `Holy {sacredLand} beyond the {evMoor}`); compound 1 (e.g. `{evMoorCompound} Sanctuary`); prep2 1 (e.g. `Blessed {sacredLand} by the {evMoor}`)
-- **sacred by wetland**: bare 1 (e.g. `Sacred {evWetland} {sacredLand}`); of 1 (e.g. `Shrine of the {evWetland}`); prep 1 (e.g. `Hallowed {sacredLand} above the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} Shrine`); prep2 1 (e.g. `Sacred {sacredLand} over the {evWetland}`)
-- **sacred by desert**: bare 1 (e.g. `Holy {evDesert} {sacredLand}`); of 1 (e.g. `Sanctuary of the {evDesert}`); prep 1 (e.g. `Blessed {sacredLand} beside the {evDesert}`); compound 1 (e.g. `{evDesertCompound} Sanctuary`); prep2 1 (e.g. `Holy {sacredLand} below the {evDesert}`)
+- **sacred by mountain**: bare 3 (e.g. `Holy {evMountain} {sacredLand}`); of 3 (e.g. `Shrine of the {evMountain}`); prep 3 (e.g. `Sacred {sacredLand} above the {evMountain}`); prep2 3 (e.g. `Blessed {sacredLand} over the {evMountain}`); compound 3 (e.g. `{evMountainCompound} Shrine`)
+- **sacred by forest**: bare 3 (e.g. `Hallowed {evForest} {sacredLand}`); of 3 (e.g. `Sanctuary of the {evForest:pl}`); prep 3 (e.g. `Holy {sacredLand} beside the {evForest:pl}`); prep2 3 (e.g. `Sacred {sacredLand} below the {evForest:pl}`); compound 3 (e.g. `{evForestCompound} Shrine`)
+- **sacred by river**: bare 3 (e.g. `Blessed {evRiver} {sacredLand}`); of 3 (e.g. `Sanctuary of the {evRiver}`); prep 3 (e.g. `Hallowed {sacredLand} beyond the {evRiver}`); prep2 3 (e.g. `Holy {sacredLand} by the {evRiver}`); compound 3 (e.g. `{evRiverCompound} Shrine`)
+- **sacred by hill**: bare 3 (e.g. `Sacred {evHill} {sacredLand}`); of 3 (e.g. `Shrine of the {evHill}`); prep 3 (e.g. `Blessed {sacredLand} above the {evHill}`); prep2 3 (e.g. `Hallowed {sacredLand} over the {evHill}`); compound 3 (e.g. `{evHillCompound} Sanctuary`)
+- **sacred by coast**: bare 3 (e.g. `Holy {evCoast} {sacredLand}`); of 3 (e.g. `Shrine of the {evCoast}`); prep 3 (e.g. `Sacred {sacredLand} beside the {evCoast}`); prep2 3 (e.g. `Blessed {sacredLand} below the {evCoast}`); compound 3 (e.g. `{evCoastCompound} Shrine`)
+- **sacred by moor**: bare 3 (e.g. `Hallowed {evMoor} {sacredLand}`); of 3 (e.g. `Sanctuary of the {evMoor}`); prep 3 (e.g. `Holy {sacredLand} beyond the {evMoor}`); prep2 3 (e.g. `Sacred {sacredLand} by the {evMoor}`); compound 3 (e.g. `{evMoorCompound} Shrine`)
+- **sacred by wetland**: bare 3 (e.g. `Blessed {evWetland} {sacredLand}`); of 3 (e.g. `Sanctuary of the {evWetland}`); prep 3 (e.g. `Hallowed {sacredLand} above the {evWetland}`); prep2 3 (e.g. `Holy {sacredLand} over the {evWetland}`); compound 3 (e.g. `{evWetlandCompound} Shrine`)
+- **sacred by desert**: bare 3 (e.g. `Sacred {evDesert} {sacredLand}`); of 3 (e.g. `Shrine of the {evDesert}`); prep 3 (e.g. `Blessed {sacredLand} beside the {evDesert}`); prep2 3 (e.g. `Hallowed {sacredLand} below the {evDesert}`); compound 3 (e.g. `{evDesertCompound} Sanctuary`)
 
 ## lands (lands)
 

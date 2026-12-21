@@ -8,7 +8,7 @@ import { inModule, kindOfRow, kindsOf, targetKinds } from "../tables/tagging/sha
 import { SHAPE_SHARE } from "../tables/tagging/newShapes.mjs";
 
 const load = (n: string) => JSON.parse(readFileSync(`src/data/tables/${n}.json`, "utf8"));
-const shapes = load("shapes").shapes as { p: string; kind?: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; list?: number }[];
+const shapes = load("shapes").shapes as { p: string; kind?: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; list?: number; c?: string[] }[];
 const tags = load("tags") as { neighbours: Record<string, string[]> };
 const config = load("config");
 const weightsFile = "scripts/tables/tagging/weights.json";
@@ -30,7 +30,9 @@ for (const [module, { setting }] of Object.entries(MODULES)) {
       if (MODULES[module as keyof typeof MODULES].file !== "waters" && WATER_KINDS.has(kind) && WATER_SKIP_NEIGHBOURS.has(neighbour)) continue;
       const mine = shapes.filter((r) => inModule(r, module) && kindOfRow(r, module) === kind && r.onlyWith?.includes(neighbour));
       if (mine.length === 0) continue;
-      const rawNew = mine.reduce((a, r) => a + r.w, 0);
+      // A sacred cell has rows for three groups of cultures (§34.2): a culture reads the rows that admit it, so the cell's weight is the most any one culture gets.
+      const admits = (r: { c?: string[] }, culture: string) => { const pos = (r.c ?? []).filter((x) => !x.startsWith("!")); return (pos.length === 0 || pos.includes(culture)) && !(r.c ?? []).includes(`!${culture}`); };
+      const rawNew = (MODULES[module as keyof typeof MODULES] as { holy?: boolean }).holy ? Math.max(...["norman-british", SECOND_CULTURE].map((c) => mine.filter((r) => admits(r as never, c)).reduce((a, r) => a + r.w, 0))) : mine.reduce((a, r) => a + r.w, 0);
       const newPatterns = new Set(mine.map((r) => `${kind}|${r.p}`));
       const oldFit = new Set(shapes.filter((r) => inModule(r, module) && kindOfRow(r, module) === kind && !r.onlyWith && r.setting[neighbour] !== undefined).map((r) => `${kind}|${r.p}`));
       let scale = 0;

@@ -4,7 +4,7 @@
 // The nouns are the module's own: the words its present shared shapes put after a slot. The weights give the neighbour's shapes about as much weight as the rest of the kind has, so that with the
 // boost and the source route stepping back, most names lean (§28.2).
 import { readFileSync } from "node:fs";
-import { MODULES, EVOKERS, POLITICAL_KINDS, dialectCultures, dialectExclusions, allCultures, SKIP_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS, SECOND_CULTURE, slotOf, slotAfterThe, compoundPool } from "./evokers.mjs";
+import { MODULES, BRITISH_GROUP, EVOKERS, POLITICAL_KINDS, dialectCultures, dialectExclusions, allCultures, SKIP_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS, SECOND_CULTURE, slotOf, slotAfterThe, compoundPool } from "./evokers.mjs";
 import { kindsOf, targetKinds, weightsOf, firstSetting, inModule, kindOfRow, isShared, listNames } from "./share.mjs";
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -14,7 +14,14 @@ export const SHAPE_SHARE = 0.85;
 /** The first guess at a cell's weight, before it is calibrated: as much as the rest of the kind. */
 export const GAIN = 1.1;
 const calibrated = (() => { try { return JSON.parse(readFileSync("scripts/tables/tagging/weights.json", "utf8")).cells; } catch { return {}; } })();
-const HOLY_ADJ = ["Holy", "Hallowed", "Blessed", "Sacred"], HOLY_NOUN = ["Shrine", "Sanctuary"];
+// §33.2 and §34.2: a sacred place's new shapes each carry a sacred word, spread so none holds more than a quarter of a culture's 40 (Shrine at most 10, Hallowed and Blessed 8 for the British group),
+// Shrine leaning to the East Asian cultures and Hallowed and Blessed to the British group by weight. A cell has five slots (adjective, noun, adjective, adjective, noun); the words go round in the patterns below.
+const HOLY_GROUPS = [
+  { name: "east", c: ["chinese", "japanese", "korean"], adj: ["Holy", "Sacred", "Blessed", "Hallowed"], noun: ["Shrine", "Shrine", "Sanctuary", "Shrine", "Sanctuary", "Shrine", "Shrine", "Sanctuary"], prefer: ["Shrine"] },
+  { name: "british", c: BRITISH_GROUP, adj: ["Hallowed", "Blessed", "Holy", "Hallowed", "Blessed", "Sacred"], noun: ["Shrine", "Sanctuary"], prefer: ["Hallowed", "Blessed"] },
+  { name: "other", c: undefined, adj: ["Sacred", "Holy", "Hallowed", "Blessed"], noun: ["Sanctuary", "Shrine"], prefer: [] },
+];
+const PREFERRED = 2;
 const FORMS = ["bare", "of", "prep", "compound"];
 
 /** A module kind's nouns: the words after a slot in its shared shapes (not region-bound, not an evoking word), the heaviest three. */
@@ -79,6 +86,10 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
         const have = Math.max(...[culture, SECOND_CULTURE].map((c) => weightsOf(module, kind, neighbour, c, rows).fit));
         const need = calibrated[`${module}|${kind}|${neighbour}`] ?? Math.max(0, rest * GAIN - have);
         if (need === 0) continue;
+        if (MODULES[module].holy) {
+          out.push(...holyRows({ module, kind, neighbour, main, need, nouns: nouns[0], kindIndex, ni: neighbours[main].indexOf(neighbour), eras }));
+          continue;
+        }
         // A pooled kind has one noun (the culture's pool) and two prepositions; a kind without a pool has its own literal nouns (three at most), each in the four forms.
         const forms = pool ? [...FORMS, "prep2"] : FORMS;
         const per = need / (nouns.length * forms.length);
@@ -92,11 +103,6 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
             prep2: prep(pool ? 2 * (kindIndex % 3) + 1 : i),
             compound: `${the}{${compoundPool(neighbour)}} ${noun}`,
           };
-          // §33.2: a sacred place's new shapes all carry a sacred word, so they read as sacred and not as plain landscape.
-          if (MODULES[module].holy) {
-            const ni = neighbours[main].indexOf(neighbour), adj = HOLY_ADJ[(ni + kindIndex) % HOLY_ADJ.length], adj2 = HOLY_ADJ[(ni + kindIndex + 2) % HOLY_ADJ.length], shrine = HOLY_NOUN[ni % HOLY_NOUN.length];
-            Object.assign(patterns, { bare: `${adj} ${slotOf(neighbour)} ${noun}`, of: `${shrine} of the ${slotAfterThe(neighbour)}`, prep: `${adj2} ${noun} ${PREPS[2 * (ni % 3)]} the ${slotAfterThe(neighbour)}`, prep2: `${adj} ${noun} ${PREPS[2 * (ni % 3) + 1]} the ${slotAfterThe(neighbour)}`, compound: `{${compoundPool(neighbour)}} ${shrine}` });
-          }
           for (const form of forms) {
             const row = { id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: patterns[form], feature: [MODULES[module].feature ?? kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}), ...(!pool && dialectExclusions(noun, MODULES[module].file) ? { base: true, c: dialectExclusions(noun, MODULES[module].file) } : {}) };
             // A module of source lists puts its rows in a list of its own file, with the fields that file's rows carry.
@@ -124,4 +130,28 @@ export function evokerWords() {
     for (const w of compounds) out.push({ id: `tagging.${compoundPool(setting)}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [compoundPool(setting)], setting: { [setting]: 1 }, ...some(w) });
   }
   return out;
+}
+
+/** §34.2: the five shapes of a sacred cell, in three groups of cultures, each with its own sacred words. */
+function holyRows({ module, kind, neighbour, main, need, nouns: noun, kindIndex, ni, eras }) {
+  const all = HOLY_GROUPS.flatMap((g) => g.c ?? []);
+  const rows = [];
+  for (const g of HOLY_GROUPS) {
+    const a = (k) => g.adj[(ni * 3 + k) % g.adj.length], n = (k) => g.noun[(ni * (g.noun.length > 2 ? 2 : 1) + k) % g.noun.length];
+    const words = [a(0), n(0), a(1), a(2), n(1)];
+    const pat = [
+      ["bare", `${words[0]} ${slotOf(neighbour)} ${noun}`],
+      ["of", `${words[1]} of the ${slotAfterThe(neighbour)}`],
+      ["prep", `${words[2]} ${noun} ${PREPS[2 * (ni % 3)]} the ${slotAfterThe(neighbour)}`],
+      ["prep2", `${words[3]} ${noun} ${PREPS[2 * (ni % 3) + 1]} the ${slotAfterThe(neighbour)}`],
+      ["compound", `{${compoundPool(neighbour)}} ${words[4]}`],
+    ];
+    const mult = words.map((w) => (g.prefer.includes(w) ? PREFERRED : 1));
+    const per = need / pat.length, norm = pat.length / mult.reduce((x, y) => x + y, 0);
+    pat.forEach(([form, p], i) => {
+      const c = g.c ? g.c : [...MODULES[module].row.c, ...all.map((x) => `!${x}`)];
+      rows.push({ id: `tagging.${module}.${kind}.${neighbour}.${form}.${g.name}`, p, feature: [MODULES[module].feature ?? kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * mult[i] * norm * 10) / 10), src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}), list: listNames().findIndex((x) => new RegExp(MODULES[module].lists).test(x)), kind: MODULES[module].row.kind, form: MODULES[module].row.form, c });
+    });
+  }
+  return rows;
 }
