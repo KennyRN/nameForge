@@ -694,3 +694,30 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    - **Settlement names are in scope.** "By river" should lean to fords, bridges and mouths, "by coast" to havens and sea-towns, "by hill" to heads and tops.
    - **The settlement kit** passes its extras through to each section's module.
 5. **After batch 4, 5C is complete,** and 5D (the held work) follows.
+
+## 32. Amendment, 21 December 2026: batch 4 in groups
+
+1. **Accepted:**
+   - the determinism test (no order dependence was found);
+   - the pass words;
+   - the Anglo-Saxon `bookNames` explanation (a core culture the 5d test allows to change).
+2. **The four pass words that couldn't be looked up:**
+   - **Col** and **Defile** are standard English words, found in every general dictionary, so they need no lookup. Add Col to the Alpine-leaning cultures (French, Italian, German, General) and Defile to the desert and steppe cultures. Each replaces a word in its list, so lists stay at five.
+   - **Slack** is northern English and Scots for a hollow or pass. Add it for Scottish and Norman & British only.
+   - **Skarth** is too obscure, and reads as invented. Leave it out.
+   - Record these in `docs/loanwords.md` as plain English, needing no lookup. **This changes default pass names:** commit it on its own and list the change.
+3. **Batch 4 runs in three groups, with a commit and a short report after each:**
+   1. **Routes and sacred places.** The shape generator and the lean helper gain a route case (route kinds live in `config.routes.kinds`), and both engines gain the plan hook.
+      - Sacred places has only 33 shape rows, so it needs new shapes to meet §28.2.
+      - New sacred-place shapes name no real sacred site, and the sensitive gates stay closed.
+   2. **Streets, inns, buildings and monuments.** The lean helper learns to measure rows tied to source lists (`list`), and each engine gains the plan hook. Urban kinds not tied to place leave the target (§31.4).
+   3. **Settlement names and the settlement kit.**
+      - Settlement names lean as §31.4 sets out.
+      - The kit passes its extras to each section's module and adds no lean of its own. Its test checks that a kit by river gives river-leaning sections.
+4. **Standards as before:**
+   - the measured lean (45% with one extra, 60% with two);
+   - culture generic slots;
+   - four forms;
+   - the distinctness limit under extras;
+   - dialect words only where they belong;
+   - shares tuned to the minimum needed, on seeds 301–400.
