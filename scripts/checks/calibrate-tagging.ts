@@ -12,7 +12,10 @@ const shapes = load("shapes").shapes as { p: string; kind?: string; feature: str
 const tags = load("tags") as { neighbours: Record<string, string[]> };
 const config = load("config");
 const weightsFile = "scripts/tables/tagging/weights.json";
-const current: Record<string, number> = (() => { try { return JSON.parse(readFileSync(weightsFile, "utf8")).cells; } catch { return {}; } })();
+const file = (() => { try { return JSON.parse(readFileSync(weightsFile, "utf8")); } catch { return {}; } })();
+const current: Record<string, number> = file.cells ?? {};
+/** §33.3: the goal of a cell the 85% ceiling lowered (set by retune-ceiling); every other cell has SHAPE_SHARE. */
+const goals: Record<string, number> = file.goals ?? {};
 
 const first = (r: { setting: Record<string, number> }) => Object.keys(r.setting)[0];
 const next: Record<string, number> = {};
@@ -51,8 +54,8 @@ for (const [module, { setting }] of Object.entries(MODULES)) {
         let lo = 0, hi = fitNew * 1e6 + rest * 1e3;
         // A cell whose signature shapes cap the share (they hold a fixed part of the draws and cannot lean) is set to 97% of the most it can reach, and listed.
         const cap = share(hi);
-        const goal = Math.min(SHAPE_SHARE, cap * 0.97);
-        if (goal < SHAPE_SHARE) unreachable.push(`${module}|${kind}|${neighbour}|${culture}: at most ${(cap * 100).toFixed(0)}%`);
+        const goal = Math.min(goals[`${module}|${kind}|${neighbour}`] ?? SHAPE_SHARE, cap * 0.97);
+        if (goal < (goals[`${module}|${kind}|${neighbour}`] ?? SHAPE_SHARE)) unreachable.push(`${module}|${kind}|${neighbour}|${culture}: at most ${(cap * 100).toFixed(0)}%`);
         for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (share(mid) < goal) lo = mid; else hi = mid; }
         scale = Math.max(scale, hi / fitNew);
       }
@@ -64,6 +67,6 @@ for (const [module, { setting }] of Object.entries(MODULES)) {
   }
 }
 void targetKinds;
-if (!only) writeFileSync(weightsFile, `${JSON.stringify({ $comment: "Brief 8 §28 (M5C). Written by npm run check calibrate-tagging: the total weight of the new shapes of each module|kind|neighbour. Do not edit by hand.", cells: next }, null, 1)}\n`);
+if (!only) writeFileSync(weightsFile, `${JSON.stringify({ $comment: "Brief 8 §28 (M5C). Written by npm run check calibrate-tagging: the total weight of the new shapes of each module|kind|neighbour. Do not edit by hand.", cells: next, ...(Object.keys(goals).length ? { goals } : {}) }, null, 1)}\n`);
 console.log(`${Object.keys(next).length} cells, ${changed} changed by more than 2%, ${unreachable.length} not reachable`);
 for (const u of unreachable.slice(0, 12)) console.log("  ", u);

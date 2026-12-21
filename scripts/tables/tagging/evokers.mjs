@@ -32,7 +32,7 @@ export const MODULES = {
   seasLakes: { setting: "sea", file: "waters", batch: 3 }, coastsIslands: { setting: "coast", file: "waters", batch: 3 }, seaCharts: { setting: "chart", file: "waters", batch: 3 },
   routeNames: { setting: "route", file: "routes", batch: 4 },
   // A module whose shapes are rows of source lists (`lists`: the list names, as a pattern) reads only those rows; `feature` and `row` are what its new rows carry besides the shape.
-  sacredPlaces: { setting: "sacred", file: "deities", batch: 4, lists: "^deities:shapes$", pool: "sacredLand", feature: "sacred", row: { kind: "place", form: "L2", src: "own", c: ["!polynesian", "!andean"] } }, lands: { setting: "lands", file: "places", batch: 2 }, riversInland: { setting: "river", file: "places", batch: 2 }, hillsValleys: { setting: "hill", file: "places", batch: 2 }, farmland: { setting: "farmland", file: "places", batch: 2 },
+  sacredPlaces: { setting: "sacred", file: "deities", batch: 4, lists: "^deities:shapes$", pool: "sacredLand", feature: "sacred", holy: true, row: { kind: "place", form: "L2", src: "own", c: ["!polynesian", "!andean"] } }, lands: { setting: "lands", file: "places", batch: 2 }, riversInland: { setting: "river", file: "places", batch: 2 }, hillsValleys: { setting: "hill", file: "places", batch: 2 }, farmland: { setting: "farmland", file: "places", batch: 2 },
 };
 /** The culture the lean is also measured for, as the second-tier culture of every module (§28.2). Celtic is a mix: its signature shapes hold 0.4 of the draws, where a nation's (Welsh and the rest) hold 0.9 to 0.98, which no shape of ours can lean against. */
 export const SECOND_CULTURE = "celtic";
@@ -50,12 +50,15 @@ export const BRITISH_GROUP = ["general", "english", "british", "norman-british",
 export const NORSE_GROUP = ["norse", "scandinavian"];
 export const DIALECT_NORSE = ["Beck", "Force", "Gill", "Fell", "Howe", "Rigg", "Scar", "Carr", "Garth", "Ling", "Fen"];
 export const DIALECT_BRITISH = ["Burn", "Bourne", "Rill", "Leat", "Weir", "Brae", "Law", "Tump", "Tor", "Pike", "Whin", "Bent", "Lea", "Glebe", "Quag", "Byre", "Fold", "Hause", "Nick", ...DIALECT_NORSE];
+/** §33.5: a dialect word that belongs to one part of Britain is kept out of the others' lists: Tor is south-western (Cornish and Welsh use it; Scotland and Ireland do not); Brae, Law and Burn are northern. */
+export const DIALECT_REGION = { Tor: ["scottish", "irish"], Brae: ["cornish", "irish", "welsh"], Law: ["cornish", "irish", "welsh"], Burn: ["cornish", "irish", "welsh"], Pike: ["cornish", "irish", "scottish", "welsh"], Fell: ["cornish", "irish", "scottish", "welsh"], Beck: ["cornish", "irish", "scottish", "welsh"], Gill: ["cornish", "irish", "scottish", "welsh"] };
 /** The cultures that may draw a word or a compound: undefined when it is plain English for everyone. */
 export function dialectCultures(word) {
   const stem = word.replace(/(side|head|foot|end)$/, "");
   const norse = DIALECT_NORSE.includes(word) || DIALECT_NORSE.includes(stem);
-  if (norse) return [...BRITISH_GROUP, ...NORSE_GROUP];
-  if (DIALECT_BRITISH.includes(word) || DIALECT_BRITISH.includes(stem)) return BRITISH_GROUP;
+  const away = DIALECT_REGION[word] ?? DIALECT_REGION[stem] ?? [];
+  if (norse) return [...BRITISH_GROUP, ...NORSE_GROUP].filter((c) => !away.includes(c));
+  if (DIALECT_BRITISH.includes(word) || DIALECT_BRITISH.includes(stem)) return BRITISH_GROUP.filter((c) => !away.includes(c));
   return undefined;
 }
 

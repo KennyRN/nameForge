@@ -14,6 +14,7 @@ export const SHAPE_SHARE = 0.85;
 /** The first guess at a cell's weight, before it is calibrated: as much as the rest of the kind. */
 export const GAIN = 1.1;
 const calibrated = (() => { try { return JSON.parse(readFileSync("scripts/tables/tagging/weights.json", "utf8")).cells; } catch { return {}; } })();
+const HOLY_ADJ = ["Holy", "Hallowed", "Blessed", "Sacred"], HOLY_NOUN = ["Shrine", "Sanctuary"];
 const FORMS = ["bare", "of", "prep", "compound"];
 
 /** A module kind's nouns: the words after a slot in its shared shapes (not region-bound, not an evoking word), the heaviest three. */
@@ -91,6 +92,11 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
             prep2: prep(pool ? 2 * (kindIndex % 3) + 1 : i),
             compound: `${the}{${compoundPool(neighbour)}} ${noun}`,
           };
+          // §33.2: a sacred place's new shapes all carry a sacred word, so they read as sacred and not as plain landscape.
+          if (MODULES[module].holy) {
+            const ni = neighbours[main].indexOf(neighbour), adj = HOLY_ADJ[(ni + kindIndex) % HOLY_ADJ.length], adj2 = HOLY_ADJ[(ni + kindIndex + 2) % HOLY_ADJ.length], shrine = HOLY_NOUN[ni % HOLY_NOUN.length];
+            Object.assign(patterns, { bare: `${adj} ${slotOf(neighbour)} ${noun}`, of: `${shrine} of the ${slotAfterThe(neighbour)}`, prep: `${adj2} ${noun} ${PREPS[2 * (ni % 3)]} the ${slotAfterThe(neighbour)}`, prep2: `${adj} ${noun} ${PREPS[2 * (ni % 3) + 1]} the ${slotAfterThe(neighbour)}`, compound: `{${compoundPool(neighbour)}} ${shrine}` });
+          }
           for (const form of forms) {
             const row = { id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: patterns[form], feature: [MODULES[module].feature ?? kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}), ...(!pool && dialectExclusions(noun, MODULES[module].file) ? { base: true, c: dialectExclusions(noun, MODULES[module].file) } : {}) };
             // A module of source lists puts its rows in a list of its own file, with the fields that file's rows carry.

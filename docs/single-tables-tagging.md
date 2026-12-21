@@ -228,18 +228,18 @@ Main kinds: desert, oasis, canyon.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| desert | mountain | 0% | 0% | 57% | 0% | 57% | 54% | 12 |
-| desert | river | 0% | 0% | 57% | 0% | 57% | 54% | 12 |
-| desert | coast | 0% | 5% | 55% | 5% | 55% | 52% | 12 |
-| desert | grassland | 0% | 0% | 57% | 0% | 57% | 54% | 12 |
-| oasis | mountain | 0% | 0% | 67% | 0% | 67% | 67% | 12 |
-| oasis | river | 0% | 18% | 67% | 18% | 67% | 67% | 12 |
-| oasis | coast | 0% | 0% | 67% | 0% | 67% | 67% | 12 |
-| oasis | grassland | 0% | 0% | 67% | 0% | 67% | 67% | 12 |
-| canyon | mountain | 0% | 0% | 40% | 0% | 40% | 40% | 8 |
-| canyon | river | 0% | 0% | 39% | 0% | 39% | 39% | 12 |
-| canyon | coast | 0% | 0% | 39% | 0% | 39% | 39% | 12 |
-| canyon | grassland | 0% | 0% | 39% | 0% | 39% | 39% | 12 |
+| desert | mountain | 0% | 0% | 37% | 0% | 37% | 34% | 12 |
+| desert | river | 0% | 0% | 26% | 0% | 26% | 24% | 12 |
+| desert | coast | 0% | 5% | 24% | 5% | 24% | 21% | 12 |
+| desert | grassland | 0% | 0% | 26% | 0% | 26% | 24% | 12 |
+| oasis | mountain | 0% | 0% | 35% | 0% | 35% | 35% | 12 |
+| oasis | river | 0% | 18% | 35% | 18% | 35% | 35% | 12 |
+| oasis | coast | 0% | 0% | 35% | 0% | 35% | 35% | 12 |
+| oasis | grassland | 0% | 0% | 49% | 0% | 49% | 49% | 12 |
+| canyon | mountain | 0% | 0% | 15% | 0% | 15% | 15% | 8 |
+| canyon | river | 0% | 0% | 15% | 0% | 15% | 15% | 12 |
+| canyon | coast | 0% | 0% | 19% | 0% | 19% | 19% | 12 |
+| canyon | grassland | 0% | 0% | 17% | 0% | 17% | 17% | 12 |
 
 ### Shapes tagged, by group
 
@@ -292,24 +292,24 @@ Main kinds: moor, hill, stone.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| moor | hill | 0% | 1% | 85% | 1% | 84% | 73% | 5 |
-| moor | river | 0% | 0% | 85% | 0% | 84% | 73% | 5 |
+| moor | hill | 0% | 1% | 71% | 1% | 70% | 54% | 5 |
+| moor | river | 0% | 0% | 71% | 0% | 69% | 54% | 5 |
 | moor | wetland | 0% | 1% | 85% | 1% | 84% | 80% | 5 |
-| moor | mountain | 0% | 0% | 85% | 0% | 84% | 73% | 5 |
-| moor | forest | 0% | 2% | 85% | 2% | 84% | 73% | 5 |
+| moor | mountain | 0% | 0% | 54% | 0% | 52% | 35% | 5 |
+| moor | forest | 0% | 2% | 53% | 2% | 51% | 35% | 5 |
 | moor | coast | 0% | 0% | 85% | 0% | 84% | 73% | 5 |
 | hill | hill | 0% | 63% | 63% | 58% | 58% | 31% | 0 |
-| hill | river | 0% | 0% | 79% | 0% | 77% | 64% | 5 |
+| hill | river | 0% | 0% | 61% | 0% | 59% | 43% | 5 |
 | hill | wetland | 0% | 0% | 79% | 0% | 77% | 74% | 5 |
-| hill | mountain | 0% | 19% | 88% | 18% | 87% | 77% | 5 |
-| hill | forest | 0% | 0% | 72% | 1% | 71% | 56% | 5 |
+| hill | mountain | 0% | 19% | 63% | 18% | 60% | 43% | 5 |
+| hill | forest | 0% | 0% | 35% | 1% | 34% | 21% | 5 |
 | hill | coast | 0% | 0% | 79% | 0% | 77% | 64% | 5 |
-| stone | hill | 0% | 6% | 87% | 5% | 85% | 85% | 5 |
-| stone | river | 0% | 0% | 87% | 0% | 86% | 86% | 5 |
-| stone | wetland | 0% | 0% | 87% | 0% | 86% | 86% | 5 |
-| stone | mountain | 0% | 0% | 87% | 0% | 86% | 86% | 5 |
-| stone | forest | 0% | 4% | 77% | 5% | 75% | 75% | 5 |
-| stone | coast | 0% | 0% | 87% | 0% | 86% | 86% | 5 |
+| stone | hill | 0% | 6% | 73% | 5% | 71% | 71% | 5 |
+| stone | river | 0% | 0% | 74% | 0% | 72% | 72% | 5 |
+| stone | wetland | 0% | 0% | 50% | 0% | 48% | 48% | 5 |
+| stone | mountain | 0% | 0% | 57% | 0% | 55% | 55% | 5 |
+| stone | forest | 0% | 4% | 46% | 5% | 45% | 44% | 5 |
+| stone | coast | 0% | 0% | 66% | 0% | 64% | 63% | 5 |
 
 ### Shapes tagged, by group
 
@@ -387,11 +387,11 @@ Main kinds: marsh, bog, swamp.
 | bog | moor | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
 | bog | grassland | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
 | swamp | river | 0% | 0% | 64% | 0% | 64% | 63% | 4 |
-| swamp | coast | 0% | 0% | 64% | 0% | 64% | 63% | 4 |
+| swamp | coast | 0% | 0% | 35% | 0% | 35% | 34% | 4 |
 | swamp | forest | 0% | 0% | 64% | 0% | 64% | 64% | 4 |
 | swamp | farmland | 0% | 0% | 64% | 0% | 64% | 63% | 4 |
 | swamp | moor | 0% | 0% | 64% | 0% | 64% | 63% | 4 |
-| swamp | grassland | 0% | 0% | 64% | 0% | 64% | 63% | 4 |
+| swamp | grassland | 0% | 0% | 32% | 0% | 32% | 31% | 4 |
 
 ### Shapes tagged, by group
 
@@ -465,19 +465,19 @@ Main kinds: plain, down, meadow.
 |---|---|---|---|---|---|---|---|---|
 | plain | river | 0% | 0% | 85% | 0% | 84% | 83% | 5 |
 | plain | hill | 0% | 1% | 85% | 1% | 84% | 83% | 5 |
-| plain | forest | 0% | 0% | 85% | 0% | 84% | 83% | 5 |
+| plain | forest | 0% | 0% | 40% | 0% | 38% | 37% | 5 |
 | plain | farmland | 0% | 1% | 85% | 1% | 84% | 83% | 5 |
-| plain | desert | 0% | 0% | 85% | 0% | 84% | 83% | 5 |
+| plain | desert | 0% | 0% | 56% | 0% | 54% | 53% | 5 |
 | plain | wetland | 0% | 0% | 85% | 0% | 84% | 83% | 5 |
 | down | river | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
 | down | hill | 0% | 53% | 91% | 37% | 84% | 71% | 5 |
-| down | forest | 0% | 0% | 75% | 1% | 68% | 55% | 5 |
+| down | forest | 0% | 0% | 46% | 1% | 37% | 26% | 5 |
 | down | farmland | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
 | down | desert | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
 | down | wetland | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
 | meadow | river | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
 | meadow | hill | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
-| meadow | forest | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
+| meadow | forest | 0% | 0% | 76% | 0% | 70% | 45% | 12 |
 | meadow | farmland | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
 | meadow | desert | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
 | meadow | wetland | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
@@ -554,15 +554,15 @@ Main kinds: sea, bay, lake.
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
 | sea | coast | 0% | 94% | 94% | 94% | 94% | 88% | 0 |
-| sea | river | 0% | 1% | 63% | 1% | 63% | 62% | 4 |
-| sea | mountain | 0% | 0% | 62% | 0% | 62% | 60% | 4 |
-| sea | forest | 0% | 0% | 62% | 0% | 62% | 60% | 4 |
+| sea | river | 0% | 1% | 36% | 1% | 36% | 35% | 4 |
+| sea | mountain | 0% | 0% | 30% | 0% | 30% | 28% | 4 |
+| sea | forest | 0% | 0% | 33% | 0% | 33% | 31% | 4 |
 | bay | coast | 0% | 81% | 81% | 57% | 57% | 57% | 0 |
-| bay | river | 0% | 0% | 89% | 0% | 81% | 81% | 5 |
+| bay | river | 0% | 0% | 47% | 0% | 32% | 32% | 5 |
 | bay | mountain | 0% | 0% | 89% | 0% | 81% | 81% | 5 |
 | bay | forest | 0% | 0% | 89% | 0% | 81% | 81% | 5 |
-| lake | coast | 0% | 0% | 52% | 0% | 52% | 34% | 8 |
-| lake | river | 0% | 34% | 78% | 34% | 78% | 56% | 8 |
+| lake | coast | 0% | 0% | 23% | 0% | 23% | 13% | 8 |
+| lake | river | 0% | 34% | 56% | 34% | 56% | 33% | 8 |
 | lake | mountain | 0% | 0% | 52% | 0% | 52% | 33% | 8 |
 | lake | forest | 0% | 0% | 52% | 0% | 52% | 35% | 8 |
 
@@ -694,12 +694,12 @@ Main kinds: bank, reef, race.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| bank | sea | 0% | 0% | 88% | 0% | 78% | 75% | 5 |
-| bank | coast | 0% | 0% | 88% | 0% | 78% | 75% | 5 |
-| reef | sea | 0% | 0% | 86% | 0% | 85% | 85% | 5 |
-| reef | coast | 0% | 1% | 87% | 1% | 86% | 86% | 5 |
-| race | sea | 0% | 0% | 55% | 0% | 55% | 55% | 8 |
-| race | coast | 0% | 0% | 55% | 0% | 55% | 55% | 12 |
+| bank | sea | 0% | 0% | 38% | 0% | 23% | 20% | 5 |
+| bank | coast | 0% | 0% | 38% | 0% | 23% | 20% | 5 |
+| reef | sea | 0% | 0% | 35% | 0% | 33% | 33% | 5 |
+| reef | coast | 0% | 1% | 36% | 1% | 34% | 34% | 5 |
+| race | sea | 0% | 0% | 35% | 0% | 35% | 35% | 8 |
+| race | coast | 0% | 0% | 25% | 0% | 25% | 25% | 12 |
 
 ### Shapes tagged, by group
 
@@ -738,26 +738,26 @@ Main kinds: space, road, trade.
 | space | wetland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | space | grassland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | space | farmland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
-| road | mountain | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
-| road | forest | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
-| road | moor | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
-| road | river | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
-| road | hill | 0% | 1% | 88% | 1% | 86% | 83% | 5 |
-| road | coast | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
-| road | desert | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
-| road | wetland | 0% | 0% | 79% | 2% | 77% | 73% | 5 |
-| road | grassland | 0% | 0% | 79% | 2% | 77% | 72% | 5 |
-| road | farmland | 0% | 0% | 87% | 0% | 86% | 83% | 5 |
-| trade | mountain | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
-| trade | forest | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
-| trade | moor | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
-| trade | river | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
-| trade | hill | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
-| trade | coast | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
-| trade | desert | 0% | 0% | 85% | 0% | 82% | 82% | 5 |
-| trade | wetland | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
-| trade | grassland | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
-| trade | farmland | 0% | 0% | 85% | 0% | 82% | 81% | 5 |
+| road | mountain | 0% | 0% | 34% | 0% | 31% | 26% | 5 |
+| road | forest | 0% | 0% | 34% | 0% | 31% | 27% | 5 |
+| road | moor | 0% | 0% | 70% | 0% | 67% | 62% | 5 |
+| road | river | 0% | 0% | 73% | 0% | 70% | 65% | 5 |
+| road | hill | 0% | 1% | 46% | 1% | 42% | 36% | 5 |
+| road | coast | 0% | 0% | 73% | 0% | 70% | 66% | 5 |
+| road | desert | 0% | 0% | 74% | 0% | 71% | 66% | 5 |
+| road | wetland | 0% | 0% | 50% | 2% | 48% | 43% | 5 |
+| road | grassland | 0% | 0% | 53% | 2% | 50% | 43% | 5 |
+| road | farmland | 0% | 0% | 45% | 0% | 42% | 36% | 5 |
+| trade | mountain | 0% | 0% | 39% | 0% | 34% | 33% | 5 |
+| trade | forest | 0% | 0% | 29% | 0% | 25% | 24% | 5 |
+| trade | moor | 0% | 0% | 65% | 0% | 60% | 59% | 5 |
+| trade | river | 0% | 0% | 68% | 0% | 64% | 62% | 5 |
+| trade | hill | 0% | 0% | 39% | 0% | 35% | 33% | 5 |
+| trade | coast | 0% | 0% | 68% | 0% | 64% | 62% | 5 |
+| trade | desert | 0% | 0% | 36% | 0% | 31% | 31% | 5 |
+| trade | wetland | 0% | 0% | 53% | 0% | 48% | 46% | 5 |
+| trade | grassland | 0% | 0% | 56% | 0% | 51% | 49% | 5 |
+| trade | farmland | 0% | 0% | 39% | 0% | 35% | 33% | 5 |
 
 ### Shapes tagged, by group
 
@@ -842,14 +842,14 @@ Main kinds: place.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| place | mountain | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
-| place | forest | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
-| place | river | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
-| place | hill | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
-| place | coast | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
-| place | moor | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
-| place | wetland | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
-| place | desert | 0% | 0% | 84% | 0% | 84% | 0% | 0 |
+| place | mountain | 0% | 0% | 34% | 0% | 34% | 0% | 0 |
+| place | forest | 0% | 0% | 28% | 0% | 28% | 0% | 0 |
+| place | river | 0% | 0% | 32% | 0% | 32% | 0% | 0 |
+| place | hill | 0% | 0% | 32% | 0% | 32% | 0% | 0 |
+| place | coast | 0% | 0% | 59% | 0% | 59% | 0% | 0 |
+| place | moor | 0% | 0% | 59% | 0% | 59% | 0% | 0 |
+| place | wetland | 0% | 0% | 59% | 0% | 59% | 0% | 0 |
+| place | desert | 0% | 0% | 58% | 0% | 58% | 0% | 0 |
 
 ### Shapes tagged, by group
 
@@ -858,14 +858,14 @@ Main kinds: place.
 
 40 new shapes.
 
-- **sacred by mountain**: bare 1 (e.g. `{evMountain} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evMountain}`); prep 1 (e.g. `{sacredLand} beside the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evMountain}`)
-- **sacred by forest**: bare 1 (e.g. `{evForest} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evForest:pl}`); prep 1 (e.g. `{sacredLand} beside the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evForest:pl}`)
-- **sacred by river**: bare 1 (e.g. `{evRiver} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evRiver}`); prep 1 (e.g. `{sacredLand} beside the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evRiver}`)
-- **sacred by hill**: bare 1 (e.g. `{evHill} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evHill}`); prep 1 (e.g. `{sacredLand} beside the {evHill}`); compound 1 (e.g. `{evHillCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evHill}`)
-- **sacred by coast**: bare 1 (e.g. `{evCoast} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evCoast}`); prep 1 (e.g. `{sacredLand} beside the {evCoast}`); compound 1 (e.g. `{evCoastCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evCoast}`)
-- **sacred by moor**: bare 1 (e.g. `{evMoor} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evMoor}`); prep 1 (e.g. `{sacredLand} beside the {evMoor}`); compound 1 (e.g. `{evMoorCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evMoor}`)
-- **sacred by wetland**: bare 1 (e.g. `{evWetland} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evWetland}`); prep 1 (e.g. `{sacredLand} beside the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evWetland}`)
-- **sacred by desert**: bare 1 (e.g. `{evDesert} {sacredLand}`); of 1 (e.g. `{sacredLand} of the {evDesert}`); prep 1 (e.g. `{sacredLand} beside the {evDesert}`); compound 1 (e.g. `{evDesertCompound} {sacredLand}`); prep2 1 (e.g. `{sacredLand} below the {evDesert}`)
+- **sacred by mountain**: bare 1 (e.g. `Hallowed {evMountain} {sacredLand}`); of 1 (e.g. `Shrine of the {evMountain}`); prep 1 (e.g. `Sacred {sacredLand} above the {evMountain}`); compound 1 (e.g. `{evMountainCompound} Shrine`); prep2 1 (e.g. `Hallowed {sacredLand} over the {evMountain}`)
+- **sacred by forest**: bare 1 (e.g. `Blessed {evForest} {sacredLand}`); of 1 (e.g. `Sanctuary of the {evForest:pl}`); prep 1 (e.g. `Holy {sacredLand} beside the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} Sanctuary`); prep2 1 (e.g. `Blessed {sacredLand} below the {evForest:pl}`)
+- **sacred by river**: bare 1 (e.g. `Sacred {evRiver} {sacredLand}`); of 1 (e.g. `Shrine of the {evRiver}`); prep 1 (e.g. `Hallowed {sacredLand} beyond the {evRiver}`); compound 1 (e.g. `{evRiverCompound} Shrine`); prep2 1 (e.g. `Sacred {sacredLand} by the {evRiver}`)
+- **sacred by hill**: bare 1 (e.g. `Holy {evHill} {sacredLand}`); of 1 (e.g. `Sanctuary of the {evHill}`); prep 1 (e.g. `Blessed {sacredLand} above the {evHill}`); compound 1 (e.g. `{evHillCompound} Sanctuary`); prep2 1 (e.g. `Holy {sacredLand} over the {evHill}`)
+- **sacred by coast**: bare 1 (e.g. `Hallowed {evCoast} {sacredLand}`); of 1 (e.g. `Shrine of the {evCoast}`); prep 1 (e.g. `Sacred {sacredLand} beside the {evCoast}`); compound 1 (e.g. `{evCoastCompound} Shrine`); prep2 1 (e.g. `Hallowed {sacredLand} below the {evCoast}`)
+- **sacred by moor**: bare 1 (e.g. `Blessed {evMoor} {sacredLand}`); of 1 (e.g. `Sanctuary of the {evMoor}`); prep 1 (e.g. `Holy {sacredLand} beyond the {evMoor}`); compound 1 (e.g. `{evMoorCompound} Sanctuary`); prep2 1 (e.g. `Blessed {sacredLand} by the {evMoor}`)
+- **sacred by wetland**: bare 1 (e.g. `Sacred {evWetland} {sacredLand}`); of 1 (e.g. `Shrine of the {evWetland}`); prep 1 (e.g. `Hallowed {sacredLand} above the {evWetland}`); compound 1 (e.g. `{evWetlandCompound} Shrine`); prep2 1 (e.g. `Sacred {sacredLand} over the {evWetland}`)
+- **sacred by desert**: bare 1 (e.g. `Holy {evDesert} {sacredLand}`); of 1 (e.g. `Sanctuary of the {evDesert}`); prep 1 (e.g. `Blessed {sacredLand} beside the {evDesert}`); compound 1 (e.g. `{evDesertCompound} Sanctuary`); prep2 1 (e.g. `Holy {sacredLand} below the {evDesert}`)
 
 ## lands (lands)
 
