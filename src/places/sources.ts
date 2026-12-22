@@ -205,7 +205,8 @@ function drawFromDelegate(delegate: KindDelegate, ctx: SourceContext): string | 
     const options = settlementDelegateOptions(delegate, ctx, size, seedFrom(ctx.rng));
     if (!options) return undefined;
     try {
-      name = generateSettlementNames(options).names[0]?.text;
+      // Brief 8 §31.4: the settlement lean is the settlement names module's own; a place module's delegated settlement draws as before.
+      name = generateSettlementNames({ ...options, extras: [] }).names[0]?.text;
     } catch (e) {
       if (e instanceof Error && e.message.startsWith("No eligible")) return undefined;
       throw e;

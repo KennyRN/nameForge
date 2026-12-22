@@ -293,7 +293,12 @@ export interface PlaceShapeGenerateOptions {
   wording?: ShapeWording;
   /** Land brief §3: biome and terrain multipliers. Undefined keeps the unweighted part 1 path. */
   environment?: { groups: Record<string, number>; generics: Record<string, number> };
+  /** Brief 8 §31.4: a settlement's lean to its neighbour while extras are chosen. Undefined draws as before. */
+  lean?: SettlementLean;
 }
+
+/** Brief 8 §31.4: the generics that fit a settlement's chosen extras, and the share of draws that take one of them. */
+export interface SettlementLean { generics: ReadonlySet<string>; share: number }
 
 export interface PlaceShapeGenerateResult {
   shapes: PlaceShape[];
@@ -333,11 +338,12 @@ class PlaceShapeGenerator {
   private readonly excluded: Set<string>;
   /** Feature filter "settlement": the two sides and the landscape share. */
   private readonly sides: { settlement: ShapeGroup[]; landscape: ShapeGroup[]; landscapeShare: number } | null = null;
+  private readonly lean: { pairs: [[ShapeGroup, ShapeGeneric], number][]; share: number } | undefined;
 
   constructor(
     private readonly source: PlaceShapeData,
     private readonly region: RegionWeighting | null,
-    filters: { groupIds?: string[]; feature?: string; excludedCategories?: string[]; settlement?: { size: SizeKey }; genericIds?: string[] } = {},
+    filters: { groupIds?: string[]; feature?: string; excludedCategories?: string[]; settlement?: { size: SizeKey }; genericIds?: string[]; lean?: SettlementLean } = {},
     regions: PlaceShapeRegionData = PLACE_SHAPE_REGION_DATA,
     private readonly environment?: { groups: Record<string, number>; generics: Record<string, number> },
   ) {
@@ -372,6 +378,12 @@ class PlaceShapeGenerator {
     }
     this.groups = groups;
     if (this.groups.length === 0) throw new Error("No eligible place-shape groups");
+    // Brief 8 §31.4: a settlement by its neighbour draws the generics that fit it this share of the time.
+    if (filters.lean && filters.lean.share > 0) {
+      const pairs: [[ShapeGroup, ShapeGeneric], number][] = [];
+      for (const g of groups) for (const x of g.generics) if (filters.lean.generics.has(x.id)) pairs.push([[g, x], this.weighted ? this.groupWeight(g.id) * this.genericWeight(x.id) : 1]);
+      if (pairs.length > 0) this.lean = { pairs, share: filters.lean.share };
+    }
     if (feature === "settlement") {
       this.sides = {
         settlement: groups.filter((g) => g.side === "settlement"),
@@ -444,8 +456,9 @@ class PlaceShapeGenerator {
 
   next(rng: () => number): PlaceShape {
     const region = this.region;
-    const group = this.pickGroup(rng);
-    const generic = this.weighted ? pickWeighted(this.genericWeights.get(group.id)!, rng) : pickUniform(group.generics, rng);
+    const leaned = this.lean && rng() < this.lean.share ? pickWeighted(this.lean.pairs, rng) : undefined;
+    const group = leaned ? leaned[0] : this.pickGroup(rng);
+    const generic = leaned ? leaned[1] : this.weighted ? pickWeighted(this.genericWeights.get(group.id)!, rng) : pickUniform(group.generics, rng);
     const categoryId = pickWeighted(this.categoryWeights(group, generic.id), rng);
     const shape: PlaceShape = {
       groupId: group.id,
@@ -505,6 +518,7 @@ function createGenerator(options: PlaceShapeGenerateOptions, source: PlaceShapeD
     excludedCategories: options.excludedCategories,
     settlement: options.settlement,
     genericIds: options.genericIds,
+    lean: options.lean,
   }, PLACE_SHAPE_REGION_DATA, options.environment);
 }
 

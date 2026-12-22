@@ -315,7 +315,7 @@ export function wildsStemPool(source: string, region?: string, catalogue: BiomeC
   if (!pools) STEM_POOLS.set(catalogue, (pools = new Map()));
   let pool = pools.get(key);
   if (!pool) {
-    const names = generateSettlementNames({ setting: "native", culture: source, size: "village", count: 2000, seed: 1789, region: source === "britain" ? region : undefined, wilds: false, catalogue }).names.map((n) => n.text);
+    const names = generateSettlementNames({ setting: "native", culture: source, size: "village", count: 2000, seed: 1789, region: source === "britain" ? region : undefined, wilds: false, catalogue, extras: [] }).names.map((n) => n.text);
     const seen = new Set<string>();
     pool = [];
     for (const name of names) {
@@ -1058,7 +1058,8 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
       const request: SettlementNamesOptions = { ...nativeRequest, count, seed: Math.floor(rng() * 0x100000000) >>> 0 };
       wildsHooks.onNativeCall?.(request);
       try {
-        nativeQueue = generateSettlementNames(request).names.map((n) => n.text);
+        // Brief 8 §31.4: the settlement lean is the settlement names module's own; the native branch draws as before.
+        nativeQueue = generateSettlementNames({ ...request, extras: [] }).names.map((n) => n.text);
       } catch {
         nativeQueue = [];
       }

@@ -7,8 +7,11 @@ import { EVOKERS, MODULES, compoundPool } from "../scripts/tables/tagging/evoker
 import { WILDS_FILE, PLACES_FILE, WATERS_FILE, ROUTE_FILE, DEITY_FILE, STREET_FILE, INN_FILE, BUILDING_FILE, MONUMENT_FILE, withExtras } from "../src/tableData";
 import { FICTION_NAMES, isRealGroup, isRealPlace, isRealTownName, containsRealGroup } from "../src/realPlaces";
 
-type Row = { id: string; p: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; f?: string; list?: number };
+type Row = { id: string; p: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; f?: string; list?: number; src?: string };
 const rows = (JSON.parse(readFileSync("src/data/tables/shapes.json", "utf8")).shapes as Row[]).filter((r) => r.onlyWith);
+// §31.4 (group 3): the world cultures' settlement templates for the extras are drawn by the world engine, which gives them their weight while an extra is chosen; tests/leanSettlement.test.ts
+// checks them. The first two tests here are for the shapes of the tagged modules' own files.
+const moduleRows = rows.filter((r) => r.src !== "world");
 const words = JSON.parse(readFileSync("src/data/tables/words.json", "utf8")).words as { forms: { sg: string }; pool?: string[] }[];
 
 const POOL_NEIGHBOUR: Record<string, string> = {};
@@ -37,13 +40,13 @@ test("every new shape names its neighbour, and has no weight unless that extra i
       assert.equal(withExtras({ extras: [other] }, () => s.w), 0, `${s.p}: not drawn with ${other}`);
     }
   }
-  assert.equal(seen, rows.length, "the loader serves every new shape");
+  assert.equal(seen, moduleRows.length, "the loader serves every new shape");
   assert.ok(seen > 4000, `${seen} new shapes`);
 });
 
 test("each cell has four forms, and no one form holds more than half of its new shapes (§28.5)", () => {
   const cells = new Map<string, Row[]>();
-  for (const r of rows) { const k = `${Object.keys(r.setting)[0]}|${r.feature[0]}|${r.onlyWith![0]}`; (cells.get(k) ?? cells.set(k, []).get(k)!).push(r); }
+  for (const r of moduleRows) { const k = `${Object.keys(r.setting)[0]}|${r.feature[0]}|${r.onlyWith![0]}`; (cells.get(k) ?? cells.set(k, []).get(k)!).push(r); }
   const formOf = (p: string): string => (/ of the /.test(p) ? "of" : /\{ev[A-Za-z]+Compound\}/.test(p) ? "compound" : / (above|over|beside|below|beyond|by) the /.test(p) ? "prep" : "bare");
   for (const [k, list] of cells) {
     const count: Record<string, number> = {};

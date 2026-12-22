@@ -50,7 +50,8 @@ export interface SettlementNamesOptions {
 }
 
 /** Test seam (§16.5): called with the options of each batch the wild-lands branch asks a terrain module for. */
-export const settlementHooks: { onWildsCall?: (options: WildsOptions) => void } = {};
+/** Brief 8 §31.4 (test seam): called with the world templates of each batch the world engine draws, in name order, so the lean can be measured. */
+export const settlementHooks: { onWildsCall?: (options: WildsOptions) => void; onWorldTemplates?: (templates: string[]) => void } = {};
 
 export interface SettlementNamesResult extends NameGenerateResult {
   /** The size actually drawn, after any fallback. */
@@ -91,6 +92,7 @@ function generateAt(options: SettlementNamesOptions, size: SizeKey): NameGenerat
       settlement,
       ...fillDialsOf(options),
     });
+    settlementHooks.onWorldTemplates?.(result.names.map((n) => n.template));
     return {
       names: result.names.map((n) => ({ text: n.text, hasPlaceholder: false, etymology: n.etymology }) as GeneratedName),
       seed: result.seed,
