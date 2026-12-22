@@ -570,6 +570,42 @@ const settlementLists = (): Map<string, unknown> => {
   }
   return (settlementBuilt = out);
 };
+// ── §31.4 (5C, group 3): settlement names lean to their neighbour ──
+const SETTLEMENT_LEAN = (lensData as unknown as { settings: { settlementLean: { weight: number; generics: Record<string, string[]> } } }).settings.settlementLean;
+/** The extras of the batch being drawn. */
+export const currentExtras = (): readonly string[] => activeExtras;
+/** The weight the shapes written for each chosen extra hold, as a multiple of the rest (lens.json → settings.settlementLean). */
+export const settlementLeanWeight = (): number => SETTLEMENT_LEAN.weight;
+/** The British and colonial generics that fit the batch's extras; empty with no extras. */
+export function settlementLeanGenerics(): ReadonlySet<string> {
+  return new Set(activeExtras.flatMap((e) => SETTLEMENT_LEAN.generics[e] ?? []));
+}
+let leanTemplatesBuilt: { byCulture: Map<string, { p: string; sz: string; onlyWith: string[] }[]>; fits: Map<string, string[]> } | undefined;
+const leanTemplates = () => {
+  if (leanTemplatesBuilt) return leanTemplatesBuilt;
+  const byCulture = new Map<string, { p: string; sz: string; onlyWith: string[] }[]>();
+  const fits = new Map<string, string[]>();
+  for (const r of shapeRows() as Rec[]) {
+    if (r.list === undefined || (r.src !== "world" && r.src !== "settlement")) continue;
+    const settings = Object.keys(r.setting as Record<string, number>).filter((k) => k !== "urban");
+    if (settings.length === 0) continue;
+    const gate = r.onlyWith as string[] | undefined;
+    if (gate && TAGS.lists[r.list as number].startsWith("settlement-extras:")) {
+      for (const c of (r.c as string[] | undefined) ?? []) {
+        let a = byCulture.get(c);
+        if (!a) byCulture.set(c, (a = []));
+        a.push({ p: r.p as string, sz: ((r.sz as string[] | undefined) ?? []).map((x) => SIZE_LETTER[x]).join(""), onlyWith: gate });
+      }
+    }
+    if (!fits.has(r.p as string)) fits.set(r.p as string, settings);
+  }
+  return (leanTemplatesBuilt = { byCulture, fits });
+};
+/** A world culture's templates written for the extras (`settlement-extras:<culture>`): the template, its size codes and the extras it is for. */
+export const settlementExtraTemplates = (culture: string): readonly { p: string; sz: string; onlyWith: string[] }[] => leanTemplates().byCulture.get(culture) ?? [];
+/** The settings besides urban that a settlement template fits (its tags), by its text. */
+export const settlementTemplateFits = (template: string): readonly string[] => leanTemplates().fits.get(template) ?? [];
+
 /** `inn-signs.json`: the signs of the core-depth cultures, by culture and kind. */
 export const INN_SIGNS_FILE = urbanLazy("inn-signs");
 export const TIER6A_FILE = urbanLazy("tier6a");

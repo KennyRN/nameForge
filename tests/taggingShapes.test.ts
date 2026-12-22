@@ -4,17 +4,20 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { EVOKERS, MODULES, compoundPool } from "../scripts/tables/tagging/evokers.mjs";
-import { WILDS_FILE, PLACES_FILE, WATERS_FILE, ROUTE_FILE, DEITY_FILE, STREET_FILE, INN_FILE, withExtras } from "../src/tableData";
+import { WILDS_FILE, PLACES_FILE, WATERS_FILE, ROUTE_FILE, DEITY_FILE, STREET_FILE, INN_FILE, BUILDING_FILE, MONUMENT_FILE, withExtras } from "../src/tableData";
 import { FICTION_NAMES, isRealGroup, isRealPlace, isRealTownName, containsRealGroup } from "../src/realPlaces";
 
-type Row = { id: string; p: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; f?: string; list?: number };
+type Row = { id: string; p: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; f?: string; list?: number; src?: string };
 const rows = (JSON.parse(readFileSync("src/data/tables/shapes.json", "utf8")).shapes as Row[]).filter((r) => r.onlyWith);
+// §31.4 (group 3): the world cultures' settlement templates for the extras are drawn by the world engine, which gives them their weight while an extra is chosen; tests/leanSettlement.test.ts
+// checks them. The first two tests here are for the shapes of the tagged modules' own files.
+const moduleRows = rows.filter((r) => r.src !== "world");
 const words = JSON.parse(readFileSync("src/data/tables/words.json", "utf8")).words as { forms: { sg: string }; pool?: string[] }[];
 
 const POOL_NEIGHBOUR: Record<string, string> = {};
 for (const [setting, { pool }] of Object.entries(EVOKERS)) { POOL_NEIGHBOUR[pool] = setting; POOL_NEIGHBOUR[compoundPool(setting)] = setting; }
 // §37.3: the urban modules' river words are their own pools.
-POOL_NEIGHBOUR.evRiverTown = "river"; POOL_NEIGHBOUR.evRiverTownCompound = "river"; POOL_NEIGHBOUR.evRiverTownHeight = "river";
+POOL_NEIGHBOUR.evRiverTown = "river"; POOL_NEIGHBOUR.evRiverTownCompound = "river"; POOL_NEIGHBOUR.evRiverTownHeight = "river"; POOL_NEIGHBOUR.evHillTown = "hill"; POOL_NEIGHBOUR.evMountainNear = "mountain"; POOL_NEIGHBOUR.evCoastNear = "coast"; POOL_NEIGHBOUR.evFarmlandNear = "farmland";
 const neighbourOf = (p: string): string | undefined => { const m = /\{(ev[A-Za-z]+)(?::pl)?\}/.exec(p); return m ? POOL_NEIGHBOUR[m[1]] : undefined; };
 
 /** Every array of shapes (objects with a pattern `p`) anywhere in a file. */
@@ -25,9 +28,9 @@ test("every new shape names its neighbour, and has no weight unless that extra i
   let seen = 0;
   for (const [module, { file }] of Object.entries(MODULES)) {
     // The route shapes are lists by kind; a module of source lists (sacred places) has its rows in the deities file's one list, and its new rows are the ones that name an evoking pool.
-    const lists = file === "routes" ? Object.values(ROUTE_FILE.shapes as Record<string, { p: string; f?: string; w: number }[]>) : file === "streets" ? lists_of([STREET_FILE]) : file === "inns" ? lists_of([INN_FILE]) : file === "deities" ? [(DEITY_FILE.shapes as { p: string; f?: string; w: number; kind?: string }[]).filter((x) => x.kind === "place")] : Object.values(files[file as "wilds" | "places" | "waters"][module]);
+    const lists = file === "routes" ? Object.values(ROUTE_FILE.shapes as Record<string, { p: string; f?: string; w: number }[]>) : file === "streets" ? lists_of([STREET_FILE]) : file === "inns" ? lists_of([INN_FILE]) : file === "buildings" ? lists_of([BUILDING_FILE]) : file === "monuments" ? lists_of([MONUMENT_FILE]) : file === "deities" ? [(DEITY_FILE.shapes as { p: string; f?: string; w: number; kind?: string }[]).filter((x) => x.kind === "place")] : Object.values(files[file as "wilds" | "places" | "waters"][module]);
     for (const list of lists) for (const s of list) {
-      if (s.f !== "ext" && !((file === "deities" || file === "streets" || file === "inns") && /\{ev[A-Z]/.test(s.p))) continue;
+      if (s.f !== "ext" && !((file === "deities" || file === "streets" || file === "inns" || file === "buildings" || file === "monuments") && /\{ev[A-Z]/.test(s.p))) continue;
       seen++;
       const n = neighbourOf(s.p);
       assert.ok(n, `${module}: ${s.p} names its neighbour`);
@@ -37,13 +40,13 @@ test("every new shape names its neighbour, and has no weight unless that extra i
       assert.equal(withExtras({ extras: [other] }, () => s.w), 0, `${s.p}: not drawn with ${other}`);
     }
   }
-  assert.equal(seen, rows.length, "the loader serves every new shape");
+  assert.equal(seen, moduleRows.length, "the loader serves every new shape");
   assert.ok(seen > 4000, `${seen} new shapes`);
 });
 
 test("each cell has four forms, and no one form holds more than half of its new shapes (§28.5)", () => {
   const cells = new Map<string, Row[]>();
-  for (const r of rows) { const k = `${Object.keys(r.setting)[0]}|${r.feature[0]}|${r.onlyWith![0]}`; (cells.get(k) ?? cells.set(k, []).get(k)!).push(r); }
+  for (const r of moduleRows) { const k = `${Object.keys(r.setting)[0]}|${r.feature[0]}|${r.onlyWith![0]}`; (cells.get(k) ?? cells.set(k, []).get(k)!).push(r); }
   const formOf = (p: string): string => (/ of the /.test(p) ? "of" : /\{ev[A-Za-z]+Compound\}/.test(p) ? "compound" : / (above|over|beside|below|beyond|by) the /.test(p) ? "prep" : "bare");
   for (const [k, list] of cells) {
     const count: Record<string, number> = {};

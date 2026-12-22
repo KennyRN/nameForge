@@ -18,6 +18,7 @@ import {
   pickUniform,
   pickWeighted,
   resolveProfile,
+  type SettlementLean,
   type ShapeGroup,
   type Tier,
 } from "./placeShapes";
@@ -268,6 +269,8 @@ export interface ColonialGenerateOptions {
   space?: { scale: SpaceScale; aliens: boolean };
   /** Urban brief §6.1: draw settlement names at a size (feature "settlement", then the settlement data's filters). */
   settlement?: { size: SizeKey };
+  /** Brief 8 §31.4: a settlement's lean to its neighbour while extras are chosen. Undefined draws as before. */
+  lean?: SettlementLean;
 }
 
 /** Feature filter "Settlement": share of landscape groups drawn (as in part 1). */
@@ -334,6 +337,7 @@ class ColonialShapeGenerator {
   private readonly context: ColonialContext | undefined;
   private readonly groups: [EligibleGroup, number][] = [];
   private readonly sides: { settlement: [EligibleGroup, number][]; landscape: [EligibleGroup, number][] } | null = null;
+  private readonly lean: { pairs: [[EligibleGroup, EligibleGeneric], number][]; share: number } | undefined;
   private readonly stackSource: [string, number][];
   private readonly affixWeights: [{ id: string; forms: AffixForm[] }, number][];
 
@@ -388,6 +392,13 @@ class ColonialShapeGenerator {
       if (groupWeight > 0 && generics.length > 0) this.groups.push([eligible, groupWeight]);
     }
     if (this.groups.length === 0) throw new Error("No eligible colonial groups for these settings");
+    // Brief 8 §31.4: a settlement by its neighbour draws the generics that fit it this share of the time.
+    const lean = options.lean;
+    if (lean && lean.share > 0) {
+      const pairs: [[EligibleGroup, EligibleGeneric], number][] = [];
+      for (const [g, gw] of this.groups) for (const [x, xw] of g.generics) if (lean.generics.has(x.id)) pairs.push([[g, x], gw * xw]);
+      if (pairs.length > 0) this.lean = { pairs, share: lean.share };
+    }
     if (feature === "settlement") {
       this.sides = {
         settlement: this.groups.filter(([g]) => g.side === "settlement"),
@@ -486,13 +497,14 @@ class ColonialShapeGenerator {
   next(rng: () => number): ColonialShape {
     const s = this.data.structures;
     const { part } = this.options;
+    const leaned = this.lean && rng() < this.lean.share ? pickWeighted(this.lean.pairs, rng) : undefined;
     let pool = this.groups;
-    if (this.sides) {
+    if (this.sides && !leaned) {
       pool = rng() < LANDSCAPE_SHARE_SETTLEMENT ? this.sides.landscape : this.sides.settlement;
       if (pool.length === 0) pool = this.groups;
     }
-    const eligible = pickWeighted(pool, rng);
-    const generic = pickWeighted(eligible.generics, rng);
+    const eligible = leaned ? leaned[0] : pickWeighted(pool, rng);
+    const generic = leaned ? leaned[1] : pickWeighted(eligible.generics, rng);
     const categoryId = pickWeighted(generic.categories, rng);
     const shape: ColonialShape = {
       part,

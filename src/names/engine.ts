@@ -4,7 +4,7 @@
 // and render) use a second stream derived from the seed, so the shapes behind a batch of names are
 // the shape generator's own batch for the same seed and settings.
 
-import { NAME_WORDS_FILE as nameWordData, once } from "../tableData";
+import { NAME_WORDS_FILE as nameWordData, currentExtras, once, settlementLeanGenerics, settlementLeanWeight } from "../tableData";
 import { availableTerrains, type Biome, type BiomeCatalogue, biomeEntries, BRITAIN, BUILT_IN_BIOMES, environmentMultipliers, isBuiltInBritain, shortWords, SLOT_LISTS, terrainWeights } from "../biomes";
 import { mulberry32 } from "../markov";
 import { type SectionRequest } from "../packs/sections";
@@ -1182,6 +1182,10 @@ export function* generatePlaceNamesSteps(options: NameGenerateOptions): Generato
     terrain = "any";
   }
   const environment = environmentMultipliers(biome, terrain);
+  // Brief 8 §31.4: settlement names by a neighbour lean to the generics that fit it; each chosen extra holds the lens weight against the rest.
+  const leanGenerics = settlement ? settlementLeanGenerics() : undefined;
+  const leanWeight = settlementLeanWeight() * currentExtras().length;
+  const lean = leanGenerics && leanGenerics.size > 0 ? { generics: leanGenerics, share: leanWeight / (1 + leanWeight) } : undefined;
   const renderer = new NameRenderer(recipe, options.slots, region, {
     biome,
     terrain,
@@ -1195,7 +1199,7 @@ export function* generatePlaceNamesSteps(options: NameGenerateOptions): Generato
   let renderOne: (i: number) => GeneratedName;
   let shapeCount: number;
   if (organic) {
-    const { shapes } = generatePlaceShapesDetailed({ count: options.count, seed, region, feature: recipe.shape.feature, excludedCategories, environment, settlement, ...(options.only ? { genericIds: options.only.generics ?? [] } : {}) });
+    const { shapes } = generatePlaceShapesDetailed({ count: options.count, seed, region, feature: recipe.shape.feature, excludedCategories, environment, settlement, ...(lean ? { lean } : {}), ...(options.only ? { genericIds: options.only.generics ?? [] } : {}) });
     renderOne = (i) => renderer.render(shapes[i], rng);
     shapeCount = shapes.length;
   } else {
@@ -1209,6 +1213,7 @@ export function* generatePlaceNamesSteps(options: NameGenerateOptions): Generato
       excludedCategories,
       environment,
       settlement,
+      ...(lean ? { lean } : {}),
       ...(options.only ? { only: options.only } : {}),
       ...(spaceScale ? { space: { scale: spaceScale, aliens: !!recipe.shape.aliens } } : {}),
     });

@@ -813,3 +813,36 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    - the height pool `evRiverTownHeight` for Above and Below, with Over, Beyond, Beside and By taking the whole pool ("over the burn" is good usage);
    - the two registry-only test changes.
 2. **Group 2 carries on unchanged:** inns, buildings, then monuments, as §35.3 to §37.4 set out.
+
+## 40. Amendment, 22 December 2026: after inns
+
+1. **Accepted:**
+   - the inns kind mapping (inn, tavern, eating, wayhouse, rest), club and bar leaving the target, and the new row key `xk`;
+   - the new shapes in `inns:fantastic`, and the plan hook that gives each plan its overall chance across the four steps;
+   - era shapes without new shapes: from the steampunk era on they hold 40% of draws, so extras lean at most about 60% there, which is not tuned for;
+   - the five test changes and the ", by nothing else," default sentence.
+2. **From here the planning session does the work in the repository itself**, with the same rules (`CLAUDE.md`), one commit per module and a short report after each.
+3. **Buildings** read their kinds from the list (`rowKinds`): `kindShapes.‹kind›` is that kind's, a culture row names its `kind`, an era row its `kinds`, and a shared row serves every kind. New shapes go into `kindShapes.‹kind›` with the kind's own building word (`{bw}`). Civic, learning and confinement leave the target (§35.1).
+
+## 41. Amendment, 22 December 2026: town senses and faith words
+
+1. **Some hill and river words read otherwise in a town.** The building samples by hill gave "Sanctuary of the Law", "Shoulder Fortress" and "Chapel Beyond the Bank": a law, a body and a bank. The urban shapes by hill draw `evHillTown`, the hill pool without Bank, Law, Shoulder, Swell, Round, Terrace and Hump; the wild lands and places keep them. Bank leaves the urban river words too (and Bankside their compounds). This changes only states with extras, in streets, inns and buildings.
+2. **A faith building's word follows the faith.** The new faith shapes draw the whole faith pool, so medieval Scotland got "Temple by the Strand" and "Shrine Beyond the Ferry", where its defaults say Kirk, Church and Chapel. Each faith cell now has two rows: Christian states draw only the church words (Church, Chapel, Minster, Abbey, Priory, Friary, Monastery, Hermitage, Cathedral), the others the rest of the pool. A culture draws one of the two, so the cell's weight is unchanged.
+3. **Cells that land at the ceiling** on seeds 301–400 (84–85%) are lowered by §33.3's rule, as §33.3's two cells at exactly 85% were, so the test seeds do not tip them over. `retune-ceiling.mjs` takes the threshold as an argument.
+4. **Commits run ahead of pushes.** The full suite takes over an hour here, so it runs once on the tree to be pushed, after a module and its record, and the report gives its result on that hash.
+
+## 42. Amendment, 22 December 2026: monuments, and a place after a preposition
+
+1. **Monuments** read their kinds as the buildings do (§40.3). **Cross**, **stone**, **tomb** and **folly** stay: a market cross by the bridge, a standing stone on the moor, a barrow or a cairn on the hill, a folly on the ridge. Tomb stays because its medieval words are barrows, cairns, mounds and howes, which take their names from where they lie. **Column**, **obelisk**, **arch**, **statue** and **memorial** leave the target: their names come from what they honour. **Figure** (the white horses and giants) has no monument word to take a new shape and is named from its place already, so it gets none.
+2. **After a preposition, an urban shape names a place to stand by.** "Cairn by the Eagle" and "Cairn Beyond the Snow" do not read. For the mountain, the coast and the farmland, the preposition slot of all four urban modules draws the pool's features only (`evMountainNear`, `evCoastNear`, `evFarmlandNear`). The "of the" form keeps the whole pool ("Stone of the Gannet"): with the features there too, mountain pairs rose past the 30% limit.
+3. The two tomb cells by coast and by river, which reached 88–93%, were lowered by §33.3's rule.
+
+## 43. Amendment, 22 December 2026: settlement names and the kit (group 3)
+
+1. **Settlement names lean to their neighbour,** as §31.4 sets out, and offer the river, the coast and the hill. The three engines lean in their own way:
+   - **The world cultures** (Celtic and the other 35): their templates that already name the neighbour ("Mouth of the {#river}", "{adj} Headland", "{animal} Hill") are tagged with its setting, and each culture gains templates written for the three extras, in its own list `settlement-extras:‹culture›` (`scripts/tables/tagging/settlementLean.mjs`). By a river they are fords, bridges, mouths, ferries, weirs and mills; by the coast havens, ports, harbours, coves, bays, strands and quays; by a hill heads, tops, hills, brows, heights, crests and edges. Each culture takes five of each setting's seven words by a fixed hash, over its own adjectives, animals, trees, beasts, directions, colours and people ("Duncan's Ford", "Port of the Ravens", "Otter Brow"). Plain English throughout.
+   - **The British and colonial grammars** draw the generics that fit (river crossings, bridges, ferries, mouths and confluences; havens, harbours, landing places, bays, coves and estuaries; hills, tops, heads, ridges and knolls), listed in `lens.json` → `settings.settlementLean`.
+   - **One rule for the share:** for k extras the fitting shapes hold `k / (1 + k)` of the weight (the lens weight is 1), so one extra leans about half the names and two about two in three, in every culture alike. A culture whose own fitting templates already hold more keeps its stored weights. This is a rule, not a calibration, so there is no per-cell goal.
+2. **The settlement lean is the settlement names module's own.** A place module's delegated settlement, the wild lands' native branch and the kit's neighbouring towns draw as before (`extras: []`), so the modules calibrated in groups 1 and 2 are unchanged.
+3. **The kit** passes its extras to each section's module (it always did; the kit now offers them, because settlement names do). A kit by a river leans its streets, squares, inns, buildings and monuments to the river.
+4. **Gaps:** the Interstellar era gets no new templates (its slots are space words), and Egyptian graeco-roman has none of the lists the new templates use, so it leans only by the coast, through its own harbour templates.

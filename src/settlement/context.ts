@@ -112,7 +112,7 @@ export function settlementTownPool(culture: string, size: Exclude<SizeKey, "any"
   let found = pools.get(key);
   if (!found) {
     // The size's fallback notices are not shown in the kit.
-    found = generateSettlementNames({ setting: "native", culture: source, size, region: code, count: 300, seed: 1789, catalogue }).names.map((n) => n.text).filter((n) => !n.includes("["));
+    found = generateSettlementNames({ setting: "native", culture: source, size, region: code, count: 300, seed: 1789, catalogue, extras: [] }).names.map((n) => n.text).filter((n) => !n.includes("["));
     found = townList(found, source);
     pools.set(key, found);
   }

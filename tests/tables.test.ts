@@ -196,7 +196,8 @@ test("parity: every urban shape list (streets, inns, buildings, monuments, north
 });
 
 test("parity: every settlement template list, size map and list of words (tier6a–d, settlement-names, world-place-names, north5b), rebuilt from the rows", () => {
-  const nw = listsFromSettlementRows(shapesFrom as never, wordsFrom as never);
+  // §43 (5C, group 3): the world cultures' extras templates (`settlement-extras:‹culture›`) are new rows, not in the old files.
+  const nw = listsFromSettlementRows(shapesFrom.filter((r) => !String((r as { from?: string }).from ?? "").startsWith("settlement-extras:")) as never, wordsFrom as never);
   const old = oldSettlementLists();
   assert.deepEqual([...nw.keys()].sort(), [...old.keys()].sort());
   const bad: string[] = [];

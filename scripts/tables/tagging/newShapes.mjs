@@ -4,7 +4,7 @@
 // The nouns are the module's own: the words its present shared shapes put after a slot. The weights give the neighbour's shapes about as much weight as the rest of the kind has, so that with the
 // boost and the source route stepping back, most names lean (§28.2).
 import { readFileSync } from "node:fs";
-import { URBAN_RIVER_HEIGHT_POOL, HEIGHT_WORDS, URBAN_RIVER_POOL, URBAN_RIVER_COMPOUNDS, URBAN_RIVER_WORDS, URBAN_RIVER_COMPOUND_WORDS, urbanRiverCultures } from "./urbanRiver.mjs";
+import { URBAN_NEAR, URBAN_HILL_POOL, URBAN_HILL_AWAY, URBAN_RIVER_HEIGHT_POOL, HEIGHT_WORDS, URBAN_RIVER_POOL, URBAN_RIVER_COMPOUNDS, URBAN_RIVER_WORDS, URBAN_RIVER_COMPOUND_WORDS, urbanRiverCultures } from "./urbanRiver.mjs";
 import { MODULES, BRITISH_GROUP, EVOKERS, POLITICAL_KINDS, dialectCultures, dialectExclusions, allCultures, SKIP_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS, SECOND_CULTURE, slotOf, slotAfterThe, compoundPool } from "./evokers.mjs";
 import { kindsOf, targetKinds, weightsOf, firstSetting, inModule, kindOfRow, isShared, listNames } from "./share.mjs";
 
@@ -66,6 +66,8 @@ const isPlural = (n) => /s$/.test(n) && !/(ss|us|is)$/.test(n);
 /** §37.3: the urban modules' river shapes draw standing features, not the motion words of the wilds and waters. */
 const URBAN_MODULES = new Set(["streetNames", "innNames", "buildingNames", "monumentNames"]);
 const urbanRiver = (module, neighbour) => neighbour === "river" && URBAN_MODULES.has(module);
+/** §41: and their hill shapes draw the hill words without the ones a town reads otherwise (Bank, Law). */
+const urbanHill = (module, neighbour) => neighbour === "hill" && URBAN_MODULES.has(module);
 
 /** The new shapes of the given modules, given the shapes as tagged so far (`config` is the built config.json). */
 export function newShapes(rows, neighbours, config, modules = Object.keys(MODULES), culture = "norman-british") {
@@ -100,10 +102,12 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
         const per = need / (nouns.length * forms.length);
         nouns.forEach((noun, i) => {
           const the = !pool && isPlural(noun) ? "The " : "";
-          const slot = urbanRiver(module, neighbour) ? `{${URBAN_RIVER_POOL}}` : slotOf(neighbour);
-          const slotThe = urbanRiver(module, neighbour) ? slot : slotAfterThe(neighbour);
+          const slot = urbanRiver(module, neighbour) ? `{${URBAN_RIVER_POOL}}` : urbanHill(module, neighbour) ? `{${URBAN_HILL_POOL}}` : slotOf(neighbour);
+          const slotThe = urbanRiver(module, neighbour) || urbanHill(module, neighbour) ? slot : slotAfterThe(neighbour);
+          // §42: a preposition takes a place to stand by ("Cairn by the Crag", not "by the Eagle").
+          const slotNear = URBAN_MODULES.has(module) && URBAN_NEAR[neighbour] ? `{${URBAN_NEAR[neighbour].pool}}` : slotThe;
           const compoundSlot = urbanRiver(module, neighbour) ? URBAN_RIVER_COMPOUNDS : compoundPool(neighbour);
-          const prep = (n) => `${noun} ${PREPS[n % PREPS.length]} the ${urbanRiver(module, neighbour) && /^(above|below)$/.test(PREPS[n % PREPS.length]) ? `{${URBAN_RIVER_HEIGHT_POOL}}` : slotThe}`;
+          const prep = (n) => `${noun} ${PREPS[n % PREPS.length]} the ${urbanRiver(module, neighbour) && /^(above|below)$/.test(PREPS[n % PREPS.length]) ? `{${URBAN_RIVER_HEIGHT_POOL}}` : slotNear}`;
           const patterns = {
             bare: `${the}${slot} ${noun}`,
             of: `${noun} of the ${slotThe}`,
@@ -119,7 +123,14 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
               Object.assign(row, MODULES[module].row, { c: [...(MODULES[module].row.c ?? []), ...(row.c ?? [])] }); if (row.c.length === 0) delete row.c;
               // A kind may go into several lists (a district shape into each staying function's list), each with the cell's whole weight.
               const targets = MODULES[module].insert?.[kind] ?? [listNames().find((n) => new RegExp(MODULES[module].lists).test(n))];
-              for (const t of targets) out.push({ ...row, ...(targets.length > 1 ? { id: `${row.id}.${slug(t)}` } : {}), list: listNames().indexOf(t) });
+              for (const t of targets) {
+                const r = { ...row, ...(targets.length > 1 ? { id: `${row.id}.${slug(t)}` } : {}), list: listNames().indexOf(t) };
+                // §41: a faith building's word follows the faith. Christian states draw the church words only (Kirk and Church at defaults; "Temple by the Strand" read wrong in medieval Scotland), the others the
+                // rest of the pool, where the Christian words are not drawn anyway. Two rows, one for each, with the cell's whole weight: a culture draws one of them.
+                const split = MODULES[module].faithSplit?.[kind];
+                if (split) out.push({ ...r, id: `${r.id}.christian`, c: [...(r.c ?? []), "christian"], bw: split }, { ...r, id: `${r.id}.nonchristian`, c: [...(r.c ?? []), "!christian"] });
+                else out.push(r);
+              }
               continue;
             }
             out.push(row);
@@ -144,6 +155,10 @@ export function evokerWords() {
     for (const w of words) out.push({ id: `tagging.${pool}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [pool], setting: { [setting]: 1 }, ...some(w) });
     for (const w of compounds) out.push({ id: `tagging.${compoundPool(setting)}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [compoundPool(setting)], setting: { [setting]: 1 }, ...some(w) });
   }
+  // §42: the features the urban "of the" and preposition slots take, each culture's share as above.
+  for (const [setting, { pool, words }] of Object.entries(URBAN_NEAR)) for (const w of words) out.push({ id: `tagging.${pool}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [pool], setting: { [setting]: 1 }, ...some(w) });
+  // §41: the urban modules' hill words, each culture's share of the hill pool as above.
+  for (const w of EVOKERS.hill.words.filter((x) => !URBAN_HILL_AWAY.includes(x))) out.push({ id: `tagging.${URBAN_HILL_POOL}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [URBAN_HILL_POOL], setting: { hill: 1 }, ...some(w) });
   // §37.3: the standing features of the urban modules' river shapes, each culture's own list.
   for (const w of HEIGHT_WORDS) out.push({ id: `tagging.${URBAN_RIVER_HEIGHT_POOL}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [URBAN_RIVER_HEIGHT_POOL], setting: { river: 1 }, c: urbanRiverCultures(w, cultures) });
   for (const w of URBAN_RIVER_WORDS) out.push({ id: `tagging.${URBAN_RIVER_POOL}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [URBAN_RIVER_POOL], setting: { river: 1 }, c: urbanRiverCultures(w, cultures) });

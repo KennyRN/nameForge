@@ -7,7 +7,7 @@ import { wildsSentence, defaultWildsState } from "../src/wilds/sentence";
 import tags from "../src/data/tables/tags.json";
 
 const NEIGHBOURS = (JSON.parse(tags as unknown as string) as { neighbours: Record<string, string[]> }).neighbours;
-const SIX: Record<string, string> = { mountainNames: "mountain", forestNames: "forest", desertNames: "desert", moorNames: "moor", wetlandNames: "wetland", grasslandNames: "grassland", lands: "lands", riversInland: "river", hillsValleys: "hill", farmland: "farmland", routeNames: "route", sacredPlaces: "sacred", streetNames: "urban", innNames: "urban" };
+const SIX: Record<string, string> = { mountainNames: "mountain", forestNames: "forest", desertNames: "desert", moorNames: "moor", wetlandNames: "wetland", grasslandNames: "grassland", lands: "lands", riversInland: "river", hillsValleys: "hill", farmland: "farmland", routeNames: "route", sacredPlaces: "sacred", streetNames: "urban", innNames: "urban", buildingNames: "urban", monumentNames: "urban", settlement: "urban" };
 
 test("the tagged modules (batches 1 and 2) offer neighbours, and only neighbours", () => {
   for (const [m, setting] of Object.entries(SIX)) {
@@ -18,7 +18,7 @@ test("the tagged modules (batches 1 and 2) offer neighbours, and only neighbours
 });
 
 test("the modules of later batches offer nothing yet", () => {
-  for (const m of ["hyperCharts", "starsSpace", "buildings", "monuments", "settlement"]) {
+  for (const m of ["hyperCharts", "starsSpace"]) {
     assert.deepEqual(offeredExtras(m), [], m);
   }
   const text = wildsSentence(defaultWildsState("starsSpace"), "starsSpace").map((s) => (typeof s === "string" ? s : s.text)).join("");

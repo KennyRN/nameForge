@@ -11,12 +11,12 @@ import "../lexiconWiring";
 import LENS from "../data/lens.json";
 import { breaksSacred, breaksStones, drawSaint, SAINT_WORDING, saintFault } from "../saints";
 import { breaksDialRules, personGuard, type PlaceGuard, holyCultureOf, holyListFill, holyReaches, type FillDials } from "../dials";
-import { WORLD_NAMES_FILE as worldData, extend, lazyArray, withExtras, type ExtrasOption } from "../tableData";
+import { WORLD_NAMES_FILE as worldData, currentExtras, extend, lazyArray, settlementExtraTemplates, settlementLeanWeight, settlementTemplateFits, withExtras, type ExtrasOption } from "../tableData";
 import { type Biome, type BiomeCatalogue, biomeTitleCase, biomeWords, BRITAIN, BUILT_IN_BIOMES, pluralOf, shortWords, spaceBiomeFor, terrainWeights } from "../biomes";
 import groupData from "../data/group-names.json";
 import { MarkovModel, mulberry32 } from "../markov";
 import { smoothJoin } from "../names/engine";
-import { filterWorldList, type SizeKey, worldTemplateAllowed } from "../settlement/data";
+import { filterWorldList, sizeAllows, type SizeKey, worldTemplateAllowed } from "../settlement/data";
 import { hasSpaceBlock } from "../space/safeguards";
 import { drawScale, scaleFilter, SPACE_DATA, spaceDirections, type SpaceScale } from "../space/scale";
 import { drawStar } from "../space/stars";
@@ -310,10 +310,34 @@ export class WorldRenderer {
       this.templates = this.templates.filter(([t]) => !namesASaint(t));
       for (const [key, entries] of Object.entries(this.lists)) this.lists[key] = entries.filter((e) => !namesASaint(e));
     }
+    if (settlement && !this.interstellar && currentExtras().length > 0) this.templates = this.leaning(this.templates, settlement.size);
     this.markov = { ...(this.culture.markov ?? {}), ...(this.era.markov ?? {}) };
     // Stellar brief §12.3: an earthly biome has no meaning in space; §12.4: no biome swaps there either.
     if (this.interstellar && options.biome && !options.biome.space) this.notices.add("The Interstellar era is set in space.");
     if (!this.interstellar) this.buildSwaps();
+  }
+
+  /**
+   * Brief 8 §31.4 (5C, group 3): a settlement's templates while extras are chosen. The templates that fit one (those that already name the neighbour, tagged with its setting, and the
+   * culture's templates written for the extras, at the size and with lists the culture has) hold the lean share: `w·k / (1 + w·k)` of the weight for k extras and the lens weight w, so one
+   * extra leans half the names and two about two in three, in every culture alike. Where the culture's own fitting templates already hold more, they keep their stored weights.
+   */
+  private leaning(templates: [string, number][], size: SizeKey): [string, number][] {
+    const extras = currentExtras();
+    const k = settlementLeanWeight() * extras.length;
+    const share = k / (1 + k);
+    const has = (t: string) => [...t.matchAll(/\{([a-z0-9#@]+)(?::[a-z]+)?\}/gi)].every(([, key]) => (this.lists[key]?.length ?? 0) > 0);
+    const fitting = (t: string) => settlementTemplateFits(t).some((e) => extras.includes(e));
+    const added = settlementExtraTemplates(this.culture.id).filter((r) => r.onlyWith.some((e) => extras.includes(e)) && sizeAllows(r.sz, size) && has(r.p));
+    const fitWeight = templates.reduce((n, [t, w]) => n + (fitting(t) ? w : 0), 0);
+    const rest = templates.reduce((n, [t, w]) => n + (fitting(t) ? 0 : w), 0);
+    if (added.length === 0 && fitWeight === 0) return templates;
+    if (fitWeight >= share * (fitWeight + rest)) return templates;
+    // The fitting templates, old and new, share the lean weight; the old keep their proportions among themselves and the new split the remainder evenly.
+    const target = (share * rest) / (1 - share);
+    if (added.length === 0) return templates.map(([t, w]): [string, number] => [t, fitting(t) ? (w * target) / fitWeight : w]);
+    const each = (target - fitWeight) / added.length;
+    return [...templates, ...added.map((r): [string, number] => [r.p, each])];
   }
 
   /** Stellar brief §12.3: a scale for one name (drawn before its template), and that scale's biome. */

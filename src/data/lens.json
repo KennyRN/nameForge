@@ -4892,6 +4892,15 @@
   "$urban": "Brief 8 §35 (milestone 5C): the urban modules keep more of their own shapes while extras are chosen (a street name is the culture's own first), so the cultures stay distinct; the lean is still met by the new shapes.",
   "urbanSignatureShareWithExtras": 0.5,
   "urbanModules": ["streetNames", "innNames", "buildingNames", "monumentNames"],
-  "watersModules": ["seasLakes", "coastsIslands", "seaCharts"]
+  "watersModules": ["seasLakes", "coastsIslands", "seaCharts"],
+  "$settlementLean": "Brief 8 §31.4 (milestone 5C, group 3): settlement names lean to their neighbour. While extras are chosen, the shapes written for them (the world cultures' extras templates; the British and colonial grammars' generics below) hold `weight` times the weight of the rest for each extra chosen: one extra draws them about half the time, two about two times in three. By a river a settlement is a ford, a bridge or a mouth; by the coast a haven or a sea-town; by a hill a head or a top.",
+  "settlementLean": {
+   "weight": 1,
+   "generics": {
+    "river": ["river-crossing", "bridge", "ferry", "river-mouth", "confluence", "fish-weir", "mill", "crossing"],
+    "coast": ["haven", "market-town-harbour", "landing-place", "bay", "small-bay-creek", "cove", "estuary", "sea-inlet-firth", "headland", "ship-camp-fortified-anchorage"],
+    "hill": ["hill", "summit-top", "upper-end-head", "ridge", "knoll", "low-level-topped-hill", "rounded-hill-mound", "flat-topped-ridge", "lookout-hill", "heights"]
+   }
+  }
  }
 }

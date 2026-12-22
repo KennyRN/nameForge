@@ -33,7 +33,7 @@ for (const [module, { setting }] of Object.entries(MODULES)) {
       // A sacred cell has rows for three groups of cultures (§34.2): a culture reads the rows that admit it, so the cell's weight is the most any one culture gets.
       const admits = (r: { c?: string[] }, culture: string) => { const pos = (r.c ?? []).filter((x) => !x.startsWith("!")); return (pos.length === 0 || pos.includes(culture)) && !(r.c ?? []).includes(`!${culture}`); };
       const lists = (MODULES[module as keyof typeof MODULES] as { insert?: Record<string, string[]> }).insert?.[kind]?.length ?? 1;
-      const rawNew = (MODULES[module as keyof typeof MODULES] as { holy?: boolean }).holy ? Math.max(...["norman-british", SECOND_CULTURE].map((c) => mine.filter((r) => admits(r as never, c)).reduce((a, r) => a + r.w, 0))) : mine.reduce((a, r) => a + r.w, 0) / lists;
+      const rawNew = (MODULES[module as keyof typeof MODULES] as { holy?: boolean }).holy ? Math.max(...["norman-british", SECOND_CULTURE].map((c) => mine.filter((r) => admits(r as never, c)).reduce((a, r) => a + r.w, 0))) : mine.filter((r) => !(r as { id?: string }).id?.endsWith(".nonchristian")).reduce((a, r) => a + r.w, 0) / lists; // §41: a faith cell's two rows (Christian, other) are one culture's draw
       const newPatterns = new Set(mine.map((r) => `${kind}|${r.p}`));
       const oldFit = new Set(shapes.filter((r) => inModule(r, module) && kindsOfRow(r as never, module).includes(kind) && !r.onlyWith && r.setting[neighbour] !== undefined).map((r) => `${kind}|${r.p}`));
       let scale = 0;

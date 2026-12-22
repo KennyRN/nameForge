@@ -271,6 +271,9 @@ function plans(ctx: Ctx, only?: string): [Plan, number][] {
   return ctx.region ? balanceRegion(signed, regional) : signed;
 }
 
+/** Brief 8 §40 (milestone 5C) test seam, as streetsHooks.onPlans: the weights of the shapes a name is drawn from, "kind|pattern", the weight, whether it is the culture's signature shape and whether it is region-bound. */
+export const buildingsHooks: { onPlans?: (plans: [string, number, boolean, boolean][]) => void } = {};
+
 /** §5.1: in the near future and beyond, 60% of names in every kind are sci-fi shapes. */
 function choosePlan(ctx: Ctx, only?: string): Plan | undefined {
   const sf = isFuture(ctx.era) ? live(ctx, BUILDING_DATA.scifi.shapes, "scifi", only) : [];
@@ -285,6 +288,8 @@ function choosePlan(ctx: Ctx, only?: string): Plan | undefined {
     const own = withoutStyle(all, shapeOf, ctx);
     if (own.length > 0) rest = own;
   }
+  // Brief 8 §40: with the test seam set, the weights of the culture route (the sci-fi share of the future eras and a chosen region are left out).
+  if (buildingsHooks.onPlans && !only && !ctx.region) buildingsHooks.onPlans(rest.map(([p, w]) => [`${ctx.kind}|${p.shape.p}`, w, isOwnSig(p.shape, ctx.culture.key), false] as [string, number, boolean, boolean]));
   if (sf.length > 0 && (rest.length === 0 || ctx.rng() < BUILDING_DATA.scifi.share)) return pickWeighted(sf, ctx.rng);
   return pickWeighted(rest, ctx.rng);
 }
