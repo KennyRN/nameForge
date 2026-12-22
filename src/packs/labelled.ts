@@ -2,7 +2,7 @@
 // weighted by its number of names, then comes from that list alone, so its tag is true.
 // No Obsidian imports.
 
-import { ListGenerator, MarkovModel, mulberry32, PlaceNameModel } from "../markov";
+import { ListGenerator, MarkovModel, mulberry32, type PlaceBuildOptions, PlaceNameModel } from "../markov";
 import { breakdownSettingsFor } from "./sections";
 
 export interface LabelledName {
@@ -19,6 +19,8 @@ export interface LabelledList {
 export interface LabelledOptions {
   /** "place": breakdown on PlaceNameModel (Place generators brief §2.1). */
   generator: "breakdown" | "list" | "place";
+  /** The pack's fixed-part options, read when `generator` is "place". */
+  placeOptions?: PlaceBuildOptions;
   count: number;
   faithfulness?: number;
   strictness?: number;
@@ -55,7 +57,7 @@ export function generateLabelledNames(
       // §2.3: a list under the Breakdown minimum is loosened.
       const loosened = breakdownSettingsFor(list.names.length, options.strictness ?? 3);
       if (loosened.allowSourceCopies) small.push({ tag: list.tag, count: list.names.length });
-      const model = options.generator === "place" ? PlaceNameModel.build(list.names) : MarkovModel.build(list.names);
+      const model = options.generator === "place" ? PlaceNameModel.build(list.names, options.placeOptions) : MarkovModel.build(list.names);
       pools[i] = model.generateDetailed({
         count,
         faithfulness: options.faithfulness ?? 2,

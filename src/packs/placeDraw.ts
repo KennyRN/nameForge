@@ -5,6 +5,7 @@ import { extractNamesFromMarkdown, generateCompoundNamesDetailed, ListGenerator,
 import type { NamesFileData } from "../nameParser";
 import type { NameMode } from "../names/recipe";
 import { compoundPartData, compoundPartsFor, compoundSettings, partIsBreakdown } from "./compound";
+import { placeBuildOptions } from "./placeParts";
 import { breakdownSettingsFor, selectSectionNames, smallListNotice, type SectionRequest } from "./sections";
 
 export type PlaceDraw = (request: SectionRequest, mode: NameMode, rng: () => number) => string | null;
@@ -25,16 +26,17 @@ export function placePackDraw(
 ): PlaceDraw {
   const faithfulness = settings.faithfulness ?? 2;
   const strictness = settings.strictness ?? 3;
+  const placeOptions = placeBuildOptions(parsed);
   const models = new Map<string, PlaceNameModel>();
   const model = (key: string, names: string[]) => {
-    if (!models.has(key)) models.set(key, PlaceNameModel.build(names));
+    if (!models.has(key)) models.set(key, PlaceNameModel.build(names, placeOptions));
     return models.get(key)!;
   };
   const keyOf = (r: SectionRequest) => `${r.section ?? ""}|${r.gender ?? ""}`;
 
   if (parsed.placeGenerator === "compound") {
     const data = compoundPartData(parsed);
-    const options = { ...compoundSettings(parsed), breakdownModel: "place" as const, faithfulness, strictness };
+    const options = { ...compoundSettings(parsed), breakdownModel: "place" as const, placeOptions, faithfulness, strictness };
     return (request, mode, rng) => {
       const parts = compoundPartsFor(data, request.section ?? request.gender);
       if (mode === "stem") {

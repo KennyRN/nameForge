@@ -4,6 +4,7 @@
 import { normalizePath, Notice, setIcon } from "obsidian";
 import { compoundSettings } from "./packs/compound";
 import { placePackDraw } from "./packs/placeDraw";
+import { placeBuildOptions } from "./packs/placeParts";
 import { adoptName, type Adoption, prepareTakeoverTarget } from "./ageing/engine";
 import {
   generateCompoundNamesDetailed,
@@ -78,7 +79,7 @@ export function nativeDrawer(
         const draw = placePackDraw(parsed, settings);
         return (rng) => draw({}, "whole", rng);
       }
-      const model = PlaceNameModel.build(extractNamesFromMarkdown(parsed.names.join("\n")));
+      const model = PlaceNameModel.build(extractNamesFromMarkdown(parsed.names.join("\n")), placeBuildOptions(parsed));
       return (rng) => model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed(rng) }).names[0] ?? null;
     }
     case "compoundPack": {

@@ -1082,7 +1082,7 @@ function generateCompoundNamesDetailed(parts, options) {
       generator.train(part);
       return generator.generateMultiple(poolSize, mulberry32(nextSubSeed()));
     }
-    const model = options.breakdownModel === "place" ? PlaceNameModel.build(part) : MarkovModel.build(part);
+    const model = options.breakdownModel === "place" ? PlaceNameModel.build(part, options.placeOptions) : MarkovModel.build(part);
     const subSeed3 = nextSubSeed();
     const strictness = (_c3 = options.strictness) != null ? _c3 : 3;
     const pool3 = model.generateDetailed({ count: poolSize, faithfulness: (_d3 = options.faithfulness) != null ? _d3 : 2, strictness, seed: subSeed3 }).names;
@@ -1612,6 +1612,61 @@ function generateCompoundTitled(parts, options) {
   return { names: out, seed, loosened };
 }
 
+// src/packs/placeParts.ts
+var LIST_KEYS = ["placeOpenings", "placeEndings", "placeIgnore"];
+var unquote2 = (v) => v.trim().replace(/^['"]|['"]$/g, "");
+function readList(frontmatter, key2) {
+  const lines2 = frontmatter.split(/\r?\n/);
+  const at = lines2.findIndex((line) => line.startsWith(`${key2}:`));
+  if (at < 0) return void 0;
+  const inline = lines2[at].slice(key2.length + 1).trim();
+  let raw = [];
+  if (inline) {
+    raw = unquote2(inline.replace(/^\[|\]$/g, "")).split(",");
+  } else {
+    for (const line of lines2.slice(at + 1)) {
+      const item2 = line.match(/^\s*-\s+(.*)$/);
+      if (!item2) break;
+      raw.push(item2[1]);
+    }
+  }
+  const parts = raw.map((entry) => normalisePlacePart(unquote2(entry))).filter((part) => part !== "" && Array.from(part).length <= LISTED_PART_MAX_LENGTH);
+  return parts.length > 0 ? [...new Set(parts)] : void 0;
+}
+function parsePlacePartKeys(frontmatter) {
+  var _a9, _b4;
+  const out = {};
+  const mode = unquote2((_b4 = (_a9 = frontmatter.match(/^placeFixedParts:[ \t]*(.*)$/m)) == null ? void 0 : _a9[1]) != null ? _b4 : "").toLowerCase();
+  if (mode === "auto" || mode === "listed" || mode === "off") out.placeFixedParts = mode;
+  for (const key2 of LIST_KEYS) {
+    const parts = readList(frontmatter, key2);
+    if (parts) out[key2] = parts;
+  }
+  return out;
+}
+function placePartKeys(pack) {
+  var _a9;
+  const out = {};
+  if (pack.placeFixedParts) out.placeFixedParts = pack.placeFixedParts;
+  for (const key2 of LIST_KEYS) if ((_a9 = pack[key2]) == null ? void 0 : _a9.length) out[key2] = pack[key2];
+  return out;
+}
+function placePartLines(pack) {
+  const keys = placePartKeys(pack);
+  const mode = keys.placeFixedParts ? `placeFixedParts: ${keys.placeFixedParts}
+` : "";
+  return mode + LIST_KEYS.map((key2) => keys[key2] ? `${key2}: [${keys[key2].map((p) => JSON.stringify(p)).join(", ")}]
+` : "").join("");
+}
+function placeBuildOptions(pack) {
+  return {
+    fixedParts: pack.placeFixedParts,
+    openings: pack.placeOpenings,
+    endings: pack.placeEndings,
+    ignore: pack.placeIgnore
+  };
+}
+
 // src/nameParser.ts
 function parsePlaceGenerator(raw) {
   const v = (raw != null ? raw : "").trim().replace(/^['"]|['"]$/g, "");
@@ -1648,6 +1703,7 @@ function parseNamesFileContent(content) {
   let packType = "breakdownPack";
   let setting = "";
   let templateFields = {};
+  let placeParts = {};
   if (frontmatterMatch) {
     const frontmatter = frontmatterMatch[1];
     const packMatch = frontmatter.match(/^packName:\s*(.+)$/m);
@@ -1669,6 +1725,7 @@ function parseNamesFileContent(content) {
     body = content.slice(frontmatterMatch[0].length);
     packName = (_a9 = packNameFromBody(body)) != null ? _a9 : packName;
     const placeGenerator2 = packType === "placePack" ? parsePlaceGenerator((_b4 = frontmatter.match(/^placeGenerator:\s*(.*)$/m)) == null ? void 0 : _b4[1]) : void 0;
+    if (packType === "placePack") placeParts = parsePlacePartKeys(frontmatter);
     if (packType === "compoundPack" || placeGenerator2 === "compound") {
       const compoundPartsMatch = frontmatter.match(/^compoundParts:\s*(.+)$/m);
       const compoundParts = compoundPartsMatch && compoundPartsMatch[1].trim() === "3" ? 3 : 2;
@@ -1690,6 +1747,7 @@ function parseNamesFileContent(content) {
         compoundPartUse: partUse,
         ...partGenerators ? { compoundPartGenerators: partGenerators } : {},
         ...placeGenerator2 ? { placeGenerator: placeGenerator2 } : {},
+        ...placeParts,
         setting,
         ...templateFields
       };
@@ -1712,6 +1770,7 @@ function parseNamesFileContent(content) {
     names: extractNamesFromMarkdown(body),
     packType,
     ...placeGenerator ? { placeGenerator } : {},
+    ...placeParts,
     setting,
     ...sectioned ? { sectioned } : {},
     ...templateFields
@@ -1738,7 +1797,7 @@ function applyTemplate(derived, template) {
 }
 function mergeWithTemplate(derived, template) {
   var _a9, _b4, _c3;
-  const merged2 = { ...derived };
+  const merged2 = { ...derived, ...placePartKeys(template), ...placePartKeys(derived) };
   if (isCompoundPack(derived)) {
     const count = (_b4 = (_a9 = derived.compoundParts) != null ? _a9 : template.compoundParts) != null ? _b4 : 2;
     merged2.parts = Array.from({ length: count }, (_, i) => {
@@ -1769,16 +1828,18 @@ function mergeWithTemplate(derived, template) {
   return merged2;
 }
 function createNamesFileContent(packName, names, packType = "breakdownPack", options = {}) {
+  var _a9;
   const safePackName = (packName || "").trim().replace(/\s+/g, " ");
   const templateLine = options.templateOf ? `template-of: "[[${options.templateOf}]]"
 ` : "";
   const body = options.sectioned ? serialiseNameSections(options.sectioned) : names.join("\n");
   const placeLine = packType === "placePack" && options.placeGenerator && options.placeGenerator !== "breakdown" ? `placeGenerator: ${options.placeGenerator}
 ` : "";
+  const partLines = packType === "placePack" ? placePartLines((_a9 = options.placeParts) != null ? _a9 : {}) : "";
   return `---
 type: namePack
 packType: ${packType}
-${placeLine}packName: ${safePackName}
+${placeLine}${partLines}packName: ${safePackName}
 setting: 
 ${templateLine}---
 
@@ -1788,6 +1849,7 @@ ${body}
 `;
 }
 function createCompoundNamesFileContent(packName, parts, generator, joining, templateOf, options = {}) {
+  var _a9;
   const safePackName = (packName || "").trim().replace(/\s+/g, " ");
   const templateLine = templateOf ? `template-of: "[[${templateOf}]]"
 ` : "";
@@ -1798,25 +1860,26 @@ function createCompoundNamesFileContent(packName, parts, generator, joining, tem
 ${text}` : `# Part ${index + 1}`;
   }).join("\n\n");
   const use = parts.map((_, i) => {
-    var _a9, _b4;
-    return (_b4 = (_a9 = options.partUse) == null ? void 0 : _a9[i]) != null ? _b4 : "all";
+    var _a10, _b4;
+    return (_b4 = (_a10 = options.partUse) == null ? void 0 : _a10[i]) != null ? _b4 : "all";
   });
   const useLine = use.some((u) => u !== "all") ? `compoundPartUse: ${use.join(", ")}
 ` : "";
   const gens = parts.map((_, i) => {
-    var _a9, _b4;
-    return (_b4 = (_a9 = options.partGenerators) == null ? void 0 : _a9[i]) != null ? _b4 : "breakdown";
+    var _a10, _b4;
+    return (_b4 = (_a10 = options.partGenerators) == null ? void 0 : _a10[i]) != null ? _b4 : "breakdown";
   });
   const gensLine = generator === "combined" && gens.some((g) => g !== "breakdown") ? `compoundPartGenerators: ${gens.join(", ")}
 ` : "";
   const typeLines = options.place ? "packType: placePack\nplaceGenerator: compound" : "packType: compoundPack";
+  const partLines = options.place ? placePartLines((_a9 = options.placeParts) != null ? _a9 : {}) : "";
   return `---
 type: namePack
 ${typeLines}
 compoundParts: ${parts.length}
 compoundGenerator: ${generator}
 compoundJoining: ${joining}
-${useLine}${gensLine}packName: ${safePackName}
+${useLine}${gensLine}${partLines}packName: ${safePackName}
 setting: 
 ${templateLine}---
 
@@ -124528,9 +124591,10 @@ function placePackDraw(parsed, settings, notice = () => {
   var _a9, _b4;
   const faithfulness = (_a9 = settings.faithfulness) != null ? _a9 : 2;
   const strictness = (_b4 = settings.strictness) != null ? _b4 : 3;
+  const placeOptions = placeBuildOptions(parsed);
   const models = /* @__PURE__ */ new Map();
   const model = (key2, names) => {
-    if (!models.has(key2)) models.set(key2, PlaceNameModel.build(names));
+    if (!models.has(key2)) models.set(key2, PlaceNameModel.build(names, placeOptions));
     return models.get(key2);
   };
   const keyOf = (r) => {
@@ -124539,7 +124603,7 @@ function placePackDraw(parsed, settings, notice = () => {
   };
   if (parsed.placeGenerator === "compound") {
     const data = compoundPartData(parsed);
-    const options = { ...compoundSettings(parsed), breakdownModel: "place", faithfulness, strictness };
+    const options = { ...compoundSettings(parsed), breakdownModel: "place", placeOptions, faithfulness, strictness };
     return (request, mode, rng) => {
       var _a10, _b5, _c3;
       const parts = compoundPartsFor(data, (_a10 = request.section) != null ? _a10 : request.gender);
@@ -125082,7 +125146,7 @@ function generateLabelledNames(lists, options) {
     } else {
       const loosened = breakdownSettingsFor(list.names.length, (_a9 = options.strictness) != null ? _a9 : 3);
       if (loosened.allowSourceCopies) small2.push({ tag: list.tag, count: list.names.length });
-      const model = options.generator === "place" ? PlaceNameModel.build(list.names) : MarkovModel.build(list.names);
+      const model = options.generator === "place" ? PlaceNameModel.build(list.names, options.placeOptions) : MarkovModel.build(list.names);
       pools2[i] = model.generateDetailed({
         count,
         faithfulness: (_b4 = options.faithfulness) != null ? _b4 : 2,
@@ -125178,7 +125242,7 @@ function nativeDrawer(entry, index, settings) {
         const draw3 = placePackDraw(parsed, settings);
         return (rng) => draw3({}, "whole", rng);
       }
-      const model = PlaceNameModel.build(extractNamesFromMarkdown(parsed.names.join("\n")));
+      const model = PlaceNameModel.build(extractNamesFromMarkdown(parsed.names.join("\n")), placeBuildOptions(parsed));
       return (rng) => {
         var _a10;
         return (_a10 = model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed2(rng) }).names[0]) != null ? _a10 : null;
@@ -125490,7 +125554,7 @@ function packSubGenerator(packType, compoundGenerator) {
 function resolveSeed3(seed) {
   return seed !== void 0 && Number.isFinite(seed) ? Math.floor(seed) >>> 0 : Math.random() * 4294967295 >>> 0;
 }
-function generateNamesFromSource(namesText, packType, count = 6, settings = {}, seed, breakdown, placeGenerator) {
+function generateNamesFromSource(namesText, packType, count = 6, settings = {}, seed, breakdown, placeGenerator, placeParts = {}) {
   var _a9, _b4, _c3, _d3;
   const names = extractNamesFromMarkdown(namesText);
   const resolvedSeed = resolveSeed3(seed);
@@ -125503,7 +125567,7 @@ function generateNamesFromSource(namesText, packType, count = 6, settings = {}, 
     return { names: generator.generateMultiple(count, mulberry32(resolvedSeed)), seed: resolvedSeed };
   }
   if (packType === "placePack") {
-    const model2 = PlaceNameModel.build(names);
+    const model2 = PlaceNameModel.build(names, placeBuildOptions(placeParts));
     const result2 = model2.generateDetailed({
       count,
       faithfulness: (_a9 = settings.faithfulness) != null ? _a9 : 2,
@@ -125865,6 +125929,8 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian12.Modal {
     this.currentCompound = void 0;
     /** Place generators brief §2: the loaded place pack's generator; undefined for other packs. */
     this.currentPlaceGenerator = void 0;
+    /** Place fixed parts brief §5: the loaded place pack's fixed-part keys, its template's included. */
+    this.currentPlaceParts = {};
     this.currentMixSources = [];
     /** §10: the loaded pack's sections (List/Breakdown), section options, and the chosen section. */
     this.currentSectioned = void 0;
@@ -130391,7 +130457,7 @@ ${n.origin}${also}${echo}` };
       return { names: distinct, corpus: buildWeightedCorpus(resolved.sources), endings: [] };
     }
     const names = extractNamesFromMarkdown(parsed.names.join("\n"));
-    const endings = parsed.packType === "placePack" && ((_a9 = parsed.placeGenerator) != null ? _a9 : "breakdown") === "breakdown" ? PlaceNameModel.build(names).endings.map((e) => e.suffix).filter((x) => x) : [];
+    const endings = parsed.packType === "placePack" && ((_a9 = parsed.placeGenerator) != null ? _a9 : "breakdown") === "breakdown" ? PlaceNameModel.build(names, placeBuildOptions(parsed)).endings.map((e) => e.suffix).filter((x) => x) : [];
     return { names, corpus: names, endings };
   }
   async runAgeing() {
@@ -130770,7 +130836,8 @@ ${n.origin}${also}${echo}` };
     const content = createNamesFileContent(packName, names, packType, {
       templateOf,
       sectioned,
-      placeGenerator
+      placeGenerator,
+      placeParts: packType === "placePack" ? await this.savedPlaceParts(normalizedFilePath) : void 0
     });
     try {
       const existingFile = this.app.vault.getFileByPath(normalizedFilePath);
@@ -130792,6 +130859,11 @@ ${n.origin}${also}${echo}` };
     if (packType === "breakdownPack" || packType === "placePack" && (placeGenerator != null ? placeGenerator : "breakdown") === "breakdown") {
       this.warnShortLists(shortBreakdownLists([{ body: namesText, breakdown: true }]));
     }
+  }
+  /** Place fixed parts brief §5: the fixed-part keys a place pack's note already has, so saving over it keeps them. */
+  async savedPlaceParts(path) {
+    const file2 = this.app.vault.getFileByPath(path);
+    return file2 instanceof import_obsidian12.TFile ? placePartKeys(parseNamesFileContent(await this.app.vault.cachedRead(file2))) : {};
   }
   /** §2.2: one notice naming every Breakdown list under the minimum. */
   warnShortLists(short) {
@@ -130820,7 +130892,10 @@ ${n.origin}${also}${echo}` };
       this.setStatus(nameIssue);
       return;
     }
-    const content = createCompoundNamesFileContent(packName, parts, generator, joining, templateOf, options);
+    const content = createCompoundNamesFileContent(packName, parts, generator, joining, templateOf, {
+      ...options,
+      placeParts: options.place ? await this.savedPlaceParts(normalizedFilePath) : void 0
+    });
     try {
       const existingFile = this.app.vault.getFileByPath(normalizedFilePath);
       if (existingFile instanceof import_obsidian12.TFile) {
@@ -131037,6 +131112,7 @@ ${n.origin}${also}${echo}` };
     this.currentSectioned = parsed.sectioned;
     await this.updateSectionChoices(parsed);
     this.currentPlaceGenerator = parsed.packType === "placePack" ? (_b4 = parsed.placeGenerator) != null ? _b4 : "breakdown" : void 0;
+    this.currentPlaceParts = placePartKeys(parsed);
     if (isCompoundPack(parsed)) {
       this.currentCompound = parsed;
       this.currentMixSources = [];
@@ -131392,7 +131468,7 @@ ${n.origin}${also}${echo}` };
     return first ? { name: first.names[0], tag: first.tag } : { name: "Alfred", tag: "male" };
   }
   async generateSelectedCount() {
-    var _a9, _b4, _c3, _d3, _e3, _f, _g;
+    var _a9, _b4, _c3, _d3, _e3, _f, _g, _h;
     if (this.activeSection === "settlementNames") {
       await this.runSettlementNames();
       return;
@@ -131632,7 +131708,7 @@ ${n.origin}${also}${echo}` };
         count: this.generationCount,
         ...compoundSettings((_e3 = this.currentCompound) != null ? _e3 : {}),
         // Place generators brief §2.3: a compound place pack's breakdown parts use the place model.
-        ...this.currentPackType === "placePack" ? { breakdownModel: "place" } : {},
+        ...this.currentPackType === "placePack" ? { breakdownModel: "place", placeOptions: placeBuildOptions((_f = this.currentCompound) != null ? _f : {}) } : {},
         faithfulness: this.plugin.settings.faithfulness,
         strictness: this.plugin.settings.strictness,
         seed: seedOverride
@@ -131653,7 +131729,7 @@ ${n.origin}${also}${echo}` };
         const result2 = generateCompoundNamesDetailed(parts, options);
         names = result2.names;
         seed = result2.seed;
-        small2 = ((_f = result2.loosened) != null ? _f : []).map((i) => smallListNotice(`Part ${i + 1}${title ? ` \u201C${title}\u201D` : ""}`, parts[i].length));
+        small2 = ((_g = result2.loosened) != null ? _g : []).map((i) => smallListNotice(`Part ${i + 1}${title ? ` \u201C${title}\u201D` : ""}`, parts[i].length));
       }
       if (names.length === 0) {
         this.renderResults([], "Select a pack with names to generate from.");
@@ -131714,6 +131790,7 @@ ${n.origin}${also}${echo}` };
     if ((choice == null ? void 0 : choice.whole) && this.sectionLabelsShown && this.labelsOffered() && this.currentSectioned) {
       const result2 = generateLabelledNames(labelledLists(this.currentSectioned), {
         generator: this.isListLoaded() ? "list" : this.currentPackType === "placePack" ? "place" : "breakdown",
+        placeOptions: placeBuildOptions(this.currentPlaceParts),
         count: this.generationCount,
         faithfulness: this.plugin.settings.faithfulness,
         strictness: this.plugin.settings.strictness,
@@ -131742,7 +131819,7 @@ ${n.origin}${also}${echo}` };
       namesText = selection.names.join("\n");
       sectionNotices = selection.notices;
       if (this.currentPackType === "breakdownPack" || this.currentPackType === "placePack" && this.currentPlaceGenerator === "breakdown") {
-        loosened = breakdownSettingsFor(selection.names.length, (_g = this.plugin.settings.strictness) != null ? _g : 3);
+        loosened = breakdownSettingsFor(selection.names.length, (_h = this.plugin.settings.strictness) != null ? _h : 3);
         if (!loosened.allowSourceCopies) loosened = void 0;
         else sectionNotices.push(smallListNotice(selection.used, selection.names.length));
       }
@@ -131755,7 +131832,8 @@ ${n.origin}${also}${echo}` };
       this.plugin.settings,
       seedOverride,
       loosened,
-      this.currentPlaceGenerator
+      this.currentPlaceGenerator,
+      this.currentPlaceParts
     );
     if (result.names.length === 0) {
       if (usedSection && usedSection !== "the whole pack") {

@@ -135,3 +135,88 @@ test("a stem is the drawn name without its ending, at least two letters long", (
     assert.ok(withEnding > 0, pack);
   }
 });
+
+// ── The pack note's keys (§5) ───────────────────────────────────────────────
+import { applyTemplate, createCompoundNamesFileContent, createNamesFileContent, parseNamesFileContent } from "../src/nameParser";
+import { generateCompoundNamesDetailed } from "../src/markov";
+import { generateLabelledNames } from "../src/packs/labelled";
+import { placePackDraw } from "../src/packs/placeDraw";
+import { placeBuildOptions, placePartKeys } from "../src/packs/placeParts";
+
+const note = (extra: string, body: string) => `---\ntype: namePack\npackType: placePack\n${extra}packName: P\nsetting: \n---\n\n${body}`;
+const COMPOUND_KEYS = "placeGenerator: compound\ncompoundParts: 2\ncompoundGenerator: combined\ncompoundJoining: spaced\ncompoundPartGenerators: breakdown, list\n";
+const ALL_KEYS = { placeFixedParts: "listed", placeOpenings: ["llan", "aber"], placeEndings: ["by", "ham", "ingham"], placeIgnore: ["ton"] };
+
+test("keys: one-line and YAML-list forms, with hyphens, capitals, brackets and quotes", () => {
+  const forms = [
+    "placeFixedParts: listed\nplaceOpenings: Llan-, Aber-\nplaceEndings: -by, -HAM, ingham\nplaceIgnore: ton\n",
+    'placeFixedParts: "Listed"\nplaceOpenings: ["llan", \'aber\']\nplaceEndings: [by, ham , ingham]\nplaceIgnore: "-ton"\n',
+    "placeFixedParts: listed\nplaceOpenings:\n  - Llan-\n  - Aber-\nplaceEndings:\n- -by\n- \"ham\"\n- ingham\nplaceIgnore:\n  - ton\n",
+  ];
+  for (const form of forms) {
+    for (const text of [form, form.replace(/\n/g, "\r\n")]) assert.deepEqual(placePartKeys(parseNamesFileContent(note(text, "York"))), ALL_KEYS, text);
+    assert.deepEqual(placePartKeys(parseNamesFileContent(note(COMPOUND_KEYS + form, "# Part 1\nAsh\n\n# Part 2\nford"))), ALL_KEYS, form);
+  }
+  assert.deepEqual(placePartKeys(parseNamesFileContent(note("placeFixedParts: wibble\nplaceOpenings:\nplaceEndings: []\nplaceIgnore: abcdefghijklm\n", "York"))), {});
+  assert.deepEqual(placePartKeys(parseNamesFileContent(note(forms[0], "York").replace("placePack", "listPack"))), {});
+});
+
+test("keys: kept by both writers; a pack without them is written without them", () => {
+  const p = parseNamesFileContent(note("placeFixedParts: listed\nplaceOpenings: llan, aber\nplaceEndings: by, ham, ingham\nplaceIgnore: ton\n", "York"));
+  const single = createNamesFileContent("P", p.names, "placePack", { placeParts: p });
+  assert.deepEqual(placePartKeys(parseNamesFileContent(single)), ALL_KEYS);
+  const compound = createCompoundNamesFileContent("P", [["Ash"], ["ford"]], "combined", "joined", undefined, { place: true, placeParts: p });
+  assert.deepEqual(placePartKeys(parseNamesFileContent(compound)), ALL_KEYS);
+  const none = placePartKeys(parseNamesFileContent(note("", "York")));
+  for (const text of [
+    createNamesFileContent("P", ["York"], "placePack", { placeParts: none }),
+    createNamesFileContent("P", ["York"], "listPack", { placeParts: p }),
+    createCompoundNamesFileContent("P", [["Ash"], ["ford"]], "list", "joined", undefined, { place: true, placeParts: none }),
+    createCompoundNamesFileContent("P", [["Ash"], ["ford"]], "list", "joined", undefined, { placeParts: p }),
+  ]) {
+    assert.doesNotMatch(text, /placeFixedParts|placeOpenings|placeEndings|placeIgnore/);
+  }
+});
+
+test("keys: a derived pack uses its own and falls back to its template's", () => {
+  const template = parseNamesFileContent(note("template: true\nplaceFixedParts: listed\nplaceEndings: by\nplaceIgnore: ton\n", "York"));
+  const derived = parseNamesFileContent(note('template-of: "[[T]]"\nplaceEndings: ham\n', ""));
+  const { parsed, error } = applyTemplate(derived, template);
+  assert.equal(error, undefined);
+  assert.deepEqual(placePartKeys(parsed), { placeFixedParts: "listed", placeEndings: ["ham"], placeIgnore: ["ton"] });
+});
+
+test("listed: only the note's parts are fixed", () => {
+  const p = parseNamesFileContent(note("placeFixedParts: listed\nplaceEndings: saki, zaki, kawa, gawa\n", LISTS["japanese-places"].join("\n")));
+  const model = PlaceNameModel.build(p.names, placeBuildOptions(p));
+  assert.deepEqual([...endingsOf(model).keys()].sort(), ["gawa", "kawa", "saki", "zaki"]);
+  assert.equal(openingsOf(model).size, 0);
+});
+
+test("placeIgnore: a part it names is never fixed; a listed part no name carries is ignored", () => {
+  const p = parseNamesFileContent(note("placeIgnore: Llan-\nplaceEndings: zzz\n", LISTS["welsh-places"].join("\n")));
+  const model = PlaceNameModel.build(p.names, placeBuildOptions(p));
+  assert.ok(!openingsOf(model).has("llan"));
+  assert.ok(openingsOf(model).has("aber"));
+  assert.ok(!endingsOf(model).has("zzz"));
+});
+
+test("the keys reach recipe draws, compound parts and labelled lists", () => {
+  const names = LISTS["welsh-places"];
+  const keys = "placeFixedParts: off\n";
+  const off = PlaceNameModel.build(names, { fixedParts: "off" });
+  const p = parseNamesFileContent(note(keys, names.join("\n")));
+  assert.equal(placePackDraw(p, {})({}, "stem", mulberry32(3)), off.sampleStem(mulberry32(3)));
+
+  const placeOptions = placeBuildOptions(p);
+  const subSeed = Math.floor(mulberry32(11)() * 0xffffffff) >>> 0;
+  const labelled = generateLabelledNames([{ tag: "w", names }], { generator: "place", placeOptions, count: 10, seed: 11 });
+  assert.deepEqual(labelled.names.map((n) => n.name), off.generate({ count: 10, seed: subSeed }));
+
+  const pool = off.generate({ count: 30, seed: subSeed });
+  const compound = generateCompoundNamesDetailed([names, ["Bridge"]], {
+    count: 10, generator: "combined", partGenerators: ["breakdown", "list"], joining: "spaced", breakdownModel: "place", placeOptions, seed: 11,
+  });
+  assert.equal(compound.names.length, 10);
+  for (const n of compound.names) assert.ok(pool.includes(n.replace(/ Bridge$/, "")), n);
+});

@@ -234,6 +234,7 @@ import {
   smallListNotice,
 } from "./packs/sections";
 import { generateLabelledNames } from "./packs/labelled";
+import { placeBuildOptions, type PlacePartKeys, placePartKeys } from "./packs/placeParts";
 import {
   type CompoundGenerator,
   type CompoundPart,
@@ -415,6 +416,8 @@ function generateNamesFromSource(
   breakdown?: { allowSourceCopies: boolean; strictness: number },
   /** Place generators brief §2.2: a list place pack picks names as written. */
   placeGenerator?: PlaceGenerator,
+  /** Place fixed parts brief §5: the place pack's fixed-part keys. */
+  placeParts: PlacePartKeys = {},
 ): SourceGenerationResult {
   const names = extractNamesFromMarkdown(namesText);
   const resolvedSeed = resolveSeed(seed);
@@ -429,7 +432,7 @@ function generateNamesFromSource(
   }
 
   if (packType === "placePack") {
-    const model = PlaceNameModel.build(names);
+    const model = PlaceNameModel.build(names, placeBuildOptions(placeParts));
     const result = model.generateDetailed({
       count,
       faithfulness: settings.faithfulness ?? 2,
@@ -869,6 +872,8 @@ export class NameForgeModal extends Modal {
   private currentCompound: NamesFileData | undefined = undefined;
   /** Place generators brief §2: the loaded place pack's generator; undefined for other packs. */
   private currentPlaceGenerator: PlaceGenerator | undefined = undefined;
+  /** Place fixed parts brief §5: the loaded place pack's fixed-part keys, its template's included. */
+  private currentPlaceParts: PlacePartKeys = {};
   private currentMixSources: MixSourceRef[] = [];
   /** §10: the loaded pack's sections (List/Breakdown), section options, and the chosen section. */
   private currentSectioned: SectionedNames | undefined = undefined;
@@ -5631,7 +5636,7 @@ export class NameForgeModal extends Modal {
     }
     const names = extractNamesFromMarkdown(parsed.names.join("\n"));
     const endings =
-      parsed.packType === "placePack" && (parsed.placeGenerator ?? "breakdown") === "breakdown" ? PlaceNameModel.build(names).endings.map((e) => e.suffix).filter((x) => x) : [];
+      parsed.packType === "placePack" && (parsed.placeGenerator ?? "breakdown") === "breakdown" ? PlaceNameModel.build(names, placeBuildOptions(parsed)).endings.map((e) => e.suffix).filter((x) => x) : [];
     return { names, corpus: names, endings };
   }
 
@@ -6054,6 +6059,7 @@ export class NameForgeModal extends Modal {
       templateOf,
       sectioned,
       placeGenerator,
+      placeParts: packType === "placePack" ? await this.savedPlaceParts(normalizedFilePath) : undefined,
     });
     try {
       const existingFile = this.app.vault.getFileByPath(normalizedFilePath);
@@ -6077,6 +6083,12 @@ export class NameForgeModal extends Modal {
     if (packType === "breakdownPack" || (packType === "placePack" && (placeGenerator ?? "breakdown") === "breakdown")) {
       this.warnShortLists(shortBreakdownLists([{ body: namesText, breakdown: true }]));
     }
+  }
+
+  /** Place fixed parts brief §5: the fixed-part keys a place pack's note already has, so saving over it keeps them. */
+  private async savedPlaceParts(path: string): Promise<PlacePartKeys> {
+    const file = this.app.vault.getFileByPath(path);
+    return file instanceof TFile ? placePartKeys(parseNamesFileContent(await this.app.vault.cachedRead(file))) : {};
   }
 
   /** §2.2: one notice naming every Breakdown list under the minimum. */
@@ -6117,7 +6129,10 @@ export class NameForgeModal extends Modal {
       this.setStatus(nameIssue);
       return;
     }
-    const content = createCompoundNamesFileContent(packName, parts, generator, joining, templateOf, options);
+    const content = createCompoundNamesFileContent(packName, parts, generator, joining, templateOf, {
+      ...options,
+      placeParts: options.place ? await this.savedPlaceParts(normalizedFilePath) : undefined,
+    });
     try {
       const existingFile = this.app.vault.getFileByPath(normalizedFilePath);
       if (existingFile instanceof TFile) {
@@ -6354,6 +6369,7 @@ export class NameForgeModal extends Modal {
     this.currentSectioned = parsed.sectioned;
     await this.updateSectionChoices(parsed);
     this.currentPlaceGenerator = parsed.packType === "placePack" ? parsed.placeGenerator ?? "breakdown" : undefined;
+    this.currentPlaceParts = placePartKeys(parsed);
     if (isCompoundPack(parsed)) {
       this.currentCompound = parsed;
       this.currentMixSources = [];
@@ -6971,7 +6987,7 @@ export class NameForgeModal extends Modal {
         count: this.generationCount,
         ...compoundSettings(this.currentCompound ?? {}),
         // Place generators brief §2.3: a compound place pack's breakdown parts use the place model.
-        ...(this.currentPackType === "placePack" ? { breakdownModel: "place" as const } : {}),
+        ...(this.currentPackType === "placePack" ? { breakdownModel: "place" as const, placeOptions: placeBuildOptions(this.currentCompound ?? {}) } : {}),
         faithfulness: this.plugin.settings.faithfulness,
         strictness: this.plugin.settings.strictness,
         seed: seedOverride,
@@ -7064,6 +7080,7 @@ export class NameForgeModal extends Modal {
     if (choice?.whole && this.sectionLabelsShown && this.labelsOffered() && this.currentSectioned) {
       const result = generateLabelledNames(labelledLists(this.currentSectioned), {
         generator: this.isListLoaded() ? "list" : this.currentPackType === "placePack" ? "place" : "breakdown",
+        placeOptions: placeBuildOptions(this.currentPlaceParts),
         count: this.generationCount,
         faithfulness: this.plugin.settings.faithfulness,
         strictness: this.plugin.settings.strictness,
@@ -7106,6 +7123,7 @@ export class NameForgeModal extends Modal {
       seedOverride,
       loosened,
       this.currentPlaceGenerator,
+      this.currentPlaceParts,
     );
 
     if (result.names.length === 0) {

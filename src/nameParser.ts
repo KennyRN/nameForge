@@ -22,6 +22,7 @@ import {
   parseCompoundUse,
   serialiseCompoundPart,
 } from "./packs/compound";
+import { parsePlacePartKeys, type PlacePartKeys, placePartKeys, placePartLines } from "./packs/placeParts";
 
 export type PlaceGenerator = "breakdown" | "list" | "compound";
 
@@ -47,7 +48,8 @@ export interface MixSourceRef {
   weight: number;
 }
 
-export interface NamesFileData {
+/** Place packs also carry the four fixed-part keys (Place fixed parts brief §5). */
+export interface NamesFileData extends PlacePartKeys {
   packName: string;
   names: string[];
   packType: "breakdownPack" | "listPack" | "compoundPack" | "placePack" | "mixPack";
@@ -141,6 +143,7 @@ export function parseNamesFileContent(content: string): NamesFileData {
   let packType: NamesFileData["packType"] = "breakdownPack";
   let setting = "";
   let templateFields: { template?: boolean; templateOf?: string } = {};
+  let placeParts: PlacePartKeys = {};
 
   if (frontmatterMatch) {
     const frontmatter = frontmatterMatch[1];
@@ -169,6 +172,7 @@ export function parseNamesFileContent(content: string): NamesFileData {
 
     // Place generators brief §1: `placeGenerator` on place packs; a compound place pack reads as a compound.
     const placeGenerator = packType === "placePack" ? parsePlaceGenerator(frontmatter.match(/^placeGenerator:\s*(.*)$/m)?.[1]) : undefined;
+    if (packType === "placePack") placeParts = parsePlacePartKeys(frontmatter);
 
     if (packType === "compoundPack" || placeGenerator === "compound") {
       const compoundPartsMatch = frontmatter.match(/^compoundParts:\s*(.+)$/m);
@@ -199,6 +203,7 @@ export function parseNamesFileContent(content: string): NamesFileData {
         compoundPartUse: partUse,
         ...(partGenerators ? { compoundPartGenerators: partGenerators } : {}),
         ...(placeGenerator ? { placeGenerator } : {}),
+        ...placeParts,
         setting,
         ...templateFields,
       };
@@ -223,6 +228,7 @@ export function parseNamesFileContent(content: string): NamesFileData {
     names: extractNamesFromMarkdown(body),
     packType,
     ...(placeGenerator ? { placeGenerator } : {}),
+    ...placeParts,
     setting,
     ...(sectioned ? { sectioned } : {}),
     ...templateFields,
@@ -264,7 +270,8 @@ export function applyTemplate(
  * leaves empty comes from the template; anything it has replaces the template's whole.
  */
 export function mergeWithTemplate(derived: NamesFileData, template: NamesFileData): NamesFileData {
-  const merged: NamesFileData = { ...derived };
+  // A pack's own fixed-part keys win; any it doesn't set come from the template.
+  const merged: NamesFileData = { ...derived, ...placePartKeys(template), ...placePartKeys(derived) };
   if (isCompoundPack(derived)) {
     const count = derived.compoundParts ?? template.compoundParts ?? 2;
     merged.parts = Array.from({ length: count }, (_, i) => {
@@ -295,14 +302,15 @@ export function createNamesFileContent(
   packName: string,
   names: string[],
   packType: NamesFileData["packType"] = "breakdownPack",
-  options: { templateOf?: string; sectioned?: SectionedNames; placeGenerator?: PlaceGenerator } = {},
+  options: { templateOf?: string; sectioned?: SectionedNames; placeGenerator?: PlaceGenerator; placeParts?: PlacePartKeys } = {},
 ): string {
   const safePackName = (packName || "").trim().replace(/\s+/g, " ");
   const templateLine = options.templateOf ? `template-of: "[[${options.templateOf}]]"\n` : "";
   const body = options.sectioned ? serialiseNameSections(options.sectioned) : names.join("\n");
   // Place generators brief §1.1: written only when it isn't breakdown.
   const placeLine = packType === "placePack" && options.placeGenerator && options.placeGenerator !== "breakdown" ? `placeGenerator: ${options.placeGenerator}\n` : "";
-  return `---\ntype: namePack\npackType: ${packType}\n${placeLine}packName: ${safePackName}\nsetting: \n${templateLine}---\n\n# ${safePackName}\n\n${body}\n`;
+  const partLines = packType === "placePack" ? placePartLines(options.placeParts ?? {}) : "";
+  return `---\ntype: namePack\npackType: ${packType}\n${placeLine}${partLines}packName: ${safePackName}\nsetting: \n${templateLine}---\n\n# ${safePackName}\n\n${body}\n`;
 }
 
 /**
@@ -315,7 +323,7 @@ export function createCompoundNamesFileContent(
   generator: CompoundGenerator,
   joining: "joined" | "spaced",
   templateOf?: string,
-  options: { partUse?: CompoundUse[]; partGenerators?: CompoundPartGenerator[]; place?: boolean } = {},
+  options: { partUse?: CompoundUse[]; partGenerators?: CompoundPartGenerator[]; place?: boolean; placeParts?: PlacePartKeys } = {},
 ): string {
   const safePackName = (packName || "").trim().replace(/\s+/g, " ");
   const templateLine = templateOf ? `template-of: "[[${templateOf}]]"\n` : "";
@@ -332,7 +340,8 @@ export function createCompoundNamesFileContent(
 
   // Place generators brief §1.2: a compound place pack keeps `packType: placePack`.
   const typeLines = options.place ? "packType: placePack\nplaceGenerator: compound" : "packType: compoundPack";
-  return `---\ntype: namePack\n${typeLines}\ncompoundParts: ${parts.length}\ncompoundGenerator: ${generator}\ncompoundJoining: ${joining}\n${useLine}${gensLine}packName: ${safePackName}\nsetting: \n${templateLine}---\n\n# ${safePackName}\n\n${partsSections}\n`;
+  const partLines = options.place ? placePartLines(options.placeParts ?? {}) : "";
+  return `---\ntype: namePack\n${typeLines}\ncompoundParts: ${parts.length}\ncompoundGenerator: ${generator}\ncompoundJoining: ${joining}\n${useLine}${gensLine}${partLines}packName: ${safePackName}\nsetting: \n${templateLine}---\n\n# ${safePackName}\n\n${partsSections}\n`;
 }
 
 export function createMixNamesFileContent(packName: string, sources: MixSourceRef[], templateOf?: string): string {
