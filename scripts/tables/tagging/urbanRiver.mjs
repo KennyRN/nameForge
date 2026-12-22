@@ -1,0 +1,29 @@
+// Brief 8 §37.3 (milestone 5C, group 2): the river words of the urban modules (streets, inns, buildings, monuments). A square or an inn can stand beside a ford, a bridge or a weir, not beside a ripple or a
+// spate, so the urban shapes by river draw from standing features only. The motion words (Ripple, Spate, Eddy, Wash, Race, Runnel, Rill, Torrent) stay in the wilds and waters pools. Plain English; Beck, Burn
+// and Bourne are dialect words, kept to the cultures that use them (§30.2, §33.5); Bourne is southern, so only Norman & British, British and Anglo-Saxon draw it. Each culture is given eight of the fourteen plain words by a fixed hash (no random draw, §29.2), so lists differ and no
+// culture has fewer than six.
+import { dialectCultures, allCultures } from "./evokers.mjs";
+
+export const URBAN_RIVER_POOL = "evRiverTown";
+export const URBAN_RIVER_COMPOUNDS = "evRiverTownCompound";
+export const PLAIN_WORDS = ["Ford", "Bridge", "Weir", "Mill", "Quay", "Wharf", "Ferry", "Bank", "Brook", "Stream", "Water", "Pool", "Steps", "Strand"];
+export const DIALECT_WORDS = ["Beck", "Burn", "Bourne"];
+export const URBAN_RIVER_WORDS = [...PLAIN_WORDS, ...DIALECT_WORDS];
+/** Stems that join "side" (and, for the first seven, head, foot and end): Fordside, Brookhead, Weirfoot. */
+const JOIN_ALL = ["Water", "Brook", "Stream", "Ford", "Weir", "Burn", "Beck"];
+const JOIN_SIDE = ["Mill", "Quay", "Wharf", "Bank", "Pool", "Ferry"];
+export const URBAN_RIVER_COMPOUND_WORDS = [...JOIN_ALL.flatMap((s) => ["side", "head", "foot", "end"].map((x) => s + x)), ...JOIN_SIDE.map((s) => `${s}side`)];
+const PER_CULTURE = 8;
+const hash = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
+
+/** The words of one culture: eight of the plain ones (the lowest hashes), and the dialect words it may use. */
+export function urbanRiverOf(culture) {
+  const plain = [...PLAIN_WORDS].sort((a, b) => hash(`${culture}|${a}`) - hash(`${culture}|${b}`)).slice(0, PER_CULTURE);
+  const dialect = DIALECT_WORDS.filter((w) => { const ok = w === "Bourne" ? ["norman-british", "british", "anglo-saxon"] : dialectCultures(w); return ok && ok.includes(culture) && hash(`${culture}|${w}`) < 0.7; });
+  return [...plain, ...dialect];
+}
+const stemOf = (w) => w.replace(/(side|head|foot|end)$/, "");
+/** The `c` of a word row: the cultures that do not have it, as exclusions (read as open by the coverage count). */
+export function urbanRiverCultures(word, cultures) {
+  return cultures.filter((k) => !urbanRiverOf(k).includes(stemOf(word))).map((k) => `!${k}`);
+}

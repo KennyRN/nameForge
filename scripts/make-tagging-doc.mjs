@@ -2,6 +2,8 @@
 //   node scripts/make-tagging-doc.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { PASS_WORDS, PASS_FALLBACK } from "./tables/tagging/pass.mjs";
+import { urbanRiverOf } from "./tables/tagging/urbanRiver.mjs";
+import { allCultures } from "./tables/tagging/evokers.mjs";
 import { SQUARE_WORDS, SQUARE_FALLBACK } from "./tables/tagging/squares.mjs";
 import { MODULES } from "./tables/tagging/evokers.mjs";
 import { mainKinds, weightsOf, shareOf, fitsSetting, inModule, kindOfRow } from "./tables/tagging/share.mjs";
@@ -77,6 +79,9 @@ out.push(`| every other culture | ${PASS_FALLBACK.join(", ")} |`, "");
 out.push("## Square words (§36.2), for review", "", "`{jw}` is the slot of squares and junctions. Every word is plain English, in Collins and the OED as an English word; none is a loanword. A culture not named takes the fallback list. The eras of a word are as before (Cross and Green old; Square, Place and Parade early modern on; Circus Georgian to modern); Corner, Junction, Roundabout, Plaza and Concourse stay for every culture in their eras.", "", "| Culture | Words |", "|---|---|");
 for (const [c, ws] of Object.entries(SQUARE_WORDS)) out.push(`| ${c} | ${ws.join(", ")} |`);
 out.push(`| every other culture | ${SQUARE_FALLBACK.join(", ")} |`, "");
+out.push("## Urban river words (§37.3), for review", "", "`{evRiverTown}` is the river slot of the urban modules' shapes (streets now; inns, buildings and monuments as they come). Standing features only; the motion words (Ripple, Spate, Eddy, Wash, Race, Runnel, Rill, Torrent) stay in the wilds and waters pools. Each culture has eight of the fourteen plain words by a fixed hash, and the dialect words (Beck, Burn, Bourne) where §30.2 and §33.5 allow. Compounds (`{evRiverTownCompound}`) are built from the same stems.", "", "| Culture | Words |", "|---|---|");
+for (const c of allCultures()) out.push(`| ${c} | ${urbanRiverOf(c).join(", ")} |`);
+out.push("");
 void ofKind; void fitsSetting;
 writeFileSync("docs/single-tables-tagging.md", `${out.join("\n")}\n`);
 console.log("written", out.length, "lines");

@@ -4,6 +4,7 @@
 // The nouns are the module's own: the words its present shared shapes put after a slot. The weights give the neighbour's shapes about as much weight as the rest of the kind has, so that with the
 // boost and the source route stepping back, most names lean (§28.2).
 import { readFileSync } from "node:fs";
+import { URBAN_RIVER_POOL, URBAN_RIVER_COMPOUNDS, URBAN_RIVER_WORDS, URBAN_RIVER_COMPOUND_WORDS, urbanRiverCultures } from "./urbanRiver.mjs";
 import { MODULES, BRITISH_GROUP, EVOKERS, POLITICAL_KINDS, dialectCultures, dialectExclusions, allCultures, SKIP_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS, SECOND_CULTURE, slotOf, slotAfterThe, compoundPool } from "./evokers.mjs";
 import { kindsOf, targetKinds, weightsOf, firstSetting, inModule, kindOfRow, isShared, listNames } from "./share.mjs";
 
@@ -62,6 +63,10 @@ export function poolOf(rows, module, kind) {
 /** A noun that is a plural reads with "The" ("The Water Fells"). */
 const isPlural = (n) => /s$/.test(n) && !/(ss|us|is)$/.test(n);
 
+/** §37.3: the urban modules' river shapes draw standing features, not the motion words of the wilds and waters. */
+const URBAN_MODULES = new Set(["streetNames", "innNames", "buildingNames", "monumentNames"]);
+const urbanRiver = (module, neighbour) => neighbour === "river" && URBAN_MODULES.has(module);
+
 /** The new shapes of the given modules, given the shapes as tagged so far (`config` is the built config.json). */
 export function newShapes(rows, neighbours, config, modules = Object.keys(MODULES), culture = "norman-british") {
   const out = [];
@@ -95,13 +100,16 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
         const per = need / (nouns.length * forms.length);
         nouns.forEach((noun, i) => {
           const the = !pool && isPlural(noun) ? "The " : "";
-          const prep = (n) => `${noun} ${PREPS[n % PREPS.length]} the ${slotAfterThe(neighbour)}`;
+          const slot = urbanRiver(module, neighbour) ? `{${URBAN_RIVER_POOL}}` : slotOf(neighbour);
+          const slotThe = urbanRiver(module, neighbour) ? slot : slotAfterThe(neighbour);
+          const compoundSlot = urbanRiver(module, neighbour) ? URBAN_RIVER_COMPOUNDS : compoundPool(neighbour);
+          const prep = (n) => `${noun} ${PREPS[n % PREPS.length]} the ${slotThe}`;
           const patterns = {
-            bare: `${the}${slotOf(neighbour)} ${noun}`,
-            of: `${noun} of the ${slotAfterThe(neighbour)}`,
+            bare: `${the}${slot} ${noun}`,
+            of: `${noun} of the ${slotThe}`,
             prep: prep(pool ? 2 * (kindIndex % 3) : i),
             prep2: prep(pool ? 2 * (kindIndex % 3) + 1 : i),
-            compound: `${the}{${compoundPool(neighbour)}} ${noun}`,
+            compound: `${the}{${compoundSlot}} ${noun}`,
           };
           for (const form of forms) {
             const row = { id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: patterns[form], feature: [MODULES[module].feature ?? kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}), ...(!pool && dialectExclusions(noun, MODULES[module].file) ? { base: true, c: dialectExclusions(noun, MODULES[module].file) } : {}) };
@@ -135,6 +143,9 @@ export function evokerWords() {
     for (const w of words) out.push({ id: `tagging.${pool}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [pool], setting: { [setting]: 1 }, ...some(w) });
     for (const w of compounds) out.push({ id: `tagging.${compoundPool(setting)}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [compoundPool(setting)], setting: { [setting]: 1 }, ...some(w) });
   }
+  // §37.3: the standing features of the urban modules' river shapes, each culture's own list.
+  for (const w of URBAN_RIVER_WORDS) out.push({ id: `tagging.${URBAN_RIVER_POOL}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [URBAN_RIVER_POOL], setting: { river: 1 }, c: urbanRiverCultures(w, cultures) });
+  for (const w of URBAN_RIVER_COMPOUND_WORDS) out.push({ id: `tagging.${URBAN_RIVER_COMPOUNDS}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [URBAN_RIVER_COMPOUNDS], setting: { river: 1 }, c: urbanRiverCultures(w, cultures) });
   return out;
 }
 

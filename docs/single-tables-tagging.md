@@ -872,7 +872,7 @@ Main kinds: streets, districts, squares.
 
 240 new shapes.
 
-- **street by river**: bare 8 (e.g. `{evRiver} {sw}`); of 8 (e.g. `{sw} of the {evRiver}`); prep 8 (e.g. `{sw} beside the {evRiver}`); compound 8 (e.g. `{evRiverCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiver}`)
+- **street by river**: bare 8 (e.g. `{evRiverTown} {sw}`); of 8 (e.g. `{sw} of the {evRiverTown}`); prep 8 (e.g. `{sw} beside the {evRiverTown}`); compound 8 (e.g. `{evRiverTownCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiverTown}`)
 - **street by coast**: bare 8 (e.g. `{evCoast} {sw}`); of 8 (e.g. `{sw} of the {evCoast}`); prep 8 (e.g. `{sw} beside the {evCoast}`); compound 8 (e.g. `{evCoastCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evCoast}`)
 - **street by hill**: bare 8 (e.g. `{evHill} {sw}`); of 8 (e.g. `{sw} of the {evHill}`); prep 8 (e.g. `{sw} beside the {evHill}`); compound 8 (e.g. `{evHillCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evHill}`)
 - **street by forest**: bare 8 (e.g. `{evForest} {sw}`); of 8 (e.g. `{sw} of the {evForest:pl}`); prep 8 (e.g. `{sw} beside the {evForest:pl}`); compound 8 (e.g. `{evForestCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evForest:pl}`)
@@ -1259,7 +1259,7 @@ Word rows carry the settings they evoke in `setting` (§27.5). They lean the nam
 | grassland | 149 | feature 59, beast 31, livestock 22, flora 21, land generic 7, bird 5, animal 4 |
 | forest | 378 | tree 178, feature 69, beast 62, flora 28, bird 18, land generic 17, water generic 4, animal 2 |
 | desert | 97 | feature 53, land generic 13, beast 11, bird 6, creature 4, tree 3, flora 2, livestock 2, water generic 2, animal 1 |
-| river | 173 | feature 65, creature 39, water generic 26, beast 23, bird 12, land generic 4, animal 4 |
+| river | 224 | feature 116, creature 39, water generic 26, beast 23, bird 12, land generic 4, animal 4 |
 | moor | 107 | feature 59, flora 16, beast 8, livestock 8, bird 7, water generic 4, land generic 2, animal 2, crop 1 |
 | farmland | 79 | feature 57, crop 16, flora 3, tree 3 |
 | sea | 66 | feature 66 |
@@ -1291,6 +1291,8 @@ Word rows carry the settings they evoke in `setting` (§27.5). They lean the nam
 - `evTownCompound`: Townend, Bridgehead, Quayside, Wharfside, Millside, Marketside, Streetend, Gatehouse, Townside, Townhead, Townfoot, Bridgeside, Bridgefoot, Bridgeend, Quayhead, Quayfoot, Quayend, Wharfhead, Wharffoot, Wharfend, Markethead, Marketfoot, Marketend, Streetside, Streethead, Streetfoot, Churchside, Churchhead, Churchfoot, Churchend, Towerside, Towerhead, Towerfoot, Towerend
 - `evForest`: Oak, Ash, Elm, Birch, Alder, Hazel, Yew, Beech, Pine, Rowan, Willow, Holly, Maple, Larch, Spruce, Fir, Cedar, Hornbeam, Lime, Poplar, Aspen, Sycamore, Chestnut, Walnut, Cherry, Juniper, Hawthorn, Blackthorn, Elder
 - `evForestCompound`: Woodside, Woodend, Woodhead, Woodfoot, Wildwood, Greenwood, Forestside, Copseside, Oakside, Oakhead, Oakfoot, Oakend, Ashside, Ashhead, Ashfoot, Ashend, Elmside, Elmhead, Elmfoot, Elmend, Birchside, Birchhead, Birchfoot, Birchend, Hazelside, Hazelhead, Hazelfoot, Hazelend, Beechside, Beechhead, Beechfoot, Beechend, Pineside, Pinehead, Pinefoot, Pineend, Hollyside, Hollyhead, Hollyfoot, Hollyend
+- `evRiverTown`: Ford, Bridge, Weir, Mill, Quay, Wharf, Ferry, Bank, Brook, Stream, Water, Pool, Steps, Strand, Beck, Burn, Bourne
+- `evRiverTownCompound`: Waterside, Waterhead, Waterfoot, Waterend, Brookside, Brookhead, Brookfoot, Brookend, Streamside, Streamhead, Streamfoot, Streamend, Fordside, Fordhead, Fordfoot, Fordend, Weirside, Weirhead, Weirfoot, Weirend, Burnside, Burnhead, Burnfoot, Burnend, Beckside, Beckhead, Beckfoot, Beckend, Millside, Quayside, Wharfside, Bankside, Poolside, Ferryside
 
 Every new word and noun is plain English that the modules already use or that needs no dictionary look-up; none is a real or fictional name (`tests/taggingShapes.test.ts`).
 
@@ -1389,4 +1391,52 @@ Every new word and noun is plain English that the modules already use or that ne
 | maya | Plain, Market, Court, Square, Yard, Green |
 | american | Square, Green, Market, Place, Parade, Court |
 | every other culture | Cross, Green, Market, Square, Yard |
+
+## Urban river words (§37.3), for review
+
+`{evRiverTown}` is the river slot of the urban modules' shapes (streets now; inns, buildings and monuments as they come). Standing features only; the motion words (Ripple, Spate, Eddy, Wash, Race, Runnel, Rill, Torrent) stay in the wilds and waters pools. Each culture has eight of the fourteen plain words by a fixed hash, and the dialect words (Beck, Burn, Bourne) where §30.2 and §33.5 allow. Compounds (`{evRiverTownCompound}`) are built from the same stems.
+
+| Culture | Words |
+|---|---|
+| norman-british | Ford, Mill, Quay, Stream, Weir, Ferry, Bank, Strand, Burn, Bourne |
+| anglo-saxon | Weir, Water, Stream, Ferry, Wharf, Steps, Quay, Bridge, Beck, Burn |
+| welsh | Strand, Weir, Stream, Brook, Quay, Ford, Mill, Steps |
+| scottish | Bank, Mill, Strand, Weir, Ferry, Bridge, Brook, Steps, Burn |
+| irish | Steps, Stream, Mill, Weir, Quay, Bank, Ferry, Ford |
+| cornish | Ford, Wharf, Stream, Weir, Bridge, Brook, Steps, Water |
+| norse | Wharf, Water, Strand, Steps, Ford, Stream, Weir, Bridge |
+| scandinavian | Stream, Steps, Bridge, Strand, Ferry, Ford, Brook, Quay, Beck |
+| german | Stream, Brook, Bank, Weir, Bridge, Strand, Water, Wharf |
+| french | Wharf, Ford, Mill, Water, Steps, Weir, Bridge, Stream |
+| dutch | Water, Quay, Ferry, Weir, Mill, Pool, Stream, Wharf |
+| italian | Steps, Pool, Water, Ford, Brook, Stream, Weir, Ferry |
+| spanish | Bank, Ford, Quay, Ferry, Mill, Steps, Water, Stream |
+| portuguese | Strand, Bridge, Steps, Water, Ford, Weir, Wharf, Stream |
+| roman | Quay, Pool, Weir, Strand, Brook, Ford, Mill, Steps |
+| greek | Stream, Water, Ford, Pool, Steps, Quay, Bridge, Strand |
+| byzantine | Strand, Pool, Bank, Ferry, Ford, Bridge, Stream, Weir |
+| slavic | Ford, Brook, Mill, Weir, Wharf, Stream, Quay, Pool |
+| turkic | Ferry, Water, Wharf, Weir, Ford, Pool, Strand, Quay |
+| mongol | Brook, Bridge, Steps, Water, Bank, Quay, Stream, Ferry |
+| arabic | Bank, Water, Pool, Strand, Ford, Stream, Wharf, Quay |
+| persian | Water, Ferry, Wharf, Pool, Strand, Ford, Steps, Mill |
+| egyptian | Ford, Quay, Weir, Mill, Steps, Pool, Bank, Ferry |
+| ethiopian | Wharf, Pool, Mill, Stream, Bridge, Ford, Steps, Brook |
+| bantu | Pool, Mill, Strand, Bank, Ford, Stream, Brook, Steps |
+| west-african | Water, Brook, Wharf, Mill, Bridge, Strand, Steps, Pool |
+| indian | Quay, Stream, Bridge, Ferry, Strand, Water, Weir, Steps |
+| chinese | Brook, Stream, Mill, Pool, Bank, Bridge, Strand, Steps |
+| japanese | Pool, Ferry, Weir, Mill, Quay, Bridge, Strand, Water |
+| korean | Ferry, Pool, Quay, Strand, Water, Bank, Stream, Wharf |
+| aztec | Water, Pool, Wharf, Weir, Stream, Quay, Brook, Ford |
+| maya | Ford, Brook, Mill, Strand, Wharf, Weir, Water, Pool |
+| andean | Steps, Pool, Stream, Weir, Quay, Ferry, Ford, Water |
+| polynesian | Ferry, Mill, Bridge, Water, Steps, Wharf, Weir, Ford |
+| american | Brook, Bridge, Quay, Bank, Water, Pool, Weir, Wharf |
+| general | Wharf, Stream, Ford, Pool, Strand, Weir, Mill, Bridge, Burn |
+| celtic | Brook, Ford, Pool, Steps, Water, Stream, Mill, Bank, Beck, Burn |
+| iberian | Quay, Pool, Steps, Bank, Strand, Wharf, Mill, Brook |
+| greek-byzantine | Ford, Water, Wharf, Strand, Mill, Bank, Stream, Steps |
+| steppe | Brook, Pool, Steps, Ford, Water, Quay, Bank, Mill |
+| arabic-persian | Weir, Quay, Bank, Brook, Ferry, Strand, Pool, Water |
 

@@ -385,6 +385,8 @@ A pool's `cultureExtra` adds words for one culture at ×3 (a word already in the
 | `evTownCompound` | compounds that evoke the town ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside, seas and coasts |
 | `evForest` | words that evoke the forest (trees), for the shapes written for the extras link ("‹word› ‹noun›", "‹noun› of the ‹word›") | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside, seas and coasts |
 | `evSea` | words that evoke the open sea, for the shapes written for the extras link ("‹word› ‹noun›", "‹noun› of the ‹word›") | x, setting | seas and coasts |
+| `evRiverTown` | standing river features for the urban shapes by river (Ford, Bridge, Weir, Mill, Quay …; §37.3), eight of fourteen plain words for each culture | x, setting, c | streets and districts, inns and taverns, buildings and landmarks, monuments and statues |
+| `evRiverTownCompound` | their compounds ("Fordside", "Brookhead") | x, setting, c | streets and districts, inns and taverns, buildings and landmarks, monuments and statues |
 | `evSeaCompound` | compounds that evoke the open sea ("Wavecrest", "Tideline"), for the shapes written for the extras link | x, setting | seas and coasts |
 | `evForestCompound` | compounds that evoke the forest (trees) ("Beckhead", "Woodend"), for the shapes written for the extras link | x, setting | wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside, seas and coasts |
 | `wetWork` | wetland trades: Reed Cutters', Eelers', Fowlers' | x, t | wild lands |

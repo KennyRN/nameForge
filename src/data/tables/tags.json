@@ -1706,7 +1706,9 @@
     {"pool":"evTown","cat":"feature","src":"settlement-vocab"},
     {"pool":"evTownCompound","cat":"feature","src":"settlement-vocab"},
     {"pool":"evForest","cat":"feature","src":"settlement-vocab"},
-    {"pool":"evForestCompound","cat":"feature","src":"settlement-vocab"}
+    {"pool":"evForestCompound","cat":"feature","src":"settlement-vocab"},
+    {"pool":"evRiverTown","cat":"feature","src":"settlement-vocab"},
+    {"pool":"evRiverTownCompound","cat":"feature","src":"settlement-vocab"}
   ],
   "lists": [
     "deities:shapes",
