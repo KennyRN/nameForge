@@ -3254,52 +3254,60 @@
    "kind": "descriptive"
   },
   {
-   "text": "River Troddau",
+   "text": "River Herwell",
    "form": "river-x",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "Troddau"
+   "ancient": "Herwell"
   },
   {
-   "text": "Goose Brook",
-   "water": "brook",
-   "form": "bare",
-   "hasPlaceholder": false,
-   "kind": "descriptive"
-  },
-  {
-   "text": "River Spenk",
-   "form": "river-x",
-   "hasPlaceholder": false,
-   "kind": "ancient",
-   "ancient": "Spenk"
-  },
-  {
-   "text": "[tribal name] River",
-   "form": "[tribal name] River",
-   "hasPlaceholder": true,
-   "kind": "pattern"
-  },
-  {
-   "text": "Summerwater",
+   "text": "Brown Water",
    "water": "water",
    "form": "bare",
    "hasPlaceholder": false,
    "kind": "descriptive"
   },
   {
-   "text": "River Black Fleet",
-   "water": "fleet",
-   "form": "river-x",
+   "text": "[personal name]'s Brook",
+   "water": "brook",
+   "form": "[personal name]'s {water}",
+   "hasPlaceholder": true,
+   "kind": "pattern"
+  },
+  {
+   "text": "Der",
+   "form": "bare",
+   "hasPlaceholder": false,
+   "kind": "ancient",
+   "ancient": "Der"
+  },
+  {
+   "text": "Cress Brook",
+   "water": "brook",
+   "form": "bare",
    "hasPlaceholder": false,
    "kind": "descriptive"
   },
   {
-   "text": "River Der",
+   "text": "River Tare",
    "form": "river-x",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "Der"
+   "ancient": "Tare"
+  },
+  {
+   "text": "Bladale",
+   "form": "bare",
+   "hasPlaceholder": false,
+   "kind": "ancient",
+   "ancient": "Bladale"
+  },
+  {
+   "text": "Golden Brook",
+   "water": "brook",
+   "form": "bare",
+   "hasPlaceholder": false,
+   "kind": "descriptive"
   },
   {
    "text": "River Glaslyne",
@@ -3337,46 +3345,39 @@
    "kind": "descriptive"
   },
   {
-   "text": "River With",
+   "text": "River Tham",
    "form": "river-x",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "With"
+   "ancient": "Tham"
   },
   {
-   "text": "Deepwater",
-   "water": "water",
+   "text": "Sweet Stream",
+   "water": "stream",
    "form": "bare",
    "hasPlaceholder": false,
    "kind": "descriptive"
   },
   {
-   "text": "Marl Brook",
+   "text": "River Than",
+   "form": "river-x",
+   "hasPlaceholder": false,
+   "kind": "ancient",
+   "ancient": "Than"
+  },
+  {
+   "text": "Beebrook",
    "water": "brook",
    "form": "bare",
    "hasPlaceholder": false,
    "kind": "descriptive"
   },
   {
-   "text": "River Clyder",
+   "text": "River Neddach",
    "form": "river-x",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "Clyder"
-  },
-  {
-   "text": "Brownwater",
-   "water": "water",
-   "form": "bare",
-   "hasPlaceholder": false,
-   "kind": "descriptive"
-  },
-  {
-   "text": "Bearbrook",
-   "water": "brook",
-   "form": "bare",
-   "hasPlaceholder": false,
-   "kind": "descriptive"
+   "ancient": "Neddach"
   }
  ],
  "river new-land 2": [
@@ -5111,14 +5112,14 @@
    "kind": "descriptive"
   },
   {
-   "text": "River Leaderhy",
-   "form": "river-x",
+   "text": "Erchynwy",
+   "form": "bare",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "Leaderhy"
+   "ancient": "Erchynwy"
   },
   {
-   "text": "Bright Burn",
+   "text": "Flintburn",
    "water": "burn",
    "form": "bare",
    "hasPlaceholder": false,
@@ -6814,13 +6815,18 @@
    "template": "Grave of {#ruler}"
   },
   {
-   "text": "Land of the Mana",
-   "etymology": "land of the [people: Mana]",
+   "text": "Land of the Shamba",
+   "etymology": "land of the [people: Shamba]",
    "template": "Land of the {#people}"
   },
   {
-   "text": "Place of the Mana",
-   "etymology": "place of the [people: Mana]",
+   "text": "Where the Hippopotamuses Drink",
+   "etymology": "where the [animal: Hippopotamuses] drink",
+   "template": "Where the {animal:pl} Drink"
+  },
+  {
+   "text": "Place of the Shamba",
+   "etymology": "place of the [people: Shamba]",
    "template": "Place of the {#people}"
   },
   {
@@ -6829,13 +6835,8 @@
    "template": "Grave of {#ruler}"
   },
   {
-   "text": "Where the Hippopotamuses Drink",
-   "etymology": "where the [animal: Hippopotamuses] drink",
-   "template": "Where the {animal:pl} Drink"
-  },
-  {
-   "text": "Place of the Nde",
-   "etymology": "place of the [people: Nde]",
+   "text": "Place of the Mana",
+   "etymology": "place of the [people: Mana]",
    "template": "Place of the {#people}"
   },
   {
@@ -6869,8 +6870,8 @@
    "template": "At the {feature}"
   },
   {
-   "text": "Land of the Nde",
-   "etymology": "land of the [people: Nde]",
+   "text": "Land of the Mana",
+   "etymology": "land of the [people: Mana]",
    "template": "Land of the {#people}"
   },
   {
@@ -7130,9 +7131,14 @@
    "template": "{ideal} Town"
   },
   {
-   "text": "Ostalin's Town",
-   "etymology": "[revolutionary: Ostalin]'s town",
+   "text": "Lomonors's Town",
+   "etymology": "[revolutionary: Lomonors]'s town",
    "template": "{#hero:pos} Town"
+  },
+  {
+   "text": "Young Communists' Town",
+   "etymology": "young communists' town",
+   "template": "Young Communists' Town"
   },
   {
    "text": "Red Cliff",
@@ -7160,8 +7166,8 @@
    "template": "{ideal} Town"
   },
   {
-   "text": "Andror's City",
-   "etymology": "[revolutionary: Andror]'s city",
+   "text": "Voropov's City",
+   "etymology": "[revolutionary: Voropov]'s city",
    "template": "{#hero:pos} City"
   },
   {
@@ -7175,8 +7181,8 @@
    "template": "Red {red}"
   },
   {
-   "text": "Strotov's Town",
-   "etymology": "[revolutionary: Strotov]'s town",
+   "text": "Chkalinin's Town",
+   "etymology": "[revolutionary: Chkalinin]'s town",
    "template": "{#hero:pos} Town"
   },
   {
@@ -7188,11 +7194,6 @@
    "text": "Budyom's Town",
    "etymology": "[revolutionary: Budyom]'s town",
    "template": "{#hero:pos} Town"
-  },
-  {
-   "text": "Chemical Town",
-   "etymology": "[industry: Chemical Town]",
-   "template": "{industry}"
   }
  ],
  "world arabic-persian arabic": [
@@ -7481,8 +7482,8 @@
    "template": "The {epithet}"
   },
   {
-   "text": "Ford of the Hemavi",
-   "etymology": "ford of the [river: Hemavi]",
+   "text": "Ford of the Ghathi",
+   "etymology": "ford of the [river: Ghathi]",
    "template": "Ford of the {#river}"
   },
   {
@@ -7814,19 +7815,19 @@
    "template": "Where the River {bend}"
   },
   {
-   "text": "Land of the Baribai",
-   "etymology": "land of the [people: Baribai]",
+   "text": "Land of the Mossiba",
+   "etymology": "land of the [people: Mossiba]",
    "template": "Land of the {#people}"
   },
   {
-   "text": "Cloth Market",
-   "etymology": "[market: Cloth] market",
-   "template": "{market} Market"
+   "text": "Place of the Monitor Lizards",
+   "etymology": "place of the [animal: Monitor Lizards]",
+   "template": "Place of the {animal:pl}"
   },
   {
-   "text": "Mosque of Ifeanyi",
-   "etymology": "mosque of [personal name: Ifeanyi]",
-   "template": "Mosque of {person}"
+   "text": "Town of the Zarmang",
+   "etymology": "town of the [people: Zarmang]",
+   "template": "Town of the {#people}"
   },
   {
    "text": "Town of the Mossiba",
@@ -7834,38 +7835,63 @@
    "template": "Town of the {#people}"
   },
   {
-   "text": "Grove of Forge Keeper",
-   "etymology": "grove of [spirit: Forge Keeper]",
+   "text": "Leopard River",
+   "etymology": "[animal: Leopard] river",
+   "template": "{animal} River"
+  },
+  {
+   "text": "Esi's Well",
+   "etymology": "[personal name: Esi]'s well",
+   "template": "{person:pos} Well"
+  },
+  {
+   "text": "Grove of Hill Keeper",
+   "etymology": "grove of [spirit: Hill Keeper]",
    "template": "Grove of {spirit}"
   },
   {
-   "text": "Antelope River",
-   "etymology": "[animal: Antelope] river",
-   "template": "{animal} River"
+   "text": "Adwoa's Well",
+   "etymology": "[personal name: Adwoa]'s well",
+   "template": "{person:pos} Well"
   },
   {
-   "text": "Under the Kola Tree",
-   "etymology": "under the [tree: Kola] tree",
+   "text": "Under the Tamarind Tree",
+   "etymology": "under the [tree: Tamarind] tree",
    "template": "Under the {tree} Tree"
   },
   {
-   "text": "Beside the Pool",
-   "etymology": "beside the [feature: Pool]",
+   "text": "Place of the Catfish",
+   "etymology": "place of the [animal: Catfish]",
+   "template": "Place of the {animal:pl}"
+  },
+  {
+   "text": "Where the River Meets the Sea",
+   "etymology": "where the river [river word: Meets the Sea]",
+   "template": "Where the River {bend}"
+  },
+  {
+   "text": "Beside the Rock",
+   "etymology": "beside the [feature: Rock]",
    "template": "Beside the {feature}"
   },
   {
-   "text": "Crocodile River",
-   "etymology": "[animal: Crocodile] river",
-   "template": "{animal} River"
+   "text": "Horse Market",
+   "etymology": "[market: Horse] market",
+   "template": "{market} Market"
   },
   {
-   "text": "Town of the Baribai",
-   "etymology": "town of the [people: Baribai]",
-   "template": "Town of the {#people}"
+   "text": "Beside the Waterfall",
+   "etymology": "beside the [feature: Waterfall]",
+   "template": "Beside the {feature}"
   },
   {
-   "text": "Vulture River",
-   "etymology": "[animal: Vulture] river",
+   "text": "Ama's Well",
+   "etymology": "[personal name: Ama]'s well",
+   "template": "{person:pos} Well"
+  },
+  {
+   "text": "Elephant River",
+   "etymology": "[animal: Elephant] river",
    "template": "{animal} River"
   },
   {
@@ -7874,39 +7900,14 @@
    "template": "{animal} River"
   },
   {
-   "text": "Mosque of Babatunde",
-   "etymology": "mosque of [personal name: Babatunde]",
-   "template": "Mosque of {person}"
+   "text": "Place of the Pythons",
+   "etymology": "place of the [animal: Pythons]",
+   "template": "Place of the {animal:pl}"
   },
   {
-   "text": "Beside the Hill",
-   "etymology": "beside the [feature: Hill]",
-   "template": "Beside the {feature}"
-  },
-  {
-   "text": "Grove of Lagoon Keeper",
-   "etymology": "grove of [spirit: Lagoon Keeper]",
-   "template": "Grove of {spirit}"
-  },
-  {
-   "text": "Esi's Well",
-   "etymology": "[personal name: Esi]'s well",
+   "text": "Kojo's Well",
+   "etymology": "[personal name: Kojo]'s well",
    "template": "{person:pos} Well"
-  },
-  {
-   "text": "Night Market",
-   "etymology": "[market: Night] market",
-   "template": "{market} Market"
-  },
-  {
-   "text": "Lion River",
-   "etymology": "[animal: Lion] river",
-   "template": "{animal} River"
-  },
-  {
-   "text": "Under the Iroko Tree",
-   "etymology": "under the [tree: Iroko] tree",
-   "template": "Under the {tree} Tree"
   }
  ],
  "world maya classic": [

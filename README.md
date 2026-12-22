@@ -16,7 +16,7 @@ nameForge started out as a name generator. Then it needed place names. Then the 
 
 ## Features
 - **Five pack types** for different naming jobs:
-  - **Breakdown:** learns letter patterns from your list and invents new names in that style. The core generator.
+  - **Breakdown:** learns letter patterns from your list and invents new names in that style. Every name ends the way names in your list end, and lengths, accents and doubled syllables (*Waikiki*) follow your list too. The core generator.
   - **List:** picks names verbatim from your list at random, no repeats. For when you've already written the names and just want a dice roll.
   - **Compound:** builds names from 2 or 3 independent parts, either fused into one word (*Wulf* + *stan* → **Wulfstan**) or kept separate (*Lofty* + *Tiger* → **Lofty Tiger**). Each part can be a breakdown or a list (or **combined**, set part by part), and each is used all of the time, most of the time, often, sometimes or rarely. Parts are marked `# Part 1`, `# Part 2`, `# Part 3`.
   - **Place:** specialised for settlement names. A place breakdown pack finds the openings (*Llan-*, *Inver-*) and endings (*-by*, *-ingham*, *-yama*) that recur in your list, whatever the culture, keeps them letter for letter, and invents only the rest – so results read like real places, not letter soup. Place packs can be breakdown, list or compound (*Ash* + *ford* → **Ashford**).
@@ -30,14 +30,14 @@ nameForge started out as a name generator. Then it needed place names. Then the 
     | `placeEndings` | list | Endings to keep, even if only one name has them (`by, ham, ingham`) |
     | `placeIgnore` | list | Parts never to keep whole |
 
-  - **Mix:** a virtual list that references other packs with percentage weights (Japanese 40% + English 60%, or Germanic 10% / Nordic 40% / Saxon 50%). Names stay in the source packs; the Mix file only stores the recipe. Mix pools whole lists, Compound joins name parts.
+  - **Mix:** a virtual list that references other packs with percentage weights (Japanese 40% + English 60%, or Germanic 10% / Nordic 40% / Saxon 50%). Names stay in the source packs; the Mix file only stores the recipe. Mix pools whole lists, Compound joins name parts. A mix made only of place breakdown packs keeps the openings and endings of every pack in it.
 - **Sections.** Packs with `##` headings show a sentence under the pack row: *Use the ‹male› names*. Pick one list, or the whole pack, and tag each name with the list it came from if you like.
 - **Templates.** The Templates icon in the Create Pack window fills the box with a starter list (*Victorian, England*, *Anglo-Saxon*, *Old Cornish*, and *Orc* are built in) for you to edit and save as your own. Your own template notes are listed too.
 - **Biomes you can edit.** *Edit biomes…*, at the bottom of every biome menu (and a command, and the Biome button in the Create Pack window), opens one window for every biome: wildlife, plants, farming, peoples, seasons and terrains in tabs, with a box for each list. Change Temperate and your version is used wherever Temperate is; Reset brings the built-in back. *Duplicate* makes a copy with a name of its own – “Temperate (North America)”, say – for lands with different animals; any list you leave alone follows the original. Each is a plain note that holds only the lists you changed.
 - **Reproducible batches.** Every generation shows its seed. Copy it, lock it, and the same seed with the same pack and settings regenerates the identical batch; today or next year.
 - **Generation history.** The last 50 generations (timestamp, seed, pack) are logged to a plain markdown config file in your vault, so a batch you liked last week can be recovered.
 - **Direct insertion.** Click names to select them, then insert into the active note as plain text, a bullet list, or a checklist – cursor-aware, so it never splits your text mid-line.
-- **Tuning sliders.** *Faithfulness* controls how closely output hugs the source style; *Strictness* controls how fussy the generator is about accepting a candidate.
+- **Tuning sliders.** *Faithfulness* controls how closely output hugs the source style; *Strictness* controls how fussy the generator is about accepting a candidate; at 4 and 5, every run of three letters has to appear somewhere in your list.
 - **Forgiving input.** Paste names one per line, comma-separated, space-separated, as bullets, wikilinks, or a mix: nameForge tidies them up and outputs them as a nice list.
 - **Plain markdown storage.** Packs, presets and configuration are ordinary `.md` files with frontmatter. They sync with your vault, diff cleanly in git, and can be edited by hand.
 

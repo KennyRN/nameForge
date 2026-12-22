@@ -28,3 +28,5 @@ export function parseYaml(text: string): unknown {
 export function stringifyYaml(value: unknown): string {
   return JSON.stringify(value);
 }
+
+export function setIcon(): void {}

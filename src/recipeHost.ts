@@ -3,7 +3,7 @@
 // Obsidian imports.
 
 import { App, parseYaml, TFile } from "obsidian";
-import { buildWeightedCorpus, generateCompoundNamesDetailed, MarkovModel } from "./markov";
+import { buildWeightedCorpus, generateCompoundNamesDetailed, MarkovModel, PlaceNameModel } from "./markov";
 import {
   applyTemplate,
   isWordListContent,
@@ -16,6 +16,7 @@ import {
   type WordListFileData,
 } from "./nameParser";
 import type { Biome, BiomeCatalogue } from "./biomes";
+import { placeBuildOptions } from "./packs/placeParts";
 import { placePackDraw } from "./packs/placeDraw";
 import { compoundPartData, compoundPartsFor, compoundSettings, partIsBreakdown } from "./packs/compound";
 import { breakdownSettingsFor, selectSectionNames, smallListNotice, type SectionRequest } from "./packs/sections";
@@ -353,13 +354,20 @@ export class RecipeHost {
         };
       }
       case "mixPack":
-        return (request, _mode, rng) => {
+        return (request, mode, rng) => {
           const resolved = resolveMixSources(file.path, parsed, this.index, undefined, request);
           if (resolved.error) {
             this.notices.add(resolved.error);
             return null;
           }
-          return markovName(buildWeightedCorpus(resolved.sources), `mix|${requestKey(request)}`, rng);
+          const corpus = buildWeightedCorpus(resolved.sources);
+          const key = `mix|${requestKey(request)}`;
+          if (!resolved.placeParts || corpus.length === 0) return markovName(corpus, key, rng);
+          // Markov quality brief §7: a mix made only of breakdown place packs keeps its openings and endings.
+          const { placeParts } = resolved;
+          const model = cached(key, () => PlaceNameModel.build(corpus, placeBuildOptions(placeParts)));
+          if (mode === "stem") return model.sampleStem(rng, faithfulness, strictness);
+          return model.generateDetailed({ count: 1, faithfulness, strictness, seed: seedFrom(rng) }).names[0] ?? pick(corpus, rng);
         };
     }
   }

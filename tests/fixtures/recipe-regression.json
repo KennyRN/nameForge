@@ -140,8 +140,8 @@
           "etymology": "[age: new] + [building, dwelling]"
         },
         {
-          "text": "Chesterboroug Hut",
-          "etymology": "[personal name: Chesterboroug] + [hut at summer pasture]"
+          "text": "Ells Hut",
+          "etymology": "[personal name: Ells] + [hut at summer pasture]"
         },
         {
           "text": "White Church",
@@ -276,8 +276,8 @@
           "etymology": "[wild plant: rush] + [animal fold]"
         },
         {
-          "text": "Moor of Carlicesterbu",
-          "etymology": "[upland moor] + [personal name: Carlicesterbu]"
+          "text": "Moor of Notting",
+          "etymology": "[upland moor] + [personal name: Notting]"
         },
         {
           "text": "Lin Hollow",
@@ -523,8 +523,8 @@
           "etymology": "[chapel] + [position or direction: middle] by [river or stream name: Ramoketuk]"
         },
         {
-          "text": "Watersmeet of Passenawona",
-          "etymology": "[confluence] + [river or stream name, adopted: Passenawona]"
+          "text": "Watersmeet of Pemmakwena",
+          "etymology": "[confluence] + [river or stream name, adopted: Pemmakwena]"
         },
         {
           "text": "Bishop [founder] Estate",
@@ -535,8 +535,8 @@
           "etymology": "[wall] of [personal name: Magus]"
         },
         {
-          "text": "Gate of Kittanak",
-          "etymology": "[swing gate] + [native place name, adapted: Kittanak]"
+          "text": "Gate of Wahanee",
+          "etymology": "[swing gate] + [native place name, adapted: Wahanee]"
         },
         {
           "text": "Priest Hall",
@@ -559,8 +559,8 @@
           "etymology": "[mountain stream] of [wild animal]"
         },
         {
-          "text": "Hut of Rataractodurum",
-          "etymology": "[hut, temporary shelter] + [personal name: Rataractodurum]"
+          "text": "Hut of Coridunum",
+          "etymology": "[hut, temporary shelter] + [personal name: Coridunum]"
         },
         {
           "text": "[native bird] Clearing",
@@ -694,8 +694,8 @@
           "etymology": "[native place name, adopted: Penowee] + [frontier, march]"
         },
         {
-          "text": "Wood of Sapokaweena",
-          "etymology": "[wood on a steep slope] + [native place name, adopted: Sapokaweena]"
+          "text": "Wood of Usquoda",
+          "etymology": "[wood on a steep slope] + [native place name, adopted: Usquoda]"
         },
         {
           "text": "Battle Valley",
@@ -746,8 +746,8 @@
           "etymology": "[monarch, ruler or dynasty] of [river or stream name, adopted: Ninawee]"
         },
         {
-          "text": "Grave of [holy person]-in-the-Quannakitt",
-          "etymology": "[grave] of [saint or holy person] in the [river or stream name: Quannakitt]"
+          "text": "Grave of [holy person]-in-the-Hiawanee",
+          "etymology": "[grave] of [saint or holy person] in the [river or stream name: Hiawanee]"
         },
         {
           "text": "Danger Terrace",
@@ -782,8 +782,8 @@
           "etymology": "[wood on a steep slope] of [event or incident: deliverance]"
         },
         {
-          "text": "Chapel Crag-with-Makeagaween",
-          "etymology": "[religious association: chapel] + [crag] with [river or stream name: Makeagaween]"
+          "text": "Chapel Crag-with-Usquetuk",
+          "etymology": "[religious association: chapel] + [crag] with [river or stream name: Usquetuk]"
         },
         {
           "text": "Fair Down",
@@ -818,8 +818,8 @@
           "etymology": "[confluence] + [official, patron or sponsor]"
         },
         {
-          "text": "Regal of Kaweenawana",
-          "etymology": "[honorific title: Regal] of [native place name, adapted: Kaweenawana]"
+          "text": "Regal of Taluwaha",
+          "etymology": "[honorific title: Regal] of [native place name, adapted: Taluwaha]"
         },
         {
           "text": "[native plant] Farmland",
@@ -830,8 +830,8 @@
           "etymology": "[trading post] of [resource: silver]"
         },
         {
-          "text": "Stream of Tolumannaho",
-          "etymology": "[stream with its valley] of [river or stream name, adapted: Tolumannaho]"
+          "text": "Stream of Senawanee",
+          "etymology": "[stream with its valley] of [river or stream name, adapted: Senawanee]"
         }
       ],
       "notices": []
@@ -902,8 +902,8 @@
           "etymology": "[river-cut gorge] + [monarch, ruler or dynasty]"
         },
         {
-          "text": "Elawannamok Peak",
-          "etymology": "[native place name, adopted: Elawannamok] + [pointed hill]"
+          "text": "Sapoketa Peak",
+          "etymology": "[native place name, adopted: Sapoketa] + [pointed hill]"
         },
         {
           "text": "[native tree] Pasture",
@@ -914,8 +914,8 @@
           "etymology": "[ethnic or cultural group: Fleming] + [coastal chasm, geo]"
         },
         {
-          "text": "Nokomahakot Well",
-          "etymology": "[river or stream name, adopted: Nokomahakot] + [spring with roman association]"
+          "text": "Saponakiwell",
+          "etymology": "[river or stream name, adopted: Saponaki] + [spring with roman association]"
         },
         {
           "text": "Old [native tree] Grove",
@@ -1176,8 +1176,8 @@
           "etymology": "[explorer or founder] + [bay]"
         },
         {
-          "text": "Oasis of Winnamahaki",
-          "etymology": "[oasis] + [native place name, adapted: Winnamahaki]"
+          "text": "Oasis of Elawaka",
+          "etymology": "[oasis] + [native place name, adapted: Elawaka]"
         },
         {
           "text": "Moot",
@@ -1360,8 +1360,8 @@
           "etymology": "[monarch, ruler or dynasty]'s + [grave]"
         },
         {
-          "text": "Prince Wiramauetuk Heath",
-          "etymology": "[status or role: prince] [river or stream name, adapted: Wiramauetuk] + [heath]"
+          "text": "Prince Quodamakee Heath",
+          "etymology": "[status or role: prince] [river or stream name, adapted: Quodamakee] + [heath]"
         },
         {
           "text": "New [native plant] Castle",
@@ -1376,8 +1376,8 @@
           "etymology": "[official, patron or sponsor] + [lord’s hall]"
         },
         {
-          "text": "Ottoweee Cross",
-          "etymology": "[river or stream name, adapted: Ottoweee] + [standing cross]"
+          "text": "Kaweena Cross",
+          "etymology": "[river or stream name, adapted: Kaweena] + [standing cross]"
         },
         {
           "text": "[dynasty] Bay",
@@ -1400,8 +1400,8 @@
           "etymology": "[colour: blue] + [upland moor]"
         },
         {
-          "text": "Inner Moketanataw Chapel",
-          "etymology": "Inner [river or stream name, adapted: Moketanataw] + [chapel]"
+          "text": "Inner Taluwassuk Chapel",
+          "etymology": "Inner [river or stream name, adapted: Taluwassuk] + [chapel]"
         },
         {
           "text": "Great Fort [commander]",
@@ -1512,8 +1512,8 @@
           "etymology": "[explorer or founder] + [pasture] + [town]"
         },
         {
-          "text": "Bradford Capital-of-the-Mokenawoket",
-          "etymology": "[homeland place name: Bradford] + [capital] of the [river or stream name: Mokenawoket]"
+          "text": "Bradford Capital-of-the-Aheenawaka",
+          "etymology": "[homeland place name: Bradford] + [capital] of the [river or stream name: Aheenawaka]"
         },
         {
           "text": "Flax House",
@@ -1616,8 +1616,8 @@
           "etymology": "[village] + [position or direction: lower]"
         },
         {
-          "text": "Village of Akkannapoka",
-          "etymology": "[village] of [native place name, adopted: Akkannapoka]"
+          "text": "Village of Elawaka",
+          "etymology": "[village] of [native place name, adopted: Elawaka]"
         },
         {
           "text": "[conqueror]",
@@ -1632,8 +1632,8 @@
           "etymology": "Old [boundary] of [monarch, ruler or dynasty]"
         },
         {
-          "text": "Heath of Wiramokonah",
-          "etymology": "[heath] of [river or stream name, adopted: Wiramokonah]"
+          "text": "Heath of Mitanawoka",
+          "etymology": "[heath] of [river or stream name, adopted: Mitanawoka]"
         },
         {
           "text": "Marsh of Nahotanga",
@@ -1644,8 +1644,8 @@
           "etymology": "[city] of [produce: wool]"
         },
         {
-          "text": "House of Arawokanoko",
-          "etymology": "[house] of [native place name, adapted: Arawokanoko]"
+          "text": "House of Kittamoka",
+          "etymology": "[house] of [native place name, adapted: Kittamoka]"
         },
         {
           "text": "New North Fort",

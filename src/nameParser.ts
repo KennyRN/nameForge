@@ -22,7 +22,7 @@ import {
   parseCompoundUse,
   serialiseCompoundPart,
 } from "./packs/compound";
-import { parsePlacePartKeys, type PlacePartKeys, placePartKeys, placePartLines } from "./packs/placeParts";
+import { mixPlacePartKeys, parsePlacePartKeys, type PlacePartKeys, placePartKeys, placePartLines } from "./packs/placeParts";
 
 export type PlaceGenerator = "breakdown" | "list" | "compound";
 
@@ -457,7 +457,8 @@ function namesFromParsedPack(parsed: NamesFileData): string[] {
 /**
  * Resolve a Mix pack's source refs into weighted name lists.
  * Nested Mix packs flatten to their weighted corpus. Cycles and missing
- * sources return `error` instead of a partial result.
+ * sources return `error` instead of a partial result. `placeParts` is set only when every source,
+ * through any nested mix, is a breakdown place pack: the keys the mix's place model is built with.
  */
 export function resolveMixSources(
   mixPath: string,
@@ -466,13 +467,14 @@ export function resolveMixSources(
   visiting: Set<string> = new Set(),
   /** §10: passed to each source; a source without that section gives its whole list. */
   sectionRequest?: SectionRequest,
-): { sources: MixSourceCorpus[]; error?: string } {
+): { sources: MixSourceCorpus[]; placeParts?: PlacePartKeys; error?: string } {
   if (visiting.has(mixPath)) {
     return { sources: [], error: `Mix pack cycle involving ${mixData.packName || mixPath}.` };
   }
 
   visiting.add(mixPath);
   const sources: MixSourceCorpus[] = [];
+  const placeParts: (PlacePartKeys | undefined)[] = [];
   const refs = mixData.mixSources ?? [];
 
   for (const ref of refs) {
@@ -492,6 +494,7 @@ export function resolveMixSources(
       return { sources: [], error: nested.error };
     }
     sources.push({ names: nested.names, weight: ref.weight });
+    placeParts.push(nested.placeParts);
   }
 
   visiting.delete(mixPath);
@@ -500,7 +503,8 @@ export function resolveMixSources(
     return { sources: [], error: "Mix pack needs at least two source packs." };
   }
 
-  return { sources };
+  const allPlace = placeParts.filter((p) => p !== undefined);
+  return allPlace.length === sources.length ? { sources, placeParts: mixPlacePartKeys(allPlace) } : { sources };
 }
 
 function resolvePackToCorpus(
@@ -508,16 +512,17 @@ function resolvePackToCorpus(
   index: MixPackIndexEntry[],
   visiting: Set<string>,
   sectionRequest?: SectionRequest,
-): { names: string[]; error?: string } {
+): { names: string[]; placeParts?: PlacePartKeys; error?: string } {
   if (entry.parsed.packType !== "mixPack") {
-    const sectioned = entry.parsed.sectioned;
-    if (sectionRequest && sectioned) return { names: selectSectionNames(sectioned, sectionRequest).names };
-    return { names: namesFromParsedPack(entry.parsed) };
+    const { parsed } = entry;
+    const isPlace = parsed.packType === "placePack" && (parsed.placeGenerator ?? "breakdown") === "breakdown";
+    const names = sectionRequest && parsed.sectioned ? selectSectionNames(parsed.sectioned, sectionRequest).names : namesFromParsedPack(parsed);
+    return { names, ...(isPlace ? { placeParts: placePartKeys(parsed) } : {}) };
   }
 
   const nested = resolveMixSources(entry.path, entry.parsed, index, visiting, sectionRequest);
   if (nested.error) return { names: [], error: nested.error };
-  return { names: buildWeightedCorpus(nested.sources) };
+  return { names: buildWeightedCorpus(nested.sources), ...(nested.placeParts ? { placeParts: nested.placeParts } : {}) };
 }
 
 const INVALID_FILENAME_CHARS = /[\\/:*?"<>|]/g;
