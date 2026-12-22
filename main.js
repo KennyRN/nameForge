@@ -11479,7 +11479,7 @@ var ALPHABET_FIT = {
   \u00FD: "y",
   \u00FF: "y"
 };
-var SEPARATOR = /[ \-']/;
+var SEPARATOR = /[ \-'’‘.]/;
 var VOWEL_ORDER = { i: 0, y: 0, e: 1, a: 2, o: 3, u: 4 };
 var SEMIVOWELS = /* @__PURE__ */ new Set(["y|i", "i|y", "w|u", "u|w", "j|i", "i|j", "v|u", "u|v"]);
 var vowelBase = (ch) => {
@@ -11514,9 +11514,9 @@ function segment(word) {
   return segments;
 }
 var join = (segments) => segments.map((s) => s.units.join("")).join("");
-var letterCount = (s) => Array.from(s.replace(/[ \-']/g, "")).length;
+var letterCount = (s) => Array.from(s.replace(/[ \-'’‘.]/g, "")).length;
 function splitForm(form) {
-  return form.split(/([ \-'])/).filter((p) => p.length > 0);
+  return form.split(/([ \-'’‘.])/).filter((p) => p.length > 0);
 }
 var isVowelLetter = (ch) => VOWELS.has(ch);
 var unitCache = /* @__PURE__ */ new Map();
@@ -11573,7 +11573,7 @@ function wordDistance(a, b, initialWeight, finalLoss = AGEING.cost.insertDelete)
   }
   return prev[y.length];
 }
-var formWords = (form) => form.split(/[ \-']+/).filter((w) => w.length > 0);
+var formWords = (form) => form.split(/[ \-'’‘.]+/).filter((w) => w.length > 0);
 function weightedDistance(a, b, wear = true) {
   const x = formWords(a);
   const y = formWords(b);
@@ -11853,11 +11853,11 @@ function wordVariants(word, inv, moves = AGEING_MOVES) {
   }
   return out;
 }
-function formVariantsDetailed(form, inv, moves, skipWord, allow, variantsOf = (word) => wordVariants(word, inv, moves)) {
+function formVariantsDetailed(form, inv, moves, held, allow, variantsOf = (word) => wordVariants(word, inv, moves)) {
   const parts = splitForm(form);
   const out = /* @__PURE__ */ new Map();
   parts.forEach((part, i) => {
-    if (SEPARATOR.test(part) || (skipWord == null ? void 0 : skipWord(part))) return;
+    if (SEPARATOR.test(part) || (held == null ? void 0 : held[i])) return;
     for (const [variant, move] of variantsOf(part)) {
       if (allow && !allow(i, move)) continue;
       const next = [...parts];
@@ -11868,8 +11868,8 @@ function formVariantsDetailed(form, inv, moves, skipWord, allow, variantsOf = (w
   });
   return [...out.values()];
 }
-function formVariants(form, inv) {
-  return formVariantsDetailed(form, inv, AGEING_MOVES).map((v) => v.form);
+function formVariants(form, inv, held) {
+  return formVariantsDetailed(form, inv, AGEING_MOVES, held).map((v) => v.form);
 }
 function alphabetFit(form, letters2) {
   return Array.from(form).map((ch) => {
@@ -11878,13 +11878,68 @@ function alphabetFit(form, letters2) {
     return to && Array.from(to).every((t) => letters2.has(t)) ? to : ch;
   }).join("");
 }
+var PLAIN_LETTERS = { \u0142: "l", \u0111: "d", \u0127: "h", \u0131: "i", \u014B: "ng", \u00DF: "ss", \u02BB: "", \u02BC: "" };
+var SOUND_FIT = {
+  b: ["p", "v", "m"],
+  c: ["k", "s", "g"],
+  d: ["t"],
+  f: ["p", "h", "v", "b"],
+  g: ["k", "c", "h"],
+  h: [""],
+  j: ["y", "i", "z", "g", "s"],
+  k: ["c", "g", "q"],
+  l: ["r", "n"],
+  m: ["n", "b"],
+  n: ["m", "l"],
+  p: ["b", "f"],
+  q: ["k", "c", "g"],
+  r: ["l", "d"],
+  s: ["z", "h", "t"],
+  t: ["d", "k"],
+  v: ["b", "w", "f", "u"],
+  w: ["v", "u", "b"],
+  x: ["ks", "cs", "s", "k", "h"],
+  y: ["i", "j", "e"],
+  z: ["s", "j"],
+  a: ["o", "e"],
+  e: ["i", "a"],
+  i: ["e", "y"],
+  o: ["u", "a"],
+  u: ["o", "w"]
+};
+function soundFit(word, letters2) {
+  const has = (text) => Array.from(text).every((ch) => letters2.has(ch));
+  const fitted = Array.from(alphabetFit(word, letters2)).map((ch) => {
+    var _a9;
+    if (letters2.has(ch)) return ch;
+    const plain = (_a9 = PLAIN_LETTERS[ch]) != null ? _a9 : ch.normalize("NFD").replace(/\p{M}/gu, "");
+    return Array.from(plain).map((p) => {
+      var _a10, _b4;
+      return letters2.has(p) ? p : (_b4 = (_a10 = SOUND_FIT[p]) == null ? void 0 : _a10.find(has)) != null ? _b4 : p;
+    }).join("");
+  }).join("");
+  if (fitted === word) return word;
+  return fitted.replace(/(.)\1\1+/gu, "$1$1").replace(/^(.)\1/u, "$1");
+}
+function heldParts(parts) {
+  return parts.map((p, i) => !SEPARATOR.test(p) && (isPassthroughWord(p) || parts[i + 1] === "."));
+}
+function changingWords(form, held) {
+  if (!held.includes(true)) return form;
+  return splitForm(form).filter((p, i) => !SEPARATOR.test(p) && !held[i]).join(" ");
+}
+function alphabetFitWords(form, held, letters2) {
+  return splitForm(form).map((p, i) => held[i] ? p : alphabetFit(p, letters2)).join("");
+}
+var NAME_CHARACTERS = /^[\p{L} \-'’‘.]+$/u;
 function validateSource(source) {
-  const s = source.trim();
+  const s = source.normalize("NFC").trim();
   if (!s) return "Enter a name to age.";
-  if (!/^[\p{L} \-']+$/u.test(s)) return "Use letters, spaces, hyphens and apostrophes only.";
-  const words = s.split(/[ \-']+/).filter((w) => w.length > 0);
-  if (words.some((w) => Array.from(w).length < AGEING.minWordLetters)) {
-    return `Each word needs at least ${AGEING.minWordLetters} letters.`;
+  if (!NAME_CHARACTERS.test(s)) return "Use letters, spaces, hyphens, apostrophes and full stops only.";
+  const parts = splitForm(s);
+  const held = heldParts(parts);
+  if (!parts.some((p, i) => !SEPARATOR.test(p) && !held[i])) {
+    return `At least one word needs ${AGEING.minWordLetters} letters or more.`;
   }
   return null;
 }
@@ -12008,6 +12063,13 @@ function beamSearch(source, initial, profile, inputRng) {
   return pool3;
 }
 var NEAREST_NOTICE = "None of these sounds much like the target pack yet. Try a deeper age or a different target pack.";
+var NEAREST_NOTICE_DEEPEST = "None of these sounds much like the target pack. Try a different target pack.";
+function fewNotice(found, wanted, depth) {
+  if (found >= wanted) return void 0;
+  const tried = depth < AGEING.depth.max ? "Try a deeper age or a different target pack." : "Try a different target pack.";
+  if (found === 0) return `This name doesn't fit the target pack. ${tried}`;
+  return `Only ${found} ${found === 1 ? "name" : "names"} found. ${tried}`;
+}
 function ageName(input) {
   const sourceError = validateSource(input.source);
   if (sourceError) throw new Error(sourceError);
@@ -12016,34 +12078,45 @@ function ageName(input) {
   }
   const depth = Math.min(AGEING.depth.max, Math.max(AGEING.depth.min, Math.floor(input.depth)));
   const count = Math.floor(input.count);
-  const source = input.source.trim().toLowerCase().replace(/\s+/g, " ");
+  const written = input.source.normalize("NFC").trim().replace(/\s+/g, " ");
+  const source = written.toLowerCase();
+  const writtenParts = splitForm(written);
+  const held = heldParts(writtenParts);
   const inv = buildInventory(input.targetNames, input.extraEndings);
-  const plausibility = plausibilityScorer(input.targetNames, input.buildScorer);
+  const content = (form) => changingWords(form, held);
+  const sourceContent = content(source);
+  const plausibilityOf = plausibilityScorer(input.targetNames, input.buildScorer);
+  const plausibility = (form) => plausibilityOf(content(form));
+  const fit = (form) => splitForm(form).map((p, i) => SEPARATOR.test(p) || held[i] ? p : soundFit(p, inv.letters)).join("");
+  const fittedContent = content(fit(source));
+  let respelt = false;
   const rCache = /* @__PURE__ */ new Map();
   const rSource = (form) => {
     let r = rCache.get(form);
     if (r === void 0) {
-      r = recognisability(source, form);
+      r = recognisability(sourceContent, content(form));
+      if (respelt) r = Math.max(r, recognisability(fittedContent, content(form)));
       rCache.set(form, r);
     }
     return r;
   };
-  const faultFit = faultScorer(inv);
+  const faults = faultScorer(inv);
+  const faultFit = (form) => faults(content(form));
   const short = lengthAt(inv, 0.25);
-  const sourceLengths = formWords(source).map((w) => Array.from(w).length);
+  const sourceLengths = formWords(sourceContent).map((w) => Array.from(w).length);
   const lengthFit = (form, era) => {
     if (short === void 0) return 1;
-    const words = formWords(form);
-    let fit = 0;
+    const words = formWords(content(form));
+    let fit2 = 0;
     words.forEach((word, i) => {
       var _a9;
       const from = (_a9 = sourceLengths[i]) != null ? _a9 : Array.from(word).length;
       const ideal = Math.max(from * (1 - AGEING.erosionPerEra * era), Math.min(from, short));
       const gap = Array.from(word).length - ideal;
       const off = Math.max(0, Math.abs(gap) - AGEING.lengthSlack);
-      fit += Math.max(AGEING.lengthFloor, 1 - (gap < 0 ? AGEING.shortPenalty : AGEING.lengthPenalty) * off);
+      fit2 += Math.max(AGEING.lengthFloor, 1 - (gap < 0 ? AGEING.shortPenalty : AGEING.lengthPenalty) * off);
     });
-    return fit / Math.max(1, words.length);
+    return fit2 / Math.max(1, words.length);
   };
   const enough = (p) => Math.min(1, p / AGEING.plausibleEnough);
   const driftFit = (form, era) => {
@@ -12053,17 +12126,17 @@ function ageName(input) {
   };
   const score = (form, w, era) => w * enough(plausibility(form)) * faultFit(form) * lengthFit(form, era) + (1 - w) * driftFit(form, era);
   const floor = AGEING.depthFloor[depth];
-  const withinFloors = (form) => rSource(form) >= floor && wordsRecognisable(source, form, floor);
+  const withinFloors = (form) => rSource(form) >= floor && (wordsRecognisable(sourceContent, content(form), floor) || respelt && wordsRecognisable(fittedContent, content(form), floor));
   const variantCache = /* @__PURE__ */ new Map();
   const variants = (form) => {
     let v = variantCache.get(form);
     if (!v) {
-      v = formVariants(form, inv).filter(withinFloors);
+      v = formVariants(form, inv, held).filter(withinFloors);
       variantCache.set(form, v);
     }
     return v;
   };
-  const pool3 = beamSearch(
+  const search = () => beamSearch(
     source,
     void 0,
     {
@@ -12076,12 +12149,13 @@ function ageName(input) {
       stepLimit: AGEING.stepLimit,
       // Refinement §8: a name only moves away from its origin, and never returns to an earlier form.
       eraAllows: (start, form) => form === start.form || rSource(form) <= rSource(start.form) + 1e-9 && !start.trail.includes(form),
-      startForm: (form) => alphabetFit(form, inv.letters),
+      startForm: (form) => respelt ? fit(form) : alphabetFitWords(form, held, inv.letters),
       expand: (form) => variants(form).map((f) => ({ form: f, state: void 0 })),
       score
     },
     input.rng
   );
+  let pool3 = search();
   const finalW = eraWeight(depth, depth);
   const filter = (minPlausibility) => {
     const kept = /* @__PURE__ */ new Map();
@@ -12089,7 +12163,7 @@ function ageName(input) {
       if (item2.form === source) continue;
       if (!withinFloors(item2.form)) continue;
       if (plausibility(item2.form) < minPlausibility) continue;
-      if (Array.from(item2.form).some((ch) => !SEPARATOR.test(ch) && !inv.letters.has(ch))) continue;
+      if (Array.from(content(item2.form)).some((ch) => !SEPARATOR.test(ch) && !inv.letters.has(ch))) continue;
       const s = score(item2.form, finalW, depth);
       const existing = kept.get(item2.form);
       if (!existing || s > existing.score) kept.set(item2.form, { ...item2, score: s });
@@ -12097,6 +12171,13 @@ function ageName(input) {
     return kept;
   };
   let best = filter(AGEING.minPlausibility);
+  if (filter(0).size < AGEING.noticeBelow && fittedContent !== sourceContent) {
+    respelt = true;
+    rCache.clear();
+    variantCache.clear();
+    pool3 = [...pool3, ...search()];
+    best = filter(AGEING.minPlausibility);
+  }
   const nearest = best.size === 0;
   if (nearest) {
     best = filter(0);
@@ -12117,14 +12198,15 @@ function ageName(input) {
     if (selected.length >= count) break;
     if (!selected.includes(c)) selected.push(c);
   }
+  const caseForm = (form) => splitForm(form).map((p, i) => held[i] ? writtenParts[i] : titleCase(p)).join("");
   const candidates = selected.map((c) => ({
-    name: titleCase(c.form),
-    trail: c.trail.filter((f, i) => i === 0 || f !== c.trail[i - 1]).map(titleCase),
+    name: caseForm(c.form),
+    trail: c.trail.filter((f, i) => i === 0 || f !== c.trail[i - 1]).map(caseForm),
     score: c.score,
     plausibility: plausibility(c.form),
     recognisability: rSource(c.form)
   }));
-  const notice = nearest && candidates.length > 0 ? NEAREST_NOTICE : candidates.length < AGEING.noticeBelow ? `Only ${candidates.length} candidates survived. Try a lower depth or a different target pack.` : void 0;
+  const notice = nearest && candidates.length > 0 ? depth < AGEING.depth.max ? NEAREST_NOTICE : NEAREST_NOTICE_DEEPEST : fewNotice(candidates.length, Math.min(count, AGEING.noticeBelow), depth);
   return { candidates, notice };
 }
 function prepareTakeoverTarget(targetNames, buildScorer, extraEndings) {
@@ -12149,21 +12231,25 @@ function isPassthroughWord(word) {
 function adoptName(input) {
   var _a9;
   const target = "inv" in input.target ? input.target : prepareTakeoverTarget(input.target.targetNames, input.target.buildScorer, input.target.extraEndings);
-  const native = input.native.trim().replace(/\s+/g, " ");
-  if (!/^[\p{L} \-']+$/u.test(native)) return null;
+  const native = input.native.normalize("NFC").trim().replace(/\s+/g, " ");
+  if (!NAME_CHARACTERS.test(native)) return null;
   const nativeParts = splitForm(native);
-  const isContent = (p) => !SEPARATOR.test(p) && !isPassthroughWord(p);
-  if (!nativeParts.some(isContent)) return null;
+  const held = heldParts(nativeParts);
+  if (!nativeParts.some((p, i) => !SEPARATOR.test(p) && !held[i])) return null;
   const source = native.toLowerCase();
   const { inv, plausibility: plausibilityOf } = target;
-  const content = (form) => splitForm(form).filter(isContent).join(" ");
+  const content = (form) => splitForm(form).filter((p, i) => !SEPARATOR.test(p) && !held[i]).join(" ");
   const sourceContent = content(source);
   const P = (form) => plausibilityOf(content(form));
+  const fit = (form) => splitForm(form).map((p, i) => SEPARATOR.test(p) || held[i] ? p : soundFit(p, inv.letters)).join("");
+  const fittedContent = content(fit(source));
+  let respelt = false;
   const rCache = /* @__PURE__ */ new Map();
   const R = (form) => {
     let r = rCache.get(form);
     if (r === void 0) {
       r = recognisability(sourceContent, content(form), false);
+      if (respelt) r = Math.max(r, recognisability(fittedContent, content(form), false));
       rCache.set(form, r);
     }
     return r;
@@ -12173,15 +12259,15 @@ function adoptName(input) {
   const sourceLengths = formWords(sourceContent).map((w) => Array.from(w).length);
   const lengthFit = (form) => {
     const words = formWords(content(form));
-    let fit = 0;
+    let fit2 = 0;
     words.forEach((word, i) => {
       var _a10;
       const from = (_a10 = sourceLengths[i]) != null ? _a10 : 0;
       const length = Array.from(word).length;
       const over = Math.max(0, length - from - TAKEOVER.freeGrowth) + (long === void 0 ? 0 : Math.max(0, length - Math.max(long, from)));
-      fit += Math.max(TAKEOVER.lengthFloor, 1 - TAKEOVER.lengthPenalty * over);
+      fit2 += Math.max(TAKEOVER.lengthFloor, 1 - TAKEOVER.lengthPenalty * over);
     });
-    return fit / Math.max(1, words.length);
+    return fit2 / Math.max(1, words.length);
   };
   const enough = (p) => Math.min(1, p / AGEING.plausibleEnough);
   const score = (form, w) => w * enough(P(form)) * faultFit(content(form)) * lengthFit(form) + (1 - w) * R(form);
@@ -12189,13 +12275,13 @@ function adoptName(input) {
   const withinFloors = (form) => {
     let ok = floorCache.get(form);
     if (ok === void 0) {
-      ok = R(form) >= TAKEOVER.minRecognisability && wordsRecognisable(sourceContent, content(form), TAKEOVER.minRecognisability, false);
+      ok = R(form) >= TAKEOVER.minRecognisability && (wordsRecognisable(sourceContent, content(form), TAKEOVER.minRecognisability, false) || respelt && wordsRecognisable(fittedContent, content(form), TAKEOVER.minRecognisability, false));
       floorCache.set(form, ok);
     }
     return ok;
   };
   const zeros = () => nativeParts.map(() => 0);
-  const pool3 = beamSearch(
+  const search = () => beamSearch(
     source,
     { added: zeros(), inserted: zeros(), endings: zeros(), moves: [] },
     {
@@ -12207,12 +12293,12 @@ function adoptName(input) {
       weight: () => TAKEOVER.pWeight,
       stepLimit: void 0,
       // §4.1: alphabet fit once, before the first move step; passthrough words untouched.
-      startForm: (form) => splitForm(form).map((p) => isContent(p) ? alphabetFit(p, inv.letters) : p).join(""),
+      startForm: (form) => respelt ? fit(form) : alphabetFitWords(form, held, inv.letters),
       expand: (form, state) => formVariantsDetailed(
         form,
         inv,
         TAKEOVER_MOVES,
-        isPassthroughWord,
+        held,
         (part, move) => move === "M10" ? state.added[part] < TAKEOVER.maxEndingAdditions && state.endings[part] < TAKEOVER.maxEndingChanges && (long === void 0 || Array.from(nativeParts[part]).length < long) : move === "M9" ? state.endings[part] < TAKEOVER.maxEndingChanges : move === "M11" ? state.inserted[part] < TAKEOVER.maxVowelInsertions : true,
         target.wordVariants
       ).filter((v) => withinFloors(v.form)).map((v) => {
@@ -12228,30 +12314,44 @@ function adoptName(input) {
   );
   let best = null;
   let bestScore = -Infinity;
-  for (const item2 of pool3) {
-    if (item2.form === source) continue;
-    if (!withinFloors(item2.form)) continue;
-    if (formWords(content(item2.form)).some((w, i) => {
-      var _a10;
-      return Array.from(w).length > ((_a10 = sourceLengths[i]) != null ? _a10 : 0) + TAKEOVER.maxGrowth;
-    })) continue;
-    if (P(item2.form) < TAKEOVER.minPlausibility) continue;
-    if (Array.from(content(item2.form)).some((ch) => !SEPARATOR.test(ch) && !inv.letters.has(ch))) continue;
-    const s = score(item2.form, TAKEOVER.pWeight);
-    if (s > bestScore || s === bestScore && best && item2.form.localeCompare(best.form) < 0) {
-      best = item2;
-      bestScore = s;
+  const pool3 = [];
+  const choose = (minPlausibility) => {
+    for (const item2 of pool3) {
+      if (item2.form === source) continue;
+      if (!withinFloors(item2.form)) continue;
+      if (formWords(content(item2.form)).some((w, i) => {
+        var _a10;
+        return Array.from(w).length > ((_a10 = sourceLengths[i]) != null ? _a10 : 0) + TAKEOVER.maxGrowth;
+      })) continue;
+      if (P(item2.form) < minPlausibility) continue;
+      if (Array.from(content(item2.form)).some((ch) => !SEPARATOR.test(ch) && !inv.letters.has(ch))) continue;
+      const s = score(item2.form, TAKEOVER.pWeight);
+      if (s > bestScore || s === bestScore && best && item2.form.localeCompare(best.form) < 0) {
+        best = item2;
+        bestScore = s;
+      }
     }
+    return best;
+  };
+  pool3.push(...search());
+  let chosen = choose(TAKEOVER.minPlausibility);
+  if (!chosen && fittedContent !== sourceContent) {
+    respelt = true;
+    rCache.clear();
+    floorCache.clear();
+    pool3.push(...search());
+    chosen = choose(TAKEOVER.minPlausibility);
   }
-  if (!best) return null;
-  const adopted = splitForm(best.form).map((p, i) => SEPARATOR.test(p) ? p : isPassthroughWord(p) ? nativeParts[i] : titleCase(p)).join("");
+  if (!chosen && input.nearest) chosen = choose(0);
+  if (!chosen) return null;
+  const adopted = splitForm(chosen.form).map((p, i) => SEPARATOR.test(p) ? p : held[i] ? nativeParts[i] : titleCase(p)).join("");
   return {
     native,
     adopted,
     score: bestScore,
-    plausibility: P(best.form),
-    recognisability: R(best.form),
-    moves: best.state.moves
+    plausibility: P(chosen.form),
+    recognisability: R(chosen.form),
+    moves: chosen.state.moves
   };
 }
 
@@ -12279,6 +12379,7 @@ function* takeOverSteps(input) {
   const cap3 = TAKEOVER.nativeCapFactor * batchSize;
   const seen = /* @__PURE__ */ new Set();
   const rows = [];
+  const failed = [];
   let generated = 0;
   while (rows.length < batchSize && generated < cap3) {
     const native = input.drawNative(nativeRng);
@@ -12289,9 +12390,20 @@ function* takeOverSteps(input) {
     seen.add(key2);
     const adoption = input.adopt(native, adoptionRng(seed, native));
     if (adoption) rows.push(adoption);
+    else failed.push(native);
     yield rows.length;
   }
-  const notice = rows.length < batchSize ? `Only ${rows.length} names could be adopted. Try a different takeover pack.` : void 0;
+  const plausible = rows.length;
+  if (input.adoptNearest) {
+    for (const native of failed) {
+      if (rows.length >= batchSize) break;
+      const adoption = input.adoptNearest(native, adoptionRng(seed, native));
+      if (adoption) rows.push(adoption);
+      yield rows.length;
+    }
+  }
+  const nearest = rows.length - plausible;
+  const notice = rows.length < batchSize ? `Only ${rows.length} ${rows.length === 1 ? "name" : "names"} could be adopted. Try a different takeover pack.` : nearest > 0 ? `The last ${nearest === 1 ? "name doesn't" : `${nearest} names don't`} sound much like the takeover pack: the two packs are very different.` : void 0;
   return { rows, seed, notice };
 }
 
@@ -125867,6 +125979,7 @@ var TakeoverView = class {
     const steps = takeOverSteps({
       drawNative: draw3,
       adopt: (native, rng) => adoptName({ native, target: prepared, rng }),
+      adoptNearest: (native, rng) => adoptName({ native, target: prepared, rng, nearest: true }),
       batchSize,
       seed: this.host.lockedSeed()
     });

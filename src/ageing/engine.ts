@@ -186,7 +186,8 @@ const ALPHABET_FIT: Record<string, string> = {
   ó: "o", ò: "o", ô: "o", õ: "o", ú: "u", ù: "u", û: "u", ü: "u", ý: "y", ÿ: "y",
 };
 
-const SEPARATOR = /[ \-']/;
+/** Refinement §15.1: apostrophes may be straight or curly, and a full stop marks a shortened word. */
+const SEPARATOR = /[ \-'’‘.]/;
 
 /** Vowel height order for §5.2: neighbours shift into one another most easily. */
 const VOWEL_ORDER: Record<string, number> = { i: 0, y: 0, e: 1, a: 2, o: 3, u: 4 };
@@ -235,11 +236,11 @@ export function segment(word: string): Segment[] {
 }
 
 const join = (segments: Segment[]) => segments.map((s) => s.units.join("")).join("");
-const letterCount = (s: string) => Array.from(s.replace(/[ \-']/g, "")).length;
+const letterCount = (s: string) => Array.from(s.replace(/[ \-'’‘.]/g, "")).length;
 
 /** Splits a form into words and separators, e.g. "stoke-on-trent" → ["stoke","-","on","-","trent"]. */
 function splitForm(form: string): string[] {
-  return form.split(/([ \-'])/).filter((p) => p.length > 0);
+  return form.split(/([ \-'’‘.])/).filter((p) => p.length > 0);
 }
 
 // ── Distance (§5.2) ─────────────────────────────────────────────────────────
@@ -307,7 +308,7 @@ function wordDistance(a: string, b: string, initialWeight: number, finalLoss: nu
   return prev[y.length];
 }
 
-const formWords = (form: string) => form.split(/[ \-']+/).filter((w) => w.length > 0);
+const formWords = (form: string) => form.split(/[ \-'’‘.]+/).filter((w) => w.length > 0);
 
 /**
  * Weighted distance between two forms (separators ignored). Forms with the same number of words
@@ -702,14 +703,14 @@ function formVariantsDetailed(
   form: string,
   inv: TargetInventory,
   moves: ReadonlySet<MoveId>,
-  skipWord?: (word: string) => boolean,
+  held?: boolean[],
   allow?: (part: number, move: MoveId) => boolean,
   variantsOf: (word: string) => Map<string, MoveId> = (word) => wordVariants(word, inv, moves),
 ): FormVariant[] {
   const parts = splitForm(form);
   const out = new Map<string, FormVariant>();
   parts.forEach((part, i) => {
-    if (SEPARATOR.test(part) || skipWord?.(part)) return;
+    if (SEPARATOR.test(part) || held?.[i]) return;
     for (const [variant, move] of variantsOf(part)) {
       if (allow && !allow(i, move)) continue;
       const next = [...parts];
@@ -722,8 +723,8 @@ function formVariantsDetailed(
 }
 
 /** The ageing profile's variants of a whole form. */
-function formVariants(form: string, inv: TargetInventory): string[] {
-  return formVariantsDetailed(form, inv, AGEING_MOVES).map((v) => v.form);
+function formVariants(form: string, inv: TargetInventory, held: boolean[]): string[] {
+  return formVariantsDetailed(form, inv, AGEING_MOVES, held).map((v) => v.form);
 }
 
 /** §4.2: replace letters missing from the target set, where the replacement letters are present. */
@@ -737,16 +738,73 @@ export function alphabetFit(form: string, letters: Set<string>): string {
     .join("");
 }
 
+/** Letters that lose no mark when decomposed, and their plain spelling. */
+const PLAIN_LETTERS: Record<string, string> = { ł: "l", đ: "d", ħ: "h", ı: "i", ŋ: "ng", ß: "ss", ʻ: "", ʼ: "" };
+
+/**
+ * Refinement §15.2: what a language without a sound most readily says for it, best first. A choice is
+ * taken when the target has every letter of it.
+ */
+const SOUND_FIT: Record<string, string[]> = {
+  b: ["p", "v", "m"], c: ["k", "s", "g"], d: ["t"], f: ["p", "h", "v", "b"], g: ["k", "c", "h"], h: [""],
+  j: ["y", "i", "z", "g", "s"], k: ["c", "g", "q"], l: ["r", "n"], m: ["n", "b"], n: ["m", "l"], p: ["b", "f"],
+  q: ["k", "c", "g"], r: ["l", "d"], s: ["z", "h", "t"], t: ["d", "k"], v: ["b", "w", "f", "u"], w: ["v", "u", "b"],
+  x: ["ks", "cs", "s", "k", "h"], y: ["i", "j", "e"], z: ["s", "j"],
+  a: ["o", "e"], e: ["i", "a"], i: ["e", "y"], o: ["u", "a"], u: ["o", "w"],
+};
+
+/** Refinement §15.2: a word respelt so that it holds no letter the target lacks, as nearly as it can be. */
+export function soundFit(word: string, letters: Set<string>): string {
+  const has = (text: string) => Array.from(text).every((ch) => letters.has(ch));
+  const fitted = Array.from(alphabetFit(word, letters))
+    .map((ch) => {
+      if (letters.has(ch)) return ch;
+      const plain = PLAIN_LETTERS[ch] ?? ch.normalize("NFD").replace(/\p{M}/gu, "");
+      return Array.from(plain)
+        .map((p) => (letters.has(p) ? p : (SOUND_FIT[p]?.find(has) ?? p)))
+        .join("");
+    })
+    .join("");
+  if (fitted === word) return word;
+  // Letters respelt alike may not run to three, nor open a word as a double (Llan- → Ran-).
+  return fitted.replace(/(.)\1\1+/gu, "$1$1").replace(/^(.)\1/u, "$1");
+}
+
+/**
+ * Refinement §15.1: which parts of a split form are held as they are: words under three letters
+ * (Y, de, the s of King's) and shortened words marked by a full stop (St., Ste.).
+ */
+function heldParts(parts: string[]): boolean[] {
+  return parts.map((p, i) => !SEPARATOR.test(p) && (isPassthroughWord(p) || parts[i + 1] === "."));
+}
+
+/** The words of a form that may change, given which parts are held; the form itself if none are. */
+function changingWords(form: string, held: boolean[]): string {
+  if (!held.includes(true)) return form;
+  return splitForm(form)
+    .filter((p, i) => !SEPARATOR.test(p) && !held[i])
+    .join(" ");
+}
+
+/** The alphabet fit of every word that may change. */
+function alphabetFitWords(form: string, held: boolean[], letters: Set<string>): string {
+  return splitForm(form).map((p, i) => (held[i] ? p : alphabetFit(p, letters))).join("");
+}
+
 // ── Validation (§1) ─────────────────────────────────────────────────────────
+
+const NAME_CHARACTERS = /^[\p{L} \-'’‘.]+$/u;
 
 /** Returns a notice if the source name is unusable, otherwise null. */
 export function validateSource(source: string): string | null {
-  const s = source.trim();
+  const s = source.normalize("NFC").trim();
   if (!s) return "Enter a name to age.";
-  if (!/^[\p{L} \-']+$/u.test(s)) return "Use letters, spaces, hyphens and apostrophes only.";
-  const words = s.split(/[ \-']+/).filter((w) => w.length > 0);
-  if (words.some((w) => Array.from(w).length < AGEING.minWordLetters)) {
-    return `Each word needs at least ${AGEING.minWordLetters} letters.`;
+  if (!NAME_CHARACTERS.test(s)) return "Use letters, spaces, hyphens, apostrophes and full stops only.";
+  // Refinement §15.1: shorter words are kept as they are, so one longer word is enough.
+  const parts = splitForm(s);
+  const held = heldParts(parts);
+  if (!parts.some((p, i) => !SEPARATOR.test(p) && !held[i])) {
+    return `At least one word needs ${AGEING.minWordLetters} letters or more.`;
   }
   return null;
 }
@@ -965,6 +1023,16 @@ function beamSearch<S>(source: string, initial: S, profile: SearchProfile<S>, in
 
 /** Refinement §11: the notice when no form reached the minimum plausibility. */
 export const NEAREST_NOTICE = "None of these sounds much like the target pack yet. Try a deeper age or a different target pack.";
+/** The same at the deepest age, where there is no deeper one to try (§15.3). */
+export const NEAREST_NOTICE_DEEPEST = "None of these sounds much like the target pack. Try a different target pack.";
+
+/** Refinement §15.3: the notice when fewer names than `wanted` were found; a deeper age allows more change. */
+export function fewNotice(found: number, wanted: number, depth: number): string | undefined {
+  if (found >= wanted) return undefined;
+  const tried = depth < AGEING.depth.max ? "Try a deeper age or a different target pack." : "Try a different target pack.";
+  if (found === 0) return `This name doesn't fit the target pack. ${tried}`;
+  return `Only ${found} ${found === 1 ? "name" : "names"} found. ${tried}`;
+}
 
 export function ageName(input: AgeingInput): AgeingResult {
   const sourceError = validateSource(input.source);
@@ -974,25 +1042,40 @@ export function ageName(input: AgeingInput): AgeingResult {
   }
   const depth = Math.min(AGEING.depth.max, Math.max(AGEING.depth.min, Math.floor(input.depth)));
   const count = Math.floor(input.count);
-  const source = input.source.trim().toLowerCase().replace(/\s+/g, " ");
+  const written = input.source.normalize("NFC").trim().replace(/\s+/g, " ");
+  const source = written.toLowerCase();
+  const writtenParts = splitForm(written);
+  const held = heldParts(writtenParts);
   const inv = buildInventory(input.targetNames, input.extraEndings);
-  const plausibility = plausibilityScorer(input.targetNames, input.buildScorer);
+  // Refinement §15.1: names are judged on the words that may change.
+  const content = (form: string) => changingWords(form, held);
+  const sourceContent = content(source);
+  const plausibilityOf = plausibilityScorer(input.targetNames, input.buildScorer);
+  const plausibility = (form: string) => plausibilityOf(content(form));
+  // Refinement §15.2: the source as the target would have to spell it; used only when needed.
+  const fit = (form: string) =>
+    splitForm(form).map((p, i) => (SEPARATOR.test(p) || held[i] ? p : soundFit(p, inv.letters))).join("");
+  const fittedContent = content(fit(source));
+  let respelt = false;
   const rCache = new Map<string, number>();
   const rSource = (form: string) => {
     let r = rCache.get(form);
     if (r === undefined) {
-      r = recognisability(source, form);
+      r = recognisability(sourceContent, content(form));
+      // Letters the target cannot write are not counted against a respelt name.
+      if (respelt) r = Math.max(r, recognisability(fittedContent, content(form)));
       rCache.set(form, r);
     }
     return r;
   };
   // Refinement §6: each word wears down as the eras pass, to no less than the target's shorter words.
-  const faultFit = faultScorer(inv);
+  const faults = faultScorer(inv);
+  const faultFit = (form: string) => faults(content(form));
   const short = lengthAt(inv, 0.25);
-  const sourceLengths = formWords(source).map((w) => Array.from(w).length);
+  const sourceLengths = formWords(sourceContent).map((w) => Array.from(w).length);
   const lengthFit = (form: string, era: number) => {
     if (short === undefined) return 1;
-    const words = formWords(form);
+    const words = formWords(content(form));
     let fit = 0;
     words.forEach((word, i) => {
       const from = sourceLengths[i] ?? Array.from(word).length;
@@ -1014,19 +1097,19 @@ export function ageName(input: AgeingInput): AgeingResult {
     w * enough(plausibility(form)) * faultFit(form) * lengthFit(form, era) + (1 - w) * driftFit(form, era);
   // Refinement §7: the search never leaves the floors the final forms must meet.
   const floor = AGEING.depthFloor[depth];
-  const withinFloors = (form: string) => rSource(form) >= floor && wordsRecognisable(source, form, floor);
+  const withinFloors = (form: string) => rSource(form) >= floor && (wordsRecognisable(sourceContent, content(form), floor) || (respelt && wordsRecognisable(fittedContent, content(form), floor)));
   const variantCache = new Map<string, string[]>();
   const variants = (form: string) => {
     let v = variantCache.get(form);
     if (!v) {
-      v = formVariants(form, inv).filter(withinFloors);
+      v = formVariants(form, inv, held).filter(withinFloors);
       variantCache.set(form, v);
     }
     return v;
   };
 
   // §6: four independent stochastic beam searches.
-  const pool: BeamItem[] = beamSearch<undefined>(
+  const search = () => beamSearch<undefined>(
     source,
     undefined,
     {
@@ -1040,12 +1123,13 @@ export function ageName(input: AgeingInput): AgeingResult {
       // Refinement §8: a name only moves away from its origin, and never returns to an earlier form.
       eraAllows: (start, form) =>
         form === start.form || (rSource(form) <= rSource(start.form) + 1e-9 && !start.trail.includes(form)),
-      startForm: (form) => alphabetFit(form, inv.letters),
+      startForm: (form) => (respelt ? fit(form) : alphabetFitWords(form, held, inv.letters)),
       expand: (form) => variants(form).map((f) => ({ form: f, state: undefined })),
       score,
     },
     input.rng,
   );
+  let pool: BeamItem[] = search();
 
   // §7.1 filtering.
   const finalW = eraWeight(depth, depth);
@@ -1055,7 +1139,7 @@ export function ageName(input: AgeingInput): AgeingResult {
       if (item.form === source) continue;
       if (!withinFloors(item.form)) continue;
       if (plausibility(item.form) < minPlausibility) continue;
-      if (Array.from(item.form).some((ch) => !SEPARATOR.test(ch) && !inv.letters.has(ch))) continue;
+      if (Array.from(content(item.form)).some((ch) => !SEPARATOR.test(ch) && !inv.letters.has(ch))) continue;
       const s = score(item.form, finalW, depth);
       const existing = kept.get(item.form);
       if (!existing || s > existing.score) kept.set(item.form, { ...item, score: s });
@@ -1065,6 +1149,15 @@ export function ageName(input: AgeingInput): AgeingResult {
   // Refinement §11: when no form is plausible enough (a light ageing into a very different
   // language), the nearest forms are given anyway, with a notice.
   let best = filter(AGEING.minPlausibility);
+  // Refinement §15.2: where letters the target lacks leave too few forms, the search runs again from
+  // the source as the target would spell it.
+  if (filter(0).size < AGEING.noticeBelow && fittedContent !== sourceContent) {
+    respelt = true;
+    rCache.clear();
+    variantCache.clear();
+    pool = [...pool, ...search()];
+    best = filter(AGEING.minPlausibility);
+  }
   const nearest = best.size === 0;
   if (nearest) {
     // Ranked by how little they changed, then by how few faults they keep: plausibility says
@@ -1091,20 +1184,16 @@ export function ageName(input: AgeingInput): AgeingResult {
     if (!selected.includes(c)) selected.push(c);
   }
 
-  // §7.3 trail tidy-up.
+  // §7.3 trail tidy-up; held words keep the casing they were given.
+  const caseForm = (form: string) => splitForm(form).map((p, i) => (held[i] ? writtenParts[i] : titleCase(p))).join("");
   const candidates = selected.map((c) => ({
-    name: titleCase(c.form),
-    trail: c.trail.filter((f, i) => i === 0 || f !== c.trail[i - 1]).map(titleCase),
+    name: caseForm(c.form),
+    trail: c.trail.filter((f, i) => i === 0 || f !== c.trail[i - 1]).map(caseForm),
     score: c.score,
     plausibility: plausibility(c.form),
     recognisability: rSource(c.form),
   }));
-  const notice =
-    nearest && candidates.length > 0
-      ? NEAREST_NOTICE
-      : candidates.length < AGEING.noticeBelow
-        ? `Only ${candidates.length} candidates survived. Try a lower depth or a different target pack.`
-        : undefined;
+  const notice = nearest && candidates.length > 0 ? (depth < AGEING.depth.max ? NEAREST_NOTICE : NEAREST_NOTICE_DEEPEST) : fewNotice(candidates.length, Math.min(count, AGEING.noticeBelow), depth);
   return { candidates, notice };
 }
 
@@ -1148,6 +1237,8 @@ export interface AdoptionInput {
   target: TakeoverTarget | { targetNames: string[]; extraEndings?: string[]; buildScorer: AgeingInput["buildScorer"] };
   /** This adoption's RNG; four independent search streams are drawn from it. */
   rng: () => number;
+  /** Refinement §15.4: where no form is plausible enough, give the best of the rest instead of null. */
+  nearest?: boolean;
 }
 
 export interface Adoption {
@@ -1183,23 +1274,30 @@ export function adoptName(input: AdoptionInput): Adoption | null {
     "inv" in input.target
       ? input.target
       : prepareTakeoverTarget(input.target.targetNames, input.target.buildScorer, input.target.extraEndings);
-  const native = input.native.trim().replace(/\s+/g, " ");
-  if (!/^[\p{L} \-']+$/u.test(native)) return null;
+  const native = input.native.normalize("NFC").trim().replace(/\s+/g, " ");
+  if (!NAME_CHARACTERS.test(native)) return null;
   const nativeParts = splitForm(native);
-  const isContent = (p: string) => !SEPARATOR.test(p) && !isPassthroughWord(p);
-  if (!nativeParts.some(isContent)) return null;
+  const held = heldParts(nativeParts);
+  if (!nativeParts.some((p, i) => !SEPARATOR.test(p) && !held[i])) return null;
 
   const source = native.toLowerCase();
   const { inv, plausibility: plausibilityOf } = target;
   // §4.3: P and R are taken over the words that aren't passthrough.
-  const content = (form: string) => splitForm(form).filter(isContent).join(" ");
+  const content = (form: string) =>
+    splitForm(form).filter((p, i) => !SEPARATOR.test(p) && !held[i]).join(" ");
   const sourceContent = content(source);
   const P = (form: string) => plausibilityOf(content(form));
+  // Refinement §15.2: the native name as the pack would have to spell it; used only when needed.
+  const fit = (form: string) =>
+    splitForm(form).map((p, i) => (SEPARATOR.test(p) || held[i] ? p : soundFit(p, inv.letters))).join("");
+  const fittedContent = content(fit(source));
+  let respelt = false;
   const rCache = new Map<string, number>();
   const R = (form: string) => {
     let r = rCache.get(form);
     if (r === undefined) {
       r = recognisability(sourceContent, content(form), false);
+      if (respelt) r = Math.max(r, recognisability(fittedContent, content(form), false));
       rCache.set(form, r);
     }
     return r;
@@ -1228,13 +1326,14 @@ export function adoptName(input: AdoptionInput): Adoption | null {
   const withinFloors = (form: string) => {
     let ok = floorCache.get(form);
     if (ok === undefined) {
-      ok = R(form) >= TAKEOVER.minRecognisability && wordsRecognisable(sourceContent, content(form), TAKEOVER.minRecognisability, false);
+      ok = R(form) >= TAKEOVER.minRecognisability && (wordsRecognisable(sourceContent, content(form), TAKEOVER.minRecognisability, false) ||
+          (respelt && wordsRecognisable(fittedContent, content(form), TAKEOVER.minRecognisability, false)));
       floorCache.set(form, ok);
     }
     return ok;
   };
   const zeros = () => nativeParts.map(() => 0);
-  const pool = beamSearch<TakeoverState>(
+  const search = () => beamSearch<TakeoverState>(
     source,
     { added: zeros(), inserted: zeros(), endings: zeros(), moves: [] },
     {
@@ -1247,11 +1346,9 @@ export function adoptName(input: AdoptionInput): Adoption | null {
       stepLimit: undefined,
       // §4.1: alphabet fit once, before the first move step; passthrough words untouched.
       startForm: (form) =>
-        splitForm(form)
-          .map((p) => (isContent(p) ? alphabetFit(p, inv.letters) : p))
-          .join(""),
+        respelt ? fit(form) : alphabetFitWords(form, held, inv.letters),
       expand: (form, state) =>
-        formVariantsDetailed(form, inv, TAKEOVER_MOVES, isPassthroughWord, (part, move) =>
+        formVariantsDetailed(form, inv, TAKEOVER_MOVES, held, (part, move) =>
           move === "M10"
             ? state.added[part] < TAKEOVER.maxEndingAdditions &&
               state.endings[part] < TAKEOVER.maxEndingChanges &&
@@ -1279,30 +1376,45 @@ export function adoptName(input: AdoptionInput): Adoption | null {
   // §4.4 filtering, then the single highest-scoring candidate.
   let best: SearchItem<TakeoverState> | null = null;
   let bestScore = -Infinity;
-  for (const item of pool) {
-    if (item.form === source) continue;
-    if (!withinFloors(item.form)) continue;
-    if (formWords(content(item.form)).some((w, i) => Array.from(w).length > (sourceLengths[i] ?? 0) + TAKEOVER.maxGrowth)) continue;
-    if (P(item.form) < TAKEOVER.minPlausibility) continue;
-    if (Array.from(content(item.form)).some((ch) => !SEPARATOR.test(ch) && !inv.letters.has(ch))) continue;
-    const s = score(item.form, TAKEOVER.pWeight);
-    if (s > bestScore || (s === bestScore && best && item.form.localeCompare(best.form) < 0)) {
-      best = item;
-      bestScore = s;
+  const pool: SearchItem<TakeoverState>[] = [];
+  const choose = (minPlausibility: number) => {
+    for (const item of pool) {
+      if (item.form === source) continue;
+      if (!withinFloors(item.form)) continue;
+      if (formWords(content(item.form)).some((w, i) => Array.from(w).length > (sourceLengths[i] ?? 0) + TAKEOVER.maxGrowth)) continue;
+      if (P(item.form) < minPlausibility) continue;
+      if (Array.from(content(item.form)).some((ch) => !SEPARATOR.test(ch) && !inv.letters.has(ch))) continue;
+      const s = score(item.form, TAKEOVER.pWeight);
+      if (s > bestScore || (s === bestScore && best && item.form.localeCompare(best.form) < 0)) {
+        best = item;
+        bestScore = s;
+      }
     }
+    return best;
+  };
+  pool.push(...search());
+  let chosen = choose(TAKEOVER.minPlausibility);
+  // Refinement §15.2: letters the pack lacks can leave nothing; try again from the respelt name.
+  if (!chosen && fittedContent !== sourceContent) {
+    respelt = true;
+    rCache.clear();
+    floorCache.clear();
+    pool.push(...search());
+    chosen = choose(TAKEOVER.minPlausibility);
   }
-  if (!best) return null;
+  if (!chosen && input.nearest) chosen = choose(0);
+  if (!chosen) return null;
 
   // Ageing §7.3 casing; passthrough words keep their generated casing.
-  const adopted = splitForm(best.form)
-    .map((p, i) => (SEPARATOR.test(p) ? p : isPassthroughWord(p) ? nativeParts[i] : titleCase(p)))
+  const adopted = splitForm(chosen.form)
+    .map((p, i) => (SEPARATOR.test(p) ? p : held[i] ? nativeParts[i] : titleCase(p)))
     .join("");
   return {
     native,
     adopted,
     score: bestScore,
-    plausibility: P(best.form),
-    recognisability: R(best.form),
-    moves: best.state.moves,
+    plausibility: P(chosen.form),
+    recognisability: R(chosen.form),
+    moves: chosen.state.moves,
   };
 }

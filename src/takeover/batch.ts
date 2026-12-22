@@ -9,6 +9,8 @@ export interface TakeoverBatchInput {
   drawNative: (rng: () => number) => string | null;
   /** Adopts one native name using its own adoption RNG; null if no candidate passes the filters. */
   adopt: (native: string, rng: () => number) => Adoption | null;
+  /** Refinement §15.4: adopts a name that `adopt` failed, as nearly as it can be; fills a short batch. */
+  adoptNearest?: (native: string, rng: () => number) => Adoption | null;
   batchSize: number;
   seed?: number;
 }
@@ -65,6 +67,7 @@ export function* takeOverSteps(input: TakeoverBatchInput): Generator<number, Tak
   const cap = TAKEOVER.nativeCapFactor * batchSize;
   const seen = new Set<string>();
   const rows: Adoption[] = [];
+  const failed: string[] = [];
   let generated = 0;
   while (rows.length < batchSize && generated < cap) {
     const native = input.drawNative(nativeRng);
@@ -75,9 +78,25 @@ export function* takeOverSteps(input: TakeoverBatchInput): Generator<number, Tak
     seen.add(key);
     const adoption = input.adopt(native, adoptionRng(seed, native));
     if (adoption) rows.push(adoption);
+    else failed.push(native);
     yield rows.length;
   }
+  // Refinement §15.4: only once the draws are spent, so a plausible name always comes first.
+  const plausible = rows.length;
+  if (input.adoptNearest) {
+    for (const native of failed) {
+      if (rows.length >= batchSize) break;
+      const adoption = input.adoptNearest(native, adoptionRng(seed, native));
+      if (adoption) rows.push(adoption);
+      yield rows.length;
+    }
+  }
+  const nearest = rows.length - plausible;
   const notice =
-    rows.length < batchSize ? `Only ${rows.length} names could be adopted. Try a different takeover pack.` : undefined;
+    rows.length < batchSize
+      ? `Only ${rows.length} ${rows.length === 1 ? "name" : "names"} could be adopted. Try a different takeover pack.`
+      : nearest > 0
+        ? `The last ${nearest === 1 ? "name doesn't" : `${nearest} names don't`} sound much like the takeover pack: the two packs are very different.`
+        : undefined;
   return { rows, seed, notice };
 }

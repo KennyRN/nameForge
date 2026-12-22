@@ -269,3 +269,41 @@ Parked:
 - Letting a first sound move by choice, for the Eboracum → York kind of leap.
 - Stress read from the target pack rather than taken as the first vowel run.
 - Chaining takeover into ageing.
+
+---
+
+## 15. Amendment, 22 December 2026: names the engine refused or could not reach
+
+Agreed with Kenny. An audit of §§1–14 against today's code found names both modules refused, and packs so different that nothing came back. Nothing above changes for a name the engine already handled: the ageing fixture of §12.2 still matches without being recorded again.
+
+### 15.1 Punctuation and short words
+
+- Apostrophes may be straight or curly (*King's Lynn*, *King’s Lynn*, *L’Aquila*), and full stops are allowed (*St. Ives*). The name keeps whichever it came with.
+- A word under three letters (*Y*, *de*, the *s* of *King's*), or one shortened with a full stop (*St.*, *Ste.*), is **held**: it stays exactly as written, and the name is judged on its other words. Takeover already did this for short words; ageing refused the name.
+- One word of three letters or more is enough. `tests/ageing.test.ts` changes one line for this: *Stoke on Trent* is now accepted.
+- Accented letters typed as a letter and a separate mark are joined before anything else.
+
+### 15.2 Letters the target lacks
+
+Londinium into a Japanese pack gave nothing at any depth, because the pack has no L and a first sound may only pass to a close partner (§3). Where a search leaves fewer than three forms in ageing, or no plausible form in takeover, it now runs again from the name **respelt in the target's letters** (`soundFit`: L → R, V → B, X → KS and so on; the table is `SOUND_FIT`).
+
+- Letters the target cannot write are not counted against the name's recognisability in that second search; everything else is, by the same floors.
+- A name that already gave results is not respelt.
+
+### 15.3 Notices
+
+| When | Ageing's notice |
+|---|---|
+| Nothing found | This name doesn't fit the target pack. Try a deeper age or a different target pack. |
+| Fewer than three found | Only 2 names found. Try a deeper age or a different target pack. |
+| Only the nearest forms (§11) | As §11 |
+
+At the deepest age each says only "Try a different target pack." The old notice said to try a lower depth, which allows less change and so finds fewer names.
+
+### 15.4 Takeover batches
+
+The batch still redraws when a native name has no plausible form. Only when its draws are spent and it is still short, it fills up from the names that failed, each as near to the takeover pack as it can be, and says so: "The last 3 names don't sound much like the takeover pack: the two packs are very different." Recipes are unchanged: a slot that fails five draws keeps its native name.
+
+### 15.5 Still parked
+
+Short words into a very different pack, and the clumsier takeovers (*Gavle* → *Gafiely*), stay as §14 leaves them.
