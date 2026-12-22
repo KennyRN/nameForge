@@ -870,7 +870,7 @@ Main kinds: streets, districts, squares.
 
 ### New shapes (by form)
 
-390 new shapes.
+595 new shapes.
 
 - **street by river**: bare 8 (e.g. `{evRiverTown} {sw}`); of 8 (e.g. `{sw} of the {evRiverTown}`); prep 8 (e.g. `{sw} beside the {evRiverTown}`); compound 8 (e.g. `{evRiverTownCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiverTownHeight}`)
 - **street by coast**: bare 8 (e.g. `{evCoast} {sw}`); of 8 (e.g. `{sw} of the {evCoast}`); prep 8 (e.g. `{sw} beside the {evCoast}`); compound 8 (e.g. `{evCoastCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evCoast}`)
@@ -884,6 +884,12 @@ Main kinds: streets, districts, squares.
 - **inn by forest**: bare 5 (e.g. `the {evForest} {hw}`); of 5 (e.g. `the {hw} of the {evForest:pl}`); prep 5 (e.g. `the {hw} beside the {evForest:pl}`); compound 5 (e.g. `the {evForestCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evForest:pl}`)
 - **inn by farmland**: bare 5 (e.g. `the {evFarmland} {hw}`); of 5 (e.g. `the {hw} of the {evFarmland}`); prep 5 (e.g. `the {hw} beside the {evFarmland}`); compound 5 (e.g. `the {evFarmlandCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evFarmland}`)
 - **inn by mountain**: bare 5 (e.g. `the {evMountain} {hw}`); of 5 (e.g. `the {hw} of the {evMountain}`); prep 5 (e.g. `the {hw} beside the {evMountain}`); compound 5 (e.g. `the {evMountainCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evMountain}`)
+- **building by river**: bare 6 (e.g. `{evRiverTown} {bw}`); of 6 (e.g. `{bw} of the {evRiverTown}`); prep 6 (e.g. `{bw} above the {evRiverTownHeight}`); compound 6 (e.g. `{evRiverTownCompound} {bw}`); prep2 6 (e.g. `{bw} over the {evRiverTown}`)
+- **building by coast**: bare 7 (e.g. `{evCoast} {bw}`); of 7 (e.g. `{bw} of the {evCoast}`); prep 7 (e.g. `{bw} above the {evCoast}`); compound 7 (e.g. `{evCoastCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evCoast}`)
+- **building by hill**: bare 7 (e.g. `{evHill} {bw}`); of 7 (e.g. `{bw} of the {evHill}`); prep 7 (e.g. `{bw} above the {evHill}`); compound 7 (e.g. `{evHillCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evHill}`)
+- **building by forest**: bare 7 (e.g. `{evForest} {bw}`); of 7 (e.g. `{bw} of the {evForest:pl}`); prep 7 (e.g. `{bw} above the {evForest:pl}`); compound 7 (e.g. `{evForestCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evForest:pl}`)
+- **building by farmland**: bare 7 (e.g. `{evFarmland} {bw}`); of 7 (e.g. `{bw} of the {evFarmland}`); prep 7 (e.g. `{bw} above the {evFarmland}`); compound 7 (e.g. `{evFarmlandCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evFarmland}`)
+- **building by mountain**: bare 7 (e.g. `{evMountain} {bw}`); of 7 (e.g. `{bw} of the {evMountain}`); prep 7 (e.g. `{bw} above the {evMountain}`); compound 7 (e.g. `{evMountainCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evMountain}`)
 
 ## innNames (urban)
 
@@ -919,7 +925,7 @@ Main kinds: tavern, inn, wayhouse.
 
 ### New shapes (by form)
 
-390 new shapes.
+595 new shapes.
 
 - **street by river**: bare 8 (e.g. `{evRiverTown} {sw}`); of 8 (e.g. `{sw} of the {evRiverTown}`); prep 8 (e.g. `{sw} beside the {evRiverTown}`); compound 8 (e.g. `{evRiverTownCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiverTownHeight}`)
 - **street by coast**: bare 8 (e.g. `{evCoast} {sw}`); of 8 (e.g. `{sw} of the {evCoast}`); prep 8 (e.g. `{sw} beside the {evCoast}`); compound 8 (e.g. `{evCoastCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evCoast}`)
@@ -933,6 +939,67 @@ Main kinds: tavern, inn, wayhouse.
 - **inn by forest**: bare 5 (e.g. `the {evForest} {hw}`); of 5 (e.g. `the {hw} of the {evForest:pl}`); prep 5 (e.g. `the {hw} beside the {evForest:pl}`); compound 5 (e.g. `the {evForestCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evForest:pl}`)
 - **inn by farmland**: bare 5 (e.g. `the {evFarmland} {hw}`); of 5 (e.g. `the {hw} of the {evFarmland}`); prep 5 (e.g. `the {hw} beside the {evFarmland}`); compound 5 (e.g. `the {evFarmlandCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evFarmland}`)
 - **inn by mountain**: bare 5 (e.g. `the {evMountain} {hw}`); of 5 (e.g. `the {hw} of the {evMountain}`); prep 5 (e.g. `the {hw} beside the {evMountain}`); compound 5 (e.g. `the {evMountainCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evMountain}`)
+- **building by river**: bare 6 (e.g. `{evRiverTown} {bw}`); of 6 (e.g. `{bw} of the {evRiverTown}`); prep 6 (e.g. `{bw} above the {evRiverTownHeight}`); compound 6 (e.g. `{evRiverTownCompound} {bw}`); prep2 6 (e.g. `{bw} over the {evRiverTown}`)
+- **building by coast**: bare 7 (e.g. `{evCoast} {bw}`); of 7 (e.g. `{bw} of the {evCoast}`); prep 7 (e.g. `{bw} above the {evCoast}`); compound 7 (e.g. `{evCoastCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evCoast}`)
+- **building by hill**: bare 7 (e.g. `{evHill} {bw}`); of 7 (e.g. `{bw} of the {evHill}`); prep 7 (e.g. `{bw} above the {evHill}`); compound 7 (e.g. `{evHillCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evHill}`)
+- **building by forest**: bare 7 (e.g. `{evForest} {bw}`); of 7 (e.g. `{bw} of the {evForest:pl}`); prep 7 (e.g. `{bw} above the {evForest:pl}`); compound 7 (e.g. `{evForestCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evForest:pl}`)
+- **building by farmland**: bare 7 (e.g. `{evFarmland} {bw}`); of 7 (e.g. `{bw} of the {evFarmland}`); prep 7 (e.g. `{bw} above the {evFarmland}`); compound 7 (e.g. `{evFarmlandCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evFarmland}`)
+- **building by mountain**: bare 7 (e.g. `{evMountain} {bw}`); of 7 (e.g. `{bw} of the {evMountain}`); prep 7 (e.g. `{bw} above the {evMountain}`); compound 7 (e.g. `{evMountainCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evMountain}`)
+
+## buildingNames (urban)
+
+Main kinds: defence, residence, faith.
+
+**Kind mapping (§33.4).** A building row has the one feature `building` (a culture row names its kind's feature). The kind comes from the list: **kindShapes.‹kind›** is that kind's; a culture row names its kind in `kind`; an era row names its kinds in `kinds`; a **shared** row serves every kind. New shapes go into `buildings:kindShapes.‹kind›` and use the kind's own building word (`{bw}`). The sci-fi list is drawn only from the near future on, and is outside the module.
+
+**Left out of the target (§35.4).** **Civic** (halls, exchanges, mints: named from the office or the town), **learning** (schools and colleges: named from the founder or the school) and **confinement** (gaols and prisons: named from the town or the court): the name comes from the function or the owner, not from the ground the building stands on. They get no new shapes and their names are not counted in the lean. Defence, residence, faith, crossing, water, works and maritime stay: a castle on the hill, a hall by the forest, an abbey by the river, a mill by the water.
+
+| Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
+|---|---|---|---|---|---|---|---|---|
+| defence | river | 0% | 0% | 90% | 0% | 90% | 88% | 5 |
+| defence | coast | 0% | 0% | 90% | 0% | 90% | 88% | 5 |
+| defence | hill | 0% | 0% | 87% | 0% | 87% | 84% | 5 |
+| defence | forest | 0% | 0% | 88% | 0% | 88% | 85% | 5 |
+| defence | farmland | 0% | 0% | 87% | 0% | 87% | 84% | 5 |
+| defence | mountain | 0% | 0% | 88% | 0% | 88% | 85% | 5 |
+| residence | river | 0% | 0% | 52% | 0% | 52% | 46% | 5 |
+| residence | coast | 0% | 0% | 31% | 0% | 31% | 26% | 5 |
+| residence | hill | 0% | 0% | 36% | 0% | 36% | 30% | 5 |
+| residence | forest | 0% | 0% | 22% | 0% | 22% | 18% | 5 |
+| residence | farmland | 0% | 0% | 36% | 0% | 36% | 30% | 5 |
+| residence | mountain | 0% | 0% | 39% | 0% | 39% | 33% | 5 |
+| faith | river | 0% | 0% | 88% | 0% | 88% | 83% | 5 |
+| faith | coast | 0% | 0% | 88% | 0% | 88% | 83% | 5 |
+| faith | hill | 0% | 0% | 88% | 0% | 88% | 83% | 5 |
+| faith | forest | 0% | 0% | 88% | 0% | 88% | 83% | 5 |
+| faith | farmland | 0% | 0% | 88% | 0% | 88% | 83% | 5 |
+| faith | mountain | 0% | 0% | 88% | 0% | 88% | 83% | 5 |
+
+### Shapes tagged, by group
+
+
+### New shapes (by form)
+
+595 new shapes.
+
+- **street by river**: bare 8 (e.g. `{evRiverTown} {sw}`); of 8 (e.g. `{sw} of the {evRiverTown}`); prep 8 (e.g. `{sw} beside the {evRiverTown}`); compound 8 (e.g. `{evRiverTownCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiverTownHeight}`)
+- **street by coast**: bare 8 (e.g. `{evCoast} {sw}`); of 8 (e.g. `{sw} of the {evCoast}`); prep 8 (e.g. `{sw} beside the {evCoast}`); compound 8 (e.g. `{evCoastCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evCoast}`)
+- **street by hill**: bare 8 (e.g. `{evHill} {sw}`); of 8 (e.g. `{sw} of the {evHill}`); prep 8 (e.g. `{sw} beside the {evHill}`); compound 8 (e.g. `{evHillCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evHill}`)
+- **street by forest**: bare 8 (e.g. `{evForest} {sw}`); of 8 (e.g. `{sw} of the {evForest:pl}`); prep 8 (e.g. `{sw} beside the {evForest:pl}`); compound 8 (e.g. `{evForestCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evForest:pl}`)
+- **street by farmland**: bare 8 (e.g. `{evFarmland} {sw}`); of 8 (e.g. `{sw} of the {evFarmland}`); prep 8 (e.g. `{sw} beside the {evFarmland}`); compound 8 (e.g. `{evFarmlandCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evFarmland}`)
+- **street by mountain**: bare 8 (e.g. `{evMountain} {sw}`); of 8 (e.g. `{sw} of the {evMountain}`); prep 8 (e.g. `{sw} beside the {evMountain}`); compound 8 (e.g. `{evMountainCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evMountain}`)
+- **inn by river**: bare 5 (e.g. `the {evRiverTown} {hw}`); of 5 (e.g. `the {hw} of the {evRiverTown}`); prep 5 (e.g. `the {hw} beside the {evRiverTown}`); compound 5 (e.g. `the {evRiverTownCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evRiverTownHeight}`)
+- **inn by coast**: bare 5 (e.g. `the {evCoast} {hw}`); of 5 (e.g. `the {hw} of the {evCoast}`); prep 5 (e.g. `the {hw} beside the {evCoast}`); compound 5 (e.g. `the {evCoastCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evCoast}`)
+- **inn by hill**: bare 5 (e.g. `the {evHill} {hw}`); of 5 (e.g. `the {hw} of the {evHill}`); prep 5 (e.g. `the {hw} beside the {evHill}`); compound 5 (e.g. `the {evHillCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evHill}`)
+- **inn by forest**: bare 5 (e.g. `the {evForest} {hw}`); of 5 (e.g. `the {hw} of the {evForest:pl}`); prep 5 (e.g. `the {hw} beside the {evForest:pl}`); compound 5 (e.g. `the {evForestCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evForest:pl}`)
+- **inn by farmland**: bare 5 (e.g. `the {evFarmland} {hw}`); of 5 (e.g. `the {hw} of the {evFarmland}`); prep 5 (e.g. `the {hw} beside the {evFarmland}`); compound 5 (e.g. `the {evFarmlandCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evFarmland}`)
+- **inn by mountain**: bare 5 (e.g. `the {evMountain} {hw}`); of 5 (e.g. `the {hw} of the {evMountain}`); prep 5 (e.g. `the {hw} beside the {evMountain}`); compound 5 (e.g. `the {evMountainCompound} {hw}`); prep2 5 (e.g. `the {hw} below the {evMountain}`)
+- **building by river**: bare 6 (e.g. `{evRiverTown} {bw}`); of 6 (e.g. `{bw} of the {evRiverTown}`); prep 6 (e.g. `{bw} above the {evRiverTownHeight}`); compound 6 (e.g. `{evRiverTownCompound} {bw}`); prep2 6 (e.g. `{bw} over the {evRiverTown}`)
+- **building by coast**: bare 7 (e.g. `{evCoast} {bw}`); of 7 (e.g. `{bw} of the {evCoast}`); prep 7 (e.g. `{bw} above the {evCoast}`); compound 7 (e.g. `{evCoastCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evCoast}`)
+- **building by hill**: bare 7 (e.g. `{evHill} {bw}`); of 7 (e.g. `{bw} of the {evHill}`); prep 7 (e.g. `{bw} above the {evHill}`); compound 7 (e.g. `{evHillCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evHill}`)
+- **building by forest**: bare 7 (e.g. `{evForest} {bw}`); of 7 (e.g. `{bw} of the {evForest:pl}`); prep 7 (e.g. `{bw} above the {evForest:pl}`); compound 7 (e.g. `{evForestCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evForest:pl}`)
+- **building by farmland**: bare 7 (e.g. `{evFarmland} {bw}`); of 7 (e.g. `{bw} of the {evFarmland}`); prep 7 (e.g. `{bw} above the {evFarmland}`); compound 7 (e.g. `{evFarmlandCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evFarmland}`)
+- **building by mountain**: bare 7 (e.g. `{evMountain} {bw}`); of 7 (e.g. `{bw} of the {evMountain}`); prep 7 (e.g. `{bw} above the {evMountain}`); compound 7 (e.g. `{evMountainCompound} {bw}`); prep2 7 (e.g. `{bw} over the {evMountain}`)
 
 ## sacredPlaces (sacred)
 

@@ -18,9 +18,9 @@ export function inModule(r, module) {
   return r.list !== undefined && new RegExp(m.lists).test(listNames()[r.list]);
 }
 /** The kind a row is for: a source-list module's rows name it in `kind`, the others in their feature. */
-export const kindOfRow = (r, module) => (MODULES[module].xk ? r.xk?.[0] : MODULES[module].kindOfList ? MODULES[module].kindOfList(listNames()[r.list]) : MODULES[module].lists ? r.kind ?? r.feature[0] : r.feature[0]);
-/** The kinds a row serves: the one of a row of a module whose rows name theirs, and every kind of the module for a row that names none (an inn sign is for every kind of house). */
-export const kindsOfRow = (r, module) => (MODULES[module].xk ? (r.xk ?? r.kinds ?? MODULES[module].kinds.map((k) => k.key)) : [kindOfRow(r, module)]);
+export const kindOfRow = (r, module) => (MODULES[module].rowKinds ? MODULES[module].rowKinds(listNames()[r.list], r)[0] : MODULES[module].xk ? r.xk?.[0] : MODULES[module].kindOfList ? MODULES[module].kindOfList(listNames()[r.list]) : MODULES[module].lists ? r.kind ?? r.feature[0] : r.feature[0]);
+/** The kinds a row serves: a module that reads them from the list and the row (`rowKinds`, the buildings) says; the one of a row of a module whose rows name theirs, and every kind of the module for a row that names none (an inn sign is for every kind of house). */
+export const kindsOfRow = (r, module) => (MODULES[module].rowKinds ? MODULES[module].rowKinds(listNames()[r.list], r) : MODULES[module].xk ? (r.xk ?? r.kinds ?? MODULES[module].kinds.map((k) => k.key)) : [kindOfRow(r, module)]);
 /** A row every culture may draw (no `c`, a base row, or only exclusions in `c`, which weightsOf then applies to the culture). */
 export const isShared = (r) => !r.c || r.base || r.c.every((x) => x.startsWith("!"));
 export const fitsSetting = (row, setting) => row.setting[setting] !== undefined || (row.onlyWith ?? []).includes(setting);

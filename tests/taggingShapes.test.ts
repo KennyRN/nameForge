@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { EVOKERS, MODULES, compoundPool } from "../scripts/tables/tagging/evokers.mjs";
-import { WILDS_FILE, PLACES_FILE, WATERS_FILE, ROUTE_FILE, DEITY_FILE, STREET_FILE, INN_FILE, withExtras } from "../src/tableData";
+import { WILDS_FILE, PLACES_FILE, WATERS_FILE, ROUTE_FILE, DEITY_FILE, STREET_FILE, INN_FILE, BUILDING_FILE, withExtras } from "../src/tableData";
 import { FICTION_NAMES, isRealGroup, isRealPlace, isRealTownName, containsRealGroup } from "../src/realPlaces";
 
 type Row = { id: string; p: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; f?: string; list?: number };
@@ -25,9 +25,9 @@ test("every new shape names its neighbour, and has no weight unless that extra i
   let seen = 0;
   for (const [module, { file }] of Object.entries(MODULES)) {
     // The route shapes are lists by kind; a module of source lists (sacred places) has its rows in the deities file's one list, and its new rows are the ones that name an evoking pool.
-    const lists = file === "routes" ? Object.values(ROUTE_FILE.shapes as Record<string, { p: string; f?: string; w: number }[]>) : file === "streets" ? lists_of([STREET_FILE]) : file === "inns" ? lists_of([INN_FILE]) : file === "deities" ? [(DEITY_FILE.shapes as { p: string; f?: string; w: number; kind?: string }[]).filter((x) => x.kind === "place")] : Object.values(files[file as "wilds" | "places" | "waters"][module]);
+    const lists = file === "routes" ? Object.values(ROUTE_FILE.shapes as Record<string, { p: string; f?: string; w: number }[]>) : file === "streets" ? lists_of([STREET_FILE]) : file === "inns" ? lists_of([INN_FILE]) : file === "buildings" ? lists_of([BUILDING_FILE]) : file === "deities" ? [(DEITY_FILE.shapes as { p: string; f?: string; w: number; kind?: string }[]).filter((x) => x.kind === "place")] : Object.values(files[file as "wilds" | "places" | "waters"][module]);
     for (const list of lists) for (const s of list) {
-      if (s.f !== "ext" && !((file === "deities" || file === "streets" || file === "inns") && /\{ev[A-Z]/.test(s.p))) continue;
+      if (s.f !== "ext" && !((file === "deities" || file === "streets" || file === "inns" || file === "buildings") && /\{ev[A-Z]/.test(s.p))) continue;
       seen++;
       const n = neighbourOf(s.p);
       assert.ok(n, `${module}: ${s.p} names its neighbour`);
