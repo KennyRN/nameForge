@@ -805,3 +805,11 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    - **Steps is never a bare modifier.** "Steps Green" reads oddly. Steps may come before a street word ("Steps Lane") or after "the" ("Below the Steps"), but never before Green, Market, Cross, Yard, Court or another square word.
    - **Above and Below need a height.** "Market Below the Burn" reads oddly, because a stream has no up or down from a market. Above and Below take only Weir, Bridge, Mill, Ford, Ferry, Quay, Wharf and Steps. Brook, Stream, Water, Strand, Pool, Bank, Beck, Burn and Bourne take Beside or By.
 4. **"Court Beside the Strand" stands.** Strand is an English street and shore word, as in the Strand.
+
+## 39. Amendment, 22 December 2026: after the river-word fixes
+
+1. **Accepted:**
+   - the generator now writes the `nMountainPass` row and the 5b signature-word block, which regeneration had been deleting;
+   - the height pool `evRiverTownHeight` for Above and Below, with Over, Beyond, Beside and By taking the whole pool ("over the burn" is good usage);
+   - the two registry-only test changes.
+2. **Group 2 carries on unchanged:** inns, buildings, then monuments, as §35.3 to §37.4 set out.
