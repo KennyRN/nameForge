@@ -5,6 +5,7 @@ import { NORSE, SCANDINAVIAN, GERMAN, CELTIC } from "./content-b.mjs";
 import { REGIONS } from "./regions.mjs";
 import { ANIMALS, ORDINARY, retag } from "../style7a/retag.mjs";
 import { added, FOLKLORE_5B } from "../style7a/folklore.mjs";
+import { FOLKLORE_5D } from "../style7a/folklore-5d.mjs";
 import * as C6 from "../tier6a/north5b-content.mjs";
 import * as C6B from "../tier6b/north5b-content.mjs";
 import * as C6C from "../tier6c/north5b-content.mjs";
@@ -155,5 +156,6 @@ export function buildModules() {
     add(m.region, regionEntries);
   }
   for (const [pool, entries] of added(FOLKLORE_5B)) add(pool, entries);
+  for (const [pool, entries] of added(FOLKLORE_5D)) add(pool, entries);
   return { out, listing };
 }
