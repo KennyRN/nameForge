@@ -49,6 +49,9 @@ import { countedWords, withinCap, ROUTE_ERAS, routeCapitals, routeNorm, routePla
 import { BUILT_IN_VOCAB, cultureAllowed, inCultureGroup, poolEntries, type VocabEntry, type Vocabulary } from "../settlement/vocab";
 import { setDeityHooks } from "./hook";
 
+/** The water features a sacred place may be named for (whole words). */
+const WATER_WORDS = /\b(Wells?|Springs?|Pools?|Lakes?|Lochs?|Llyn|Burns?|Becks?|Brooks?|Streams?|Rivers?|Waters?|Falls|Meres?|Tarns?|Fountains?|Fonts?)\b/g;
+
 // ── Data ────────────────────────────────────────────────────────────────────
 
 export type DeityKind = "deity" | "pantheon" | "place";
@@ -643,8 +646,10 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
   const seen = new Set<string>();
   const out: DeityName[] = [];
   const spread = new WordSpread(count, { era, fantastic });
+  // Brief 8 §34.2 (5D): a sacred place names one water, not two: "Spring of Morwenna's Holy Well", "Holy Lake by the Spring" and "Pool of Seeing of the Lake" are drawn again.
+  const doubleWater = (n: DeityName): boolean => n.kind === "place" && (n.text.match(WATER_WORDS) ?? []).length > 1;
   const add = (n: DeityName | undefined): boolean => {
-    if (!n || seen.has(n.text.toLowerCase()) || !spread.take(n.title)) return false;
+    if (!n || seen.has(n.text.toLowerCase()) || doubleWater(n) || !spread.take(n.title)) return false;
     // §8 rule 5: with a pack, names don't repeat.
     if (names === "pack" && n.text !== n.title && out.some((x) => x.text.split(", ")[0] === n.text.split(", ")[0])) return false;
     seen.add(n.text.toLowerCase());

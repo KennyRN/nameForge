@@ -242,14 +242,16 @@ test("§15.5: Statue of {hero} gives the hero as site; a shape without s gives i
 // ── §15.6 Nearby ────────────────────────────────────────────────────────────
 
 const wordsOf = (pool: string) => SETTLEMENT_VOCAB.pools[pool].entries.map((e) => e.w);
-function neighbourKind(text: string, site: string): string {
-  if (text.startsWith("the ")) return "inn";
-  if (text.toLowerCase() === site.toLowerCase()) return "district";
+/** The kinds a neighbour name may be: a word such as Close is both a square and a street word (§38, 5D), so a name ending in it may be either; a junction word counts only in the eras it is offered. */
+function neighbourKinds(text: string, site: string, era: RouteEra): string[] {
+  if (text.startsWith("the ")) return ["inn"];
+  if (text.toLowerCase() === site.toLowerCase()) return ["district"];
   const last = text.split(" ").pop()!;
-  if (wordsOf("junctionWord").includes(last)) return "junction";
-  if (wordsOf("streetWord").includes(last)) return "street";
-  if (wordsOf("districtWord").includes(last)) return "district";
-  return "?";
+  const out: string[] = [];
+  if (SETTLEMENT_VOCAB.pools.junctionWord.entries.some((e) => e.w === last && (!(e as { e?: string[] }).e || (e as { e?: string[] }).e!.includes(era)))) out.push("junction");
+  if (wordsOf("streetWord").includes(last)) out.push("street");
+  if (wordsOf("districtWord").includes(last)) out.push("district");
+  return out.length > 0 ? out : ["?"];
 }
 
 test("§15.6: nearby gives two names of two different kinds; no bare district or inn for a site that isn't district-worthy; every one passes the street safeguards", () => {
@@ -261,14 +263,14 @@ test("§15.6: nearby gives two names of two different kinds; no bare district or
         const site = ["Fenwick", "Market Cross", "Leaning Obelisk", "[hero]"][i % 4];
         const out = monumentNeighbours(site, worthy, { culture: "norman-british", era, rng, village: i % 5 === 0 });
         assert.equal(out.length, 2, `${era} ${site}`);
-        const kinds = out.map((t) => neighbourKind(t, site));
-        assert.ok(!kinds.includes("?"), out.join(" / "));
-        assert.notEqual(kinds[0], kinds[1], out.join(" / "));
+        const kinds = out.map((t) => neighbourKinds(t, site, era));
+        assert.ok(!kinds.some((k) => k.includes("?")), out.join(" / "));
+        assert.ok(kinds[0].some((a) => kinds[1].some((b) => a !== b)), out.join(" / "));
         for (const t of out) {
           assert.ok(t.toLowerCase().includes(site.toLowerCase()), t);
           assert.ok(!streetBlock.has(routeNorm(t)) && !breaksStreetWords(t), t);
           if (!worthy) assert.ok(t.toLowerCase() !== site.toLowerCase() && !t.startsWith("the "), `${site}: ${t}`);
-          if (era === "AN") assert.ok(!["junction", "inn"].includes(neighbourKind(t, site)), t);
+          if (era === "AN") assert.ok(neighbourKinds(t, site, era).some((k) => !["junction", "inn"].includes(k)), t);
           if (i % 5 === 0) assert.ok(t.toLowerCase() !== site.toLowerCase(), `village: ${t}`);
         }
       }
