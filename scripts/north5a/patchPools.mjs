@@ -5,6 +5,8 @@ import { LAND_MODULES, ROUTE_MODULE, SACRED_MODULE, WATER_MODULES } from "./lib.
 
 const PHRASE = { mountainNames: "mountains", forestNames: "forests", moorNames: "moors", wetlandNames: "wetlands", desertNames: "deserts", grasslandNames: "grasslands", lands: "lands and territories", farmland: "farmland and countryside", hillsValleys: "hills and valleys", riversInland: "rivers and inland waters", seasLakes: "seas and lakes", coastsIslands: "coasts and islands", seaCharts: "sea charts" };
 const rows = []; // [pool, holds, readers]
+// Brief 8 §30.3 (and §38.2): the pass words come first, as the document and the readers have them.
+rows.push(["nMountainPass", "a culture's own words for a mountain pass (Nick, Gap, Saddle, Neck: brief 8 §30.3; four to six for each culture, plain English; every other culture takes a fallback list; tagged `c` with their culture; counted)", "mountains", "x, c"]);
 for (const [module, m] of Object.entries({ ...LAND_MODULES, ...WATER_MODULES })) m.pools.forEach((p, i) => rows.push([p, `a culture's own ${m.kinds[i]} nouns for ${PHRASE[module]} (batch 5a; tagged \`c\` with their culture; counted)`, PHRASE[module]]));
 ROUTE_MODULE.pools.forEach((p, i) => rows.push([p, `a culture's own ${ROUTE_MODULE.kinds[i]} route nouns (batch 5a; tagged \`c\`; counted)`, "route names"]));
 const SITES = ["water (springs, wells, pools)", "stone and ground (stones, hills, barrows)", "built places (chapels, shrines, temples)"];
@@ -30,7 +32,7 @@ const isOurs = (l) => /^\| `n[A-Z]\w*` \|/.test(l);
 const at = lines.findIndex(isOurs);
 if (at < 0) throw new Error("vocabulary-pools.md: no 5a pool rows to replace");
 const kept = lines.filter((l) => !isOurs(l));
-kept.splice(at, 0, ...rows.map(([p, holds, readers]) => `| \`${p}\` | ${holds} | x, e, t, c, h | ${readers} |`));
+kept.splice(at, 0, ...rows.map(([p, holds, readers, tags]) => `| \`${p}\` | ${holds} | ${tags ?? "x, e, t, c, h"} | ${readers} |`));
 writeFileSync(docPath, kept.join("\n"));
 
 // src/coverageReaders.ts
@@ -39,6 +41,10 @@ const src = readFileSync(rdPath, "utf8").split("\n");
 const from = src.findIndex((l) => l.includes("Northern Europe brief 5a: the signature words"));
 const to = src.findIndex((l, i) => i > from && l.startsWith('  "direction":'));
 if (from < 0 || to < 0) throw new Error("coverageReaders.ts: markers not found");
-src.splice(from + 1, to - from - 1, ...rows.map(([p, , readers]) => `  "${p}": "${readers}",`));
+// Brief 5b's signature words (the four modules' noun pools) follow the 5a rows, under their own comment.
+const NB = [["Street", "streets and districts"], ["Inn", "inns and taverns"], ["Build", "buildings and landmarks"], ["Mon", "monuments and statues"]];
+const NB_KINDS = { Street: ["Street", "Square", "District", "Region"], Inn: ["Inn", "Tavern", "Wayhouse", "Region"], Build: ["Defence", "Faith", "Civic", "Region"], Mon: ["Stone", "Cross", "Memorial", "Region"] };
+const nb = NB.flatMap(([m, r]) => NB_KINDS[m].map((k) => `  "nb${m}${k}": "${r}",`));
+src.splice(from + 1, to - from - 1, ...rows.map(([p, , readers]) => `  "${p}": "${readers}",`), "  // Northern Europe brief 5b: the signature words of the cultures in the batch modules.", ...nb);
 writeFileSync(rdPath, src.join("\n"));
 console.log("patched docs/vocabulary-pools.md and src/coverageReaders.ts:", rows.length, "pools");

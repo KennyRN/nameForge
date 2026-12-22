@@ -4,7 +4,7 @@
 // The nouns are the module's own: the words its present shared shapes put after a slot. The weights give the neighbour's shapes about as much weight as the rest of the kind has, so that with the
 // boost and the source route stepping back, most names lean (§28.2).
 import { readFileSync } from "node:fs";
-import { URBAN_RIVER_POOL, URBAN_RIVER_COMPOUNDS, URBAN_RIVER_WORDS, URBAN_RIVER_COMPOUND_WORDS, urbanRiverCultures } from "./urbanRiver.mjs";
+import { URBAN_RIVER_HEIGHT_POOL, HEIGHT_WORDS, URBAN_RIVER_POOL, URBAN_RIVER_COMPOUNDS, URBAN_RIVER_WORDS, URBAN_RIVER_COMPOUND_WORDS, urbanRiverCultures } from "./urbanRiver.mjs";
 import { MODULES, BRITISH_GROUP, EVOKERS, POLITICAL_KINDS, dialectCultures, dialectExclusions, allCultures, SKIP_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS, SECOND_CULTURE, slotOf, slotAfterThe, compoundPool } from "./evokers.mjs";
 import { kindsOf, targetKinds, weightsOf, firstSetting, inModule, kindOfRow, isShared, listNames } from "./share.mjs";
 
@@ -103,7 +103,7 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
           const slot = urbanRiver(module, neighbour) ? `{${URBAN_RIVER_POOL}}` : slotOf(neighbour);
           const slotThe = urbanRiver(module, neighbour) ? slot : slotAfterThe(neighbour);
           const compoundSlot = urbanRiver(module, neighbour) ? URBAN_RIVER_COMPOUNDS : compoundPool(neighbour);
-          const prep = (n) => `${noun} ${PREPS[n % PREPS.length]} the ${slotThe}`;
+          const prep = (n) => `${noun} ${PREPS[n % PREPS.length]} the ${urbanRiver(module, neighbour) && /^(above|below)$/.test(PREPS[n % PREPS.length]) ? `{${URBAN_RIVER_HEIGHT_POOL}}` : slotThe}`;
           const patterns = {
             bare: `${the}${slot} ${noun}`,
             of: `${noun} of the ${slotThe}`,
@@ -144,6 +144,7 @@ export function evokerWords() {
     for (const w of compounds) out.push({ id: `tagging.${compoundPool(setting)}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [compoundPool(setting)], setting: { [setting]: 1 }, ...some(w) });
   }
   // §37.3: the standing features of the urban modules' river shapes, each culture's own list.
+  for (const w of HEIGHT_WORDS) out.push({ id: `tagging.${URBAN_RIVER_HEIGHT_POOL}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [URBAN_RIVER_HEIGHT_POOL], setting: { river: 1 }, c: urbanRiverCultures(w, cultures) });
   for (const w of URBAN_RIVER_WORDS) out.push({ id: `tagging.${URBAN_RIVER_POOL}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [URBAN_RIVER_POOL], setting: { river: 1 }, c: urbanRiverCultures(w, cultures) });
   for (const w of URBAN_RIVER_COMPOUND_WORDS) out.push({ id: `tagging.${URBAN_RIVER_COMPOUNDS}.${slug(w)}`, cat: "feature", forms: { sg: w }, pool: [URBAN_RIVER_COMPOUNDS], setting: { river: 1 }, c: urbanRiverCultures(w, cultures) });
   return out;

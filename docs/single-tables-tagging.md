@@ -872,7 +872,7 @@ Main kinds: streets, districts, squares.
 
 240 new shapes.
 
-- **street by river**: bare 8 (e.g. `{evRiverTown} {sw}`); of 8 (e.g. `{sw} of the {evRiverTown}`); prep 8 (e.g. `{sw} beside the {evRiverTown}`); compound 8 (e.g. `{evRiverTownCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiverTown}`)
+- **street by river**: bare 8 (e.g. `{evRiverTown} {sw}`); of 8 (e.g. `{sw} of the {evRiverTown}`); prep 8 (e.g. `{sw} beside the {evRiverTown}`); compound 8 (e.g. `{evRiverTownCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiverTownHeight}`)
 - **street by coast**: bare 8 (e.g. `{evCoast} {sw}`); of 8 (e.g. `{sw} of the {evCoast}`); prep 8 (e.g. `{sw} beside the {evCoast}`); compound 8 (e.g. `{evCoastCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evCoast}`)
 - **street by hill**: bare 8 (e.g. `{evHill} {sw}`); of 8 (e.g. `{sw} of the {evHill}`); prep 8 (e.g. `{sw} beside the {evHill}`); compound 8 (e.g. `{evHillCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evHill}`)
 - **street by forest**: bare 8 (e.g. `{evForest} {sw}`); of 8 (e.g. `{sw} of the {evForest:pl}`); prep 8 (e.g. `{sw} beside the {evForest:pl}`); compound 8 (e.g. `{evForestCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evForest:pl}`)
@@ -1259,7 +1259,7 @@ Word rows carry the settings they evoke in `setting` (§27.5). They lean the nam
 | grassland | 149 | feature 59, beast 31, livestock 22, flora 21, land generic 7, bird 5, animal 4 |
 | forest | 378 | tree 178, feature 69, beast 62, flora 28, bird 18, land generic 17, water generic 4, animal 2 |
 | desert | 97 | feature 53, land generic 13, beast 11, bird 6, creature 4, tree 3, flora 2, livestock 2, water generic 2, animal 1 |
-| river | 224 | feature 116, creature 39, water generic 26, beast 23, bird 12, land generic 4, animal 4 |
+| river | 231 | feature 123, creature 39, water generic 26, beast 23, bird 12, land generic 4, animal 4 |
 | moor | 107 | feature 59, flora 16, beast 8, livestock 8, bird 7, water generic 4, land generic 2, animal 2, crop 1 |
 | farmland | 79 | feature 57, crop 16, flora 3, tree 3 |
 | sea | 66 | feature 66 |
@@ -1291,7 +1291,8 @@ Word rows carry the settings they evoke in `setting` (§27.5). They lean the nam
 - `evTownCompound`: Townend, Bridgehead, Quayside, Wharfside, Millside, Marketside, Streetend, Gatehouse, Townside, Townhead, Townfoot, Bridgeside, Bridgefoot, Bridgeend, Quayhead, Quayfoot, Quayend, Wharfhead, Wharffoot, Wharfend, Markethead, Marketfoot, Marketend, Streetside, Streethead, Streetfoot, Churchside, Churchhead, Churchfoot, Churchend, Towerside, Towerhead, Towerfoot, Towerend
 - `evForest`: Oak, Ash, Elm, Birch, Alder, Hazel, Yew, Beech, Pine, Rowan, Willow, Holly, Maple, Larch, Spruce, Fir, Cedar, Hornbeam, Lime, Poplar, Aspen, Sycamore, Chestnut, Walnut, Cherry, Juniper, Hawthorn, Blackthorn, Elder
 - `evForestCompound`: Woodside, Woodend, Woodhead, Woodfoot, Wildwood, Greenwood, Forestside, Copseside, Oakside, Oakhead, Oakfoot, Oakend, Ashside, Ashhead, Ashfoot, Ashend, Elmside, Elmhead, Elmfoot, Elmend, Birchside, Birchhead, Birchfoot, Birchend, Hazelside, Hazelhead, Hazelfoot, Hazelend, Beechside, Beechhead, Beechfoot, Beechend, Pineside, Pinehead, Pinefoot, Pineend, Hollyside, Hollyhead, Hollyfoot, Hollyend
-- `evRiverTown`: Ford, Bridge, Weir, Mill, Quay, Wharf, Ferry, Bank, Brook, Stream, Water, Pool, Steps, Strand, Beck, Burn, Bourne
+- `evRiverTownHeight`: Weir, Bridge, Mill, Ford, Ferry, Quay, Wharf, Steps
+- `evRiverTown`: Ford, Bridge, Weir, Mill, Quay, Wharf, Ferry, Bank, Brook, Stream, Water, Pool, Strand, Beck, Burn, Bourne
 - `evRiverTownCompound`: Waterside, Waterhead, Waterfoot, Waterend, Brookside, Brookhead, Brookfoot, Brookend, Streamside, Streamhead, Streamfoot, Streamend, Fordside, Fordhead, Fordfoot, Fordend, Weirside, Weirhead, Weirfoot, Weirend, Burnside, Burnhead, Burnfoot, Burnend, Beckside, Beckhead, Beckfoot, Beckend, Millside, Quayside, Wharfside, Bankside, Poolside, Ferryside
 
 Every new word and noun is plain English that the modules already use or that needs no dictionary look-up; none is a real or fictional name (`tests/taggingShapes.test.ts`).
@@ -1394,7 +1395,7 @@ Every new word and noun is plain English that the modules already use or that ne
 
 ## Urban river words (§37.3), for review
 
-`{evRiverTown}` is the river slot of the urban modules' shapes (streets now; inns, buildings and monuments as they come). Standing features only; the motion words (Ripple, Spate, Eddy, Wash, Race, Runnel, Rill, Torrent) stay in the wilds and waters pools. Each culture has eight of the fourteen plain words by a fixed hash, and the dialect words (Beck, Burn, Bourne) where §30.2 and §33.5 allow. Compounds (`{evRiverTownCompound}`) are built from the same stems.
+`{evRiverTown}` is the river slot of the urban modules' shapes (streets now; inns, buildings and monuments as they come). Standing features only; the motion words (Ripple, Spate, Eddy, Wash, Race, Runnel, Rill, Torrent) stay in the wilds and waters pools. Each culture has eight of the fourteen plain words by a fixed hash, and the dialect words (Beck, Burn, Bourne) where §30.2 and §33.5 allow. Steps is never a bare modifier (it is only in the heights pool, after "above" or "below" the), and "above" and "below" take only heights (`{evRiverTownHeight}`: Weir, Bridge, Mill, Ford, Ferry, Quay, Wharf, Steps), so "Market Below the Burn" is not made (§38.3). Compounds (`{evRiverTownCompound}`) are built from the same stems.
 
 | Culture | Words |
 |---|---|

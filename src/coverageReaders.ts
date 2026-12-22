@@ -493,6 +493,7 @@ export const POOL_READER_TEXT: Readonly<Record<string, string>> = {
   "evSea": "seas and coasts",
   "evSeaCompound": "seas and coasts",
   "evRiverTown": "streets and districts, inns and taverns, buildings and landmarks, monuments and statues",
+  "evRiverTownHeight": "streets and districts, inns and taverns, buildings and landmarks, monuments and statues",
   "evRiverTownCompound": "streets and districts, inns and taverns, buildings and landmarks, monuments and statues",
   "evForestCompound": "wild lands, rivers and inland waters, hills and valleys, lands and territories, farmland and countryside, seas and coasts",
   "wetWork": "wild lands",

@@ -14,7 +14,7 @@ const words = JSON.parse(readFileSync("src/data/tables/words.json", "utf8")).wor
 const POOL_NEIGHBOUR: Record<string, string> = {};
 for (const [setting, { pool }] of Object.entries(EVOKERS)) { POOL_NEIGHBOUR[pool] = setting; POOL_NEIGHBOUR[compoundPool(setting)] = setting; }
 // §37.3: the urban modules' river words are their own pools.
-POOL_NEIGHBOUR.evRiverTown = "river"; POOL_NEIGHBOUR.evRiverTownCompound = "river";
+POOL_NEIGHBOUR.evRiverTown = "river"; POOL_NEIGHBOUR.evRiverTownCompound = "river"; POOL_NEIGHBOUR.evRiverTownHeight = "river";
 const neighbourOf = (p: string): string | undefined => { const m = /\{(ev[A-Za-z]+)(?::pl)?\}/.exec(p); return m ? POOL_NEIGHBOUR[m[1]] : undefined; };
 
 /** Every array of shapes (objects with a pattern `p`) anywhere in a file. */

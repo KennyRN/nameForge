@@ -6,9 +6,13 @@ import { dialectCultures, allCultures } from "./evokers.mjs";
 
 export const URBAN_RIVER_POOL = "evRiverTown";
 export const URBAN_RIVER_COMPOUNDS = "evRiverTownCompound";
+/** §38.3: the words "above" and "below" take (a height: a weir, a bridge, a mill), and Steps, which only ever follows "the" there; every other word takes "beside", "over", "beyond" or "by". */
+export const URBAN_RIVER_HEIGHT_POOL = "evRiverTownHeight";
+export const HEIGHT_WORDS = ["Weir", "Bridge", "Mill", "Ford", "Ferry", "Quay", "Wharf", "Steps"];
 export const PLAIN_WORDS = ["Ford", "Bridge", "Weir", "Mill", "Quay", "Wharf", "Ferry", "Bank", "Brook", "Stream", "Water", "Pool", "Steps", "Strand"];
 export const DIALECT_WORDS = ["Beck", "Burn", "Bourne"];
-export const URBAN_RIVER_WORDS = [...PLAIN_WORDS, ...DIALECT_WORDS];
+/** The pool of the bare and "of the" slots: every word but Steps, which is never a bare modifier ("Steps Green"). */
+export const URBAN_RIVER_WORDS = [...PLAIN_WORDS, ...DIALECT_WORDS].filter((w) => w !== "Steps");
 /** Stems that join "side" (and, for the first seven, head, foot and end): Fordside, Brookhead, Weirfoot. */
 const JOIN_ALL = ["Water", "Brook", "Stream", "Ford", "Weir", "Burn", "Beck"];
 const JOIN_SIDE = ["Mill", "Quay", "Wharf", "Bank", "Pool", "Ferry"];
