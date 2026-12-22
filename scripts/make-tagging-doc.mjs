@@ -2,6 +2,7 @@
 //   node scripts/make-tagging-doc.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { PASS_WORDS, PASS_FALLBACK } from "./tables/tagging/pass.mjs";
+import { SQUARE_WORDS, SQUARE_FALLBACK } from "./tables/tagging/squares.mjs";
 import { MODULES } from "./tables/tagging/evokers.mjs";
 import { mainKinds, weightsOf, shareOf, fitsSetting, inModule, kindOfRow } from "./tables/tagging/share.mjs";
 
@@ -73,6 +74,9 @@ out.push("", "Every new word and noun is plain English that the modules already 
 out.push("## Mountain pass words (§30.3), for review", "", "`{nMountainPass}` is the slot of the pass shapes, existing and new. Every word is plain English; none is a loanword. A culture not named takes the fallback list.", "", "| Culture | Words |", "|---|---|");
 for (const [c, ws] of Object.entries(PASS_WORDS)) out.push(`| ${c} | ${ws.join(", ")} |`);
 out.push(`| every other culture | ${PASS_FALLBACK.join(", ")} |`, "");
+out.push("## Square words (§36.2), for review", "", "`{jw}` is the slot of squares and junctions. Every word is plain English, in Collins and the OED as an English word; none is a loanword. A culture not named takes the fallback list. The eras of a word are as before (Cross and Green old; Square, Place and Parade early modern on; Circus Georgian to modern); Corner, Junction, Roundabout, Plaza and Concourse stay for every culture in their eras.", "", "| Culture | Words |", "|---|---|");
+for (const [c, ws] of Object.entries(SQUARE_WORDS)) out.push(`| ${c} | ${ws.join(", ")} |`);
+out.push(`| every other culture | ${SQUARE_FALLBACK.join(", ")} |`, "");
 void ofKind; void fitsSetting;
 writeFileSync("docs/single-tables-tagging.md", `${out.join("\n")}\n`);
 console.log("written", out.length, "lines");

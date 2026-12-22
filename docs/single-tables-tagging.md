@@ -1342,3 +1342,51 @@ Every new word and noun is plain English that the modules already use or that ne
 | american | Gap, Notch, Pass, Cut, Saddle |
 | every other culture | Pass, Gap, Gate, Neck, Saddle |
 
+## Square words (§36.2), for review
+
+`{jw}` is the slot of squares and junctions. Every word is plain English, in Collins and the OED as an English word; none is a loanword. A culture not named takes the fallback list. The eras of a word are as before (Cross and Green old; Square, Place and Parade early modern on; Circus Georgian to modern); Corner, Junction, Roundabout, Plaza and Concourse stay for every culture in their eras.
+
+| Culture | Words |
+|---|---|
+| general | Cross, Green, Market, Square, Yard, Court |
+| norman-british | Green, Cross, Market, Yard, Square, Court |
+| british | Green, Cross, Market, Yard, Square, Court |
+| anglo-saxon | Green, Cross, Market, Yard, Plain, Court |
+| celtic | Green, Cross, Plain, Yard, Market, Court |
+| welsh | Green, Market, Cross, Yard, Court, Plain |
+| scottish | Cross, Yard, Market, Green, Court, Square |
+| irish | Green, Cross, Market, Square, Plain, Yard |
+| cornish | Cross, Green, Market, Plain, Court, Yard |
+| norse | Market, Yard, Green, Plain, Cross, Court |
+| scandinavian | Market, Square, Yard, Green, Court, Plain |
+| german | Market, Square, Court, Yard, Cross, Green |
+| french | Place, Cross, Market, Court, Square, Green |
+| dutch | Market, Square, Yard, Green, Cross, Court |
+| spanish | Square, Market, Cross, Court, Green, Plain |
+| portuguese | Square, Market, Cross, Court, Yard, Green |
+| iberian | Square, Market, Court, Cross, Yard, Plain |
+| italian | Square, Market, Court, Cross, Plain, Circus |
+| roman | Market, Court, Square, Circus, Plain, Cross |
+| greek | Market, Square, Court, Plain, Cross, Green |
+| byzantine | Market, Court, Square, Cross, Circus, Plain |
+| greek-byzantine | Market, Square, Court, Circus, Cross, Plain |
+| slavic | Market, Square, Yard, Green, Cross, Court |
+| turkic | Market, Plain, Yard, Court, Square, Green |
+| mongol | Plain, Market, Yard, Square, Green, Court |
+| steppe | Plain, Market, Yard, Green, Court, Cross |
+| arabic | Market, Court, Square, Yard, Plain, Cross |
+| persian | Court, Market, Square, Yard, Plain, Green |
+| arabic-persian | Market, Court, Square, Yard, Plain, Green |
+| egyptian | Court, Market, Yard, Square, Plain, Cross |
+| ethiopian | Market, Yard, Plain, Court, Cross, Green |
+| bantu | Market, Yard, Plain, Green, Court, Square |
+| west-african | Market, Yard, Court, Square, Green, Plain |
+| indian | Market, Court, Yard, Square, Green, Plain |
+| chinese | Square, Market, Court, Yard, Green, Plain |
+| japanese | Market, Yard, Square, Court, Green, Plain |
+| korean | Market, Court, Square, Yard, Green, Plain |
+| aztec | Market, Plain, Court, Square, Yard, Green |
+| maya | Plain, Market, Court, Square, Yard, Green |
+| american | Square, Green, Market, Place, Parade, Court |
+| every other culture | Cross, Green, Market, Square, Yard |
+
