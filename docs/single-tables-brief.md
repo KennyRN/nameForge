@@ -793,3 +793,15 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    - Motion words (Ripple, Spate, Eddy, Wash, Race, Runnel, Rill, Torrent) stay out of urban shapes. Wilds and waters keep them.
    - This changes only states with extras. Commit it on its own.
 4. **Inns:** the plan hook gives each plan its overall chance across all four draw steps (culture, era, English signs, culture shapes), not only its weight within one step. The kind comes from the name's kind wherever a shape has no `kinds` field.
+
+## 38. Amendment, 22 December 2026: after the urban river words
+
+1. **Accepted:**
+   - the pools `evRiverTown` and `evRiverTownCompound`, with eight standing features per culture by fixed hash;
+   - Bourne limited to Norman & British, British and Anglo-Saxon;
+   - the two test changes and the coverage reader text.
+2. **Hand edits to generated files.** `src/coverageReaders.ts` and `docs/vocabulary-pools.md` were edited by hand. Teach the generator to write the same text, so the next regeneration doesn't undo it, and confirm that a regeneration leaves both files unchanged.
+3. **Two small fixes to the river words, before inns.** They change only states with extras. Make them one commit, in `newShapes.mjs`, so all four urban modules get them.
+   - **Steps is never a bare modifier.** "Steps Green" reads oddly. Steps may come before a street word ("Steps Lane") or after "the" ("Below the Steps"), but never before Green, Market, Cross, Yard, Court or another square word.
+   - **Above and Below need a height.** "Market Below the Burn" reads oddly, because a stream has no up or down from a market. Above and Below take only Weir, Bridge, Mill, Ford, Ferry, Quay, Wharf and Steps. Brook, Stream, Water, Strand, Pool, Bank, Beck, Burn and Bourne take Beside or By.
+4. **"Court Beside the Strand" stands.** Strand is an English street and shore word, as in the Strand.
