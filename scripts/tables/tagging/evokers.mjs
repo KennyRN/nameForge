@@ -38,6 +38,10 @@ export const MODULES = {
     kinds: [{ key: "streets", weight: 6 }, { key: "squares", weight: 2 }, { key: "districts", weight: 3 }], pool: { streets: "sw", squares: "jw", districts: "dw" },
     kindOfList: (l) => (/^streets:(streets|cultureStreets|scifiStreets)/.test(l) ? "streets" : /^streets:squares/.test(l) ? "squares" : "districts"),
     insert: { streets: ["streets:streets"], squares: ["streets:squares"], districts: ["commercial", "craft", "industrial", "foreign", "poor", "elite"].map((f) => `streets:districts.${f}`) }, calibrate: { districts: { function: "commercial" } } },
+  innNames: { setting: "urban", file: "inns", batch: 4, lists: "^inns:(signs\\.\\d+\\.shapes|fantastic|cultureShapes\\..+|fallback|eraShapes)$", feature: "inn", row: { src: "own", house: false }, xk: true, lead: "the ", pool: "hw",
+    mapping: "An inn sign is for every kind of house unless it names its kinds (`kinds`); the new shapes name theirs (`xk`) and sit in the list `inns:fantastic`, which the English signs and the culture's own shapes both draw from. The kind is the name's kind: **inn**, **tavern**, **eating** (cookshops, tea and coffee houses), **wayhouse** (post houses and caravan courts) and **rest** (hostels, hospices). The house word is the kind's own (`{hw}`).",
+    leftOut: "**Club** (gentlemen's clubs, music halls, grand hotels) and **bar** (bars, lounges and diners): the name comes from the fashion or the owner of its era (the Gin Palace, the Orbital Lounge), not from the ground the house stands on. They get no new shapes and their names are not counted in the lean.",
+    kinds: [{ key: "inn", weight: 30 }, { key: "tavern", weight: 35 }, { key: "eating", weight: 10 }, { key: "wayhouse", weight: 15 }, { key: "rest", weight: 10 }], insert: Object.fromEntries(["inn", "tavern", "eating", "wayhouse", "rest"].map((k) => [k, ["inns:fantastic"]])) },
   sacredPlaces: { setting: "sacred", file: "deities", batch: 4, lists: "^deities:shapes$", pool: "sacredLand", feature: "sacred", holy: true, row: { kind: "place", form: "L2", src: "own", c: ["!polynesian", "!andean"] } }, lands: { setting: "lands", file: "places", batch: 2 }, riversInland: { setting: "river", file: "places", batch: 2 }, hillsValleys: { setting: "hill", file: "places", batch: 2 }, farmland: { setting: "farmland", file: "places", batch: 2 },
 };
 /** The culture the lean is also measured for, as the second-tier culture of every module (§28.2). Celtic is a mix: its signature shapes hold 0.4 of the draws, where a nation's (Welsh and the rest) hold 0.9 to 0.98, which no shape of ours can lean against. */
@@ -50,6 +54,8 @@ export const WATER_SKIP_NEIGHBOURS = new Set(["river"]);
 /** §29.7: kinds that are political units, not terrain: a lands name like "Weir Realm" or "Eddy Hundred" does not read. They get no new shapes and are not in the lean target; Marches and the folk's lands keep theirs ("March of the Alders"). */
 /** §35.4: district functions whose names come from the function or the ruler, not from the setting: they leave the target of the streets, and get no new shapes. */
 export const LEFT_FUNCTIONS = { streetNames: new Set(["religious", "rule", "learning", "military"]) };
+/** §35.1, §39: inn kinds whose names come from the fashion or the owner of an era, not the setting: they leave the target. */
+export const LEFT_KINDS = { innNames: new Set(["club", "bar"]) };
 export const POLITICAL_KINDS = { lands: new Set(["country", "shire", "province", "parish"]), routeNames: new Set(["rail", "motor", "space"]) };
 
 /** §30.2: dialect words belong to the cultures that use them. The British group (and General, the English default) take all of them; Norse and Scandinavian also take the Norse-rooted kin; every other

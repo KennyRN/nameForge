@@ -2,11 +2,11 @@
 // module's) that carries the extra in `setting` or in `onlyWith`. Names from the borrowed source route and from fixed lists do not count.
 import { readFileSync } from "node:fs";
 import { generateAny } from "./generate";
-import { POLITICAL_KINDS, LEFT_FUNCTIONS } from "../../scripts/tables/tagging/evokers.mjs";
-import { inModule, kindOfRow } from "../../scripts/tables/tagging/share.mjs";
+import { POLITICAL_KINDS, LEFT_FUNCTIONS, LEFT_KINDS } from "../../scripts/tables/tagging/evokers.mjs";
+import { inModule, kindsOfRow } from "../../scripts/tables/tagging/share.mjs";
 
 const load = (name: string) => JSON.parse(readFileSync(`src/data/tables/${name}.json`, "utf8"));
-interface Row { p: string; kind?: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; list?: number }
+interface Row { p: string; kind?: string; xk?: string[]; kinds?: string[]; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; list?: number }
 let rowsCache: Row[] | undefined;
 const rows = (): Row[] => (rowsCache ??= load("shapes").shapes as Row[]);
 
@@ -14,8 +14,8 @@ const rows = (): Row[] => (rowsCache ??= load("shapes").shapes as Row[]);
 export function fittingShapes(module: string, extras: readonly string[], kind?: string): Set<string> {
   const out = new Set<string>();
   for (const r of rows()) {
-    if (!inModule(r, module) || (kind && kindOfRow(r, module) !== kind)) continue;
-    if (extras.some((e) => r.setting[e] !== undefined || (r.onlyWith ?? []).includes(e))) out.add(`${kindOfRow(r, module)}|${r.p}`);
+    if (!inModule(r, module) || (kind && !kindsOfRow(r as never, module).includes(kind))) continue;
+    if (extras.some((e) => r.setting[e] !== undefined || (r.onlyWith ?? []).includes(e))) for (const k of kindsOfRow(r as never, module)) out.add(`${k}|${r.p}`);
   }
   return out;
 }
@@ -40,6 +40,7 @@ export function lean(s: LeanState): number {
   for (const seed of s.seeds) {
     const batch = generateAny({ module: s.module, culture: s.culture, era: s.era ?? "MD", where: "home", people: "real", count: 10, seed, ...(s.kind ? { kind: s.kind } : {}), extras: s.extras } as never);
     for (const n of batch.names as { kind?: string; shape: string; function?: string }[]) {
+      if (n.kind && (LEFT_KINDS as Record<string, Set<string>>)[s.module]?.has(n.kind)) continue;
       if (n.function && (LEFT_FUNCTIONS as Record<string, Set<string>>)[s.module]?.has(n.function)) continue;
       if (n.shape === "fixed" || (outside.has("settlement") && (n.kind === "settlement" || outside.has(`${s.module}|${n.kind}`)))) continue;
       total++;

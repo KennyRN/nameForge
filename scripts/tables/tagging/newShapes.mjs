@@ -112,10 +112,11 @@ export function newShapes(rows, neighbours, config, modules = Object.keys(MODULE
             compound: `${the}{${compoundSlot}} ${noun}`,
           };
           for (const form of forms) {
-            const row = { id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: patterns[form], feature: [MODULES[module].feature ?? kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}), ...(!pool && dialectExclusions(noun, MODULES[module].file) ? { base: true, c: dialectExclusions(noun, MODULES[module].file) } : {}) };
+            const row = { id: `tagging.${module}.${kind}.${neighbour}.${form}.${slug(noun)}`, p: `${MODULES[module].lead ?? ""}${patterns[form]}`, feature: [MODULES[module].feature ?? kind], setting: { [main]: 1 }, onlyWith: [neighbour], w: Math.max(0.1, Math.round(per * 10) / 10), f: "ext", src: "own", from: "tagging/new", ...(eras ? { e: eras } : {}), ...(!pool && dialectExclusions(noun, MODULES[module].file) ? { base: true, c: dialectExclusions(noun, MODULES[module].file) } : {}) };
             // A module of source lists puts its rows in a list of its own file, with the fields that file's rows carry.
             if (MODULES[module].lists) {
-              delete row.f; delete row.base; Object.assign(row, MODULES[module].row, { c: [...(MODULES[module].row.c ?? []), ...(row.c ?? [])] }); if (row.c.length === 0) delete row.c;
+              delete row.f; delete row.base; if (MODULES[module].xk) row.xk = [kind];
+              Object.assign(row, MODULES[module].row, { c: [...(MODULES[module].row.c ?? []), ...(row.c ?? [])] }); if (row.c.length === 0) delete row.c;
               // A kind may go into several lists (a district shape into each staying function's list), each with the cell's whole weight.
               const targets = MODULES[module].insert?.[kind] ?? [listNames().find((n) => new RegExp(MODULES[module].lists).test(n))];
               for (const t of targets) out.push({ ...row, ...(targets.length > 1 ? { id: `${row.id}.${slug(t)}` } : {}), list: listNames().indexOf(t) });

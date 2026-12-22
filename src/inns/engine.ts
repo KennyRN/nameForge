@@ -12,7 +12,7 @@ import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
 import { creatureWord, creaturesFor } from "../creatures";
-import { INN_SIGNS_FILE as INN_SIGNS, withExtras, type ExtrasOption } from "../tableData";
+import { INN_SIGNS_FILE as INN_SIGNS, signatureShareFactor, withExtras, type ExtrasOption } from "../tableData";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -629,9 +629,14 @@ function shapeWeight(ctx: Ctx, s: InnShape): number {
   return s.w * toneFactor(s.t ?? [], ctx.tone);
 }
 
+/** Brief 8 §36.4, §37.4 (milestone 5C) test seam: the overall chance of each plan across the draw's four steps, "kind|pattern", the chance, whether it is the culture's signature shape and whether it is region-bound. */
+export const innsHooks: { onPlans?: (plans: [string, number, boolean, boolean][]) => void } = {};
+
 const live = (ctx: Ctx, shapes: InnShape[], only?: string) =>
   shapes
     .filter((s) => !only || s.p === only)
+    // A shape written for an extra names the kinds it is for in `xk`; one with none is for every kind.
+    .filter((s) => !(s as { xk?: string[] }).xk || (s as { xk?: string[] }).xk!.includes(ctx.kind))
     .map((s): [InnShape, number] => [s, shapeWeight(ctx, s)])
     .filter(([, w]) => w > 0);
 
@@ -743,12 +748,26 @@ function generateInnNamesUnmended(options: InnOptions): InnBatch {
       ctx.route = routed.route;
       if (routed.route === "style") return pickWeighted(routed.list, rng);
     }
+    // Brief 8 §37.4: with the test seam set, the overall chance of every plan across the four steps (the style route and the region are left out).
+    if (innsHooks.onPlans && !options.shape && !ctx.region) {
+      const out: [string, number, boolean, boolean][] = [];
+      const add = (list: [Plan, number][], p: number, sig: boolean) => { const sum = list.reduce((n, [, w]) => n + w, 0); if (sum > 0) for (const [pl, w] of list) out.push([`${ctx.kind}|${pl.shape.p}`, (p * w) / sum, sig, false]); };
+      let left = 1;
+      const nth = own(northPlans(ctx, options.shape));
+      if (nth.length > 0) { const s = signatureShareFor(ctx.culture.key) * signatureShareFactor("innNames"); add(nth, s, true); left *= 1 - s; }
+      const eras = own(eraPlans(ctx, options.shape));
+      if (eras.length > 0 && eraIndex(ctx.era) >= eraIndex("ST")) { const s = isFuture(ctx.era) && ctx.kind === "bar" ? INN_DATA.eraShare.futureBar : INN_DATA.eraShare.default; add(eras, left * s, false); left *= 1 - s; }
+      if (english > 0) { const eng = own(englishPlans(ctx, settingKey, options.shape)); if (eng.length > 0) { add(eng, left * english, false); left *= 1 - english; } }
+      const cult = own(culturePlans(ctx, options.shape));
+      add(cult.length > 0 ? cult : eras, left, false);
+      innsHooks.onPlans(out);
+    }
     // Brief 5b §12.1: a core culture's own shapes take the signature share, and with a region chosen the region's take the region share.
     const north = own(northPlans(ctx, options.shape));
     if (north.length > 0) {
       const regional = ctx.region ? north.filter(([p]) => (p.shape as { rg?: boolean }).rg) : [];
       if (regional.length > 0 && rng() < REGION_SHARE) return pickWeighted(regional, rng);
-      if (rng() < signatureShareFor(ctx.culture.key)) return pickWeighted(north, rng);
+      if (rng() < signatureShareFor(ctx.culture.key) * signatureShareFactor("innNames")) return pickWeighted(north, rng);
     }
     const era = own(eraPlans(ctx, options.shape));
     const share = isFuture(ctx.era) && ctx.kind === "bar" ? INN_DATA.eraShare.futureBar : INN_DATA.eraShare.default;

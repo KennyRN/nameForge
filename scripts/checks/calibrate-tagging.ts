@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { generateAny, withPlanHook } from "../../tests/helpers/generate";
 import { MODULES, SECOND_CULTURE, SKIP_KINDS, POLITICAL_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS } from "../tables/tagging/evokers.mjs";
-import { inModule, kindOfRow, kindsOf, targetKinds } from "../tables/tagging/share.mjs";
+import { inModule, kindOfRow, kindsOf, kindsOfRow, targetKinds } from "../tables/tagging/share.mjs";
 import { SHAPE_SHARE } from "../tables/tagging/newShapes.mjs";
 
 const load = (n: string) => JSON.parse(readFileSync(`src/data/tables/${n}.json`, "utf8"));
@@ -35,7 +35,7 @@ for (const [module, { setting }] of Object.entries(MODULES)) {
       const lists = (MODULES[module as keyof typeof MODULES] as { insert?: Record<string, string[]> }).insert?.[kind]?.length ?? 1;
       const rawNew = (MODULES[module as keyof typeof MODULES] as { holy?: boolean }).holy ? Math.max(...["norman-british", SECOND_CULTURE].map((c) => mine.filter((r) => admits(r as never, c)).reduce((a, r) => a + r.w, 0))) : mine.reduce((a, r) => a + r.w, 0) / lists;
       const newPatterns = new Set(mine.map((r) => `${kind}|${r.p}`));
-      const oldFit = new Set(shapes.filter((r) => inModule(r, module) && kindOfRow(r, module) === kind && !r.onlyWith && r.setting[neighbour] !== undefined).map((r) => `${kind}|${r.p}`));
+      const oldFit = new Set(shapes.filter((r) => inModule(r, module) && kindsOfRow(r as never, module).includes(kind) && !r.onlyWith && r.setting[neighbour] !== undefined).map((r) => `${kind}|${r.p}`));
       let scale = 0;
       for (const culture of ["norman-british", SECOND_CULTURE]) {
         let seen: [string, number, boolean, boolean][] | undefined;

@@ -29,5 +29,5 @@ test("a preset saved before still reads and resolves as saved; its stored descri
   // Shared tables brief §1.1 rule 2: a note with no `people` key gets the new default, real-world names (re-recorded at M5).
   assert.equal(frozen.people, "real");
   // The sentence now reads it as the Welsh view.
-  assert.match(innSentenceText(innSentence(state)), /^Welsh houses of any kind of the medieval era, in a high or epic fantasy world, in Wales/);
+  assert.match(innSentenceText(innSentence(state)), /^Welsh houses of any kind, by nothing else, of the medieval era, in a high or epic fantasy world, in Wales/);
 });
