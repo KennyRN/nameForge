@@ -2,7 +2,8 @@
 
 export const SIX_D_TOWNS = new Set(["aztec", "maya", "andean", "polynesian", "american"]);
 /** A settlement name that is a phrase ("On the Marsh", "Place of Amaranths", "Where the Deer Rises", "Crossing to Yaxun"): it names a place by itself, not inside "Stela of …". */
-const PHRASE_TOWN = /^(?:On|In|At|Among|Where|Place of|Crossing to|Mouth of|Seat of|Beyond|Within|Beside)\b/;
+// Brief 8 §12 (5D): a town named for its side of a river ("South of the Yuan", "Sunny Bank of the Yi") is a phrase too: inside another name it reads "Stone of West of the Qi".
+const PHRASE_TOWN = /^(?:On|In|At|Among|Where|Place of|Crossing to|Mouth of|Seat of|Beyond|Within|Beside|(?:North|South|East|West)(?:-(?:East|West))? of|(?:Shady|Sunny) (?:Side|Bank) of)\b/;
 /** A phrase behind an owner ("Rostislav's Beyond the River") is a phrase too. */
 const POSSESSED_PHRASE = /'s (?:On|In|At|Among|Where|Beyond|Within|Beside|Near|Behind|Above|Below|Under) /;
 /** The 260-day calendar's day signs are calendar words, never settlement names. */
