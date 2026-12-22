@@ -1710,7 +1710,10 @@
     {"pool":"evRiverTown","cat":"feature","src":"settlement-vocab"},
     {"pool":"evRiverTownHeight","cat":"feature","src":"settlement-vocab"},
     {"pool":"evRiverTownCompound","cat":"feature","src":"settlement-vocab"},
-    {"pool":"evHillTown","cat":"feature","src":"settlement-vocab"}
+    {"pool":"evHillTown","cat":"feature","src":"settlement-vocab"},
+    {"pool":"evMountainNear","cat":"feature","src":"settlement-vocab"},
+    {"pool":"evCoastNear","cat":"feature","src":"settlement-vocab"},
+    {"pool":"evFarmlandNear","cat":"feature","src":"settlement-vocab"}
   ],
   "lists": [
     "deities:shapes",

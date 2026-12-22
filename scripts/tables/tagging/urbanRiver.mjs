@@ -36,3 +36,11 @@ export function urbanRiverCultures(word, cultures) {
  *  "the Round Inn" as a body and a drink. The urban shapes by hill draw the hill pool without them; the wild lands and places keep them. The compounds (Bankside, Lawhead) keep their place sense and stay. */
 export const URBAN_HILL_POOL = "evHillTown";
 export const URBAN_HILL_AWAY = ["Bank", "Law", "Shoulder", "Swell", "Round", "Terrace", "Hump"];
+/** §42: after a preposition, an urban shape names a place it stands by: "Cairn by the Eagle" and "Market Beyond the Scythe" do not read. For the mountain, the coast and the farmland, that slot
+ *  draws the pool's features only; the other forms keep the whole pool ("Eagle Cairn", "Stone of the Gannet"), which also keeps the cultures apart (with the features in "of the" too, mountain pairs rose past 30%). The forest's trees, the hill's town words and the river's
+ *  standing features are places already. */
+export const URBAN_NEAR = {
+  mountain: { pool: "evMountainNear", words: ["Crag", "Cliff", "Scree", "Summit", "Spur", "Peak", "Pinnacle", "Tor", "Fell", "Boulder", "Ledge", "Gully", "Chasm", "Rock", "Glacier", "Pike", "Scar", "Buttress"] },
+  coast: { pool: "evCoastNear", words: ["Sea", "Shore", "Strand", "Bay", "Cove", "Harbour", "Reef", "Beach", "Shingle", "Wreck"] },
+  farmland: { pool: "evFarmlandNear", words: ["Field", "Barn", "Farm", "Orchard", "Mill", "Furrow", "Hedge", "Granary", "Dairy", "Haystack", "Byre", "Dovecote"] },
+};

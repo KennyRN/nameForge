@@ -20,7 +20,7 @@ import { tagShapes, tagWords } from "./tagging/rules.mjs";
 import { newShapes, evokerWords } from "./tagging/newShapes.mjs";
 import { setLists } from "./tagging/share.mjs";
 import { EVOKERS, MODULES, compoundPool } from "./tagging/evokers.mjs";
-import { URBAN_RIVER_HEIGHT_POOL, URBAN_RIVER_POOL, URBAN_RIVER_COMPOUNDS, URBAN_HILL_POOL } from "./tagging/urbanRiver.mjs";
+import { URBAN_RIVER_HEIGHT_POOL, URBAN_RIVER_POOL, URBAN_RIVER_COMPOUNDS, URBAN_HILL_POOL, URBAN_NEAR } from "./tagging/urbanRiver.mjs";
 import { NEIGHBOURS } from "./tags.mjs";
 
 /** The tables as the plugin loads them, and the provenance file the build and the parity test read: `from` names the old file or section of each row (§16.6). */
@@ -64,7 +64,7 @@ export function buildAll() {
   words.push(...evokerWords().map((r) => ({ ...r, id: nextId(r.id) })));
   const wordTags = tagWords(words);
   for (const [setting, { pool }] of Object.entries(EVOKERS)) { if (pool) poolSources[pool] = "settlement-vocab"; poolSources[compoundPool(setting)] = "settlement-vocab"; }
-  poolSources[URBAN_RIVER_POOL] = "settlement-vocab"; poolSources[URBAN_RIVER_HEIGHT_POOL] = "settlement-vocab"; poolSources[URBAN_RIVER_COMPOUNDS] = "settlement-vocab"; poolSources[URBAN_HILL_POOL] = "settlement-vocab";
+  poolSources[URBAN_RIVER_POOL] = "settlement-vocab"; poolSources[URBAN_RIVER_HEIGHT_POOL] = "settlement-vocab"; poolSources[URBAN_RIVER_COMPOUNDS] = "settlement-vocab"; poolSources[URBAN_HILL_POOL] = "settlement-vocab"; for (const { pool } of Object.values(URBAN_NEAR)) poolSources[pool] = "settlement-vocab";
   const tags = buildTags({ shapes: shapes.rows, urban: [...urban.rows, ...settlement.shapes], urbanParents: urban.parents, poolSources, regions: regions.table, roles });
   tags.lists = listNames;
   return {
