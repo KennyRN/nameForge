@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { biomeCatalogue, BIOMES, BUILT_IN_BIOMES } from "../src/biomes";
-import { landButtonBiomeItems, landClauseBiomeItems, startFromItems } from "../src/biomeMenus";
+import { landButtonBiomeItems, landClauseBiomeItems } from "../src/biomeMenus";
 import { resolveBiomePacks } from "../src/biomePacks";
 import { biomeChoices } from "../src/colonialSentence";
 import { mulberry32 } from "../src/markov";
@@ -96,13 +96,6 @@ for (const britainIsDefault of [true, false]) {
   });
 }
 
-test("biome menu, Create Pack's Start from: the real built-in once, and the pack as 'your version'", () => {
-  const items = startFromItems(biomes);
-  assert.deepEqual(items.filter((c) => c.label === "Temperate").map((c) => c.id), ["temperate"], "one entry named Temperate: the real built-in");
-  assert.deepEqual(items.filter((c) => /your version/.test(c.label)).map((c) => [c.id, c.label]), [["Names/Temperate.md", "Temperate (your version)"]]);
-  assert.equal(new Set(items.map((c) => c.label)).size, items.length, "no two entries share a name");
-});
-
 test("two packs claiming Temperate: the first is the built-in's entry, the other is its own entry under its own name, once each", () => {
   const two = resolve({ "A/Temperate.md": pack("Temperate"), "B/Temperate.md": pack("temperate") });
   const cat = biomeCatalogue(two.biomes);
@@ -116,7 +109,6 @@ test("with no pack nothing is added, tooltipped or renamed", () => {
   const plain = biomeCatalogue([]);
   assert.deepEqual(landClauseBiomeItems(plain, false).map((c) => c.label), [plain.all[0], ...plain.all.slice(1)].map((b) => b.phrase));
   assert.deepEqual(landButtonBiomeItems(plain, false).yours, []);
-  assert.equal(startFromItems([]).length, 1 + 12 + 5);
 });
 
 // ── tribalPresetDraw ───────────────────────────────────────────────────────

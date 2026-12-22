@@ -337,7 +337,8 @@ export function pluralOf(word: string): string {
   return `${word}s`;
 }
 
-const wordEntry = (word: string): NameWordEntry => ({ modern: word, plural: pluralOf(word), forms: [biomeTitleCase(word)], fuses: "no" });
+/** A plain word as a name-word entry: English plural, one joining form, never fused. */
+export const wordEntry = (word: string): NameWordEntry => ({ modern: word, plural: pluralOf(word), forms: [biomeTitleCase(word)], fuses: "no" });
 
 /** Land brief §2.3, §5.4: short words for a terrain (universal ×1, biome ×2); Britain's are its tagged built-ins. */
 export function shortWords(biome: Biome, kind: "land" | "water", terrain: string): [NameWordEntry, number][] {

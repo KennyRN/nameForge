@@ -3,7 +3,7 @@
 
 import { Menu, setIcon } from "obsidian";
 import { ICON_BIOME } from "./icons";
-import { landButtonBiomeItems } from "./biomeMenus";
+import { addEditBiomesItem, landButtonBiomeItems } from "./biomeMenus";
 import { availableTerrains, type Biome, biomeCatalogue, biomeInline, biomeMatches, BRITAIN, TERRAIN_CHOICES } from "./biomes";
 
 export interface LandState {
@@ -23,6 +23,8 @@ export interface LandButtonOptions {
   terrain: () => boolean;
   /** The user's biome packs, read when the menu opens (Land brief §9.5). */
   customBiomes: () => Promise<Biome[]>;
+  /** Opens the biome editor on a biome. */
+  editBiomes: (id: string | undefined) => void;
   onChange: () => void;
 }
 
@@ -107,6 +109,7 @@ export class LandButton {
         menu.addItem((item) => item.setTitle(t.label).setChecked(state.terrain === t.id).onClick(() => choose({ ...state, terrain: t.id })));
       }
     }
+    addEditBiomesItem(menu, () => this.options.editBiomes(state.biome));
     menu.showAtMouseEvent(evt);
   }
 }

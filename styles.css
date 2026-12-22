@@ -913,7 +913,7 @@ body .nameforge-modal__results-actions .nameforge-modal__icon-action:hover:not(:
   /* Fixed-ish, but capped relative to the viewport so it doesn't push the
      save/cancel row off the bottom of shorter windows — 420px was too tall
      on smaller screens, clipping the controls below it with no scrollbar. */
-  /* The flexible part of the Create Pack window: the biome row, when shown, simply takes room from it. */
+  /* The flexible part of the Create Pack window: the rows around it simply take room from it. */
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
@@ -1435,25 +1435,6 @@ body .nameforge-modal__results-actions .nameforge-modal__icon-action:hover:not(:
   color: var(--text-muted);
 }
 
-/* §7 "Start from template" in the pack editor. */
-.nameforge-editor-modal__template-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 8px 0 4px;
-}
-
-.nameforge-editor-modal__template-label {
-  color: var(--text-muted);
-  font-size: var(--font-ui-small);
-  white-space: nowrap;
-}
-
-.nameforge-editor-modal__template-row select {
-  flex: 1;
-  min-width: 0;
-}
-
 /* Recipe results (names-reference §4.9, §8): placeholders muted; etymology beneath each name. */
 .nameforge-modal__recipe-results li {
   display: flex;
@@ -1662,15 +1643,11 @@ body .nameforge-preset-modal textarea.nameforge-preset-modal__description:focus-
   background-color: var(--background-secondary);
 }
 
-/* The Pack Name box and the biome Phrase box: same look, their own heights, 10px side padding. */
+/* The Pack Name box: the same look, its own height, 10px side padding. */
 body .nameforge-editor-modal input.nameforge-modal__pack-name-input,
 body .nameforge-editor-modal input.nameforge-modal__pack-name-input:hover,
 body .nameforge-editor-modal input.nameforge-modal__pack-name-input:focus,
-body .nameforge-editor-modal input.nameforge-modal__pack-name-input:focus-visible,
-body .nameforge-editor-modal input.nameforge-editor-modal__phrase-input,
-body .nameforge-editor-modal input.nameforge-editor-modal__phrase-input:hover,
-body .nameforge-editor-modal input.nameforge-editor-modal__phrase-input:focus,
-body .nameforge-editor-modal input.nameforge-editor-modal__phrase-input:focus-visible {
+body .nameforge-editor-modal input.nameforge-modal__pack-name-input:focus-visible {
   padding-left: 10px;
   padding-right: 10px;
   border: none;
@@ -1862,20 +1839,6 @@ body .nameforge-modal .nameforge-modal__option-row button.nameforge-modal__icon-
   filter: brightness(1.1);
 }
 
-/* Create Pack, Biome tab: the line under the name when it replaces a built-in biome. */
-.nameforge-modal__biome-replaces {
-  margin: 0 0 var(--size-4-2);
-  color: var(--text-muted);
-  font-size: var(--font-ui-smaller);
-}
-
-/* Create Pack: the line under the name when the name or the biome's phrase clashes with another note or biome. */
-.nameforge-modal__biome-problem {
-  margin: 0 0 var(--size-4-2);
-  color: var(--text-error);
-  font-size: var(--font-ui-smaller);
-}
-
 /* Place modules split brief §9.3: a retired module's preset shows its saved sentence as plain text under a heading. */
 .nameforge-modal__retired-heading {
   color: var(--text-muted);
@@ -1885,4 +1848,213 @@ body .nameforge-modal .nameforge-modal__option-row button.nameforge-modal__icon-
 
 .nameforge-modal__retired-sentence {
   color: var(--text-normal);
+}
+
+/* The biome editor: one fixed size whatever the tab, the lists side by side and each scrolling in its
+   own box. */
+.nameforge-biome-window {
+  width: min(860px, 95vw);
+  height: min(660px, 90vh);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nameforge-biome-window > .modal-content.nameforge-biome-editor {
+  --forge-accent: var(--interactive-accent);
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+  overflow: hidden;
+}
+
+.nameforge-biome-editor__head,
+.nameforge-biome-editor__foot,
+.nameforge-biome-editor__weight {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.nameforge-biome-editor__head > select {
+  flex: 0 1 340px;
+  min-width: 0;
+}
+
+.nameforge-biome-editor__tabs,
+.nameforge-biome-editor__terrains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-1);
+}
+
+body .nameforge-biome-editor button.nameforge-biome-editor__tab,
+body .nameforge-biome-editor button.nameforge-biome-editor__terrain {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  padding: 5px 10px;
+  border: none;
+  border-radius: var(--radius-m, 6px);
+  box-shadow: none;
+  background-color: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+body .nameforge-biome-editor button.nameforge-biome-editor__tab:hover,
+body .nameforge-biome-editor button.nameforge-biome-editor__terrain:hover {
+  color: var(--text-normal);
+}
+
+body .nameforge-biome-editor button.nameforge-biome-editor__tab.is-active,
+body .nameforge-biome-editor button.nameforge-biome-editor__terrain.is-active {
+  background-color: var(--forge-accent);
+  color: var(--text-on-accent);
+}
+
+body .nameforge-biome-editor button.nameforge-biome-editor__terrain.is-off:not(.is-active) {
+  color: var(--text-faint);
+}
+
+.nameforge-biome-editor__tab.is-changed::after,
+.nameforge-biome-editor__mark {
+  content: "";
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* A filled mark: changed, not saved yet. A ring: the list is the user's own, and saved. */
+.nameforge-biome-editor__mark {
+  box-sizing: border-box;
+  border: 1.5px solid var(--forge-accent);
+  background-color: transparent;
+}
+
+.nameforge-biome-editor__mark.is-unsaved {
+  background-color: var(--forge-accent);
+}
+
+.nameforge-biome-editor__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+  overflow-y: auto;
+}
+
+.nameforge-biome-editor__grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-auto-rows: minmax(180px, 1fr);
+  gap: var(--size-4-3);
+}
+
+.nameforge-biome-editor__field {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1);
+}
+
+.nameforge-biome-editor__field-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+}
+
+.nameforge-biome-editor__field-head > .clickable-icon {
+  margin-left: auto;
+}
+
+.nameforge-biome-editor__field-name {
+  font-weight: var(--font-semibold);
+  font-size: var(--font-ui-small);
+}
+
+.nameforge-biome-editor__count {
+  font-size: var(--font-ui-smaller);
+  opacity: 0.75;
+}
+
+body .nameforge-biome-editor textarea.nameforge-biome-editor__box {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--radius-m, 6px);
+  resize: none;
+  background-color: var(--background-secondary);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+}
+
+.nameforge-biome-editor__problem {
+  color: var(--text-error);
+  font-size: var(--font-ui-smaller);
+}
+
+.nameforge-biome-editor__weight label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.nameforge-biome-editor__weight input {
+  width: 72px;
+}
+
+.nameforge-biome-editor__hint,
+.nameforge-biome-editor__based-on,
+.nameforge-biome-editor__status {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.nameforge-biome-editor__status {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nameforge-biome-editor__about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+}
+
+.nameforge-biome-editor__line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-4-3);
+}
+
+.nameforge-biome-editor__line > span:first-child {
+  flex: 0 0 90px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.nameforge-biome-editor__line > input,
+.nameforge-biome-editor__line > textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nameforge-biome-editor__check {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  font-size: var(--font-ui-small);
 }

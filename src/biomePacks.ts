@@ -6,7 +6,7 @@
 // pack lines. A section that matches its base as a set (word, weight and fuses, ignoring order) is
 // the base's own, so `parse(biomeToText(b))` gives `b` back and saving keeps only real changes.
 
-import { type Biome, type BiomeList, BIOMES, BRITAIN, findBiome, SPACE_BIOMES, TERRAIN_CHOICES, type Terrain, type Weighted } from "./biomes";
+import { type Biome, type BiomeList, BIOMES, BRITAIN, findBiome, SPACE_BIOMES, TERRAIN_CHOICES, type Terrain, type Weighted, wordEntry } from "./biomes";
 import { COLONIAL_DATA } from "./colonialShapes";
 import { once } from "./tableData";
 import type { NameWordEntry } from "./names/engine";
@@ -17,7 +17,7 @@ import { PLACE_SHAPE_DATA } from "./placeShapes";
 // ── Sections ────────────────────────────────────────────────────────────────
 
 /** Biome lists in §9.3 order, with their headings and accepted aliases. */
-const LIST_SECTIONS: [BiomeList, string, string[]][] = [
+export const LIST_SECTIONS: [BiomeList, string, string[]][] = [
   ["wildAnimals", "Wild animals", ["wild animal"]],
   ["birds", "Birds", ["bird"]],
   ["creatures", "Creatures", ["fish and other creatures"]],
@@ -32,10 +32,10 @@ const LIST_SECTIONS: [BiomeList, string, string[]][] = [
   ["resources", "Resources", ["resource"]],
   ["seasons", "Seasons", ["season"]],
 ];
-type TerrainPart = "land" | "water" | "short land" | "short water" | "shape groups" | "shape generics";
+export type TerrainPart = "land" | "water" | "short land" | "short water" | "shape groups" | "shape generics";
 
 const norm = (s: string) => s.trim().toLowerCase();
-const kebab = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const kebab = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** One parsed section's lines. */
 interface SectionContent {
@@ -52,13 +52,15 @@ export interface BiomePackFile {
   basedOn: string;
   phrase?: string;
   universalWords: boolean;
+  /** The note says so itself: `universal-words: true` turns them back on over a base without them. */
+  universalWordsGiven?: boolean;
   setting: string;
   guide: string;
   sections: SectionContent[];
 }
 
 /** A `-` line's items, each with its own optional "(weight)": "egret (2), heron". */
-function weightedItems(text: string): Weighted[] {
+export function weightedItems(text: string): Weighted[] {
   return text
     .split(",")
     .map((w) => w.trim())
@@ -133,6 +135,7 @@ export function parseBiomePackContent(content: string, fallbackName = "Biome"): 
     basedOn: field("based-on") || "temperate",
     ...(field("phrase") ? { phrase: field("phrase") } : {}),
     universalWords: universal !== "false",
+    ...(universal ? { universalWordsGiven: true } : {}),
     setting: field("setting"),
     guide: guideLines.join("\n").trim(),
     sections,
@@ -141,32 +144,32 @@ export function parseBiomePackContent(content: string, fallbackName = "Biome"): 
 
 // ── Applying a pack to its base ─────────────────────────────────────────────
 
-const groupIds = once(() => new Map<string, string>([
+export const groupIds = once(() => new Map<string, string>([
   ...PLACE_SHAPE_DATA.groups.flatMap((g) => [[norm(g.id), g.id] as const, [norm(g.label), g.id] as const]),
   ...COLONIAL_DATA.groups.flatMap((g) => [[norm(g.id), g.id] as const, ...(g.label ? [[norm(g.label), g.id] as const] : [])]),
 ]));
 
 /** "{Terrain}: land", "Coasts – short water" → terrain token and part. */
-function terrainHeading(heading: string): { terrain: string; part: TerrainPart } | null {
+export function terrainHeading(heading: string): { terrain: string; part: TerrainPart } | null {
   const m = heading.match(/^(.+?)\s*[:\-–]\s*(land|water|short land|short water|shape groups|shape generics)$/i);
   return m ? { terrain: m[1].trim(), part: m[2].toLowerCase() as TerrainPart } : null;
 }
 
 /** A terrain token → its id: a built-in label or id, or a custom terrain's name. */
-function terrainId(token: string, custom: readonly Terrain[]): string | undefined {
+export function terrainId(token: string, custom: readonly Terrain[]): string | undefined {
   const t = norm(token);
   const builtIn = TERRAIN_CHOICES.find((x) => x.id !== "any" && (norm(x.id) === t || norm(x.label) === t));
   if (builtIn) return builtIn.id;
   return custom.find((x) => norm(x.label) === t || x.id === kebab(token))?.id;
 }
 
-const key = (words: Weighted[]) => words.map(([w, n]) => `${norm(w)}|${n}`).sort().join("\n");
+export const key = (words: Weighted[]) => words.map(([w, n]) => `${norm(w)}|${n}`).sort().join("\n");
 const entryKey = (entries: NameWordEntry[]) => entries.map((e) => `${norm(e.modern)}|1|${fusesKey(fusesOf(e))}`).sort().join("\n");
 /** Fuses as a word-list table writes them (number-fused reads back as yes). */
 function fusesKey(f: NameWordEntry["fuses"]): string {
   return f === "no" || f === "number-spaced" || f === "mile" ? "no" : f === "traditional-only" ? "traditional-only" : "yes";
 }
-const recordKey = (r: Record<string, number>) => Object.entries(r).map(([k, v]) => `${k}|${v}`).sort().join("\n");
+export const recordKey = (r: Record<string, number>) => Object.entries(r).map(([k, v]) => `${k}|${v}`).sort().join("\n");
 
 /**
  * Applies a parsed pack onto its base biome. Sections equal to the base's (as sets) keep the
@@ -181,7 +184,8 @@ export function applyBiomePack(base: Biome, pack: BiomePackFile, path?: string):
     short: { land: { ...base.short.land }, water: { ...base.short.water } },
     shapeMultipliers: { groups: { ...base.shapeMultipliers.groups }, generics: { ...base.shapeMultipliers.generics } },
     ...(base.entries ? { entries: { ...base.entries } } : {}),
-    ...(base.customTerrains ? { customTerrains: [...base.customTerrains] } : {}),
+    // Copies: a pack's own terrain shapes are written onto these, and must never reach the base's.
+    ...(base.customTerrains ? { customTerrains: base.customTerrains.map((t) => ({ ...t, shapeMultipliers: { groups: { ...t.shapeMultipliers.groups }, generics: { ...t.shapeMultipliers.generics } } })) } : {}),
   };
   if (path) {
     b.id = `pack:${path}`;
@@ -194,6 +198,7 @@ export function applyBiomePack(base: Biome, pack: BiomePackFile, path?: string):
     if (pack.guide) b.guide = pack.guide;
   }
   if (!pack.universalWords) b.universalWords = false;
+  else if (pack.universalWordsGiven && base.universalWords === false) delete b.universalWords;
   const packLines = { ...(base.packLines ?? {}) } as Record<string, PackLine[]>;
 
   // Terrain weights first, so custom terrains are known to the terrain sections.
@@ -205,8 +210,10 @@ export function applyBiomePack(base: Biome, pack: BiomePackFile, path?: string):
       const id = terrainId(name, []);
       if (id) weights[id] = w;
       else {
-        const cid = kebab(name);
-        custom.push({ id: cid, label: name, phrase: `the ${name.toLowerCase()}`, shapeMultipliers: { groups: {}, generics: {} } });
+        // A terrain the base already has keeps its id, phrase and shapes; only its weight is given here.
+        const inherited = b.customTerrains?.find((t) => norm(t.label) === norm(name) || t.id === kebab(name));
+        const cid = inherited?.id ?? kebab(name);
+        custom.push(inherited ?? { id: cid, label: name, phrase: `the ${name.toLowerCase()}`, shapeMultipliers: { groups: {}, generics: {} } });
         weights[cid] = w;
       }
     }
@@ -225,7 +232,9 @@ export function applyBiomePack(base: Biome, pack: BiomePackFile, path?: string):
     const list = LIST_SECTIONS.find(([, heading, aliases]) => norm(heading) === h || aliases.includes(h));
     if (list) {
       const [id] = list;
+      // A listed section replaces the base's whole list, its `//` lines included.
       if (section.packs.length > 0) packLines[id] = section.packs;
+      else delete packLines[id];
       const baseEntries = base.entries?.[id];
       if (section.entries) {
         if (!baseEntries || entryKey(section.entries) !== entryKey(baseEntries)) {
@@ -263,19 +272,21 @@ export function applyBiomePack(base: Biome, pack: BiomePackFile, path?: string):
       if (key(section.words) !== key(own)) side[tid] = section.words;
     } else if (th.part === "short land" || th.part === "short water") {
       const kind = th.part === "short land" ? "land" : "water";
-      if (base.terrainTags && section.entries) {
+      if (base.terrainTags) {
+        // `-` lines (or none) are plain words: a table is only needed for their older forms.
+        const own = section.entries ?? section.words.map(([w]) => wordEntry(w));
         // Britain-based: tagged built-ins. Equal as a set keeps the base's entries and tags.
         const listKey = kind === "land" ? "shortLand" : "shortWater";
         const baseTagged = (base.entries?.[listKey] ?? []).filter((e) => base.terrainTags![e.modern]?.includes(tid));
-        if (entryKey(section.entries) !== entryKey(baseTagged)) {
+        if (entryKey(own) !== entryKey(baseTagged)) {
           b.terrainTags = { ...b.terrainTags };
           const entries = [...(b.entries?.[listKey] ?? [])];
-          for (const e of section.entries) {
+          for (const e of own) {
             if (!entries.some((x) => norm(x.modern) === norm(e.modern))) entries.push(e);
             b.terrainTags[e.modern] = [...new Set([...(b.terrainTags[e.modern] ?? []), tid])];
           }
           for (const e of baseTagged) {
-            if (!section.entries.some((x) => norm(x.modern) === norm(e.modern))) {
+            if (!own.some((x) => norm(x.modern) === norm(e.modern))) {
               b.terrainTags[e.modern] = (b.terrainTags[e.modern] ?? []).filter((t) => t !== tid);
             }
           }
@@ -293,6 +304,7 @@ export function applyBiomePack(base: Biome, pack: BiomePackFile, path?: string):
     }
   }
   if (Object.keys(packLines).length > 0) b.packLines = packLines;
+  else delete b.packLines;
   for (const [, heading] of LIST_SECTIONS) {
     const s = pack.sections.find((x) => norm(x.heading) === norm(heading));
     if (s && s.words.length === 0 && s.packs.length === 0) problems.push(`“${heading}” is empty.`);
@@ -313,15 +325,15 @@ export function parseBiomePack(content: string): Biome {
 
 // ── Writing ─────────────────────────────────────────────────────────────────
 
-const fmt = (n: number) => String(Number(n.toFixed(6)));
+export const fmt = (n: number) => String(Number(n.toFixed(6)));
 /** `-` lines, 8 words to a line, "(weight)" where it isn't 1 (or always, for lifeways). */
-function lines(words: Weighted[], alwaysWeights = false): string {
+export function lines(words: Weighted[], alwaysWeights = false): string {
   const items = words.map(([w, n]) => (alwaysWeights || n !== 1 ? `${w} (${fmt(n)})` : w));
   const out: string[] = [];
   for (let i = 0; i < items.length; i += 8) out.push(`- ${items.slice(i, i + 8).join(", ")}`);
   return out.join("\n");
 }
-const terrainName = (id: string, custom: readonly Terrain[]) => TERRAIN_CHOICES.find((t) => t.id === id)?.label ?? custom.find((t) => t.id === id)?.label ?? id;
+export const terrainName = (id: string, custom: readonly Terrain[]) => TERRAIN_CHOICES.find((t) => t.id === id)?.label ?? custom.find((t) => t.id === id)?.label ?? id;
 
 /** The sections of a biome as pack text (§9.4), in §9.3 order, without universal words. */
 export function biomeSections(b: Biome): { heading: string; body: string }[] {
@@ -367,46 +379,6 @@ export function biomeToText(b: Biome, basedOn = b.custom ? `[[${b.custom.base}]]
   return `${front.join("\n")}\n\n${b.guide}\n\n${sections.join("\n\n")}\n`;
 }
 
-/**
- * §9.4: keeps only the sections of `content` that differ from `base` (as sets of word, weight and
- * fuses), plus the guide text and frontmatter. Returns the trimmed text and the count of own sections.
- */
-export function diffAgainstBase(content: string, base: Biome): { text: string; own: number } {
-  const pack = parseBiomePackContent(content);
-  const baseText = new Map(parseBiomePackContent(biomeToText(base)).sections.map((s) => [norm(s.heading), s]));
-  const fm = content.match(/^---\s*\n[\s\S]*?\n---\s*/)?.[0] ?? "";
-  const kept: string[] = [];
-  const bodyLines = content.slice(fm.length).split(/\r?\n/);
-  // Section texts as written, by heading.
-  const written = new Map<string, string>();
-  let current: string | null = null;
-  let buffer: string[] = [];
-  const flush = () => {
-    if (current) written.set(current, buffer.join("\n").trim());
-    buffer = [];
-  };
-  for (const line of bodyLines) {
-    const h = line.trim().match(/^##\s+(.+?)\s*#*$/);
-    if (h) {
-      flush();
-      current = h[1];
-      continue;
-    }
-    if (current) buffer.push(line);
-  }
-  flush();
-  for (const s of pack.sections) {
-    const b = baseText.get(norm(s.heading));
-    const same =
-      b &&
-      (s.entries && b.entries ? entryKey(s.entries) === entryKey(b.entries) : key(s.words) === key(b.words)) &&
-      s.packs.length === b.packs.length;
-    if (!same) kept.push(`## ${s.heading}\n\n${written.get(s.heading) ?? ""}`.trim());
-  }
-  const guide = pack.guide ? `${pack.guide}\n\n` : "";
-  return { text: `${fm.trim()}\n\n${guide}${kept.join("\n\n")}\n`, own: kept.length };
-}
-
 // ── Resolving a folder of packs (§9.5) ─────────────────────────────────────
 
 export interface BiomePackSource {
@@ -426,8 +398,11 @@ export function builtInForPackName(name: string): Biome | undefined {
   return [BRITAIN, ...BIOMES, ...SPACE_BIOMES].find((b) => norm(b.id) === key || norm(b.label) === key);
 }
 
-/** Resolves every pack's base chain (depth 5) and merges it; loops and missing bases fall back to temperate. */
-export function resolveBiomePacks(files: readonly BiomePackSource[]): { biomes: Biome[]; problems: string[] } {
+/**
+ * Resolves every pack's base chain (depth 5) and merges it; loops and missing bases fall back to
+ * temperate. `bases` is what each pack, by path, was merged onto.
+ */
+export function resolveBiomePacks(files: readonly BiomePackSource[]): { biomes: Biome[]; problems: string[]; bases: Map<string, Biome> } {
   const parsed = new Map(files.map((f) => [f.path, parseBiomePackContent(f.content, f.path.replace(/^.*\//, "").replace(/\.md$/, ""))]));
   const byName = new Map([...parsed].map(([path, p]) => [norm(p.packName), path]));
   // §5.2: a pack named like a built-in replaces it. Two packs claiming one: the first by path wins; the other is an ordinary pack.
@@ -444,6 +419,7 @@ export function resolveBiomePacks(files: readonly BiomePackSource[]): { biomes: 
     overrideOf.set(path, builtIn);
   }
   const done = new Map<string, Biome>();
+  const bases = new Map<string, Biome>();
   const temperate = BIOMES.find((b) => b.id === "temperate")!;
   const resolve = (path: string, seen: string[]): Biome => {
     const cached = done.get(path);
@@ -453,10 +429,17 @@ export function resolveBiomePacks(files: readonly BiomePackSource[]): { biomes: 
     const replaces = overrideOf.get(path);
     let base: Biome | undefined;
     if (link) {
-      const basePath = byName.get(norm(link)) ?? [...parsed.keys()].find((p) => p.replace(/\.md$/, "").endsWith(link));
+      // "[[Desert]]" is the user's version of Desert where there is one, else the built-in; a path matches by whole folder and
+      // file names, so "Cold Desert.md" is never taken for it.
+      const builtIn = builtInForPackName(link);
+      const target = link.trim().replace(/\.md$/i, "");
+      const basePath =
+        byName.get(norm(link)) ??
+        (builtIn ? [...overrideOf].find(([, b]) => b.id === builtIn.id)?.[0] : [...parsed.keys()].find((p) => `/${p.replace(/\.md$/, "")}`.endsWith(`/${target}`)));
       // A pack that replaces a built-in and is based on itself by name is based on the real built-in (§5.2).
       if (replaces && basePath === path) base = replaces;
       else if (basePath && !seen.includes(basePath) && seen.length < 5) base = resolve(basePath, [...seen, path]);
+      else if (!basePath) base = builtIn;
     } else {
       base = pack.basedOn === "britain" ? BRITAIN : findBiome(pack.basedOn);
     }
@@ -464,6 +447,7 @@ export function resolveBiomePacks(files: readonly BiomePackSource[]): { biomes: 
       problems.push(`Biome pack “${pack.packName}” can't find its base “${link ?? pack.basedOn}”; using temperate woodland.`);
       base = temperate;
     }
+    bases.set(path, base);
     const applied = applyBiomePack(base, pack, path);
     let biome = applied.biome;
     if (replaces) {
@@ -475,7 +459,7 @@ export function resolveBiomePacks(files: readonly BiomePackSource[]): { biomes: 
     return biome;
   };
   const biomes = [...parsed.keys()].map((p) => resolve(p, []));
-  return { biomes: biomes.sort((a, b) => a.label.localeCompare(b.label)), problems };
+  return { biomes: biomes.sort((a, b) => a.label.localeCompare(b.label)), problems, bases };
 }
 
 export function isBiomePackContent(content: string): boolean {
