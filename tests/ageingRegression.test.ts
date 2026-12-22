@@ -1,5 +1,7 @@
-// Ageing regression (takeover brief §8.1): ageing output must stay byte-identical to the
-// fixtures captured before engine profiles were introduced. Run with CAPTURE_AGEING=1 to record.
+// Ageing regression: ageing output must stay byte-identical to the fixtures. They were first
+// captured before engine profiles were introduced (takeover brief §8.1) and re-recorded once, on
+// purpose, for the refinement (docs/ageing-refinement-brief.md §12). Run with CAPTURE_AGEING=1
+// to record.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -37,7 +39,7 @@ const runAll = () =>
     result: ageName({ source: c.source, targetNames: PACKS[c.pack], buildScorer, depth: c.depth, count: 5, rng: mulberry32(c.seed) }),
   }));
 
-test("ageing regression: output matches the pre-takeover fixtures exactly", () => {
+test("ageing regression: output matches the fixtures exactly", () => {
   const actual = runAll();
   if (process.env.CAPTURE_AGEING) {
     writeFileSync(FIXTURE, JSON.stringify(actual, null, 2) + "\n");

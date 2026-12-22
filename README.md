@@ -116,8 +116,8 @@ Every focused place module, and each wild lands and seas and coasts module, has 
 - **books and writings:** chronicles, grimoires, law codes, and newspapers (*the Black Book of Fenwick*).
 
 ### advanced
-- **name ageing:** gives a place a history, shifting an old name into the language that came after it.
-- **name takeover:** adapts native names into the form an incoming language would make of them.
+- **name ageing:** gives a place a history, shifting an old name into the language that came after it. The name wears down and moves further from the original with each age.
+- **name takeover:** adapts native names into the form an incoming language would make of them. Each name keeps its first sound, where the incoming language can say it, and stays close to its own length.
 - **events and eras:** wars, treaties, risings, disasters, and ages (*Year Without Summer*).
 - **money and coins:** coins, currencies, notes, tokens, and nicknames (*Gold Noble*, *Tanner*).
 - **calendars and festivals:** months, weekdays, festivals, and full moons (*Hay Month*, *Wolf Moon*).

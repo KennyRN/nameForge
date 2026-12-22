@@ -11318,18 +11318,67 @@ var AGEING = {
   endingMinNames: 3,
   endingMinShare: 0.02,
   endingInventorySize: 30,
+  /** Refinement §9: an ending is dropped when a longer one accounts for this share of its names. */
+  endingTailShare: 0.8,
   /** §4: every move leaves at least this many vowel runs and letters. */
   minVowelRuns: 1,
   minLetters: 3,
   /** §4.1 M9: maximum weighted distance between replaced letters and the ending. */
   endingSnapMaxDistance: 1.5,
-  /** §5.2: weighted Levenshtein costs. */
-  cost: { insertDelete: 1, deleteDoubled: 0.2, vowelVowel: 0.5, consonantSameClass: 0.4, other: 1 },
+  /** §5.2: weighted Levenshtein costs, over sound units (refinement brief §2). */
+  cost: {
+    insertDelete: 1,
+    /** A letter beside its own double (gemination either way). */
+    doubled: 0.2,
+    /** h, or a vowel letter beside another vowel letter, coming or going. */
+    weak: 0.5,
+    /** Letters worn off the end of a word. */
+    finalLoss: 0.5,
+    /** Vowels: the same letter under a different accent; neighbours on i–e–a–o–u; any other pair. */
+    vowelSame: 0.1,
+    vowelNear: 0.35,
+    vowelFar: 0.7,
+    /** Consonants: close pairs (voicing, spelling variants); related pairs (lenition and the like). */
+    consonantClose: 0.3,
+    consonantRelated: 0.6,
+    /** A semivowel against its vowel (y/i, w/u). */
+    semivowel: 0.5,
+    other: 1,
+    /** A change to a word's first sound costs this many times as much. */
+    initialWeight: 2
+  },
+  /** Refinement §3: a vowel run only shifts to a target run within this distance of it. */
+  vowelShiftMaxDistance: 0.75,
+  /** Refinement §4: plausibility is multiplied by this for each cluster the target never uses. */
+  faultPenalty: 0.7,
+  /** Refinement §4: a letter pair the target never shows counts as avoided once the target's
+   *  letters would have been expected to show it this many times. */
+  avoidedExpectation: 2,
+  /** Refinement §3: a word's first vowel run (taken as the stressed one) only shifts this far. */
+  stressedVowelShiftMaxDistance: 0.5,
+  /** Refinement §5: a form this plausible is plausible enough; beyond it, plausibility adds nothing. */
+  plausibleEnough: 0.9,
+  /** Refinement §6: a word wears down by this share of its length each era, though no shorter
+   *  than the target's shorter words (the length a quarter of them are under). Each letter more
+   *  than `lengthSlack` over that costs `lengthPenalty`, and each under it `shortPenalty`, down
+   *  to `lengthFloor`. */
+  erosionPerEra: 0.05,
+  lengthSlack: 1,
+  lengthPenalty: 0.12,
+  shortPenalty: 0.2,
+  lengthFloor: 0.4,
+  /** Refinement §8: the recognisability an era aims for is `drift.start − drift.perEra × era`;
+   *  within `drift.band` of it is on target, and `drift.reach` beyond that scores nothing. */
+  drift: { start: 0.91, perEra: 0.0625, band: 0.05, reach: 0.25 },
+  /** Refinement §7: every word meets the form's recognisability floor by itself, and a word
+   *  under this many letters is held closer still, in proportion (a four-letter word may change
+   *  four-sevenths as much as the floor allows). */
+  shortWordLetters: 7,
   /** §5.3: w(e) = base + span × (e ÷ D). */
   eraWeight: { base: 0.2, span: 0.6 },
   /** §5.4: step limit against the previous era's form; R floor per depth at final filtering. */
   stepLimit: 0.5,
-  depthFloor: { 1: 0.7, 2: 0.55, 3: 0.4, 4: 0.3, 5: 0.15 },
+  depthFloor: { 1: 0.7, 2: 0.64, 3: 0.57, 4: 0.5, 5: 0.45 },
   /** §5.1 (deviation, approved): target names are scored by models that did not see them, in
    *  this many held-out folds, so the reference reflects how a new name scores. */
   heldOutFolds: 10,
@@ -11342,6 +11391,10 @@ var AGEING = {
   minPlausibility: 0.15,
   /** §7.2: diversity thresholds (normalised distance), first pass then fallback. */
   diversity: [0.25, 0.15],
+  /** Refinement §10: letters compared at the end of two forms for variety; the first pass only
+   *  takes names scoring within `varietyMargin` of the best. */
+  varietyTail: 3,
+  varietyMargin: 0.12,
   /** §7.2: fewer survivors than this triggers the notice. */
   noticeBelow: 3
 };
@@ -11363,16 +11416,37 @@ var TAKEOVER = {
   maxEndingAdditions: 1,
   maxVowelInsertions: 2,
   /** §2.1: native names generated at most this many times the batch size. */
-  nativeCapFactor: 3
+  nativeCapFactor: 3,
+  /** Refinement §6: letters a word may gain freely; each one beyond costs `lengthPenalty`, and
+   *  no word gains more than `maxGrowth`. A word already as long as the pack's long words (nine
+   *  in ten are shorter) takes no ending. */
+  freeGrowth: 2,
+  maxGrowth: 3,
+  lengthPenalty: 0.15,
+  lengthFloor: 0.4,
+  /** Refinement §9: one change of ending (M9 or M10) per word in one adoption. */
+  maxEndingChanges: 1
 };
 var VOWELS = new Set(Array.from("aeiouy\xE1\xE0\xE2\xE4\xE3\xE5\xE6\xE9\xE8\xEA\xEB\xED\xEC\xEE\xEF\xF3\xF2\xF4\xF6\xF5\xF8\u0153\xFA\xF9\xFB\xFC\xFD\xFF"));
-var CONSONANT_CLASSES = [
-  ["p", "b", "f", "v", "m", "w", "ph"],
-  ["t", "d", "th", "n", "l", "r", "s", "z"],
-  ["s", "z", "sh", "ch", "j", "x", "sch"],
-  ["c", "k", "g", "q", "ck", "gh", "ch", "qu", "x", "ng"],
-  ["w", "y", "h", "wh"]
-];
+var ALPHABET_FIT_CONSONANTS = { \u00F0: "th", \u00FE: "th" };
+var CLOSE_PAIRS = "p b|t d|k g|c g|c k|k ck|c ck|q k|q c|qu k|qu c|f v|s z|th t|th d|sh s|ch sh|ch j|j g|ph f|ph p|wh w|wh h|x s|x z|c s|c z|gh g|gh h|ng n|ng g|sch sh|sch s|y j|w v";
+var RELATED_PAIRS = "b v|p f|t s|t ch|d j|k ch|c ch|g y|g w|l r|m n|s r|x ch|x j|x sh|j h|j sh|j z|f h|b w|th s|th f|th z|h ch|qu g|d z|k h|g h|ck ch|sh j|z r";
+var CONSONANT_PAIRS = /* @__PURE__ */ new Map();
+for (const [list, cost] of [[CLOSE_PAIRS, AGEING.cost.consonantClose], [RELATED_PAIRS, AGEING.cost.consonantRelated]]) {
+  for (const pair2 of list.split("|")) {
+    const [a, b] = pair2.split(" ");
+    CONSONANT_PAIRS.set(`${a}|${b}`, cost);
+    CONSONANT_PAIRS.set(`${b}|${a}`, cost);
+  }
+}
+for (const [letter, fit] of Object.entries(ALPHABET_FIT_CONSONANTS)) {
+  CONSONANT_PAIRS.set(`${letter}|${fit}`, AGEING.cost.vowelSame);
+  CONSONANT_PAIRS.set(`${fit}|${letter}`, AGEING.cost.vowelSame);
+}
+function consonantCost(a, b) {
+  var _a9;
+  return a === b ? 0 : (_a9 = CONSONANT_PAIRS.get(`${a}|${b}`)) != null ? _a9 : AGEING.cost.other;
+}
 var ALPHABET_FIT = {
   \u00F0: "th",
   \u00FE: "th",
@@ -11406,9 +11480,12 @@ var ALPHABET_FIT = {
   \u00FF: "y"
 };
 var SEPARATOR = /[ \-']/;
-function sameClass(a, b) {
-  return CONSONANT_CLASSES.some((c) => c.includes(a) && c.includes(b));
-}
+var VOWEL_ORDER = { i: 0, y: 0, e: 1, a: 2, o: 3, u: 4 };
+var SEMIVOWELS = /* @__PURE__ */ new Set(["y|i", "i|y", "w|u", "u|w", "j|i", "i|j", "v|u", "u|v"]);
+var vowelBase = (ch) => {
+  const to = ALPHABET_FIT[ch];
+  return to && to.length === 1 ? to : ch;
+};
 function isVowelAt(chars, i) {
   const ch = chars[i];
   if (!VOWELS.has(ch)) return false;
@@ -11442,73 +11519,226 @@ function splitForm(form) {
   return form.split(/([ \-'])/).filter((p) => p.length > 0);
 }
 var isVowelLetter = (ch) => VOWELS.has(ch);
-function weightedDistance(a, b) {
-  const x = Array.from(a.replace(/[ \-']/g, ""));
-  const y = Array.from(b.replace(/[ \-']/g, ""));
+var unitCache = /* @__PURE__ */ new Map();
+function soundUnits(word) {
+  let units = unitCache.get(word);
+  if (!units) {
+    units = segment(word).flatMap((s) => s.units);
+    if (unitCache.size > 2e4) unitCache.clear();
+    unitCache.set(word, units);
+  }
+  return units;
+}
+function substitutionCost(p, q) {
+  var _a9, _b4;
+  if (p === q) return 0;
   const c = AGEING.cost;
-  const del = (i) => i > 0 && x[i - 1] === x[i] || i + 1 < x.length && x[i + 1] === x[i] ? c.deleteDoubled : c.insertDelete;
-  const sub = (p, q) => {
-    if (p === q) return 0;
-    if (isVowelLetter(p) && isVowelLetter(q)) return c.vowelVowel;
-    if (!isVowelLetter(p) && !isVowelLetter(q) && sameClass(p, q)) return c.consonantSameClass;
-    return c.other;
-  };
+  const pv = isVowelLetter(p);
+  const qv = isVowelLetter(q);
+  if (pv && qv) {
+    const a = vowelBase(p);
+    const b = vowelBase(q);
+    if (a === b) return c.vowelSame;
+    const gap = Math.abs(((_a9 = VOWEL_ORDER[a]) != null ? _a9 : 9) - ((_b4 = VOWEL_ORDER[b]) != null ? _b4 : 99));
+    return gap === 0 ? c.vowelSame : gap === 1 ? c.vowelNear : c.vowelFar;
+  }
+  if (!pv && !qv) return consonantCost(p, q);
+  return SEMIVOWELS.has(`${p}|${q}`) ? c.semivowel : c.other;
+}
+function presenceCost(u, i) {
+  const c = AGEING.cost;
+  const ch = u[i];
+  if (i > 0 && u[i - 1] === ch || i + 1 < u.length && u[i + 1] === ch) return c.doubled;
+  if (ch === "h") return c.weak;
+  if (isVowelLetter(ch) && (i > 0 && isVowelLetter(u[i - 1]) || i + 1 < u.length && isVowelLetter(u[i + 1]))) return c.weak;
+  return c.insertDelete;
+}
+function wordDistance(a, b, initialWeight, finalLoss = AGEING.cost.insertDelete) {
+  const x = soundUnits(a);
+  const y = soundUnits(b);
+  const del = x.map((_, i) => presenceCost(x, i) * (i === 0 ? initialWeight : 1));
+  const ins = y.map((_, j) => presenceCost(y, j) * (j === 0 ? initialWeight : 1));
   let prev = new Array(y.length + 1);
   prev[0] = 0;
-  for (let j = 1; j <= y.length; j++) prev[j] = prev[j - 1] + c.insertDelete;
+  for (let j = 1; j <= y.length; j++) prev[j] = prev[j - 1] + ins[j - 1];
   for (let i = 1; i <= x.length; i++) {
     const row = new Array(y.length + 1);
-    row[0] = prev[0] + del(i - 1);
+    row[0] = prev[0] + del[i - 1];
     for (let j = 1; j <= y.length; j++) {
-      row[j] = Math.min(prev[j] + del(i - 1), row[j - 1] + c.insertDelete, prev[j - 1] + sub(x[i - 1], y[j - 1]));
+      const lost = j === y.length && i > 1 ? Math.min(del[i - 1], finalLoss) : del[i - 1];
+      const sub = substitutionCost(x[i - 1], y[j - 1]) * (i === 1 && j === 1 ? initialWeight : 1);
+      row[j] = Math.min(prev[j] + lost, row[j - 1] + ins[j - 1], prev[j - 1] + sub);
     }
     prev = row;
   }
   return prev[y.length];
 }
-function normalisedDistance(a, b) {
-  const longer = Math.max(letterCount(a), letterCount(b));
-  return longer === 0 ? 0 : weightedDistance(a, b) / longer;
+var formWords = (form) => form.split(/[ \-']+/).filter((w) => w.length > 0);
+function weightedDistance(a, b, wear = true) {
+  const x = formWords(a);
+  const y = formWords(b);
+  const finalLoss = wear ? AGEING.cost.finalLoss : AGEING.cost.insertDelete;
+  if (x.length !== y.length) return wordDistance(x.join(""), y.join(""), 1, finalLoss);
+  let total = 0;
+  for (let i = 0; i < x.length; i++) total += wordDistance(x[i], y[i], AGEING.cost.initialWeight, finalLoss);
+  return total;
 }
-function recognisability(a, b) {
-  return Math.max(0, 1 - normalisedDistance(a, b));
+function normalisedDistance(a, b, wear = true) {
+  const longer = Math.max(letterCount(a), letterCount(b));
+  return longer === 0 ? 0 : weightedDistance(a, b, wear) / longer;
+}
+function recognisability(a, b, wear = true) {
+  return Math.max(0, 1 - normalisedDistance(a, b, wear));
+}
+function wordFloor(floor, letters2) {
+  return 1 - (1 - floor) * Math.min(1, letters2 / AGEING.shortWordLetters);
+}
+function wordsRecognisable(a, b, floor, wear = true) {
+  const x = formWords(a);
+  const y = formWords(b);
+  if (x.length !== y.length) return recognisability(a, b, wear) >= floor;
+  return x.every((word, i) => recognisability(word, y[i], wear) >= wordFloor(floor, Array.from(word).length) - 1e-9);
+}
+function clusterFaults(word, inv) {
+  var _a9, _b4;
+  const cl = inv.clusters;
+  if (!cl) return [];
+  const segs = segment(word);
+  if (segs.length === 0) return [];
+  const faults = [];
+  for (const ch of new Set(Array.from(word))) if (!inv.letters.has(ch)) faults.push(`!${ch}`);
+  const onset = segs[0].vowel ? "" : segs[0].units.join("");
+  if (!(segs[0].units.length === 1 && !segs[0].vowel ? cl.firstUnits.has(onset) : cl.onsets.has(onset))) faults.push(`^${onset}`);
+  const last = segs[segs.length - 1];
+  const coda = last.vowel ? "" : last.units.join("");
+  if (segs.length > 1 || last.vowel) {
+    if (!(last.units.length === 1 && !last.vowel ? cl.lastUnits.has(coda) : cl.codas.has(coda))) faults.push(`${coda}$`);
+  }
+  const letters2 = Array.from(word);
+  if (letters2.length >= 2 && cl.pairTotal > 0) {
+    const expected = (a, b) => {
+      var _a10, _b5;
+      return ((_a10 = cl.pairFirst.get(a)) != null ? _a10 : 0) * ((_b5 = cl.pairSecond.get(b)) != null ? _b5 : 0) / cl.pairTotal;
+    };
+    const x = letters2[letters2.length - 2];
+    const y = letters2[letters2.length - 1];
+    if (!cl.lastPairs.has(x + y) && ((_a9 = cl.lastLetters.get(y)) != null ? _a9 : 0) * ((_b4 = cl.pairFirst.get(x)) != null ? _b4 : 0) / cl.pairTotal >= AGEING.avoidedExpectation) {
+      faults.push(`\u2026${x}${y}$`);
+    }
+    for (let i = 1; i < letters2.length; i++) {
+      const pair2 = letters2[i - 1] + letters2[i];
+      if (!cl.pairs.has(pair2) && expected(letters2[i - 1], letters2[i]) >= AGEING.avoidedExpectation && !faults.includes(`\u2026${pair2}\u2026`)) {
+        faults.push(`\u2026${pair2}\u2026`);
+      }
+    }
+  }
+  segs.forEach((seg, i) => {
+    if (!seg.vowel) return;
+    const run = seg.units.join("");
+    if (!cl.runs.has(run)) faults.push(`~${run}`);
+    else if (i === 0 && !cl.firstRuns.has(run)) faults.push(`^~${run}`);
+  });
+  for (let i = 1; i < segs.length - 1; i++) {
+    if (segs[i].vowel) continue;
+    const units = segs[i].units;
+    const cluster = units.join("");
+    if (cl.medials.has(cluster)) continue;
+    let splits = false;
+    for (let k = 0; k <= units.length && !splits; k++) {
+      splits = cl.codas.has(units.slice(0, k).join("")) && cl.onsets.has(units.slice(k).join(""));
+    }
+    if (!splits) faults.push(cluster);
+  }
+  return faults;
 }
 function buildInventory(targetNames, extraEndings = []) {
-  var _a9, _b4, _c3;
+  var _a9, _b4, _c3, _d3, _e3;
   const names = targetNames.map((n) => n.trim().toLowerCase()).filter((n) => n.length > 0);
   const vowelCounts = /* @__PURE__ */ new Map();
   const consonantUnits = /* @__PURE__ */ new Set();
   const letters2 = /* @__PURE__ */ new Set();
   const endingCounts = /* @__PURE__ */ new Map();
+  const clusters = {
+    onsets: /* @__PURE__ */ new Set(),
+    codas: /* @__PURE__ */ new Set(),
+    medials: /* @__PURE__ */ new Set(),
+    runs: /* @__PURE__ */ new Set(),
+    firstRuns: /* @__PURE__ */ new Set(),
+    firstUnits: /* @__PURE__ */ new Set(),
+    lastUnits: /* @__PURE__ */ new Set(),
+    pairs: /* @__PURE__ */ new Set(),
+    lastPairs: /* @__PURE__ */ new Set(),
+    pairFirst: /* @__PURE__ */ new Map(),
+    pairSecond: /* @__PURE__ */ new Map(),
+    pairTotal: 0,
+    lastLetters: /* @__PURE__ */ new Map()
+  };
+  const lengths = [];
   for (const name of names) {
     for (const ch of Array.from(name)) if (!SEPARATOR.test(ch)) letters2.add(ch);
     const words = splitForm(name).filter((p) => !SEPARATOR.test(p));
     for (const word of words) {
-      for (const seg of segment(word)) {
+      const segs = segment(word);
+      segs.forEach((seg, i) => {
+        var _a10;
         if (seg.vowel) {
           const run = seg.units.join("");
-          vowelCounts.set(run, ((_a9 = vowelCounts.get(run)) != null ? _a9 : 0) + 1);
+          vowelCounts.set(run, ((_a10 = vowelCounts.get(run)) != null ? _a10 : 0) + 1);
+          clusters.runs.add(run);
+          if (i === 0) clusters.firstRuns.add(run);
         } else {
           for (const u of seg.units) consonantUnits.add(u);
+          if (i > 0 && i < segs.length - 1) clusters.medials.add(seg.units.join(""));
         }
+      });
+      if (segs.length === 0) continue;
+      const wordLetters = Array.from(word);
+      for (let i = 1; i < wordLetters.length; i++) {
+        const a = wordLetters[i - 1];
+        const b = wordLetters[i];
+        clusters.pairs.add(a + b);
+        clusters.pairFirst.set(a, ((_a9 = clusters.pairFirst.get(a)) != null ? _a9 : 0) + 1);
+        clusters.pairSecond.set(b, ((_b4 = clusters.pairSecond.get(b)) != null ? _b4 : 0) + 1);
+        clusters.pairTotal++;
       }
+      if (wordLetters.length >= 2) clusters.lastPairs.add(wordLetters[wordLetters.length - 2] + wordLetters[wordLetters.length - 1]);
+      const finalLetter = wordLetters[wordLetters.length - 1];
+      clusters.lastLetters.set(finalLetter, ((_c3 = clusters.lastLetters.get(finalLetter)) != null ? _c3 : 0) + 1);
+      if (!segs[0].vowel) clusters.firstUnits.add(segs[0].units[0]);
+      const lastSeg = segs[segs.length - 1];
+      if (!lastSeg.vowel) clusters.lastUnits.add(lastSeg.units[lastSeg.units.length - 1]);
+      lengths.push(wordLetters.length);
+      clusters.onsets.add(segs[0].vowel ? "" : segs[0].units.join(""));
+      const last2 = segs[segs.length - 1];
+      clusters.codas.add(last2.vowel ? "" : last2.units.join(""));
     }
-    const last = Array.from((_b4 = words[words.length - 1]) != null ? _b4 : "");
+    const last = Array.from((_d3 = words[words.length - 1]) != null ? _d3 : "");
     const seen = /* @__PURE__ */ new Set();
     for (const len of AGEING.endingLengths) {
       if (last.length < len) continue;
       const ending = last.slice(-len).join("");
       if (seen.has(ending)) continue;
       seen.add(ending);
-      endingCounts.set(ending, ((_c3 = endingCounts.get(ending)) != null ? _c3 : 0) + 1);
+      endingCounts.set(ending, ((_e3 = endingCounts.get(ending)) != null ? _e3 : 0) + 1);
     }
   }
   const byCount = (m) => [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const vowelRuns = byCount(vowelCounts).slice(0, AGEING.vowelRunInventorySize).map(([r]) => r);
   const minNames = Math.max(AGEING.endingMinNames, AGEING.endingMinShare * names.length);
-  const endings = byCount(endingCounts).filter(([, n]) => n >= minNames).slice(0, AGEING.endingInventorySize).map(([e]) => e);
+  const tailOfLonger = (ending, n) => {
+    for (const [other, m] of endingCounts) {
+      if (other.length === ending.length + 1 && other.endsWith(ending) && m >= AGEING.endingTailShare * n) return true;
+    }
+    return false;
+  };
+  const endings = byCount(endingCounts).filter(([e, n]) => n >= minNames && !tailOfLonger(e, n)).slice(0, AGEING.endingInventorySize).map(([e]) => e);
   for (const e of extraEndings.map((x) => x.toLowerCase())) if (!endings.includes(e)) endings.push(e);
-  return { vowelRuns, consonantUnits, letters: letters2, endings };
+  lengths.sort((a, b) => a - b);
+  return { vowelRuns, consonantUnits, letters: letters2, endings, clusters, lengths };
+}
+function lengthAt(inv, share2) {
+  const l = inv.lengths;
+  return l && l.length > 0 ? l[Math.min(l.length - 1, Math.floor(share2 * l.length))] : void 0;
 }
 var AGEING_MOVES = /* @__PURE__ */ new Set(["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9"]);
 var TAKEOVER_MOVES = /* @__PURE__ */ new Set(["M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11"]);
@@ -11517,20 +11747,33 @@ function firstUnit(segments) {
   return (_b4 = (_a9 = segments[0]) == null ? void 0 : _a9.units[0]) != null ? _b4 : "";
 }
 function valid(before, after, firstMayChange) {
+  var _a9;
   if (Array.from(after).length < AGEING.minLetters) return false;
+  if (/(.)\1\1/u.test(after)) return false;
+  const stutter = (_a9 = /(.{2,})\1/u.exec(after)) == null ? void 0 : _a9[0];
+  if (stutter && !join(before).includes(stutter)) return false;
   const segs = segment(after);
   if (segs.filter((s) => s.vowel).length < AGEING.minVowelRuns) return false;
   return firstMayChange || firstUnit(segs) === firstUnit(before);
 }
 var clone = (segments) => segments.map((s) => ({ vowel: s.vowel, units: [...s.units] }));
 function wordVariants(word, inv, moves = AGEING_MOVES) {
+  var _a9;
   const segs = segment(word);
   const out = /* @__PURE__ */ new Map();
+  const faults = inv.clusters ? new Set(clusterFaults(word, inv)) : void 0;
   const add2 = (move, result, firstMayChange = false) => {
     if (!moves.has(move)) return;
-    if (result !== word && !out.has(result) && valid(segs, result, firstMayChange)) out.set(result, move);
+    if (result === word || out.has(result) || !valid(segs, result, firstMayChange)) return;
+    if (faults) {
+      const after = clusterFaults(result, inv);
+      if (after.length >= faults.size && after.some((f) => !faults.has(f))) return;
+    }
+    out.set(result, move);
   };
   const vowelIdx = segs.map((s, i) => s.vowel ? i : -1).filter((i) => i >= 0);
+  const firstSound = segs[0] ? segs[0].vowel ? `^~${segs[0].units.join("")}` : `^${segs[0].units.join("")}` : "";
+  const firstFree = !faults || faults.has(firstSound) || ((_a9 = segs[0]) == null ? void 0 : _a9.vowel) === true && faults.has(firstSound.slice(1));
   add2("M1", join(segs.slice(0, -1)));
   add2("M2", join(segs.slice(0, -2)));
   for (const i of vowelIdx.slice(1, -1)) add2("M3", join(segs.filter((_, j) => j !== i)));
@@ -11538,6 +11781,9 @@ function wordVariants(word, inv, moves = AGEING_MOVES) {
     const run = segs[i].units.join("");
     for (const r of inv.vowelRuns) {
       if (r === run) continue;
+      if (i === 0 && !firstFree) break;
+      const reach = i === vowelIdx[0] ? AGEING.stressedVowelShiftMaxDistance : AGEING.vowelShiftMaxDistance;
+      if (wordDistance(run, r, 1) > reach) continue;
       const next = clone(segs);
       next[i].units = Array.from(r);
       add2("M4", join(next), i === 0);
@@ -11555,12 +11801,16 @@ function wordVariants(word, inv, moves = AGEING_MOVES) {
     if (s.vowel) return;
     s.units.forEach((unit, k) => {
       for (const other of inv.consonantUnits) {
-        if (other === unit || !sameClass(unit, other)) continue;
+        if (other === unit) continue;
+        const cost = consonantCost(unit, other);
+        if (cost >= AGEING.cost.other) continue;
+        if (i === 0 && k === 0 && (!firstFree || cost > AGEING.cost.consonantClose)) continue;
         const next = clone(segs);
         next[i].units[k] = other;
         add2("M6", join(next), i === 0 && k === 0);
       }
       if (s.units.length >= 2) {
+        if (i === 0 && k === 0 && !firstFree) return;
         const next = clone(segs);
         next[i].units.splice(k, 1);
         add2("M7", join(next), i === 0 && k === 0);
@@ -11571,12 +11821,14 @@ function wordVariants(word, inv, moves = AGEING_MOVES) {
   for (let i = 1; i < chars.length; i++) {
     if (chars[i] === chars[i - 1] && !isVowelAt(chars, i)) add2("M8", [...chars.slice(0, i), ...chars.slice(i + 1)].join(""));
   }
-  for (let n = 1; n <= 3 && n <= segs.length; n++) {
+  for (let n = 1; n <= 3 && n <= segs.length - 2; n++) {
     const replaced = join(segs.slice(-n));
     const stem = join(segs.slice(0, -n));
+    const replacedVowel = segs[segs.length - n].vowel;
     for (const ending of inv.endings) {
       if (ending === replaced) continue;
-      if (weightedDistance(replaced, ending) <= AGEING.endingSnapMaxDistance) add2("M9", stem + ending);
+      if (isVowelAt(Array.from(ending), 0) !== replacedVowel) continue;
+      if (wordDistance(replaced, ending, 1) <= AGEING.endingSnapMaxDistance) add2("M9", stem + ending);
     }
   }
   if (moves.has("M10")) {
@@ -11595,7 +11847,7 @@ function wordVariants(word, inv, moves = AGEING_MOVES) {
         }
       }
     });
-    if (segs.length > 0 && !segs[0].vowel && segs[0].units.length >= 2) {
+    if (segs.length > 0 && !segs[0].vowel && segs[0].units.length >= 2 && firstFree) {
       for (const run of inv.vowelRuns) add2("M11", run + word, true);
     }
   }
@@ -11664,26 +11916,33 @@ function sampleBeam(items, k, rng, temperature) {
   return chosen;
 }
 function plausibilityScorer(targetNames, buildScorer) {
+  const words = (form) => splitForm(form).filter((p) => !SEPARATOR.test(p));
   const meanScore = (scoreWord, form) => {
-    const words = splitForm(form).filter((p) => !SEPARATOR.test(p));
-    return words.reduce((sum, w) => sum + scoreWord(w), 0) / Math.max(1, words.length);
+    const w = words(form);
+    return w.reduce((sum, x) => sum + scoreWord(x), 0) / Math.max(1, w.length);
   };
   const fullScorer = buildScorer(targetNames);
-  const formScore = (form) => meanScore(fullScorer, form);
   const lowerTargets = targetNames.map((n) => n.trim().toLowerCase());
+  const foldOf = /* @__PURE__ */ new Map();
+  for (const name of lowerTargets) if (!foldOf.has(name)) foldOf.set(name, foldOf.size % AGEING.heldOutFolds);
+  const heldOutWord = /* @__PURE__ */ new Map();
   const targetScores = [];
   for (let fold = 0; fold < AGEING.heldOutFolds; fold++) {
-    const held = lowerTargets.filter((_, i) => i % AGEING.heldOutFolds === fold);
+    const held = [...foldOf].filter(([, f]) => f === fold).map(([name]) => name);
     if (held.length === 0) continue;
-    const scorer = buildScorer(targetNames.filter((_, i) => i % AGEING.heldOutFolds !== fold));
-    for (const name of held) targetScores.push(meanScore(scorer, name));
+    const scorer = buildScorer(targetNames.filter((_, i) => foldOf.get(lowerTargets[i]) !== fold));
+    for (const name of held) {
+      targetScores.push(meanScore(scorer, name));
+      for (const w of words(name)) if (!heldOutWord.has(w)) heldOutWord.set(w, scorer);
+    }
   }
   targetScores.sort((a, b) => a - b);
-  const pCache = /* @__PURE__ */ new Map();
-  return (form) => {
-    let p = pCache.get(form);
+  const wordCache = /* @__PURE__ */ new Map();
+  const wordPlausibility = (word) => {
+    var _a9;
+    let p = wordCache.get(word);
     if (p === void 0) {
-      const s = formScore(form);
+      const s = ((_a9 = heldOutWord.get(word)) != null ? _a9 : fullScorer)(word);
       let lo = 0;
       let hi = targetScores.length;
       while (lo < hi) {
@@ -11692,9 +11951,35 @@ function plausibilityScorer(targetNames, buildScorer) {
         else hi = mid;
       }
       p = lo / targetScores.length;
+      wordCache.set(word, p);
+    }
+    return p;
+  };
+  const pCache = /* @__PURE__ */ new Map();
+  return (form) => {
+    let p = pCache.get(form);
+    if (p === void 0) {
+      const each = words(form).map(wordPlausibility);
+      p = each.length === 0 ? 0 : (Math.min(...each) + each.reduce((a, b) => a + b, 0) / each.length) / 2;
       pCache.set(form, p);
     }
     return p;
+  };
+}
+function faultScorer(inv) {
+  const cache = /* @__PURE__ */ new Map();
+  return (form) => {
+    let n = 0;
+    for (const part of splitForm(form)) {
+      if (SEPARATOR.test(part)) continue;
+      let c = cache.get(part);
+      if (c === void 0) {
+        c = clusterFaults(part, inv).length;
+        cache.set(part, c);
+      }
+      n += c;
+    }
+    return n === 0 ? 1 : Math.pow(AGEING.faultPenalty, n);
   };
 }
 function beamSearch(source, initial, profile, inputRng) {
@@ -11712,16 +11997,17 @@ function beamSearch(source, initial, profile, inputRng) {
             if (!seen.has(next.form)) seen.set(next.form, { item: entry.item, form: next.form, state: next.state });
           }
         }
-        const scored = [...seen.values()].map((e) => [e, profile.score(e.form, w)]);
+        const scored = [...seen.values()].map((e) => [e, profile.score(e.form, w, era)]);
         working = sampleBeam(scored, profile.beamWidth, rng, profile.temperature);
       }
       const limit = profile.stepLimit;
-      beam = working.filter((e) => limit === void 0 || recognisability(e.item.form, e.form) >= limit).map((e) => ({ form: e.form, trail: [...e.item.trail, e.form], state: e.state }));
+      beam = working.filter((e) => limit === void 0 || recognisability(e.item.form, e.form) >= limit).filter((e) => !profile.eraAllows || profile.eraAllows(e.item, e.form)).map((e) => ({ form: e.form, trail: [...e.item.trail, e.form], state: e.state }));
     }
     pool3.push(...beam);
   }
   return pool3;
 }
+var NEAREST_NOTICE = "None of these sounds much like the target pack yet. Try a deeper age or a different target pack.";
 function ageName(input) {
   const sourceError = validateSource(input.source);
   if (sourceError) throw new Error(sourceError);
@@ -11742,12 +12028,37 @@ function ageName(input) {
     }
     return r;
   };
-  const score = (form, w) => w * plausibility(form) + (1 - w) * rSource(form);
+  const faultFit = faultScorer(inv);
+  const short = lengthAt(inv, 0.25);
+  const sourceLengths = formWords(source).map((w) => Array.from(w).length);
+  const lengthFit = (form, era) => {
+    if (short === void 0) return 1;
+    const words = formWords(form);
+    let fit = 0;
+    words.forEach((word, i) => {
+      var _a9;
+      const from = (_a9 = sourceLengths[i]) != null ? _a9 : Array.from(word).length;
+      const ideal = Math.max(from * (1 - AGEING.erosionPerEra * era), Math.min(from, short));
+      const gap = Array.from(word).length - ideal;
+      const off = Math.max(0, Math.abs(gap) - AGEING.lengthSlack);
+      fit += Math.max(AGEING.lengthFloor, 1 - (gap < 0 ? AGEING.shortPenalty : AGEING.lengthPenalty) * off);
+    });
+    return fit / Math.max(1, words.length);
+  };
+  const enough = (p) => Math.min(1, p / AGEING.plausibleEnough);
+  const driftFit = (form, era) => {
+    const aim = AGEING.drift.start - AGEING.drift.perEra * era;
+    const off = Math.max(0, Math.abs(rSource(form) - aim) - AGEING.drift.band);
+    return 1 - Math.min(1, off / AGEING.drift.reach);
+  };
+  const score = (form, w, era) => w * enough(plausibility(form)) * faultFit(form) * lengthFit(form, era) + (1 - w) * driftFit(form, era);
+  const floor = AGEING.depthFloor[depth];
+  const withinFloors = (form) => rSource(form) >= floor && wordsRecognisable(source, form, floor);
   const variantCache = /* @__PURE__ */ new Map();
   const variants = (form) => {
     let v = variantCache.get(form);
     if (!v) {
-      v = formVariants(form, inv);
+      v = formVariants(form, inv).filter(withinFloors);
       variantCache.set(form, v);
     }
     return v;
@@ -11763,6 +12074,8 @@ function ageName(input) {
       temperature: AGEING.temperature,
       weight: (era) => eraWeight(era, depth),
       stepLimit: AGEING.stepLimit,
+      // Refinement §8: a name only moves away from its origin, and never returns to an earlier form.
+      eraAllows: (start, form) => form === start.form || rSource(form) <= rSource(start.form) + 1e-9 && !start.trail.includes(form),
       startForm: (form) => alphabetFit(form, inv.letters),
       expand: (form) => variants(form).map((f) => ({ form: f, state: void 0 })),
       score
@@ -11770,26 +12083,36 @@ function ageName(input) {
     input.rng
   );
   const finalW = eraWeight(depth, depth);
-  const floor = AGEING.depthFloor[depth];
-  const best = /* @__PURE__ */ new Map();
-  for (const item2 of pool3) {
-    if (item2.form === source) continue;
-    if (rSource(item2.form) < floor) continue;
-    if (plausibility(item2.form) < AGEING.minPlausibility) continue;
-    if (Array.from(item2.form).some((ch) => !SEPARATOR.test(ch) && !inv.letters.has(ch))) continue;
-    const s = score(item2.form, finalW);
-    const existing = best.get(item2.form);
-    if (!existing || s > existing.score) best.set(item2.form, { ...item2, score: s });
+  const filter = (minPlausibility) => {
+    const kept = /* @__PURE__ */ new Map();
+    for (const item2 of pool3) {
+      if (item2.form === source) continue;
+      if (!withinFloors(item2.form)) continue;
+      if (plausibility(item2.form) < minPlausibility) continue;
+      if (Array.from(item2.form).some((ch) => !SEPARATOR.test(ch) && !inv.letters.has(ch))) continue;
+      const s = score(item2.form, finalW, depth);
+      const existing = kept.get(item2.form);
+      if (!existing || s > existing.score) kept.set(item2.form, { ...item2, score: s });
+    }
+    return kept;
+  };
+  let best = filter(AGEING.minPlausibility);
+  const nearest = best.size === 0;
+  if (nearest) {
+    best = filter(0);
+    for (const item2 of best.values()) item2.score = rSource(item2.form) + 0.01 * faultFit(item2.form);
   }
   const ranked = [...best.values()].sort((a, b) => b.score - a.score || a.form.localeCompare(b.form));
   const selected = [];
-  for (const threshold of AGEING.diversity) {
+  const tail = (form) => Array.from(form).slice(-AGEING.varietyTail).join("");
+  AGEING.diversity.forEach((threshold, pass) => {
     for (const c of ranked) {
       if (selected.length >= count) break;
       if (selected.includes(c)) continue;
+      if (pass === 0 && (c.score < ranked[0].score - AGEING.varietyMargin || selected.some((s) => tail(s.form) === tail(c.form)))) continue;
       if (selected.every((s) => normalisedDistance(s.form, c.form) >= threshold)) selected.push(c);
     }
-  }
+  });
   for (const c of ranked) {
     if (selected.length >= count) break;
     if (!selected.includes(c)) selected.push(c);
@@ -11801,7 +12124,7 @@ function ageName(input) {
     plausibility: plausibility(c.form),
     recognisability: rSource(c.form)
   }));
-  const notice = candidates.length < AGEING.noticeBelow ? `Only ${candidates.length} candidates survived. Try a lower depth or a different target pack.` : void 0;
+  const notice = nearest && candidates.length > 0 ? NEAREST_NOTICE : candidates.length < AGEING.noticeBelow ? `Only ${candidates.length} candidates survived. Try a lower depth or a different target pack.` : void 0;
   return { candidates, notice };
 }
 function prepareTakeoverTarget(targetNames, buildScorer, extraEndings) {
@@ -11818,12 +12141,13 @@ function prepareTakeoverTarget(targetNames, buildScorer, extraEndings) {
     }
     return v;
   };
-  return { inv, plausibility: plausibilityScorer(targetNames, buildScorer), wordVariants: variantsOf };
+  return { inv, plausibility: plausibilityScorer(targetNames, buildScorer), wordVariants: variantsOf, faultFit: faultScorer(inv) };
 }
 function isPassthroughWord(word) {
   return !SEPARATOR.test(word) && Array.from(word).length < TAKEOVER.passthroughBelow;
 }
 function adoptName(input) {
+  var _a9;
   const target = "inv" in input.target ? input.target : prepareTakeoverTarget(input.target.targetNames, input.target.buildScorer, input.target.extraEndings);
   const native = input.native.trim().replace(/\s+/g, " ");
   if (!/^[\p{L} \-']+$/u.test(native)) return null;
@@ -11839,16 +12163,41 @@ function adoptName(input) {
   const R = (form) => {
     let r = rCache.get(form);
     if (r === void 0) {
-      r = recognisability(sourceContent, content(form));
+      r = recognisability(sourceContent, content(form), false);
       rCache.set(form, r);
     }
     return r;
   };
-  const score = (form, w) => w * P(form) + (1 - w) * R(form);
+  const faultFit = (_a9 = target.faultFit) != null ? _a9 : () => 1;
+  const long = lengthAt(inv, 0.9);
+  const sourceLengths = formWords(sourceContent).map((w) => Array.from(w).length);
+  const lengthFit = (form) => {
+    const words = formWords(content(form));
+    let fit = 0;
+    words.forEach((word, i) => {
+      var _a10;
+      const from = (_a10 = sourceLengths[i]) != null ? _a10 : 0;
+      const length = Array.from(word).length;
+      const over = Math.max(0, length - from - TAKEOVER.freeGrowth) + (long === void 0 ? 0 : Math.max(0, length - Math.max(long, from)));
+      fit += Math.max(TAKEOVER.lengthFloor, 1 - TAKEOVER.lengthPenalty * over);
+    });
+    return fit / Math.max(1, words.length);
+  };
+  const enough = (p) => Math.min(1, p / AGEING.plausibleEnough);
+  const score = (form, w) => w * enough(P(form)) * faultFit(content(form)) * lengthFit(form) + (1 - w) * R(form);
+  const floorCache = /* @__PURE__ */ new Map();
+  const withinFloors = (form) => {
+    let ok = floorCache.get(form);
+    if (ok === void 0) {
+      ok = R(form) >= TAKEOVER.minRecognisability && wordsRecognisable(sourceContent, content(form), TAKEOVER.minRecognisability, false);
+      floorCache.set(form, ok);
+    }
+    return ok;
+  };
   const zeros = () => nativeParts.map(() => 0);
   const pool3 = beamSearch(
     source,
-    { added: zeros(), inserted: zeros(), moves: [] },
+    { added: zeros(), inserted: zeros(), endings: zeros(), moves: [] },
     {
       eras: TAKEOVER.eras,
       stepsPerEra: TAKEOVER.stepsPerEra,
@@ -11864,12 +12213,14 @@ function adoptName(input) {
         inv,
         TAKEOVER_MOVES,
         isPassthroughWord,
-        (part, move) => move === "M10" ? state.added[part] < TAKEOVER.maxEndingAdditions : move === "M11" ? state.inserted[part] < TAKEOVER.maxVowelInsertions : true,
+        (part, move) => move === "M10" ? state.added[part] < TAKEOVER.maxEndingAdditions && state.endings[part] < TAKEOVER.maxEndingChanges && (long === void 0 || Array.from(nativeParts[part]).length < long) : move === "M9" ? state.endings[part] < TAKEOVER.maxEndingChanges : move === "M11" ? state.inserted[part] < TAKEOVER.maxVowelInsertions : true,
         target.wordVariants
-      ).map((v) => {
-        const added = v.move === "M10" ? state.added.map((n, i) => i === v.part ? n + 1 : n) : state.added;
-        const inserted = v.move === "M11" ? state.inserted.map((n, i) => i === v.part ? n + 1 : n) : state.inserted;
-        return { form: v.form, state: { added, inserted, moves: [...state.moves, v.move] } };
+      ).filter((v) => withinFloors(v.form)).map((v) => {
+        const bump = (counts) => counts.map((n, i) => i === v.part ? n + 1 : n);
+        const added = v.move === "M10" ? bump(state.added) : state.added;
+        const inserted = v.move === "M11" ? bump(state.inserted) : state.inserted;
+        const endings = v.move === "M9" || v.move === "M10" ? bump(state.endings) : state.endings;
+        return { form: v.form, state: { added, inserted, endings, moves: [...state.moves, v.move] } };
       }),
       score
     },
@@ -11879,7 +12230,11 @@ function adoptName(input) {
   let bestScore = -Infinity;
   for (const item2 of pool3) {
     if (item2.form === source) continue;
-    if (R(item2.form) < TAKEOVER.minRecognisability) continue;
+    if (!withinFloors(item2.form)) continue;
+    if (formWords(content(item2.form)).some((w, i) => {
+      var _a10;
+      return Array.from(w).length > ((_a10 = sourceLengths[i]) != null ? _a10 : 0) + TAKEOVER.maxGrowth;
+    })) continue;
     if (P(item2.form) < TAKEOVER.minPlausibility) continue;
     if (Array.from(content(item2.form)).some((ch) => !SEPARATOR.test(ch) && !inv.letters.has(ch))) continue;
     const s = score(item2.form, TAKEOVER.pWeight);
