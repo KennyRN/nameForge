@@ -779,3 +779,17 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    - a compound join that doubles a vowel letter ("Coveend") needs a better join or no compound;
    - the river words in street shapes: "Runnel" came twice in ten French names, so check that street shapes draw from each culture's waters words (§29), not one shared pool.
 4. **Group 2 carries on:** inns, then buildings, then monuments, one commit each, with stopping allowed after any of them. Inns need a kind function that keeps inn, tavern, eating, wayhouse and rest, and drops club and bar (§35.1).
+
+## 37. Amendment, 22 December 2026: after the square words
+
+1. **Accepted:**
+   - the square words per culture, and the fallback for cultures not named;
+   - the 371 default changes, all in streets, squares and settlement sections;
+   - the kind argument for `scripts/checks/sample.ts`.
+2. **Close is out for now.** It suits British and Scottish squares (a cathedral close), but the monument test reads any name ending in a junction word as a junction. Held for 5D: make that test era-aware, then offer Close to Norman & British, British and Scottish.
+3. **Urban river words are fixed now, not in 5D.** §36.3's second item moves forward, so that inns and buildings don't inherit it. The square samples by river give "Court Beside the Ripple", "Market Below the Spate", "Yard Beside the Eddy", "Race Green", "Wash Green" and "Runnel Market". Ripple, Spate, Eddy and Wash describe how water moves, not a place a square or an inn can stand beside. Race and Runnel are real but obscure, and Runnel keeps repeating.
+   - Urban shapes by river draw from **standing features**: Ford, Bridge, Weir, Mill, Quay, Wharf, Ferry, Bank, Brook, Stream, Water, Pool, Steps, Strand, and the culture's own dialect words where §30.2 allows (Beck, Burn, Bourne).
+   - Each culture reaches at least six of them, from its waters words (§29) where they fit.
+   - Motion words (Ripple, Spate, Eddy, Wash, Race, Runnel, Rill, Torrent) stay out of urban shapes. Wilds and waters keep them.
+   - This changes only states with extras. Commit it on its own.
+4. **Inns:** the plan hook gives each plan its overall chance across all four draw steps (culture, era, English signs, culture shapes), not only its weight within one step. The kind comes from the name's kind wherever a shape has no `kinds` field.
