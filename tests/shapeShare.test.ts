@@ -40,8 +40,8 @@ test("shape share: no module has more cells over the one-fifth limit than the ra
   assert.deepEqual(grown.map(([module, list]) => `${module} ${list.length} > ${S.over[module] ?? 0}`), []);
 });
 
-test("shape share: the limit is a fifth and the held modules are the place and urban ones", () => {
+test("shape share: the limit is a fifth, and no module is held (brief 8 §44, 5D: the place and urban modules are measured too)", () => {
   assert.equal(S.limit, 20);
   assert.equal(S.seeds, 40);
-  assert.ok(D.styleHeld.includes("innNames") && !D.styleHeld.includes("deityNames"));
+  assert.deepEqual(D.styleHeld, []);
 });

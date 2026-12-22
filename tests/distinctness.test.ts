@@ -159,8 +159,8 @@ test("distinctness: under high fantasy the pairs over their limit (40%, siblings
   assert.deepEqual(grown.map(([module, list]) => `${module} ${list.length} > ${STYLE.styleOverLimit[module] ?? 0}`), [], "pairs over the high-fantasy limit grew");
 });
 
-test("distinctness: the style limits are set, looser than the pair limit, and the held modules are place and urban ones", () => {
+test("distinctness: the style limits are set, looser than the pair limit, and no module is held (brief 8 §44, 5D)", () => {
   assert.ok(STYLE.styleLimit > D.pairLimit && STYLE.styleLimit <= 40 && STYLE.styleSiblingLimit <= 60 && STYLE.styleSiblingLimit > STYLE.styleLimit);
   assert.deepEqual(STYLE.styleSeeds, Array.from({ length: 15 }, (_, i) => i + 1));
-  assert.ok(STYLE.styleHeld.includes("streetNames") && STYLE.styleHeld.includes("lands") && !STYLE.styleHeld.includes("realms"));
+  assert.deepEqual(STYLE.styleHeld, []);
 });
