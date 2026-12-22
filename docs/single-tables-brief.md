@@ -813,3 +813,13 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    - the height pool `evRiverTownHeight` for Above and Below, with Over, Beyond, Beside and By taking the whole pool ("over the burn" is good usage);
    - the two registry-only test changes.
 2. **Group 2 carries on unchanged:** inns, buildings, then monuments, as §35.3 to §37.4 set out.
+
+## 40. Amendment, 22 December 2026: after inns
+
+1. **Accepted:**
+   - the inns kind mapping (inn, tavern, eating, wayhouse, rest), club and bar leaving the target, and the new row key `xk`;
+   - the new shapes in `inns:fantastic`, and the plan hook that gives each plan its overall chance across the four steps;
+   - era shapes without new shapes: from the steampunk era on they hold 40% of draws, so extras lean at most about 60% there, which is not tuned for;
+   - the five test changes and the ", by nothing else," default sentence.
+2. **From here the planning session does the work in the repository itself**, with the same rules (`CLAUDE.md`), one commit per module and a short report after each.
+3. **Buildings** read their kinds from the list (`rowKinds`): `kindShapes.‹kind›` is that kind's, a culture row names its `kind`, an era row its `kinds`, and a shared row serves every kind. New shapes go into `kindShapes.‹kind›` with the kind's own building word (`{bw}`). Civic, learning and confinement leave the target (§35.1).
