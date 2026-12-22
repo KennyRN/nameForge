@@ -823,3 +823,10 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
    - the five test changes and the ", by nothing else," default sentence.
 2. **From here the planning session does the work in the repository itself**, with the same rules (`CLAUDE.md`), one commit per module and a short report after each.
 3. **Buildings** read their kinds from the list (`rowKinds`): `kindShapes.‹kind›` is that kind's, a culture row names its `kind`, an era row its `kinds`, and a shared row serves every kind. New shapes go into `kindShapes.‹kind›` with the kind's own building word (`{bw}`). Civic, learning and confinement leave the target (§35.1).
+
+## 41. Amendment, 22 December 2026: town senses and faith words
+
+1. **Some hill and river words read otherwise in a town.** The building samples by hill gave "Sanctuary of the Law", "Shoulder Fortress" and "Chapel Beyond the Bank": a law, a body and a bank. The urban shapes by hill draw `evHillTown`, the hill pool without Bank, Law, Shoulder, Swell, Round, Terrace and Hump; the wild lands and places keep them. Bank leaves the urban river words too (and Bankside their compounds). This changes only states with extras, in streets, inns and buildings.
+2. **A faith building's word follows the faith.** The new faith shapes draw the whole faith pool, so medieval Scotland got "Temple by the Strand" and "Shrine Beyond the Ferry", where its defaults say Kirk, Church and Chapel. Each faith cell now has two rows: Christian states draw only the church words (Church, Chapel, Minster, Abbey, Priory, Friary, Monastery, Hermitage, Cathedral), the others the rest of the pool. A culture draws one of the two, so the cell's weight is unchanged.
+3. **Cells that land at the ceiling** on seeds 301–400 (84–85%) are lowered by §33.3's rule, as §33.3's two cells at exactly 85% were, so the test seeds do not tip them over. `retune-ceiling.mjs` takes the threshold as an argument.
+4. **Commits run ahead of pushes.** The full suite takes over an hour here, so it runs once on the tree to be pushed, after a module and its record, and the report gives its result on that hash.

@@ -1709,7 +1709,8 @@
     {"pool":"evForestCompound","cat":"feature","src":"settlement-vocab"},
     {"pool":"evRiverTown","cat":"feature","src":"settlement-vocab"},
     {"pool":"evRiverTownHeight","cat":"feature","src":"settlement-vocab"},
-    {"pool":"evRiverTownCompound","cat":"feature","src":"settlement-vocab"}
+    {"pool":"evRiverTownCompound","cat":"feature","src":"settlement-vocab"},
+    {"pool":"evHillTown","cat":"feature","src":"settlement-vocab"}
   ],
   "lists": [
     "deities:shapes",
