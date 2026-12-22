@@ -765,3 +765,17 @@ Streets in 5D: the pairs check on seeds 21–50 adds Dutch and Slavic to French 
 4. **Which kinds stay in the target.** A kind stays when the place plausibly shapes its name: a street by the river (Bridge Street, Quay Lane), an inn by the coast, a mill by water, a cairn on a hill. It leaves with a listed reason, as in §31.4, when the name comes from its function or its owner rather than its setting. Apply this to street district functions and monument kinds too. Statues, memorials and tombs probably leave, and crosses, stones, follies and figures probably stay, but judge from the lists.
 5. **Monuments** are scanned at the start of their own step, not ahead of it.
 6. **Group 3** (settlement names and the kit) follows group 2 unchanged, in its own session.
+
+## 36. Amendment, 22 December 2026: after streets
+
+1. **Accepted:**
+   - the streets kind mapping (streets, squares, districts) and the word slots `{sw}`, `{jw}`, `{dw}`;
+   - religious, rule, learning and military districts leaving the target;
+   - the lens lever `urbanSignatureShareWithExtras` at 0.5 for the four urban modules, rechecked for each;
+   - the ", by nothing else," default sentence, as in group 1;
+   - the test changes, and `pairov.ts` and `pairnames.ts`.
+2. **A larger square-word pool, per culture.** Cross takes three of ten names in both samples, because `{jw}` holds little more than Cross and Green. Give each culture five or six plain English square words from Square, Market, Green, Cross, Yard, Court, Close, Circus, Place, Parade and Plain, with at least two beyond Cross and Green, as for the pass words (§31.3). No loanwords outside `docs/loanwords.md`'s rules. List them in the tagging doc. If this changes default names, commit it on its own and list the change.
+3. **Held for 5D:**
+   - a compound join that doubles a vowel letter ("Coveend") needs a better join or no compound;
+   - the river words in street shapes: "Runnel" came twice in ten French names, so check that street shapes draw from each culture's waters words (§29), not one shared pool.
+4. **Group 2 carries on:** inns, then buildings, then monuments, one commit each, with stopping allowed after any of them. Inns need a kind function that keeps inn, tavern, eating, wayhouse and rest, and drops club and bar (§35.1).
