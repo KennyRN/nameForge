@@ -56,6 +56,22 @@ export function placePartKeys(pack: PlacePartKeys): PlacePartKeys {
   return out;
 }
 
+/**
+ * The keys a mix of place packs runs with (Markov quality brief §7): every source's lists together;
+ * `off` or `listed` only when every source says so, otherwise `auto`.
+ */
+export function mixPlacePartKeys(sources: PlacePartKeys[]): PlacePartKeys {
+  const out: PlacePartKeys = {};
+  const modes = new Set(sources.map((s) => s.placeFixedParts ?? "auto"));
+  const [mode] = modes;
+  if (modes.size === 1 && mode !== "auto") out.placeFixedParts = mode;
+  for (const key of LIST_KEYS) {
+    const parts = [...new Set(sources.flatMap((s) => s[key] ?? []))];
+    if (parts.length > 0) out[key] = parts;
+  }
+  return out;
+}
+
 /** Frontmatter lines for the keys a pack sets; empty when it sets none. */
 export function placePartLines(pack: PlacePartKeys): string {
   const keys = placePartKeys(pack);

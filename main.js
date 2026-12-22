@@ -42,7 +42,7 @@ var END = "$";
 var KMAX = 3;
 var UNIGRAM_KEY = "~";
 var MarkovModel = class _MarkovModel {
-  constructor(tables, sourceSet, minLength, maxLength, initials, startBigrams, bigrams) {
+  constructor(tables, sourceSet, minLength, maxLength, initials, startBigrams, bigrams, shapes) {
     /** Blended-distribution cache. Valid only for `cacheWbase`. */
     this.distCache = /* @__PURE__ */ new Map();
     this.cacheWbase = Number.NaN;
@@ -54,6 +54,7 @@ var MarkovModel = class _MarkovModel {
     this.initials = initials;
     this.startBigrams = startBigrams;
     this.bigrams = bigrams;
+    this.shapes = shapes;
   }
   /**
    * Build the interpolated model from a list of names. Names are lowercased;
@@ -67,17 +68,17 @@ var MarkovModel = class _MarkovModel {
       /* @__PURE__ */ new Map(),
       /* @__PURE__ */ new Map()
     ];
-    const lowerNames = names.map((n) => n.trim().toLowerCase()).filter((n) => n.length > 0);
+    const lowerNames = names.map((n) => n.normalize("NFC").trim().toLowerCase()).filter((n) => n.length > 0);
     const sourceSet = new Set(lowerNames);
     let minL = Number.POSITIVE_INFINITY;
-    let maxL = 0;
+    const lengths = [];
     const initials = /* @__PURE__ */ new Set();
     const startBigrams = /* @__PURE__ */ new Set();
     const bigrams = /* @__PURE__ */ new Set();
     for (const name of lowerNames) {
       const chars = Array.from(name);
       minL = Math.min(minL, chars.length);
-      maxL = Math.max(maxL, chars.length);
+      lengths.push(chars.length);
       initials.add(chars[0]);
       if (chars.length >= 2) startBigrams.add(chars[0] + chars[1]);
       for (let i = 1; i < chars.length; i++) {
@@ -100,7 +101,7 @@ var MarkovModel = class _MarkovModel {
     }
     if (!isFinite(minL)) minL = 3;
     const minLength = Math.max(2, minL);
-    const maxLength = Math.min(15, maxL + 1);
+    const maxLength = maxNameLength(lengths);
     return new _MarkovModel(
       tables,
       sourceSet,
@@ -108,7 +109,8 @@ var MarkovModel = class _MarkovModel {
       maxLength,
       initials,
       startBigrams,
-      bigrams
+      bigrams,
+      nameShapes(sourceSet)
     );
   }
   /**
@@ -144,7 +146,7 @@ var MarkovModel = class _MarkovModel {
       tries++;
       const w = this.trySampleWord(rng, wbase, minP, maxP);
       if (w === null) continue;
-      if (!this.validPhonotactics(w)) continue;
+      if (!this.validPhonotactics(w, strictness)) continue;
       if (!allowCopies && this.sourceSet.has(w)) continue;
       if (seen.has(w)) continue;
       if (novelty > 0 && tooCloseToAny(w, Array.from(w).length, this.sourceByLength, novelty))
@@ -211,29 +213,23 @@ var MarkovModel = class _MarkovModel {
       name.push(ch);
       logp += Math.log(Math.max(p, 1e-4));
     }
-    if (!ended && name.length - 1 >= this.maxLength) {
-      const dist = this.getDist(name, wbase);
-      if (dist && dist.endScore > 0) ended = true;
-    }
     if (!ended) return null;
     const w = name.slice(1).join("");
     const wLen = name.length - 1;
     if (wLen < this.minLength) return null;
-    if (hasRepeat(w)) return null;
+    if (hasRepeat(w, this.shapes.doubledBlocks)) return null;
     const perp = Math.exp(-logp / Math.max(1, wLen));
     if (!(perp <= maxP && perp >= minP)) return null;
     return w;
   }
   /**
-   * Corpus phonotactics for a whole generated word: valid initial letter,
-   * valid initial digraph (guards against order-1 evidence overriding the
-   * order-2 start context, e.g. "^l" + "l->f" producing "Lfstan"), and every
-   * adjacent character pair attested somewhere in a source name. Mirrors
-   * `PlaceNameModel.validBigrams` but additionally gates the start bigram,
-   * since whole-word generation (unlike stem generation) needs the start of
-   * the word to be corpus-authentic too.
+   * Whether a whole generated word is built as the source names are: a first letter and first pair
+   * that start one of them (which guards against low-order evidence overriding the start of the
+   * word, e.g. "^l" + "l->f" producing "Lfstan"), a last pair that ends one of them, every pair of
+   * letters found in one of them, and no letter three times in a row. At strictness 4 and 5, every
+   * run of three letters must be found in one of them too.
    */
-  validPhonotactics(w) {
+  validPhonotactics(w, strictness) {
     const chars = Array.from(w);
     if (chars.length === 0 || !this.initials.has(chars[0])) return false;
     if (chars.length >= 2 && !this.startBigrams.has(chars[0] + chars[1]))
@@ -241,7 +237,7 @@ var MarkovModel = class _MarkovModel {
     for (let i = 1; i < chars.length; i++) {
       if (!this.bigrams.has(chars[i - 1] + chars[i])) return false;
     }
-    return true;
+    return !hasTripledLetter(chars) && endsAsSource(chars, this.shapes) && runsAttested(chars, this.shapes, strictness);
   }
   /**
    * Blended next-character distribution for the current context, cached per
@@ -368,23 +364,37 @@ function bucketByLength(names) {
   }
   return buckets;
 }
-function hasRepeat(w) {
+function nameShapes(names) {
+  const shapes = { finalPairs: /* @__PURE__ */ new Set(), trigrams: /* @__PURE__ */ new Set(), doubledBlocks: /* @__PURE__ */ new Set() };
+  for (const name of names) {
+    const chars = Array.from(name);
+    if (chars.length >= 2) shapes.finalPairs.add(chars.slice(-2).join(""));
+    for (let i = 2; i < chars.length; i++) shapes.trigrams.add(chars[i - 2] + chars[i - 1] + chars[i]);
+    for (const block of doubledBlocks(name)) shapes.doubledBlocks.add(block);
+  }
+  return shapes;
+}
+function doubledBlocks(w) {
   const chars = Array.from(w);
-  const n = chars.length;
-  for (let L = 2; L <= 3; L++) {
-    if (n < 2 * L) continue;
-    for (let i = 0; i <= n - 2 * L; i++) {
-      let equal = true;
-      for (let j = 0; j < L; j++) {
-        if (chars[i + j] !== chars[i + L + j]) {
-          equal = false;
-          break;
-        }
-      }
-      if (equal) return true;
+  const blocks = [];
+  for (let length = 2; length <= 3; length++) {
+    for (let i = 0; i + 2 * length <= chars.length; i++) {
+      const first = chars.slice(i, i + length).join("");
+      if (first === chars.slice(i + length, i + 2 * length).join("")) blocks.push(first + first);
     }
   }
-  return false;
+  return blocks;
+}
+var hasRepeat = (w, attested) => doubledBlocks(w).some((block) => !attested.has(block));
+var hasTripledLetter = (chars) => chars.some((ch, i) => i >= 2 && ch === chars[i - 1] && ch === chars[i - 2]);
+var endsAsSource = (chars, shapes) => shapes.finalPairs.has(chars.slice(-2).join(""));
+var TRIGRAM_STRICTNESS = 4;
+var runsAttested = (chars, shapes, strictness) => strictness < TRIGRAM_STRICTNESS || chars.every((ch, i) => i < 2 || shapes.trigrams.has(chars[i - 2] + chars[i - 1] + ch));
+function maxNameLength(lengths) {
+  if (lengths.length === 0) return 1;
+  const sorted = [...lengths].sort((a, b) => a - b);
+  const p90 = sorted[Math.ceil(sorted.length * 0.9) - 1];
+  return Math.min(sorted[sorted.length - 1] + 1, p90 + 3);
 }
 function strictnessBounds(s) {
   const minP = [1, 1.15, 1.3, 1.45, 1.6][s - 1];
@@ -415,7 +425,7 @@ var LEADERS = ["and ", "or ", "nor ", "& ", "+ "];
 function extractNamesFromMarkdown(markdown) {
   const sources2 = Array.isArray(markdown) ? markdown : [markdown];
   const all = [];
-  for (const src of sources2) all.push(...extractFromSingle(src));
+  for (const src of sources2) all.push(...extractFromSingle(src.normalize("NFC")));
   return dedupe(all);
 }
 function extractFromSingle(markdown) {
@@ -714,7 +724,7 @@ var LISTED_PART_MAX_LENGTH = 12;
 var OPENING_SYMBOLS = 983040;
 var ENDING_SYMBOLS = 1048576;
 function normalisePlacePart(raw) {
-  return raw.trim().toLowerCase().replace(/^[-‐‑–—\s]+|[-‐‑–—\s]+$/gu, "");
+  return raw.normalize("NFC").trim().toLowerCase().replace(/^[-‐‑–—\s]+|[-‐‑–—\s]+$/gu, "");
 }
 var listedParts = (raw) => new Set(
   (raw != null ? raw : []).map(normalisePlacePart).filter((p) => {
@@ -782,7 +792,7 @@ function countParts(parts) {
   return [...counts.entries()].sort(([a, x], [b, y]) => y - x || (a < b ? -1 : 1));
 }
 var PlaceNameModel = class _PlaceNameModel {
-  constructor(names, openings, endings, templates, rawSet) {
+  constructor(names, weights, openings, endings, templates, rawSet) {
     /** Letters, first letters and first letter pairs seen in source names — phonotactic gates. */
     this.bigrams = /* @__PURE__ */ new Set();
     this.initials = /* @__PURE__ */ new Set();
@@ -791,18 +801,17 @@ var PlaceNameModel = class _PlaceNameModel {
     this.sourceByLength = bucketByLength(this.sourceSet);
     this.templates = templates;
     this.rawSet = rawSet;
-    let longest = 0;
-    let shortest = Number.POSITIVE_INFINITY;
+    this.shapes = nameShapes(names);
+    const lengths = [];
     for (const name of names) {
       const chars = Array.from(name);
-      longest = Math.max(longest, chars.length);
-      shortest = Math.min(shortest, chars.length);
+      lengths.push(chars.length);
       this.initials.add(chars[0]);
       this.startBigrams.add(chars[0] + chars[1]);
       for (let i = 1; i < chars.length; i++) this.bigrams.add(chars[i - 1] + chars[i]);
     }
-    this.minFullLength = isFinite(shortest) ? shortest : 3;
-    this.maxFullLength = longest + 2;
+    this.minFullLength = Math.min(...lengths);
+    this.maxFullLength = maxNameLength(lengths);
     this.openings = countParts(openings).map(([prefix, count]) => ({ prefix, count }));
     this.endings = countParts(endings).map(([suffix, count]) => ({ suffix, count }));
     const symbols = (parts, base) => new Map(parts.filter((p) => p !== "").map((p, i) => [p, String.fromCodePoint(base + i)]));
@@ -811,10 +820,11 @@ var PlaceNameModel = class _PlaceNameModel {
     this.openingOf = new Map([...openingSymbols].map(([part, symbol]) => [symbol, part]));
     this.endingOf = new Map([...endingSymbols].map(([part, symbol]) => [symbol, part]));
     this.chain = MarkovModel.build(
-      names.map((name, i) => {
+      names.flatMap((name, i) => {
         var _a9, _b4;
         const core = name.slice(openings[i].length, name.length - endings[i].length);
-        return ((_a9 = openingSymbols.get(openings[i])) != null ? _a9 : "") + core + ((_b4 = endingSymbols.get(endings[i])) != null ? _b4 : "");
+        const encoded = ((_a9 = openingSymbols.get(openings[i])) != null ? _a9 : "") + core + ((_b4 = endingSymbols.get(endings[i])) != null ? _b4 : "");
+        return new Array(weights[i]).fill(encoded);
       })
     );
     this.templateCum = new Float64Array(templates.length);
@@ -826,24 +836,28 @@ var PlaceNameModel = class _PlaceNameModel {
     this.templateTot = trun;
   }
   static build(names, options = {}) {
-    var _a9, _b4;
+    var _a9, _b4, _c3, _d3;
     const mode = (_a9 = options.fixedParts) != null ? _a9 : "auto";
     const listedOpenings = mode === "off" ? /* @__PURE__ */ new Set() : listedParts(options.openings);
     const listedEndings = mode === "off" ? /* @__PURE__ */ new Set() : listedParts(options.endings);
     const ignore = listedParts(options.ignore);
-    const cores = /* @__PURE__ */ new Set();
+    const weights = /* @__PURE__ */ new Map();
+    const repeats = /* @__PURE__ */ new Map();
     const templateCounts = /* @__PURE__ */ new Map();
     const rawSet = /* @__PURE__ */ new Set();
     const generics = /* @__PURE__ */ new Set([...PLACE_SUFFIX_GAZETTEER, ...listedEndings]);
-    for (const raw of names) {
+    for (const name of names) {
+      const raw = name.normalize("NFC");
       const n = normalisePlaceName(raw, generics);
       if (n === null) continue;
-      cores.add(n.core);
       templateCounts.set(n.template, ((_b4 = templateCounts.get(n.template)) != null ? _b4 : 0) + 1);
-      rawSet.add(raw.trim().toLowerCase().replace(/\s+/g, " "));
+      const full = raw.trim().toLowerCase().replace(/\s+/g, " ");
+      rawSet.add(full);
+      repeats.set(full, ((_c3 = repeats.get(full)) != null ? _c3 : 0) + 1);
+      weights.set(n.core, Math.max((_d3 = weights.get(n.core)) != null ? _d3 : 0, repeats.get(full)));
     }
     const templates = Array.from(templateCounts.entries()).map(([template, count]) => ({ template, count })).sort((a, b) => b.count - a.count);
-    const distinct = [...cores];
+    const distinct = [...weights.keys()];
     const letters2 = distinct.map((n) => Array.from(n));
     const usesGazetteer = (chars) => {
       for (let length = ENDING_LENGTHS.min; length <= ENDING_LENGTHS.max && chars.length - length >= MIN_CORE_LENGTH; length++) {
@@ -864,7 +878,7 @@ var PlaceNameModel = class _PlaceNameModel {
     distinct.forEach((_, i) => {
       if (letters2[i].length - Array.from(openings[i]).length - Array.from(endings[i]).length < MIN_CORE_LENGTH) openings[i] = "";
     });
-    return new _PlaceNameModel(distinct, openings, endings, templates, rawSet);
+    return new _PlaceNameModel(distinct, [...weights.values()], openings, endings, templates, rawSet);
   }
   /** Convenience wrapper — use `generateDetailed` when the UI needs the seed. */
   generate(options) {
@@ -885,7 +899,7 @@ var PlaceNameModel = class _PlaceNameModel {
     const [minP, maxP] = strictnessBounds(clampInt(strictness, 1, 5));
     this.chain.ensureCache(wbase);
     for (let i = 0; i < 200; i++) {
-      const parts = this.sampleParts(rng, wbase, minP, maxP);
+      const parts = this.sampleParts(rng, wbase, minP, maxP, clampInt(strictness, 1, 5));
       if (parts === null) continue;
       const stem = parts.opening + parts.core;
       if (Array.from(stem).length < MIN_CORE_LENGTH || parts.ending !== "" && stem.endsWith(parts.ending)) continue;
@@ -924,7 +938,7 @@ var PlaceNameModel = class _PlaceNameModel {
     const maxTries = Math.max(1e3, count * 300);
     while (result.length < count && tries < maxTries) {
       tries++;
-      const parts = this.sampleParts(rng, wbase, minP, maxP);
+      const parts = this.sampleParts(rng, wbase, minP, maxP, clampInt(strictness, 1, 5));
       if (parts === null) continue;
       const w = parts.opening + parts.core + parts.ending;
       if (!allowCopies && this.sourceSet.has(w)) continue;
@@ -946,7 +960,7 @@ var PlaceNameModel = class _PlaceNameModel {
     return { names: result, seed, parts: resultParts };
   }
   /** One name from the chain with its symbols written back as letters, or null if it fails a check. */
-  sampleParts(rng, wbase, minP, maxP) {
+  sampleParts(rng, wbase, minP, maxP, strictness) {
     var _a9, _b4;
     const encoded = this.chain.trySampleWord(rng, wbase, minP, maxP);
     if (encoded === null) return null;
@@ -956,22 +970,23 @@ var PlaceNameModel = class _PlaceNameModel {
     const core = symbols.slice(opening === "" ? 0 : 1, symbols.length - (ending === "" ? 0 : 1));
     if (core.some((s) => this.openingOf.has(s) || this.endingOf.has(s))) return null;
     const parts = { opening, core: core.join(""), ending };
-    return this.validName(opening + parts.core + ending) ? parts : null;
+    return this.validName(opening + parts.core + ending, ending !== "", strictness) ? parts : null;
   }
   /**
    * The checks on a decoded name, all driven by the source names: a length in their range, a first
-   * letter and first pair that start one of them, every pair of letters found in one of them, no
-   * letter three times in a row and no repeated block.
+   * letter and first pair that start one of them, a last pair that ends one of them, every pair of
+   * letters found in one of them, no letter three times in a row and no repeated block of their
+   * own. At strictness 4 and 5, every run of three letters must be found in one of them too.
    */
-  validName(w) {
+  validName(w, fixedEnding, strictness) {
     const chars = Array.from(w);
     if (chars.length < this.minFullLength || chars.length > this.maxFullLength) return false;
     if (!this.initials.has(chars[0]) || !this.startBigrams.has(chars[0] + chars[1])) return false;
     for (let i = 1; i < chars.length; i++) {
       if (!this.bigrams.has(chars[i - 1] + chars[i])) return false;
-      if (i >= 2 && chars[i] === chars[i - 1] && chars[i] === chars[i - 2]) return false;
     }
-    return !hasRepeat(w);
+    if (hasTripledLetter(chars) || !fixedEnding && !endsAsSource(chars, this.shapes)) return false;
+    return runsAttested(chars, this.shapes, strictness) && !hasRepeat(w, this.shapes.doubledBlocks);
   }
   /** Seeded weighted pick over the affix templates ("{}" possible). */
   pickTemplate(rng) {
@@ -1142,7 +1157,7 @@ function generateMixNamesDetailed(sources2, options) {
   if (count === 0 || viable3.length === 0) return { names: [], seed };
   const corpus = buildWeightedCorpus(viable3);
   if (corpus.length === 0) return { names: [], seed };
-  const model = MarkovModel.build(corpus);
+  const model = options.placeOptions ? PlaceNameModel.build(corpus, options.placeOptions) : MarkovModel.build(corpus);
   const result = model.generateDetailed({
     count,
     faithfulness: (_a9 = options.faithfulness) != null ? _a9 : 2,
@@ -1651,6 +1666,23 @@ function placePartKeys(pack) {
   for (const key2 of LIST_KEYS) if ((_a9 = pack[key2]) == null ? void 0 : _a9.length) out[key2] = pack[key2];
   return out;
 }
+function mixPlacePartKeys(sources2) {
+  const out = {};
+  const modes = new Set(sources2.map((s) => {
+    var _a9;
+    return (_a9 = s.placeFixedParts) != null ? _a9 : "auto";
+  }));
+  const [mode] = modes;
+  if (modes.size === 1 && mode !== "auto") out.placeFixedParts = mode;
+  for (const key2 of LIST_KEYS) {
+    const parts = [...new Set(sources2.flatMap((s) => {
+      var _a9;
+      return (_a9 = s[key2]) != null ? _a9 : [];
+    }))];
+    if (parts.length > 0) out[key2] = parts;
+  }
+  return out;
+}
 function placePartLines(pack) {
   const keys = placePartKeys(pack);
   const mode = keys.placeFixedParts ? `placeFixedParts: ${keys.placeFixedParts}
@@ -1994,6 +2026,7 @@ function resolveMixSources(mixPath, mixData, index, visiting = /* @__PURE__ */ n
   }
   visiting.add(mixPath);
   const sources2 = [];
+  const placeParts = [];
   const refs = (_a9 = mixData.mixSources) != null ? _a9 : [];
   for (const ref of refs) {
     const found = findPackInIndex(index, ref.packName);
@@ -2011,22 +2044,26 @@ function resolveMixSources(mixPath, mixData, index, visiting = /* @__PURE__ */ n
       return { sources: [], error: nested.error };
     }
     sources2.push({ names: nested.names, weight: ref.weight });
+    placeParts.push(nested.placeParts);
   }
   visiting.delete(mixPath);
   if (sources2.length < 2) {
     return { sources: [], error: "Mix pack needs at least two source packs." };
   }
-  return { sources: sources2 };
+  const allPlace = placeParts.filter((p) => p !== void 0);
+  return allPlace.length === sources2.length ? { sources: sources2, placeParts: mixPlacePartKeys(allPlace) } : { sources: sources2 };
 }
 function resolvePackToCorpus(entry, index, visiting, sectionRequest2) {
+  var _a9;
   if (entry.parsed.packType !== "mixPack") {
-    const sectioned = entry.parsed.sectioned;
-    if (sectionRequest2 && sectioned) return { names: selectSectionNames(sectioned, sectionRequest2).names };
-    return { names: namesFromParsedPack(entry.parsed) };
+    const { parsed } = entry;
+    const isPlace = parsed.packType === "placePack" && ((_a9 = parsed.placeGenerator) != null ? _a9 : "breakdown") === "breakdown";
+    const names = sectionRequest2 && parsed.sectioned ? selectSectionNames(parsed.sectioned, sectionRequest2).names : namesFromParsedPack(parsed);
+    return { names, ...isPlace ? { placeParts: placePartKeys(parsed) } : {} };
   }
   const nested = resolveMixSources(entry.path, entry.parsed, index, visiting, sectionRequest2);
   if (nested.error) return { names: [], error: nested.error };
-  return { names: buildWeightedCorpus(nested.sources) };
+  return { names: buildWeightedCorpus(nested.sources), ...nested.placeParts ? { placeParts: nested.placeParts } : {} };
 }
 var INVALID_FILENAME_CHARS = /[\\/:*?"<>|]/g;
 function sanitizePackNameForFilename(packName) {
@@ -125084,13 +125121,20 @@ var RecipeHost = class {
         };
       }
       case "mixPack":
-        return (request, _mode, rng) => {
+        return (request, mode, rng) => {
+          var _a10;
           const resolved = resolveMixSources(file2.path, parsed, this.index, void 0, request);
           if (resolved.error) {
             this.notices.add(resolved.error);
             return null;
           }
-          return markovName(buildWeightedCorpus(resolved.sources), `mix|${requestKey(request)}`, rng);
+          const corpus = buildWeightedCorpus(resolved.sources);
+          const key2 = `mix|${requestKey(request)}`;
+          if (!resolved.placeParts || corpus.length === 0) return markovName(corpus, key2, rng);
+          const { placeParts } = resolved;
+          const model = cached(key2, () => PlaceNameModel.build(corpus, placeBuildOptions(placeParts)));
+          if (mode === "stem") return model.sampleStem(rng, faithfulness, strictness);
+          return (_a10 = model.generateDetailed({ count: 1, faithfulness, strictness, seed: seedFrom3(rng) }).names[0]) != null ? _a10 : pick5(corpus, rng);
         };
     }
   }
@@ -125362,7 +125406,7 @@ function nativeDrawer(entry, index, settings) {
       if (resolved.error) return resolved.error;
       const corpus = buildWeightedCorpus(resolved.sources.filter((s) => s.names.length > 0 && s.weight > 0));
       if (corpus.length === 0) return "the mix pack has no names";
-      const model = MarkovModel.build(corpus);
+      const model = resolved.placeParts ? PlaceNameModel.build(corpus, placeBuildOptions(resolved.placeParts)) : MarkovModel.build(corpus);
       return (rng) => {
         var _a10;
         return (_a10 = model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed2(rng) }).names[0]) != null ? _a10 : null;
@@ -131866,6 +131910,7 @@ ${n.origin}${also}${echo}` };
         return;
       }
       const result2 = generateMixNamesDetailed(resolved.sources, {
+        placeOptions: resolved.placeParts && placeBuildOptions(resolved.placeParts),
         count: this.generationCount,
         faithfulness: this.plugin.settings.faithfulness,
         strictness: this.plugin.settings.strictness,

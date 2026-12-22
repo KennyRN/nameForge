@@ -4025,11 +4025,11 @@
    "kind": "descriptive"
   },
   {
-   "text": "River Cothen",
+   "text": "River Well",
    "form": "river-x",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "Cothen"
+   "ancient": "Well"
   },
   {
    "text": "River Erick",
@@ -4046,39 +4046,38 @@
    "kind": "descriptive"
   },
   {
-   "text": "River Wrchymni",
+   "text": "River Ayryd",
    "form": "river-x",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "Wrchymni"
+   "ancient": "Ayryd"
   },
   {
-   "text": "River Cothan",
-   "form": "river-x",
-   "hasPlaceholder": false,
-   "kind": "ancient",
-   "ancient": "Cothan"
-  },
-  {
-   "text": "[personal name]'s Water",
-   "water": "water",
-   "form": "[personal name]'s {water}",
-   "hasPlaceholder": true,
-   "kind": "pattern"
-  },
-  {
-   "text": "River Cleanbeck",
-   "water": "beck",
+   "text": "River Stonebourne",
+   "water": "bourne",
    "form": "river-x",
    "hasPlaceholder": false,
    "kind": "descriptive"
   },
   {
-   "text": "Lodder",
-   "form": "bare",
+   "text": "River Churnene",
+   "form": "river-x",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "Lodder"
+   "ancient": "Churnene"
+  },
+  {
+   "text": "Weasel Burn",
+   "water": "burn",
+   "form": "bare",
+   "hasPlaceholder": false,
+   "kind": "descriptive"
+  },
+  {
+   "text": "River of the [tribal name]",
+   "form": "River of the [tribal name]",
+   "hasPlaceholder": true,
+   "kind": "pattern"
   },
   {
    "text": "River With",
@@ -4088,35 +4087,36 @@
    "ancient": "With"
   },
   {
-   "text": "River Ale",
+   "text": "River Ogwrchy",
    "form": "river-x",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "Ale"
+   "ancient": "Ogwrchy"
   },
   {
-   "text": "Roughbeck",
-   "water": "beck",
-   "form": "bare",
-   "hasPlaceholder": false,
-   "kind": "descriptive"
-  },
-  {
-   "text": "Curlewfleet",
-   "water": "fleet",
-   "form": "bare",
-   "hasPlaceholder": false,
-   "kind": "descriptive"
-  },
-  {
-   "text": "[earlier or district name] Water",
-   "form": "[earlier or district name] Water",
-   "hasPlaceholder": true,
-   "kind": "pattern"
-  },
-  {
-   "text": "Gorse Bourne",
+   "text": "Poplar Bourne",
    "water": "bourne",
+   "form": "bare",
+   "hasPlaceholder": false,
+   "kind": "descriptive"
+  },
+  {
+   "text": "River Bladnon",
+   "form": "river-x",
+   "hasPlaceholder": false,
+   "kind": "ancient",
+   "ancient": "Bladnon"
+  },
+  {
+   "text": "River Deep Brook",
+   "water": "brook",
+   "form": "river-x",
+   "hasPlaceholder": false,
+   "kind": "descriptive"
+  },
+  {
+   "text": "Gravel Water",
+   "water": "water",
    "form": "bare",
    "hasPlaceholder": false,
    "kind": "descriptive"
@@ -4129,11 +4129,11 @@
    "ancient": "Lever"
   },
   {
-   "text": "Brownburn",
-   "water": "burn",
-   "form": "bare",
+   "text": "River Ale",
+   "form": "river-x",
    "hasPlaceholder": false,
-   "kind": "descriptive"
+   "kind": "ancient",
+   "ancient": "Ale"
   }
  ],
  "river british 987654321": [
@@ -4151,11 +4151,11 @@
    "kind": "pattern"
   },
   {
-   "text": "River Gwyfor",
+   "text": "River Helwyd",
    "form": "river-x",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "Gwyfor"
+   "ancient": "Helwyd"
   },
   {
    "text": "Loss",
@@ -4179,11 +4179,11 @@
    "kind": "pattern"
   },
   {
-   "text": "Dyforchy",
+   "text": "Deveney",
    "form": "bare",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "Dyforchy"
+   "ancient": "Deveney"
   },
   {
    "text": "Aspenwater",
@@ -4249,11 +4249,11 @@
    "ancient": "Gwen"
   },
   {
-   "text": "River Twrchar",
+   "text": "River Neney",
    "form": "river-x",
    "hasPlaceholder": false,
    "kind": "ancient",
-   "ancient": "Twrchar"
+   "ancient": "Neney"
   },
   {
    "text": "Otterbrook",

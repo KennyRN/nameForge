@@ -365,7 +365,7 @@
   "Sheep Landing",
   "Hoddon Fort",
   "South Camp",
-  "Hodderw Bath",
+  "Chur Bath",
   "Marlhill",
   "Oak Down",
   "Juniper River",
@@ -1303,7 +1303,7 @@
    "East River",
    "Wheat Valley",
    "East Church",
-   "Street Homestead"
+   "Gate Homestead"
   ],
   "sections": [
    [
@@ -1428,7 +1428,7 @@
  "kit norman-british town 3": {
   "town": "Big Farmstead",
   "neighbours": [
-   "Hunter Minster",
+   "Playminster",
    "Chestnut Mouth",
    "Broom Field",
    "Calf Clearing",
@@ -1453,7 +1453,7 @@
     "Causeway from Broom Field",
     "Abbey Row",
     "[founder]'s Way",
-    "Hunter Minster Street",
+    "Playminster Street",
     "Old Close"
    ],
    [

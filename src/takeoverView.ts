@@ -99,7 +99,8 @@ export function nativeDrawer(
       if (resolved.error) return resolved.error;
       const corpus = buildWeightedCorpus(resolved.sources.filter((s) => s.names.length > 0 && s.weight > 0));
       if (corpus.length === 0) return "the mix pack has no names";
-      const model = MarkovModel.build(corpus);
+      // Markov quality brief §7: a mix made only of breakdown place packs keeps its openings and endings.
+      const model = resolved.placeParts ? PlaceNameModel.build(corpus, placeBuildOptions(resolved.placeParts)) : MarkovModel.build(corpus);
       return (rng) => model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed(rng) }).names[0] ?? null;
     }
     default: {

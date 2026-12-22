@@ -1,52 +1,31 @@
 // markov.ts
 //
-// Markov name generator — interpolated variable-order model built at runtime
-// from a plain list of source names, plus a markdown extractor that pulls
-// those names out of `.md` file contents.
+// The name generators that learn from a plain list of source names: MarkovModel
+// for any names, PlaceNameModel for place names with fixed openings and endings,
+// ListGenerator for names picked as written, and the compound and mix generators
+// built on them. Also the extractor that pulls names out of a note's markdown.
+// Models are built from the list each time they are needed: a build is quick, and
+// nothing is persisted. No Obsidian imports.
 //
-// WHAT CHANGED IN THIS REVISION (quality + speed)
-// -----------------------------------------------
-// The previous version had the right architecture (orders 0..3 blended per
-// step, ^…$ boundary learning, perplexity gate). This revision fixes its four
-// real weaknesses:
+// MarkovModel in short:
 //
-//   1. NATURAL ENDINGS ONLY. Before, a name that hit maxLength mid-pattern was
-//      accepted as-is, producing chopped-off endings ("Aldwic" → "Aldwi").
-//      Now a candidate is only accepted if the model itself chose the end
-//      marker, so every name ends the way source names actually end.
+//   * Letters are drawn one at a time from a blend of what followed the last 0, 1,
+//     2 and 3 letters in the source names. Each order's weight is scaled by how
+//     much evidence it has, so thin evidence defers to the shorter contexts.
+//   * A name counts only if the model itself ends it. One that runs out of room is
+//     dropped, never cut short.
+//   * A finished name is checked against the source names: its first letter, first
+//     pair and last pair must start or end one of them, every pair of letters must
+//     occur in one of them, no letter may run three times, and a block repeated
+//     back to back must be one the source names have. At strictness 4 and 5 every
+//     run of three letters must occur in a source name too.
+//   * Its perplexity must fall in the window strictness sets, and it may not copy a
+//     source name unless `allowSourceCopies` is set.
+//   * The same seed, list and options always give the same names.
 //
-//   2. EVIDENCE-WEIGHTED BLENDING. Before, an order-3 context seen exactly
-//      once in the source got probability 1.0 at weight wbase³ (up to 343×),
-//      so generation frequently traced source names verbatim. Each order's
-//      weight is now scaled by a Witten–Bell confidence factor
-//      tot / (tot + distinct): thin evidence defers to lower orders, rich
-//      evidence dominates as before. Output is noticeably more novel while
-//      still on-style.
-//
-//   3. NO SOURCE COPIES. Generated names identical to a source name are
-//      rejected by default (set `allowSourceCopies: true` to permit them).
-//
-//   4. SPEED. Blended distributions are now computed once per unique context
-//      and cached as flat arrays with a cumulative-sum sampler (the old code
-//      re-blended maps and SORTED the distribution on every single character).
-//      Rebuilding the model from the list on every call remains the intended
-//      usage — build is O(total chars) and takes well under a millisecond for
-//      name-list-sized corpora.
-//
-// INTEGRATION (Obsidian)
-// ----------------------
-//   1. Read the source note(s):
-//        const text = await this.app.vault.cachedRead(file);
-//   2. Extract names and build the model (rebuilt from the list each time —
-//      cheap, no need to persist anything):
-//        const names = extractNamesFromMarkdown(text);   // string | string[]
-//        const model = MarkovModel.build(names);
-//   3. Generate:
-//        const results = model.generate({ count: 20, faithfulness: 2, strictness: 3 });
-//
-//   Or the one-liner convenience:
-//        const results = buildModelFromMarkdown(text)
-//                          .generate({ count: 20, faithfulness: 2, strictness: 3 });
+// Use:
+//   const names = extractNamesFromMarkdown(text);       // string | string[]
+//   const { names: out, seed } = MarkovModel.build(names).generateDetailed({ count: 20 });
 
 // ---------------------------------------------------------------------------
 // Boundary markers. These must never appear inside a real name; `^` and `$`
@@ -67,7 +46,8 @@ export interface GenerateOptions {
   faithfulness?: number;
   /**
    * 1..5. Widens/narrows the perplexity acceptance window. Higher = fussier
-   * (rejects both odd and over-generic names). Default 3.
+   * (rejects both odd and over-generic names). At 4 and 5 every run of three
+   * letters must also occur in a source name. Default 3.
    */
   strictness?: number;
   /**
@@ -136,6 +116,8 @@ export class MarkovModel {
   private readonly startBigrams: Set<string>;
   /** Character bigrams seen anywhere inside source names — phonotactic gate. */
   private readonly bigrams: Set<string>;
+  /** Last pairs, three-letter runs and doubled blocks of source names — phonotactic gates. */
+  private readonly shapes: NameShapes;
 
   /** Blended-distribution cache. Valid only for `cacheWbase`. */
   private distCache = new Map<string, Dist | null>();
@@ -148,7 +130,8 @@ export class MarkovModel {
     maxLength: number,
     initials: Set<string>,
     startBigrams: Set<string>,
-    bigrams: Set<string>
+    bigrams: Set<string>,
+    shapes: NameShapes
   ) {
     this.tables = tables;
     this.sourceSet = sourceSet;
@@ -158,6 +141,7 @@ export class MarkovModel {
     this.initials = initials;
     this.startBigrams = startBigrams;
     this.bigrams = bigrams;
+    this.shapes = shapes;
   }
 
   /**
@@ -173,13 +157,13 @@ export class MarkovModel {
     ];
 
     const lowerNames = names
-      .map((n) => n.trim().toLowerCase())
+      .map((n) => n.normalize("NFC").trim().toLowerCase())
       .filter((n) => n.length > 0);
 
     const sourceSet = new Set(lowerNames);
 
     let minL = Number.POSITIVE_INFINITY;
-    let maxL = 0;
+    const lengths: number[] = [];
 
     const initials = new Set<string>();
     const startBigrams = new Set<string>();
@@ -188,7 +172,7 @@ export class MarkovModel {
     for (const name of lowerNames) {
       const chars = Array.from(name); // code-point safe
       minL = Math.min(minL, chars.length);
-      maxL = Math.max(maxL, chars.length);
+      lengths.push(chars.length);
 
       initials.add(chars[0]);
       if (chars.length >= 2) startBigrams.add(chars[0] + chars[1]);
@@ -218,7 +202,7 @@ export class MarkovModel {
 
     if (!isFinite(minL)) minL = 3; // empty input — harmless defaults
     const minLength = Math.max(2, minL);
-    const maxLength = Math.min(15, maxL + 1);
+    const maxLength = maxNameLength(lengths);
     return new MarkovModel(
       tables,
       sourceSet,
@@ -226,7 +210,8 @@ export class MarkovModel {
       maxLength,
       initials,
       startBigrams,
-      bigrams
+      bigrams,
+      nameShapes(sourceSet)
     );
   }
 
@@ -269,7 +254,7 @@ export class MarkovModel {
       tries++;
       const w = this.trySampleWord(rng, wbase, minP, maxP);
       if (w === null) continue;
-      if (!this.validPhonotactics(w)) continue;
+      if (!this.validPhonotactics(w, strictness)) continue;
 
       if (!allowCopies && this.sourceSet.has(w)) continue;
       if (seen.has(w)) continue;
@@ -359,20 +344,14 @@ export class MarkovModel {
       logp += Math.log(Math.max(p, 0.0001));
     }
 
-    // If we ran out of room, still allow a graceful stop when the model
-    // says END is possible right here; otherwise the candidate is a
-    // truncation and gets rejected.
-    if (!ended && name.length - 1 >= this.maxLength) {
-      const dist = this.getDist(name, wbase);
-      if (dist && dist.endScore > 0) ended = true;
-    }
+    // A name that ran out of room was cut short, not finished.
     if (!ended) return null;
 
     const w = name.slice(1).join("");
     const wLen = name.length - 1;
 
     if (wLen < this.minLength) return null;
-    if (hasRepeat(w)) return null;
+    if (hasRepeat(w, this.shapes.doubledBlocks)) return null;
 
     const perp = Math.exp(-logp / Math.max(1, wLen));
     if (!(perp <= maxP && perp >= minP)) return null;
@@ -381,15 +360,13 @@ export class MarkovModel {
   }
 
   /**
-   * Corpus phonotactics for a whole generated word: valid initial letter,
-   * valid initial digraph (guards against order-1 evidence overriding the
-   * order-2 start context, e.g. "^l" + "l->f" producing "Lfstan"), and every
-   * adjacent character pair attested somewhere in a source name. Mirrors
-   * `PlaceNameModel.validBigrams` but additionally gates the start bigram,
-   * since whole-word generation (unlike stem generation) needs the start of
-   * the word to be corpus-authentic too.
+   * Whether a whole generated word is built as the source names are: a first letter and first pair
+   * that start one of them (which guards against low-order evidence overriding the start of the
+   * word, e.g. "^l" + "l->f" producing "Lfstan"), a last pair that ends one of them, every pair of
+   * letters found in one of them, and no letter three times in a row. At strictness 4 and 5, every
+   * run of three letters must be found in one of them too.
    */
-  private validPhonotactics(w: string): boolean {
+  private validPhonotactics(w: string, strictness: number): boolean {
     const chars = Array.from(w);
     if (chars.length === 0 || !this.initials.has(chars[0])) return false;
     if (chars.length >= 2 && !this.startBigrams.has(chars[0] + chars[1]))
@@ -397,7 +374,7 @@ export class MarkovModel {
     for (let i = 1; i < chars.length; i++) {
       if (!this.bigrams.has(chars[i - 1] + chars[i])) return false;
     }
-    return true;
+    return !hasTripledLetter(chars) && endsAsSource(chars, this.shapes) && runsAttested(chars, this.shapes, strictness);
   }
 
   /**
@@ -579,27 +556,62 @@ function bucketByLength(names: Iterable<string>): Map<number, string[]> {
   return buckets;
 }
 
-/**
- * Reject names containing an immediately repeated block of 2 or 3 characters
- * (e.g. "anan", "abcabc").
- */
-function hasRepeat(w: string): boolean {
+/** What finished names are checked against, recorded from the source names at build. */
+interface NameShapes {
+  /** The last two letters of every name. */
+  finalPairs: Set<string>;
+  /** Every run of three letters. */
+  trigrams: Set<string>;
+  /** Every block of 2 or 3 letters repeated back to back, as its 4 or 6 letters. */
+  doubledBlocks: Set<string>;
+}
+
+function nameShapes(names: Iterable<string>): NameShapes {
+  const shapes: NameShapes = { finalPairs: new Set(), trigrams: new Set(), doubledBlocks: new Set() };
+  for (const name of names) {
+    const chars = Array.from(name);
+    if (chars.length >= 2) shapes.finalPairs.add(chars.slice(-2).join(""));
+    for (let i = 2; i < chars.length; i++) shapes.trigrams.add(chars[i - 2] + chars[i - 1] + chars[i]);
+    for (const block of doubledBlocks(name)) shapes.doubledBlocks.add(block);
+  }
+  return shapes;
+}
+
+/** The blocks of 2 or 3 letters a name repeats back to back ("anan", "abcabc"). */
+function doubledBlocks(w: string): string[] {
   const chars = Array.from(w);
-  const n = chars.length;
-  for (let L = 2; L <= 3; L++) {
-    if (n < 2 * L) continue;
-    for (let i = 0; i <= n - 2 * L; i++) {
-      let equal = true;
-      for (let j = 0; j < L; j++) {
-        if (chars[i + j] !== chars[i + L + j]) {
-          equal = false;
-          break;
-        }
-      }
-      if (equal) return true;
+  const blocks: string[] = [];
+  for (let length = 2; length <= 3; length++) {
+    for (let i = 0; i + 2 * length <= chars.length; i++) {
+      const first = chars.slice(i, i + length).join("");
+      if (first === chars.slice(i + length, i + 2 * length).join("")) blocks.push(first + first);
     }
   }
-  return false;
+  return blocks;
+}
+
+/** Whether a name repeats a block back to back that no source name does. */
+const hasRepeat = (w: string, attested: ReadonlySet<string>): boolean => doubledBlocks(w).some((block) => !attested.has(block));
+
+const hasTripledLetter = (chars: string[]): boolean => chars.some((ch, i) => i >= 2 && ch === chars[i - 1] && ch === chars[i - 2]);
+
+const endsAsSource = (chars: string[], shapes: NameShapes): boolean => shapes.finalPairs.has(chars.slice(-2).join(""));
+
+/** The strictness from which every run of three letters must occur in a source name. */
+const TRIGRAM_STRICTNESS = 4;
+const runsAttested = (chars: string[], shapes: NameShapes, strictness: number): boolean =>
+  strictness < TRIGRAM_STRICTNESS || chars.every((ch, i) => i < 2 || shapes.trigrams.has(chars[i - 2] + chars[i - 1] + ch));
+
+/**
+ * The most letters a generated name may have, from the source names' lengths: one more than the
+ * longest, but no more than three over the length 90% of them stay within, so that a single very
+ * long name doesn't stretch every name.
+ */
+export function maxNameLength(lengths: number[]): number {
+  if (lengths.length === 0) return 1;
+  const sorted = [...lengths].sort((a, b) => a - b);
+  const p90 = sorted[Math.ceil(sorted.length * 0.9) - 1];
+  return Math.min(sorted[sorted.length - 1] + 1, p90 + 3);
 }
 
 /** Per-character perplexity window keyed by strictness (1..5). */
@@ -660,7 +672,8 @@ const LEADERS = ["and ", "or ", "nor ", "& ", "+ "];
 export function extractNamesFromMarkdown(markdown: string | string[]): string[] {
   const sources = Array.isArray(markdown) ? markdown : [markdown];
   const all: string[] = [];
-  for (const src of sources) all.push(...extractFromSingle(src));
+  // One accented letter is one symbol, however it was typed.
+  for (const src of sources) all.push(...extractFromSingle(src.normalize("NFC")));
   return dedupe(all);
 }
 
@@ -1017,7 +1030,7 @@ export interface PlaceGenerateOptions extends GenerateOptions {
 
 /** A part as the pack lists it: trimmed, lowercase, without its leading or trailing hyphens. */
 export function normalisePlacePart(raw: string): string {
-  return raw.trim().toLowerCase().replace(/^[-‐‑–—\s]+|[-‐‑–—\s]+$/gu, "");
+  return raw.normalize("NFC").trim().toLowerCase().replace(/^[-‐‑–—\s]+|[-‐‑–—\s]+$/gu, "");
 }
 
 const listedParts = (raw: string[] | undefined): Set<string> =>
@@ -1123,6 +1136,7 @@ export class PlaceNameModel {
   private readonly bigrams = new Set<string>();
   private readonly initials = new Set<string>();
   private readonly startBigrams = new Set<string>();
+  private readonly shapes: NameShapes;
   /** The openings names were given, most frequent first; "" counts names with none. */
   readonly openings: PlaceOpening[];
   /** The endings names were given, most frequent first; "" counts names with none. */
@@ -1135,24 +1149,23 @@ export class PlaceNameModel {
   /** Raw multi-word source names (lowercase) for full-name copy checks. */
   private readonly rawSet: Set<string>;
 
-  private constructor(names: string[], openings: string[], endings: string[], templates: PlaceTemplate[], rawSet: Set<string>) {
+  private constructor(names: string[], weights: number[], openings: string[], endings: string[], templates: PlaceTemplate[], rawSet: Set<string>) {
     this.sourceSet = new Set(names);
     this.sourceByLength = bucketByLength(this.sourceSet);
     this.templates = templates;
     this.rawSet = rawSet;
 
-    let longest = 0;
-    let shortest = Number.POSITIVE_INFINITY;
+    this.shapes = nameShapes(names);
+    const lengths: number[] = [];
     for (const name of names) {
       const chars = Array.from(name);
-      longest = Math.max(longest, chars.length);
-      shortest = Math.min(shortest, chars.length);
+      lengths.push(chars.length);
       this.initials.add(chars[0]);
       this.startBigrams.add(chars[0] + chars[1]);
       for (let i = 1; i < chars.length; i++) this.bigrams.add(chars[i - 1] + chars[i]);
     }
-    this.minFullLength = isFinite(shortest) ? shortest : 3;
-    this.maxFullLength = longest + 2;
+    this.minFullLength = Math.min(...lengths);
+    this.maxFullLength = maxNameLength(lengths);
 
     this.openings = countParts(openings).map(([prefix, count]) => ({ prefix, count }));
     this.endings = countParts(endings).map(([suffix, count]) => ({ suffix, count }));
@@ -1163,9 +1176,10 @@ export class PlaceNameModel {
     this.openingOf = new Map([...openingSymbols].map(([part, symbol]) => [symbol, part]));
     this.endingOf = new Map([...endingSymbols].map(([part, symbol]) => [symbol, part]));
     this.chain = MarkovModel.build(
-      names.map((name, i) => {
+      names.flatMap((name, i) => {
         const core = name.slice(openings[i].length, name.length - endings[i].length);
-        return (openingSymbols.get(openings[i]) ?? "") + core + (endingSymbols.get(endings[i]) ?? "");
+        const encoded = (openingSymbols.get(openings[i]) ?? "") + core + (endingSymbols.get(endings[i]) ?? "");
+        return new Array<string>(weights[i]).fill(encoded);
       }),
     );
 
@@ -1185,22 +1199,28 @@ export class PlaceNameModel {
     const ignore = listedParts(options.ignore);
 
     // Normalise: lowercase, find each name's core word and affix template.
-    const cores = new Set<string>();
+    // A name given more than once (a weighted mix) weighs that much more in the chain; the parts and
+    // checks use each name once. Two different names with one core ("Great Stowe", "Little Stowe") don't add up.
+    const weights = new Map<string, number>();
+    const repeats = new Map<string, number>();
     const templateCounts = new Map<string, number>();
     const rawSet = new Set<string>();
     const generics = new Set([...PLACE_SUFFIX_GAZETTEER, ...listedEndings]);
-    for (const raw of names) {
+    for (const name of names) {
+      const raw = name.normalize("NFC");
       const n = normalisePlaceName(raw, generics);
       if (n === null) continue;
-      cores.add(n.core);
       templateCounts.set(n.template, (templateCounts.get(n.template) ?? 0) + 1);
-      rawSet.add(raw.trim().toLowerCase().replace(/\s+/g, " "));
+      const full = raw.trim().toLowerCase().replace(/\s+/g, " ");
+      rawSet.add(full);
+      repeats.set(full, (repeats.get(full) ?? 0) + 1);
+      weights.set(n.core, Math.max(weights.get(n.core) ?? 0, repeats.get(full)!));
     }
     const templates: PlaceTemplate[] = Array.from(templateCounts.entries())
       .map(([template, count]) => ({ template, count }))
       .sort((a, b) => b.count - a.count);
 
-    const distinct = [...cores];
+    const distinct = [...weights.keys()];
     const letters = distinct.map((n) => Array.from(n));
 
     // The built-in English endings are for packs that are English enough to use them.
@@ -1226,7 +1246,7 @@ export class PlaceNameModel {
       if (letters[i].length - Array.from(openings[i]).length - Array.from(endings[i]).length < MIN_CORE_LENGTH) openings[i] = "";
     });
 
-    return new PlaceNameModel(distinct, openings, endings, templates, rawSet);
+    return new PlaceNameModel(distinct, [...weights.values()], openings, endings, templates, rawSet);
   }
 
   /** Convenience wrapper — use `generateDetailed` when the UI needs the seed. */
@@ -1250,7 +1270,7 @@ export class PlaceNameModel {
     const [minP, maxP] = strictnessBounds(clampInt(strictness, 1, 5));
     this.chain.ensureCache(wbase);
     for (let i = 0; i < 200; i++) {
-      const parts = this.sampleParts(rng, wbase, minP, maxP);
+      const parts = this.sampleParts(rng, wbase, minP, maxP, clampInt(strictness, 1, 5));
       if (parts === null) continue;
       const stem = parts.opening + parts.core;
       if (Array.from(stem).length < MIN_CORE_LENGTH || (parts.ending !== "" && stem.endsWith(parts.ending))) continue;
@@ -1296,7 +1316,7 @@ export class PlaceNameModel {
 
     while (result.length < count && tries < maxTries) {
       tries++;
-      const parts = this.sampleParts(rng, wbase, minP, maxP);
+      const parts = this.sampleParts(rng, wbase, minP, maxP, clampInt(strictness, 1, 5));
       if (parts === null) continue;
       const w = parts.opening + parts.core + parts.ending;
       if (!allowCopies && this.sourceSet.has(w)) continue;
@@ -1325,7 +1345,7 @@ export class PlaceNameModel {
   }
 
   /** One name from the chain with its symbols written back as letters, or null if it fails a check. */
-  private sampleParts(rng: () => number, wbase: number, minP: number, maxP: number): PlaceNameParts | null {
+  private sampleParts(rng: () => number, wbase: number, minP: number, maxP: number, strictness: number): PlaceNameParts | null {
     const encoded = this.chain.trySampleWord(rng, wbase, minP, maxP);
     if (encoded === null) return null;
     const symbols = Array.from(encoded);
@@ -1335,23 +1355,24 @@ export class PlaceNameModel {
     const core = symbols.slice(opening === "" ? 0 : 1, symbols.length - (ending === "" ? 0 : 1));
     if (core.some((s) => this.openingOf.has(s) || this.endingOf.has(s))) return null;
     const parts = { opening, core: core.join(""), ending };
-    return this.validName(opening + parts.core + ending) ? parts : null;
+    return this.validName(opening + parts.core + ending, ending !== "", strictness) ? parts : null;
   }
 
   /**
    * The checks on a decoded name, all driven by the source names: a length in their range, a first
-   * letter and first pair that start one of them, every pair of letters found in one of them, no
-   * letter three times in a row and no repeated block.
+   * letter and first pair that start one of them, a last pair that ends one of them, every pair of
+   * letters found in one of them, no letter three times in a row and no repeated block of their
+   * own. At strictness 4 and 5, every run of three letters must be found in one of them too.
    */
-  private validName(w: string): boolean {
+  private validName(w: string, fixedEnding: boolean, strictness: number): boolean {
     const chars = Array.from(w);
     if (chars.length < this.minFullLength || chars.length > this.maxFullLength) return false;
     if (!this.initials.has(chars[0]) || !this.startBigrams.has(chars[0] + chars[1])) return false;
     for (let i = 1; i < chars.length; i++) {
       if (!this.bigrams.has(chars[i - 1] + chars[i])) return false;
-      if (i >= 2 && chars[i] === chars[i - 1] && chars[i] === chars[i - 2]) return false;
     }
-    return !hasRepeat(w);
+    if (hasTripledLetter(chars) || (!fixedEnding && !endsAsSource(chars, this.shapes))) return false;
+    return runsAttested(chars, this.shapes, strictness) && !hasRepeat(w, this.shapes.doubledBlocks);
   }
 
   /** Seeded weighted pick over the affix templates ("{}" possible). */
@@ -1608,6 +1629,8 @@ export interface MixSourceCorpus {
 
 export interface MixGenerateOptions {
   count: number;
+  /** Set when every source is a breakdown place pack: the mix then uses the place model, with these options. */
+  placeOptions?: PlaceBuildOptions;
   faithfulness?: number;
   strictness?: number;
   /**
@@ -1646,7 +1669,8 @@ export function buildWeightedCorpus(sources: MixSourceCorpus[]): string[] {
 
 /**
  * Generate from a Mix pack's resolved source corpora. Trains Breakdown on
- * the weighted blend of source names.
+ * the weighted blend of source names: the place model when every source is a
+ * breakdown place pack, the plain model otherwise.
  */
 export function generateMixNamesDetailed(
   sources: MixSourceCorpus[],
@@ -1664,7 +1688,7 @@ export function generateMixNamesDetailed(
   const corpus = buildWeightedCorpus(viable);
   if (corpus.length === 0) return { names: [], seed };
 
-  const model = MarkovModel.build(corpus);
+  const model = options.placeOptions ? PlaceNameModel.build(corpus, options.placeOptions) : MarkovModel.build(corpus);
   const result = model.generateDetailed({
     count,
     faithfulness: options.faithfulness ?? 2,

@@ -7056,6 +7056,7 @@ export class NameForgeModal extends Modal {
       }
 
       const result = generateMixNamesDetailed(resolved.sources, {
+        placeOptions: resolved.placeParts && placeBuildOptions(resolved.placeParts),
         count: this.generationCount,
         faithfulness: this.plugin.settings.faithfulness,
         strictness: this.plugin.settings.strictness,
