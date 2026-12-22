@@ -11,6 +11,7 @@ import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
+import { folkloreFirst } from "../townFolklore";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -373,7 +374,7 @@ function setup(options: BuildingOptions, seed = 0): Setup {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateBuildingNames(options: BuildingOptions & ExtrasOption): BuildingBatch {
-  return withExtras(options, () => mendBatch(generateBuildingNamesUnmended(withoutFantasy(options))));
+  return withExtras(options, () => mendBatch(folkloreFirst(generateBuildingNamesUnmended(withoutFantasy(options)))));
 }
 
 /** §7: a batch of unique building and landmark names. */

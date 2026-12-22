@@ -10,6 +10,7 @@ import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
+import { folkloreFirst } from "../townFolklore";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { hasSpaceBlock } from "../space/safeguards";
@@ -718,7 +719,7 @@ interface Built {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateStreetNames(options: StreetOptions & ExtrasOption): StreetBatch {
-  return withExtras(options, () => mendBatch(generateStreetNamesUnmended(withoutFantasy(options))));
+  return withExtras(options, () => mendBatch(folkloreFirst(generateStreetNamesUnmended(withoutFantasy(options)))));
 }
 
 /** §8: a batch of unique street, square and district names. */

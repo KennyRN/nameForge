@@ -11,6 +11,7 @@ import { creatureAllowed, rollStyle, styleAllows, styleFor, withoutStyle, type S
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
+import { folkloreFirst } from "../townFolklore";
 import { creatureWord, creaturesFor } from "../creatures";
 import { INN_SIGNS_FILE as INN_SIGNS, signatureShareFactor, withExtras, type ExtrasOption } from "../tableData";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -685,7 +686,7 @@ function eraPlans(ctx: Ctx, only?: string): [Plan, number][] {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateInnNames(options: InnOptions & ExtrasOption): InnBatch {
-  return withExtras(options, () => mendBatch(generateInnNamesUnmended(withoutFantasy(options))));
+  return withExtras(options, () => mendBatch(folkloreFirst(generateInnNamesUnmended(withoutFantasy(options)))));
 }
 
 /** §7: a batch of unique inn names. */
