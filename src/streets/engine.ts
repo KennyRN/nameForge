@@ -827,7 +827,7 @@ function generateStreetNamesUnmended(options: StreetOptions): StreetBatch {
       const ctx = newCtx(fn);
       let s = shape;
       if (!s) {
-        const routed = routePlans(shapesFor(ctx, k), (x) => x, { era, fantastic, culture: culture.key }, rng);
+        const routed = routePlans(shapesFor(ctx, k), (x) => x, { era, fantastic, culture: culture.key, module: "streetNames" }, rng);
         ctx.route = routed.route;
         streetsHooks.onPlans?.(routed.list.map(([x, w]) => [`${k}|${x.p}`, w, isOwnSig(x, culture.key), !!(x as { rg?: boolean }).rg && !!ctx.region] as [string, number, boolean, boolean]));
         s = pickWeighted(routed.list, rng);

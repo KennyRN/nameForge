@@ -387,7 +387,7 @@ function choosePlan(ctx: Ctx, only?: string): Plan | undefined {
   // Style tables brief §2: the style route comes first; the culture route is the module's own routes, without the style's shapes.
   let rest = all;
   if (!only) {
-    const routed = rollStyle([...sf, ...all], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: ctx.culture.key }, ctx.rng);
+    const routed = rollStyle([...sf, ...all], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: ctx.culture.key, module: "monumentNames" }, ctx.rng);
     ctx.route = routed.route;
     if (routed.route === "style") return pickWeighted(routed.list, ctx.rng);
     const own = withoutStyle(all, shapeOf, ctx);

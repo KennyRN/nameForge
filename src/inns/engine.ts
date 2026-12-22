@@ -744,7 +744,7 @@ function generateInnNamesUnmended(options: InnOptions): InnBatch {
     if (anchor) return pickWeighted(own(englishPlans(ctx, settingKey, options.shape).filter(([p]) => p.anchor === anchor)), rng);
     if (styleFor(ctx.era, ctx.fantastic) && !options.shape) {
       const fan = live(ctx, INN_DATA.fantastic.filter((s) => !s.kinds || s.kinds.includes(ctx.kind))).map(([s, w]): [Plan, number] => [{ tradition: english > 0 ? "english" : "culture", anchor: "fantastic", shape: s }, w]);
-      const routed = rollStyle([...fan, ...eraPlans(ctx)], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: ctx.culture.key }, rng);
+      const routed = rollStyle([...fan, ...eraPlans(ctx)], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: ctx.culture.key, module: "innNames" }, rng);
       ctx.route = routed.route;
       if (routed.route === "style") return pickWeighted(routed.list, rng);
     }
