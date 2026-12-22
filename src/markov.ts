@@ -887,45 +887,38 @@ function dedupe(names: string[]): string[] {
 }
 
 // ===========================================================================
-// PlaceNameModel — Markov specifics, intact generics
+// PlaceNameModel — Markov remainder, fixed parts intact
 // ===========================================================================
 //
-// English place names are typically SPECIFIC + GENERIC: "Felix" + "stowe",
-// "Chelms" + "ford", "Ips" + "wich". This model keeps the generic endings
-// INTACT and only uses the Markov chain for the specific (first element):
+// Place names in most cultures carry fixed parts: openings such as Llan-,
+// Aber- or Inver-, and endings such as -by, -ingham or -yama. This model finds
+// them in the pack's own names, whatever the culture, and keeps them letter for
+// letter:
 //
-//   1. ENDING DISCOVERY. Candidate endings of 2–7 characters are counted
-//      across the corpus. An ending qualifies if it appears in at least
-//      `minSuffixCount` names (default 2), or in the built-in gazetteer of
-//      real British generics (-stowe, -wich, -ton, -ham, -by, -thorpe, …),
-//      where a single occurrence is enough. Statistical discovery means
-//      INVENTED fantasy endings qualify too, provided they recur.
-//   2. SPLITTING. Each source name is split at its longest qualifying ending
-//      that leaves a stem of at least `minStemLength`. Names that don't split
-//      train the stem model whole and weight an empty ending, so the corpus
-//      proportion of suffix-less names is preserved.
-//   3. GENERATION. A stem is sampled from a MarkovModel trained on stems
-//      only (same faithfulness/strictness/perplexity machinery), an ending
-//      is drawn weighted by corpus frequency, and the two are joined with
-//      seam smoothing (collapse a doubled letter; drop a stem-final vowel
-//      before a vowel-initial ending, so "beorna" + "ing" → "beorning").
+//   1. FINDING THE FIXED PARTS. Every run of letters at either edge is a
+//      candidate. It qualifies on how many names carry it and how varied the
+//      letters beside it are, so a part that merely happens to repeat ("dford")
+//      gives way to the real unit ("ford"). Parts listed in the pack's note,
+//      and the built-in English endings when the pack is English enough to
+//      want them, qualify on a single occurrence.
+//   2. ENCODING. Each name becomes an optional opening symbol, its core letters
+//      and an optional ending symbol: Grimsby is g r i m s ⟨by⟩, Llandudno is
+//      ⟨llan⟩ d u d n o, York is y o r k.
+//   3. ONE CHAIN. A single MarkovModel is trained on the encoded names, so it
+//      learns which letters lead into which ending, which openings start a name
+//      and how often a name has no fixed part at all. Generation samples it and
+//      writes each symbol back as its letters, untouched.
 //
 // Multi-word names: affix words (Great, Little, Upper, on, upon, cum, …) are
-// dropped and the longest remaining word is used, so "Great Snoring"
+// set aside as a template and the core word is used, so "Great Snoring"
 // contributes "snoring" and "Stoke-on-Trent" contributes "stoke".
 //
 // Usage mirrors MarkovModel:
 //   const model = PlaceNameModel.build(names);          // or with options
 //   const { names: out, seed } = model.generateDetailed({ count: 20 });
-//   model.endings                                       // discovered generics, for the UI
-//
-// UI NOTE (for whoever wires this into the plugin): alongside the output box
-// and the Seed display box beneath it (see GenerateResult), show the
-// discovered endings from `model.endings` — e.g. as removable chips — so the
-// user can see what the model treats as generics and prune or extend them via
-// `PlaceBuildOptions.knownSuffixes`.
+//   model.openings, model.endings                       // the parts found, with counts
 
-/** Real British toponymic generics; single occurrence qualifies. */
+/** Real British toponymic generics; a single occurrence qualifies once the list is switched on. */
 const PLACE_SUFFIX_GAZETTEER = new Set([
   "ham", "ton", "tun", "don", "den", "dean", "ley", "leigh", "low", "hoe",
   "ford", "forth", "bury", "borough", "brough", "burgh", "by", "thorpe",
@@ -948,32 +941,63 @@ const PLACE_AFFIX_WORDS = new Set([
   "queens", "bishops", "monks",
 ]);
 
-const SUFFIX_MIN_LEN = 2;
-const SUFFIX_MAX_LEN = 7;
+// --- Finding the fixed parts: every constant in one place -------------------
 
+/** Letters a split must always leave between or beside the fixed parts. */
+const MIN_CORE_LENGTH = 2;
+const ENDING_LENGTHS = { min: 2, max: 7 };
+const OPENING_LENGTHS = { min: 3, max: 6 };
+/** Names a discovered part of this length must be carried by, in a pack of `n` distinct names. */
+const partThreshold = (length: number, n: number): number =>
+  length === 2 ? Math.max(4, Math.ceil(n / 40)) : length === 3 ? Math.max(3, Math.ceil(n / 75)) : Math.max(2, Math.ceil(n / 150));
+/** Different letters that must be seen beside a discovered part of this length. */
+const partMinNeighbours = (length: number): number => (length <= 3 ? 3 : 2);
+/** If one neighbour accounts for this share of a part's names, the real unit is longer. */
+const PART_NEIGHBOUR_SHARE = 0.85;
+/** Share of a pack's names that must use the built-in English endings to switch them on. */
+const GAZETTEER_SHARE = 0.25;
+/** Letters a part listed in a pack's note may have. */
+export const LISTED_PART_MAX_LENGTH = 12;
+
+/** Fixed parts are single private-use symbols in the encoded names: one plane for each edge. */
+const OPENING_SYMBOLS = 0xf0000;
+const ENDING_SYMBOLS = 0x100000;
+
+/** How a place pack finds its fixed parts; every field comes from the pack's note. */
 export interface PlaceBuildOptions {
-  /**
-   * Extra endings to treat as gazetteer entries (single occurrence
-   * qualifies). Use this for a setting's invented generics, e.g.
-   * ["vael", "kir"].
-   */
-  knownSuffixes?: string[];
-  /** Corpus occurrences required for a non-gazetteer ending. Default 2. */
-  minSuffixCount?: number;
-  /** Minimum stem length a split must leave. Default 2 (Ox|ford). */
-  minStemLength?: number;
+  /** "auto" (default): discovered parts plus listed ones. "listed": listed parts only. "off": none. */
+  fixedParts?: "auto" | "listed" | "off";
+  /** Openings that qualify on a single occurrence. */
+  openings?: string[];
+  /** Endings that qualify on a single occurrence. */
+  endings?: string[];
+  /** Parts never treated as fixed. */
+  ignore?: string[];
 }
 
-/** A discovered generic ending and how many source names carry it. */
+/** A fixed ending and how many source names carry it. */
 export interface PlaceEnding {
-  suffix: string; // "" = the no-ending case (whole-name stems)
+  suffix: string; // "" = names with no ending
   count: number;
+}
+
+/** A fixed opening and how many source names carry it. */
+export interface PlaceOpening {
+  prefix: string; // "" = names with no opening
+  count: number;
+}
+
+/** The parts of one generated core name, in lowercase; "" for none. */
+export interface PlaceNameParts {
+  opening: string;
+  core: string;
+  ending: string;
 }
 
 /**
  * A discovered affix template — a full-name shape with "{}" marking where the
  * core name goes: "{}" (bare, the majority), "great {}", "{}-on-trent",
- * "castle {}". Kept intact, like the endings.
+ * "castle {}". Kept intact, like the fixed parts.
  */
 export interface PlaceTemplate {
   template: string;
@@ -991,22 +1015,117 @@ export interface PlaceGenerateOptions extends GenerateOptions {
   affixes?: boolean;
 }
 
+/** A part as the pack lists it: trimmed, lowercase, without its leading or trailing hyphens. */
+export function normalisePlacePart(raw: string): string {
+  return raw.trim().toLowerCase().replace(/^[-‐‑–—\s]+|[-‐‑–—\s]+$/gu, "");
+}
+
+const listedParts = (raw: string[] | undefined): Set<string> =>
+  new Set(
+    (raw ?? []).map(normalisePlacePart).filter((p) => {
+      const length = Array.from(p).length;
+      return length >= 1 && length <= LISTED_PART_MAX_LENGTH;
+    }),
+  );
+
+interface EdgeSearch {
+  edge: "opening" | "ending";
+  lengths: { min: number; max: number };
+  /** Listed and built-in parts: a single occurrence qualifies, and they beat discovered ones. */
+  given: Set<string>;
+  ignore: Set<string>;
+  discover: boolean;
+}
+
+/** The part each name takes at one edge ("" for none), in the order of `names`. */
+function assignParts(names: string[][], { edge, lengths, given, ignore, discover }: EdgeSearch): string[] {
+  const total = names.length;
+  const cut = (chars: string[], length: number): string =>
+    (edge === "opening" ? chars.slice(0, length) : chars.slice(chars.length - length)).join("");
+  const sitsInside = (part: string, inner: string): boolean => (edge === "opening" ? part.startsWith(inner) : part.endsWith(inner));
+
+  // Every run of letters at this edge, with its count and the letters on its inner side.
+  const carried = new Map<string, { length: number; count: number; neighbours: Map<string, number> }>();
+  const givenLengths = new Set([...given].map((p) => Array.from(p).length));
+  const longest = Math.max(lengths.max, ...givenLengths);
+  for (const chars of names) {
+    for (let length = 1; length <= longest && chars.length - length >= MIN_CORE_LENGTH; length++) {
+      const discoverable = discover && length >= lengths.min && length <= lengths.max;
+      if (!discoverable && !givenLengths.has(length)) continue;
+      const part = cut(chars, length);
+      let entry = carried.get(part);
+      if (!entry) carried.set(part, (entry = { length, count: 0, neighbours: new Map() }));
+      entry.count++;
+      const neighbour = edge === "opening" ? chars[length] : chars[chars.length - length - 1];
+      entry.neighbours.set(neighbour, (entry.neighbours.get(neighbour) ?? 0) + 1);
+    }
+  }
+
+  const fixed = new Set([...given].filter((p) => carried.has(p) && !ignore.has(p)));
+
+  const candidates = !discover
+    ? []
+    : [...carried.entries()]
+        .filter(([part, { length, count, neighbours }]) => {
+          if (length < lengths.min || length > lengths.max || fixed.has(part) || ignore.has(part)) return false;
+          if (count < partThreshold(length, total) || neighbours.size < partMinNeighbours(length)) return false;
+          return Math.max(...neighbours.values()) < count * PART_NEIGHBOUR_SHARE;
+        })
+        .sort(([a, x], [b, y]) => x.length - y.length || (a < b ? -1 : 1));
+
+  // Shortest first: a longer part must earn its place over the part already accepted inside it.
+  const accepted = new Set(fixed);
+  for (const [part, { length, count }] of candidates) {
+    let inner = 0;
+    for (const other of accepted) {
+      if (sitsInside(part, other)) inner = Math.max(inner, carried.get(other)!.length);
+    }
+    if (inner === 0 || count * (length - inner) >= length) accepted.add(part);
+  }
+
+  const longestOf = (chars: string[], parts: (part: string) => boolean): string => {
+    for (let length = Math.min(longest, chars.length - MIN_CORE_LENGTH); length >= 1; length--) {
+      const part = cut(chars, length);
+      if (parts(part)) return part;
+    }
+    return "";
+  };
+  for (;;) {
+    const assigned = names.map((chars) => longestOf(chars, (p) => fixed.has(p)) || longestOf(chars, (p) => accepted.has(p)));
+    const uses = new Map<string, number>();
+    for (const part of assigned) uses.set(part, (uses.get(part) ?? 0) + 1);
+    // A discovered part most of whose names went to a longer part no longer earns its place.
+    const dropped = [...accepted].filter((p) => !fixed.has(p) && (uses.get(p) ?? 0) < partThreshold(carried.get(p)!.length, total));
+    if (dropped.length === 0) return assigned;
+    for (const part of dropped) accepted.delete(part);
+  }
+}
+
+/** Parts with their counts, most frequent first, ties alphabetical. */
+function countParts(parts: string[]): [string, number][] {
+  const counts = new Map<string, number>();
+  for (const part of parts) counts.set(part, (counts.get(part) ?? 0) + 1);
+  return [...counts.entries()].sort(([a, x], [b, y]) => y - x || (a < b ? -1 : 1));
+}
+
 export class PlaceNameModel {
-  private readonly stemModel: MarkovModel;
-  /** Endings with cumulative weights for seeded weighted choice. */
-  private readonly endingChars: string[];
-  private readonly endingCum: Float64Array;
-  private readonly endingTot: number;
+  /** One chain over the encoded names. */
+  private readonly chain: MarkovModel;
+  /** Fixed-part symbols back to their letters. */
+  private readonly openingOf: Map<string, string>;
+  private readonly endingOf: Map<string, string>;
   /** Full source names (normalised, lowercase) for copy/novelty checks. */
   private readonly sourceSet: Set<string>;
   private readonly sourceByLength: Map<number, string[]>;
-  private readonly maxFullLength: number;
-  /** Character bigrams seen inside source names — phonotactic gate. */
-  private readonly bigrams: Set<string>;
-  /** First characters of source names. */
-  private readonly initials: Set<string>;
   private readonly minFullLength: number;
-  /** Discovered endings, most frequent first — display these in the UI. */
+  private readonly maxFullLength: number;
+  /** Letters, first letters and first letter pairs seen in source names — phonotactic gates. */
+  private readonly bigrams = new Set<string>();
+  private readonly initials = new Set<string>();
+  private readonly startBigrams = new Set<string>();
+  /** The openings names were given, most frequent first; "" counts names with none. */
+  readonly openings: PlaceOpening[];
+  /** The endings names were given, most frequent first; "" counts names with none. */
   readonly endings: PlaceEnding[];
   /** Discovered affix templates, most frequent first — display in the UI. */
   readonly templates: PlaceTemplate[];
@@ -1016,37 +1135,39 @@ export class PlaceNameModel {
   /** Raw multi-word source names (lowercase) for full-name copy checks. */
   private readonly rawSet: Set<string>;
 
-  private constructor(
-    stemModel: MarkovModel,
-    endings: PlaceEnding[],
-    templates: PlaceTemplate[],
-    rawSet: Set<string>,
-    sourceSet: Set<string>,
-    maxFullLength: number,
-    minFullLength: number,
-    bigrams: Set<string>,
-    initials: Set<string>
-  ) {
-    this.stemModel = stemModel;
-    this.endings = endings;
+  private constructor(names: string[], openings: string[], endings: string[], templates: PlaceTemplate[], rawSet: Set<string>) {
+    this.sourceSet = new Set(names);
+    this.sourceByLength = bucketByLength(this.sourceSet);
     this.templates = templates;
     this.rawSet = rawSet;
-    this.sourceSet = sourceSet;
-    this.sourceByLength = bucketByLength(sourceSet);
-    this.maxFullLength = maxFullLength;
-    this.minFullLength = minFullLength;
-    this.bigrams = bigrams;
-    this.initials = initials;
 
-    this.endingChars = new Array<string>(endings.length);
-    this.endingCum = new Float64Array(endings.length);
-    let running = 0;
-    for (let i = 0; i < endings.length; i++) {
-      running += endings[i].count;
-      this.endingChars[i] = endings[i].suffix;
-      this.endingCum[i] = running;
+    let longest = 0;
+    let shortest = Number.POSITIVE_INFINITY;
+    for (const name of names) {
+      const chars = Array.from(name);
+      longest = Math.max(longest, chars.length);
+      shortest = Math.min(shortest, chars.length);
+      this.initials.add(chars[0]);
+      this.startBigrams.add(chars[0] + chars[1]);
+      for (let i = 1; i < chars.length; i++) this.bigrams.add(chars[i - 1] + chars[i]);
     }
-    this.endingTot = running;
+    this.minFullLength = isFinite(shortest) ? shortest : 3;
+    this.maxFullLength = longest + 2;
+
+    this.openings = countParts(openings).map(([prefix, count]) => ({ prefix, count }));
+    this.endings = countParts(endings).map(([suffix, count]) => ({ suffix, count }));
+    const symbols = (parts: string[], base: number): Map<string, string> =>
+      new Map(parts.filter((p) => p !== "").map((p, i) => [p, String.fromCodePoint(base + i)]));
+    const openingSymbols = symbols(this.openings.map((o) => o.prefix), OPENING_SYMBOLS);
+    const endingSymbols = symbols(this.endings.map((e) => e.suffix), ENDING_SYMBOLS);
+    this.openingOf = new Map([...openingSymbols].map(([part, symbol]) => [symbol, part]));
+    this.endingOf = new Map([...endingSymbols].map(([part, symbol]) => [symbol, part]));
+    this.chain = MarkovModel.build(
+      names.map((name, i) => {
+        const core = name.slice(openings[i].length, name.length - endings[i].length);
+        return (openingSymbols.get(openings[i]) ?? "") + core + (endingSymbols.get(endings[i]) ?? "");
+      }),
+    );
 
     this.templateCum = new Float64Array(templates.length);
     let trun = 0;
@@ -1057,99 +1178,55 @@ export class PlaceNameModel {
     this.templateTot = trun;
   }
 
-  static build(names: string[], options?: PlaceBuildOptions): PlaceNameModel {
-    const minSuffixCount = Math.max(1, options?.minSuffixCount ?? 2);
-    const minStemLength = Math.max(1, options?.minStemLength ?? 2);
-    const gazetteer = new Set(PLACE_SUFFIX_GAZETTEER);
-    for (const s of options?.knownSuffixes ?? []) {
-      const t = s.trim().toLowerCase();
-      if (t.length > 0) gazetteer.add(t);
-    }
+  static build(names: string[], options: PlaceBuildOptions = {}): PlaceNameModel {
+    const mode = options.fixedParts ?? "auto";
+    const listedOpenings = mode === "off" ? new Set<string>() : listedParts(options.openings);
+    const listedEndings = mode === "off" ? new Set<string>() : listedParts(options.endings);
+    const ignore = listedParts(options.ignore);
 
     // Normalise: lowercase, find each name's core word and affix template.
-    const normalised: string[] = [];
+    const cores = new Set<string>();
     const templateCounts = new Map<string, number>();
     const rawSet = new Set<string>();
+    const generics = new Set([...PLACE_SUFFIX_GAZETTEER, ...listedEndings]);
     for (const raw of names) {
-      const n = normalisePlaceName(raw, gazetteer);
+      const n = normalisePlaceName(raw, generics);
       if (n === null) continue;
-      normalised.push(n.core);
-      templateCounts.set(
-        n.template,
-        (templateCounts.get(n.template) ?? 0) + 1
-      );
+      cores.add(n.core);
+      templateCounts.set(n.template, (templateCounts.get(n.template) ?? 0) + 1);
       rawSet.add(raw.trim().toLowerCase().replace(/\s+/g, " "));
     }
     const templates: PlaceTemplate[] = Array.from(templateCounts.entries())
       .map(([template, count]) => ({ template, count }))
       .sort((a, b) => b.count - a.count);
 
-    const sourceSet = new Set(normalised);
-    let maxFullLength = 0;
-    let minFullLength = Number.POSITIVE_INFINITY;
-    const bigrams = new Set<string>();
-    const initials = new Set<string>();
-    for (const n of sourceSet) {
-      const chars = Array.from(n);
-      maxFullLength = Math.max(maxFullLength, chars.length);
-      minFullLength = Math.min(minFullLength, chars.length);
-      initials.add(chars[0]);
-      for (let i = 1; i < chars.length; i++) {
-        bigrams.add(chars[i - 1] + chars[i]);
+    const distinct = [...cores];
+    const letters = distinct.map((n) => Array.from(n));
+
+    // The built-in English endings are for packs that are English enough to use them.
+    const usesGazetteer = (chars: string[]): boolean => {
+      for (let length = ENDING_LENGTHS.min; length <= ENDING_LENGTHS.max && chars.length - length >= MIN_CORE_LENGTH; length++) {
+        if (PLACE_SUFFIX_GAZETTEER.has(chars.slice(chars.length - length).join(""))) return true;
       }
-    }
-    if (!isFinite(minFullLength)) minFullLength = 3;
+      return false;
+    };
+    const english = mode === "auto" && distinct.length > 0 && letters.filter(usesGazetteer).length >= distinct.length * GAZETTEER_SHARE;
 
-    // Pass 1: count every 2–7 character ending across the corpus.
-    const endingCounts = new Map<string, number>();
-    for (const name of sourceSet) {
-      const chars = Array.from(name);
-      for (let L = SUFFIX_MIN_LEN; L <= SUFFIX_MAX_LEN; L++) {
-        if (chars.length - L < minStemLength) break;
-        const suffix = chars.slice(chars.length - L).join("");
-        endingCounts.set(suffix, (endingCounts.get(suffix) ?? 0) + 1);
-      }
-    }
-    const qualifies = (suffix: string): boolean =>
-      gazetteer.has(suffix) ||
-      (endingCounts.get(suffix) ?? 0) >= minSuffixCount;
+    const discover = mode === "auto";
+    const openings = assignParts(letters, { edge: "opening", lengths: OPENING_LENGTHS, given: listedOpenings, ignore, discover });
+    const endings = assignParts(letters, {
+      edge: "ending",
+      lengths: ENDING_LENGTHS,
+      given: english ? new Set([...PLACE_SUFFIX_GAZETTEER, ...listedEndings]) : listedEndings,
+      ignore,
+      discover,
+    });
+    // A name too short to carry both keeps its ending.
+    distinct.forEach((_, i) => {
+      if (letters[i].length - Array.from(openings[i]).length - Array.from(endings[i]).length < MIN_CORE_LENGTH) openings[i] = "";
+    });
 
-    // Pass 2: split each name at its longest qualifying ending.
-    const stems: string[] = [];
-    const chosen = new Map<string, number>(); // suffix ("" allowed) -> uses
-    for (const name of sourceSet) {
-      const chars = Array.from(name);
-      let split = ""; // "" = no ending found
-      for (let L = SUFFIX_MAX_LEN; L >= SUFFIX_MIN_LEN; L--) {
-        if (chars.length - L < minStemLength) continue;
-        const suffix = chars.slice(chars.length - L).join("");
-        if (qualifies(suffix)) {
-          split = suffix;
-          break;
-        }
-      }
-      stems.push(
-        split === "" ? name : chars.slice(0, chars.length - split.length).join("")
-      );
-      chosen.set(split, (chosen.get(split) ?? 0) + 1);
-    }
-
-    const endings: PlaceEnding[] = Array.from(chosen.entries())
-      .map(([suffix, count]) => ({ suffix, count }))
-      .sort((a, b) => b.count - a.count);
-
-    const stemModel = MarkovModel.build(stems);
-    return new PlaceNameModel(
-      stemModel,
-      endings,
-      templates,
-      rawSet,
-      sourceSet,
-      maxFullLength,
-      minFullLength,
-      bigrams,
-      initials
-    );
+    return new PlaceNameModel(distinct, openings, endings, templates, rawSet);
   }
 
   /** Convenience wrapper — use `generateDetailed` when the UI needs the seed. */
@@ -1158,29 +1235,43 @@ export class PlaceNameModel {
   }
 
   /**
-   * Generate place names: Markov stem + intact corpus ending, optionally
-   * wrapped in a corpus affix template ("Great {}", "{}-on-Trent"). Options
-   * behave as on MarkovModel; copy rejection and novelty apply to the joined
-   * core name, and affixed results are additionally checked against the raw
-   * multi-word source names.
-   */
-  /**
-   * One stem — the first element of a place name, without its learned ending — capitalised, or
-   * null if no stem passed the gates within a few tries. Read-only: used by place-name recipes in
-   * stem mode. Draws from `rng` only; `generateDetailed` is unaffected.
+   * One stem — a place name without its ending — capitalised, or null if none passed the checks
+   * within a few tries. An opening stays on the stem. Used by place-name recipes in stem mode.
+   * Draws from `rng` only; `generateDetailed` is unaffected.
    */
   sampleStem(rng: () => number, faithfulness = 2, strictness = 3): string | null {
+    const parts = this.sampleStemParts(rng, faithfulness, strictness);
+    return parts && capitaliseFirst(parts.opening + parts.core);
+  }
+
+  /** @internal The name `sampleStem` takes its stem from, in its parts. */
+  sampleStemParts(rng: () => number, faithfulness = 2, strictness = 3): PlaceNameParts | null {
     const wbase = [2.5, 4.0, 7.0][clampInt(faithfulness, 1, 3) - 1];
     const [minP, maxP] = strictnessBounds(clampInt(strictness, 1, 5));
-    this.stemModel.ensureCache(wbase);
+    this.chain.ensureCache(wbase);
     for (let i = 0; i < 200; i++) {
-      const stem = this.stemModel.trySampleWord(rng, wbase, minP, maxP);
-      if (stem !== null && !hasRepeat(stem)) return capitaliseFirst(stem);
+      const parts = this.sampleParts(rng, wbase, minP, maxP);
+      if (parts === null) continue;
+      const stem = parts.opening + parts.core;
+      if (Array.from(stem).length < MIN_CORE_LENGTH || (parts.ending !== "" && stem.endsWith(parts.ending))) continue;
+      return parts;
     }
     return null;
   }
 
+  /**
+   * Generate place names: the chain's names with their fixed parts written back, optionally
+   * wrapped in a corpus affix template ("Great {}", "{}-on-Trent"). Options behave as on
+   * MarkovModel; copy rejection and novelty apply to the core name, and affixed results are
+   * additionally checked against the raw multi-word source names.
+   */
   generateDetailed(options: PlaceGenerateOptions): GenerateResult {
+    const { names, seed } = this.generateWithParts(options);
+    return { names, seed };
+  }
+
+  /** As `generateDetailed`, with the opening, core and ending of each name's core word. */
+  generateWithParts(options: PlaceGenerateOptions): GenerateResult & { parts: PlaceNameParts[] } {
     const count = Math.max(0, Math.floor(options.count));
     const faithfulness = clampInt(options.faithfulness ?? 2, 1, 3);
     const strictness = clampInt(options.strictness ?? 3, 1, 5);
@@ -1195,41 +1286,22 @@ export class PlaceNameModel {
 
     const wbase = [2.5, 4.0, 7.0][faithfulness - 1];
     const [minP, maxP] = strictnessBounds(strictness);
-    this.stemModel.ensureCache(wbase);
+    this.chain.ensureCache(wbase);
 
     const result: string[] = [];
+    const resultParts: PlaceNameParts[] = [];
     const seen = new Set<string>();
     let tries = 0;
     const maxTries = Math.max(1000, count * 300);
 
     while (result.length < count && tries < maxTries) {
       tries++;
-      const stem = this.stemModel.trySampleWord(rng, wbase, minP, maxP);
-      if (stem === null) continue;
-
-      const suffix = this.pickEnding(rng);
-      const [w, seam] = joinStemSuffix(stem, suffix);
-      const wLen = Array.from(w).length;
-
-      if (wLen > this.maxFullLength + 2) continue; // keep lengths corpus-like
-      // A suffix-less result is a whole name in its own right, so it must be
-      // at least as long as the shortest source name — kills bare fragments
-      // like "Ips" that read as unfinished stems.
-      if (seam === null && wLen < this.minFullLength) continue;
-      // Phonotactic gates, all corpus-driven: the name must start with a
-      // letter some source starts with, and every adjacent character pair
-      // (including the seam) must occur inside some real source name. Keeps
-      // authentic seams (Waldring|field's "gf") and rejects impossible
-      // clusters ("tm", "ml") and oddities like a leading "xm".
-      if (!this.validBigrams(w)) continue;
-      if (hasRepeat(w)) continue;
+      const parts = this.sampleParts(rng, wbase, minP, maxP);
+      if (parts === null) continue;
+      const w = parts.opening + parts.core + parts.ending;
       if (!allowCopies && this.sourceSet.has(w)) continue;
       if (seen.has(w)) continue;
-      if (
-        novelty > 0 &&
-        tooCloseToAny(w, wLen, this.sourceByLength, novelty)
-      )
-        continue;
+      if (novelty > 0 && tooCloseToAny(w, Array.from(w).length, this.sourceByLength, novelty)) continue;
 
       // Corpus-proportioned affixing: draw a template (usually the bare
       // "{}") and wrap the core in it. An affixed full name must not
@@ -1246,9 +1318,40 @@ export class PlaceNameModel {
 
       seen.add(w);
       result.push(full);
+      resultParts.push(parts);
     }
 
-    return { names: result, seed };
+    return { names: result, seed, parts: resultParts };
+  }
+
+  /** One name from the chain with its symbols written back as letters, or null if it fails a check. */
+  private sampleParts(rng: () => number, wbase: number, minP: number, maxP: number): PlaceNameParts | null {
+    const encoded = this.chain.trySampleWord(rng, wbase, minP, maxP);
+    if (encoded === null) return null;
+    const symbols = Array.from(encoded);
+    // An opening may only come first and an ending only last.
+    const opening = this.openingOf.get(symbols[0]) ?? "";
+    const ending = this.endingOf.get(symbols[symbols.length - 1]) ?? "";
+    const core = symbols.slice(opening === "" ? 0 : 1, symbols.length - (ending === "" ? 0 : 1));
+    if (core.some((s) => this.openingOf.has(s) || this.endingOf.has(s))) return null;
+    const parts = { opening, core: core.join(""), ending };
+    return this.validName(opening + parts.core + ending) ? parts : null;
+  }
+
+  /**
+   * The checks on a decoded name, all driven by the source names: a length in their range, a first
+   * letter and first pair that start one of them, every pair of letters found in one of them, no
+   * letter three times in a row and no repeated block.
+   */
+  private validName(w: string): boolean {
+    const chars = Array.from(w);
+    if (chars.length < this.minFullLength || chars.length > this.maxFullLength) return false;
+    if (!this.initials.has(chars[0]) || !this.startBigrams.has(chars[0] + chars[1])) return false;
+    for (let i = 1; i < chars.length; i++) {
+      if (!this.bigrams.has(chars[i - 1] + chars[i])) return false;
+      if (i >= 2 && chars[i] === chars[i - 1] && chars[i] === chars[i - 2]) return false;
+    }
+    return !hasRepeat(w);
   }
 
   /** Seeded weighted pick over the affix templates ("{}" possible). */
@@ -1258,26 +1361,6 @@ export class PlaceNameModel {
       if (r < this.templateCum[i]) return this.templates[i].template;
     }
     return "{}";
-  }
-
-  /** Corpus phonotactics: valid initial letter + every bigram attested. */
-  private validBigrams(w: string): boolean {
-    const chars = Array.from(w);
-    if (chars.length === 0 || !this.initials.has(chars[0])) return false;
-    for (let i = 1; i < chars.length; i++) {
-      if (!this.bigrams.has(chars[i - 1] + chars[i])) return false;
-    }
-    return true;
-  }
-
-  /** Seeded weighted pick over the discovered endings ("" possible). */
-  private pickEnding(rng: () => number): string {
-    if (this.endingTot <= 0) return "";
-    const r = rng() * this.endingTot;
-    for (let i = 0; i < this.endingCum.length; i++) {
-      if (r < this.endingCum[i]) return this.endingChars[i];
-    }
-    return this.endingChars[this.endingChars.length - 1] ?? "";
   }
 }
 
@@ -1365,34 +1448,6 @@ function renderPlaceName(lower: string): string {
       return cap ? capitaliseFirst(p) : p;
     })
     .join("");
-}
-
-const VOWELS = new Set(["a", "e", "i", "o", "u", "y"]);
-
-/**
- * Join a Markov stem to an intact ending with seam smoothing:
- *   * doubled letter at the seam collapses once ("sutt" + "ton" → "sutton",
- *     not "suttton");
- *   * a stem-final vowel is dropped before a vowel-initial ending
- *     ("beorna" + "ing" → "beorning").
- * Returns the joined word plus the seam bigram (the last stem character and
- * first ending character after smoothing), or null seam for an empty ending.
- */
-function joinStemSuffix(
-  stem: string,
-  suffix: string
-): [string, string | null] {
-  if (suffix === "") return [stem, null];
-  let s = Array.from(stem);
-  const first = Array.from(suffix)[0];
-
-  if (s.length > 1 && VOWELS.has(s[s.length - 1]) && VOWELS.has(first)) {
-    s = s.slice(0, -1);
-  }
-  if (s.length > 1 && s[s.length - 1] === first) {
-    s = s.slice(0, -1);
-  }
-  return [s.join("") + suffix, s[s.length - 1] + first];
 }
 
 // ===========================================================================

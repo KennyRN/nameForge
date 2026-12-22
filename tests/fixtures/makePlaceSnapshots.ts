@@ -1,4 +1,4 @@
-// Records place pack batches (no placeGenerator, no headings) before the place generators brief (§3).
+// Records place pack batches (no placeGenerator, no headings). Re-recorded for the place fixed parts brief (§8).
 import { readFileSync, writeFileSync } from "node:fs";
 import { PlaceNameModel } from "../../src/markov";
 import { parseNamesFileContent } from "../../src/nameParser";

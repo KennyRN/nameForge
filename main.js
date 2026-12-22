@@ -703,29 +703,120 @@ var PLACE_AFFIX_WORDS = /* @__PURE__ */ new Set([
   "bishops",
   "monks"
 ]);
-var SUFFIX_MIN_LEN = 2;
-var SUFFIX_MAX_LEN = 7;
+var MIN_CORE_LENGTH = 2;
+var ENDING_LENGTHS = { min: 2, max: 7 };
+var OPENING_LENGTHS = { min: 3, max: 6 };
+var partThreshold = (length, n) => length === 2 ? Math.max(4, Math.ceil(n / 40)) : length === 3 ? Math.max(3, Math.ceil(n / 75)) : Math.max(2, Math.ceil(n / 150));
+var partMinNeighbours = (length) => length <= 3 ? 3 : 2;
+var PART_NEIGHBOUR_SHARE = 0.85;
+var GAZETTEER_SHARE = 0.25;
+var LISTED_PART_MAX_LENGTH = 12;
+var OPENING_SYMBOLS = 983040;
+var ENDING_SYMBOLS = 1048576;
+function normalisePlacePart(raw) {
+  return raw.trim().toLowerCase().replace(/^[-‐‑–—\s]+|[-‐‑–—\s]+$/gu, "");
+}
+var listedParts = (raw) => new Set(
+  (raw != null ? raw : []).map(normalisePlacePart).filter((p) => {
+    const length = Array.from(p).length;
+    return length >= 1 && length <= LISTED_PART_MAX_LENGTH;
+  })
+);
+function assignParts(names, { edge, lengths, given: given2, ignore, discover }) {
+  var _a9, _b4;
+  const total = names.length;
+  const cut = (chars, length) => (edge === "opening" ? chars.slice(0, length) : chars.slice(chars.length - length)).join("");
+  const sitsInside = (part, inner) => edge === "opening" ? part.startsWith(inner) : part.endsWith(inner);
+  const carried = /* @__PURE__ */ new Map();
+  const givenLengths = new Set([...given2].map((p) => Array.from(p).length));
+  const longest = Math.max(lengths.max, ...givenLengths);
+  for (const chars of names) {
+    for (let length = 1; length <= longest && chars.length - length >= MIN_CORE_LENGTH; length++) {
+      const discoverable = discover && length >= lengths.min && length <= lengths.max;
+      if (!discoverable && !givenLengths.has(length)) continue;
+      const part = cut(chars, length);
+      let entry = carried.get(part);
+      if (!entry) carried.set(part, entry = { length, count: 0, neighbours: /* @__PURE__ */ new Map() });
+      entry.count++;
+      const neighbour = edge === "opening" ? chars[length] : chars[chars.length - length - 1];
+      entry.neighbours.set(neighbour, ((_a9 = entry.neighbours.get(neighbour)) != null ? _a9 : 0) + 1);
+    }
+  }
+  const fixed = new Set([...given2].filter((p) => carried.has(p) && !ignore.has(p)));
+  const candidates = !discover ? [] : [...carried.entries()].filter(([part, { length, count, neighbours }]) => {
+    if (length < lengths.min || length > lengths.max || fixed.has(part) || ignore.has(part)) return false;
+    if (count < partThreshold(length, total) || neighbours.size < partMinNeighbours(length)) return false;
+    return Math.max(...neighbours.values()) < count * PART_NEIGHBOUR_SHARE;
+  }).sort(([a, x], [b, y]) => x.length - y.length || (a < b ? -1 : 1));
+  const accepted = new Set(fixed);
+  for (const [part, { length, count }] of candidates) {
+    let inner = 0;
+    for (const other of accepted) {
+      if (sitsInside(part, other)) inner = Math.max(inner, carried.get(other).length);
+    }
+    if (inner === 0 || count * (length - inner) >= length) accepted.add(part);
+  }
+  const longestOf = (chars, parts) => {
+    for (let length = Math.min(longest, chars.length - MIN_CORE_LENGTH); length >= 1; length--) {
+      const part = cut(chars, length);
+      if (parts(part)) return part;
+    }
+    return "";
+  };
+  for (; ; ) {
+    const assigned = names.map((chars) => longestOf(chars, (p) => fixed.has(p)) || longestOf(chars, (p) => accepted.has(p)));
+    const uses = /* @__PURE__ */ new Map();
+    for (const part of assigned) uses.set(part, ((_b4 = uses.get(part)) != null ? _b4 : 0) + 1);
+    const dropped = [...accepted].filter((p) => {
+      var _a10;
+      return !fixed.has(p) && ((_a10 = uses.get(p)) != null ? _a10 : 0) < partThreshold(carried.get(p).length, total);
+    });
+    if (dropped.length === 0) return assigned;
+    for (const part of dropped) accepted.delete(part);
+  }
+}
+function countParts(parts) {
+  var _a9;
+  const counts = /* @__PURE__ */ new Map();
+  for (const part of parts) counts.set(part, ((_a9 = counts.get(part)) != null ? _a9 : 0) + 1);
+  return [...counts.entries()].sort(([a, x], [b, y]) => y - x || (a < b ? -1 : 1));
+}
 var PlaceNameModel = class _PlaceNameModel {
-  constructor(stemModel, endings, templates, rawSet, sourceSet, maxFullLength, minFullLength, bigrams, initials) {
-    this.stemModel = stemModel;
-    this.endings = endings;
+  constructor(names, openings, endings, templates, rawSet) {
+    /** Letters, first letters and first letter pairs seen in source names — phonotactic gates. */
+    this.bigrams = /* @__PURE__ */ new Set();
+    this.initials = /* @__PURE__ */ new Set();
+    this.startBigrams = /* @__PURE__ */ new Set();
+    this.sourceSet = new Set(names);
+    this.sourceByLength = bucketByLength(this.sourceSet);
     this.templates = templates;
     this.rawSet = rawSet;
-    this.sourceSet = sourceSet;
-    this.sourceByLength = bucketByLength(sourceSet);
-    this.maxFullLength = maxFullLength;
-    this.minFullLength = minFullLength;
-    this.bigrams = bigrams;
-    this.initials = initials;
-    this.endingChars = new Array(endings.length);
-    this.endingCum = new Float64Array(endings.length);
-    let running = 0;
-    for (let i = 0; i < endings.length; i++) {
-      running += endings[i].count;
-      this.endingChars[i] = endings[i].suffix;
-      this.endingCum[i] = running;
+    let longest = 0;
+    let shortest = Number.POSITIVE_INFINITY;
+    for (const name of names) {
+      const chars = Array.from(name);
+      longest = Math.max(longest, chars.length);
+      shortest = Math.min(shortest, chars.length);
+      this.initials.add(chars[0]);
+      this.startBigrams.add(chars[0] + chars[1]);
+      for (let i = 1; i < chars.length; i++) this.bigrams.add(chars[i - 1] + chars[i]);
     }
-    this.endingTot = running;
+    this.minFullLength = isFinite(shortest) ? shortest : 3;
+    this.maxFullLength = longest + 2;
+    this.openings = countParts(openings).map(([prefix, count]) => ({ prefix, count }));
+    this.endings = countParts(endings).map(([suffix, count]) => ({ suffix, count }));
+    const symbols = (parts, base) => new Map(parts.filter((p) => p !== "").map((p, i) => [p, String.fromCodePoint(base + i)]));
+    const openingSymbols = symbols(this.openings.map((o) => o.prefix), OPENING_SYMBOLS);
+    const endingSymbols = symbols(this.endings.map((e) => e.suffix), ENDING_SYMBOLS);
+    this.openingOf = new Map([...openingSymbols].map(([part, symbol]) => [symbol, part]));
+    this.endingOf = new Map([...endingSymbols].map(([part, symbol]) => [symbol, part]));
+    this.chain = MarkovModel.build(
+      names.map((name, i) => {
+        var _a9, _b4;
+        const core = name.slice(openings[i].length, name.length - endings[i].length);
+        return ((_a9 = openingSymbols.get(openings[i])) != null ? _a9 : "") + core + ((_b4 = endingSymbols.get(endings[i])) != null ? _b4 : "");
+      })
+    );
     this.templateCum = new Float64Array(templates.length);
     let trun = 0;
     for (let i = 0; i < templates.length; i++) {
@@ -734,116 +825,86 @@ var PlaceNameModel = class _PlaceNameModel {
     }
     this.templateTot = trun;
   }
-  static build(names, options) {
-    var _a9, _b4, _c3, _d3, _e3, _f;
-    const minSuffixCount = Math.max(1, (_a9 = options == null ? void 0 : options.minSuffixCount) != null ? _a9 : 2);
-    const minStemLength = Math.max(1, (_b4 = options == null ? void 0 : options.minStemLength) != null ? _b4 : 2);
-    const gazetteer = new Set(PLACE_SUFFIX_GAZETTEER);
-    for (const s of (_c3 = options == null ? void 0 : options.knownSuffixes) != null ? _c3 : []) {
-      const t = s.trim().toLowerCase();
-      if (t.length > 0) gazetteer.add(t);
-    }
-    const normalised = [];
+  static build(names, options = {}) {
+    var _a9, _b4;
+    const mode = (_a9 = options.fixedParts) != null ? _a9 : "auto";
+    const listedOpenings = mode === "off" ? /* @__PURE__ */ new Set() : listedParts(options.openings);
+    const listedEndings = mode === "off" ? /* @__PURE__ */ new Set() : listedParts(options.endings);
+    const ignore = listedParts(options.ignore);
+    const cores = /* @__PURE__ */ new Set();
     const templateCounts = /* @__PURE__ */ new Map();
     const rawSet = /* @__PURE__ */ new Set();
+    const generics = /* @__PURE__ */ new Set([...PLACE_SUFFIX_GAZETTEER, ...listedEndings]);
     for (const raw of names) {
-      const n = normalisePlaceName(raw, gazetteer);
+      const n = normalisePlaceName(raw, generics);
       if (n === null) continue;
-      normalised.push(n.core);
-      templateCounts.set(
-        n.template,
-        ((_d3 = templateCounts.get(n.template)) != null ? _d3 : 0) + 1
-      );
+      cores.add(n.core);
+      templateCounts.set(n.template, ((_b4 = templateCounts.get(n.template)) != null ? _b4 : 0) + 1);
       rawSet.add(raw.trim().toLowerCase().replace(/\s+/g, " "));
     }
     const templates = Array.from(templateCounts.entries()).map(([template, count]) => ({ template, count })).sort((a, b) => b.count - a.count);
-    const sourceSet = new Set(normalised);
-    let maxFullLength = 0;
-    let minFullLength = Number.POSITIVE_INFINITY;
-    const bigrams = /* @__PURE__ */ new Set();
-    const initials = /* @__PURE__ */ new Set();
-    for (const n of sourceSet) {
-      const chars = Array.from(n);
-      maxFullLength = Math.max(maxFullLength, chars.length);
-      minFullLength = Math.min(minFullLength, chars.length);
-      initials.add(chars[0]);
-      for (let i = 1; i < chars.length; i++) {
-        bigrams.add(chars[i - 1] + chars[i]);
+    const distinct = [...cores];
+    const letters2 = distinct.map((n) => Array.from(n));
+    const usesGazetteer = (chars) => {
+      for (let length = ENDING_LENGTHS.min; length <= ENDING_LENGTHS.max && chars.length - length >= MIN_CORE_LENGTH; length++) {
+        if (PLACE_SUFFIX_GAZETTEER.has(chars.slice(chars.length - length).join(""))) return true;
       }
-    }
-    if (!isFinite(minFullLength)) minFullLength = 3;
-    const endingCounts = /* @__PURE__ */ new Map();
-    for (const name of sourceSet) {
-      const chars = Array.from(name);
-      for (let L = SUFFIX_MIN_LEN; L <= SUFFIX_MAX_LEN; L++) {
-        if (chars.length - L < minStemLength) break;
-        const suffix = chars.slice(chars.length - L).join("");
-        endingCounts.set(suffix, ((_e3 = endingCounts.get(suffix)) != null ? _e3 : 0) + 1);
-      }
-    }
-    const qualifies = (suffix) => {
-      var _a10;
-      return gazetteer.has(suffix) || ((_a10 = endingCounts.get(suffix)) != null ? _a10 : 0) >= minSuffixCount;
+      return false;
     };
-    const stems = [];
-    const chosen = /* @__PURE__ */ new Map();
-    for (const name of sourceSet) {
-      const chars = Array.from(name);
-      let split = "";
-      for (let L = SUFFIX_MAX_LEN; L >= SUFFIX_MIN_LEN; L--) {
-        if (chars.length - L < minStemLength) continue;
-        const suffix = chars.slice(chars.length - L).join("");
-        if (qualifies(suffix)) {
-          split = suffix;
-          break;
-        }
-      }
-      stems.push(
-        split === "" ? name : chars.slice(0, chars.length - split.length).join("")
-      );
-      chosen.set(split, ((_f = chosen.get(split)) != null ? _f : 0) + 1);
-    }
-    const endings = Array.from(chosen.entries()).map(([suffix, count]) => ({ suffix, count })).sort((a, b) => b.count - a.count);
-    const stemModel = MarkovModel.build(stems);
-    return new _PlaceNameModel(
-      stemModel,
-      endings,
-      templates,
-      rawSet,
-      sourceSet,
-      maxFullLength,
-      minFullLength,
-      bigrams,
-      initials
-    );
+    const english = mode === "auto" && distinct.length > 0 && letters2.filter(usesGazetteer).length >= distinct.length * GAZETTEER_SHARE;
+    const discover = mode === "auto";
+    const openings = assignParts(letters2, { edge: "opening", lengths: OPENING_LENGTHS, given: listedOpenings, ignore, discover });
+    const endings = assignParts(letters2, {
+      edge: "ending",
+      lengths: ENDING_LENGTHS,
+      given: english ? /* @__PURE__ */ new Set([...PLACE_SUFFIX_GAZETTEER, ...listedEndings]) : listedEndings,
+      ignore,
+      discover
+    });
+    distinct.forEach((_, i) => {
+      if (letters2[i].length - Array.from(openings[i]).length - Array.from(endings[i]).length < MIN_CORE_LENGTH) openings[i] = "";
+    });
+    return new _PlaceNameModel(distinct, openings, endings, templates, rawSet);
   }
   /** Convenience wrapper — use `generateDetailed` when the UI needs the seed. */
   generate(options) {
     return this.generateDetailed(options).names;
   }
   /**
-   * Generate place names: Markov stem + intact corpus ending, optionally
-   * wrapped in a corpus affix template ("Great {}", "{}-on-Trent"). Options
-   * behave as on MarkovModel; copy rejection and novelty apply to the joined
-   * core name, and affixed results are additionally checked against the raw
-   * multi-word source names.
-   */
-  /**
-   * One stem — the first element of a place name, without its learned ending — capitalised, or
-   * null if no stem passed the gates within a few tries. Read-only: used by place-name recipes in
-   * stem mode. Draws from `rng` only; `generateDetailed` is unaffected.
+   * One stem — a place name without its ending — capitalised, or null if none passed the checks
+   * within a few tries. An opening stays on the stem. Used by place-name recipes in stem mode.
+   * Draws from `rng` only; `generateDetailed` is unaffected.
    */
   sampleStem(rng, faithfulness = 2, strictness = 3) {
+    const parts = this.sampleStemParts(rng, faithfulness, strictness);
+    return parts && capitaliseFirst(parts.opening + parts.core);
+  }
+  /** @internal The name `sampleStem` takes its stem from, in its parts. */
+  sampleStemParts(rng, faithfulness = 2, strictness = 3) {
     const wbase = [2.5, 4, 7][clampInt(faithfulness, 1, 3) - 1];
     const [minP, maxP] = strictnessBounds(clampInt(strictness, 1, 5));
-    this.stemModel.ensureCache(wbase);
+    this.chain.ensureCache(wbase);
     for (let i = 0; i < 200; i++) {
-      const stem = this.stemModel.trySampleWord(rng, wbase, minP, maxP);
-      if (stem !== null && !hasRepeat(stem)) return capitaliseFirst(stem);
+      const parts = this.sampleParts(rng, wbase, minP, maxP);
+      if (parts === null) continue;
+      const stem = parts.opening + parts.core;
+      if (Array.from(stem).length < MIN_CORE_LENGTH || parts.ending !== "" && stem.endsWith(parts.ending)) continue;
+      return parts;
     }
     return null;
   }
+  /**
+   * Generate place names: the chain's names with their fixed parts written back, optionally
+   * wrapped in a corpus affix template ("Great {}", "{}-on-Trent"). Options behave as on
+   * MarkovModel; copy rejection and novelty apply to the core name, and affixed results are
+   * additionally checked against the raw multi-word source names.
+   */
   generateDetailed(options) {
+    const { names, seed } = this.generateWithParts(options);
+    return { names, seed };
+  }
+  /** As `generateDetailed`, with the opening, core and ending of each name's core word. */
+  generateWithParts(options) {
     var _a9, _b4, _c3, _d3, _e3;
     const count = Math.max(0, Math.floor(options.count));
     const faithfulness = clampInt((_a9 = options.faithfulness) != null ? _a9 : 2, 1, 3);
@@ -855,26 +916,20 @@ var PlaceNameModel = class _PlaceNameModel {
     const rng = mulberry32(seed);
     const wbase = [2.5, 4, 7][faithfulness - 1];
     const [minP, maxP] = strictnessBounds(strictness);
-    this.stemModel.ensureCache(wbase);
+    this.chain.ensureCache(wbase);
     const result = [];
+    const resultParts = [];
     const seen = /* @__PURE__ */ new Set();
     let tries = 0;
     const maxTries = Math.max(1e3, count * 300);
     while (result.length < count && tries < maxTries) {
       tries++;
-      const stem = this.stemModel.trySampleWord(rng, wbase, minP, maxP);
-      if (stem === null) continue;
-      const suffix = this.pickEnding(rng);
-      const [w, seam] = joinStemSuffix(stem, suffix);
-      const wLen = Array.from(w).length;
-      if (wLen > this.maxFullLength + 2) continue;
-      if (seam === null && wLen < this.minFullLength) continue;
-      if (!this.validBigrams(w)) continue;
-      if (hasRepeat(w)) continue;
+      const parts = this.sampleParts(rng, wbase, minP, maxP);
+      if (parts === null) continue;
+      const w = parts.opening + parts.core + parts.ending;
       if (!allowCopies && this.sourceSet.has(w)) continue;
       if (seen.has(w)) continue;
-      if (novelty > 0 && tooCloseToAny(w, wLen, this.sourceByLength, novelty))
-        continue;
+      if (novelty > 0 && tooCloseToAny(w, Array.from(w).length, this.sourceByLength, novelty)) continue;
       let full = capitaliseFirst(w);
       if (affixes && this.templateTot > 0) {
         const template = this.pickTemplate(rng);
@@ -886,8 +941,37 @@ var PlaceNameModel = class _PlaceNameModel {
       }
       seen.add(w);
       result.push(full);
+      resultParts.push(parts);
     }
-    return { names: result, seed };
+    return { names: result, seed, parts: resultParts };
+  }
+  /** One name from the chain with its symbols written back as letters, or null if it fails a check. */
+  sampleParts(rng, wbase, minP, maxP) {
+    var _a9, _b4;
+    const encoded = this.chain.trySampleWord(rng, wbase, minP, maxP);
+    if (encoded === null) return null;
+    const symbols = Array.from(encoded);
+    const opening = (_a9 = this.openingOf.get(symbols[0])) != null ? _a9 : "";
+    const ending = (_b4 = this.endingOf.get(symbols[symbols.length - 1])) != null ? _b4 : "";
+    const core = symbols.slice(opening === "" ? 0 : 1, symbols.length - (ending === "" ? 0 : 1));
+    if (core.some((s) => this.openingOf.has(s) || this.endingOf.has(s))) return null;
+    const parts = { opening, core: core.join(""), ending };
+    return this.validName(opening + parts.core + ending) ? parts : null;
+  }
+  /**
+   * The checks on a decoded name, all driven by the source names: a length in their range, a first
+   * letter and first pair that start one of them, every pair of letters found in one of them, no
+   * letter three times in a row and no repeated block.
+   */
+  validName(w) {
+    const chars = Array.from(w);
+    if (chars.length < this.minFullLength || chars.length > this.maxFullLength) return false;
+    if (!this.initials.has(chars[0]) || !this.startBigrams.has(chars[0] + chars[1])) return false;
+    for (let i = 1; i < chars.length; i++) {
+      if (!this.bigrams.has(chars[i - 1] + chars[i])) return false;
+      if (i >= 2 && chars[i] === chars[i - 1] && chars[i] === chars[i - 2]) return false;
+    }
+    return !hasRepeat(w);
   }
   /** Seeded weighted pick over the affix templates ("{}" possible). */
   pickTemplate(rng) {
@@ -896,25 +980,6 @@ var PlaceNameModel = class _PlaceNameModel {
       if (r < this.templateCum[i]) return this.templates[i].template;
     }
     return "{}";
-  }
-  /** Corpus phonotactics: valid initial letter + every bigram attested. */
-  validBigrams(w) {
-    const chars = Array.from(w);
-    if (chars.length === 0 || !this.initials.has(chars[0])) return false;
-    for (let i = 1; i < chars.length; i++) {
-      if (!this.bigrams.has(chars[i - 1] + chars[i])) return false;
-    }
-    return true;
-  }
-  /** Seeded weighted pick over the discovered endings ("" possible). */
-  pickEnding(rng) {
-    var _a9;
-    if (this.endingTot <= 0) return "";
-    const r = rng() * this.endingTot;
-    for (let i = 0; i < this.endingCum.length; i++) {
-      if (r < this.endingCum[i]) return this.endingChars[i];
-    }
-    return (_a9 = this.endingChars[this.endingChars.length - 1]) != null ? _a9 : "";
   }
 };
 function normalisePlaceName(raw, gazetteer) {
@@ -971,19 +1036,6 @@ function renderPlaceName(lower3) {
     firstWord = false;
     return cap3 ? capitaliseFirst(p) : p;
   }).join("");
-}
-var VOWELS = /* @__PURE__ */ new Set(["a", "e", "i", "o", "u", "y"]);
-function joinStemSuffix(stem, suffix) {
-  if (suffix === "") return [stem, null];
-  let s = Array.from(stem);
-  const first = Array.from(suffix)[0];
-  if (s.length > 1 && VOWELS.has(s[s.length - 1]) && VOWELS.has(first)) {
-    s = s.slice(0, -1);
-  }
-  if (s.length > 1 && s[s.length - 1] === first) {
-    s = s.slice(0, -1);
-  }
-  return [s.join("") + suffix, s[s.length - 1] + first];
 }
 var ListGenerator = class {
   constructor() {
@@ -11151,7 +11203,7 @@ var TAKEOVER = {
   /** §2.1: native names generated at most this many times the batch size. */
   nativeCapFactor: 3
 };
-var VOWELS2 = new Set(Array.from("aeiouy\xE1\xE0\xE2\xE4\xE3\xE5\xE6\xE9\xE8\xEA\xEB\xED\xEC\xEE\xEF\xF3\xF2\xF4\xF6\xF5\xF8\u0153\xFA\xF9\xFB\xFC\xFD\xFF"));
+var VOWELS = new Set(Array.from("aeiouy\xE1\xE0\xE2\xE4\xE3\xE5\xE6\xE9\xE8\xEA\xEB\xED\xEC\xEE\xEF\xF3\xF2\xF4\xF6\xF5\xF8\u0153\xFA\xF9\xFB\xFC\xFD\xFF"));
 var CONSONANT_CLASSES = [
   ["p", "b", "f", "v", "m", "w", "ph"],
   ["t", "d", "th", "n", "l", "r", "s", "z"],
@@ -11197,8 +11249,8 @@ function sameClass(a, b) {
 }
 function isVowelAt(chars, i) {
   const ch = chars[i];
-  if (!VOWELS2.has(ch)) return false;
-  if (ch === "y" && i === 0 && i + 1 < chars.length && VOWELS2.has(chars[i + 1])) return false;
+  if (!VOWELS.has(ch)) return false;
+  if (ch === "y" && i === 0 && i + 1 < chars.length && VOWELS.has(chars[i + 1])) return false;
   return true;
 }
 function segment(word) {
@@ -11227,7 +11279,7 @@ var letterCount = (s) => Array.from(s.replace(/[ \-']/g, "")).length;
 function splitForm(form) {
   return form.split(/([ \-'])/).filter((p) => p.length > 0);
 }
-var isVowelLetter = (ch) => VOWELS2.has(ch);
+var isVowelLetter = (ch) => VOWELS.has(ch);
 function weightedDistance(a, b) {
   const x = Array.from(a.replace(/[ \-']/g, ""));
   const y = Array.from(b.replace(/[ \-']/g, ""));
@@ -70718,8 +70770,8 @@ function fillEtymology(fill) {
   if (fill.kind === "placeholder") return void 0;
   return fill.kind === "name" ? (_a9 = fill.native) != null ? _a9 : fill.text : fill.entry.modern;
 }
-var VOWELS3 = /[aeiouy]/i;
-var isConsonant = (ch) => /[a-z]/i.test(ch) && !VOWELS3.test(ch);
+var VOWELS2 = /[aeiouy]/i;
+var isConsonant = (ch) => /[a-z]/i.test(ch) && !VOWELS2.test(ch);
 var titleWord = (w) => w.startsWith("[") ? w : w.charAt(0).toUpperCase() + w.slice(1);
 function capitaliseSpaced(text) {
   const linking = new Set(NAME_WORDS.linkingWords);
@@ -70738,7 +70790,7 @@ function smoothJoin(specific, generic) {
   let a = specific;
   let b = generic.toLowerCase();
   if (a.length > 0 && b.length > 0 && a.slice(-1).toLowerCase() === b.charAt(0)) b = b.slice(1);
-  if (/e$/i.test(a) && VOWELS3.test(b.charAt(0))) a = a.slice(0, -1);
+  if (/e$/i.test(a) && VOWELS2.test(b.charAt(0))) a = a.slice(0, -1);
   const tail = (_b4 = (_a9 = a.match(/[^aeiouy]*$/i)) == null ? void 0 : _a9[0]) != null ? _b4 : "";
   const head = (_d3 = (_c3 = b.match(/^[^aeiouy]*/i)) == null ? void 0 : _c3[0]) != null ? _d3 : "";
   if (Array.from(tail + head).filter(isConsonant).length >= NAMES.maxJoinConsonants) return null;
