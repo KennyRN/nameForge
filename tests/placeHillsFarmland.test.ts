@@ -34,15 +34,15 @@ test("both modules are in the line-up, in the place names group in the brief's o
 test("default sentences read as the other place modules' do, with the where, class and series words of the brief", () => {
   assert.equal(
     wildsSentenceText(wildsSentence(defaultWildsState(H), H)),
-    "Norman & British all hill and valley features of any kind, by nothing else, of the medieval era, in home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
+    "Norman & British all hill and valley features of any kind, by nothing else, of the medieval era, in the home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   assert.equal(
     wildsSentenceText(wildsSentence(defaultWildsState(F), F)),
-    "Norman & British all fields and farmland of any kind, by nothing else, of the medieval era, in home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
+    "Norman & British all fields and farmland of any kind, by nothing else, of the medieval era, in the home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   assert.equal(seg(wildsSentence({ ...defaultWildsState(H), series: true }, H), "series")!.text, "in one vale");
   assert.equal(seg(wildsSentence({ ...defaultWildsState(F), series: true }, F), "series")!.text, "on one estate");
-  for (const m of [H, F]) assert.deepEqual(seg(wildsSentence(defaultWildsState(m), m), "where")!.choices.map((c) => c.label), ["in home country", "in newly explored country", "in settled lands"]);
+  for (const m of [H, F]) assert.deepEqual(seg(wildsSentence(defaultWildsState(m), m), "where")!.choices.map((c) => c.label), ["in the home country", "expanding into newly explored country", "expanding into settled lands"]);
 });
 
 // ── Kinds, classes, sources, shapes: the brief's tables ─────────────────────
@@ -187,7 +187,7 @@ test("where: settled round-trips through the sentence and reads in the history l
   for (const m of [H, F]) {
     const state = chooseWilds(defaultWildsState(m), "where", "settled", m);
     assert.equal(state.where, "settled");
-    assert.equal(seg(wildsSentence(state, m), "where")!.text, "in settled lands");
+    assert.equal(seg(wildsSentence(state, m), "where")!.text, "expanding into settled lands");
     assert.match(wildsHistoryLabel(m, state, SECTION_LABELS[m]), new RegExp(`^${SECTION_LABELS[m]} · medieval · .*settled lands`));
     assert.equal(chooseWilds(state, "where", "new", m).where, "new");
   }

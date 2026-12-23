@@ -112964,7 +112964,7 @@ function defaultWildsState(module2) {
   return { culture: wildsDefaultCulture(module2), era: wildsDefaultEra(module2), where: wildsDefaultWhere(module2), fantastic: false, tone: "any", people: "real", series: false };
 }
 var PEOPLE_TEXT6 = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
-var WHERE_TEXT = { home: "in home country", new: "in newly explored country", settled: "in settled lands" };
+var WHERE_TEXT = { home: "in the home country", new: "expanding into newly explored country", settled: "expanding into settled lands" };
 var SPACE_WHERE_TEXT = { home: "in newly explored space", new: "in newly explored space", settled: "in settled space" };
 var SPACE_WHERE_TITLE = "Newly explored space: explorers naming what they have just reached. Settled space: a dominant culture naming and renaming within a peopled region";
 function wildsBiomeText(module2, biome, catalogue = BUILT_IN_BIOMES) {
@@ -130951,8 +130951,8 @@ function formatAgedName(trail, format) {
 // src/settlement/sentence.ts
 var SETTLEMENT_SETTINGS = [
   { id: "native", label: "native" },
-  { id: "new-lands", label: "in new lands" },
-  { id: "settled-lands", label: "in settled lands" }
+  { id: "new-lands", label: "expanding into new lands" },
+  { id: "settled-lands", label: "expanding into settled lands" }
 ];
 var settingLabel = (setting) => SETTLEMENT_SETTINGS.find((s) => s.id === setting).label;
 var sizeChoices = () => SETTLEMENT_SIZES.map((s) => ({ id: s.key, label: s.label.charAt(0).toUpperCase() + s.label.slice(1) }));
@@ -132448,7 +132448,7 @@ var NameForgeModal = class _NameForgeModal extends import_obsidian13.Modal {
     }
   }
   /**
-   * Settlement names (urban brief §3): "‹Village› names, ‹in new lands›: ‹General explorers› in ‹wild and
+   * Settlement names (urban brief §3): "‹Village› names, ‹expanding into new lands›: ‹General explorers› in ‹wild and
    * unsettled lands› across ‹any part› of ‹unknown country›". After the colon, the source module's own clauses.
    */
   renderSettlementSentence(row) {

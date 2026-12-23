@@ -44,9 +44,9 @@ Every module in the place names group (except route names and sacred places, whi
 
 | Value | Text | Meaning |
 |---|---|---|
-| `home` | in home country | a people naming its own land (today's default) |
-| `new` | in newly explored country | explorers in wild or thinly peopled land: the old exploration module |
-| `settled` | in settled lands | a dominant culture naming or renaming within a peopled land: the old expansion module |
+| `home` | in the home country | a people naming its own land (today's default) |
+| `new` | expanding into newly explored country | explorers in wild or thinly peopled land: the old exploration module |
+| `settled` | expanding into settled lands | a dominant culture naming or renaming within a peopled land: the old expansion module |
 
 Seas and coasts read "on home shores", "on newly explored shores", "on settled shores". Stars and space reads "in newly explored space" and "in settled space", and has no home (§5.5).
 
@@ -98,7 +98,7 @@ All five are built on the wild lands engine and table format (`wilds.json` style
 
 ### 5.1 Lands and territories
 
-"‹Norman & British› ‹all› ‹lands and territories of any kind› of the ‹medieval› era, ‹in home country›, in a ‹historic or low fantasy› world, ‹across all of Britain›, ‹of any tone›, with ‹placeholders for› people and places, ‹each one separate›". Series: "in one realm". Eras AN–MO.
+"‹Norman & British› ‹all› ‹lands and territories of any kind› of the ‹medieval› era, ‹in the home country›, in a ‹historic or low fantasy› world, ‹across all of Britain›, ‹of any tone›, with ‹placeholders for› people and places, ‹each one separate›". Series: "in one realm". Eras AN–MO.
 
 | Kind | Menu | Class | native generics | colonial groups or generics |
 |---|---|---|---|---|

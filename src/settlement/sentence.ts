@@ -8,8 +8,8 @@ import type { SettlementSetting } from "./names";
 
 export const SETTLEMENT_SETTINGS: { id: SettlementSetting; label: string }[] = [
   { id: "native", label: "native" },
-  { id: "new-lands", label: "in new lands" },
-  { id: "settled-lands", label: "in settled lands" },
+  { id: "new-lands", label: "expanding into new lands" },
+  { id: "settled-lands", label: "expanding into settled lands" },
 ];
 
 export const settingLabel = (setting: SettlementSetting): string => SETTLEMENT_SETTINGS.find((s) => s.id === setting)!.label;
@@ -30,7 +30,7 @@ export interface SettlementSentenceSettings {
 }
 
 /**
- * "Village names, in new lands: General explorers in wild and unsettled lands across any part of unknown country".
+ * "Village names, expanding into new lands: General explorers in wild and unsettled lands across any part of unknown country".
  * British native: "Settlement names, native: British from all of Britain, set in any part of Britain".
  */
 export function settlementSentenceText(settings: SettlementSentenceSettings, custom: readonly Biome[] = []): string {

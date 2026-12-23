@@ -41,8 +41,8 @@ A settlement-only view of the three existing place-name engines:
 | Setting | Engine | Same as |
 |---|---|---|
 | native | British (part 1 shapes, rendered) and world place names | native place names |
-| in new lands | colonial part 2 | exploration into new lands |
-| in settled lands | colonial part 2a | expansion into settled lands |
+| expanding into new lands | colonial part 2 | exploration into new lands |
+| expanding into settled lands | colonial part 2a | expansion into settled lands |
 
 It draws only names a settlement would carry: habitation names (town, farm, burgh, minster, market, port and the like), plus the features towns grow up at (fords, bridges, wells, hills, clearings, river mouths and so on). Bare landscape names (a moor, a marsh, a mountain, a lake, a province) are never drawn. A size choice then steers the names towards a hamlet, village, town, city or great city.
 
@@ -57,12 +57,12 @@ The module's sentence leads with the size and the setting, then reuses its sourc
 
 - **Native, British:** "‹Settlement› names, ‹native›: ‹British› from ‹all of Britain›, set in ‹any part› of ‹Britain›"
 - **Native, world culture:** "‹Town› names, ‹native›: ‹Chinese› from the ‹Imperial› era, set in ‹their homeland›"
-- **In new lands:** "‹Village› names, ‹in new lands›: ‹General explorers› in ‹wild and unsettled lands› across ‹unknown country›"
-- **In settled lands:** "‹City› names, ‹in settled lands›: ‹General incomers› who are ‹ruling over the locals› across ‹unknown country›"
+- **In new lands:** "‹Village› names, ‹expanding into new lands›: ‹General explorers› in ‹wild and unsettled lands› across ‹unknown country›"
+- **In settled lands:** "‹City› names, ‹expanding into settled lands›: ‹General incomers› who are ‹ruling over the locals› across ‹unknown country›"
 
 **First link: size.** Choices: Settlement (any size, the default), Hamlet, Village, Town, City, Great city. The link is capitalised as the sentence's first word.
 
-**Second link: setting.** Choices: native (the default), in new lands, in settled lands.
+**Second link: setting.** Choices: native (the default), expanding into new lands, expanding into settled lands.
 
 **After the colon:**
 

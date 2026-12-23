@@ -2020,7 +2020,7 @@ export class NameForgeModal extends Modal {
   }
 
   /**
-   * Settlement names (urban brief §3): "‹Village› names, ‹in new lands›: ‹General explorers› in ‹wild and
+   * Settlement names (urban brief §3): "‹Village› names, ‹expanding into new lands›: ‹General explorers› in ‹wild and
    * unsettled lands› across ‹any part› of ‹unknown country›". After the colon, the source module's own clauses.
    */
   private renderSettlementSentence(row: HTMLElement) {

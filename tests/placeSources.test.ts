@@ -218,7 +218,7 @@ test("the settled column of the where multipliers: new's values except mood 1, p
 test("settled round trip through the sentence: the third where choice, texts, state and history label", () => {
   const wilds = defaultWildsState("mountainNames");
   const w = wildsSentence(wilds, "mountainNames").find((s) => typeof s === "object" && s.field === "where") as { choices: { id: string; label: string }[] };
-  assert.deepEqual(w.choices.map((c) => [c.id, c.label]), [["home", "in home country"], ["new", "in newly explored country"], ["settled", "in settled lands"]]);
+  assert.deepEqual(w.choices.map((c) => [c.id, c.label]), [["home", "in the home country"], ["new", "expanding into newly explored country"], ["settled", "expanding into settled lands"]]);
   for (const id of ["home", "new", "settled"]) assert.equal(chooseWilds(wilds, "where", id, "mountainNames").where, id);
   assert.match(wildsHistoryLabel("mountainNames", chooseWilds(wilds, "where", "settled", "mountainNames"), "mountains"), /settled lands/);
   const waters = defaultWatersState("coastsIslands");
