@@ -136,8 +136,8 @@ export function grammarFix(text: string): string {
   // "The Gang of Market", "The Dark Court of Lake": a common noun that ends a name after "of" takes "the" ("Year of Frost" is a season, and stands).
   out = out.replace(/\bof (Lake|Sky|Coast|Forest|Mountain|Sea|River|Hearth|Market|Moon|Sun)$/, "of the $1");
   out = pluralApostrophes(out);
-  // 5D: a plural after "the" or a number takes an apostrophe alone ("River of the Lions' Holy Rock", "Three Herons' Spring"), a plural being one that ends in -s after any letter but s, i, u, a or o ("the Ibis's", "the Negus's" and "Diodoros's" are singular and stand, as is any given name or surname: "the Blessed Agnes's Bridge"); a name that opens with "The" is left alone ("The Ras's Troops").
-  out = out.replace(/\b(the|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Twelve|Hundred|Thousand) ((?:[A-Z][a-z]+ )*?)([A-Z][a-z]*[^\Wsiuao]s)'s(?![\p{L}])/gu, (m, lead: string, before: string, noun: string) => (PERSON_NAMES.has(noun) ? m : `${lead} ${before}${noun}'`));
+  // 5D: a plural after "the" or a number takes an apostrophe alone ("River of the Lions' Holy Rock", "Three Herons' Spring"), a plural being one that ends in -s after any letter but s, i, u, a or o ("the Ibis's", "the Negus's" and "Diodoros's" are singular and stand, as is any given name or surname: "the Blessed Agnes's Bridge"); a name that opens with "the" or "The" is left alone ("the Oakes's Cross") ("The Ras's Troops").
+  out = out.replace(/((?<=\S )the|\b(?:Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Twelve|Hundred|Thousand)) ((?:[A-Z][a-z]+ )*?)([A-Z][a-z]*[^\Wsiuao]s)'s(?![\p{L}])/gu, (m, lead: string, before: string, noun: string) => (PERSON_NAMES.has(noun) ? m : `${lead} ${before}${noun}'`));
   if (/'s\b|s'(?= )/.test(out)) {
     if (STACKED_POSSESSIVES.test(out)) out = outerToOf(out);
     out = out.replace(/\b([A-Z][a-z]*(?:ies|ves))'s\b/g, (m, w: string) => (POSSESSIVE_SURNAMES.has(w) ? m : `${w}'`));
