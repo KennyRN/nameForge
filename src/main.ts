@@ -1,4 +1,5 @@
 import { normalizePath, Notice, Plugin, TFile } from "obsidian";
+import { BiomeEditorModal } from "./biomeEditor";
 import { NameForgeSettingTab } from "./settings";
 import { AgeingHistoryEntry, GenerationHistoryEntry, MAX_HISTORY_ENTRIES, NameForgeModal, NameForgeSettings } from "./modal";
 import { ICON_MEEPLE, registerNameForgeIcons } from "./icons";
@@ -352,6 +353,14 @@ export default class NameForgePlugin extends Plugin {
         const modal = new NameForgeModal(this.app, this, this.settings);
         modal.open();
         await modal.showSettlementFromNote(settings, problems);
+      },
+    });
+
+    this.addCommand({
+      id: "edit-biomes",
+      name: "Edit biomes",
+      callback: () => {
+        new BiomeEditorModal(this.app, { folder: () => resolveNamesFolderPath(this.settings.folderPath, this.settings.namesFilePath) || DEFAULT_NAMES_FOLDER }).open();
       },
     });
 

@@ -152,7 +152,7 @@ test("sentence: the default reads as the brief's example, and resets follow §2.
   const state = defaultWildsState("mountainNames");
   assert.equal(
     wildsSentenceText(wildsSentence(state, "mountainNames")),
-    "Norman & British all mountain features of any kind, by nothing else, of the medieval era, in home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
+    "Norman & British all mountain features of any kind, by nothing else, of the medieval era, in the home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   assert.equal(defaultWildsState("desertNames").culture, "general");
   // Biome shows instead of region for other cultures and for new country, and never offers a biome the module doesn't.

@@ -81,7 +81,7 @@ import { GROUP_ICONS, SECTION_ICONS } from "./sectionIcons";
 import { EnterFolderPathModal } from "./folderModal";
 import { type GeneratedName, generatePlaceNames, generatePlaceNamesSteps, type NameGenerateResult, type ResolvedSlot } from "./names/engine";
 import { britishPlaceNamesRecipe, colonialPlaceNamesRecipe, type RecipeSettings, recipeToFrontmatter, type SlotSetting } from "./names/recipe";
-import { availableTerrains, type Biome, type BiomeCatalogue, biomeCatalogue, biomeChoiceId, biomeInline, BIOMES, BRITAIN, BUILT_IN_BIOMES, SPACE_BIOMES, TERRAIN_CHOICES } from "./biomes";
+import { availableTerrains, type Biome, type BiomeCatalogue, biomeCatalogue, biomeChoiceId, biomeInline, BRITAIN, BUILT_IN_BIOMES, SPACE_BIOMES, TERRAIN_CHOICES } from "./biomes";
 import { chooseTribal, type TribalSentenceLimits, type TribalSentenceState, tribalSentence, tribalSentenceText } from "./tribes/sentence";
 import {
   familyForSection,
@@ -165,9 +165,10 @@ import { builtinTemplates, examplePacks, isExamplePackPath, templateNameCount, t
 import { DEFAULT_LAND, LandButton, landHistorySuffix, type LandState } from "./landMenu";
 import { isSafeguardPackContent, mergeSafeguards, parseSafeguardPack, type Safeguards } from "./tribes/safeguardPacks";
 import { folderNoteNames } from "./folderNames";
-import { clashMessage, folderNameProblems, nameClash, nameProblem, newNameProblem, type NoteName, packNameOfNote, phraseProblem } from "./noteNames";
-import { biomeLinkTitle, landClauseBiomeItems, startFromItems } from "./biomeMenus";
-import { type BiomePackSource, biomeToText, builtInForPackName, diffAgainstBase, isBiomePackContent, parseBiomePackContent, resolveBiomePacks } from "./biomePacks";
+import { clashMessage, folderNameProblems, nameClash, nameProblem, newNameProblem, type NoteName } from "./noteNames";
+import { BiomeEditorModal } from "./biomeEditor";
+import { folderNotes, readBiomeFolder } from "./folderNames";
+import { addEditBiomesItem, biomeLinkTitle, landClauseBiomeItems } from "./biomeMenus";
 import {
   findTradition,
   generateTribalNames,
@@ -1091,6 +1092,7 @@ export class NameForgeModal extends Modal {
       terrain: () => this.landKey() !== "river",
       customBiomes: () => this.loadCustomBiomes(),
       onChange: () => this.renderContextRow(),
+      editBiomes: (id) => this.openBiomeEditor(id),
     });
 
     // A plain flow block under the pack row, not a floating overlay — same as titleForge's.
@@ -1413,22 +1415,10 @@ export class NameForgeModal extends Modal {
    * cached by the files' modification times.
    */
   public async loadCustomBiomes(): Promise<Biome[]> {
-    const folder = this.app.vault.getFolderByPath(normalizePath(this.getFolderPath() || DEFAULT_NAMES_FOLDER));
-    const files = (folder?.children ?? []).filter((c): c is TFile => c instanceof TFile && c.extension === "md");
+    const files = folderNotes(this.app, this.getFolderPath() || DEFAULT_NAMES_FOLDER);
     const stamp = files.map((f) => `${f.path}:${f.stat.mtime}`).join("|");
     if (stamp === this.biomeStamp) return this.customBiomes;
-    const sources: BiomePackSource[] = [];
-    const notes: NoteName[] = [];
-    for (const file of files) {
-      try {
-        const content = await this.app.vault.cachedRead(file);
-        notes.push({ path: file.path, basename: file.basename, packName: packNameOfNote(content) });
-        if (isBiomePackContent(content)) sources.push({ path: file.path, content });
-      } catch {
-        continue;
-      }
-    }
-    const { biomes, problems } = resolveBiomePacks(sources);
+    const { biomes, problems, notes } = await readBiomeFolder(this.app, files);
     this.customBiomes = biomes;
     this.biomeProblems = problems;
     this.folderNotes = notes;
@@ -1481,6 +1471,20 @@ export class NameForgeModal extends Modal {
     void this.loadCustomBiomes().then((now) => {
       if (now !== before) this.renderContextRow();
     });
+  }
+
+  /** The biome editor, on the biome a menu is using. Every menu and sentence reads the notes afresh after a save. */
+  public openBiomeEditor(start?: string) {
+    new BiomeEditorModal(this.app, {
+      folder: () => this.getFolderPath() || DEFAULT_NAMES_FOLDER,
+      start,
+      onSaved: () => {
+        void this.loadCustomBiomes().then(() => {
+          this.landButton?.refresh();
+          this.renderContextRow();
+        });
+      },
+    }).open();
   }
 
   /** Wizard retirement brief §5.1: every biome list and lookup, over the packs as last loaded (rebuilt only when they are). */
@@ -1675,13 +1679,16 @@ export class NameForgeModal extends Modal {
   /** A sentence link that opens a menu of choices; choosing re-renders the sentence. */
   private sentenceLink(
     sentence: HTMLElement,
-    text: string,
+    /** The link's words; a sentence's own segment also says which choice it is, and a biome's menu ends with "Edit biomes…". */
+    link: string | { text: string; field: string; /** The biome the sentence means when none is chosen. */ biome?: string },
     title: string,
     choices: () => SentenceChoice[] | Promise<SentenceChoice[]>,
     current: string | undefined,
     choose: (id: string | undefined) => void,
     muted = false,
   ) {
+    const text = typeof link === "string" ? link : link.text;
+    const editsBiomes = typeof link !== "string" && (link.field === "biome" || link.field === "mixLand");
     const a = sentence.createEl("a", { cls: `nameforge-recipe-editor__sentence-link${muted ? " nameforge-sentence-link--muted" : ""}`, text, attr: { href: "#", role: "button", title } });
     a.addEventListener("click", (event) => {
       event.preventDefault();
@@ -1710,6 +1717,7 @@ export class NameForgeModal extends Modal {
           if (c.tip) (item as unknown as { dom?: HTMLElement }).dom?.setAttribute("aria-label", c.tip);
         });
       }
+      if (editsBiomes) addEditBiomesItem(menu, () => this.openBiomeEditor(current ?? link.biome));
       menu.showAtMouseEvent(event);
       })();
     });
@@ -1727,7 +1735,7 @@ export class NameForgeModal extends Modal {
     if (!space) {
       this.sentenceLink(
         sentence,
-        "all of space",
+        { text: "all of space", field: "biome", biome: "planetary-system" },
         allOfSpace.title ?? "",
         () => [allOfSpace, ...this.catalogue().space.map((b): SentenceChoice => ({ id: b.id, label: `all of ${b.phrase}`, title: b.guide }))],
         undefined,
@@ -1747,7 +1755,7 @@ export class NameForgeModal extends Modal {
     sentence.appendText(" of ");
     this.sentenceLink(
       sentence,
-      space.phrase,
+      { text: space.phrase, field: "biome" },
       space.guide,
       () => [{ ...allOfSpace, label: "all of space" }, ...this.catalogue().space.map((b): SentenceChoice => ({ id: b.id, label: b.phrase, title: b.guide }))],
       space.id,
@@ -1774,7 +1782,7 @@ export class NameForgeModal extends Modal {
     sentence.appendText(" of ");
     this.sentenceLink(
       sentence,
-      biome ? biomePhrase(land.biome, part, this.customBiomes) : defaultPhrase,
+      { text: biome ? biomePhrase(land.biome, part, this.customBiomes) : defaultPhrase, field: "biome", biome: britainAsDefault ? BRITAIN.id : undefined },
       biomeLinkTitle(biome, "Biome: the plants, wildlife, ground and seasons"),
       async () => {
         await this.loadCustomBiomes();
@@ -1847,7 +1855,7 @@ export class NameForgeModal extends Modal {
           segment.field === "names"
             ? () => segment.choices
             : async () => slotChoiceMenu(part, segment.field, { ...(await this.loadSlotFolderOptions()), people });
-        this.sentenceLink(el, segment.text, segment.title, choices, segment.current, (id) => choose(segment.field, id));
+        this.sentenceLink(el, segment, segment.title, choices, segment.current, (id) => choose(segment.field, id));
       }
     };
     draw(sentence, namesClosing(get(), people), (_field, id) => {
@@ -2012,7 +2020,7 @@ export class NameForgeModal extends Modal {
   }
 
   /**
-   * Settlement names (urban brief §3): "‹Village› names, ‹in new lands›: ‹General explorers› in ‹wild and
+   * Settlement names (urban brief §3): "‹Village› names, ‹expanding into new lands›: ‹General explorers› in ‹wild and
    * unsettled lands› across ‹any part› of ‹unknown country›". After the colon, the source module's own clauses.
    */
   private renderSettlementSentence(row: HTMLElement) {
@@ -2075,7 +2083,7 @@ export class NameForgeModal extends Modal {
     // §26.2: the extras link comes first here (this sentence is built by the modal, with no feature words of its own to follow).
     for (const seg of extrasSegments({ extras: s.extras }, offeredExtras("settlement"))) {
       if (typeof seg === "string") { sentence.appendText(seg); continue; }
-      this.sentenceLink(sentence, seg.text, seg.title, () => seg.choices, seg.current, (id) => { s.extras = chooseMix({ extras: s.extras }, seg.field, id).extras; }, !!seg.muted);
+      this.sentenceLink(sentence, seg, seg.title, () => seg.choices, seg.current, (id) => { s.extras = chooseMix({ extras: s.extras }, seg.field, id).extras; }, !!seg.muted);
     }
     sentence.appendText(", ");
     for (const seg of mixClauseFor({ culture: s.culture, mixed: s.mixed, dials: s.dials }, { text: cultureLabel, choices: cultures.map((c) => ({ id: c.id, label: c.label })) }, this.catalogue())) {
@@ -2083,7 +2091,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(seg);
         continue;
       }
-      this.sentenceLink(sentence, seg.text, seg.title, () => seg.choices, seg.current, (id) => {
+      this.sentenceLink(sentence, seg, seg.title, () => seg.choices, seg.current, (id) => {
         const next = chooseMix({ mixed: s.mixed, dials: s.dials }, seg.field, id);
         s.mixed = next.mixed;
         s.dials = next.dials;
@@ -2512,7 +2520,7 @@ export class NameForgeModal extends Modal {
       }
       this.sentenceLink(
         sentence,
-        segment.text,
+        segment,
         segment.title,
         async () => {
           const found = segments(await this.loadCustomBiomes()).find((s) => typeof s !== "string" && s.field === segment.field);
@@ -2665,7 +2673,7 @@ export class NameForgeModal extends Modal {
         continue;
       }
       const choices = segment.field === "pack" ? async () => (await this.loadBynamePacks()).map((p) => ({ id: p.name, label: p.name })) : () => segment.choices;
-      this.sentenceLink(sentence, segment.text, segment.title, choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, choices, segment.current, (id) => {
         this.peopleState = choosePeoples(this.peopleState, segment.field, id, this.bynamePacks);
         if (segment.field === "source" && id === "pack") void this.loadBynamePacks().then(() => this.renderContextRow());
       });
@@ -2848,7 +2856,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.routeState = chooseRoute(this.routeState, segment.field, id);
       }, !!segment.muted);
     }
@@ -2940,7 +2948,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.innState = chooseInn(this.innState, segment.field, id);
       }, !!segment.muted);
     }
@@ -3066,7 +3074,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.sacredPlaceState = chooseSacredPlace(this.sacredPlaceState, segment.field as SacredPlaceField, id);
       }, !!segment.muted);
     }
@@ -3090,7 +3098,7 @@ export class NameForgeModal extends Modal {
         continue;
       }
       const choices = segment.field === "pack" ? async () => (await this.loadBynamePacks()).map((p) => ({ id: p.name, label: p.name })) : () => segment.choices;
-      this.sentenceLink(sentence, segment.text, segment.title, choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, choices, segment.current, (id) => {
         const next = chooseDeity(this.deityState, segment.field, id);
         if (segment.field === "names" && next.names === "pack" && !next.pack) next.pack = this.bynamePacks[0]?.name;
         this.deityState = next;
@@ -3230,7 +3238,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.eventState = chooseEvent(this.eventState, segment.field, id);
       });
     }
@@ -3334,7 +3342,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.moneyState = chooseMoney(this.moneyState, segment.field, id);
       });
     }
@@ -3458,7 +3466,7 @@ export class NameForgeModal extends Modal {
       }
       this.sentenceLink(
         sentence,
-        segment.text,
+        segment,
         segment.title,
         async () => {
           const found = segments(await this.loadCustomBiomes()).find((s) => typeof s !== "string" && s.field === segment.field);
@@ -3596,7 +3604,7 @@ export class NameForgeModal extends Modal {
         continue;
       }
       const choices = segment.field === "pack" ? async () => (await this.loadBynamePacks()).map((p) => ({ id: p.name, label: p.name })) : () => segment.choices;
-      this.sentenceLink(sentence, segment.text, segment.title, choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, choices, segment.current, (id) => {
         this.thingStates[module] = chooseThings(module, this.thingState(module), segment.field, id, this.bynamePacks);
         if (segment.field === "owner" && id === "pack") void this.loadBynamePacks().then(() => this.renderContextRow());
       });
@@ -3726,7 +3734,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.kitState = chooseKit(this.kitState, segment.field, id);
       }, !!segment.muted);
     }
@@ -3956,7 +3964,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.buildingState = chooseBuilding(this.buildingState, segment.field, id);
       }, !!segment.muted);
     }
@@ -4082,7 +4090,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.monumentState = chooseMonument(this.monumentState, segment.field, id);
       }, !!segment.muted);
     }
@@ -4209,7 +4217,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.streetState = chooseStreet(this.streetState, segment.field, id);
       }, !!segment.muted);
     }
@@ -4397,7 +4405,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.watersStates[module] = chooseWaters(this.watersState(module), segment.field, id, module);
       }, !!segment.muted);
     }
@@ -4510,7 +4518,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.wildsStates[module] = chooseWilds(this.wildsState(module), segment.field, id, module, this.catalogue());
       }, !!segment.muted);
     }
@@ -4659,7 +4667,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.vesselStates[module] = chooseVessel(this.vesselState(module), segment.field, id, module);
       });
     }
@@ -4797,7 +4805,7 @@ export class NameForgeModal extends Modal {
         continue;
       }
       const choices = segment.field === "pack" ? async () => (await this.loadBynamePacks()).map((p) => ({ id: p.name, label: p.name })) : () => segment.choices;
-      this.sentenceLink(sentence, segment.text, segment.title, choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, choices, segment.current, (id) => {
         const next = chooseByname(this.bynameState(module), segment.field, id, module);
         // §2.2: the pack defaults to the first; it is remembered once the source is pack.
         if (segment.field === "source" && next.source === "pack" && !next.pack) next.pack = this.bynamePacks[0]?.name;
@@ -5381,7 +5389,7 @@ export class NameForgeModal extends Modal {
         sentence.appendText(typeof segment === "string" ? segment : segment.text);
         continue;
       }
-      this.sentenceLink(sentence, segment.text, segment.title, () => segment.choices, segment.current, (id) => {
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
         this.groupStates[family.key] = chooseGroup(this.groupState(family), segment.field, id, family);
       });
     }
@@ -5470,7 +5478,7 @@ export class NameForgeModal extends Modal {
       }
       this.sentenceLink(
         sentence,
-        segment.text,
+        segment,
         segment.title,
         // The menu reads the biome packs afresh when it opens.
         async () => {
@@ -7675,7 +7683,7 @@ const PLACE_TEXTAREA_PLACEHOLDER =
   "Paste names as CSV, one per line, or space-separated; or a mix. nameForge tidies them up.\n\nThael\nBehem\nPresburg\nKelheim\n\nor\n\nThael, Behem, Presburg, Kelheim\n\n---\n\n# pack name\nThe name of the pack. It's used instead of the Pack Name box, which can be left empty. Without it, the Pack Name box (or YAML packName) names the pack.\n\n## pack separator\nThe pack separator is used to divide a name pack into various segments such as towns, villages, ports, rivers, or other types of place names.";
 
 /** The editor's text boxes: one per text tab. */
-type TextPane = "breakdownPack" | "listPack" | "placePack" | "biome";
+type TextPane = "breakdownPack" | "listPack" | "placePack";
 
 class NameForgeEditorModal extends Modal {
   private parent: NameForgeModal;
@@ -7688,26 +7696,10 @@ class NameForgeEditorModal extends Modal {
   private compoundButton: HTMLButtonElement | null = null;
   private placeButton: HTMLButtonElement | null = null;
   private mixButton: HTMLButtonElement | null = null;
-  /** Land brief §9.4: the editor is creating or editing a biome pack. */
-  private biomeMode = false;
-  private biomeButton: HTMLButtonElement | null = null;
   /** The templates pane, beside the stage's current pane. */
   private templatesButton: HTMLButtonElement | null = null;
   private templatesPaneEl: HTMLElement | null = null;
   private templatesOpen = false;
-  private biomeRowEl: HTMLElement | null = null;
-  private biomeBaseSelect: HTMLSelectElement | null = null;
-  /** Wizard retirement brief §5.3: the line under the name when it matches a built-in biome. */
-  private biomeReplacesEl: HTMLElement | null = null;
-  /** Pack names and biome marks brief §2: the line under it when the name or phrase clashes with another note or biome. */
-  private biomeProblemEl: HTMLElement | null = null;
-  /** Whether the user has picked "Start from" themselves, so typing a built-in's name stops choosing it for them. */
-  private biomeBaseChosen = false;
-  private biomePhraseInput: HTMLInputElement | null = null;
-  /** The text last put in the textarea from a base, to tell whether it has been edited since. */
-  private biomeFilled = "";
-  /** The file being edited, when the pack name matches an existing biome pack. */
-  private biomeEditing: string | undefined;
   private stageEl: HTMLElement | null = null;
   private selectedPackType: NamePackType = "breakdownPack";
   private initialText: string;
@@ -7756,11 +7748,6 @@ class NameForgeEditorModal extends Modal {
       },
     });
     this.packNameInput.value = this.initialPackName;
-    this.biomeReplacesEl = contentEl.createDiv({ cls: "nameforge-modal__biome-replaces" });
-    this.biomeReplacesEl.hide();
-    this.biomeProblemEl = contentEl.createDiv({ cls: "nameforge-modal__biome-problem" });
-    this.biomeProblemEl.hide();
-    this.packNameInput.addEventListener("input", () => this.onBiomeNameInput());
 
     const typeToggle = contentEl.createDiv({ cls: "nameforge-modal__toggle-panel nameforge-modal__pack-type-toggle" });
     const addTypeButton = (label: string, iconId: string): HTMLButtonElement => {
@@ -7798,13 +7785,8 @@ class NameForgeEditorModal extends Modal {
       this.setPackType("placePack");
     });
 
-    // Land brief §9.4: a biome pack, starting from a base biome.
-    this.biomeButton = addTypeButton("Biome", ICON_BIOME);
-    this.biomeButton.addEventListener("click", () => {
-      this.biomeMode = true;
-      this.updateTypeButtons();
-      void this.enterBiomeMode();
-    });
+    // Biomes have a window of their own.
+    addTypeButton("Biome", ICON_BIOME).addEventListener("click", () => this.parent.openBiomeEditor());
 
     // The templates pane: icon only, on and off, separate from the pack type.
     this.templatesButton = typeToggle.createEl("button", {
@@ -7817,20 +7799,6 @@ class NameForgeEditorModal extends Modal {
       this.updateTypeButtons();
     });
 
-
-    // Biome packs: what they start from and how they read in a sentence.
-    const biomeRow = (this.biomeRowEl = contentEl.createDiv({ cls: "nameforge-editor-modal__template-row" }));
-    biomeRow.createSpan({ cls: "nameforge-editor-modal__template-label", text: "Start from" });
-    this.biomeBaseSelect = biomeRow.createEl("select", { cls: "dropdown", attr: { "aria-label": "Start from" } });
-    this.biomeBaseSelect.addEventListener("change", () => {
-      this.biomeBaseChosen = true;
-      this.refillBiome();
-    });
-    biomeRow.createSpan({ cls: "nameforge-editor-modal__template-label", text: "Phrase" });
-    this.biomePhraseInput = biomeRow.createEl("input", { cls: "nameforge-editor-modal__phrase-input", attr: { type: "text", "aria-label": "Phrase" } });
-    this.biomePhraseInput.addEventListener("input", () => void this.updateBiomeProblem());
-    biomeRow.hide();
-
     // Fixed-height stage: the plain textarea, the compound section, and the mix
     // section are all absolutely positioned to fill it and shown/hidden as
     // alternates, so none of them can ever affect the stage's own box size.
@@ -7842,7 +7810,6 @@ class NameForgeEditorModal extends Modal {
       breakdownPack: NAME_TEXTAREA_PLACEHOLDER,
       listPack: NAME_TEXTAREA_PLACEHOLDER,
       placePack: PLACE_TEXTAREA_PLACEHOLDER,
-      biome: "",
     };
     for (const pane of Object.keys(placeholders) as TextPane[]) {
       this.textPanes[pane] = stage.createEl("textarea", {
@@ -8049,159 +8016,17 @@ class NameForgeEditorModal extends Modal {
 
   private setPackType(type: NamePackType) {
     this.selectedPackType = type;
-    this.biomeMode = false;
     this.updateTypeButtons();
   }
 
-
-  /** The chosen base: a built-in id, or a user pack's path. */
-  private biomeBase(): Biome {
-    const value = this.biomeBaseSelect?.value ?? "temperate";
-    // The real built-ins and the packs by path, never an override: a pack that replaces a built-in is based on the real one.
-    return BUILT_IN_BIOMES.find(value) ?? this.parent.customBiomesCache().find((b) => b.custom?.path === value) ?? BIOMES[0];
-  }
-
-  /** The base as editable text: its sections, without frontmatter or guide. */
-  private biomeBody(b: Biome): string {
-    const text = biomeToText(b);
-    return text.slice(text.indexOf("\n## ") + 1);
-  }
-
-  /**
-   * Wizard retirement brief §5.3: a name that matches a built-in biome replaces it, so "Start from"
-   * becomes that built-in (unless the user has already chosen one) and a line under the name says so.
-   */
-  private onBiomeNameInput() {
-    void this.updateBiomeProblem();
-    const builtIn = this.biomeMode ? builtInForPackName(this.packNameInput?.value ?? "") : undefined;
-    this.biomeReplacesEl?.toggle(!!builtIn);
-    if (!builtIn) return;
-    this.biomeReplacesEl?.setText(`Replaces the built-in ${builtIn.label} biome wherever it's used.`);
-    const select = this.biomeBaseSelect;
-    if (!select || this.biomeBaseChosen || this.biomeEditing) return;
-    select.value = builtIn.id;
-    this.refillBiome();
-  }
-
-  /** §2, §2.1: whether the biome's phrase is already another biome's label or phrase (a replacement may keep its built-in's). */
-  private biomePhraseProblem(name: string, custom: readonly Biome[]): string | undefined {
-    const catalogue = biomeCatalogue(custom);
-    const replaces = builtInForPackName(name);
-    const typed = this.biomePhraseInput?.value.trim();
-    // Left empty, a new pack's phrase is "the {name}" (a replacement inherits the built-in's).
-    const phrase = typed || (replaces || !name ? undefined : /^the\b/i.test(name) ? name : `the ${name.toLowerCase()}`);
-    return phraseProblem(phrase, [...catalogue.all, ...catalogue.space], { editingPath: this.biomeEditing, replaces });
-  }
-
-  /** Shows the name or phrase problem as the user types, alongside the "Replaces the built-in" line. */
-  private async updateBiomeProblem() {
-    const el = this.biomeProblemEl;
-    if (!el) return;
-    if (!this.biomeMode) {
-      el.hide();
-      return;
-    }
-    const custom = await this.parent.loadCustomBiomes();
-    const name = this.packNameInput?.value.trim() ?? "";
-    const problem = (name ? this.parent.nameProblemNow(name, this.biomeEditing) : undefined) ?? this.biomePhraseProblem(name, custom);
-    el.toggle(!!problem);
-    el.setText(problem ?? "");
-  }
-
-  /** Land brief §9.4: fills the base choices, and loads an existing pack of the same name merged. */
-  private async enterBiomeMode() {
-    this.biomeBaseChosen = false;
-    const custom = await this.parent.loadCustomBiomes();
-    const select = this.biomeBaseSelect;
-    if (!select) return;
-    select.empty();
-    // Stellar brief §5.1: a pack may copy a space biome; it inherits its scale.
-    for (const item of startFromItems(custom)) select.createEl("option", { text: item.label, value: item.id });
-    const name = this.packNameInput?.value.trim().toLowerCase();
-    // A pack that replaces a built-in carries that built-in's label, so it is also found by its file name.
-    const existing = custom.find((b) => b.label.toLowerCase() === name || b.custom?.path.replace(/^.*\//, "").replace(/\.md$/i, "").toLowerCase() === name);
-    this.biomeEditing = existing?.custom?.path;
-    if (existing) {
-      select.value = existing.custom!.base;
-      if (!select.value) select.value = "temperate";
-      if (this.biomePhraseInput) this.biomePhraseInput.value = existing.phrase;
-      const body = `${existing.guide}\n\n${this.biomeBody(existing)}`;
-      if (this.inputEl) this.inputEl.value = this.biomeFilled = body;
-      return;
-    }
-    select.value = "temperate";
-    this.refillBiome();
-    this.onBiomeNameInput();
-  }
-
-  /** Refills the textarea from the base, unless it has been edited since it was last filled. */
-  private refillBiome() {
-    const base = this.biomeBase();
-    if (this.biomePhraseInput) this.biomePhraseInput.placeholder = `the ${(this.packNameInput?.value.trim() || base.label).toLowerCase()}`;
-    if (!this.inputEl) return;
-    if (this.inputEl.value.trim() && this.inputEl.value !== this.biomeFilled) {
-      this.parent.setStatus("Your edits are kept; sections you haven't changed come from the new base.");
-      return;
-    }
-    this.inputEl.value = this.biomeFilled = this.biomeBody(base);
-  }
-
-  /** Land brief §9.4: saves only the sections that differ from the base, with the guide text. */
-  private async saveBiome(packName: string) {
-    const base = this.biomeBase();
-    const basedOn = base.custom ? `[[${base.label}]]` : base.id;
-    const phrase = this.biomePhraseInput?.value.trim();
-    const front = ["---", "type: biome", `packName: ${packName}`, "setting: ", `based-on: "${basedOn}"`, ...(phrase ? [`phrase: ${phrase}`] : []), "---"].join("\n");
-    const { text, own } = diffAgainstBase(`${front}\n\n${this.inputEl?.value ?? ""}`, base);
-    let folderPath = this.parent.getFolderPath();
-    if (!folderPath) {
-      const folder = await this.parent.promptForFolderSelection();
-      if (!folder) return;
-      folderPath = folder.path;
-    }
-    const custom = await this.parent.loadCustomBiomes();
-    const phraseClash = this.biomePhraseProblem(packName, custom);
-    if (phraseClash) {
-      this.parent.setStatus(phraseClash);
-      return;
-    }
-    const path = this.biomeEditing ?? normalizePath(`${folderPath}/${sanitizePackNameForFilename(packName)}.md`);
-    try {
-      const existing = this.app.vault.getFileByPath(path);
-      // A biome is only ever written over the note being edited, never another.
-      if (existing instanceof TFile && path !== this.biomeEditing) {
-        this.parent.setStatus(`There's already a note called “${packName}” in the names folder – choose another name.`);
-        return;
-      }
-      if (existing instanceof TFile) await this.app.vault.modify(existing, text);
-      else await this.app.vault.create(path, text);
-    } catch {
-      this.parent.setStatus(`Failed to save the biome to ${path}.`);
-      return;
-    }
-    await this.parent.loadCustomBiomes();
-    const mine = this.parent.biomeProblems.filter((p) => p.startsWith(`${packName}:`) || p.includes(`“${packName}”`));
-    const pack = parseBiomePackContent(text);
-    const empty = pack.sections.filter((s) => s.words.length === 0 && s.packs.length === 0).map((s) => `“${s.heading}” is empty.`);
-    this.parent.setStatus([`Saved: ${own} sections of your own; the rest comes from ${base.label}.`, ...empty, ...mine].join(" "));
-    const replaces = builtInForPackName(packName);
-    new Notice(`nameForge: biome “${packName}” saved${replaces ? ` – replaces the built-in ${replaces.label} biome` : ""}.`);
-    this.close();
-  }
-
   private updateTypeButtons() {
-    const isBiome = this.biomeMode;
-    const other = isBiome;
-    this.biomeButton?.classList.toggle("is-active", isBiome);
-    this.biomeButton?.setAttribute("aria-pressed", String(isBiome));
-    this.biomeRowEl?.toggle(isBiome);
-    const isBreakdown = !other && this.selectedPackType === "breakdownPack";
-    const isList = !other && this.selectedPackType === "listPack";
-    const isCompound = !other && this.selectedPackType === "compoundPack";
-    const isPlace = !other && this.selectedPackType === "placePack";
-    const isMix = !other && this.selectedPackType === "mixPack";
-    // The templates pane: only for pack types that have templates (not Mix or Biome).
-    const templateType = other ? undefined : templateTypeFor(this.selectedPackType);
+    const isBreakdown = this.selectedPackType === "breakdownPack";
+    const isList = this.selectedPackType === "listPack";
+    const isCompound = this.selectedPackType === "compoundPack";
+    const isPlace = this.selectedPackType === "placePack";
+    const isMix = this.selectedPackType === "mixPack";
+    // The templates pane: only for pack types that have templates (not Mix).
+    const templateType = templateTypeFor(this.selectedPackType);
     // Pack types without templates keep the button, greyed out and unclickable.
     if (this.templatesButton) this.templatesButton.disabled = !templateType;
     const showTemplates = this.templatesOpen && !!templateType;
@@ -8222,7 +8047,7 @@ class NameForgeEditorModal extends Modal {
     this.mixButton?.setAttribute("aria-pressed", String(isMix));
 
     const placeCompound = isPlace && this.placeGenerator === "compound";
-    const pane = placeCompound ? undefined : isBiome ? "biome" : this.textPaneFor(this.selectedPackType);
+    const pane = placeCompound ? undefined : this.textPaneFor(this.selectedPackType);
     this.inputEl = pane ? this.textPanes[pane] ?? null : null;
     for (const el of Object.values(this.textPanes)) el.toggle(el === this.inputEl);
     this.compoundSectionEl?.toggle(isCompound);
@@ -8283,12 +8108,6 @@ class NameForgeEditorModal extends Modal {
   private async saveNames() {
     const boxName = this.packNameInput?.value?.trim();
     const templateOf = undefined;
-    if (this.biomeMode) {
-      const name = await this.parent.checkNewName(boxName, this.biomeEditing);
-      if (name) await this.saveBiome(name);
-      return;
-    }
-
     // Compound brief §5.3, Place generators brief §4.4: people compound packs and compound place packs.
     const placeCompound = this.selectedPackType === "placePack" && this.placeGenerator === "compound";
     const compoundEditor = placeCompound ? this.placeCompound : this.selectedPackType === "compoundPack" ? this.peopleCompound : null;

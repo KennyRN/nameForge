@@ -35,9 +35,9 @@ test("seas and lakes is seas and bays; its old history rows still belong to it",
 
 test("the default sentence reads as the wild lands' do, with the where link and the class link", () => {
   const text = wildsSentenceText(wildsSentence(defaultWildsState(M), M));
-  assert.equal(text, "Norman & British all rivers and inland waters of any kind, by nothing else, of the medieval era, in home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.");
+  assert.equal(text, "Norman & British all rivers and inland waters of any kind, by nothing else, of the medieval era, in the home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.");
   const where = seg(wildsSentence(defaultWildsState(M), M), "where")!;
-  assert.deepEqual(where.choices.map((c) => c.label), ["in home country", "in newly explored country", "in settled lands"]);
+  assert.deepEqual(where.choices.map((c) => c.label), ["in the home country", "expanding into newly explored country", "expanding into settled lands"]);
 });
 
 // ── Kinds, classes, shapes ──────────────────────────────────────────────────
@@ -134,7 +134,7 @@ test("sources: the river kind goes to the river engine with the setting the wher
 test("where: settled round-trips through the sentence and reads in the history label", () => {
   const state = chooseWilds(defaultWildsState(M), "where", "settled", M);
   assert.equal(state.where, "settled");
-  assert.equal(seg(wildsSentence(state, M), "where")!.text, "in settled lands");
+  assert.equal(seg(wildsSentence(state, M), "where")!.text, "expanding into settled lands");
   assert.match(wildsHistoryLabel(M, state, SECTION_LABELS[M]), /^rivers and inland waters · medieval · .*settled lands/);
   // `new` keeps its meaning.
   assert.equal(chooseWilds(state, "where", "new", M).where, "new");

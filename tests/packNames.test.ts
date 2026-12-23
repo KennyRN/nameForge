@@ -71,8 +71,11 @@ test("a packName is read from the frontmatter", () => {
 });
 
 test("the biome save only writes over the note being edited", () => {
-  const text = readFileSync("src/modal.ts", "utf8");
-  assert.match(text, /existing instanceof TFile && path !== this\.biomeEditing/, "saveBiome refuses an existing file that isn't the one being edited");
+  const text = readFileSync("src/biomeEditor.ts", "utf8");
+  assert.match(text, /if \(taken \|\| this\.app\.vault\.getFileByPath\(path\)\) throw/, "a new biome note refuses an existing file");
+  // The one write to an existing note is to the biome on show, and there is one place that makes a note.
+  assert.deepEqual(text.match(/vault\.(modify|process|create|append)\([^)]*\)/g), ["vault.process(file, edit)", "vault.create(path, content)"]);
+  assert.match(text, /const path = this\.current\.custom\?\.path;\s+if \(path\) \{\s+const file = this\.app\.vault\.getFileByPath\(path\);/);
 });
 
 // ── 2.1 Biome phrases ──────────────────────────────────────────────────────

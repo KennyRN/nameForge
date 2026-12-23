@@ -18,11 +18,11 @@ test("sentence: size and setting lead, the source module's own clauses follow th
   );
   assert.equal(
     settlementSentenceText({ size: "village", setting: "new-lands" }),
-    "Village names, in new lands: General explorers in wild and unsettled lands across any part of unknown country",
+    "Village names, expanding into new lands: General explorers in wild and unsettled lands across any part of unknown country",
   );
   assert.equal(
     settlementSentenceText({ size: "city", setting: "settled-lands" }),
-    "City names, in settled lands: General incomers who are ruling over the locals across any part of unknown country",
+    "City names, expanding into settled lands: General incomers who are ruling over the locals across any part of unknown country",
   );
 });
 

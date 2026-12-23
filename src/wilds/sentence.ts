@@ -1,5 +1,5 @@
 // The wild lands sentence (docs/wild-lands-brief.md §2): "‹Norman & British› ‹mountain features of any
-// kind› of the ‹medieval› era, ‹in home country›, in a ‹realistic› world, ‹across all of Britain›,
+// kind› of the ‹medieval› era, ‹in the home country›, in a ‹realistic› world, ‹across all of Britain›,
 // ‹of any tone›, with ‹placeholders for› people and places, ‹each one separate›." One builder for all
 // six modules, as segments like the waters sentence. No Obsidian imports.
 
@@ -85,7 +85,7 @@ export interface WildsChoice {
 export type WildsSegment = string | { field: WildsField; text: string; title: string; choices: WildsChoice[]; current: string | undefined; fixed?: boolean; muted?: boolean };
 
 const PEOPLE_TEXT: Record<GroupPeople, string> = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
-const WHERE_TEXT: Record<WildsWhere, string> = { home: "in home country", new: "in newly explored country", settled: "in settled lands" };
+const WHERE_TEXT: Record<WildsWhere, string> = { home: "in the home country", new: "expanding into newly explored country", settled: "expanding into settled lands" };
 /** Stars and space (§3.1, §5.5): no home country, and the words are space's. */
 const SPACE_WHERE_TEXT: Record<WildsWhere, string> = { home: "in newly explored space", new: "in newly explored space", settled: "in settled space" };
 const SPACE_WHERE_TITLE = "Newly explored space: explorers naming what they have just reached. Settled space: a dominant culture naming and renaming within a peopled region";

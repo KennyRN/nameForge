@@ -980,3 +980,4 @@ Run `npm test` and `npm run build` at the end of every milestone; both must pass
 ## Notes
 
 - **2026-10-19:** settlement names set in mountains, forest, wetland, plains or hills now draws 60% of its names from the matching wild lands module (`docs/wild-lands-brief.md` §10). Native place names, exploration and expansion are unchanged.
+- **2026-12-22:** the Biome tab in Create Pack (§9.4) is replaced by the biome editor (`docs/biome-editor-brief.md`). The note format (§9.1–§9.3) is unchanged.

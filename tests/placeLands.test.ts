@@ -30,10 +30,10 @@ test("lands and territories is first of the focused modules in the place names g
 test("default sentence and series text are §5.1's; the where link is three-way; eras run AN to MO", () => {
   assert.equal(
     wildsSentenceText(wildsSentence(defaultWildsState(L), L)),
-    "Norman & British all lands and territories of any kind, by nothing else, of the medieval era, in home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
+    "Norman & British all lands and territories of any kind, by nothing else, of the medieval era, in the home country, in a historic or low fantasy world, across all of Britain, as one culture, of any tone, with real-world names for people and places, each one separate.",
   );
   assert.equal(seg(wildsSentence({ ...defaultWildsState(L), series: true }, L), "series")!.text, "in one realm");
-  assert.deepEqual(seg(wildsSentence(defaultWildsState(L), L), "where")!.choices.map((c) => c.label), ["in home country", "in newly explored country", "in settled lands"]);
+  assert.deepEqual(seg(wildsSentence(defaultWildsState(L), L), "where")!.choices.map((c) => c.label), ["in the home country", "expanding into newly explored country", "expanding into settled lands"]);
   assert.deepEqual(wildsEras(L), ["AN", "MD", "EM", "ST", "MO"]);
 });
 
@@ -132,7 +132,7 @@ test("sources: province gives colonial names in new and settled lands, and still
 test("where: settled round-trips through the sentence and reads in the history label; new keeps its meaning", () => {
   const state = chooseWilds(defaultWildsState(L), "where", "settled", L);
   assert.equal(state.where, "settled");
-  assert.equal(seg(wildsSentence(state, L), "where")!.text, "in settled lands");
+  assert.equal(seg(wildsSentence(state, L), "where")!.text, "expanding into settled lands");
   assert.match(wildsHistoryLabel(L, state, SECTION_LABELS[L]), /^lands and territories · medieval · .*settled lands/);
   assert.equal(chooseWilds(state, "where", "new", L).where, "new");
 });

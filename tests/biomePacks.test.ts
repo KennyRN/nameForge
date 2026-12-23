@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { allBiomes, findBiome } from "../src/biomes";
-import { biomeToText, diffAgainstBase, parseBiomePack, parseBiomePackContent, resolveBiomePacks } from "../src/biomePacks";
+import { biomeToText, parseBiomePack, resolveBiomePacks } from "../src/biomePacks";
 
 const SALT = `---
 type: biome
@@ -69,15 +69,6 @@ test("biome packs: heading aliases", () => {
 
 test("biome packs: every built-in biome round-trips", () => {
   for (const b of allBiomes()) assert.deepEqual(parseBiomePack(biomeToText(b)), b, b.id);
-});
-
-test("biome packs: saving keeps only edited sections", () => {
-  const desert = findBiome("desert")!;
-  const text = biomeToText(desert).replace(/## Birds\n\n[^\n]*/, "## Birds\n\n- roadrunner");
-  const { text: saved, own } = diffAgainstBase(text, desert);
-  assert.equal(own, 1);
-  assert.ok(/## Birds\n\n- roadrunner/.test(saved));
-  assert.equal(parseBiomePackContent(saved).sections.length, 1);
 });
 
 test("biome packs: chains, loops, pack lines and empty sections", () => {
