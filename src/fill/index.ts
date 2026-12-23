@@ -50,6 +50,8 @@ export interface FillContext {
   onlyLabels?: ReadonlySet<string>;
   /** Brief 5d §14.1 item 3: a `[place]` is filled from settlement names only, never a person's name (the group, bynames, realms and craft modules). */
   settlementPlaces?: boolean;
+  /** Brief 8 §46: the name is a realm's: a phrase settlement gives way to a one-word town, for the cultures that have them. */
+  realmTowns?: boolean;
   /** Batch 7a-2: high fantasy outside Britain: a people named with an English land word is drawn again. */
   neutralFolk?: boolean;
   /** Brief 6a Part A §2: set on the second pass over a fill that holds a bracket of its own. */
@@ -88,6 +90,8 @@ export interface FillRequest {
   placeBefore?: boolean;
   /** Brief 5d §14.1 item 3: the place comes from settlement names only. */
   settlementPlaces?: boolean;
+  /** Brief 8 §46: the name is a realm's (see FillContext). */
+  realmTowns?: boolean;
   /** Fills already used for this label in this name: a resolver should avoid them. */
   avoid: ReadonlySet<string>;
 }
@@ -270,7 +274,7 @@ export function fillSlots(name: string, ctx: FillContext): string {
         // §7.2: each role group reads its own dial: people for the people roles, holy for the holy roles, the naming style (the state's culture) for the rest.
         const reqCulture = !ctx.dials ? ctx.culture : holyRole ? holyCultureOf(ctx.dials, ctx.culture) ?? ctx.culture : PEOPLE_SOURCES.has(info.source) ? peopleCultureOf(ctx.dials, ctx.culture) : ctx.culture;
         const reqSaint = ctx.dials && holyRole ? (ctx.dials.holy !== undefined ? reqCulture : ctx.saintCulture ?? reqCulture) : ctx.saintCulture;
-        fill = (holyRole && holyListFill(ctx.dials, ctx.culture, ctx.rng, avoid)) || resolver({ standsIn: () => { standIn = true; }, label: key, source: info.source, slot, culture: reqCulture, saintCulture: reqSaint, saintEra: ctx.saintEra, era, period, ...(ctx.dials?.people !== undefined ? { wholeWords: true } : {}), region: ctx.region, biome: ctx.dials?.land ?? ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...(plain ? { plain } : {}), ...(place ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...(placeBefore ? { placeBefore } : {}), ...(ctx.settlementPlaces ? { settlementPlaces: true } : {}) } : {}), avoid });
+        fill = (holyRole && holyListFill(ctx.dials, ctx.culture, ctx.rng, avoid)) || resolver({ standsIn: () => { standIn = true; }, label: key, source: info.source, slot, culture: reqCulture, saintCulture: reqSaint, saintEra: ctx.saintEra, era, period, ...(ctx.dials?.people !== undefined ? { wholeWords: true } : {}), region: ctx.region, biome: ctx.dials?.land ?? ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...(plain ? { plain } : {}), ...(place ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...(placeBefore ? { placeBefore } : {}), ...(ctx.settlementPlaces ? { settlementPlaces: true } : {}), ...(ctx.realmTowns ? { realmTowns: true } : {}) } : {}), avoid });
         if (fill === undefined || (!avoid.has(fill) && !/\[/.test(fill) && !breaksFill(fill, ctx, era) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive && READS_AS_WORD.has(fill.toLowerCase())) && !englishFolk(ctx, info.source, fill))) break;
       }
       if (fill === undefined || breaksFill(fill, ctx, era) || englishFolk(ctx, info.source, fill)) return whole;

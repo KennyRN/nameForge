@@ -875,3 +875,25 @@ Kenny, 23 December: "Do 1 & 3", the culture pairs still over their limit and the
    - German and Dutch Fen, Dale, Beck, Mere and Tarn: plain renderings of Fenn, Tal, Bach, See (accepted in §31.1 and the 5a dialect table).
    - Parish in Christian European lands; Chinese "Fen", which is the Fen river; General, which draws British places by design.
    - **Found, for a later job:** the settlement kit's realm and the realms module draw British places for every culture whose realm forms are the shared ones (German, French, Dutch, Italian, Spanish, Portuguese), so a German town can sit in the "Duchy of Nun Calf Tor". Drawing the culture's own places instead reads badly, since those are phrases ("Lordship of Market Town of Hans"). It needs compound-style town names for those cultures. Lands' "{kingdom} Shire" also reaches every culture.
+
+## 46. Amendment, 23 December 2026: realms named for a place
+
+Kenny, 23 December: "Do the realm names" (the job found in §45.4).
+
+1. **The fault had two forms.** With invented people (the settlement kit, and the `{realm}` other modules draw) a German, French, Dutch, Italian, Spanish or Portuguese realm read General's places, which are British ("March of Monk Small Mound"). With real or generated people it read the culture's own settlement names, which are mostly phrases ("Bastide of Jean Duchy", "Albrecht's Village Free City").
+2. **One-word towns** for the six cultures, and for Iberian from its two halves: `realms.json` → `towns`, about 200 a culture, each a first and a last part in plain English after the parts that culture's towns are made of:
+   - German: a tree, beast or mineral and a rock, castle, brook or forest (Lindenrock, Falconforest).
+   - French: a quality and a mount, vale, keep or fountain (Highmount, Clearvale).
+   - Dutch: a water bird or marsh plant and a dam, dike, sluice or polder (Herondike, Willowdam).
+   - Italian: a noble beast, flower or stone and a tower, gate, rampart or terrace (Marblebridge, Laurelgate).
+   - Spanish: a dry-land plant or beast and a spring, tower, pass or crag (Almondspring, Junipercrag).
+   - Portuguese: a shore plant or sea bird and a cove, quay, cape or bay (Pinecove, Gullquay).
+
+   No two cultures share a town. A join follows §36.3 (no doubled letter, no two vowels together), and `towns.not` lists the joins that are a real place, a company or a name from fiction.
+3. **A settlement name that stands well inside another is kept** ("Saint Martin", "Fair Height", "Cork Oak Wood"). One with an owner or an "of", or that only says what kind of place it is ("Market Town", "New Hamlet"), gives way to a one-word town, chosen by the settlement name and the rest of the realm's name, so no draw of the batch's stream moves (`src/realms/towns.ts`).
+4. **Only realms change, and the names other modules make from a realm.** A marsh, coast or event of the six cultures that is named for a realm now holds one of their towns ("Ottershingle Marshes End" is "Clearwood Marshes End"). Settlement names, the kit's own towns, bynames, groups and craft draw as before.
+5. **Left as they are:**
+   - General, which draws British places by design, and the Celtic nations, which are in Britain and Ireland.
+   - Greek, Byzantine and the steppe cultures, whose invented realms take the plain land compounds ("Exarchate of Oakwick").
+   - The kit's dynasty realms for the six cultures, which can take an English house name ("Darrow Lordship").
+   - Lands' Shire: `{town}shire`, `{kingdom} Shire` and `{folkUncanny} Shire` reach French, Dutch, Italian, Spanish, Portuguese, Greek, Byzantine, Roman and Slavic lands. It is a lands shape, not a realm's name.

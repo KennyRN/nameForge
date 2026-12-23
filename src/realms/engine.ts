@@ -44,6 +44,7 @@ import {
 } from "../groups/engine";
 import { mulberry32 } from "../markov";
 import { generateTribalNames } from "../tribes/engine";
+import { hasRealmTowns, realmTown } from "./towns";
 import { registerRealmSource, withDeityPlaceholders } from "../vessels/engine";
 
 export { withDeityPlaceholders };
@@ -135,6 +136,8 @@ interface RealmData {
   collQual: { w?: string; list?: string; with: string[] }[];
   honorifics: Record<FormGroup, RealmEntry[]>;
   ceremonial: { pair: number; upperLower: number; t: GroupTone[] };
+  /** Brief 8 §46: the one-word towns of the cultures whose settlement names are phrases (read in towns.ts). */
+  towns: { mixes: Record<string, string[]> };
   homeland: Record<string, string>;
   tribal: Record<string, string>;
   dynastyCultures: string[];
@@ -465,12 +468,20 @@ const DYNASTY = (f: FormChoice) => (f.g === "crown" || f.g === "imperial") && !f
 const PEOPLES = (f: FormChoice) => f.g === "federal" || f.g === "tribal" || ["Kingdom", "Realm", "Nation"].includes(f.w);
 const PLAIN_FORM = (f: FormChoice) => !f.peoplesOnly;
 
+/** Brief 8 §46: a place of the culture asked for, not of the engine culture it reads elsewhere (German, French and the rest read General's, whose places are British). */
+function ownPlace(ctx: Ctx, culture: string): string {
+  const sources = REALM_DATA.towns.mixes[culture] ?? [culture];
+  const source = sources.length > 1 ? pickOne(sources, ctx.rng) : sources[0];
+  return realmTown(groupTown(ctx.setting, source, ctx.rng, ctx.catalogue).replace(/^The /, ""), culture, ctx.form?.w ?? "");
+}
+
 /** §6.1: a place for the culture, without a leading "The", without deity or saint names in the no-gods cultures. */
 function place(ctx: Ctx): string | undefined {
   if (ctx.mode === "placeholders") return "[place]";
   const holy = holyNamesIn(ctx.culture);
+  const own = ctx.setting !== "SF" && hasRealmTowns(ctx.saintCulture) ? ctx.saintCulture : undefined;
   for (let i = 0; i < 20; i++) {
-    const t = groupTown(ctx.setting, townSource(ctx.culture), ctx.rng, ctx.catalogue).replace(/^The /, "");
+    const t = own ? ownPlace(ctx, own) : groupTown(ctx.setting, townSource(ctx.culture), ctx.rng, ctx.catalogue).replace(/^The /, "");
     if (!holy || !holy.test(t)) return t;
   }
   return undefined;
@@ -643,7 +654,7 @@ function generateRealmNamesUnmended(options: RealmOptions): RealmBatch {
 function generateRealmNamesCore(options: RealmOptions): RealmBatch {
   // Shared tables brief §6: `real` and `generated` run as placeholders, then the filler names people.
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateRealmNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era ?? options.genre, saintEra: eraCode(options.era ?? "medieval"), settlementPlaces: true });
+  if (fillMode) return fillPeopleBatch(generateRealmNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: options.era ?? options.genre, saintEra: eraCode(options.era ?? "medieval"), settlementPlaces: true, realmTowns: true });
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const rng = mulberry32(seed);
   const notices: string[] = [];

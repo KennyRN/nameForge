@@ -69438,7 +69438,7 @@ function fillSlots(name, ctx) {
         const reqSaint = ctx.dials && holyRole ? ctx.dials.holy !== void 0 ? reqCulture : (_g = ctx.saintCulture) != null ? _g : reqCulture : ctx.saintCulture;
         fill = holyRole && holyListFill(ctx.dials, ctx.culture, ctx.rng, avoid) || resolver({ standsIn: () => {
           standIn = true;
-        }, label: key2, source: info.source, slot, culture: reqCulture, saintCulture: reqSaint, saintEra: ctx.saintEra, era, period, ...((_h = ctx.dials) == null ? void 0 : _h.people) !== void 0 ? { wholeWords: true } : {}, region: ctx.region, biome: (_j = (_i = ctx.dials) == null ? void 0 : _i.land) != null ? _j : ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...plain ? { plain } : {}, ...place4 ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...placeBefore ? { placeBefore } : {}, ...ctx.settlementPlaces ? { settlementPlaces: true } : {} } : {}, avoid });
+        }, label: key2, source: info.source, slot, culture: reqCulture, saintCulture: reqSaint, saintEra: ctx.saintEra, era, period, ...((_h = ctx.dials) == null ? void 0 : _h.people) !== void 0 ? { wholeWords: true } : {}, region: ctx.region, biome: (_j = (_i = ctx.dials) == null ? void 0 : _i.land) != null ? _j : ctx.biome, mode: ctx.mode, rng: ctx.rng, sex: ctx.sex, ...plain ? { plain } : {}, ...place4 ? { rest: rest.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim(), ...placeBefore ? { placeBefore } : {}, ...ctx.settlementPlaces ? { settlementPlaces: true } : {}, ...ctx.realmTowns ? { realmTowns: true } : {} } : {}, avoid });
         if (fill === void 0 || !avoid.has(fill) && !/\[/.test(fill) && !breaksFill(fill, ctx, era) && !(guarded && repeatsGeneric(fill, rest)) && !(possessive3 && READS_AS_WORD.has(fill.toLowerCase())) && !englishFolk(ctx, info.source, fill)) break;
       }
       if (fill === void 0 || breaksFill(fill, ctx, era) || englishFolk(ctx, info.source, fill)) return whole;
@@ -88161,7 +88161,7 @@ function fillPeopleBatch(batch, mode, where2) {
     ...batch,
     names: batch.names.map((n) => {
       var _a9, _b4, _c3;
-      return { ...n, text: fillSlots(n.text, { culture: (_a9 = where2.culture) != null ? _a9 : "general", era: (_b4 = where2.era) != null ? _b4 : "MD", region: where2.region, biome: where2.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where2.personAsFounder, onlyLabels: where2.onlyLabels, settlementPlaces: where2.settlementPlaces, saintCulture: where2.saintCulture, saintEra: where2.saintEra, noSacred: where2.noSacred, dials: where2.dials, neutralFolk: isHighFantasy(where2) && !isBritish((_c3 = where2.culture) != null ? _c3 : "general") }) };
+      return { ...n, text: fillSlots(n.text, { culture: (_a9 = where2.culture) != null ? _a9 : "general", era: (_b4 = where2.era) != null ? _b4 : "MD", region: where2.region, biome: where2.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where2.personAsFounder, onlyLabels: where2.onlyLabels, settlementPlaces: where2.settlementPlaces, realmTowns: where2.realmTowns, saintCulture: where2.saintCulture, saintEra: where2.saintEra, noSacred: where2.noSacred, dials: where2.dials, neutralFolk: isHighFantasy(where2) && !isBritish((_c3 = where2.culture) != null ? _c3 : "general") }) };
     })
   };
 }
@@ -96469,6 +96469,39 @@ var realms_default = {
       "grand"
     ]
   },
+  towns: {
+    $comment: "Brief 8 \xA746: one-word town names for a realm named for a place. These cultures' settlement names are mostly phrases (\"Market Town of Hans\"), which read badly inside a realm's name. A name is a `first` and a `last`, in plain English after the parts the culture's own towns are made of; `not` lists joins that are a real place, a company or a word already in use.",
+    cultures: {
+      german: {
+        first: ["Linden", "Spruce", "Beech", "Fir", "Hazel", "Boar", "Stag", "Wolf", "Falcon", "Raven", "Bear", "Badger", "Salt", "Iron", "Copper", "Amber", "Rye", "Clover", "Winter", "Abbot"],
+        last: ["rock", "field", "castle", "court", "brook", "spring", "gate", "forest", "hollow", "ridge", "crest", "mill"]
+      },
+      french: {
+        first: ["Fair", "Clear", "High", "Long", "Strong", "Golden", "White", "Green", "Grey", "Bright", "Round", "Old", "Sweet", "Proud", "Broad", "Merry", "Deep", "Noble", "Blue"],
+        last: ["mount", "vale", "rock", "water", "keep", "court", "bridge", "field", "fountain", "wood", "fort"]
+      },
+      dutch: {
+        first: ["Willow", "Reed", "Heron", "Swan", "Stork", "Goose", "Eel", "Herring", "Peat", "Clay", "Sand", "Osier", "Otter", "Flax", "North", "West", "Wind", "Plover", "Mallard", "Sedge"],
+        last: ["dam", "dike", "sluice", "polder", "haven", "lock", "marsh", "weir", "mound", "landing", "meadow", "bank"]
+      },
+      italian: {
+        first: ["Kestrel", "Lion", "Eagle", "Olive", "Cypress", "Laurel", "Myrtle", "Marble", "Rose", "Hawk", "Swallow", "Violet", "Peacock", "Serpent", "Silver", "Sun", "Cedar", "Ivory", "Lily", "Mulberry"],
+        last: ["tower", "hill", "bridge", "arch", "terrace", "garden", "rampart", "castle", "well", "gate", "port", "wall"]
+      },
+      spanish: {
+        first: ["Almond", "Juniper", "Thyme", "Rosemary", "Saffron", "Orange", "Poppy", "Red", "Dry", "Stone", "Bull", "Kite", "Partridge", "Honey", "Wheat", "Elm", "Poplar", "Lynx", "Jasmine"],
+        last: ["spring", "tower", "plain", "pass", "wells", "valley", "crag", "mill", "hill", "ridge", "meadow", "rock"]
+      },
+      portuguese: {
+        first: ["Chestnut", "Broom", "Gull", "Heather", "Pine", "Fig", "Quince", "Mist", "Breeze", "Crane", "Tide", "Sail", "Foam", "Petrel", "Dune", "Walnut", "Dolphin", "Cormorant", "Coral", "Anchor"],
+        last: ["shore", "cove", "quay", "harbour", "stream", "sands", "beach", "cliff", "bay", "point", "cape"]
+      }
+    },
+    mixes: {
+      iberian: ["spanish", "portuguese"]
+    },
+    not: ["Abbotfield", "Bearcourt", "Bluefield", "Bluerock", "Bluewater", "Breezestream", "Brightwater", "Broadfield", "Broadwater", "Claybank", "Clearwater", "Cloverfield", "Copperfield", "Coralbay", "Coralbeach", "Deepwater", "Deepwood", "Dolphinbay", "Dryrock", "Dunebeach", "Dunesands", "Elmhill", "Fairfield", "Fairmount", "Fairwater", "Falconcastle", "Falconcrest", "Greenfield", "Greenrock", "Greenwood", "Greywater", "Hawkhill", "Hawkwell", "Heathercliff", "Highbridge", "Highfield", "Highfort", "Highwater", "Honeyrock", "Honeywells", "Irongate", "Ironrock", "Ivorytower", "Kiterock", "Liongate", "Lionrampart", "Lionwell", "Longbridge", "Longcourt", "Longkeep", "Longwood", "Merrywood", "Northbank", "Northhaven", "Oldbridge", "Oldfield", "Oldfort", "Oldwater", "Oldwood", "Olivegarden", "Peatbank", "Pinebeach", "Pinecliff", "Ravencrest", "Ravenrock", "Redhill", "Redmeadow", "Redridge", "Redrock", "Rosegarden", "Rosehill", "Rosewall", "Rosewell", "Sandbank", "Sandlock", "Silverhill", "Silverwell", "Stonecrag", "Stonehill", "Stonemill", "Stonepass", "Stonerock", "Stonewells", "Strongbridge", "Suncastle", "Sungate", "Sunhill", "Swanbank", "Sweetwater", "Tidecape", "Tidesands", "Westbank", "Westhaven", "Whitecourt", "Whitefield", "Whiterock", "Whitewater", "Whitewood", "Windlock", "Winterfield", "Wintermill", "Winterspring", "Wolfcastle", "Wolfcrest"]
+  },
   homeland: {
     general: "temperate",
     "norman-british": "temperate",
@@ -96796,6 +96829,35 @@ var realms_default = {
     }
   }
 };
+
+// src/realms/towns.ts
+var TOWNS2 = realms_default.towns;
+var partsOf = (culture) => {
+  var _a9;
+  return (_a9 = TOWNS2.mixes[culture]) != null ? _a9 : TOWNS2.cultures[culture] ? [culture] : [];
+};
+var hasRealmTowns = (culture) => culture !== void 0 && partsOf(culture).length > 0;
+var VOWEL = /[aeiou]/i;
+var joins2 = (first, last) => {
+  const a = first[first.length - 1].toLowerCase();
+  return a !== last[0] && !(VOWEL.test(a) && VOWEL.test(last[0]));
+};
+var POOLS = /* @__PURE__ */ new Map();
+function realmTowns(culture) {
+  let found = POOLS.get(culture);
+  if (!found) {
+    const not = new Set(TOWNS2.not);
+    found = partsOf(culture).flatMap((c) => TOWNS2.cultures[c].first.flatMap((f) => TOWNS2.cultures[c].last.filter((l) => joins2(f, l)).map((l) => f + l))).filter((n) => !not.has(n) && !isRealPlace(n));
+    POOLS.set(culture, found);
+  }
+  return found;
+}
+var PHRASE = /['’]s?\s|\s(?:of|on|in|at|by|under|beyond)\s|\[|\b(?:Town|City|Village|Hamlet|Borough|Farm|Settlement|Colony|Commune)$/;
+function realmTown(settlement, culture, rest) {
+  if (!PHRASE.test(settlement)) return settlement;
+  const pool3 = realmTowns(culture);
+  return pool3[hashText(`${settlement}|${rest}`) % pool3.length];
+}
 
 // src/data/creatures.json
 var creatures_default = {
@@ -102293,11 +102355,18 @@ function drawModifier(ctx) {
 var DYNASTY = (f) => (f.g === "crown" || f.g === "imperial") && !f.compound && !f.peoplesOnly;
 var PEOPLES = (f) => f.g === "federal" || f.g === "tribal" || ["Kingdom", "Realm", "Nation"].includes(f.w);
 var PLAIN_FORM = (f) => !f.peoplesOnly;
+function ownPlace(ctx, culture) {
+  var _a9, _b4, _c3;
+  const sources2 = (_a9 = REALM_DATA.towns.mixes[culture]) != null ? _a9 : [culture];
+  const source = sources2.length > 1 ? pickOne3(sources2, ctx.rng) : sources2[0];
+  return realmTown(groupTown(ctx.setting, source, ctx.rng, ctx.catalogue).replace(/^The /, ""), culture, (_c3 = (_b4 = ctx.form) == null ? void 0 : _b4.w) != null ? _c3 : "");
+}
 function place2(ctx) {
   if (ctx.mode === "placeholders") return "[place]";
   const holy2 = holyNamesIn(ctx.culture);
+  const own = ctx.setting !== "SF" && hasRealmTowns(ctx.saintCulture) ? ctx.saintCulture : void 0;
   for (let i = 0; i < 20; i++) {
-    const t = groupTown(ctx.setting, townSource(ctx.culture), ctx.rng, ctx.catalogue).replace(/^The /, "");
+    const t = own ? ownPlace(ctx, own) : groupTown(ctx.setting, townSource(ctx.culture), ctx.rng, ctx.catalogue).replace(/^The /, "");
     if (!holy2 || !holy2.test(t)) return t;
   }
   return void 0;
@@ -102439,7 +102508,7 @@ function generateRealmNamesUnmended(options) {
 function generateRealmNamesCore(options) {
   var _a9, _b4, _c3, _d3, _e3, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
   const fillMode = fillModeOf(options.people);
-  if (fillMode) return fillPeopleBatch(generateRealmNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: (_a9 = options.era) != null ? _a9 : options.genre, saintEra: eraCode((_b4 = options.era) != null ? _b4 : "medieval"), settlementPlaces: true });
+  if (fillMode) return fillPeopleBatch(generateRealmNamesUnmended({ ...options, people: "placeholders" }), fillMode, { culture: options.culture, era: (_a9 = options.era) != null ? _a9 : options.genre, saintEra: eraCode((_b4 = options.era) != null ? _b4 : "medieval"), settlementPlaces: true, realmTowns: true });
   const seed = options.seed !== void 0 && Number.isFinite(options.seed) ? options.seed >>> 0 : Math.random() * 4294967295 >>> 0;
   const rng = mulberry32(seed);
   const notices = [];
@@ -105833,8 +105902,9 @@ function germanPlace(req) {
   return void 0;
 }
 registerResolver("place", (req) => {
-  var _a9;
-  return (_a9 = req.culture === "german" ? germanPlace(req) : void 0) != null ? _a9 : placeFill((r) => fillPlace(req.culture, req.region, r != null ? r : req.rng, !!req.placeBefore, req.era, req.rest), req);
+  var _a9, _b4;
+  const found = (_a9 = req.culture === "german" ? germanPlace(req) : void 0) != null ? _a9 : placeFill((r) => fillPlace(req.culture, req.region, r != null ? r : req.rng, !!req.placeBefore, req.era, req.rest), req);
+  return found !== void 0 && req.realmTowns && hasRealmTowns(req.culture) ? realmTown(found, req.culture, (_b4 = req.rest) != null ? _b4 : "") : found;
 });
 registerResolver("earlierPlace", (req) => {
   var _a9;

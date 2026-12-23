@@ -30,6 +30,8 @@ export interface FillWhere {
   onlyLabels?: ReadonlySet<string>;
   /** Brief 5d §14.1 item 3: a `[place]` is filled from settlement names only (never a person's name). */
   settlementPlaces?: boolean;
+  /** Brief 8 §46: the batch is of realms (see FillContext). */
+  realmTowns?: boolean;
   /** The state's fantastic switch, for the fills high fantasy treats differently. */
   fantastic?: boolean;
   /** §17: no saint and no sacred word in any fill. */
@@ -51,7 +53,7 @@ export function fillPeopleBatch<T extends { names: { text: string }[]; seed: num
   const batchSeen = series ? undefined : new Map<string, Set<string>>();
   return {
     ...batch,
-    names: batch.names.map((n) => ({ ...n, text: fillSlots(n.text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, biome: where.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where.personAsFounder, onlyLabels: where.onlyLabels, settlementPlaces: where.settlementPlaces, saintCulture: where.saintCulture, saintEra: where.saintEra, noSacred: where.noSacred, dials: where.dials, neutralFolk: isHighFantasy(where) && !isBritish(where.culture ?? "general") }) })),
+    names: batch.names.map((n) => ({ ...n, text: fillSlots(n.text, { culture: where.culture ?? "general", era: where.era ?? "MD", region: where.region, biome: where.biome, mode, rng, series, batchSeen, sex: sexOf(n), personAsFounder: where.personAsFounder, onlyLabels: where.onlyLabels, settlementPlaces: where.settlementPlaces, realmTowns: where.realmTowns, saintCulture: where.saintCulture, saintEra: where.saintEra, noSacred: where.noSacred, dials: where.dials, neutralFolk: isHighFantasy(where) && !isBritish(where.culture ?? "general") }) })),
   };
 }
 

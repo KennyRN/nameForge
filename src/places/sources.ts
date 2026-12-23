@@ -23,6 +23,7 @@ import { WILDS_DATA } from "../wilds/engine";
 import lens from "../data/lens.json";
 import { fillSlots, registerResolver, type FillRequest } from "../fill";
 import { spaceBiomeFor } from "../biomes";
+import { hasRealmTowns, realmTown } from "../realms/towns";
 import type { SpaceScale } from "../space/scale";
 import { groupsAtScale } from "./space";
 
@@ -339,6 +340,10 @@ function germanPlace(req: FillRequest): string | undefined {
   // Brief 5b: otherwise the German settlement names (the world culture) fill the place.
   return undefined;
 }
-registerResolver("place", (req) => (req.culture === "german" ? germanPlace(req) : undefined) ?? placeFill((r) => fillPlace(req.culture, req.region, r ?? req.rng, !!req.placeBefore, req.era, req.rest), req));
+registerResolver("place", (req) => {
+  const found = (req.culture === "german" ? germanPlace(req) : undefined) ?? placeFill((r) => fillPlace(req.culture, req.region, r ?? req.rng, !!req.placeBefore, req.era, req.rest), req);
+  // Brief 8 §46: a realm is never named for a phrase ("Lordship of Market Town of Hans").
+  return found !== undefined && req.realmTowns && hasRealmTowns(req.culture) ? realmTown(found, req.culture, req.rest ?? "") : found;
+});
 registerResolver("earlierPlace", (req) => (req.culture === "german" ? germanPlace(req) : undefined) ?? placeFill(() => fillPlace(EARLIER[req.culture] ?? req.culture, req.region, req.rng, !!req.placeBefore) ?? fillPlace(req.culture, req.region, req.rng, !!req.placeBefore), req));
 registerResolver("river", (req) => settled(drawFromDelegate({ engine: "rivers" }, { where: "home", culture: req.culture, region: req.region, rng: req.rng }), req));

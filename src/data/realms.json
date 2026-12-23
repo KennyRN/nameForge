@@ -3101,6 +3101,39 @@
    "grand"
   ]
  },
+ "towns": {
+  "$comment": "Brief 8 §46: one-word town names for a realm named for a place. These cultures' settlement names are mostly phrases (\"Market Town of Hans\"), which read badly inside a realm's name. A name is a `first` and a `last`, in plain English after the parts the culture's own towns are made of; `not` lists joins that are a real place, a company or a word already in use.",
+  "cultures": {
+   "german": {
+    "first": ["Linden", "Spruce", "Beech", "Fir", "Hazel", "Boar", "Stag", "Wolf", "Falcon", "Raven", "Bear", "Badger", "Salt", "Iron", "Copper", "Amber", "Rye", "Clover", "Winter", "Abbot"],
+    "last": ["rock", "field", "castle", "court", "brook", "spring", "gate", "forest", "hollow", "ridge", "crest", "mill"]
+   },
+   "french": {
+    "first": ["Fair", "Clear", "High", "Long", "Strong", "Golden", "White", "Green", "Grey", "Bright", "Round", "Old", "Sweet", "Proud", "Broad", "Merry", "Deep", "Noble", "Blue"],
+    "last": ["mount", "vale", "rock", "water", "keep", "court", "bridge", "field", "fountain", "wood", "fort"]
+   },
+   "dutch": {
+    "first": ["Willow", "Reed", "Heron", "Swan", "Stork", "Goose", "Eel", "Herring", "Peat", "Clay", "Sand", "Osier", "Otter", "Flax", "North", "West", "Wind", "Plover", "Mallard", "Sedge"],
+    "last": ["dam", "dike", "sluice", "polder", "haven", "lock", "marsh", "weir", "mound", "landing", "meadow", "bank"]
+   },
+   "italian": {
+    "first": ["Kestrel", "Lion", "Eagle", "Olive", "Cypress", "Laurel", "Myrtle", "Marble", "Rose", "Hawk", "Swallow", "Violet", "Peacock", "Serpent", "Silver", "Sun", "Cedar", "Ivory", "Lily", "Mulberry"],
+    "last": ["tower", "hill", "bridge", "arch", "terrace", "garden", "rampart", "castle", "well", "gate", "port", "wall"]
+   },
+   "spanish": {
+    "first": ["Almond", "Juniper", "Thyme", "Rosemary", "Saffron", "Orange", "Poppy", "Red", "Dry", "Stone", "Bull", "Kite", "Partridge", "Honey", "Wheat", "Elm", "Poplar", "Lynx", "Jasmine"],
+    "last": ["spring", "tower", "plain", "pass", "wells", "valley", "crag", "mill", "hill", "ridge", "meadow", "rock"]
+   },
+   "portuguese": {
+    "first": ["Chestnut", "Broom", "Gull", "Heather", "Pine", "Fig", "Quince", "Mist", "Breeze", "Crane", "Tide", "Sail", "Foam", "Petrel", "Dune", "Walnut", "Dolphin", "Cormorant", "Coral", "Anchor"],
+    "last": ["shore", "cove", "quay", "harbour", "stream", "sands", "beach", "cliff", "bay", "point", "cape"]
+   }
+  },
+  "mixes": {
+   "iberian": ["spanish", "portuguese"]
+  },
+  "not": ["Abbotfield", "Bearcourt", "Bluefield", "Bluerock", "Bluewater", "Breezestream", "Brightwater", "Broadfield", "Broadwater", "Claybank", "Clearwater", "Cloverfield", "Copperfield", "Coralbay", "Coralbeach", "Deepwater", "Deepwood", "Dolphinbay", "Dryrock", "Dunebeach", "Dunesands", "Elmhill", "Fairfield", "Fairmount", "Fairwater", "Falconcastle", "Falconcrest", "Greenfield", "Greenrock", "Greenwood", "Greywater", "Hawkhill", "Hawkwell", "Heathercliff", "Highbridge", "Highfield", "Highfort", "Highwater", "Honeyrock", "Honeywells", "Irongate", "Ironrock", "Ivorytower", "Kiterock", "Liongate", "Lionrampart", "Lionwell", "Longbridge", "Longcourt", "Longkeep", "Longwood", "Merrywood", "Northbank", "Northhaven", "Oldbridge", "Oldfield", "Oldfort", "Oldwater", "Oldwood", "Olivegarden", "Peatbank", "Pinebeach", "Pinecliff", "Ravencrest", "Ravenrock", "Redhill", "Redmeadow", "Redridge", "Redrock", "Rosegarden", "Rosehill", "Rosewall", "Rosewell", "Sandbank", "Sandlock", "Silverhill", "Silverwell", "Stonecrag", "Stonehill", "Stonemill", "Stonepass", "Stonerock", "Stonewells", "Strongbridge", "Suncastle", "Sungate", "Sunhill", "Swanbank", "Sweetwater", "Tidecape", "Tidesands", "Westbank", "Westhaven", "Whitecourt", "Whitefield", "Whiterock", "Whitewater", "Whitewood", "Windlock", "Winterfield", "Wintermill", "Winterspring", "Wolfcastle", "Wolfcrest"]
+ },
  "homeland": {
   "general": "temperate",
   "norman-british": "temperate",
