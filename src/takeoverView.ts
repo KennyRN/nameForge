@@ -206,6 +206,7 @@ export class TakeoverView {
     const steps = takeOverSteps({
       drawNative: draw,
       adopt: (native, rng) => adoptName({ native, target: prepared, rng }),
+      adoptNearest: (native, rng) => adoptName({ native, target: prepared, rng, nearest: true }),
       batchSize,
       seed: this.host.lockedSeed(),
     });

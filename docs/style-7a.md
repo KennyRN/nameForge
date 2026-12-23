@@ -4645,3 +4645,48 @@ Brief §6.4: over seeds 1 to 40, no single shape may give more than a fifth of a
 **Held for brief 8's milestone 5 (§1.1 modules):**
 
 - **innNames**: general 21%, celtic 23%
+
+## Town folklore by culture (brief 8 §44.5, 5D)
+
+Four beings of each culture's own lore, each in three of the twelve town lists (`scripts/style7a/folklore-5d.mjs`), so every list has two words of the culture's own folklore. Drawn from each culture's folk tradition, not its gods or saints; English senses throughout except the Collins words listed in `docs/loanwords.md`. Where a being has a well-known native name, the English sense stands for it: for example Blue Men (of the Minch), Headless Rider (dullahan), Fairy Host (sluagh), Wood Wife (Holzfräulein), Ship Kobold (klabautermann), Little Monk (monaciello), Winged Serpent (cuélebre), Cloud Man (nuberu), Enchanted Moor (moura encantada), Forest Lord (leshy), Midwinter Goblin (kallikantzaros), Guardian Spirit (stoicheio), One-Eyed Giant (tepegöz), Snake Queen (Shahmaran), Death Worm (olgoi-khorkhoi), Half-Man (nasnas), Bird of Fortune (huma), Lion-Eagle (shirdal), Serpent King (Arwe), Storm Serpent (inkanyamba), River Beast (mamlambo), Forest Ghoul (asanbosam), Corpse Spirit (vetala), Sea Beast (makara), Celestial Dancer (apsara), Bird-Woman (kinnari), Raccoon Dog (tanuki), Snow Woman (yuki-onna), Earth Spider (tsuchigumo), Thunder Beast (raijū), Justice Lion (haechi), Iron-Eating Beast (bulgasari), Serpent Dragon (imugi), Sun Crow (samjok-o), Shape-Shifter (nahual), Forest Woman (xtabay).
+
+| Culture | Beings |
+|---|---|
+| norman-british | Green Man, Hobgoblin, Wyvern, Will-o'-the-Wisp |
+| anglo-saxon | Water Monster, Barrow Dragon, Fen Fiend, Wild Man |
+| welsh | Lake Maiden, Fair Folk, Corpse Candle, Red Dragon |
+| scottish | Blue Men, Fairy Hound, Water Horse, Sea Devil |
+| irish | Headless Rider, Fairy Host, Cellar Sprite, Sea Maiden |
+| cornish | Mermaid, Sea Sprite, Little People, Mine Sprite |
+| celtic | Selkie, Fairy Hound, Lake Maiden, Fair Folk |
+| norse | Frost Giant, Sea Serpent, Valkyrie, Light Elf |
+| scandinavian | Huldre, Nixie, Forest Maiden, Sea Troll |
+| german | Nixie, Mountain Spirit, Wood Wife, Lindworm |
+| dutch | Gnome, Ship Kobold, Water Man, Marsh Light |
+| french | Gargoyle, Hearth Sprite (lutin), Snake Fairy, Marsh Dragon |
+| italian | Ogre, Basilisk, Little Monk, House Sprite |
+| roman | Basilisk, Sibyl, Harpy, Night Owl Spirit |
+| spanish | Winged Serpent, House Goblin, Cloud Man, One-Eyed Giantess |
+| portuguese | Sea Giant, Enchanted Moor, Headless Mule, Treasure Serpent |
+| iberian | Winged Serpent, Enchanted Moor, Sea Giant, Cloud Man |
+| slavic | Rusalka, House Spirit, Firebird, Forest Lord |
+| greek | Centaur, Cyclops, Siren, Gorgon |
+| byzantine | Midwinter Goblin, Nereid, Guardian Spirit, Basilisk |
+| greek-byzantine | Centaur, Siren, Nereid, Midwinter Goblin |
+| turkic | One-Eyed Giant, Snake Queen, Dragon, Djinn |
+| mongol | Wild Man, Death Worm, Eagle Spirit, Lake Serpent |
+| steppe | One-Eyed Giant, Snake Queen, Death Worm, Eagle Spirit |
+| arabic | Marid, Half-Man, Sea Serpent, Lamp Spirit |
+| persian | Manticore, Dragon, Bird of Fortune, Lion-Eagle |
+| arabic-persian | Marid, Manticore, Bird of Fortune, Lamp Spirit |
+| egyptian | Soul Bird, Cobra Guardian, Sun Heron, Scarab Spirit |
+| ethiopian | Serpent King, Mountain Spirit, Lion Spirit, Highland Giant |
+| bantu | Tokoloshe, Storm Serpent, River Beast, Tree Spirit |
+| west-african | Forest Ghoul, Tortoise Trickster, Bush Spirit, Hyena Man |
+| indian | Corpse Spirit, Sea Beast, Celestial Dancer, Bird-Woman |
+| chinese | Kylin, Fox Spirit, Stone Lion, Vermilion Bird |
+| japanese | Raccoon Dog, Snow Woman, Earth Spider, Thunder Beast |
+| korean | Justice Lion, Iron-Eating Beast, Serpent Dragon, Sun Crow |
+| aztec | Shape-Shifter, Jaguar Spirit, Fire Serpent, Owl Spirit |
+| maya | Forest Woman, Jaguar Spirit, Owl Messenger, Wind Spirit |
+| american | Bigfoot, Swamp Beast, Lake Monster, Tall Tale Giant |

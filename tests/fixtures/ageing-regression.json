@@ -7,54 +7,54 @@
     "result": {
       "candidates": [
         {
-          "name": "Londonam",
+          "name": "Londingon",
           "trail": [
             "Londinium",
-            "Londonam"
+            "Londingon"
           ],
-          "score": 0.8955555555555557,
-          "plausibility": 0.925,
-          "recognisability": 0.7777777777777778
+          "score": 0.9555555555555555,
+          "plausibility": 0.85,
+          "recognisability": 0.8055555555555556
         },
         {
-          "name": "Londneam",
+          "name": "Londonim",
           "trail": [
             "Londinium",
-            "Londneam"
+            "Londonim"
           ],
-          "score": 0.7355555555555555,
+          "score": 0.9555555555555555,
+          "plausibility": 0.85,
+          "recognisability": 0.8666666666666667
+        },
+        {
+          "name": "Londineam",
+          "trail": [
+            "Londinium",
+            "Londineam"
+          ],
+          "score": 0.8444444444444443,
           "plausibility": 0.725,
-          "recognisability": 0.7777777777777778
+          "recognisability": 0.8833333333333333
         },
         {
-          "name": "Londineeby",
+          "name": "Londinon",
           "trail": [
             "Londinium",
-            "Londineeby"
+            "Londinon"
           ],
-          "score": 0.732,
-          "plausibility": 0.725,
-          "recognisability": 0.76
+          "score": 0.9333333333333333,
+          "plausibility": 0.825,
+          "recognisability": 0.8388888888888889
         },
         {
-          "name": "Londouneim",
+          "name": "Londing",
           "trail": [
             "Londinium",
-            "Londouneim"
+            "Londing"
           ],
-          "score": 0.6699999999999999,
-          "plausibility": 0.65,
-          "recognisability": 0.75
-        },
-        {
-          "name": "Londonuim",
-          "trail": [
-            "Londinium",
-            "Londonuim"
-          ],
-          "score": 0.7866666666666667,
-          "plausibility": 0.775,
-          "recognisability": 0.8333333333333334
+          "score": 0.9120000000000001,
+          "plausibility": 0.975,
+          "recognisability": 0.8
         }
       ]
     }
@@ -67,62 +67,62 @@
     "result": {
       "candidates": [
         {
-          "name": "London",
+          "name": "Londoby",
           "trail": [
             "Londinium",
-            "Londoneam",
-            "London"
+            "Londonim",
+            "Londoning",
+            "Londoby"
           ],
-          "score": 0.9222222222222223,
-          "plausibility": 1,
-          "recognisability": 0.6111111111111112
+          "score": 1,
+          "plausibility": 0.9,
+          "recognisability": 0.6888888888888889
         },
         {
-          "name": "Londonon",
+          "name": "Londing",
           "trail": [
             "Londinium",
-            "Londeinim",
-            "Londonon"
+            "Londing"
           ],
-          "score": 0.9133333333333333,
+          "score": 0.978,
           "plausibility": 0.975,
-          "recognisability": 0.6666666666666667
+          "recognisability": 0.8
         },
         {
-          "name": "Londonry",
+          "name": "Londonan",
           "trail": [
             "Londinium",
-            "Londoniup",
-            "Londonuby",
-            "Londonry"
+            "Londinen",
+            "Londonein",
+            "Londonan"
           ],
-          "score": 0.8933333333333333,
+          "score": 0.9555555555555555,
+          "plausibility": 0.85,
+          "recognisability": 0.7222222222222222
+        },
+        {
+          "name": "Londury",
+          "trail": [
+            "Londinium",
+            "Londino",
+            "Londony",
+            "Londury"
+          ],
+          "score": 1,
           "plausibility": 0.95,
-          "recognisability": 0.6666666666666667
+          "recognisability": 0.6888888888888889
         },
         {
-          "name": "Londford",
+          "name": "Londoni",
           "trail": [
             "Londinium",
-            "Londonoum",
-            "Londos",
-            "Londford"
+            "Londonym",
+            "Londonu",
+            "Londoni"
           ],
-          "score": 0.88,
-          "plausibility": 0.975,
-          "recognisability": 0.5
-        },
-        {
-          "name": "Londorouy",
-          "trail": [
-            "Londinium",
-            "Londonoum",
-            "Londorouw",
-            "Londorouy"
-          ],
-          "score": 0.8466666666666667,
-          "plausibility": 0.875,
-          "recognisability": 0.7333333333333334
+          "score": 0.9246666666666666,
+          "plausibility": 0.85,
+          "recognisability": 0.8111111111111111
         }
       ]
     }
@@ -135,74 +135,73 @@
     "result": {
       "candidates": [
         {
-          "name": "Eborougham",
+          "name": "Eboston",
           "trail": [
             "Eboracum",
-            "Eborouciem",
-            "Eborougham",
-            "Eaborougham",
-            "Aborougham",
-            "Eborougham"
+            "Eborocam",
+            "Eborotam",
+            "Eborouton",
+            "Ebosuton",
+            "Eboston"
           ],
-          "score": 0.912,
-          "plausibility": 0.975,
-          "recognisability": 0.66
-        },
-        {
-          "name": "Uborough",
-          "trail": [
-            "Eboracum",
-            "Eborouciem",
-            "Eborougham",
-            "Ieborough",
-            "Iborough",
-            "Uborough"
-          ],
-          "score": 0.88,
-          "plausibility": 0.975,
-          "recognisability": 0.5
-        },
-        {
-          "name": "Ipongham",
-          "trail": [
-            "Eboracum",
-            "Eboroucum",
-            "Eforoucam",
-            "Eporougham",
-            "Iponougham",
-            "Ipongham"
-          ],
-          "score": 0.865,
-          "plausibility": 0.95,
-          "recognisability": 0.525
-        },
-        {
-          "name": "Iboroughord",
-          "trail": [
-            "Eboracum",
-            "Evoracam",
-            "Eforeacam",
-            "Eboroucam",
-            "Eborougher",
-            "Iboroughord"
-          ],
-          "score": 0.8127272727272727,
+          "score": 1,
           "plausibility": 0.9,
-          "recognisability": 0.4636363636363636
+          "recognisability": 0.5562499999999999
         },
         {
-          "name": "Eiborough",
+          "name": "Eburham",
           "trail": [
             "Eboracum",
-            "Eborouciem",
-            "Eborougham",
-            "Ieborough",
-            "Iborough",
-            "Eiborough"
+            "Eborocam",
+            "Eboroham",
+            "Eborwham",
+            "Eburham"
           ],
-          "score": 0.8400000000000001,
-          "plausibility": 0.925,
-          "recognisability": 0.5
+          "score": 1,
+          "plausibility": 0.9,
+          "recognisability": 0.64375
+        },
+        {
+          "name": "Ebrough",
+          "trail": [
+            "Eboracum",
+            "Eborocam",
+            "Eboroucam",
+            "Eborougham",
+            "Eborough",
+            "Ebrough"
+          ],
+          "score": 0.9555555555555555,
+          "plausibility": 0.85,
+          "recognisability": 0.58125
+        },
+        {
+          "name": "Efork",
+          "trail": [
+            "Eboracum",
+            "Eboricon",
+            "Eporicon",
+            "Eforycon",
+            "Eforcon",
+            "Efork"
+          ],
+          "score": 0.9333333333333333,
+          "plausibility": 0.825,
+          "recognisability": 0.5875
+        },
+        {
+          "name": "Eboroury",
+          "trail": [
+            "Eboracum",
+            "Eborocam",
+            "Eboroucon",
+            "Eborougo",
+            "Eborouce",
+            "Eboroury"
+          ],
+          "score": 0.8844444444444444,
+          "plausibility": 0.875,
+          "recognisability": 0.61875
         }
       ]
     }
@@ -215,64 +214,64 @@
     "result": {
       "candidates": [
         {
-          "name": "Eford Salis",
+          "name": "Ange Salith",
           "trail": [
             "Aquae Sulis",
-            "Acae Salis",
-            "Acord Salis",
-            "Eford Salis"
+            "Age Sulis",
+            "Age Salis",
+            "Ange Salith"
           ],
-          "score": 0.89,
-          "plausibility": 0.975,
-          "recognisability": 0.55
+          "score": 0.5616666666666666,
+          "plausibility": 0.58125,
+          "recognisability": 0.72
         },
         {
-          "name": "Ely Salis",
+          "name": "Ece Sury",
           "trail": [
             "Aquae Sulis",
-            "Aqury Sylis",
-            "Ary Salis",
-            "Ely Salis"
+            "Aquae Surith",
+            "Ecae Surith",
+            "Ece Sury"
           ],
-          "score": 0.89,
-          "plausibility": 0.975,
-          "recognisability": 0.55
+          "score": 0.475,
+          "plausibility": 0.34375,
+          "recognisability": 0.73
         },
         {
-          "name": "Ough Salis",
+          "name": "Age Surier",
           "trail": [
             "Aquae Sulis",
-            "Aquie Salis",
-            "Agher Salis",
-            "Ough Salis"
+            "Age Sulis",
+            "Age Sureis",
+            "Age Surier"
           ],
-          "score": 0.88,
-          "plausibility": 0.95,
-          "recognisability": 0.6
+          "score": 0.4484999999999999,
+          "plausibility": 0.44375,
+          "recognisability": 0.72
         },
         {
-          "name": "Eeter Salis",
+          "name": "Ange Suilis",
           "trail": [
             "Aquae Sulis",
-            "Yquae Salis",
-            "Ycer Salis",
-            "Eeter Salis"
+            "Acea Sulis",
+            "Age Sulis",
+            "Ange Suilis"
           ],
-          "score": 0.8300000000000001,
-          "plausibility": 0.9,
-          "recognisability": 0.55
+          "score": 0.46577777777777774,
+          "plausibility": 0.4625,
+          "recognisability": 0.8
         },
         {
-          "name": "Ury Seeter",
+          "name": "Ocee Sury",
           "trail": [
             "Aquae Sulis",
-            "Uiquae Suter",
-            "Uqury Suter",
-            "Ury Seeter"
+            "Aquae Surith",
+            "Ocae Surith",
+            "Ocee Sury"
           ],
-          "score": 0.764,
-          "plausibility": 0.85,
-          "recognisability": 0.41999999999999993
+          "score": 0.4555555555555555,
+          "plausibility": 0.2875,
+          "recognisability": 0.745
         }
       ]
     }
@@ -285,73 +284,70 @@
     "result": {
       "candidates": [
         {
-          "name": "Bury-Ster",
+          "name": "Bury-Seadi",
           "trail": [
             "Burh-Stede",
-            "Bury-Stere",
-            "Bury-Steren",
-            "Bury-Stereid",
-            "Burer-Ster",
-            "Bury-Ster"
+            "Bury-Stedi",
+            "Bury-Steadi",
+            "Bury-Seadie",
+            "Bury-Seadi"
           ],
-          "score": 0.9266666666666666,
-          "plausibility": 0.975,
-          "recognisability": 0.7333333333333334
+          "score": 0.7413333333333334,
+          "plausibility": 0.65625,
+          "recognisability": 0.7
         },
         {
-          "name": "Bury-Sterter",
+          "name": "Boury-Ster",
           "trail": [
             "Burh-Stede",
-            "Burh-Stele",
-            "Burh-Stelee",
-            "Burh-Sterer",
-            "Buth-Sterer",
-            "Bury-Sterter"
+            "Bur-Stery",
+            "Bur-Ster",
+            "Bury-Stery",
+            "Boury-Ster"
           ],
-          "score": 0.9181818181818182,
-          "plausibility": 0.975,
-          "recognisability": 0.6909090909090909
+          "score": 0.7213333333333332,
+          "plausibility": 0.8624999999999999,
+          "recognisability": 0.6666666666666667
         },
         {
-          "name": "Word-Rseter",
+          "name": "Bourk-Seed",
           "trail": [
             "Burh-Stede",
-            "Burh-Stele",
-            "Burh-Stelee",
-            "Burh-Steter",
-            "Bord-Rteter",
-            "Word-Rseter"
+            "Borh-Sede",
+            "Bork-Sede",
+            "Bork-Seedy",
+            "Bork-Seed",
+            "Bourk-Seed"
           ],
-          "score": 0.8380000000000001,
-          "plausibility": 0.9,
-          "recognisability": 0.5900000000000001
+          "score": 0.6380000000000001,
+          "plausibility": 0.55,
+          "recognisability": 0.711111111111111
         },
         {
-          "name": "Bury-Dleterd",
+          "name": "Boury-Seth",
           "trail": [
             "Burh-Stede",
-            "Burh-Sterei",
-            "Bury-Steter",
-            "Bury-Dleter",
-            "Bury-Dleterd"
+            "Bur-Sede",
+            "Bur-Seth",
+            "Bury-Seth",
+            "Boury-Seth"
           ],
-          "score": 0.8236363636363637,
-          "plausibility": 0.875,
-          "recognisability": 0.6181818181818182
+          "score": 0.7333333333333334,
+          "plausibility": 0.6000000000000001,
+          "recognisability": 0.6333333333333333
         },
         {
-          "name": "Beerer-Ster",
+          "name": "Bork-Seadi",
           "trail": [
             "Burh-Stede",
-            "Budh-Steede",
-            "Bury-Steere",
-            "Bury-Ster",
-            "Beeron-Ster",
-            "Beerer-Ster"
+            "Borh-Sede",
+            "Bork-Sede",
+            "Bork-Seedy",
+            "Bork-Seadi"
           ],
-          "score": 0.782,
-          "plausibility": 0.85,
-          "recognisability": 0.51
+          "score": 0.7035555555555556,
+          "plausibility": 0.61875,
+          "recognisability": 0.7055555555555555
         }
       ]
     }
@@ -364,63 +360,63 @@
     "result": {
       "candidates": [
         {
-          "name": "Londfork",
+          "name": "Dorsork",
           "trail": [
             "Þórsmörk",
-            "Nordmork",
-            "Lordfork",
-            "Londfork"
+            "Thorsork",
+            "Dorsork"
           ],
-          "score": 0.9,
-          "plausibility": 0.975,
-          "recognisability": 0.6000000000000001
+          "score": 0.6975555555555555,
+          "plausibility": 0.625,
+          "recognisability": 0.6
         },
         {
-          "name": "Derdford",
+          "name": "Thorcer",
           "trail": [
             "Þórsmörk",
-            "Dorsmord",
-            "Dordford",
-            "Derdford"
+            "Thorsork",
+            "Thorcor",
+            "Thorcer"
           ],
-          "score": 0.885,
-          "plausibility": 0.975,
-          "recognisability": 0.525
+          "score": 0.5864444444444443,
+          "plausibility": 0.65,
+          "recognisability": 0.65
         },
         {
-          "name": "Nuildford",
+          "name": "Thescark",
           "trail": [
             "Þórsmörk",
-            "Norsfork",
-            "Noldfork",
-            "Nuildford"
+            "Thorcork",
+            "Tharcark",
+            "Thescark"
           ],
-          "score": 0.8644444444444445,
-          "plausibility": 0.975,
-          "recognisability": 0.4222222222222223
+          "score": 0.5417377777777777,
+          "plausibility": 0.65,
+          "recognisability": 0.60625
         },
         {
-          "name": "Norwork",
+          "name": "Thorourk",
           "trail": [
             "Þórsmörk",
-            "Norsfork",
-            "Norwork"
+            "Thorsork",
+            "Thorsourk",
+            "Thorourk"
           ],
-          "score": 0.8350000000000001,
-          "plausibility": 0.9,
-          "recognisability": 0.575
+          "score": 0.5310088888888888,
+          "plausibility": 0.55,
+          "recognisability": 0.66875
         },
         {
-          "name": "Nothdford",
+          "name": "Thurhork",
           "trail": [
             "Þórsmörk",
-            "Norsfork",
-            "Nordfory",
-            "Nothdford"
+            "Thorcork",
+            "Thurgork",
+            "Thurhork"
           ],
-          "score": 0.8044444444444445,
-          "plausibility": 0.9,
-          "recognisability": 0.4222222222222223
+          "score": 0.5158266666666667,
+          "plausibility": 0.525,
+          "recognisability": 0.66875
         }
       ]
     }
@@ -433,54 +429,54 @@
     "result": {
       "candidates": [
         {
-          "name": "Breugelia",
+          "name": "Breugelium",
           "trail": [
             "Breukelen",
-            "Breugelia"
+            "Breugelium"
           ],
-          "score": 0.49777777777777776,
-          "plausibility": 0.425,
-          "recognisability": 0.7888888888888889
+          "score": 0.5193275555555554,
+          "plausibility": 0.775,
+          "recognisability": 0.825
         },
         {
-          "name": "Breuciulen",
+          "name": "Breucelia",
           "trail": [
             "Breukelen",
-            "Breuciulen"
+            "Breucelia"
           ],
-          "score": 0.44199999999999995,
-          "plausibility": 0.35,
-          "recognisability": 0.81
-        },
-        {
-          "name": "Breucelum",
-          "trail": [
-            "Breukelen",
-            "Breucelum"
-          ],
-          "score": 0.4777777777777778,
+          "score": 0.3742222222222222,
           "plausibility": 0.4,
-          "recognisability": 0.7888888888888889
+          "recognisability": 0.8166666666666667
         },
         {
-          "name": "Breugeten",
+          "name": "Bregelen",
           "trail": [
             "Breukelen",
-            "Breugeten"
+            "Bregelen"
           ],
-          "score": 0.46222222222222215,
-          "plausibility": 0.35,
+          "score": 0.3602222222222222,
+          "plausibility": 0.275,
           "recognisability": 0.9111111111111111
         },
         {
-          "name": "Breugeliun",
+          "name": "Breucelium",
           "trail": [
             "Breukelen",
-            "Breugeliun"
+            "Breucelium"
           ],
-          "score": 0.40199999999999997,
-          "plausibility": 0.3,
-          "recognisability": 0.81
+          "score": 0.5090266666666665,
+          "plausibility": 0.75,
+          "recognisability": 0.825
+        },
+        {
+          "name": "Breuhelium",
+          "trail": [
+            "Breukelen",
+            "Breuhelium"
+          ],
+          "score": 0.44522133333333325,
+          "plausibility": 0.6,
+          "recognisability": 0.795
         }
       ]
     }
@@ -493,64 +489,63 @@
     "result": {
       "candidates": [
         {
-          "name": "Sroconum",
+          "name": "Sucium",
           "trail": [
             "Stockholm",
-            "Srockhiulm",
-            "Srochiunum",
-            "Sroconum"
+            "Stocolm",
+            "Stocium",
+            "Sucium"
           ],
-          "score": 0.8155555555555556,
-          "plausibility": 0.875,
+          "score": 0.8157777777777778,
+          "plausibility": 0.95,
+          "recognisability": 0.5722222222222222
+        },
+        {
+          "name": "Stonium",
+          "trail": [
+            "Stockholm",
+            "Stockhia",
+            "Stonium"
+          ],
+          "score": 0.7375555555555554,
+          "plausibility": 0.95,
+          "recognisability": 0.6444444444444444
+        },
+        {
+          "name": "Suacum",
+          "trail": [
+            "Stockholm",
+            "Stocolm",
+            "Stucum",
+            "Suacum"
+          ],
+          "score": 0.7308888888888888,
+          "plausibility": 0.75,
+          "recognisability": 0.611111111111111
+        },
+        {
+          "name": "Stuarium",
+          "trail": [
+            "Stockholm",
+            "Stockhia",
+            "Storium",
+            "Stuarium"
+          ],
+          "score": 0.6842222222222221,
+          "plausibility": 0.9,
           "recognisability": 0.5777777777777777
         },
         {
-          "name": "Rociunum",
+          "name": "Stiucium",
           "trail": [
             "Stockholm",
-            "Srockhiulm",
-            "Srochiunum",
-            "Rociunum"
+            "Stiocholm",
+            "Stioculm",
+            "Stiucium"
           ],
-          "score": 0.7022222222222223,
+          "score": 0.6464444444444444,
           "plausibility": 0.775,
-          "recognisability": 0.4111111111111111
-        },
-        {
-          "name": "Slacium",
-          "trail": [
-            "Stockholm",
-            "Slackholm",
-            "Slackhium",
-            "Slacium"
-          ],
-          "score": 0.6422222222222222,
-          "plausibility": 0.675,
-          "recognisability": 0.5111111111111111
-        },
-        {
-          "name": "Sriuciunum",
-          "trail": [
-            "Stockholm",
-            "Srockhiulm",
-            "Srochiunum",
-            "Sriuciunum"
-          ],
-          "score": 0.636,
-          "plausibility": 0.675,
-          "recognisability": 0.48
-        },
-        {
-          "name": "Lachium",
-          "trail": [
-            "Stockholm",
-            "Slackholm",
-            "Slackhium",
-            "Lachium"
-          ],
-          "score": 0.6022222222222222,
-          "plausibility": 0.625,
-          "recognisability": 0.5111111111111111
+          "recognisability": 0.6277777777777778
         }
       ]
     }
@@ -563,73 +558,73 @@
     "result": {
       "candidates": [
         {
-          "name": "Callervernum",
+          "name": "Cadelium",
           "trail": [
             "Canterbury",
-            "Canderburio",
-            "Canderberium",
-            "Canderveria",
-            "Calderverium",
-            "Callervernum"
+            "Canterbium",
+            "Candelbium",
+            "Camdelbium",
+            "Cadelbium",
+            "Cadelium"
           ],
-          "score": 0.9299999999999999,
-          "plausibility": 1,
-          "recognisability": 0.6499999999999999
+          "score": 1,
+          "plausibility": 0.9,
+          "recognisability": 0.5599999999999999
         },
         {
-          "name": "Callerbeia",
+          "name": "Candanum",
           "trail": [
             "Canterbury",
-            "Canterbura",
-            "Callerbura",
-            "Callerberia",
-            "Callerbeia"
+            "Canterbium",
+            "Candarbium",
+            "Candurium",
+            "Candanum"
           ],
-          "score": 0.9039999999999999,
+          "score": 1,
           "plausibility": 0.95,
-          "recognisability": 0.72
+          "recognisability": 0.585
         },
         {
-          "name": "Cataervaria",
+          "name": "Cataeria",
           "trail": [
             "Canterbury",
-            "Canterbunum",
-            "Catiurbunum",
-            "Cataerbenum",
-            "Cataervenia",
-            "Cataervaria"
+            "Cantarbaria",
+            "Catarbaria",
+            "Catarbelia",
+            "Cataria",
+            "Cataeria"
           ],
-          "score": 0.8909090909090909,
+          "score": 1,
           "plausibility": 0.95,
-          "recognisability": 0.6545454545454545
+          "recognisability": 0.58
         },
         {
-          "name": "Cataervum",
+          "name": "Catiurum",
           "trail": [
             "Canterbury",
-            "Canterburum",
-            "Canarburum",
-            "Catarborum",
-            "Cataervorum",
-            "Cataervum"
+            "Cantorbu",
+            "Cantirbium",
+            "Catarbium",
+            "Caturium",
+            "Catiurum"
           ],
-          "score": 0.884,
-          "plausibility": 0.95,
-          "recognisability": 0.62
+          "score": 1,
+          "plausibility": 0.9,
+          "recognisability": 0.5650000000000001
         },
         {
-          "name": "Catarbeum",
+          "name": "Codurbeia",
           "trail": [
             "Canterbury",
-            "Canterburum",
-            "Canarburum",
-            "Catarborum",
-            "Catarboum",
-            "Catarbeum"
+            "Cantarbaria",
+            "Catarburia",
+            "Catarbia",
+            "Cadarbeia",
+            "Codurbeia"
           ],
-          "score": 0.88,
+          "score": 0.942,
           "plausibility": 0.95,
-          "recognisability": 0.6
+          "recognisability": 0.535
         }
       ]
     }
@@ -642,65 +637,63 @@
     "result": {
       "candidates": [
         {
-          "name": "Ons Ntium",
+          "name": "Old Stetia",
           "trail": [
             "Old Stede",
-            "Old Nteia",
-            "Old Ntium",
-            "Ons Ntium"
+            "Old Staete",
+            "Old Stetia"
           ],
-          "score": 0.7275,
-          "plausibility": 0.775,
-          "recognisability": 0.5375
+          "score": 0.8771222222222222,
+          "plausibility": 0.05,
+          "recognisability": 0.8722222222222222
         },
         {
-          "name": "Ons Tuaria",
+          "name": "Old Stiadu",
           "trail": [
             "Old Stede",
-            "Ols Steia",
-            "Ons Staria",
-            "Ons Tuaria"
+            "Old Stiode",
+            "Old Stiadu"
           ],
-          "score": 0.7177777777777778,
-          "plausibility": 0.775,
-          "recognisability": 0.48888888888888893
+          "score": 0.8326777777777778,
+          "plausibility": 0,
+          "recognisability": 0.8277777777777778
         },
         {
-          "name": "Ius Setae",
+          "name": "Old Sedae",
           "trail": [
             "Old Stede",
-            "Ols Stedae",
-            "Ols Setae",
-            "Ius Setae"
+            "Old Sedae"
           ],
-          "score": 0.7125000000000001,
-          "plausibility": 0.775,
-          "recognisability": 0.4625
+          "score": 0.8195,
+          "plausibility": 0.075,
+          "recognisability": 0.8125
         },
         {
-          "name": "Ols Deia",
+          "name": "Old Stiodae",
           "trail": [
             "Old Stede",
-            "Ols Steia",
-            "Ols Deia"
+            "Old Stidu",
+            "Old Stiuda",
+            "Old Stiodae"
           ],
-          "score": 0.5675,
-          "plausibility": 0.55,
-          "recognisability": 0.6375
+          "score": 0.8699,
+          "plausibility": 0.05,
+          "recognisability": 0.865
         },
         {
-          "name": "Ols Todum",
+          "name": "Old Sta",
           "trail": [
             "Old Stede",
-            "Old Ntode",
-            "Old Ntodum",
-            "Ols Todum"
+            "Old Stado",
+            "Old Statia",
+            "Old Sta"
           ],
-          "score": 0.5650000000000001,
-          "plausibility": 0.55,
-          "recognisability": 0.625
+          "score": 0.8361500000000001,
+          "plausibility": 0.05625,
+          "recognisability": 0.83125
         }
-      ]
+      ],
+      "notice": "None of these sounds much like the target pack yet. Try a deeper age or a different target pack."
     }
   },
   {
@@ -711,74 +704,69 @@
     "result": {
       "candidates": [
         {
-          "name": "Cia'Lius",
+          "name": "Caria'Lae",
           "trail": [
             "Caer'Luel",
-            "Caer'Lues",
-            "Car'Lius",
-            "Cum'Lius",
-            "Ciom'Lius",
-            "Cia'Lius"
+            "Ceria'Luel",
+            "Ceria'Lael",
+            "Caeria'Lae",
+            "Caria'Lae"
           ],
-          "score": 0.875,
-          "plausibility": 0.95,
-          "recognisability": 0.575
+          "score": 0.8435555555555556,
+          "plausibility": 0.7375,
+          "recognisability": 0.6625
         },
         {
-          "name": "Cae'Lium",
+          "name": "Caerium'Lae",
           "trail": [
             "Caer'Luel",
-            "Caer'Lon",
-            "Cae'Lum",
-            "Cia'Lium",
-            "Cia'Sium",
-            "Cae'Lium"
+            "Caelia'Luel",
+            "Caelia'Lael",
+            "Caeria'Lae",
+            "Caelio'Lae",
+            "Caerium'Lae"
           ],
-          "score": 0.8650000000000001,
-          "plausibility": 0.925,
-          "recognisability": 0.625
+          "score": 0.7313333333333334,
+          "plausibility": 0.7125,
+          "recognisability": 0.6799999999999999
         },
         {
-          "name": "Cia'Lnium",
+          "name": "Cae'Lae",
           "trail": [
             "Caer'Luel",
-            "Caer'Lon",
-            "Cae'Lum",
-            "Cia'Lium",
-            "Cia'Tnium",
-            "Cia'Lnium"
+            "Cae'Lel",
+            "Cae'Lae"
           ],
-          "score": 0.865,
-          "plausibility": 0.95,
-          "recognisability": 0.525
+          "score": 0.6935555555555556,
+          "plausibility": 0.68125,
+          "recognisability": 0.7875
         },
         {
-          "name": "Catae'Tius",
+          "name": "Caeleia'Lae",
           "trail": [
             "Caer'Luel",
-            "Caer'Luas",
-            "Cael'Lius",
-            "Ceia'Lius",
-            "Catia'Lius",
-            "Catae'Tius"
+            "Ceria'Luel",
+            "Ceria'Lael",
+            "Caeria'Lae",
+            "Caeliu'Lae",
+            "Caeleia'Lae"
           ],
-          "score": 0.8644444444444445,
-          "plausibility": 0.95,
-          "recognisability": 0.5222222222222223
+          "score": 0.6611111111111111,
+          "plausibility": 0.6125,
+          "recognisability": 0.67
         },
         {
-          "name": "Caenum'Lius",
+          "name": "Cario'Lua",
           "trail": [
             "Caer'Luel",
-            "Caer'Lues",
-            "Car'Lius",
-            "Cum'Lius",
-            "Cium'Lius",
-            "Caenum'Lius"
+            "Caer'Lua",
+            "Caeria'Lua",
+            "Caria'Lua",
+            "Cario'Lua"
           ],
-          "score": 0.8640000000000001,
-          "plausibility": 0.925,
-          "recognisability": 0.62
+          "score": 0.5196666666666666,
+          "plausibility": 0.4125,
+          "recognisability": 0.70625
         }
       ]
     }
@@ -791,54 +779,54 @@
     "result": {
       "candidates": [
         {
-          "name": "Manchenium",
+          "name": "Mancestaria",
           "trail": [
             "Manchester",
-            "Manchenium"
+            "Mancestaria"
           ],
-          "score": 0.482,
+          "score": 0.44857777777777774,
           "plausibility": 0.425,
-          "recognisability": 0.71
+          "recognisability": 0.8227272727272728
         },
         {
-          "name": "Manciuster",
+          "name": "Mancheteria",
           "trail": [
             "Manchester",
-            "Manciuster"
+            "Mancheteria"
           ],
-          "score": 0.39,
-          "plausibility": 0.275,
-          "recognisability": 0.85
+          "score": 0.3754666666666666,
+          "plausibility": 0.3,
+          "recognisability": 0.8181818181818181
         },
         {
-          "name": "Mancheunum",
+          "name": "Mancestia",
           "trail": [
             "Manchester",
-            "Mancheunum"
+            "Mancestia"
           ],
-          "score": 0.462,
-          "plausibility": 0.4,
-          "recognisability": 0.71
+          "score": 0.3244444444444444,
+          "plausibility": 0.2,
+          "recognisability": 0.8049999999999999
         },
         {
-          "name": "Manchiustum",
+          "name": "Mantestaria",
           "trail": [
             "Manchester",
-            "Manchiustum"
+            "Mantestaria"
           ],
-          "score": 0.2854545454545454,
-          "plausibility": 0.175,
-          "recognisability": 0.7272727272727273
+          "score": 0.44857777777777774,
+          "plausibility": 0.425,
+          "recognisability": 0.8227272727272728
         },
         {
-          "name": "Manchenum",
+          "name": "Manestaria",
           "trail": [
             "Manchester",
-            "Manchenum"
+            "Manestaria"
           ],
-          "score": 0.40199999999999997,
-          "plausibility": 0.325,
-          "recognisability": 0.71
+          "score": 0.43844444444444436,
+          "plausibility": 0.425,
+          "recognisability": 0.765
         }
       ]
     }

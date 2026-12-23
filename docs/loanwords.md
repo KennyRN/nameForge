@@ -723,3 +723,17 @@ Decided by Kenny (§32.2): **Col** and **Defile** are standard English words in 
 ### Brief 8 §32, group 1: routes and sacred places
 
 The new route and sacred-place shapes draw the evoking pools already recorded and each culture's own road and sacred-land nouns. No loanword was introduced, so nothing was looked up and nothing was replaced.
+
+## Brief 8 §44.5 (5D): the town modules' own folklore, 22 December 2026
+
+Looked up on collinsdictionary.com, sending only the word.
+
+| Word | Collins | Result |
+|---|---|---|
+| Lindworm | yes (English headword) | kept (German) |
+| Valkyrie | yes (English headword) | kept (Norse) |
+| Marid | yes (English headword) | kept (Arabic, Arabic and Persian) |
+| Tokoloshe | yes (English headword) | kept (Bantu) |
+| Spriggan | no entry found | not used: Cornish takes "Mine Sprite" and "Little People" instead |
+
+Already recorded as found and used again: Huldre, Nixie, Rusalka, Kylin, Manticore, Selkie, Djinn. Every other new word is plain English.

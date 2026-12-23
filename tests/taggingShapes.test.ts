@@ -62,6 +62,11 @@ test("no new word or shape holds a real or fictional name, and every word is pla
   const clean = (name: string) => !isRealPlace(name) && !isRealTownName(name) && !isRealGroup(name) && !containsRealGroup(name) && !fiction.has(name.toLowerCase());
   const evoking = new Set(Object.values(EVOKERS).flatMap((e: { pool: string; words: string[]; compounds: string[] }) => [...e.words, ...e.compounds]));
   for (const w of evoking) { assert.match(w, /^[A-Z][a-z]+( [A-Z][a-z]+)?$/, `${w}: plain English`); assert.ok(clean(w), `${w} is not a real or fictional name`); }
+  // §36.3 (5D): a compound's join neither doubles a letter nor runs two vowels together ("Coveend", "Clifffoot", "Ashhead").
+  for (const e of Object.values(EVOKERS) as { compounds: string[] }[]) for (const c of e.compounds) {
+    const m = /^(.*?)(side|head|foot|end)$/.exec(c);
+    if (m) assert.ok(!(m[1].slice(-1) === m[2][0] || /[aeiou]$/.test(m[1]) && /^[aeiou]/.test(m[2]) || /h$/.test(m[1]) && m[2] === "head"), `${c}: an awkward join`);
+  }
   // Every noun the new shapes end in, with every word that comes before it.
   const nouns = new Set(rows.flatMap((r) => { const m = /(?:\{[^}]+\} |^)([A-Z][a-z]+)(?: (?:above|over|beside|below|beyond|by) the \{[^}]+\}| of the \{[^}]+\})?$/.exec(r.p); return m ? [m[1]] : []; }));
   assert.ok(nouns.size > 80, `${nouns.size} nouns`);

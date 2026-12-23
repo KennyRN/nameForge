@@ -11,6 +11,7 @@ import { creatureAllowed, rollStyle, styleAllows, styleFor, withoutStyle, type S
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
+import { folkloreFirst } from "../townFolklore";
 import { creatureWord, creaturesFor } from "../creatures";
 import { INN_SIGNS_FILE as INN_SIGNS, signatureShareFactor, withExtras, type ExtrasOption } from "../tableData";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -685,7 +686,7 @@ function eraPlans(ctx: Ctx, only?: string): [Plan, number][] {
 
 /** Brief 6d fixes §3: the finished batch, its grammar mended. The batch is drawn first, unmended, so that mending moves no draw, no acceptance check and no other name. */
 export function generateInnNames(options: InnOptions & ExtrasOption): InnBatch {
-  return withExtras(options, () => mendBatch(generateInnNamesUnmended(withoutFantasy(options))));
+  return withExtras(options, () => mendBatch(folkloreFirst(generateInnNamesUnmended(withoutFantasy(options)))));
 }
 
 /** §7: a batch of unique inn names. */
@@ -744,7 +745,7 @@ function generateInnNamesUnmended(options: InnOptions): InnBatch {
     if (anchor) return pickWeighted(own(englishPlans(ctx, settingKey, options.shape).filter(([p]) => p.anchor === anchor)), rng);
     if (styleFor(ctx.era, ctx.fantastic) && !options.shape) {
       const fan = live(ctx, INN_DATA.fantastic.filter((s) => !s.kinds || s.kinds.includes(ctx.kind))).map(([s, w]): [Plan, number] => [{ tradition: english > 0 ? "english" : "culture", anchor: "fantastic", shape: s }, w]);
-      const routed = rollStyle([...fan, ...eraPlans(ctx)], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: ctx.culture.key }, rng);
+      const routed = rollStyle([...fan, ...eraPlans(ctx)], shapeOf, { era: ctx.era, fantastic: ctx.fantastic, culture: ctx.culture.key, module: "innNames" }, rng);
       ctx.route = routed.route;
       if (routed.route === "style") return pickWeighted(routed.list, rng);
     }

@@ -8,7 +8,7 @@ export type StyleRoute = "style" | "culture";
 
 const LENS = lensData as unknown as {
   worlds: { rows: { eras: string[]; fantastic: { style: string } }[] };
-  styleLayer: { share: { default: number; general: number }; fullAt: number; wordsToFill: number; wordBoost: number; marks: { steam: string; urban: string } };
+  styleLayer: { share: { default: number; general: number; modules?: Record<string, number> }; fullAt: number; wordsToFill: number; wordBoost: number; marks: { steam: string; urban: string } };
 };
 export const STYLE_LAYER = LENS.styleLayer;
 
@@ -91,18 +91,20 @@ export interface Routed<T> {
  * than `fullAt` style shapes takes that fraction of the share, so that no shape carries it alone. With no style, or no style plans, nothing is drawn from the stream. An engine
  * with several routes rolls this first and then runs its own.
  */
-export function rollStyle<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagged, where: { era?: string; fantastic?: boolean; culture: string }, rng: () => number): Routed<T> {
+export function rollStyle<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagged, where: { era?: string; fantastic?: boolean; culture: string; module?: string }, rng: () => number): Routed<T> {
   const style = styleFor(where.era, where.fantastic);
   if (!style) return { list: plans };
   const own = plans.filter(([p]) => isOwnStyle(tagOf(p), style));
   if (own.length === 0) return { route: "culture", list: plans };
   const shapes = new Set(own.map(([p]) => JSON.stringify(tagOf(p)))).size;
-  const share = (where.culture === "general" ? STYLE_LAYER.share.general : STYLE_LAYER.share.default) * Math.min(1, shapes / STYLE_LAYER.fullAt);
+  // Brief 8 §44.2 (5D): a module may take its own share (the town modules, whose style shapes are few and plain); General keeps its own.
+  const base = where.culture === "general" ? STYLE_LAYER.share.general : (where.module !== undefined ? STYLE_LAYER.share.modules?.[where.module] : undefined) ?? STYLE_LAYER.share.default;
+  const share = base * Math.min(1, shapes / STYLE_LAYER.fullAt);
   return rng() < share ? { route: "style", list: own } : { route: "culture", list: plans.filter(([p]) => !isOwnStyle(tagOf(p), style)) };
 }
 
 /** The route for one name from every plan it could take; where the culture has no plans of its own, the style's draw them all. */
-export function routePlans<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagged, where: { era?: string; fantastic?: boolean; culture: string }, rng: () => number): Routed<T> {
+export function routePlans<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagged, where: { era?: string; fantastic?: boolean; culture: string; module?: string }, rng: () => number): Routed<T> {
   const found = rollStyle(plans, tagOf, where, rng);
   return found.list.length === 0 && plans.length > 0 ? { route: "style", list: plans } : found;
 }

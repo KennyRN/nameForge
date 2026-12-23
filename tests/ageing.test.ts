@@ -102,7 +102,8 @@ test("insert formats render exactly as specified", () => {
 
 test("edge cases: short words and small packs are rejected", () => {
   assert.ok(validateSource("Ox"));
-  assert.ok(validateSource("Stoke on Trent"));
+  // Refinement §15.1: a short word is kept as it is beside a longer one.
+  assert.equal(validateSource("Stoke on Trent"), null);
   assert.ok(validateSource("Lon2don"));
   assert.equal(validateSource("Londinium"), null);
   assert.throws(() => run("Ox"));

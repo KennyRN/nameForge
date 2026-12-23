@@ -567,51 +567,51 @@
    "t": 6
   },
   "region|routeNames|COR": {
-   "v": 2,
+   "v": 10,
    "t": 6
   },
   "region|routeNames|WCY": {
-   "v": 6,
+   "v": 11,
    "t": 6
   },
   "region|routeNames|SEA": {
-   "v": 6,
+   "v": 10,
    "t": 6
   },
   "region|routeNames|EAN": {
-   "v": 6,
+   "v": 9,
    "t": 6
   },
   "region|routeNames|WMM": {
-   "v": 6,
+   "v": 13,
    "t": 6
   },
   "region|routeNames|EMD": {
-   "v": 6,
+   "v": 13,
    "t": 6
   },
   "region|routeNames|NTH": {
-   "v": 6,
+   "v": 12,
    "t": 6
   },
   "region|routeNames|SBL": {
-   "v": 6,
+   "v": 11,
    "t": 6
   },
   "region|routeNames|WAL": {
-   "v": 4,
+   "v": 10,
    "t": 6
   },
   "region|routeNames|SLO": {
-   "v": 6,
+   "v": 13,
    "t": 6
   },
   "region|routeNames|SHH": {
-   "v": 6,
+   "v": 12,
    "t": 6
   },
   "region|routeNames|NSI": {
-   "v": 6,
+   "v": 13,
    "t": 6
   },
   "region|routeNames|DEN": {
@@ -735,27 +735,27 @@
    "t": 6
   },
   "kind|routeNames|road": {
-   "v": 108,
+   "v": 158,
    "t": 6
   },
   "kind|routeNames|trade": {
-   "v": 97,
+   "v": 147,
    "t": 6
   },
   "kind|routeNames|pilgrim": {
-   "v": 103,
+   "v": 153,
    "t": 6
   },
   "kind|routeNames|military": {
-   "v": 93,
+   "v": 143,
    "t": 6
   },
   "kind|routeNames|drove": {
-   "v": 92,
+   "v": 142,
    "t": 6
   },
   "kind|routeNames|sea": {
-   "v": 93,
+   "v": 143,
    "t": 6
   },
   "kind|routeNames|rail": {
@@ -780,7 +780,7 @@
    "v": 0
   },
   "culture|streetNames|english|words": {
-   "v": 148,
+   "v": 162,
    "t": 30
   },
   "culture|streetNames|english|shapes": {
@@ -791,7 +791,7 @@
    "v": 0
   },
   "culture|streetNames|welsh|words": {
-   "v": 66,
+   "v": 77,
    "t": 30
   },
   "culture|streetNames|welsh|shapes": {
@@ -802,7 +802,7 @@
    "v": 0
   },
   "culture|streetNames|scottish|words": {
-   "v": 90,
+   "v": 99,
    "t": 30
   },
   "culture|streetNames|scottish|shapes": {
@@ -813,7 +813,7 @@
    "v": 0
   },
   "culture|streetNames|irish|words": {
-   "v": 66,
+   "v": 77,
    "t": 30
   },
   "culture|streetNames|irish|shapes": {
@@ -824,7 +824,7 @@
    "v": 0
   },
   "culture|streetNames|cornish|words": {
-   "v": 66,
+   "v": 77,
    "t": 30
   },
   "culture|streetNames|cornish|shapes": {
@@ -835,7 +835,7 @@
    "v": 0
   },
   "culture|streetNames|celtic|words": {
-   "v": 68,
+   "v": 79,
    "t": 12
   },
   "culture|streetNames|celtic|shapes": {
@@ -846,7 +846,7 @@
    "v": 0
   },
   "culture|streetNames|norse|words": {
-   "v": 60,
+   "v": 69,
    "t": 30
   },
   "culture|streetNames|norse|shapes": {
@@ -857,7 +857,7 @@
    "v": 0
   },
   "culture|streetNames|scandinavian|words": {
-   "v": 54,
+   "v": 63,
    "t": 30
   },
   "culture|streetNames|scandinavian|shapes": {
@@ -868,7 +868,7 @@
    "v": 0
   },
   "culture|streetNames|german|words": {
-   "v": 60,
+   "v": 69,
    "t": 30
   },
   "culture|streetNames|german|shapes": {
@@ -879,7 +879,7 @@
    "v": 0
   },
   "culture|streetNames|french|words": {
-   "v": 45,
+   "v": 54,
    "t": 30
   },
   "culture|streetNames|french|shapes": {
@@ -890,7 +890,7 @@
    "v": 0
   },
   "culture|streetNames|dutch|words": {
-   "v": 30,
+   "v": 39,
    "t": 30
   },
   "culture|streetNames|dutch|shapes": {
@@ -901,7 +901,7 @@
    "v": 0
   },
   "culture|streetNames|spanish|words": {
-   "v": 46,
+   "v": 55,
    "t": 30
   },
   "culture|streetNames|spanish|shapes": {
@@ -912,7 +912,7 @@
    "v": 0
   },
   "culture|streetNames|portuguese|words": {
-   "v": 45,
+   "v": 54,
    "t": 30
   },
   "culture|streetNames|portuguese|shapes": {
@@ -923,7 +923,7 @@
    "v": 0
   },
   "culture|streetNames|iberian|words": {
-   "v": 27,
+   "v": 36,
    "t": 12
   },
   "culture|streetNames|iberian|shapes": {
@@ -934,7 +934,7 @@
    "v": 0
   },
   "culture|streetNames|italian|words": {
-   "v": 30,
+   "v": 39,
    "t": 30
   },
   "culture|streetNames|italian|shapes": {
@@ -945,7 +945,7 @@
    "v": 0
   },
   "culture|streetNames|roman|words": {
-   "v": 49,
+   "v": 58,
    "t": 30
   },
   "culture|streetNames|roman|shapes": {
@@ -956,7 +956,7 @@
    "v": 0
   },
   "culture|streetNames|greek|words": {
-   "v": 45,
+   "v": 54,
    "t": 30
   },
   "culture|streetNames|greek|shapes": {
@@ -967,7 +967,7 @@
    "v": 0
   },
   "culture|streetNames|byzantine|words": {
-   "v": 45,
+   "v": 54,
    "t": 30
   },
   "culture|streetNames|byzantine|shapes": {
@@ -978,7 +978,7 @@
    "v": 0
   },
   "culture|streetNames|greek-byzantine|words": {
-   "v": 32,
+   "v": 41,
    "t": 12
   },
   "culture|streetNames|greek-byzantine|shapes": {
@@ -989,7 +989,7 @@
    "v": 0
   },
   "culture|streetNames|slavic|words": {
-   "v": 52,
+   "v": 61,
    "t": 30
   },
   "culture|streetNames|slavic|shapes": {
@@ -1000,7 +1000,7 @@
    "v": 0
   },
   "culture|streetNames|turkic|words": {
-   "v": 32,
+   "v": 41,
    "t": 30
   },
   "culture|streetNames|turkic|shapes": {
@@ -1011,7 +1011,7 @@
    "v": 0
   },
   "culture|streetNames|mongol|words": {
-   "v": 32,
+   "v": 41,
    "t": 30
   },
   "culture|streetNames|mongol|shapes": {
@@ -1022,7 +1022,7 @@
    "v": 0
   },
   "culture|streetNames|steppe|words": {
-   "v": 18,
+   "v": 27,
    "t": 12
   },
   "culture|streetNames|steppe|shapes": {
@@ -1033,7 +1033,7 @@
    "v": 0
   },
   "culture|streetNames|arabic|words": {
-   "v": 30,
+   "v": 39,
    "t": 30
   },
   "culture|streetNames|arabic|shapes": {
@@ -1044,7 +1044,7 @@
    "v": 0
   },
   "culture|streetNames|persian|words": {
-   "v": 30,
+   "v": 39,
    "t": 30
   },
   "culture|streetNames|persian|shapes": {
@@ -1055,7 +1055,7 @@
    "v": 0
   },
   "culture|streetNames|arabic-persian|words": {
-   "v": 27,
+   "v": 36,
    "t": 12
   },
   "culture|streetNames|arabic-persian|shapes": {
@@ -1066,7 +1066,7 @@
    "v": 0
   },
   "culture|streetNames|egyptian|words": {
-   "v": 37,
+   "v": 46,
    "t": 30
   },
   "culture|streetNames|egyptian|shapes": {
@@ -1077,7 +1077,7 @@
    "v": 0
   },
   "culture|streetNames|ethiopian|words": {
-   "v": 35,
+   "v": 44,
    "t": 30
   },
   "culture|streetNames|ethiopian|shapes": {
@@ -1088,7 +1088,7 @@
    "v": 0
   },
   "culture|streetNames|bantu|words": {
-   "v": 34,
+   "v": 43,
    "t": 30
   },
   "culture|streetNames|bantu|shapes": {
@@ -1099,7 +1099,7 @@
    "v": 0
   },
   "culture|streetNames|west-african|words": {
-   "v": 34,
+   "v": 43,
    "t": 30
   },
   "culture|streetNames|west-african|shapes": {
@@ -1110,7 +1110,7 @@
    "v": 0
   },
   "culture|streetNames|indian|words": {
-   "v": 38,
+   "v": 47,
    "t": 12
   },
   "culture|streetNames|indian|shapes": {
@@ -1121,7 +1121,7 @@
    "v": 0
   },
   "culture|streetNames|chinese|words": {
-   "v": 42,
+   "v": 51,
    "t": 12
   },
   "culture|streetNames|chinese|shapes": {
@@ -1132,7 +1132,7 @@
    "v": 0
   },
   "culture|streetNames|japanese|words": {
-   "v": 43,
+   "v": 52,
    "t": 12
   },
   "culture|streetNames|japanese|shapes": {
@@ -1143,7 +1143,7 @@
    "v": 0
   },
   "culture|streetNames|korean|words": {
-   "v": 41,
+   "v": 50,
    "t": 12
   },
   "culture|streetNames|korean|shapes": {
@@ -1154,7 +1154,7 @@
    "v": 0
   },
   "culture|streetNames|aztec|words": {
-   "v": 43,
+   "v": 52,
    "t": 30
   },
   "culture|streetNames|aztec|shapes": {
@@ -1165,7 +1165,7 @@
    "v": 0
   },
   "culture|streetNames|maya|words": {
-   "v": 42,
+   "v": 51,
    "t": 30
   },
   "culture|streetNames|maya|shapes": {
@@ -1196,7 +1196,7 @@
    "v": 0
   },
   "culture|streetNames|american|words": {
-   "v": 30,
+   "v": 39,
    "t": 30
   },
   "culture|streetNames|american|shapes": {
@@ -1211,19 +1211,19 @@
    "t": 12
   },
   "era|streetNames|MD": {
-   "v": 363,
+   "v": 365,
    "t": 12
   },
   "era|streetNames|EM": {
-   "v": 351,
+   "v": 354,
    "t": 12
   },
   "era|streetNames|ST": {
-   "v": 660,
+   "v": 662,
    "t": 12
   },
   "era|streetNames|MO": {
-   "v": 271,
+   "v": 272,
    "t": 12
   },
   "era|streetNames|NF": {
@@ -1394,15 +1394,15 @@
    "t": 6
   },
   "kind|streetNames|streets": {
-   "v": 31,
+   "v": 61,
    "t": 6
   },
   "kind|streetNames|squares": {
-   "v": 11,
+   "v": 41,
    "t": 6
   },
   "kind|streetNames|districts": {
-   "v": 59,
+   "v": 239,
    "t": 6
   },
   "culture|innNames|general|words": {
@@ -1415,7 +1415,7 @@
    "v": 0
   },
   "culture|innNames|english|words": {
-   "v": 149,
+   "v": 155,
    "t": 30
   },
   "culture|innNames|english|shapes": {
@@ -1426,7 +1426,7 @@
    "v": 0
   },
   "culture|innNames|welsh|words": {
-   "v": 75,
+   "v": 78,
    "t": 30
   },
   "culture|innNames|welsh|shapes": {
@@ -1437,7 +1437,7 @@
    "v": 0
   },
   "culture|innNames|scottish|words": {
-   "v": 99,
+   "v": 102,
    "t": 30
   },
   "culture|innNames|scottish|shapes": {
@@ -1448,7 +1448,7 @@
    "v": 0
   },
   "culture|innNames|irish|words": {
-   "v": 75,
+   "v": 78,
    "t": 30
   },
   "culture|innNames|irish|shapes": {
@@ -1459,7 +1459,7 @@
    "v": 0
   },
   "culture|innNames|cornish|words": {
-   "v": 75,
+   "v": 78,
    "t": 30
   },
   "culture|innNames|cornish|shapes": {
@@ -1470,7 +1470,7 @@
    "v": 0
   },
   "culture|innNames|celtic|words": {
-   "v": 73,
+   "v": 76,
    "t": 12
   },
   "culture|innNames|celtic|shapes": {
@@ -1481,7 +1481,7 @@
    "v": 0
   },
   "culture|innNames|norse|words": {
-   "v": 57,
+   "v": 60,
    "t": 30
   },
   "culture|innNames|norse|shapes": {
@@ -1492,7 +1492,7 @@
    "v": 0
   },
   "culture|innNames|scandinavian|words": {
-   "v": 55,
+   "v": 58,
    "t": 30
   },
   "culture|innNames|scandinavian|shapes": {
@@ -1503,7 +1503,7 @@
    "v": 0
   },
   "culture|innNames|german|words": {
-   "v": 60,
+   "v": 63,
    "t": 30
   },
   "culture|innNames|german|shapes": {
@@ -1514,7 +1514,7 @@
    "v": 0
   },
   "culture|innNames|french|words": {
-   "v": 54,
+   "v": 57,
    "t": 30
   },
   "culture|innNames|french|shapes": {
@@ -1525,7 +1525,7 @@
    "v": 0
   },
   "culture|innNames|dutch|words": {
-   "v": 30,
+   "v": 33,
    "t": 30
   },
   "culture|innNames|dutch|shapes": {
@@ -1536,7 +1536,7 @@
    "v": 0
   },
   "culture|innNames|spanish|words": {
-   "v": 55,
+   "v": 58,
    "t": 30
   },
   "culture|innNames|spanish|shapes": {
@@ -1547,7 +1547,7 @@
    "v": 0
   },
   "culture|innNames|portuguese|words": {
-   "v": 54,
+   "v": 57,
    "t": 30
   },
   "culture|innNames|portuguese|shapes": {
@@ -1558,7 +1558,7 @@
    "v": 0
   },
   "culture|innNames|iberian|words": {
-   "v": 36,
+   "v": 39,
    "t": 12
   },
   "culture|innNames|iberian|shapes": {
@@ -1569,7 +1569,7 @@
    "v": 0
   },
   "culture|innNames|italian|words": {
-   "v": 30,
+   "v": 33,
    "t": 30
   },
   "culture|innNames|italian|shapes": {
@@ -1580,7 +1580,7 @@
    "v": 0
   },
   "culture|innNames|roman|words": {
-   "v": 59,
+   "v": 62,
    "t": 30
   },
   "culture|innNames|roman|shapes": {
@@ -1591,7 +1591,7 @@
    "v": 0
   },
   "culture|innNames|greek|words": {
-   "v": 54,
+   "v": 57,
    "t": 30
   },
   "culture|innNames|greek|shapes": {
@@ -1602,7 +1602,7 @@
    "v": 0
   },
   "culture|innNames|byzantine|words": {
-   "v": 54,
+   "v": 57,
    "t": 30
   },
   "culture|innNames|byzantine|shapes": {
@@ -1613,7 +1613,7 @@
    "v": 0
   },
   "culture|innNames|greek-byzantine|words": {
-   "v": 40,
+   "v": 43,
    "t": 12
   },
   "culture|innNames|greek-byzantine|shapes": {
@@ -1624,7 +1624,7 @@
    "v": 0
   },
   "culture|innNames|slavic|words": {
-   "v": 56,
+   "v": 59,
    "t": 30
   },
   "culture|innNames|slavic|shapes": {
@@ -1635,7 +1635,7 @@
    "v": 0
   },
   "culture|innNames|turkic|words": {
-   "v": 31,
+   "v": 34,
    "t": 30
   },
   "culture|innNames|turkic|shapes": {
@@ -1646,7 +1646,7 @@
    "v": 0
   },
   "culture|innNames|mongol|words": {
-   "v": 30,
+   "v": 33,
    "t": 30
   },
   "culture|innNames|mongol|shapes": {
@@ -1657,7 +1657,7 @@
    "v": 0
   },
   "culture|innNames|steppe|words": {
-   "v": 15,
+   "v": 18,
    "t": 12
   },
   "culture|innNames|steppe|shapes": {
@@ -1668,7 +1668,7 @@
    "v": 0
   },
   "culture|innNames|arabic|words": {
-   "v": 30,
+   "v": 33,
    "t": 30
   },
   "culture|innNames|arabic|shapes": {
@@ -1679,7 +1679,7 @@
    "v": 0
   },
   "culture|innNames|persian|words": {
-   "v": 30,
+   "v": 33,
    "t": 30
   },
   "culture|innNames|persian|shapes": {
@@ -1690,7 +1690,7 @@
    "v": 0
   },
   "culture|innNames|arabic-persian|words": {
-   "v": 32,
+   "v": 35,
    "t": 12
   },
   "culture|innNames|arabic-persian|shapes": {
@@ -1701,7 +1701,7 @@
    "v": 0
   },
   "culture|innNames|egyptian|words": {
-   "v": 32,
+   "v": 35,
    "t": 30
   },
   "culture|innNames|egyptian|shapes": {
@@ -1712,7 +1712,7 @@
    "v": 0
   },
   "culture|innNames|ethiopian|words": {
-   "v": 32,
+   "v": 35,
    "t": 30
   },
   "culture|innNames|ethiopian|shapes": {
@@ -1723,7 +1723,7 @@
    "v": 0
   },
   "culture|innNames|bantu|words": {
-   "v": 31,
+   "v": 34,
    "t": 30
   },
   "culture|innNames|bantu|shapes": {
@@ -1734,7 +1734,7 @@
    "v": 0
   },
   "culture|innNames|west-african|words": {
-   "v": 33,
+   "v": 36,
    "t": 30
   },
   "culture|innNames|west-african|shapes": {
@@ -1745,7 +1745,7 @@
    "v": 0
   },
   "culture|innNames|indian|words": {
-   "v": 43,
+   "v": 46,
    "t": 12
   },
   "culture|innNames|indian|shapes": {
@@ -1756,7 +1756,7 @@
    "v": 0
   },
   "culture|innNames|chinese|words": {
-   "v": 69,
+   "v": 72,
    "t": 12
   },
   "culture|innNames|chinese|shapes": {
@@ -1767,7 +1767,7 @@
    "v": 0
   },
   "culture|innNames|japanese|words": {
-   "v": 54,
+   "v": 57,
    "t": 12
   },
   "culture|innNames|japanese|shapes": {
@@ -1778,7 +1778,7 @@
    "v": 0
   },
   "culture|innNames|korean|words": {
-   "v": 62,
+   "v": 65,
    "t": 12
   },
   "culture|innNames|korean|shapes": {
@@ -1789,7 +1789,7 @@
    "v": 0
   },
   "culture|innNames|aztec|words": {
-   "v": 36,
+   "v": 39,
    "t": 30
   },
   "culture|innNames|aztec|shapes": {
@@ -1800,7 +1800,7 @@
    "v": 0
   },
   "culture|innNames|maya|words": {
-   "v": 36,
+   "v": 39,
    "t": 30
   },
   "culture|innNames|maya|shapes": {
@@ -1833,7 +1833,7 @@
    "v": 0
   },
   "culture|innNames|american|words": {
-   "v": 31,
+   "v": 34,
    "t": 30
   },
   "culture|innNames|american|shapes": {
@@ -2031,31 +2031,31 @@
    "t": 6
   },
   "kind|innNames|inn": {
-   "v": 47,
+   "v": 197,
    "t": 6
   },
   "kind|innNames|tavern": {
-   "v": 44,
+   "v": 194,
    "t": 6
   },
   "kind|innNames|eating": {
-   "v": 50,
+   "v": 200,
    "t": 6
   },
   "kind|innNames|wayhouse": {
-   "v": 41,
+   "v": 191,
    "t": 6
   },
   "kind|innNames|rest": {
-   "v": 44,
+   "v": 194,
    "t": 6
   },
   "kind|innNames|club": {
-   "v": 48,
+   "v": 198,
    "t": 6
   },
   "kind|innNames|bar": {
-   "v": 52,
+   "v": 202,
    "t": 6
   },
   "culture|buildingNames|general|words": {
@@ -2068,73 +2068,73 @@
    "v": 0
   },
   "culture|buildingNames|english|words": {
-   "v": 147,
+   "v": 153,
    "t": 30
   },
   "culture|buildingNames|english|shapes": {
-   "v": 22,
+   "v": 52,
    "t": 10
   },
   "culture|buildingNames|english|profile": {
    "v": 0
   },
   "culture|buildingNames|welsh|words": {
-   "v": 73,
+   "v": 76,
    "t": 30
   },
   "culture|buildingNames|welsh|shapes": {
-   "v": 22,
+   "v": 52,
    "t": 10
   },
   "culture|buildingNames|welsh|profile": {
    "v": 0
   },
   "culture|buildingNames|scottish|words": {
-   "v": 97,
+   "v": 100,
    "t": 30
   },
   "culture|buildingNames|scottish|shapes": {
-   "v": 22,
+   "v": 52,
    "t": 10
   },
   "culture|buildingNames|scottish|profile": {
    "v": 0
   },
   "culture|buildingNames|irish|words": {
-   "v": 73,
+   "v": 76,
    "t": 30
   },
   "culture|buildingNames|irish|shapes": {
-   "v": 22,
+   "v": 52,
    "t": 10
   },
   "culture|buildingNames|irish|profile": {
    "v": 0
   },
   "culture|buildingNames|cornish|words": {
-   "v": 73,
+   "v": 76,
    "t": 30
   },
   "culture|buildingNames|cornish|shapes": {
-   "v": 23,
+   "v": 53,
    "t": 10
   },
   "culture|buildingNames|cornish|profile": {
    "v": 0
   },
   "culture|buildingNames|celtic|words": {
-   "v": 71,
+   "v": 74,
    "t": 12
   },
   "culture|buildingNames|celtic|shapes": {
-   "v": 12,
+   "v": 42,
    "t": 4
   },
   "culture|buildingNames|celtic|profile": {
    "v": 0
   },
   "culture|buildingNames|norse|words": {
-   "v": 57,
+   "v": 60,
    "t": 30
   },
   "culture|buildingNames|norse|shapes": {
@@ -2145,7 +2145,7 @@
    "v": 0
   },
   "culture|buildingNames|scandinavian|words": {
-   "v": 54,
+   "v": 57,
    "t": 30
   },
   "culture|buildingNames|scandinavian|shapes": {
@@ -2156,7 +2156,7 @@
    "v": 0
   },
   "culture|buildingNames|german|words": {
-   "v": 60,
+   "v": 63,
    "t": 30
   },
   "culture|buildingNames|german|shapes": {
@@ -2167,18 +2167,18 @@
    "v": 0
   },
   "culture|buildingNames|french|words": {
-   "v": 58,
+   "v": 61,
    "t": 30
   },
   "culture|buildingNames|french|shapes": {
-   "v": 18,
+   "v": 48,
    "t": 10
   },
   "culture|buildingNames|french|profile": {
    "v": 0
   },
   "culture|buildingNames|dutch|words": {
-   "v": 31,
+   "v": 34,
    "t": 30
   },
   "culture|buildingNames|dutch|shapes": {
@@ -2189,40 +2189,40 @@
    "v": 0
   },
   "culture|buildingNames|spanish|words": {
-   "v": 60,
+   "v": 63,
    "t": 30
   },
   "culture|buildingNames|spanish|shapes": {
-   "v": 18,
+   "v": 48,
    "t": 10
   },
   "culture|buildingNames|spanish|profile": {
    "v": 0
   },
   "culture|buildingNames|portuguese|words": {
-   "v": 59,
+   "v": 62,
    "t": 30
   },
   "culture|buildingNames|portuguese|shapes": {
-   "v": 18,
+   "v": 48,
    "t": 10
   },
   "culture|buildingNames|portuguese|profile": {
    "v": 0
   },
   "culture|buildingNames|iberian|words": {
-   "v": 39,
+   "v": 42,
    "t": 12
   },
   "culture|buildingNames|iberian|shapes": {
-   "v": 12,
+   "v": 42,
    "t": 4
   },
   "culture|buildingNames|iberian|profile": {
    "v": 0
   },
   "culture|buildingNames|italian|words": {
-   "v": 31,
+   "v": 34,
    "t": 30
   },
   "culture|buildingNames|italian|shapes": {
@@ -2233,62 +2233,62 @@
    "v": 0
   },
   "culture|buildingNames|roman|words": {
-   "v": 80,
+   "v": 83,
    "t": 30
   },
   "culture|buildingNames|roman|shapes": {
-   "v": 22,
+   "v": 52,
    "t": 10
   },
   "culture|buildingNames|roman|profile": {
    "v": 0
   },
   "culture|buildingNames|greek|words": {
-   "v": 58,
+   "v": 61,
    "t": 30
   },
   "culture|buildingNames|greek|shapes": {
-   "v": 18,
+   "v": 48,
    "t": 10
   },
   "culture|buildingNames|greek|profile": {
    "v": 0
   },
   "culture|buildingNames|byzantine|words": {
-   "v": 59,
+   "v": 62,
    "t": 30
   },
   "culture|buildingNames|byzantine|shapes": {
-   "v": 18,
+   "v": 48,
    "t": 10
   },
   "culture|buildingNames|byzantine|profile": {
    "v": 0
   },
   "culture|buildingNames|greek-byzantine|words": {
-   "v": 41,
+   "v": 44,
    "t": 12
   },
   "culture|buildingNames|greek-byzantine|shapes": {
-   "v": 14,
+   "v": 44,
    "t": 4
   },
   "culture|buildingNames|greek-byzantine|profile": {
    "v": 0
   },
   "culture|buildingNames|slavic|words": {
-   "v": 58,
+   "v": 61,
    "t": 30
   },
   "culture|buildingNames|slavic|shapes": {
-   "v": 22,
+   "v": 52,
    "t": 10
   },
   "culture|buildingNames|slavic|profile": {
    "v": 0
   },
   "culture|buildingNames|turkic|words": {
-   "v": 32,
+   "v": 35,
    "t": 30
   },
   "culture|buildingNames|turkic|shapes": {
@@ -2299,7 +2299,7 @@
    "v": 0
   },
   "culture|buildingNames|mongol|words": {
-   "v": 31,
+   "v": 34,
    "t": 30
   },
   "culture|buildingNames|mongol|shapes": {
@@ -2310,7 +2310,7 @@
    "v": 0
   },
   "culture|buildingNames|steppe|words": {
-   "v": 14,
+   "v": 17,
    "t": 12
   },
   "culture|buildingNames|steppe|shapes": {
@@ -2321,7 +2321,7 @@
    "v": 0
   },
   "culture|buildingNames|arabic|words": {
-   "v": 31,
+   "v": 34,
    "t": 30
   },
   "culture|buildingNames|arabic|shapes": {
@@ -2332,7 +2332,7 @@
    "v": 0
   },
   "culture|buildingNames|persian|words": {
-   "v": 31,
+   "v": 34,
    "t": 30
   },
   "culture|buildingNames|persian|shapes": {
@@ -2343,7 +2343,7 @@
    "v": 0
   },
   "culture|buildingNames|arabic-persian|words": {
-   "v": 41,
+   "v": 44,
    "t": 12
   },
   "culture|buildingNames|arabic-persian|shapes": {
@@ -2354,7 +2354,7 @@
    "v": 0
   },
   "culture|buildingNames|egyptian|words": {
-   "v": 35,
+   "v": 38,
    "t": 30
   },
   "culture|buildingNames|egyptian|shapes": {
@@ -2365,7 +2365,7 @@
    "v": 0
   },
   "culture|buildingNames|ethiopian|words": {
-   "v": 33,
+   "v": 36,
    "t": 30
   },
   "culture|buildingNames|ethiopian|shapes": {
@@ -2376,7 +2376,7 @@
    "v": 0
   },
   "culture|buildingNames|bantu|words": {
-   "v": 34,
+   "v": 37,
    "t": 30
   },
   "culture|buildingNames|bantu|shapes": {
@@ -2387,7 +2387,7 @@
    "v": 0
   },
   "culture|buildingNames|west-african|words": {
-   "v": 33,
+   "v": 36,
    "t": 30
   },
   "culture|buildingNames|west-african|shapes": {
@@ -2398,7 +2398,7 @@
    "v": 0
   },
   "culture|buildingNames|indian|words": {
-   "v": 57,
+   "v": 60,
    "t": 12
   },
   "culture|buildingNames|indian|shapes": {
@@ -2409,7 +2409,7 @@
    "v": 0
   },
   "culture|buildingNames|chinese|words": {
-   "v": 77,
+   "v": 80,
    "t": 12
   },
   "culture|buildingNames|chinese|shapes": {
@@ -2420,7 +2420,7 @@
    "v": 0
   },
   "culture|buildingNames|japanese|words": {
-   "v": 72,
+   "v": 75,
    "t": 12
   },
   "culture|buildingNames|japanese|shapes": {
@@ -2431,7 +2431,7 @@
    "v": 0
   },
   "culture|buildingNames|korean|words": {
-   "v": 75,
+   "v": 78,
    "t": 12
   },
   "culture|buildingNames|korean|shapes": {
@@ -2442,7 +2442,7 @@
    "v": 0
   },
   "culture|buildingNames|aztec|words": {
-   "v": 41,
+   "v": 44,
    "t": 30
   },
   "culture|buildingNames|aztec|shapes": {
@@ -2453,7 +2453,7 @@
    "v": 0
   },
   "culture|buildingNames|maya|words": {
-   "v": 40,
+   "v": 43,
    "t": 30
   },
   "culture|buildingNames|maya|shapes": {
@@ -2486,7 +2486,7 @@
    "v": 0
   },
   "culture|buildingNames|american|words": {
-   "v": 33,
+   "v": 36,
    "t": 30
   },
   "culture|buildingNames|american|shapes": {
@@ -2684,15 +2684,15 @@
    "t": 6
   },
   "kind|buildingNames|defence": {
-   "v": 24,
+   "v": 54,
    "t": 6
   },
   "kind|buildingNames|residence": {
-   "v": 24,
+   "v": 54,
    "t": 6
   },
   "kind|buildingNames|faith": {
-   "v": 20,
+   "v": 50,
    "t": 6
   },
   "kind|buildingNames|civic": {
@@ -2700,15 +2700,15 @@
    "t": 6
   },
   "kind|buildingNames|crossing": {
-   "v": 21,
+   "v": 51,
    "t": 6
   },
   "kind|buildingNames|water": {
-   "v": 19,
+   "v": 44,
    "t": 6
   },
   "kind|buildingNames|works": {
-   "v": 23,
+   "v": 53,
    "t": 6
   },
   "kind|buildingNames|learning": {
@@ -2720,7 +2720,7 @@
    "t": 6
   },
   "kind|buildingNames|maritime": {
-   "v": 21,
+   "v": 51,
    "t": 6
   },
   "culture|monumentNames|general|words": {
@@ -2733,7 +2733,7 @@
    "v": 0
   },
   "culture|monumentNames|english|words": {
-   "v": 148,
+   "v": 162,
    "t": 30
   },
   "culture|monumentNames|english|shapes": {
@@ -2744,7 +2744,7 @@
    "v": 0
   },
   "culture|monumentNames|welsh|words": {
-   "v": 75,
+   "v": 86,
    "t": 30
   },
   "culture|monumentNames|welsh|shapes": {
@@ -2755,7 +2755,7 @@
    "v": 0
   },
   "culture|monumentNames|scottish|words": {
-   "v": 99,
+   "v": 108,
    "t": 30
   },
   "culture|monumentNames|scottish|shapes": {
@@ -2766,7 +2766,7 @@
    "v": 0
   },
   "culture|monumentNames|irish|words": {
-   "v": 75,
+   "v": 86,
    "t": 30
   },
   "culture|monumentNames|irish|shapes": {
@@ -2777,7 +2777,7 @@
    "v": 0
   },
   "culture|monumentNames|cornish|words": {
-   "v": 75,
+   "v": 86,
    "t": 30
   },
   "culture|monumentNames|cornish|shapes": {
@@ -2788,7 +2788,7 @@
    "v": 0
   },
   "culture|monumentNames|celtic|words": {
-   "v": 74,
+   "v": 85,
    "t": 12
   },
   "culture|monumentNames|celtic|shapes": {
@@ -2799,7 +2799,7 @@
    "v": 0
   },
   "culture|monumentNames|norse|words": {
-   "v": 58,
+   "v": 67,
    "t": 30
   },
   "culture|monumentNames|norse|shapes": {
@@ -2810,7 +2810,7 @@
    "v": 0
   },
   "culture|monumentNames|scandinavian|words": {
-   "v": 54,
+   "v": 63,
    "t": 30
   },
   "culture|monumentNames|scandinavian|shapes": {
@@ -2821,7 +2821,7 @@
    "v": 0
   },
   "culture|monumentNames|german|words": {
-   "v": 60,
+   "v": 69,
    "t": 30
   },
   "culture|monumentNames|german|shapes": {
@@ -2832,7 +2832,7 @@
    "v": 0
   },
   "culture|monumentNames|french|words": {
-   "v": 36,
+   "v": 45,
    "t": 30
   },
   "culture|monumentNames|french|shapes": {
@@ -2843,7 +2843,7 @@
    "v": 0
   },
   "culture|monumentNames|dutch|words": {
-   "v": 30,
+   "v": 39,
    "t": 30
   },
   "culture|monumentNames|dutch|shapes": {
@@ -2854,7 +2854,7 @@
    "v": 0
   },
   "culture|monumentNames|spanish|words": {
-   "v": 36,
+   "v": 45,
    "t": 30
   },
   "culture|monumentNames|spanish|shapes": {
@@ -2865,7 +2865,7 @@
    "v": 0
   },
   "culture|monumentNames|portuguese|words": {
-   "v": 37,
+   "v": 46,
    "t": 30
   },
   "culture|monumentNames|portuguese|shapes": {
@@ -2876,7 +2876,7 @@
    "v": 0
   },
   "culture|monumentNames|iberian|words": {
-   "v": 18,
+   "v": 27,
    "t": 12
   },
   "culture|monumentNames|iberian|shapes": {
@@ -2887,7 +2887,7 @@
    "v": 0
   },
   "culture|monumentNames|italian|words": {
-   "v": 30,
+   "v": 39,
    "t": 30
   },
   "culture|monumentNames|italian|shapes": {
@@ -2898,7 +2898,7 @@
    "v": 0
   },
   "culture|monumentNames|roman|words": {
-   "v": 38,
+   "v": 47,
    "t": 30
   },
   "culture|monumentNames|roman|shapes": {
@@ -2909,7 +2909,7 @@
    "v": 0
   },
   "culture|monumentNames|greek|words": {
-   "v": 36,
+   "v": 45,
    "t": 30
   },
   "culture|monumentNames|greek|shapes": {
@@ -2920,7 +2920,7 @@
    "v": 0
   },
   "culture|monumentNames|byzantine|words": {
-   "v": 36,
+   "v": 45,
    "t": 30
   },
   "culture|monumentNames|byzantine|shapes": {
@@ -2931,7 +2931,7 @@
    "v": 0
   },
   "culture|monumentNames|greek-byzantine|words": {
-   "v": 20,
+   "v": 29,
    "t": 12
   },
   "culture|monumentNames|greek-byzantine|shapes": {
@@ -2942,7 +2942,7 @@
    "v": 0
   },
   "culture|monumentNames|slavic|words": {
-   "v": 37,
+   "v": 46,
    "t": 30
   },
   "culture|monumentNames|slavic|shapes": {
@@ -2953,7 +2953,7 @@
    "v": 0
   },
   "culture|monumentNames|turkic|words": {
-   "v": 31,
+   "v": 40,
    "t": 30
   },
   "culture|monumentNames|turkic|shapes": {
@@ -2964,7 +2964,7 @@
    "v": 0
   },
   "culture|monumentNames|mongol|words": {
-   "v": 30,
+   "v": 39,
    "t": 30
   },
   "culture|monumentNames|mongol|shapes": {
@@ -2975,7 +2975,7 @@
    "v": 0
   },
   "culture|monumentNames|steppe|words": {
-   "v": 13,
+   "v": 22,
    "t": 12
   },
   "culture|monumentNames|steppe|shapes": {
@@ -2986,7 +2986,7 @@
    "v": 0
   },
   "culture|monumentNames|arabic|words": {
-   "v": 30,
+   "v": 39,
    "t": 30
   },
   "culture|monumentNames|arabic|shapes": {
@@ -2997,7 +2997,7 @@
    "v": 0
   },
   "culture|monumentNames|persian|words": {
-   "v": 30,
+   "v": 39,
    "t": 30
   },
   "culture|monumentNames|persian|shapes": {
@@ -3008,7 +3008,7 @@
    "v": 0
   },
   "culture|monumentNames|arabic-persian|words": {
-   "v": 13,
+   "v": 22,
    "t": 12
   },
   "culture|monumentNames|arabic-persian|shapes": {
@@ -3019,7 +3019,7 @@
    "v": 0
   },
   "culture|monumentNames|egyptian|words": {
-   "v": 35,
+   "v": 44,
    "t": 30
   },
   "culture|monumentNames|egyptian|shapes": {
@@ -3030,7 +3030,7 @@
    "v": 0
   },
   "culture|monumentNames|ethiopian|words": {
-   "v": 32,
+   "v": 41,
    "t": 30
   },
   "culture|monumentNames|ethiopian|shapes": {
@@ -3041,7 +3041,7 @@
    "v": 0
   },
   "culture|monumentNames|bantu|words": {
-   "v": 31,
+   "v": 40,
    "t": 30
   },
   "culture|monumentNames|bantu|shapes": {
@@ -3052,7 +3052,7 @@
    "v": 0
   },
   "culture|monumentNames|west-african|words": {
-   "v": 31,
+   "v": 40,
    "t": 30
   },
   "culture|monumentNames|west-african|shapes": {
@@ -3063,7 +3063,7 @@
    "v": 0
   },
   "culture|monumentNames|indian|words": {
-   "v": 31,
+   "v": 40,
    "t": 12
   },
   "culture|monumentNames|indian|shapes": {
@@ -3074,7 +3074,7 @@
    "v": 0
   },
   "culture|monumentNames|chinese|words": {
-   "v": 33,
+   "v": 42,
    "t": 12
   },
   "culture|monumentNames|chinese|shapes": {
@@ -3085,7 +3085,7 @@
    "v": 0
   },
   "culture|monumentNames|japanese|words": {
-   "v": 31,
+   "v": 40,
    "t": 12
   },
   "culture|monumentNames|japanese|shapes": {
@@ -3096,7 +3096,7 @@
    "v": 0
   },
   "culture|monumentNames|korean|words": {
-   "v": 35,
+   "v": 44,
    "t": 12
   },
   "culture|monumentNames|korean|shapes": {
@@ -3107,7 +3107,7 @@
    "v": 0
   },
   "culture|monumentNames|aztec|words": {
-   "v": 32,
+   "v": 41,
    "t": 30
   },
   "culture|monumentNames|aztec|shapes": {
@@ -3118,7 +3118,7 @@
    "v": 0
   },
   "culture|monumentNames|maya|words": {
-   "v": 33,
+   "v": 42,
    "t": 30
   },
   "culture|monumentNames|maya|shapes": {
@@ -3147,7 +3147,7 @@
    "v": 0
   },
   "culture|monumentNames|american|words": {
-   "v": 30,
+   "v": 39,
    "t": 30
   },
   "culture|monumentNames|american|shapes": {
@@ -3162,19 +3162,19 @@
    "t": 12
   },
   "era|monumentNames|MD": {
-   "v": 425,
+   "v": 427,
    "t": 12
   },
   "era|monumentNames|EM": {
-   "v": 382,
+   "v": 385,
    "t": 12
   },
   "era|monumentNames|ST": {
-   "v": 605,
+   "v": 607,
    "t": 12
   },
   "era|monumentNames|MO": {
-   "v": 256,
+   "v": 257,
    "t": 12
   },
   "era|monumentNames|NF": {
@@ -3345,7 +3345,7 @@
    "t": 6
   },
   "kind|monumentNames|cross": {
-   "v": 10,
+   "v": 40,
    "t": 6
   },
   "kind|monumentNames|column": {
@@ -3365,11 +3365,11 @@
    "t": 6
   },
   "kind|monumentNames|stone": {
-   "v": 19,
+   "v": 49,
    "t": 6
   },
   "kind|monumentNames|tomb": {
-   "v": 18,
+   "v": 48,
    "t": 6
   },
   "kind|monumentNames|memorial": {
@@ -3377,7 +3377,7 @@
    "t": 6
   },
   "kind|monumentNames|folly": {
-   "v": 9,
+   "v": 39,
    "t": 6
   },
   "kind|monumentNames|figure": {
@@ -6409,7 +6409,7 @@
    "v": 0
   },
   "culture|mountainNames|english|words": {
-   "v": 67,
+   "v": 75,
    "t": 30
   },
   "culture|mountainNames|english|shapes": {
@@ -6420,7 +6420,7 @@
    "v": 1
   },
   "culture|mountainNames|welsh|words": {
-   "v": 37,
+   "v": 45,
    "t": 30
   },
   "culture|mountainNames|welsh|shapes": {
@@ -6431,7 +6431,7 @@
    "v": 0
   },
   "culture|mountainNames|scottish|words": {
-   "v": 37,
+   "v": 44,
    "t": 30
   },
   "culture|mountainNames|scottish|shapes": {
@@ -6442,7 +6442,7 @@
    "v": 0
   },
   "culture|mountainNames|irish|words": {
-   "v": 37,
+   "v": 45,
    "t": 30
   },
   "culture|mountainNames|irish|shapes": {
@@ -6453,7 +6453,7 @@
    "v": 0
   },
   "culture|mountainNames|cornish|words": {
-   "v": 37,
+   "v": 45,
    "t": 30
   },
   "culture|mountainNames|cornish|shapes": {
@@ -6464,7 +6464,7 @@
    "v": 0
   },
   "culture|mountainNames|celtic|words": {
-   "v": 20,
+   "v": 28,
    "t": 12
   },
   "culture|mountainNames|celtic|shapes": {
@@ -6475,7 +6475,7 @@
    "v": 1
   },
   "culture|mountainNames|norse|words": {
-   "v": 33,
+   "v": 38,
    "t": 30
   },
   "culture|mountainNames|norse|shapes": {
@@ -6486,7 +6486,7 @@
    "v": 1
   },
   "culture|mountainNames|scandinavian|words": {
-   "v": 30,
+   "v": 35,
    "t": 30
   },
   "culture|mountainNames|scandinavian|shapes": {
@@ -6497,7 +6497,7 @@
    "v": 0
   },
   "culture|mountainNames|german|words": {
-   "v": 30,
+   "v": 35,
    "t": 30
   },
   "culture|mountainNames|german|shapes": {
@@ -6508,7 +6508,7 @@
    "v": 0
   },
   "culture|mountainNames|french|words": {
-   "v": 34,
+   "v": 39,
    "t": 30
   },
   "culture|mountainNames|french|shapes": {
@@ -6519,7 +6519,7 @@
    "v": 0
   },
   "culture|mountainNames|dutch|words": {
-   "v": 30
+   "v": 35
   },
   "culture|mountainNames|dutch|shapes": {
    "v": 10
@@ -6528,7 +6528,7 @@
    "v": 0
   },
   "culture|mountainNames|spanish|words": {
-   "v": 34,
+   "v": 39,
    "t": 30
   },
   "culture|mountainNames|spanish|shapes": {
@@ -6539,7 +6539,7 @@
    "v": 0
   },
   "culture|mountainNames|portuguese|words": {
-   "v": 34,
+   "v": 39,
    "t": 30
   },
   "culture|mountainNames|portuguese|shapes": {
@@ -6550,7 +6550,7 @@
    "v": 0
   },
   "culture|mountainNames|iberian|words": {
-   "v": 16,
+   "v": 21,
    "t": 12
   },
   "culture|mountainNames|iberian|shapes": {
@@ -6561,7 +6561,7 @@
    "v": 0
   },
   "culture|mountainNames|italian|words": {
-   "v": 30,
+   "v": 35,
    "t": 30
   },
   "culture|mountainNames|italian|shapes": {
@@ -6572,7 +6572,7 @@
    "v": 0
   },
   "culture|mountainNames|roman|words": {
-   "v": 34,
+   "v": 39,
    "t": 30
   },
   "culture|mountainNames|roman|shapes": {
@@ -6583,7 +6583,7 @@
    "v": 1
   },
   "culture|mountainNames|greek|words": {
-   "v": 34,
+   "v": 39,
    "t": 30
   },
   "culture|mountainNames|greek|shapes": {
@@ -6594,7 +6594,7 @@
    "v": 0
   },
   "culture|mountainNames|byzantine|words": {
-   "v": 34,
+   "v": 39,
    "t": 30
   },
   "culture|mountainNames|byzantine|shapes": {
@@ -6605,7 +6605,7 @@
    "v": 0
   },
   "culture|mountainNames|greek-byzantine|words": {
-   "v": 18,
+   "v": 23,
    "t": 12
   },
   "culture|mountainNames|greek-byzantine|shapes": {
@@ -6616,7 +6616,7 @@
    "v": 1
   },
   "culture|mountainNames|slavic|words": {
-   "v": 35,
+   "v": 40,
    "t": 30
   },
   "culture|mountainNames|slavic|shapes": {
@@ -6627,7 +6627,7 @@
    "v": 1
   },
   "culture|mountainNames|turkic|words": {
-   "v": 32,
+   "v": 37,
    "t": 30
   },
   "culture|mountainNames|turkic|shapes": {
@@ -6638,7 +6638,7 @@
    "v": 0
   },
   "culture|mountainNames|mongol|words": {
-   "v": 32,
+   "v": 37,
    "t": 30
   },
   "culture|mountainNames|mongol|shapes": {
@@ -6649,7 +6649,7 @@
    "v": 0
   },
   "culture|mountainNames|steppe|words": {
-   "v": 15,
+   "v": 20,
    "t": 12
   },
   "culture|mountainNames|steppe|shapes": {
@@ -6660,7 +6660,7 @@
    "v": 1
   },
   "culture|mountainNames|arabic|words": {
-   "v": 30,
+   "v": 35,
    "t": 30
   },
   "culture|mountainNames|arabic|shapes": {
@@ -6671,7 +6671,7 @@
    "v": 0
   },
   "culture|mountainNames|persian|words": {
-   "v": 30,
+   "v": 35,
    "t": 30
   },
   "culture|mountainNames|persian|shapes": {
@@ -6682,7 +6682,7 @@
    "v": 0
   },
   "culture|mountainNames|arabic-persian|words": {
-   "v": 13,
+   "v": 18,
    "t": 12
   },
   "culture|mountainNames|arabic-persian|shapes": {
@@ -6693,7 +6693,7 @@
    "v": 1
   },
   "culture|mountainNames|egyptian|words": {
-   "v": 35,
+   "v": 40,
    "t": 30
   },
   "culture|mountainNames|egyptian|shapes": {
@@ -6704,7 +6704,7 @@
    "v": 1
   },
   "culture|mountainNames|ethiopian|words": {
-   "v": 31,
+   "v": 36,
    "t": 30
   },
   "culture|mountainNames|ethiopian|shapes": {
@@ -6715,7 +6715,7 @@
    "v": 1
   },
   "culture|mountainNames|bantu|words": {
-   "v": 32,
+   "v": 37,
    "t": 30
   },
   "culture|mountainNames|bantu|shapes": {
@@ -6726,7 +6726,7 @@
    "v": 1
   },
   "culture|mountainNames|west-african|words": {
-   "v": 32,
+   "v": 37,
    "t": 30
   },
   "culture|mountainNames|west-african|shapes": {
@@ -6737,7 +6737,7 @@
    "v": 1
   },
   "culture|mountainNames|indian|words": {
-   "v": 35,
+   "v": 40,
    "t": 12
   },
   "culture|mountainNames|indian|shapes": {
@@ -6748,7 +6748,7 @@
    "v": 1
   },
   "culture|mountainNames|chinese|words": {
-   "v": 37,
+   "v": 42,
    "t": 12
   },
   "culture|mountainNames|chinese|shapes": {
@@ -6759,7 +6759,7 @@
    "v": 1
   },
   "culture|mountainNames|japanese|words": {
-   "v": 33,
+   "v": 38,
    "t": 12
   },
   "culture|mountainNames|japanese|shapes": {
@@ -6770,7 +6770,7 @@
    "v": 1
   },
   "culture|mountainNames|korean|words": {
-   "v": 34,
+   "v": 39,
    "t": 12
   },
   "culture|mountainNames|korean|shapes": {
@@ -6781,7 +6781,7 @@
    "v": 1
   },
   "culture|mountainNames|aztec|words": {
-   "v": 37,
+   "v": 42,
    "t": 30
   },
   "culture|mountainNames|aztec|shapes": {
@@ -6792,7 +6792,7 @@
    "v": 1
   },
   "culture|mountainNames|maya|words": {
-   "v": 34,
+   "v": 39,
    "t": 30
   },
   "culture|mountainNames|maya|shapes": {
@@ -6823,7 +6823,7 @@
    "v": 1
   },
   "culture|mountainNames|american|words": {
-   "v": 30,
+   "v": 35,
    "t": 30
   },
   "culture|mountainNames|american|shapes": {
@@ -6918,14 +6918,14 @@
    "t": 4
   },
   "tone|mountainNames|grand": {
-   "v": 50,
+   "v": 54,
    "t": 8
   },
   "tone|mountainNames|plain": {
-   "v": 0
+   "v": 3
   },
   "tone|mountainNames|grim": {
-   "v": 67,
+   "v": 70,
    "t": 8
   },
   "tone|mountainNames|light": {
@@ -6933,7 +6933,7 @@
    "t": 8
   },
   "tone|mountainNames|strange": {
-   "v": 59,
+   "v": 60,
    "t": 8
   },
   "region|mountainNames|COR": {
@@ -7021,47 +7021,47 @@
    "t": 6
   },
   "kind|mountainNames|range": {
-   "v": 26,
+   "v": 61,
    "t": 6
   },
   "kind|mountainNames|peak": {
-   "v": 38,
+   "v": 73,
    "t": 6
   },
   "kind|mountainNames|ridge": {
-   "v": 20,
+   "v": 55,
    "t": 6
   },
   "kind|mountainNames|pass": {
-   "v": 26,
+   "v": 61,
    "t": 6
   },
   "kind|mountainNames|gorge": {
-   "v": 17,
+   "v": 101,
    "t": 6
   },
   "kind|mountainNames|valley": {
-   "v": 18,
+   "v": 102,
    "t": 6
   },
   "kind|mountainNames|stream": {
-   "v": 22,
+   "v": 94,
    "t": 6
   },
   "kind|mountainNames|river": {
-   "v": 8,
+   "v": 56,
    "t": 6
   },
   "kind|mountainNames|tarn": {
-   "v": 16,
+   "v": 88,
    "t": 6
   },
   "kind|mountainNames|ice": {
-   "v": 12,
+   "v": 96,
    "t": 6
   },
   "kind|mountainNames|cave": {
-   "v": 18,
+   "v": 102,
    "t": 6
   },
   "kind|mountainNames|settlement": {
@@ -7509,19 +7509,19 @@
    "t": 12
   },
   "era|forestNames|MD": {
-   "v": 333,
+   "v": 417,
    "t": 12
   },
   "era|forestNames|EM": {
-   "v": 562,
+   "v": 646,
    "t": 12
   },
   "era|forestNames|ST": {
-   "v": 562,
+   "v": 646,
    "t": 12
   },
   "era|forestNames|MO": {
-   "v": 562,
+   "v": 646,
    "t": 12
   },
   "era|forestNames|NF": {
@@ -7589,14 +7589,14 @@
    "t": 4
   },
   "tone|forestNames|grand": {
-   "v": 40,
+   "v": 44,
    "t": 8
   },
   "tone|forestNames|plain": {
-   "v": 0
+   "v": 3
   },
   "tone|forestNames|grim": {
-   "v": 69,
+   "v": 72,
    "t": 8
   },
   "tone|forestNames|light": {
@@ -7604,7 +7604,7 @@
    "t": 8
   },
   "tone|forestNames|strange": {
-   "v": 54,
+   "v": 55,
    "t": 8
   },
   "region|forestNames|COR": {
@@ -7692,39 +7692,39 @@
    "t": 6
   },
   "kind|forestNames|forest": {
-   "v": 31,
+   "v": 66,
    "t": 6
   },
   "kind|forestNames|grove": {
-   "v": 27,
+   "v": 62,
    "t": 6
   },
   "kind|forestNames|clearing": {
-   "v": 27,
+   "v": 62,
    "t": 6
   },
   "kind|forestNames|ride": {
-   "v": 17,
+   "v": 101,
    "t": 6
   },
   "kind|forestNames|stream": {
-   "v": 15,
+   "v": 87,
    "t": 6
   },
   "kind|forestNames|river": {
-   "v": 9,
+   "v": 57,
    "t": 6
   },
   "kind|forestNames|pool": {
-   "v": 13,
+   "v": 85,
    "t": 6
   },
   "kind|forestNames|tree": {
-   "v": 10,
+   "v": 94,
    "t": 6
   },
   "kind|forestNames|walk": {
-   "v": 7,
+   "v": 91,
    "t": 6
   },
   "kind|forestNames|settlement": {
@@ -8226,14 +8226,14 @@
    "t": 4
   },
   "tone|desertNames|grand": {
-   "v": 39,
+   "v": 43,
    "t": 8
   },
   "tone|desertNames|plain": {
-   "v": 0
+   "v": 3
   },
   "tone|desertNames|grim": {
-   "v": 71,
+   "v": 74,
    "t": 8
   },
   "tone|desertNames|light": {
@@ -8241,43 +8241,43 @@
    "t": 8
   },
   "tone|desertNames|strange": {
-   "v": 53,
+   "v": 54,
    "t": 8
   },
   "kind|desertNames|desert": {
-   "v": 23,
+   "v": 71,
    "t": 6
   },
   "kind|desertNames|dune": {
-   "v": 13,
+   "v": 61,
    "t": 6
   },
   "kind|desertNames|plain": {
-   "v": 15,
+   "v": 27,
    "t": 6
   },
   "kind|desertNames|rock": {
-   "v": 18,
+   "v": 62,
    "t": 6
   },
   "kind|desertNames|canyon": {
-   "v": 17,
+   "v": 61,
    "t": 6
   },
   "kind|desertNames|oasis": {
-   "v": 15,
+   "v": 63,
    "t": 6
   },
   "kind|desertNames|lake": {
-   "v": 11,
+   "v": 23,
    "t": 6
   },
   "kind|desertNames|route": {
-   "v": 11,
+   "v": 59,
    "t": 6
   },
   "kind|desertNames|landmark": {
-   "v": 18,
+   "v": 66,
    "t": 6
   },
   "kind|desertNames|settlement": {
@@ -8805,14 +8805,14 @@
    "t": 4
   },
   "tone|moorNames|grand": {
-   "v": 35,
+   "v": 39,
    "t": 8
   },
   "tone|moorNames|plain": {
-   "v": 0
+   "v": 3
   },
   "tone|moorNames|grim": {
-   "v": 70,
+   "v": 73,
    "t": 8
   },
   "tone|moorNames|light": {
@@ -8820,7 +8820,7 @@
    "t": 8
   },
   "tone|moorNames|strange": {
-   "v": 51,
+   "v": 52,
    "t": 8
   },
   "region|moorNames|COR": {
@@ -8908,35 +8908,35 @@
    "t": 6
   },
   "kind|moorNames|moor": {
-   "v": 27,
+   "v": 57,
    "t": 6
   },
   "kind|moorNames|hill": {
-   "v": 27,
+   "v": 52,
    "t": 6
   },
   "kind|moorNames|bog": {
-   "v": 16,
+   "v": 76,
    "t": 6
   },
   "kind|moorNames|clough": {
-   "v": 11,
+   "v": 83,
    "t": 6
   },
   "kind|moorNames|stream": {
-   "v": 16,
+   "v": 76,
    "t": 6
   },
   "kind|moorNames|pool": {
-   "v": 12,
+   "v": 72,
    "t": 6
   },
   "kind|moorNames|stone": {
-   "v": 19,
+   "v": 49,
    "t": 6
   },
   "kind|moorNames|track": {
-   "v": 9,
+   "v": 81,
    "t": 6
   },
   "kind|moorNames|settlement": {
@@ -9464,14 +9464,14 @@
    "t": 4
   },
   "tone|wetlandNames|grand": {
-   "v": 38,
+   "v": 42,
    "t": 8
   },
   "tone|wetlandNames|plain": {
-   "v": 0
+   "v": 3
   },
   "tone|wetlandNames|grim": {
-   "v": 69,
+   "v": 72,
    "t": 8
   },
   "tone|wetlandNames|light": {
@@ -9479,7 +9479,7 @@
    "t": 8
   },
   "tone|wetlandNames|strange": {
-   "v": 53,
+   "v": 54,
    "t": 8
   },
   "region|wetlandNames|COR": {
@@ -9567,39 +9567,39 @@
    "t": 6
   },
   "kind|wetlandNames|marsh": {
-   "v": 25,
+   "v": 55,
    "t": 6
   },
   "kind|wetlandNames|bog": {
-   "v": 18,
+   "v": 48,
    "t": 6
   },
   "kind|wetlandNames|swamp": {
-   "v": 16,
+   "v": 40,
    "t": 6
   },
   "kind|wetlandNames|reed": {
-   "v": 9,
+   "v": 81,
    "t": 6
   },
   "kind|wetlandNames|water": {
-   "v": 17,
+   "v": 77,
    "t": 6
   },
   "kind|wetlandNames|channel": {
-   "v": 13,
+   "v": 73,
    "t": 6
   },
   "kind|wetlandNames|isle": {
-   "v": 16,
+   "v": 46,
    "t": 6
   },
   "kind|wetlandNames|causeway": {
-   "v": 12,
+   "v": 80,
    "t": 6
   },
   "kind|wetlandNames|delta": {
-   "v": 11,
+   "v": 83,
    "t": 6
   },
   "kind|wetlandNames|settlement": {
@@ -10127,14 +10127,14 @@
    "t": 4
   },
   "tone|grasslandNames|grand": {
-   "v": 39,
+   "v": 43,
    "t": 8
   },
   "tone|grasslandNames|plain": {
-   "v": 0
+   "v": 3
   },
   "tone|grasslandNames|grim": {
-   "v": 71,
+   "v": 74,
    "t": 8
   },
   "tone|grasslandNames|light": {
@@ -10142,7 +10142,7 @@
    "t": 8
   },
   "tone|grasslandNames|strange": {
-   "v": 51,
+   "v": 52,
    "t": 8
   },
   "region|grasslandNames|COR": {
@@ -10230,39 +10230,39 @@
    "t": 6
   },
   "kind|grasslandNames|plain": {
-   "v": 21,
+   "v": 51,
    "t": 6
   },
   "kind|grasslandNames|down": {
-   "v": 19,
+   "v": 49,
    "t": 6
   },
   "kind|grasslandNames|meadow": {
-   "v": 19,
+   "v": 91,
    "t": 6
   },
   "kind|grasslandNames|heath": {
-   "v": 12,
+   "v": 80,
    "t": 6
   },
   "kind|grasslandNames|vale": {
-   "v": 15,
+   "v": 45,
    "t": 6
   },
   "kind|grasslandNames|stream": {
-   "v": 14,
+   "v": 74,
    "t": 6
   },
   "kind|grasslandNames|lake": {
-   "v": 11,
+   "v": 71,
    "t": 6
   },
   "kind|grasslandNames|track": {
-   "v": 14,
+   "v": 86,
    "t": 6
   },
   "kind|grasslandNames|landmark": {
-   "v": 14,
+   "v": 74,
    "t": 6
   },
   "kind|grasslandNames|settlement": {
@@ -10788,14 +10788,14 @@
    "t": 4
   },
   "tone|lands|grand": {
-   "v": 36,
+   "v": 40,
    "t": 8
   },
   "tone|lands|plain": {
-   "v": 0
+   "v": 3
   },
   "tone|lands|grim": {
-   "v": 36,
+   "v": 39,
    "t": 8
   },
   "tone|lands|light": {
@@ -10803,7 +10803,7 @@
    "t": 8
   },
   "tone|lands|strange": {
-   "v": 36,
+   "v": 37,
    "t": 8
   },
   "region|lands|COR": {
@@ -10811,7 +10811,7 @@
    "t": 6
   },
   "region|lands|WCY": {
-   "v": 34,
+   "v": 35,
    "t": 6
   },
   "region|lands|SEA": {
@@ -10839,7 +10839,7 @@
    "t": 6
   },
   "region|lands|WAL": {
-   "v": 36,
+   "v": 37,
    "t": 6
   },
   "region|lands|SLO": {
@@ -10899,7 +10899,7 @@
    "t": 6
   },
   "kind|lands|march": {
-   "v": 15,
+   "v": 135,
    "t": 6
   },
   "kind|lands|province": {
@@ -10911,7 +10911,7 @@
    "t": 6
   },
   "kind|lands|folk": {
-   "v": 11,
+   "v": 131,
    "t": 6
   },
   "culture|riversInland|general|words": {
@@ -11433,14 +11433,14 @@
    "t": 4
   },
   "tone|riversInland|grand": {
-   "v": 37,
+   "v": 45,
    "t": 8
   },
   "tone|riversInland|plain": {
-   "v": 2
+   "v": 8
   },
   "tone|riversInland|grim": {
-   "v": 47,
+   "v": 53,
    "t": 8
   },
   "tone|riversInland|light": {
@@ -11448,7 +11448,7 @@
    "t": 8
   },
   "tone|riversInland|strange": {
-   "v": 38,
+   "v": 40,
    "t": 8
   },
   "region|riversInland|COR": {
@@ -11456,7 +11456,7 @@
    "t": 6
   },
   "region|riversInland|WCY": {
-   "v": 34,
+   "v": 35,
    "t": 6
   },
   "region|riversInland|SEA": {
@@ -11484,7 +11484,7 @@
    "t": 6
   },
   "region|riversInland|WAL": {
-   "v": 36,
+   "v": 37,
    "t": 6
   },
   "region|riversInland|SLO": {
@@ -11539,31 +11539,31 @@
    "v": 0
   },
   "kind|riversInland|stream": {
-   "v": 27,
+   "v": 77,
    "t": 6
   },
   "kind|riversInland|spring": {
-   "v": 18,
+   "v": 94,
    "t": 6
   },
   "kind|riversInland|pool": {
-   "v": 16,
+   "v": 96,
    "t": 6
   },
   "kind|riversInland|lake": {
-   "v": 22,
+   "v": 72,
    "t": 6
   },
   "kind|riversInland|falls": {
-   "v": 18,
+   "v": 68,
    "t": 6
   },
   "kind|riversInland|riverland": {
-   "v": 21,
+   "v": 137,
    "t": 6
   },
   "kind|riversInland|cut": {
-   "v": 10,
+   "v": 130,
    "t": 6
   },
   "culture|hillsValleys|general|words": {
@@ -12085,14 +12085,14 @@
    "t": 4
   },
   "tone|hillsValleys|grand": {
-   "v": 35,
+   "v": 39,
    "t": 8
   },
   "tone|hillsValleys|plain": {
-   "v": 0
+   "v": 3
   },
   "tone|hillsValleys|grim": {
-   "v": 44,
+   "v": 47,
    "t": 8
   },
   "tone|hillsValleys|light": {
@@ -12100,7 +12100,7 @@
    "t": 8
   },
   "tone|hillsValleys|strange": {
-   "v": 35,
+   "v": 36,
    "t": 8
   },
   "region|hillsValleys|COR": {
@@ -12108,7 +12108,7 @@
    "t": 6
   },
   "region|hillsValleys|WCY": {
-   "v": 34,
+   "v": 35,
    "t": 6
   },
   "region|hillsValleys|SEA": {
@@ -12136,7 +12136,7 @@
    "t": 6
   },
   "region|hillsValleys|WAL": {
-   "v": 36,
+   "v": 37,
    "t": 6
   },
   "region|hillsValleys|SLO": {
@@ -12188,27 +12188,27 @@
    "t": 6
   },
   "kind|hillsValleys|hill": {
-   "v": 30,
+   "v": 60,
    "t": 6
   },
   "kind|hillsValleys|ridge": {
-   "v": 33,
+   "v": 63,
    "t": 6
   },
   "kind|hillsValleys|valley": {
-   "v": 30,
+   "v": 60,
    "t": 6
   },
   "kind|hillsValleys|combe": {
-   "v": 26,
+   "v": 98,
    "t": 6
   },
   "kind|hillsValleys|ravine": {
-   "v": 16,
+   "v": 88,
    "t": 6
   },
   "kind|hillsValleys|terrace": {
-   "v": 12,
+   "v": 84,
    "t": 6
   },
   "kind|hillsValleys|settlement": {
@@ -12733,14 +12733,14 @@
    "t": 4
   },
   "tone|farmland|grand": {
-   "v": 33,
+   "v": 37,
    "t": 8
   },
   "tone|farmland|plain": {
-   "v": 0
+   "v": 3
   },
   "tone|farmland|grim": {
-   "v": 39,
+   "v": 42,
    "t": 8
   },
   "tone|farmland|light": {
@@ -12748,7 +12748,7 @@
    "t": 8
   },
   "tone|farmland|strange": {
-   "v": 36,
+   "v": 37,
    "t": 8
   },
   "region|farmland|COR": {
@@ -12756,7 +12756,7 @@
    "t": 6
   },
   "region|farmland|WCY": {
-   "v": 34,
+   "v": 35,
    "t": 6
   },
   "region|farmland|SEA": {
@@ -12784,7 +12784,7 @@
    "t": 6
   },
   "region|farmland|WAL": {
-   "v": 36,
+   "v": 37,
    "t": 6
   },
   "region|farmland|SLO": {
@@ -12836,27 +12836,27 @@
    "t": 6
   },
   "kind|farmland|field": {
-   "v": 33,
+   "v": 63,
    "t": 6
   },
   "kind|farmland|enclosure": {
-   "v": 24,
+   "v": 54,
    "t": 6
   },
   "kind|farmland|farm": {
-   "v": 29,
+   "v": 59,
    "t": 6
   },
   "kind|farmland|common": {
-   "v": 13,
+   "v": 53,
    "t": 6
   },
   "kind|farmland|moot": {
-   "v": 19,
+   "v": 91,
    "t": 6
   },
   "kind|farmland|works": {
-   "v": 28,
+   "v": 100,
    "t": 6
   },
   "kind|farmland|settlement": {
@@ -13357,14 +13357,14 @@
    "t": 4
   },
   "tone|starsSpace|grand": {
-   "v": 6,
+   "v": 10,
    "t": 8
   },
   "tone|starsSpace|plain": {
-   "v": 0
+   "v": 3
   },
   "tone|starsSpace|grim": {
-   "v": 5,
+   "v": 8,
    "t": 8
   },
   "tone|starsSpace|light": {
@@ -13372,7 +13372,7 @@
    "t": 8
   },
   "tone|starsSpace|strange": {
-   "v": 5,
+   "v": 6,
    "t": 8
   },
   "kind|starsSpace|world": {
@@ -13921,14 +13921,14 @@
    "t": 4
   },
   "tone|seasLakes|grand": {
-   "v": 46,
+   "v": 50,
    "t": 8
   },
   "tone|seasLakes|plain": {
-   "v": 13
+   "v": 16
   },
   "tone|seasLakes|grim": {
-   "v": 50,
+   "v": 53,
    "t": 8
   },
   "tone|seasLakes|light": {
@@ -13936,7 +13936,7 @@
    "t": 8
   },
   "tone|seasLakes|strange": {
-   "v": 45,
+   "v": 46,
    "t": 8
   },
   "region|seasLakes|COR": {
@@ -14024,27 +14024,27 @@
    "t": 6
   },
   "kind|seasLakes|ocean": {
-   "v": 7,
+   "v": 23,
    "t": 6
   },
   "kind|seasLakes|sea": {
-   "v": 20,
+   "v": 32,
    "t": 6
   },
   "kind|seasLakes|bay": {
-   "v": 20,
+   "v": 35,
    "t": 6
   },
   "kind|seasLakes|inlet": {
-   "v": 13,
+   "v": 33,
    "t": 6
   },
   "kind|seasLakes|strait": {
-   "v": 13,
+   "v": 33,
    "t": 6
   },
   "kind|seasLakes|lake": {
-   "v": 13,
+   "v": 45,
    "t": 6
   },
   "culture|coastsIslands|general|words": {
@@ -14566,14 +14566,14 @@
    "t": 4
   },
   "tone|coastsIslands|grand": {
-   "v": 34,
+   "v": 38,
    "t": 8
   },
   "tone|coastsIslands|plain": {
-   "v": 14
+   "v": 17
   },
   "tone|coastsIslands|grim": {
-   "v": 48,
+   "v": 51,
    "t": 8
   },
   "tone|coastsIslands|light": {
@@ -14581,7 +14581,7 @@
    "t": 8
   },
   "tone|coastsIslands|strange": {
-   "v": 31,
+   "v": 32,
    "t": 8
   },
   "region|coastsIslands|COR": {
@@ -14669,27 +14669,27 @@
    "t": 6
   },
   "kind|coastsIslands|headland": {
-   "v": 18,
+   "v": 58,
    "t": 6
   },
   "kind|coastsIslands|cliff": {
-   "v": 19,
+   "v": 107,
    "t": 6
   },
   "kind|coastsIslands|beach": {
-   "v": 13,
+   "v": 109,
    "t": 6
   },
   "kind|coastsIslands|cove": {
-   "v": 14,
+   "v": 54,
    "t": 6
   },
   "kind|coastsIslands|island": {
-   "v": 22,
+   "v": 62,
    "t": 6
   },
   "kind|coastsIslands|coast": {
-   "v": 11,
+   "v": 107,
    "t": 6
   },
   "culture|seaCharts|general|words": {
@@ -15211,14 +15211,14 @@
    "t": 4
   },
   "tone|seaCharts|grand": {
-   "v": 31,
+   "v": 35,
    "t": 8
   },
   "tone|seaCharts|plain": {
-   "v": 18
+   "v": 21
   },
   "tone|seaCharts|grim": {
-   "v": 38,
+   "v": 41,
    "t": 8
   },
   "tone|seaCharts|light": {
@@ -15226,7 +15226,7 @@
    "t": 8
   },
   "tone|seaCharts|strange": {
-   "v": 34,
+   "v": 35,
    "t": 8
   },
   "region|seaCharts|COR": {
@@ -15314,27 +15314,27 @@
    "t": 6
   },
   "kind|seaCharts|bank": {
-   "v": 20,
+   "v": 30,
    "t": 6
   },
   "kind|seaCharts|reef": {
-   "v": 19,
+   "v": 29,
    "t": 6
   },
   "kind|seaCharts|deep": {
-   "v": 11,
+   "v": 31,
    "t": 6
   },
   "kind|seaCharts|race": {
-   "v": 16,
+   "v": 36,
    "t": 6
   },
   "kind|seaCharts|roads": {
-   "v": 8,
+   "v": 32,
    "t": 6
   },
   "kind|seaCharts|channel": {
-   "v": 7,
+   "v": 17,
    "t": 6
   },
   "culture|hyperspaceCharts|english|words": {
@@ -21113,7 +21113,7 @@
    "t": 30
   },
   "culture|sacredPlaces|english|shapes": {
-   "v": 10,
+   "v": 50,
    "t": 10
   },
   "culture|sacredPlaces|english|profile": {
@@ -21124,7 +21124,7 @@
    "t": 30
   },
   "culture|sacredPlaces|welsh|shapes": {
-   "v": 10,
+   "v": 50,
    "t": 10
   },
   "culture|sacredPlaces|welsh|profile": {
@@ -21135,7 +21135,7 @@
    "t": 30
   },
   "culture|sacredPlaces|scottish|shapes": {
-   "v": 10,
+   "v": 50,
    "t": 10
   },
   "culture|sacredPlaces|scottish|profile": {
@@ -21146,7 +21146,7 @@
    "t": 30
   },
   "culture|sacredPlaces|irish|shapes": {
-   "v": 10,
+   "v": 50,
    "t": 10
   },
   "culture|sacredPlaces|irish|profile": {
@@ -21157,7 +21157,7 @@
    "t": 30
   },
   "culture|sacredPlaces|cornish|shapes": {
-   "v": 10,
+   "v": 50,
    "t": 10
   },
   "culture|sacredPlaces|cornish|profile": {
@@ -21168,7 +21168,7 @@
    "t": 12
   },
   "culture|sacredPlaces|celtic|shapes": {
-   "v": 4,
+   "v": 44,
    "t": 4
   },
   "culture|sacredPlaces|celtic|profile": {
@@ -21454,7 +21454,7 @@
    "t": 12
   },
   "culture|sacredPlaces|chinese|shapes": {
-   "v": 10,
+   "v": 50,
    "t": 4
   },
   "culture|sacredPlaces|chinese|profile": {
@@ -21465,7 +21465,7 @@
    "t": 12
   },
   "culture|sacredPlaces|japanese|shapes": {
-   "v": 10,
+   "v": 50,
    "t": 4
   },
   "culture|sacredPlaces|japanese|profile": {
@@ -21476,7 +21476,7 @@
    "t": 12
   },
   "culture|sacredPlaces|korean|shapes": {
-   "v": 10,
+   "v": 50,
    "t": 4
   },
   "culture|sacredPlaces|korean|profile": {
@@ -21637,7 +21637,7 @@
    "t": 8
   },
   "kind|sacredPlaces|place": {
-   "v": 16,
+   "v": 56,
    "t": 6
   },
   "culture|tribalNames|general|words": {
@@ -29216,157 +29216,157 @@
    "t": 6
   },
   "total|culture|english|words": {
-   "v": 2999
+   "v": 3039
   },
   "total|culture|english|shapes": {
-   "v": 2501
+   "v": 2571
   },
   "total|culture|celtic|words": {
-   "v": 975
+   "v": 1003
   },
   "total|culture|celtic|shapes": {
-   "v": 459
+   "v": 529
   },
   "total|culture|welsh|words": {
-   "v": 2205
+   "v": 2233
   },
   "total|culture|welsh|shapes": {
-   "v": 928
+   "v": 998
   },
   "total|culture|scottish|words": {
-   "v": 2331
+   "v": 2356
   },
   "total|culture|scottish|shapes": {
-   "v": 1515
+   "v": 1585
   },
   "total|culture|irish|words": {
-   "v": 2132
+   "v": 2160
   },
   "total|culture|irish|shapes": {
-   "v": 713
+   "v": 783
   },
   "total|culture|cornish|words": {
-   "v": 2174
+   "v": 2202
   },
   "total|culture|cornish|shapes": {
-   "v": 917
+   "v": 987
   },
   "total|culture|roman|words": {
-   "v": 2071
+   "v": 2094
   },
   "total|culture|roman|shapes": {
-   "v": 652
+   "v": 682
   },
   "total|culture|norse|words": {
-   "v": 2071
+   "v": 2094
   },
   "total|culture|norse|shapes": {
    "v": 1131
   },
   "total|culture|arabic-persian|words": {
-   "v": 737
+   "v": 760
   },
   "total|culture|arabic-persian|shapes": {
    "v": 407
   },
   "total|culture|egyptian|words": {
-   "v": 2098
+   "v": 2121
   },
   "total|culture|egyptian|shapes": {
    "v": 640
   },
   "total|culture|west-african|words": {
-   "v": 1960
+   "v": 1983
   },
   "total|culture|west-african|shapes": {
    "v": 580
   },
   "total|culture|ethiopian|words": {
-   "v": 1890
+   "v": 1913
   },
   "total|culture|ethiopian|shapes": {
    "v": 538
   },
   "total|culture|steppe|words": {
-   "v": 712
+   "v": 735
   },
   "total|culture|steppe|shapes": {
    "v": 288
   },
   "total|culture|indian|words": {
-   "v": 2125
+   "v": 2148
   },
   "total|culture|indian|shapes": {
    "v": 600
   },
   "total|culture|chinese|words": {
-   "v": 2216
+   "v": 2239
   },
   "total|culture|chinese|shapes": {
-   "v": 657
+   "v": 697
   },
   "total|culture|slavic|words": {
-   "v": 1948
+   "v": 1971
   },
   "total|culture|slavic|shapes": {
-   "v": 630
+   "v": 660
   },
   "total|culture|french|words": {
-   "v": 2004
+   "v": 2027
   },
   "total|culture|french|shapes": {
-   "v": 566
+   "v": 596
   },
   "total|culture|iberian|words": {
-   "v": 683
+   "v": 706
   },
   "total|culture|iberian|shapes": {
-   "v": 282
+   "v": 312
   },
   "total|culture|spanish|words": {
-   "v": 2035
+   "v": 2058
   },
   "total|culture|spanish|shapes": {
-   "v": 557
+   "v": 587
   },
   "total|culture|portuguese|words": {
-   "v": 1980
+   "v": 2003
   },
   "total|culture|portuguese|shapes": {
-   "v": 560
+   "v": 590
   },
   "total|culture|greek-byzantine|words": {
-   "v": 808
+   "v": 831
   },
   "total|culture|greek-byzantine|shapes": {
-   "v": 306
+   "v": 336
   },
   "total|culture|greek|words": {
-   "v": 1977
+   "v": 2000
   },
   "total|culture|greek|shapes": {
-   "v": 552
+   "v": 582
   },
   "total|culture|byzantine|words": {
-   "v": 1947
+   "v": 1970
   },
   "total|culture|byzantine|shapes": {
-   "v": 546
-  },
-  "total|culture|japanese|words": {
-   "v": 2180
-  },
-  "total|culture|japanese|shapes": {
-   "v": 609
-  },
-  "total|culture|korean|words": {
-   "v": 2134
-  },
-  "total|culture|korean|shapes": {
    "v": 576
   },
+  "total|culture|japanese|words": {
+   "v": 2203
+  },
+  "total|culture|japanese|shapes": {
+   "v": 649
+  },
+  "total|culture|korean|words": {
+   "v": 2157
+  },
+  "total|culture|korean|shapes": {
+   "v": 616
+  },
   "total|culture|maya|words": {
-   "v": 2302
+   "v": 2325
   },
   "total|culture|maya|shapes": {
    "v": 651
@@ -29384,67 +29384,67 @@
    "v": 618
   },
   "total|culture|bantu|words": {
-   "v": 2036
+   "v": 2059
   },
   "total|culture|bantu|shapes": {
    "v": 551
   },
   "total|culture|aztec|words": {
-   "v": 2261
+   "v": 2284
   },
   "total|culture|aztec|shapes": {
    "v": 640
   },
   "total|culture|scandinavian|words": {
-   "v": 2195
+   "v": 2218
   },
   "total|culture|scandinavian|shapes": {
    "v": 1192
   },
   "total|culture|german|words": {
-   "v": 2154
+   "v": 2177
   },
   "total|culture|german|shapes": {
    "v": 1593
   },
   "total|culture|italian|words": {
-   "v": 1899
+   "v": 1922
   },
   "total|culture|italian|shapes": {
    "v": 531
   },
   "total|culture|dutch|words": {
-   "v": 1922
+   "v": 1945
   },
   "total|culture|dutch|shapes": {
    "v": 513
   },
   "total|culture|turkic|words": {
-   "v": 1974
+   "v": 1997
   },
   "total|culture|turkic|shapes": {
    "v": 532
   },
   "total|culture|mongol|words": {
-   "v": 1996
+   "v": 2019
   },
   "total|culture|mongol|shapes": {
    "v": 516
   },
   "total|culture|arabic|words": {
-   "v": 1994
+   "v": 2017
   },
   "total|culture|arabic|shapes": {
    "v": 550
   },
   "total|culture|persian|words": {
-   "v": 1962
+   "v": 1985
   },
   "total|culture|persian|shapes": {
    "v": 551
   },
   "total|culture|american|words": {
-   "v": 1970
+   "v": 1993
   },
   "total|culture|american|shapes": {
    "v": 582
@@ -29483,16 +29483,16 @@
    "v": 12784
   },
   "total|era|MD": {
-   "v": 16614
+   "v": 16700
   },
   "total|era|EM": {
-   "v": 18248
+   "v": 18335
   },
   "total|era|ST": {
-   "v": 17627
+   "v": 17713
   },
   "total|era|MO": {
-   "v": 15836
+   "v": 15921
   },
   "total|era|NF": {
    "v": 959
@@ -29537,19 +29537,19 @@
    "v": 18
   },
   "total|tone|grand": {
-   "v": 1321
+   "v": 1329
   },
   "total|tone|plain": {
-   "v": 816
+   "v": 822
   },
   "total|tone|grim": {
-   "v": 1136
+   "v": 1142
   },
   "total|tone|light": {
    "v": 1047
   },
   "total|tone|strange": {
-   "v": 1298
+   "v": 1300
   }
  },
  "thinPools": {

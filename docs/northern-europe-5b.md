@@ -409,7 +409,7 @@ Keys: portuguese. Names with the generic last. Adjectives of the plain frames: O
 Keys: french. Names with the generic first. Adjectives of the plain frames: Old, Royal, Little.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Street, Alley, Lane, Passage, Rampart Walk, Quay, Avenue, Boulevard, Fairy Alley!, Way
+  - streets (`nbStreetStreet`): Street, Rampart Walk, Quay, Passage, Gallery, Court, Avenue, Boulevard, Fairy Alley!, Way
   - squares (`nbStreetSquare`): Square, Market Square, Cloister Square, Fountain Square, Cathedral Square, Bandstand Square, Promenade, Roundabout, Haunted Square!, Green
   - districts (`nbStreetDistrict`): Quarter, Latin Quarter, Jewish Quarter, Old Town, Left Bank, Port Quarter, Suburb, Estate, Ghost Quarter!, District
 - **inns and taverns:**
@@ -430,7 +430,7 @@ Keys: french. Names with the generic first. Adjectives of the plain frames: Old,
 Keys: dutch. Names with the generic last. Adjectives of the plain frames: Old, High, Long.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Street, Alley, Lane, Dike Road, Quay, Canal Way, Avenue, Boulevard, Elf Alley!, Way
+  - streets (`nbStreetStreet`): Street, Dike Road, Canal Way, Wharf, Alley, Towpath, Avenue, Boulevard, Elf Alley!, Dike
   - squares (`nbStreetSquare`): Square, Market Square, Dam Square, Church Square, Fish Market, Windmill Square, Promenade, Roundabout, Haunted Square!, Green
   - districts (`nbStreetDistrict`): Quarter, Beguinage Quarter, Jewish Quarter, Old Town, Canal Quarter, Port Quarter, Suburb, Estate, Ghost Quarter!, District
 - **inns and taverns:**
@@ -451,7 +451,7 @@ Keys: dutch. Names with the generic last. Adjectives of the plain frames: Old, H
 Keys: italian. Names with the generic first. Adjectives of the plain frames: Old, Great, Little.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Street, Alley, Lane, Steps, Via, Passage, Avenue, Boulevard, Witch's Alley!, Way
+  - streets (`nbStreetStreet`): Alley, Steps, Via, Arcade, Stair, Course, Avenue, Boulevard, Witch's Alley!, Lane
   - squares (`nbStreetSquare`): Square, Market Square, Loggia, Cloister, Fountain Square, Piazza of Towers, Promenade, Roundabout, Haunted Square!, Green
   - districts (`nbStreetDistrict`): Quarter, Ghetto, Old Town, Hill Quarter, Wharf Quarter, Port Quarter, Suburb, Estate, Ghost Quarter!, District
 - **inns and taverns:**
@@ -493,7 +493,7 @@ Keys: roman. Names with the generic first. Adjectives of the plain frames: Old, 
 Keys: slavic. Names with the generic last. Adjectives of the plain frames: Old, High, Long.
 
 - **streets and districts:**
-  - streets (`nbStreetStreet`): Street, Alley, Lane, Wooden Road, Embankment, Boulevard, Avenue, Prospect, Witch's Alley!, Way
+  - streets (`nbStreetStreet`): Street, Wooden Road, Hill Road, Embankment, Alley, Lane, Prospect, Boulevard, Witch's Alley!, Road
   - squares (`nbStreetSquare`): Square, Market Square, Church Square, Fair Square, Bell Square, Parade Square, Promenade, Roundabout, Haunted Square!, Green
   - districts (`nbStreetDistrict`): Quarter, Kremlin Quarter, Jewish Quarter, Old Town, Settlement, Port Quarter, Suburb, Estate, Ghost Quarter!, District
 - **inns and taverns:**

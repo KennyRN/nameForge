@@ -1626,7 +1626,7 @@
   "town": "Order Prefecture",
   "neighbours": [
    "Lasting Harmony",
-   "South of the Ru",
+   "Universal Fortune",
    "Calm the Steppe",
    "Long Prosperity",
    "Central Capital",
@@ -1663,18 +1663,18 @@
    [
     "Market Square",
     "Temple Square of [founder]",
-    "Fox Square of South of the Ru"
+    "Fox Square of Universal Fortune"
    ],
    [
     "[owner]'s Pilgrims' Lodge",
     "[owner]'s Tea House",
-    "Halt of South of the Ru",
+    "Halt of Universal Fortune",
     "Fox Tavern of [owner]",
     "Wayhouse of the Fox"
    ],
    [
     "Granary of Long Prosperity",
-    "Temple of South of the Ru",
+    "Temple of Universal Fortune",
     "Walled Fortress of [owner]",
     "[founder]'s Library",
     "Order Prefecture Light",
@@ -1710,8 +1710,8 @@
   "neighbours": [
    "Universal Peace",
    "Peaceful Virtue",
-   "North of the Zhang",
-   "North of the Yuan",
+   "Great Longevity",
+   "Peace Prefecture",
    "Pacify the North",
    "Peaceful Abundance"
   ],
@@ -1735,11 +1735,11 @@
     "Stone Steps of [founder]",
     "Lane of the Smiths",
     "Street of [founder]",
-    "Street to North of the Zhang",
+    "Street to Great Longevity",
     "Lane of [founder]",
     "Market Lane of the Chandlers",
     "Market Lane of [founder]",
-    "Lane to North of the Yuan",
+    "Lane to Peace Prefecture",
     "Old Lane",
     "Old Stone Steps"
    ],
@@ -1768,7 +1768,7 @@
    ],
    [
     "Eternal Monument",
-    "Stone of North of the Yuan",
+    "Stone of Peace Prefecture",
     "Lasting Order Mound"
    ],
    [
@@ -1791,12 +1791,12 @@
  "kit chinese city 3": {
   "town": "Subdue the South",
   "neighbours": [
-   "North of the Min",
-   "South of the Pearl River",
+   "Long Peace",
+   "Eternal Longevity",
    "Hold the South",
    "Hold the East",
    "Western Capital",
-   "South of the Clear River"
+   "Peaceful Order"
   ],
   "sections": [
    [

@@ -105,8 +105,8 @@ test("inns and taverns: Scandinavian reaches the batch target (30 signature word
   assert.ok(w >= 30 && sh >= 10, cell("innNames", "scandinavian"));
 });
 // 6c: Japanese gains its own thirty words and ten shapes (its older shapes are retired: 53 words, 10 shapes).
-// Brief 7a-1: one new folklore inn word, so that Japanese inns keep three fantastic words (54 words).
-test("inns and taverns: Japanese 54 words and 10 shapes", () => assert.equal(cell("innNames", "japanese"), "54/10"));
+// Brief 7a-1: one new folklore inn word, so that Japanese inns keep three fantastic words (54 words). Brief 8 §44.5 (5D): three more of its own folklore (57).
+test("inns and taverns: Japanese 57 words and 10 shapes", () => assert.equal(cell("innNames", "japanese"), "57/10"));
 // Brief 6d: Polynesian has inn words and shapes of its own now (they carry no light, grim or fantastic entry: the sensitive rule stands).
 // Brief 7a-1: Polynesian holds no fantastic entry (30 words).
 test("inns and taverns: Polynesian 30 words and 12 shapes", () => assert.equal(cell("innNames", "polynesian"), "30/12"));
