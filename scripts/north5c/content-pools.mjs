@@ -47,6 +47,8 @@ export const POOLS = {
     fant: p("0:Troll Kin@*|0:Giant Blood@*|0:Elf Kin@*|1:Dragon Hills@*|1:Ghost Moors@*|2:Wyvern@*|2:Stone Giant@*|2:Griffin@*"),
   },
   epithets: {
+    // Drawn only by the 6b, 6c and 6d cultures, in place of the Old English heroic words (make-north5c.mjs): plain English deeds and looks any land knows.
+    preWorld: p("0:Wall-Builder@AN-EM|0:Road-Maker@AN-EM|0:Well-Digger@AN-MD|0:Far-Travelled@AN-EM|0:Bridge-Builder@MD-EM|1:Grey-Bearded@AN-EM|1:Sharp-Eyed@AN-EM|1:Swift-Footed@AN-MD|2:Even-Handed@AN-EM|2:Iron-Willed@MD-EM"),
     pre: p("0:Spear-Breaker@AN-MD|0:Horse-Tamer@AN-EM|0:Oath-Keeper@AN-MD|0:Dragon-Bane@AN-MD|0:Bear-Slayer@AN-EM|0:Hall-Builder@AN-MD|0:Giver of Rings@AN-MD|0:Peace-Weaver@AN-MD|0:Hawk-Master@MD-EM|0:Lord-Slayer@MD-EM|1:Stone-Eyed@AN-EM|1:Winter-Born@AN-EM|1:Long-Shanks@MD-EM|2:Brave-Hearted@AN-EM|2:Open-Handed@AN-EM"),
     mod: p("0:Engine-Maker@ST-MO|0:Pioneer@ST-MO|0:Railway-Builder@ST-MO|0:Reformer of the Poor@ST-MO|0:Orator@ST-MO|0:Campaigner@ST-MO|0:Surveyor@ST-MO|0:Aviator@MO|1:Bespectacled@ST-MO|1:Moustached@ST-MO|1:Sharp-Suited@ST-MO|2:Progressive@ST-MO|2:Level-Headed@ST-MO|2:Self-Made@ST-MO"),
     fant: p("0:Dragon-Rider@*|0:Spell-Weaver@*|0:Giant-Killer@*|1:Moon-Marked@*|1:Star-Eyed@*|2:Fey-Touched@*"),

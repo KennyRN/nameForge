@@ -16135,7 +16135,7 @@
    "v": 0
   },
   "culture|epithets|turkic|words": {
-   "v": 47,
+   "v": 46,
    "t": 30
   },
   "culture|epithets|turkic|shapes": {
@@ -16146,7 +16146,7 @@
    "v": 0
   },
   "culture|epithets|mongol|words": {
-   "v": 52,
+   "v": 48,
    "t": 30
   },
   "culture|epithets|mongol|shapes": {
@@ -16168,7 +16168,7 @@
    "v": 0
   },
   "culture|epithets|arabic|words": {
-   "v": 48,
+   "v": 47,
    "t": 30
   },
   "culture|epithets|arabic|shapes": {
@@ -16179,7 +16179,7 @@
    "v": 0
   },
   "culture|epithets|persian|words": {
-   "v": 51,
+   "v": 47,
    "t": 30
   },
   "culture|epithets|persian|shapes": {
@@ -16201,7 +16201,7 @@
    "v": 0
   },
   "culture|epithets|egyptian|words": {
-   "v": 56,
+   "v": 54,
    "t": 30
   },
   "culture|epithets|egyptian|shapes": {
@@ -16212,7 +16212,7 @@
    "v": 0
   },
   "culture|epithets|ethiopian|words": {
-   "v": 50,
+   "v": 49,
    "t": 30
   },
   "culture|epithets|ethiopian|shapes": {
@@ -16223,7 +16223,7 @@
    "v": 0
   },
   "culture|epithets|bantu|words": {
-   "v": 57,
+   "v": 53,
    "t": 30
   },
   "culture|epithets|bantu|shapes": {
@@ -16234,7 +16234,7 @@
    "v": 0
   },
   "culture|epithets|west-african|words": {
-   "v": 52,
+   "v": 51,
    "t": 30
   },
   "culture|epithets|west-african|shapes": {
@@ -16245,7 +16245,7 @@
    "v": 0
   },
   "culture|epithets|indian|words": {
-   "v": 56,
+   "v": 52,
    "t": 12
   },
   "culture|epithets|indian|shapes": {
@@ -16256,7 +16256,7 @@
    "v": 0
   },
   "culture|epithets|chinese|words": {
-   "v": 52,
+   "v": 51,
    "t": 12
   },
   "culture|epithets|chinese|shapes": {
@@ -16267,7 +16267,7 @@
    "v": 0
   },
   "culture|epithets|japanese|words": {
-   "v": 56,
+   "v": 52,
    "t": 12
   },
   "culture|epithets|japanese|shapes": {
@@ -16278,7 +16278,7 @@
    "v": 0
   },
   "culture|epithets|korean|words": {
-   "v": 52,
+   "v": 50,
    "t": 12
   },
   "culture|epithets|korean|shapes": {
@@ -16289,7 +16289,7 @@
    "v": 0
   },
   "culture|epithets|aztec|words": {
-   "v": 52,
+   "v": 50,
    "t": 30
   },
   "culture|epithets|aztec|shapes": {
@@ -16300,7 +16300,7 @@
    "v": 0
   },
   "culture|epithets|maya|words": {
-   "v": 56,
+   "v": 52,
    "t": 30
   },
   "culture|epithets|maya|shapes": {
@@ -16311,7 +16311,7 @@
    "v": 0
   },
   "culture|epithets|andean|words": {
-   "v": 51,
+   "v": 47,
    "t": 30
   },
   "culture|epithets|andean|shapes": {
@@ -16322,7 +16322,7 @@
    "v": 0
   },
   "culture|epithets|polynesian|words": {
-   "v": 52,
+   "v": 48,
    "t": 30
   },
   "culture|epithets|polynesian|shapes": {
@@ -16333,7 +16333,7 @@
    "v": 0
   },
   "culture|epithets|american|words": {
-   "v": 51,
+   "v": 47,
    "t": 30
   },
   "culture|epithets|american|shapes": {
@@ -16355,15 +16355,15 @@
    "v": 0
   },
   "era|epithets|AN": {
-   "v": 291,
+   "v": 265,
    "t": 12
   },
   "era|epithets|MD": {
-   "v": 380,
+   "v": 333,
    "t": 12
   },
   "era|epithets|EM": {
-   "v": 223,
+   "v": 222,
    "t": 12
   },
   "era|epithets|ST": {
@@ -29270,19 +29270,19 @@
    "v": 407
   },
   "total|culture|egyptian|words": {
-   "v": 2121
+   "v": 2119
   },
   "total|culture|egyptian|shapes": {
    "v": 640
   },
   "total|culture|west-african|words": {
-   "v": 1983
+   "v": 1982
   },
   "total|culture|west-african|shapes": {
    "v": 580
   },
   "total|culture|ethiopian|words": {
-   "v": 1913
+   "v": 1912
   },
   "total|culture|ethiopian|shapes": {
    "v": 538
@@ -29294,13 +29294,13 @@
    "v": 288
   },
   "total|culture|indian|words": {
-   "v": 2148
+   "v": 2144
   },
   "total|culture|indian|shapes": {
    "v": 600
   },
   "total|culture|chinese|words": {
-   "v": 2239
+   "v": 2238
   },
   "total|culture|chinese|shapes": {
    "v": 697
@@ -29354,43 +29354,43 @@
    "v": 576
   },
   "total|culture|japanese|words": {
-   "v": 2203
+   "v": 2199
   },
   "total|culture|japanese|shapes": {
    "v": 649
   },
   "total|culture|korean|words": {
-   "v": 2157
+   "v": 2155
   },
   "total|culture|korean|shapes": {
    "v": 616
   },
   "total|culture|maya|words": {
-   "v": 2325
+   "v": 2321
   },
   "total|culture|maya|shapes": {
    "v": 651
   },
   "total|culture|andean|words": {
-   "v": 1936
+   "v": 1932
   },
   "total|culture|andean|shapes": {
    "v": 629
   },
   "total|culture|polynesian|words": {
-   "v": 1875
+   "v": 1871
   },
   "total|culture|polynesian|shapes": {
    "v": 618
   },
   "total|culture|bantu|words": {
-   "v": 2059
+   "v": 2055
   },
   "total|culture|bantu|shapes": {
    "v": 551
   },
   "total|culture|aztec|words": {
-   "v": 2284
+   "v": 2282
   },
   "total|culture|aztec|shapes": {
    "v": 640
@@ -29420,31 +29420,31 @@
    "v": 513
   },
   "total|culture|turkic|words": {
-   "v": 1997
+   "v": 1996
   },
   "total|culture|turkic|shapes": {
    "v": 532
   },
   "total|culture|mongol|words": {
-   "v": 2019
+   "v": 2015
   },
   "total|culture|mongol|shapes": {
    "v": 516
   },
   "total|culture|arabic|words": {
-   "v": 2017
+   "v": 2016
   },
   "total|culture|arabic|shapes": {
    "v": 550
   },
   "total|culture|persian|words": {
-   "v": 1985
+   "v": 1981
   },
   "total|culture|persian|shapes": {
    "v": 551
   },
   "total|culture|american|words": {
-   "v": 1993
+   "v": 1989
   },
   "total|culture|american|shapes": {
    "v": 582
@@ -29480,13 +29480,13 @@
    "v": 0
   },
   "total|era|AN": {
-   "v": 12784
+   "v": 12758
   },
   "total|era|MD": {
-   "v": 16700
+   "v": 16653
   },
   "total|era|EM": {
-   "v": 18335
+   "v": 18334
   },
   "total|era|ST": {
    "v": 17713

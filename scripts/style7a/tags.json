@@ -2,6 +2,9 @@
  "{creature:poss} Cairn": [
   "high-fantasy"
  ],
+ "{cultQual} {form} of the {hfFolk}": [
+  "high-fantasy"
+ ],
  "{directionAdj} Airship Road": [
   "steampunk"
  ],
@@ -17,14 +20,14 @@
  "{fixed}": [
   "steampunk"
  ],
- "{form} of the {hfFolk}": [
-  "high-fantasy"
- ],
  "{fstSprite} Glade": [
   "high-fantasy"
  ],
  "{gearWord}-{coinWord}": [
   "steampunk"
+ ],
+ "{god:poss} Day": [
+  "high-fantasy"
  ],
  "{goods} Panic of {year}": [
   "steampunk"
@@ -32,28 +35,40 @@
  "{heraldicBeast:poss} Road": [
   "high-fantasy"
  ],
- "{hfAdj} Axe": [
+ "{hero:poss} {hfMark} Band": [
   "high-fantasy"
  ],
- "{hfAdj} Bow": [
+ "{hero:poss} {hfMark} Codex": [
+  "high-fantasy"
+ ],
+ "{hero:poss} {hfMark}-Bane": [
+  "high-fantasy"
+ ],
+ "{hero:poss} {hfMark}-Cleaver": [
+  "high-fantasy"
+ ],
+ "{hero:poss} {hfMark}-Lore": [
+  "high-fantasy"
+ ],
+ "{hero:poss} {hfMark}-String": [
+  "high-fantasy"
+ ],
+ "{hfAdj} Axe of {town}": [
+  "high-fantasy"
+ ],
+ "{hfAdj} Bow of {town}": [
   "high-fantasy"
  ],
  "{hfAdj} Crown": [
   "high-fantasy"
  ],
- "{hfAdj} Day": [
+ "{hfAdj} Edge of {town}": [
   "high-fantasy"
  ],
- "{hfAdj} Edge": [
-  "high-fantasy"
- ],
- "{hfAdj} Gem": [
+ "{hfAdj} Gem of {town}": [
   "high-fantasy"
  ],
  "{hfAdj} Lord": [
-  "high-fantasy"
- ],
- "{hfAdj} Moon": [
   "high-fantasy"
  ],
  "{hfAdj} Note": [
@@ -65,10 +80,7 @@
  "{hfMark} Acre": [
   "high-fantasy"
  ],
- "{hfMark} Band": [
-  "high-fantasy"
- ],
- "{hfMark} Banner": [
+ "{hfMark} Banner of {town}": [
   "high-fantasy"
  ],
  "{hfMark} Bay": [
@@ -83,13 +95,13 @@
  "{hfMark} Cascade": [
   "high-fantasy"
  ],
- "{hfMark} Chapter": [
+ "{hfMark} Chapter of {town}": [
   "high-fantasy"
  ],
- "{hfMark} Chartered Company": [
+ "{hfMark} Chartered Company of {town}": [
   "high-fantasy"
  ],
- "{hfMark} Circle": [
+ "{hfMark} Circle of {town}": [
   "high-fantasy"
  ],
  "{hfMark} Clearing": [
@@ -101,7 +113,7 @@
  "{hfMark} Cove": [
   "high-fantasy"
  ],
- "{hfMark} Cutpurses": [
+ "{hfMark} Cutpurses of {town}": [
   "high-fantasy"
  ],
  "{hfMark} Dale": [
@@ -152,7 +164,7 @@
  "{hfMark} Moor": [
   "high-fantasy"
  ],
- "{hfMark} Night": [
+ "{hfMark} Night of {town}": [
   "high-fantasy"
  ],
  "{hfMark} Parish": [
@@ -182,7 +194,7 @@
  "{hfMark} Shoals": [
   "high-fantasy"
  ],
- "{hfMark} Smiths": [
+ "{hfMark} Smiths of {town}": [
   "high-fantasy"
  ],
  "{hfMark} Steppe": [
@@ -218,19 +230,7 @@
  "{hfMark} Way": [
   "high-fantasy"
  ],
- "{hfMark}-Bane": [
-  "high-fantasy"
- ],
  "{hfMark}-Born": [
-  "high-fantasy"
- ],
- "{hfMark}-Circlet": [
-  "high-fantasy"
- ],
- "{hfMark}-Cleaver": [
-  "high-fantasy"
- ],
- "{hfMark}-Comet": [
   "high-fantasy"
  ],
  "{hfMark}-Hearted": [
@@ -239,19 +239,10 @@
  "{hfMark}-Keeper": [
   "high-fantasy"
  ],
- "{hfMark}-Lore": [
-  "high-fantasy"
- ],
- "{hfMark}-String": [
-  "high-fantasy"
- ],
- "{hfMark}-tide": [
+ "{hfMark}-tide of {god}": [
   "high-fantasy"
  ],
  "{hfMark}-Touched": [
-  "high-fantasy"
- ],
- "{hfMark}day": [
   "high-fantasy"
  ],
  "{hfMark}hold": [
@@ -269,10 +260,10 @@
  "{hfMark}wright": [
   "high-fantasy"
  ],
- "{hfOwner:poss} {form}": [
+ "{hfOwner:poss} {form} of {place}": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Band": [
+ "{hfOwner:poss} Band of {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Barrow": [
@@ -284,19 +275,22 @@
  "{hfOwner:poss} Burn": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Circle": [
+ "{hfOwner:poss} Circle of {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Colossus": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Company": [
+ "{hfOwner:poss} Company of {town}": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Counting-House": [
+ "{hfOwner:poss} Counting-House of {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Court": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Court of {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Cove": [
@@ -305,7 +299,7 @@
  "{hfOwner:poss} Crest": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Crew": [
+ "{hfOwner:poss} Crew of {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Down": [
@@ -317,7 +311,7 @@
  "{hfOwner:poss} Estate": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Expedition": [
+ "{hfOwner:poss} Expedition to {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Fief": [
@@ -326,13 +320,10 @@
  "{hfOwner:poss} Fjord": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Free Lances": [
-  "high-fantasy"
- ],
  "{hfOwner:poss} Furlong": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Gathering": [
+ "{hfOwner:poss} Gathering of {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Glade": [
@@ -359,22 +350,25 @@
  "{hfOwner:poss} Horn": [
   "high-fantasy"
  ],
- "{hfOwner:poss} House": [
+ "{hfOwner:poss} House of {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Howe": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Hunt": [
+ "{hfOwner:poss} Hunt of {town}": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Hunters": [
+ "{hfOwner:poss} Hunters of {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Isle": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Islet": [
+  "high-fantasy"
+ ],
+ "{hfOwner:poss} Lances of {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Leap": [
@@ -416,7 +410,7 @@
  "{hfOwner:poss} Sands": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Silence": [
+ "{hfOwner:poss} Silence of {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Spine": [
@@ -437,7 +431,7 @@
  "{hfOwner:poss} Village": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Warhost": [
+ "{hfOwner:poss} Warhost of {place}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Water": [
@@ -446,7 +440,7 @@
  "{hfOwner:poss} Way": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Whisper": [
+ "{hfOwner:poss} Whisper in {town}": [
   "high-fantasy"
  ],
  "{mythBeast:poss} Back": [
@@ -465,6 +459,9 @@
   "high-fantasy"
  ],
  "{mythBeast:poss} Tooth": [
+  "high-fantasy"
+ ],
+ "{mythBeast} {nMountainPass}": [
   "high-fantasy"
  ],
  "{mythBeast} Belt": [
@@ -526,9 +523,6 @@
  ],
  "{mythBeast} Nebula": [
   "space-opera"
- ],
- "{mythBeast} Pass": [
-  "high-fantasy"
  ],
  "{mythBeast} Peak": [
   "high-fantasy"
@@ -659,6 +653,15 @@
  "{place} Exhibition of {year}": [
   "steampunk"
  ],
+ "{ruler:poss} {hfMark} Annals": [
+  "high-fantasy"
+ ],
+ "{ruler:poss} {hfMark} Stone": [
+  "high-fantasy"
+ ],
+ "{ruler:poss} {hfMark}-Circlet": [
+  "high-fantasy"
+ ],
  "{seaMonster} Bay": [
   "high-fantasy"
  ],
@@ -700,6 +703,12 @@
  ],
  "{town} Skyway": [
   "steampunk"
+ ],
+ "{tree}-day": [
+  "high-fantasy"
+ ],
+ "{tree}-Moon of the {hfFolk}": [
+  "high-fantasy"
  ],
  "{wildMetal} Hold": [
   "high-fantasy"
@@ -803,7 +812,7 @@
  "Annals of Ash": [
   "high-fantasy"
  ],
- "Annals of the {hfFolk}": [
+ "Annals of the {folk}": [
   "high-fantasy"
  ],
  "Annals of the Dawn Throne": [
@@ -890,7 +899,7 @@
  "Ashmonth": [
   "high-fantasy"
  ],
- "Axe of the {hfFolk}": [
+ "Axe of the {folk}": [
   "high-fantasy"
  ],
  "Backward": [
@@ -959,6 +968,15 @@
  "Barrow Dead's Howe": [
   "high-fantasy"
  ],
+ "Barrow Dragon Green": [
+  "high-fantasy"
+ ],
+ "Barrow Dragon Rest": [
+  "high-fantasy"
+ ],
+ "Barrow Dragon Stone": [
+  "high-fantasy"
+ ],
  "Barrow Gate Warren": [
   "high-fantasy"
  ],
@@ -979,6 +997,33 @@
   "high-fantasy"
  ],
  "Basilisk": [
+  "high-fantasy"
+ ],
+ "Basilisk Green": [
+  "high-fantasy"
+ ],
+ "Basilisk Hall": [
+  "high-fantasy"
+ ],
+ "Basilisk Inn": [
+  "high-fantasy"
+ ],
+ "Basilisk Lane": [
+  "high-fantasy"
+ ],
+ "Basilisk Rest": [
+  "high-fantasy"
+ ],
+ "Basilisk Shrine": [
+  "high-fantasy"
+ ],
+ "Basilisk Statue": [
+  "high-fantasy"
+ ],
+ "Basilisk Stone": [
+  "high-fantasy"
+ ],
+ "Basilisk Tavern": [
   "high-fantasy"
  ],
  "Bat Lord": [
@@ -1038,6 +1083,33 @@
  "Beloved of the Court Jesters": [
   "high-fantasy"
  ],
+ "Bigfoot Hall": [
+  "high-fantasy"
+ ],
+ "Bigfoot Lane": [
+  "high-fantasy"
+ ],
+ "Bigfoot Tavern": [
+  "high-fantasy"
+ ],
+ "Bird of Fortune Pillar": [
+  "high-fantasy"
+ ],
+ "Bird of Fortune Quarter": [
+  "high-fantasy"
+ ],
+ "Bird of Fortune Tower": [
+  "high-fantasy"
+ ],
+ "Bird-Woman Inn": [
+  "high-fantasy"
+ ],
+ "Bird-Woman Shrine": [
+  "high-fantasy"
+ ],
+ "Bird-Woman Statue": [
+  "high-fantasy"
+ ],
  "Biscuit Day": [
   "high-fantasy"
  ],
@@ -1067,13 +1139,22 @@
  "Blackrune Steading": [
   "high-fantasy"
  ],
- "Blade of the {hfFolk}": [
+ "Blade of the {folk}": [
   "high-fantasy"
  ],
  "Blue Men": [
   "high-fantasy"
  ],
+ "Blue Men Hall": [
+  "high-fantasy"
+ ],
+ "Blue Men Lane": [
+  "high-fantasy"
+ ],
  "Blue Men Ledge": [
+  "high-fantasy"
+ ],
+ "Blue Men Tavern": [
   "high-fantasy"
  ],
  "Blue Men's Loch": [
@@ -1123,7 +1204,7 @@
  "Boneshaper": [
   "high-fantasy"
  ],
- "Bow of the {hfFolk}": [
+ "Bow of the {folk}": [
   "high-fantasy"
  ],
  "Brass {emblem}": [
@@ -1189,7 +1270,16 @@
  "Buried City": [
   "high-fantasy"
  ],
- "Cabal of the {hfFolk}": [
+ "Bush Spirit Pillar": [
+  "high-fantasy"
+ ],
+ "Bush Spirit Quarter": [
+  "high-fantasy"
+ ],
+ "Bush Spirit Tower": [
+  "high-fantasy"
+ ],
+ "Cabal of {town}": [
   "high-fantasy"
  ],
  "Cailleach's Path": [
@@ -1222,10 +1312,37 @@
  "Cave Lord Way": [
   "high-fantasy"
  ],
+ "Celestial Dancer Pillar": [
+  "high-fantasy"
+ ],
+ "Celestial Dancer Quarter": [
+  "high-fantasy"
+ ],
+ "Celestial Dancer Tower": [
+  "high-fantasy"
+ ],
+ "Cellar Sprite Pillar": [
+  "high-fantasy"
+ ],
+ "Cellar Sprite Quarter": [
+  "high-fantasy"
+ ],
+ "Cellar Sprite Tower": [
+  "high-fantasy"
+ ],
  "Cenote Serpent": [
   "high-fantasy"
  ],
  "Centaur": [
+  "high-fantasy"
+ ],
+ "Centaur Hall": [
+  "high-fantasy"
+ ],
+ "Centaur Lane": [
+  "high-fantasy"
+ ],
+ "Centaur Tavern": [
   "high-fantasy"
  ],
  "Centaur's Ring": [
@@ -1282,10 +1399,37 @@
  "Clockwork Tower": [
   "steampunk"
  ],
+ "Cloud Man Inn": [
+  "high-fantasy"
+ ],
+ "Cloud Man Pillar": [
+  "high-fantasy"
+ ],
+ "Cloud Man Quarter": [
+  "high-fantasy"
+ ],
+ "Cloud Man Shrine": [
+  "high-fantasy"
+ ],
+ "Cloud Man Statue": [
+  "high-fantasy"
+ ],
+ "Cloud Man Tower": [
+  "high-fantasy"
+ ],
  "Cloud Serpent Inlet": [
   "high-fantasy"
  ],
  "Cloud Serpent Moor": [
+  "high-fantasy"
+ ],
+ "Cobra Guardian Green": [
+  "high-fantasy"
+ ],
+ "Cobra Guardian Rest": [
+  "high-fantasy"
+ ],
+ "Cobra Guardian Stone": [
   "high-fantasy"
  ],
  "Codex of Cheerful Hexes": [
@@ -1315,10 +1459,25 @@
  "Combe of the Piskies": [
   "high-fantasy"
  ],
- "Company of the {hfFolk}": [
+ "Company of {town}": [
   "high-fantasy"
  ],
- "Conclave of the {hfFolk}": [
+ "Corpse Candle Pillar": [
+  "high-fantasy"
+ ],
+ "Corpse Candle Quarter": [
+  "high-fantasy"
+ ],
+ "Corpse Candle Tower": [
+  "high-fantasy"
+ ],
+ "Corpse Spirit Hall": [
+  "high-fantasy"
+ ],
+ "Corpse Spirit Lane": [
+  "high-fantasy"
+ ],
+ "Corpse Spirit Tavern": [
   "high-fantasy"
  ],
  "Corpse-King Hill": [
@@ -1330,10 +1489,10 @@
  "Corpse-Light Creek": [
   "high-fantasy"
  ],
- "Council of the {hfFolk}": [
+ "Council of {town}": [
   "high-fantasy"
  ],
- "Court of the {hfFolk}": [
+ "Court of {town}": [
   "high-fantasy"
  ],
  "Crossroads Haunt": [
@@ -1343,7 +1502,7 @@
  "Crown Bill of the Dawn": [
   "high-fantasy"
  ],
- "Crown of the {hfFolk}": [
+ "Crown of the {folk}": [
   "high-fantasy"
  ],
  "Crown of the Star Throne": [
@@ -1395,13 +1554,19 @@
   "high-fantasy",
   "contemporary-fantasy"
  ],
+ "Cyclops Green": [
+  "high-fantasy"
+ ],
+ "Cyclops Rest": [
+  "high-fantasy"
+ ],
+ "Cyclops Stone": [
+  "high-fantasy"
+ ],
  "Dancing Stone": [
   "high-fantasy"
  ],
  "Dawnfire Festival": [
-  "high-fantasy"
- ],
- "Day of the {hfFolk}": [
   "high-fantasy"
  ],
  "Dead Men's": [
@@ -1410,7 +1575,25 @@
  "Death Worm": [
   "high-fantasy"
  ],
+ "Death Worm Green": [
+  "high-fantasy"
+ ],
+ "Death Worm Pillar": [
+  "high-fantasy"
+ ],
+ "Death Worm Quarter": [
+  "high-fantasy"
+ ],
+ "Death Worm Rest": [
+  "high-fantasy"
+ ],
  "Death Worm Rock": [
+  "high-fantasy"
+ ],
+ "Death Worm Stone": [
+  "high-fantasy"
+ ],
+ "Death Worm Tower": [
   "high-fantasy"
  ],
  "Deep Delvers": [
@@ -1513,6 +1696,9 @@
  "Djinn Grove": [
   "high-fantasy"
  ],
+ "Djinn Inn": [
+  "high-fantasy"
+ ],
  "Djinn Kingdom": [
   "high-fantasy"
  ],
@@ -1535,6 +1721,9 @@
   "high-fantasy"
  ],
  "Djinn Spring": [
+  "high-fantasy"
+ ],
+ "Djinn Statue": [
   "high-fantasy"
  ],
  "Djinn's": [
@@ -1564,10 +1753,16 @@
  "Dragon": [
   "high-fantasy"
  ],
+ "Dragon Crag": [
+  "high-fantasy"
+ ],
  "Dragon Crown": [
   "high-fantasy"
  ],
  "Dragon Gate": [
+  "high-fantasy"
+ ],
+ "Dragon Green": [
   "high-fantasy"
  ],
  "Dragon Hall": [
@@ -1652,6 +1847,9 @@
  "Dragon Path": [
   "high-fantasy"
  ],
+ "Dragon Pillar": [
+  "high-fantasy"
+ ],
  "Dragon Plain": [
   "high-fantasy"
  ],
@@ -1674,9 +1872,6 @@
   "high-fantasy"
  ],
  "Dragon Stone": [
-  "high-fantasy"
- ],
- "Dragon Tor": [
   "high-fantasy"
  ],
  "Dragon Tower": [
@@ -1871,6 +2066,33 @@
  "Dwarf-Mark": [
   "high-fantasy"
  ],
+ "Eagle Spirit Inn": [
+  "high-fantasy"
+ ],
+ "Eagle Spirit Pillar": [
+  "high-fantasy"
+ ],
+ "Eagle Spirit Quarter": [
+  "high-fantasy"
+ ],
+ "Eagle Spirit Shrine": [
+  "high-fantasy"
+ ],
+ "Eagle Spirit Statue": [
+  "high-fantasy"
+ ],
+ "Eagle Spirit Tower": [
+  "high-fantasy"
+ ],
+ "Earth Spider Pillar": [
+  "high-fantasy"
+ ],
+ "Earth Spider Quarter": [
+  "high-fantasy"
+ ],
+ "Earth Spider Tower": [
+  "high-fantasy"
+ ],
  "Echo Day": [
   "high-fantasy"
  ],
@@ -2012,6 +2234,15 @@
  "Enchanted Moor": [
   "high-fantasy"
  ],
+ "Enchanted Moor Green": [
+  "high-fantasy"
+ ],
+ "Enchanted Moor Rest": [
+  "high-fantasy"
+ ],
+ "Enchanted Moor Stone": [
+  "high-fantasy"
+ ],
  "Enchanted Mountains": [
   "high-fantasy"
  ],
@@ -2084,13 +2315,28 @@
  "Exhibition Square": [
   "steampunk"
  ],
- "Expedition to the {hfFolk}": [
-  "high-fantasy"
- ],
- "Faction of the {hfFolk}": [
+ "Faction of {town}": [
   "high-fantasy"
  ],
  "Fair Folk": [
+  "high-fantasy"
+ ],
+ "Fair Folk Green": [
+  "high-fantasy"
+ ],
+ "Fair Folk Inn": [
+  "high-fantasy"
+ ],
+ "Fair Folk Rest": [
+  "high-fantasy"
+ ],
+ "Fair Folk Shrine": [
+  "high-fantasy"
+ ],
+ "Fair Folk Statue": [
+  "high-fantasy"
+ ],
+ "Fair Folk Stone": [
   "high-fantasy"
  ],
  "Fair Folk's Dairy": [
@@ -2154,6 +2400,24 @@
   "high-fantasy"
  ],
  "Fairy Hill Rest": [
+  "high-fantasy"
+ ],
+ "Fairy Host Green": [
+  "high-fantasy"
+ ],
+ "Fairy Host Rest": [
+  "high-fantasy"
+ ],
+ "Fairy Host Stone": [
+  "high-fantasy"
+ ],
+ "Fairy Hound Green": [
+  "high-fantasy"
+ ],
+ "Fairy Hound Rest": [
+  "high-fantasy"
+ ],
+ "Fairy Hound Stone": [
   "high-fantasy"
  ],
  "Fairy Hound's Path": [
@@ -2246,10 +2510,19 @@
  "Faun's Ring": [
   "high-fantasy"
  ],
- "Feast of the {hfFolk}": [
+ "Feast of {god}": [
   "high-fantasy"
  ],
  "Feastday": [
+  "high-fantasy"
+ ],
+ "Fen Fiend Pillar": [
+  "high-fantasy"
+ ],
+ "Fen Fiend Quarter": [
+  "high-fantasy"
+ ],
+ "Fen Fiend Tower": [
   "high-fantasy"
  ],
  "Fenrir's Fen": [
@@ -2273,7 +2546,25 @@
  "Fire": [
   "high-fantasy"
  ],
+ "Fire Serpent Pillar": [
+  "high-fantasy"
+ ],
+ "Fire Serpent Quarter": [
+  "high-fantasy"
+ ],
+ "Fire Serpent Tower": [
+  "high-fantasy"
+ ],
  "Fire Spirit": [
+  "high-fantasy"
+ ],
+ "Firebird Pillar": [
+  "high-fantasy"
+ ],
+ "Firebird Quarter": [
+  "high-fantasy"
+ ],
+ "Firebird Tower": [
   "high-fantasy"
  ],
  "First Mages": [
@@ -2286,9 +2577,6 @@
   "high-fantasy"
  ],
  "Forest Dwarf Copse": [
-  "high-fantasy"
- ],
- "Forest Dwarf Fen": [
   "high-fantasy"
  ],
  "Forest Dwarf Field": [
@@ -2304,6 +2592,9 @@
   "high-fantasy"
  ],
  "Forest Dwarf Knoll": [
+  "high-fantasy"
+ ],
+ "Forest Dwarf Marsh": [
   "high-fantasy"
  ],
  "Forest Dwarf Rest": [
@@ -2327,28 +2618,55 @@
  "Forest Dwarf Well": [
   "high-fantasy"
  ],
+ "Forest Ghoul Hall": [
+  "high-fantasy"
+ ],
+ "Forest Ghoul Lane": [
+  "high-fantasy"
+ ],
+ "Forest Ghoul Tavern": [
+  "high-fantasy"
+ ],
  "Forest Giant Acre": [
   "high-fantasy"
  ],
  "Forest Giant Beach": [
   "high-fantasy"
  ],
- "Forest Giant Down": [
+ "Forest Giant Gate": [
   "high-fantasy"
  ],
- "Forest Giant Gate": [
+ "Forest Giant Hill": [
   "high-fantasy"
  ],
  "Forest Giant Memorial": [
   "high-fantasy"
  ],
+ "Forest Giant Pool": [
+  "high-fantasy"
+ ],
  "Forest Giant Road": [
   "high-fantasy"
  ],
- "Forest Giant Tarn": [
+ "Forest Lord Inn": [
+  "high-fantasy"
+ ],
+ "Forest Lord Shrine": [
+  "high-fantasy"
+ ],
+ "Forest Lord Statue": [
   "high-fantasy"
  ],
  "Forest Maiden": [
+  "high-fantasy"
+ ],
+ "Forest Maiden Pillar": [
+  "high-fantasy"
+ ],
+ "Forest Maiden Quarter": [
+  "high-fantasy"
+ ],
+ "Forest Maiden Tower": [
   "high-fantasy"
  ],
  "Forest Maiden's": [
@@ -2375,6 +2693,15 @@
  "Forest Spirit's": [
   "high-fantasy"
  ],
+ "Forest Woman Hall": [
+  "high-fantasy"
+ ],
+ "Forest Woman Lane": [
+  "high-fantasy"
+ ],
+ "Forest Woman Tavern": [
+  "high-fantasy"
+ ],
  "Forsaken": [
   "high-fantasy"
  ],
@@ -2390,6 +2717,9 @@
  "Fox Spirit Enclosure": [
   "high-fantasy"
  ],
+ "Fox Spirit Green": [
+  "high-fantasy"
+ ],
  "Fox Spirit Grove": [
   "high-fantasy"
  ],
@@ -2400,6 +2730,9 @@
   "high-fantasy"
  ],
  "Fox Spirit Plain": [
+  "high-fantasy"
+ ],
+ "Fox Spirit Rest": [
   "high-fantasy"
  ],
  "Fox Spirit Road": [
@@ -2423,6 +2756,15 @@
  "Fox Spirit Track": [
   "high-fantasy"
  ],
+ "Frost Giant Hall": [
+  "high-fantasy"
+ ],
+ "Frost Giant Lane": [
+  "high-fantasy"
+ ],
+ "Frost Giant Tavern": [
+  "high-fantasy"
+ ],
  "Frost Giants' Realm": [
   "high-fantasy"
  ],
@@ -2432,7 +2774,13 @@
  "Gallows Wyrm Lane": [
   "high-fantasy"
  ],
- "Gang of the {hfFolk}": [
+ "Gargoyle Hall": [
+  "high-fantasy"
+ ],
+ "Gargoyle Lane": [
+  "high-fantasy"
+ ],
+ "Gargoyle Tavern": [
   "high-fantasy"
  ],
  "Gaslight Arcade": [
@@ -2774,6 +3122,9 @@
  "Glimmer": [
   "high-fantasy"
  ],
+ "Gnome Hall": [
+  "high-fantasy"
+ ],
  "Gnome Inn": [
   "high-fantasy"
  ],
@@ -2784,6 +3135,9 @@
   "high-fantasy"
  ],
  "Gnome Statue": [
+  "high-fantasy"
+ ],
+ "Gnome Tavern": [
   "high-fantasy"
  ],
  "Gnome's Garden": [
@@ -2802,6 +3156,15 @@
   "high-fantasy"
  ],
  "Goblin's": [
+  "high-fantasy"
+ ],
+ "Gorgon Inn": [
+  "high-fantasy"
+ ],
+ "Gorgon Shrine": [
+  "high-fantasy"
+ ],
+ "Gorgon Statue": [
   "high-fantasy"
  ],
  "Grave-Lore": [
@@ -2879,6 +3242,15 @@
  "Green Man": [
   "high-fantasy"
  ],
+ "Green Man Hall": [
+  "high-fantasy"
+ ],
+ "Green Man Lane": [
+  "high-fantasy"
+ ],
+ "Green Man Tavern": [
+  "high-fantasy"
+ ],
  "Green Man's": [
   "high-fantasy"
  ],
@@ -2900,7 +3272,7 @@
  "Griffin Acre": [
   "high-fantasy"
  ],
- "Griffin Down": [
+ "Griffin Crag": [
   "high-fantasy"
  ],
  "Griffin Flat": [
@@ -2910,6 +3282,9 @@
   "high-fantasy"
  ],
  "Griffin Heath": [
+  "high-fantasy"
+ ],
+ "Griffin Hill": [
   "high-fantasy"
  ],
  "Griffin Knight": [
@@ -2930,9 +3305,6 @@
  "Griffin Road": [
   "high-fantasy"
  ],
- "Griffin Tor": [
-  "high-fantasy"
- ],
  "Griffin Walk": [
   "high-fantasy"
  ],
@@ -2945,7 +3317,7 @@
  "grimoire": [
   "high-fantasy"
  ],
- "Grimoire of the {hfFolk}": [
+ "Grimoire of the {folk}": [
   "high-fantasy"
  ],
  "Griot's Ghost": [
@@ -2955,7 +3327,16 @@
  "Grove of the {hfFolk}": [
   "high-fantasy"
  ],
- "Guild of the {hfFolk}": [
+ "Guardian Spirit Pillar": [
+  "high-fantasy"
+ ],
+ "Guardian Spirit Quarter": [
+  "high-fantasy"
+ ],
+ "Guardian Spirit Tower": [
+  "high-fantasy"
+ ],
+ "Guild of {town}": [
   "high-fantasy"
  ],
  "Hag": [
@@ -2969,6 +3350,15 @@
  "Hairy Dwarf": [
   "high-fantasy"
  ],
+ "Half-Man Green": [
+  "high-fantasy"
+ ],
+ "Half-Man Rest": [
+  "high-fantasy"
+ ],
+ "Half-Man Stone": [
+  "high-fantasy"
+ ],
  "Hall of the {tree:pl}": [
   "high-fantasy"
  ],
@@ -2979,6 +3369,15 @@
   "high-fantasy"
  ],
  "Hanging Stones of the Giants": [
+  "high-fantasy"
+ ],
+ "Harpy Pillar": [
+  "high-fantasy"
+ ],
+ "Harpy Quarter": [
+  "high-fantasy"
+ ],
+ "Harpy Tower": [
   "high-fantasy"
  ],
  "Haunt": [
@@ -3081,6 +3480,33 @@
   "high-fantasy",
   "contemporary-fantasy"
  ],
+ "Headless Mule Pillar": [
+  "high-fantasy"
+ ],
+ "Headless Mule Quarter": [
+  "high-fantasy"
+ ],
+ "Headless Mule Tower": [
+  "high-fantasy"
+ ],
+ "Headless Rider Hall": [
+  "high-fantasy"
+ ],
+ "Headless Rider Lane": [
+  "high-fantasy"
+ ],
+ "Headless Rider Tavern": [
+  "high-fantasy"
+ ],
+ "Hearth Sprite Green": [
+  "high-fantasy"
+ ],
+ "Hearth Sprite Rest": [
+  "high-fantasy"
+ ],
+ "Hearth Sprite Stone": [
+  "high-fantasy"
+ ],
  "Hearth Sprites": [
   "high-fantasy"
  ],
@@ -3132,6 +3558,15 @@
   "high-fantasy"
  ],
  "High Wardens": [
+  "high-fantasy"
+ ],
+ "Highland Giant Inn": [
+  "high-fantasy"
+ ],
+ "Highland Giant Shrine": [
+  "high-fantasy"
+ ],
+ "Highland Giant Statue": [
   "high-fantasy"
  ],
  "Hill Fairy Rest": [
@@ -3188,6 +3623,12 @@
  "Hobgoblin Green": [
   "high-fantasy"
  ],
+ "Hobgoblin Rest": [
+  "high-fantasy"
+ ],
+ "Hobgoblin Stone": [
+  "high-fantasy"
+ ],
  "Hobman": [
   "high-fantasy"
  ],
@@ -3218,7 +3659,7 @@
  "Hollowmoor": [
   "high-fantasy"
  ],
- "Holy {form} of the {hfFolk}": [
+ "Holy {form} of {place}": [
   "high-fantasy"
  ],
  "Honey-Spell": [
@@ -3266,10 +3707,55 @@
  "House Goblin": [
   "high-fantasy"
  ],
- "House of the {hfFolk}": [
+ "House Goblin Green": [
   "high-fantasy"
  ],
- "Hunters of the {hfFolk}": [
+ "House Goblin Rest": [
+  "high-fantasy"
+ ],
+ "House Goblin Stone": [
+  "high-fantasy"
+ ],
+ "House of {town}": [
+  "high-fantasy"
+ ],
+ "House Spirit Green": [
+  "high-fantasy"
+ ],
+ "House Spirit Rest": [
+  "high-fantasy"
+ ],
+ "House Spirit Stone": [
+  "high-fantasy"
+ ],
+ "House Sprite Inn": [
+  "high-fantasy"
+ ],
+ "House Sprite Shrine": [
+  "high-fantasy"
+ ],
+ "House Sprite Statue": [
+  "high-fantasy"
+ ],
+ "Huldre Hall": [
+  "high-fantasy"
+ ],
+ "Huldre Lane": [
+  "high-fantasy"
+ ],
+ "Huldre Tavern": [
+  "high-fantasy"
+ ],
+ "Hunters of {town}": [
+  "high-fantasy"
+ ],
+ "Hyena Man Inn": [
+  "high-fantasy"
+ ],
+ "Hyena Man Shrine": [
+  "high-fantasy"
+ ],
+ "Hyena Man Statue": [
   "high-fantasy"
  ],
  "Hyena Spirit": [
@@ -3369,6 +3855,15 @@
  "Iron Ogre Way": [
   "high-fantasy"
  ],
+ "Iron-Eating Beast Green": [
+  "high-fantasy"
+ ],
+ "Iron-Eating Beast Rest": [
+  "high-fantasy"
+ ],
+ "Iron-Eating Beast Stone": [
+  "high-fantasy"
+ ],
  "Isle of the {hfFolk}": [
   "high-fantasy"
  ],
@@ -3399,6 +3894,9 @@
  "Jade Maiden": [
   "high-fantasy"
  ],
+ "Jade Rabbit Crag": [
+  "high-fantasy"
+ ],
  "Jade Rabbit Creek": [
   "high-fantasy"
  ],
@@ -3411,13 +3909,19 @@
  "Jade Rabbit Rock": [
   "high-fantasy"
  ],
- "Jade Rabbit Tor": [
-  "high-fantasy"
- ],
  "Jade Rabbit Walk": [
   "high-fantasy"
  ],
- "Jewel of the {hfFolk}": [
+ "Jaguar Spirit Green": [
+  "high-fantasy"
+ ],
+ "Jaguar Spirit Rest": [
+  "high-fantasy"
+ ],
+ "Jaguar Spirit Stone": [
+  "high-fantasy"
+ ],
+ "Jewel of the {folk}": [
   "high-fantasy"
  ],
  "Jolly Hewer": [
@@ -3426,7 +3930,13 @@
  "Jolly Troll": [
   "high-fantasy"
  ],
- "Keeper of the {hfFolk}": [
+ "Justice Lion Hall": [
+  "high-fantasy"
+ ],
+ "Justice Lion Lane": [
+  "high-fantasy"
+ ],
+ "Justice Lion Tavern": [
   "high-fantasy"
  ],
  "Keeper of the {hfMark} Gate": [
@@ -3510,7 +4020,7 @@
  "Kingsway of the Dawn Crown": [
   "high-fantasy"
  ],
- "Knights of the {hfFolk}": [
+ "Knights of {town}": [
   "high-fantasy"
  ],
  "Knocker": [
@@ -3600,6 +4110,9 @@
  "Kylin Forest": [
   "high-fantasy"
  ],
+ "Kylin Hall": [
+  "high-fantasy"
+ ],
  "Kylin Hill": [
   "high-fantasy"
  ],
@@ -3610,6 +4123,9 @@
   "high-fantasy"
  ],
  "Kylin Isle": [
+  "high-fantasy"
+ ],
+ "Kylin Lane": [
   "high-fantasy"
  ],
  "Kylin Path": [
@@ -3625,6 +4141,9 @@
   "high-fantasy"
  ],
  "Kylin Stone": [
+  "high-fantasy"
+ ],
+ "Kylin Tavern": [
   "high-fantasy"
  ],
  "Kylin Track": [
@@ -3645,7 +4164,34 @@
  "Lake Giant": [
   "high-fantasy"
  ],
+ "Lake Maiden Hall": [
+  "high-fantasy"
+ ],
+ "Lake Maiden Lane": [
+  "high-fantasy"
+ ],
+ "Lake Maiden Pillar": [
+  "high-fantasy"
+ ],
+ "Lake Maiden Quarter": [
+  "high-fantasy"
+ ],
+ "Lake Maiden Tavern": [
+  "high-fantasy"
+ ],
+ "Lake Maiden Tower": [
+  "high-fantasy"
+ ],
  "Lake Monster": [
+  "high-fantasy"
+ ],
+ "Lake Monster Pillar": [
+  "high-fantasy"
+ ],
+ "Lake Monster Quarter": [
+  "high-fantasy"
+ ],
+ "Lake Monster Tower": [
   "high-fantasy"
  ],
  "Lake of the {hfFolk}": [
@@ -3655,6 +4201,15 @@
   "high-fantasy"
  ],
  "Lake Serpent": [
+  "high-fantasy"
+ ],
+ "Lake Serpent Inn": [
+  "high-fantasy"
+ ],
+ "Lake Serpent Shrine": [
+  "high-fantasy"
+ ],
+ "Lake Serpent Statue": [
   "high-fantasy"
  ],
  "Lake Spirit": [
@@ -3679,6 +4234,15 @@
   "high-fantasy"
  ],
  "Lamp Cove": [
+  "high-fantasy"
+ ],
+ "Lamp Spirit Inn": [
+  "high-fantasy"
+ ],
+ "Lamp Spirit Shrine": [
+  "high-fantasy"
+ ],
+ "Lamp Spirit Statue": [
   "high-fantasy"
  ],
  "Lamplight Row": [
@@ -3729,6 +4293,15 @@
  "Ley Line": [
   "contemporary-fantasy"
  ],
+ "Light Elf Inn": [
+  "high-fantasy"
+ ],
+ "Light Elf Shrine": [
+  "high-fantasy"
+ ],
+ "Light Elf Statue": [
+  "high-fantasy"
+ ],
  "Light of the Eternal Dawn": [
   "high-fantasy"
  ],
@@ -3756,6 +4329,51 @@
  "Lightning Spire": [
   "steampunk"
  ],
+ "Lindworm Inn": [
+  "high-fantasy"
+ ],
+ "Lindworm Shrine": [
+  "high-fantasy"
+ ],
+ "Lindworm Statue": [
+  "high-fantasy"
+ ],
+ "Lion Spirit Pillar": [
+  "high-fantasy"
+ ],
+ "Lion Spirit Quarter": [
+  "high-fantasy"
+ ],
+ "Lion Spirit Tower": [
+  "high-fantasy"
+ ],
+ "Lion-Eagle Inn": [
+  "high-fantasy"
+ ],
+ "Lion-Eagle Shrine": [
+  "high-fantasy"
+ ],
+ "Lion-Eagle Statue": [
+  "high-fantasy"
+ ],
+ "Little Monk Pillar": [
+  "high-fantasy"
+ ],
+ "Little Monk Quarter": [
+  "high-fantasy"
+ ],
+ "Little Monk Tower": [
+  "high-fantasy"
+ ],
+ "Little People Pillar": [
+  "high-fantasy"
+ ],
+ "Little People Quarter": [
+  "high-fantasy"
+ ],
+ "Little People Tower": [
+  "high-fantasy"
+ ],
  "Little Spellbinding": [
   "high-fantasy"
  ],
@@ -3765,7 +4383,7 @@
  "Loch Monster's Loch": [
   "high-fantasy"
  ],
- "Lord of the {hfMark}": [
+ "Lord of the {hfMark} {sacredLand}": [
   "high-fantasy"
  ],
  "Lord of the Hollow Barrow": [
@@ -3777,7 +4395,7 @@
  "Lore of Backward Things": [
   "high-fantasy"
  ],
- "Lore of the {hfFolk}": [
+ "Lore of the {folk}": [
   "high-fantasy"
  ],
  "Lost": [
@@ -3904,10 +4522,31 @@
   "high-fantasy",
   "contemporary-fantasy"
  ],
+ "Manticore Green": [
+  "high-fantasy"
+ ],
+ "Manticore Hall": [
+  "high-fantasy"
+ ],
+ "Manticore Lane": [
+  "high-fantasy"
+ ],
+ "Manticore Rest": [
+  "high-fantasy"
+ ],
+ "Manticore Stone": [
+  "high-fantasy"
+ ],
+ "Manticore Tavern": [
+  "high-fantasy"
+ ],
  "Many-Headed Giant Acre": [
   "high-fantasy"
  ],
  "Many-Headed Giant Copse": [
+  "high-fantasy"
+ ],
+ "Many-Headed Giant Crag": [
   "high-fantasy"
  ],
  "Many-Headed Giant Domain": [
@@ -3937,9 +4576,6 @@
  "Many-Headed Giant Statue": [
   "high-fantasy"
  ],
- "Many-Headed Giant Tor": [
-  "high-fantasy"
- ],
  "Many-Headed Giant Tower": [
   "high-fantasy"
  ],
@@ -3958,7 +4594,16 @@
  "Marid Cape": [
   "high-fantasy"
  ],
+ "Marid Hall": [
+  "high-fantasy"
+ ],
+ "Marid Lane": [
+  "high-fantasy"
+ ],
  "Marid Stream": [
+  "high-fantasy"
+ ],
+ "Marid Tavern": [
   "high-fantasy"
  ],
  "Marid's Bay": [
@@ -3968,6 +4613,24 @@
   "high-fantasy"
  ],
  "Market of Borrowed Hours": [
+  "high-fantasy"
+ ],
+ "Marsh Dragon Inn": [
+  "high-fantasy"
+ ],
+ "Marsh Dragon Shrine": [
+  "high-fantasy"
+ ],
+ "Marsh Dragon Statue": [
+  "high-fantasy"
+ ],
+ "Marsh Light Inn": [
+  "high-fantasy"
+ ],
+ "Marsh Light Shrine": [
+  "high-fantasy"
+ ],
+ "Marsh Light Statue": [
   "high-fantasy"
  ],
  "Marsh of the {hfFolk}": [
@@ -3991,7 +4654,7 @@
  "Meadow of the {hfFolk}": [
   "high-fantasy"
  ],
- "Merchants of the {hfFolk}": [
+ "Merchants of {town}": [
   "high-fantasy"
  ],
  "Mermaid": [
@@ -4009,16 +4672,25 @@
  "Mermaid Chapel": [
   "high-fantasy"
  ],
- "Mermaid Fen": [
+ "Mermaid Flat": [
   "high-fantasy"
  ],
- "Mermaid Flat": [
+ "Mermaid Hall": [
   "high-fantasy"
  ],
  "Mermaid Island": [
   "high-fantasy"
  ],
+ "Mermaid Lane": [
+  "high-fantasy"
+ ],
+ "Mermaid Marsh": [
+  "high-fantasy"
+ ],
  "Mermaid Queen": [
+  "high-fantasy"
+ ],
+ "Mermaid Tavern": [
   "high-fantasy"
  ],
  "Mermaid Well": [
@@ -4105,6 +4777,33 @@
  "Merrywell": [
   "high-fantasy"
  ],
+ "Midwinter Goblin Hall": [
+  "high-fantasy"
+ ],
+ "Midwinter Goblin Inn": [
+  "high-fantasy"
+ ],
+ "Midwinter Goblin Lane": [
+  "high-fantasy"
+ ],
+ "Midwinter Goblin Shrine": [
+  "high-fantasy"
+ ],
+ "Midwinter Goblin Statue": [
+  "high-fantasy"
+ ],
+ "Midwinter Goblin Tavern": [
+  "high-fantasy"
+ ],
+ "Mine Sprite Inn": [
+  "high-fantasy"
+ ],
+ "Mine Sprite Shrine": [
+  "high-fantasy"
+ ],
+ "Mine Sprite Statue": [
+  "high-fantasy"
+ ],
  "mirror": [
   "high-fantasy"
  ],
@@ -4130,9 +4829,6 @@
   "high-fantasy"
  ],
  "Mirrorwater": [
-  "high-fantasy"
- ],
- "Month of the {hfFolk}": [
   "high-fantasy"
  ],
  "Moon": [
@@ -4249,10 +4945,10 @@
  "Mountain Dwarf Crag": [
   "high-fantasy"
  ],
- "Mountain Dwarf Fen": [
+ "Mountain Dwarf Knoll": [
   "high-fantasy"
  ],
- "Mountain Dwarf Knoll": [
+ "Mountain Dwarf Marsh": [
   "high-fantasy"
  ],
  "Mountain Dwarf Moor": [
@@ -4270,11 +4966,11 @@
  "Mountain Dwarf Way": [
   "high-fantasy"
  ],
- "Mountain Ghost Fen": [
+ "Mountain Ghost Knoll": [
   "high-fantasy",
   "contemporary-fantasy"
  ],
- "Mountain Ghost Knoll": [
+ "Mountain Ghost Marsh": [
   "high-fantasy",
   "contemporary-fantasy"
  ],
@@ -4342,7 +5038,16 @@
  "Mountain Spirit": [
   "high-fantasy"
  ],
+ "Mountain Spirit Green": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Rest": [
+  "high-fantasy"
+ ],
  "Mountain Spirit Shrine": [
+  "high-fantasy"
+ ],
+ "Mountain Spirit Stone": [
   "high-fantasy"
  ],
  "Mountain Spirit's Halt": [
@@ -4492,6 +5197,24 @@
  "Neraidas' Forest": [
   "high-fantasy"
  ],
+ "Nereid Green": [
+  "high-fantasy"
+ ],
+ "Nereid Pillar": [
+  "high-fantasy"
+ ],
+ "Nereid Quarter": [
+  "high-fantasy"
+ ],
+ "Nereid Rest": [
+  "high-fantasy"
+ ],
+ "Nereid Stone": [
+  "high-fantasy"
+ ],
+ "Nereid Tower": [
+  "high-fantasy"
+ ],
  "Nicor": [
   "high-fantasy"
  ],
@@ -4501,6 +5224,15 @@
  "Night of the Fair Folk / Night of the Wild Hunt / Night of Ghosts": [
   "high-fantasy",
   "contemporary-fantasy"
+ ],
+ "Night Owl Spirit Inn": [
+  "high-fantasy"
+ ],
+ "Night Owl Spirit Shrine": [
+  "high-fantasy"
+ ],
+ "Night Owl Spirit Statue": [
+  "high-fantasy"
  ],
  "Nightharvest Farmstead": [
   "high-fantasy"
@@ -4563,6 +5295,24 @@
   "high-fantasy"
  ],
  "Nix's Lake": [
+  "high-fantasy"
+ ],
+ "Nixie Green": [
+  "high-fantasy"
+ ],
+ "Nixie Hall": [
+  "high-fantasy"
+ ],
+ "Nixie Lane": [
+  "high-fantasy"
+ ],
+ "Nixie Rest": [
+  "high-fantasy"
+ ],
+ "Nixie Stone": [
+  "high-fantasy"
+ ],
+ "Nixie Tavern": [
   "high-fantasy"
  ],
  "Nixie's Beck": [
@@ -4697,6 +5447,15 @@
  "of the {hfFolk}": [
   "high-fantasy"
  ],
+ "Ogre Hall": [
+  "high-fantasy"
+ ],
+ "Ogre Lane": [
+  "high-fantasy"
+ ],
+ "Ogre Tavern": [
+  "high-fantasy"
+ ],
  "Old Gods": [
   "high-fantasy"
  ],
@@ -4722,6 +5481,24 @@
   "high-fantasy"
  ],
  "One-Eyed Giant": [
+  "high-fantasy"
+ ],
+ "One-Eyed Giant Hall": [
+  "high-fantasy"
+ ],
+ "One-Eyed Giant Lane": [
+  "high-fantasy"
+ ],
+ "One-Eyed Giant Tavern": [
+  "high-fantasy"
+ ],
+ "One-Eyed Giantess Inn": [
+  "high-fantasy"
+ ],
+ "One-Eyed Giantess Shrine": [
+  "high-fantasy"
+ ],
+ "One-Eyed Giantess Statue": [
   "high-fantasy"
  ],
  "Oni": [
@@ -4778,13 +5555,13 @@
  "Oni's": [
   "high-fantasy"
  ],
- "Order of the {hfFolk}": [
+ "Order of {town}": [
   "high-fantasy"
  ],
- "Order of the {hfMark}": [
+ "Order of {town} Blade": [
   "high-fantasy"
  ],
- "Order of the {hfMark} Blade": [
+ "Order of the {hfMark} of {town}": [
   "high-fantasy"
  ],
  "Orichalc": [
@@ -4826,7 +5603,25 @@
  "Otter Wizard's Creek": [
   "high-fantasy"
  ],
- "Pack of the {hfFolk}": [
+ "Owl Messenger Pillar": [
+  "high-fantasy"
+ ],
+ "Owl Messenger Quarter": [
+  "high-fantasy"
+ ],
+ "Owl Messenger Tower": [
+  "high-fantasy"
+ ],
+ "Owl Spirit Inn": [
+  "high-fantasy"
+ ],
+ "Owl Spirit Shrine": [
+  "high-fantasy"
+ ],
+ "Owl Spirit Statue": [
+  "high-fantasy"
+ ],
+ "Pack of {town}": [
   "high-fantasy"
  ],
  "Pale Enchantress": [
@@ -5033,10 +5828,10 @@
  "Phoenix Copse": [
   "high-fantasy"
  ],
- "Phoenix Feather": [
+ "Phoenix Crag": [
   "high-fantasy"
  ],
- "Phoenix Fen": [
+ "Phoenix Feather": [
   "high-fantasy"
  ],
  "Phoenix Field": [
@@ -5054,6 +5849,9 @@
  "Phoenix Knoll": [
   "high-fantasy"
  ],
+ "Phoenix Marsh": [
+  "high-fantasy"
+ ],
  "Phoenix Queen": [
   "high-fantasy"
  ],
@@ -5061,9 +5859,6 @@
   "high-fantasy"
  ],
  "Phoenix Statue": [
-  "high-fantasy"
- ],
- "Phoenix Tor": [
   "high-fantasy"
  ],
  "Phoenix Tower": [
@@ -5204,6 +5999,15 @@
  "Quetzal King": [
   "high-fantasy"
  ],
+ "Raccoon Dog Hall": [
+  "high-fantasy"
+ ],
+ "Raccoon Dog Lane": [
+  "high-fantasy"
+ ],
+ "Raccoon Dog Tavern": [
+  "high-fantasy"
+ ],
  "Rain Queen": [
   "high-fantasy"
  ],
@@ -5267,6 +6071,15 @@
  "Realm of the {hfFolk}": [
   "high-fantasy"
  ],
+ "Red Dragon Inn": [
+  "high-fantasy"
+ ],
+ "Red Dragon Shrine": [
+  "high-fantasy"
+ ],
+ "Red Dragon Statue": [
+  "high-fantasy"
+ ],
  "Revenant": [
   "high-fantasy",
   "contemporary-fantasy"
@@ -5304,7 +6117,16 @@
  "Ring of Dawn Fire": [
   "high-fantasy"
  ],
- "Ring of the {hfFolk}": [
+ "Ring of the {folk}": [
+  "high-fantasy"
+ ],
+ "River Beast Pillar": [
+  "high-fantasy"
+ ],
+ "River Beast Quarter": [
+  "high-fantasy"
+ ],
+ "River Beast Tower": [
   "high-fantasy"
  ],
  "River Ghost": [
@@ -5401,6 +6223,15 @@
  "Runed": [
   "high-fantasy"
  ],
+ "Rusalka Hall": [
+  "high-fantasy"
+ ],
+ "Rusalka Lane": [
+  "high-fantasy"
+ ],
+ "Rusalka Tavern": [
+  "high-fantasy"
+ ],
  "Saintless Parish of the Star Spire": [
   "high-fantasy"
  ],
@@ -5425,13 +6256,40 @@
  "Scarab King": [
   "high-fantasy"
  ],
+ "Scarab Spirit Inn": [
+  "high-fantasy"
+ ],
+ "Scarab Spirit Shrine": [
+  "high-fantasy"
+ ],
+ "Scarab Spirit Statue": [
+  "high-fantasy"
+ ],
  "Scarecrow Wizard's Patch": [
   "high-fantasy"
  ],
  "Scourge of the Fallen Realms": [
   "high-fantasy"
  ],
+ "Sea Beast Green": [
+  "high-fantasy"
+ ],
+ "Sea Beast Rest": [
+  "high-fantasy"
+ ],
+ "Sea Beast Stone": [
+  "high-fantasy"
+ ],
  "Sea Demon": [
+  "high-fantasy"
+ ],
+ "Sea Devil Inn": [
+  "high-fantasy"
+ ],
+ "Sea Devil Shrine": [
+  "high-fantasy"
+ ],
+ "Sea Devil Statue": [
   "high-fantasy"
  ],
  "Sea Djinn": [
@@ -5444,6 +6302,24 @@
   "high-fantasy"
  ],
  "Sea Giant": [
+  "high-fantasy"
+ ],
+ "Sea Giant Hall": [
+  "high-fantasy"
+ ],
+ "Sea Giant Lane": [
+  "high-fantasy"
+ ],
+ "Sea Giant Pillar": [
+  "high-fantasy"
+ ],
+ "Sea Giant Quarter": [
+  "high-fantasy"
+ ],
+ "Sea Giant Tavern": [
+  "high-fantasy"
+ ],
+ "Sea Giant Tower": [
   "high-fantasy"
  ],
  "Sea God's Bay": [
@@ -5473,7 +6349,16 @@
  "Sea Immortal": [
   "high-fantasy"
  ],
+ "Sea Maiden Inn": [
+  "high-fantasy"
+ ],
  "Sea Maiden Island": [
+  "high-fantasy"
+ ],
+ "Sea Maiden Shrine": [
+  "high-fantasy"
+ ],
+ "Sea Maiden Statue": [
   "high-fantasy"
  ],
  "Sea Maiden's Cradle": [
@@ -5500,16 +6385,52 @@
  "Sea Serpent": [
   "high-fantasy"
  ],
+ "Sea Serpent Green": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Pillar": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Quarter": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Rest": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Stone": [
+  "high-fantasy"
+ ],
+ "Sea Serpent Tower": [
+  "high-fantasy"
+ ],
  "Sea Serpent's Bay": [
   "high-fantasy"
  ],
  "Sea Spirit": [
   "high-fantasy"
  ],
+ "Sea Sprite Green": [
+  "high-fantasy"
+ ],
+ "Sea Sprite Rest": [
+  "high-fantasy"
+ ],
+ "Sea Sprite Stone": [
+  "high-fantasy"
+ ],
  "Sea Trickster Goblin": [
   "high-fantasy"
  ],
  "Sea Troll": [
+  "high-fantasy"
+ ],
+ "Sea Troll Inn": [
+  "high-fantasy"
+ ],
+ "Sea Troll Shrine": [
+  "high-fantasy"
+ ],
+ "Sea Troll Statue": [
   "high-fantasy"
  ],
  "Sea Troll's Ness": [
@@ -5546,10 +6467,19 @@
  "Selkie Green": [
   "high-fantasy"
  ],
+ "Selkie Hall": [
+  "high-fantasy"
+ ],
+ "Selkie Lane": [
+  "high-fantasy"
+ ],
  "Selkie Memorial": [
   "high-fantasy"
  ],
  "Selkie Shrine": [
+  "high-fantasy"
+ ],
+ "Selkie Tavern": [
   "high-fantasy"
  ],
  "Selkie's": [
@@ -5567,10 +6497,28 @@
  "Selkie's Mull": [
   "high-fantasy"
  ],
+ "Serpent Dragon Pillar": [
+  "high-fantasy"
+ ],
+ "Serpent Dragon Quarter": [
+  "high-fantasy"
+ ],
+ "Serpent Dragon Tower": [
+  "high-fantasy"
+ ],
  "Serpent King": [
   "high-fantasy"
  ],
+ "Serpent King Hall": [
+  "high-fantasy"
+ ],
+ "Serpent King Lane": [
+  "high-fantasy"
+ ],
  "Serpent King Spinney": [
+  "high-fantasy"
+ ],
+ "Serpent King Tavern": [
   "high-fantasy"
  ],
  "Serpent King Waste": [
@@ -5600,6 +6548,24 @@
  "Shadowed": [
   "high-fantasy"
  ],
+ "Shape-Shifter Hall": [
+  "high-fantasy"
+ ],
+ "Shape-Shifter Lane": [
+  "high-fantasy"
+ ],
+ "Shape-Shifter Tavern": [
+  "high-fantasy"
+ ],
+ "Ship Kobold Green": [
+  "high-fantasy"
+ ],
+ "Ship Kobold Rest": [
+  "high-fantasy"
+ ],
+ "Ship Kobold Stone": [
+  "high-fantasy"
+ ],
  "Shipbane Wyrm Reef": [
   "high-fantasy"
  ],
@@ -5608,6 +6574,15 @@
  ],
  "Shrine of the Spark": [
   "steampunk"
+ ],
+ "Sibyl's Green": [
+  "high-fantasy"
+ ],
+ "Sibyl's Rest": [
+  "high-fantasy"
+ ],
+ "Sibyl's Stone": [
+  "high-fantasy"
  ],
  "Silver Fish Queen": [
   "high-fantasy"
@@ -5666,7 +6641,25 @@
  "Siren Cove": [
   "high-fantasy"
  ],
+ "Siren Green": [
+  "high-fantasy"
+ ],
  "Siren Island": [
+  "high-fantasy"
+ ],
+ "Siren Pillar": [
+  "high-fantasy"
+ ],
+ "Siren Quarter": [
+  "high-fantasy"
+ ],
+ "Siren Rest": [
+  "high-fantasy"
+ ],
+ "Siren Stone": [
+  "high-fantasy"
+ ],
+ "Siren Tower": [
   "high-fantasy"
  ],
  "Siren's Bank": [
@@ -5761,10 +6754,46 @@
   "high-fantasy",
   "contemporary-fantasy"
  ],
+ "Snake Fairy Pillar": [
+  "high-fantasy"
+ ],
+ "Snake Fairy Quarter": [
+  "high-fantasy"
+ ],
+ "Snake Fairy Tower": [
+  "high-fantasy"
+ ],
+ "Snake Queen Green": [
+  "high-fantasy"
+ ],
+ "Snake Queen Rest": [
+  "high-fantasy"
+ ],
+ "Snake Queen Stone": [
+  "high-fantasy"
+ ],
  "Snoring-under-Thatch": [
   "high-fantasy"
  ],
  "Snow Woman": [
+  "high-fantasy"
+ ],
+ "Snow Woman Green": [
+  "high-fantasy"
+ ],
+ "Snow Woman Rest": [
+  "high-fantasy"
+ ],
+ "Snow Woman Stone": [
+  "high-fantasy"
+ ],
+ "Soul Bird Hall": [
+  "high-fantasy"
+ ],
+ "Soul Bird Lane": [
+  "high-fantasy"
+ ],
+ "Soul Bird Tavern": [
   "high-fantasy"
  ],
  "Sovereign of the Unmapped Lands": [
@@ -5788,9 +6817,6 @@
  "Sphinx Acre": [
   "high-fantasy"
  ],
- "Sphinx Down": [
-  "high-fantasy"
- ],
  "Sphinx Farm": [
   "high-fantasy"
  ],
@@ -5803,16 +6829,19 @@
  "Sphinx Hill": [
   "high-fantasy"
  ],
- "Sphinx Memorial": [
+ "Sphinx Lake": [
   "high-fantasy"
  ],
- "Sphinx Mere": [
+ "Sphinx Memorial": [
   "high-fantasy"
  ],
  "Sphinx Mountain": [
   "high-fantasy"
  ],
  "Sphinx Pasture": [
+  "high-fantasy"
+ ],
+ "Sphinx Pool": [
   "high-fantasy"
  ],
  "Sphinx Rock": [
@@ -5824,22 +6853,19 @@
  "Sphinx Stone": [
   "high-fantasy"
  ],
- "Sphinx Tarn": [
-  "high-fantasy"
- ],
  "Sphinx's": [
   "high-fantasy"
  ],
  "Spider Trickster": [
   "high-fantasy"
  ],
+ "Spider Trickster Crag": [
+  "high-fantasy"
+ ],
  "Spider Trickster Fort": [
   "high-fantasy"
  ],
  "Spider Trickster Tablet": [
-  "high-fantasy"
- ],
- "Spider Trickster Tor": [
   "high-fantasy"
  ],
  "Spider Trickster Way": [
@@ -6094,6 +7120,15 @@
  "Stone Guardian Valley": [
   "high-fantasy"
  ],
+ "Stone Lion Pillar": [
+  "high-fantasy"
+ ],
+ "Stone Lion Quarter": [
+  "high-fantasy"
+ ],
+ "Stone Lion Tower": [
+  "high-fantasy"
+ ],
  "Stone of the {hfFolk}": [
   "high-fantasy"
  ],
@@ -6103,10 +7138,37 @@
  "Storm Giant": [
   "high-fantasy"
  ],
+ "Storm Serpent Green": [
+  "high-fantasy"
+ ],
+ "Storm Serpent Rest": [
+  "high-fantasy"
+ ],
+ "Storm Serpent Stone": [
+  "high-fantasy"
+ ],
  "Street of Silver Banners": [
   "high-fantasy"
  ],
  "String of Moonlight": [
+  "high-fantasy"
+ ],
+ "Sun Crow Inn": [
+  "high-fantasy"
+ ],
+ "Sun Crow Shrine": [
+  "high-fantasy"
+ ],
+ "Sun Crow Statue": [
+  "high-fantasy"
+ ],
+ "Sun Heron Pillar": [
+  "high-fantasy"
+ ],
+ "Sun Heron Quarter": [
+  "high-fantasy"
+ ],
+ "Sun Heron Tower": [
   "high-fantasy"
  ],
  "Sun King": [
@@ -6152,6 +7214,24 @@
   "high-fantasy"
  ],
  "Sunken Town Isle": [
+  "high-fantasy"
+ ],
+ "Swamp Beast Green": [
+  "high-fantasy"
+ ],
+ "Swamp Beast Rest": [
+  "high-fantasy"
+ ],
+ "Swamp Beast Stone": [
+  "high-fantasy"
+ ],
+ "Tall Tale Giant Inn": [
+  "high-fantasy"
+ ],
+ "Tall Tale Giant Shrine": [
+  "high-fantasy"
+ ],
+ "Tall Tale Giant Statue": [
   "high-fantasy"
  ],
  "Tall-Tale": [
@@ -6217,8 +7297,23 @@
  "Teatime": [
   "high-fantasy"
  ],
+ "the {animal} Host": [
+  "high-fantasy"
+ ],
+ "the {animal}-Crowned": [
+  "high-fantasy"
+ ],
+ "the {beast} of the {hfFolk}": [
+  "high-fantasy"
+ ],
  "the {colour} Cog": [
   "steampunk"
+ ],
+ "the {god:poss} {beast}": [
+  "high-fantasy"
+ ],
+ "the {god:poss} {colour} Comet": [
+  "high-fantasy"
  ],
  "the {heraldicBeast:poss} Hoard": [
   "high-fantasy"
@@ -6229,7 +7324,19 @@
  "the {hfAdj}": [
   "high-fantasy"
  ],
- "The {hfAdj} {form}": [
+ "the {hfAdj} {beast}": [
+  "high-fantasy"
+ ],
+ "the {hfAdj} {colour} Star": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} {crop} Festival": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} {crop} Moon": [
+  "high-fantasy"
+ ],
+ "The {hfAdj} {form} of {place}": [
   "high-fantasy"
  ],
  "the {hfAdj} {sacredLand} of the {hfFolk}": [
@@ -6250,52 +7357,52 @@
  "The {hfAdj} Brook": [
   "high-fantasy"
  ],
- "The {hfAdj} Brotherhood": [
+ "The {hfAdj} Brotherhood of {town}": [
   "high-fantasy"
  ],
- "The {hfAdj} Cabal": [
+ "The {hfAdj} Cabal of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Channel": [
   "high-fantasy"
  ],
- "The {hfAdj} Charter Company": [
+ "The {hfAdj} Charter Company of {town}": [
   "high-fantasy"
  ],
- "The {hfAdj} Chronicle": [
+ "The {hfAdj} Chronicle of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Close": [
   "high-fantasy"
  ],
- "The {hfAdj} Company": [
+ "The {hfAdj} Company of {town}": [
   "high-fantasy"
  ],
- "The {hfAdj} Conclave": [
-  "high-fantasy"
- ],
- "The {hfAdj} Council": [
+ "The {hfAdj} Conclave of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Council Hall": [
   "high-fantasy"
  ],
+ "The {hfAdj} Council of {town}": [
+  "high-fantasy"
+ ],
  "The {hfAdj} Counties": [
   "high-fantasy"
  ],
- "the {hfAdj} Court": [
+ "the {hfAdj} Court of {sacredLand}": [
   "high-fantasy"
  ],
- "The {hfAdj} Court": [
+ "The {hfAdj} Court of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Cove": [
   "high-fantasy"
  ],
- "the {hfAdj} Crown": [
+ "The {hfAdj} Crown of {town}": [
   "high-fantasy"
  ],
- "The {hfAdj} Crown": [
+ "The {hfAdj} Day of {god}": [
   "high-fantasy"
  ],
  "The {hfAdj} Downs": [
@@ -6307,22 +7414,19 @@
  "The {hfAdj} Edge": [
   "high-fantasy"
  ],
- "The {hfAdj} Expedition": [
+ "The {hfAdj} Expedition from {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Eyot": [
   "high-fantasy"
  ],
- "The {hfAdj} Faction": [
+ "The {hfAdj} Faction of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Falls": [
   "high-fantasy"
  ],
  "The {hfAdj} Farmstead": [
-  "high-fantasy"
- ],
- "The {hfAdj} Festival": [
   "high-fantasy"
  ],
  "The {hfAdj} Field": [
@@ -6334,7 +7438,7 @@
  "The {hfAdj} Forest": [
   "high-fantasy"
  ],
- "The {hfAdj} Gang": [
+ "The {hfAdj} Gang of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Glade": [
@@ -6343,19 +7447,19 @@
  "The {hfAdj} Grange": [
   "high-fantasy"
  ],
- "The {hfAdj} Grimoire": [
+ "The {hfAdj} Grimoire of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Grove": [
   "high-fantasy"
  ],
- "The {hfAdj} Guild": [
+ "The {hfAdj} Guild of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Gulf": [
   "high-fantasy"
  ],
- "The {hfAdj} Hand": [
+ "The {hfAdj} Hand of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Head": [
@@ -6370,7 +7474,7 @@
  "The {hfAdj} House": [
   "high-fantasy"
  ],
- "The {hfAdj} Hunt": [
+ "The {hfAdj} Hunt of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Isle": [
@@ -6379,10 +7483,10 @@
  "The {hfAdj} Islet": [
   "high-fantasy"
  ],
- "The {hfAdj} Knife": [
+ "The {hfAdj} Knife of {town}": [
   "high-fantasy"
  ],
- "The {hfAdj} Knights": [
+ "The {hfAdj} Knights of {town}": [
   "high-fantasy"
  ],
  "the {hfAdj} Ladle": [
@@ -6391,16 +7495,16 @@
  "The {hfAdj} Lake": [
   "high-fantasy"
  ],
- "The {hfAdj} Legion": [
+ "The {hfAdj} Legion of {town}": [
   "high-fantasy"
  ],
- "The {hfAdj} Lore": [
+ "The {hfAdj} Lore of {town}": [
   "high-fantasy"
  ],
  "the {hfAdj} Majesty": [
   "high-fantasy"
  ],
- "The {hfAdj} Marches": [
+ "The {hfAdj} Marches of {place}": [
   "high-fantasy"
  ],
  "The {hfAdj} Marsh": [
@@ -6418,13 +7522,13 @@
  "The {hfAdj} Mountains": [
   "high-fantasy"
  ],
- "the {hfAdj} One": [
+ "the {hfAdj} One of the {sacredLand}": [
   "high-fantasy"
  ],
- "The {hfAdj} Order": [
+ "The {hfAdj} Order of {town}": [
   "high-fantasy"
  ],
- "The {hfAdj} Pack": [
+ "The {hfAdj} Pack of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Peak": [
@@ -6448,7 +7552,7 @@
  "The {hfAdj} Ridge": [
   "high-fantasy"
  ],
- "The {hfAdj} Ring": [
+ "The {hfAdj} Ring of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Road": [
@@ -6457,7 +7561,7 @@
  "The {hfAdj} Rock": [
   "high-fantasy"
  ],
- "The {hfAdj} Sanctuary": [
+ "The {hfAdj} Sanctuary of {place}": [
   "high-fantasy"
  ],
  "The {hfAdj} Sea": [
@@ -6478,9 +7582,6 @@
  "The {hfAdj} Standard": [
   "high-fantasy"
  ],
- "the {hfAdj} Star": [
-  "high-fantasy"
- ],
  "The {hfAdj} Statue": [
   "high-fantasy"
  ],
@@ -6499,7 +7600,7 @@
  "The {hfAdj} Trade Road": [
   "high-fantasy"
  ],
- "The {hfAdj} Trading Company": [
+ "The {hfAdj} Trading Company of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Uplands": [
@@ -6517,31 +7618,22 @@
  "the {hfAdj} Wayfarer": [
   "high-fantasy"
  ],
- "the {hfFolk}": [
-  "high-fantasy"
- ],
  "The {hfFolk} War": [
   "high-fantasy"
  ],
- "the {hfFolk}'s Lantern": [
+ "the {hfFolk}'s {colour} Lantern": [
   "high-fantasy"
  ],
  "the {hfMark} Altar": [
   "high-fantasy"
  ],
- "The {hfMark} Annals": [
-  "high-fantasy"
- ],
  "The {hfMark} Assembly": [
   "high-fantasy"
  ],
- "The {hfMark} Banner-Lands": [
+ "The {hfMark} Banner-Lands of {place}": [
   "high-fantasy"
  ],
- "The {hfMark} Blades": [
-  "high-fantasy"
- ],
- "The {hfMark} Codex": [
+ "The {hfMark} Blades of {town}": [
   "high-fantasy"
  ],
  "The {hfMark} Hall": [
@@ -6550,7 +7642,7 @@
  "The {hfMark} Heights": [
   "high-fantasy"
  ],
- "The {hfMark} Host": [
+ "The {hfMark} Host of {town}": [
   "high-fantasy"
  ],
  "The {hfMark} Lands": [
@@ -6568,10 +7660,7 @@
  "The {hfMark} Sea": [
   "high-fantasy"
  ],
- "The {hfMark} See": [
-  "high-fantasy"
- ],
- "The {hfMark} Stone": [
+ "The {hfMark} See of {place}": [
   "high-fantasy"
  ],
  "The {hfMark} Wood": [
@@ -6587,9 +7676,6 @@
   "high-fantasy"
  ],
  "the {hfOwner:poss} Rest": [
-  "high-fantasy"
- ],
- "the {hfOwner}": [
   "high-fantasy"
  ],
  "The {mythBeast:poss} Waste": [
@@ -6608,6 +7694,21 @@
   "steampunk"
  ],
  "The {seaMonster:poss} Deep": [
+  "high-fantasy"
+ ],
+ "The {town} Conclave": [
+  "high-fantasy"
+ ],
+ "The {town} Expedition": [
+  "high-fantasy"
+ ],
+ "The {town} Gang": [
+  "high-fantasy"
+ ],
+ "The {town} Lodge": [
+  "high-fantasy"
+ ],
+ "The {town} Thieves": [
   "high-fantasy"
  ],
  "the Aether and Anchor": [
@@ -6907,10 +8008,10 @@
  "The Charter of Unwritten Seas": [
   "high-fantasy"
  ],
- "The Chartered Company of Merry Pedlars": [
+ "The Chartered Company of {town}": [
   "high-fantasy"
  ],
- "The Chartered Company of the {hfFolk}": [
+ "The Chartered Company of Merry Pedlars": [
   "high-fantasy"
  ],
  "The Cheerful Dagger Club": [
@@ -7925,9 +9026,6 @@
  "The Lodge of Broken Oaths": [
   "high-fantasy"
  ],
- "The Lodge of the {hfFolk}": [
-  "high-fantasy"
- ],
  "The Long Night of Kings": [
   "high-fantasy"
  ],
@@ -8411,7 +9509,7 @@
  "The Seekers of the Moving Door": [
   "high-fantasy"
  ],
- "the Seven {hfFolk}": [
+ "the Seven of {sacredLand}": [
   "high-fantasy"
  ],
  "The Shifting Barrows": [
@@ -8649,9 +9747,6 @@
   "high-fantasy"
  ],
  "the Temple Seen Only by Moonlight": [
-  "high-fantasy"
- ],
- "The Thieves of the {hfFolk}": [
   "high-fantasy"
  ],
  "The Thieves Who Steal Echoes": [
@@ -8934,6 +10029,15 @@
  "The Wyrmbone Carvers": [
   "high-fantasy"
  ],
+ "Thunder Beast Inn": [
+  "high-fantasy"
+ ],
+ "Thunder Beast Shrine": [
+  "high-fantasy"
+ ],
+ "Thunder Beast Statue": [
+  "high-fantasy"
+ ],
  "Thunder Falls": [
   "high-fantasy"
  ],
@@ -8988,7 +10092,25 @@
  "Toadstool Lane": [
   "high-fantasy"
  ],
+ "Tokoloshe Hall": [
+  "high-fantasy"
+ ],
+ "Tokoloshe Lane": [
+  "high-fantasy"
+ ],
+ "Tokoloshe Tavern": [
+  "high-fantasy"
+ ],
  "Tomb of the {hfFolk}": [
+  "high-fantasy"
+ ],
+ "Tortoise Trickster Green": [
+  "high-fantasy"
+ ],
+ "Tortoise Trickster Rest": [
+  "high-fantasy"
+ ],
+ "Tortoise Trickster Stone": [
   "high-fantasy"
  ],
  "Transactions of the {town} {society} / Proceedings of the {town} {society}": [
@@ -9010,6 +10132,24 @@
   "high-fantasy"
  ],
  "Treasure Guardian's Road": [
+  "high-fantasy"
+ ],
+ "Treasure Serpent Inn": [
+  "high-fantasy"
+ ],
+ "Treasure Serpent Shrine": [
+  "high-fantasy"
+ ],
+ "Treasure Serpent Statue": [
+  "high-fantasy"
+ ],
+ "Tree Spirit Inn": [
+  "high-fantasy"
+ ],
+ "Tree Spirit Shrine": [
+  "high-fantasy"
+ ],
+ "Tree Spirit Statue": [
   "high-fantasy"
  ],
  "Trickster Goblin": [
@@ -9324,6 +10464,15 @@
  "Valkyrie": [
   "high-fantasy"
  ],
+ "Valkyrie Pillar": [
+  "high-fantasy"
+ ],
+ "Valkyrie Quarter": [
+  "high-fantasy"
+ ],
+ "Valkyrie Tower": [
+  "high-fantasy"
+ ],
  "Valkyrie's": [
   "high-fantasy"
  ],
@@ -9340,6 +10489,15 @@
   "high-fantasy"
  ],
  "Vanishing Lake": [
+  "high-fantasy"
+ ],
+ "Vermilion Bird Inn": [
+  "high-fantasy"
+ ],
+ "Vermilion Bird Shrine": [
+  "high-fantasy"
+ ],
+ "Vermilion Bird Statue": [
   "high-fantasy"
  ],
  "Voice of the {hfFolk}": [
@@ -9412,13 +10570,13 @@
  "Water Bull's Muir": [
   "high-fantasy"
  ],
- "Water Dog Fen": [
-  "high-fantasy"
- ],
  "Water Dog Field": [
   "high-fantasy"
  ],
  "Water Dog Knoll": [
+  "high-fantasy"
+ ],
+ "Water Dog Marsh": [
   "high-fantasy"
  ],
  "Water Dog Rest": [
@@ -9472,10 +10630,19 @@
  "Water Horse Inlet": [
   "high-fantasy"
  ],
+ "Water Horse Pillar": [
+  "high-fantasy"
+ ],
+ "Water Horse Quarter": [
+  "high-fantasy"
+ ],
  "Water Horse Rest": [
   "high-fantasy"
  ],
  "Water Horse Rock": [
+  "high-fantasy"
+ ],
+ "Water Horse Tower": [
   "high-fantasy"
  ],
  "Water Horse Way": [
@@ -9514,22 +10681,43 @@
  "Water Maiden's Stream": [
   "high-fantasy"
  ],
+ "Water Man Pillar": [
+  "high-fantasy"
+ ],
+ "Water Man Quarter": [
+  "high-fantasy"
+ ],
+ "Water Man Tower": [
+  "high-fantasy"
+ ],
  "Water Monster Acre": [
+  "high-fantasy"
+ ],
+ "Water Monster Hall": [
+  "high-fantasy"
+ ],
+ "Water Monster Lane": [
   "high-fantasy"
  ],
  "Water Monster Plain": [
   "high-fantasy"
  ],
- "Water Mother": [
+ "Water Monster Tavern": [
   "high-fantasy"
  ],
- "Water Mother Down": [
+ "Water Mother": [
   "high-fantasy"
  ],
  "Water Mother Heath": [
   "high-fantasy"
  ],
+ "Water Mother Hill": [
+  "high-fantasy"
+ ],
  "Water Mother Lake": [
+  "high-fantasy"
+ ],
+ "Water Mother Pool": [
   "high-fantasy"
  ],
  "Water Mother Range": [
@@ -9542,9 +10730,6 @@
   "high-fantasy"
  ],
  "Water Mother Statue": [
-  "high-fantasy"
- ],
- "Water Mother Tarn": [
   "high-fantasy"
  ],
  "Water Mother's": [
@@ -9842,6 +11027,24 @@
  "Wild Man": [
   "high-fantasy"
  ],
+ "Wild Man Hall": [
+  "high-fantasy"
+ ],
+ "Wild Man Inn": [
+  "high-fantasy"
+ ],
+ "Wild Man Lane": [
+  "high-fantasy"
+ ],
+ "Wild Man Shrine": [
+  "high-fantasy"
+ ],
+ "Wild Man Statue": [
+  "high-fantasy"
+ ],
+ "Wild Man Tavern": [
+  "high-fantasy"
+ ],
  "Wild Man's Grove": [
   "high-fantasy"
  ],
@@ -9851,6 +11054,9 @@
  "Will-o'-the-Wisp Fen": [
   "high-fantasy"
  ],
+ "Will-o'-the-Wisp Inn": [
+  "high-fantasy"
+ ],
  "Will-o'-the-Wisp Marsh": [
   "high-fantasy"
  ],
@@ -9858,6 +11064,12 @@
   "high-fantasy"
  ],
  "Will-o'-the-Wisp Moor": [
+  "high-fantasy"
+ ],
+ "Will-o'-the-Wisp Shrine": [
+  "high-fantasy"
+ ],
+ "Will-o'-the-Wisp Statue": [
   "high-fantasy"
  ],
  "Wind": [
@@ -9896,10 +11108,22 @@
  "Wind Horse Waste": [
   "high-fantasy"
  ],
+ "Wind Spirit Inn": [
+  "high-fantasy"
+ ],
+ "Wind Spirit Shrine": [
+  "high-fantasy"
+ ],
+ "Wind Spirit Statue": [
+  "high-fantasy"
+ ],
  "Winged": [
   "high-fantasy"
  ],
  "Winged Horse": [
+  "high-fantasy"
+ ],
+ "Winged Horse Crag": [
   "high-fantasy"
  ],
  "Winged Horse Flat": [
@@ -9929,13 +11153,19 @@
  "Winged Horse Path": [
   "high-fantasy"
  ],
- "Winged Horse Tor": [
-  "high-fantasy"
- ],
  "Winged Horse Walk": [
   "high-fantasy"
  ],
  "Winged Horse Waste": [
+  "high-fantasy"
+ ],
+ "Winged Serpent Hall": [
+  "high-fantasy"
+ ],
+ "Winged Serpent Lane": [
+  "high-fantasy"
+ ],
+ "Winged Serpent Tavern": [
   "high-fantasy"
  ],
  "Wishing-Stone": [
@@ -10043,6 +11273,15 @@
  "Wood Sprite Tower": [
   "high-fantasy"
  ],
+ "Wood Wife Pillar": [
+  "high-fantasy"
+ ],
+ "Wood Wife Quarter": [
+  "high-fantasy"
+ ],
+ "Wood Wife Tower": [
+  "high-fantasy"
+ ],
  "Wood-Chopper Supreme": [
   "high-fantasy"
  ],
@@ -10136,6 +11375,15 @@
   "high-fantasy"
  ],
  "Wyvern": [
+  "high-fantasy"
+ ],
+ "Wyvern Pillar": [
+  "high-fantasy"
+ ],
+ "Wyvern Quarter": [
+  "high-fantasy"
+ ],
+ "Wyvern Tower": [
   "high-fantasy"
  ],
  "Yaksha": [
