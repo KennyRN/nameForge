@@ -85,7 +85,16 @@ function fillFromPools(module, culture, lists, nt) {
       nt[Number(k)].push(tag);
     }
   };
-  take(pools.pre, () => ["AN", "MD", "EM"].filter((e) => offer.includes(e)).every((e) => eraCount(lists, nt, e) >= 6));
+  // Tidy-up after brief 8 5D: the shared epithet pool is Old English heroic verse ("Giver of Rings", "Hall-Builder", "Peace-Weaver"). The 6b, 6c and 6d cultures
+  // pass over those words and draw plain deeds and looks of their own pool in their place, so an Indian or Aztec ruler is not a ring-giver of the mead hall.
+  const NORTHERN_HEROIC = /Giver of Rings|Hall-Builder|Peace-Weaver|Spear-Breaker|Oath-Keeper|Winter-Born|Hawk-Master|Long-Shanks/;
+  // Nor a beast the land never had: no horse in the Americas or Polynesia before contact, no bear south of the Sahara or in Egypt.
+  const NO_HORSE = ["aztec", "maya", "andean", "polynesian"], NO_BEAR = ["egyptian", "ethiopian", "bantu", "west-african", "polynesian"];
+  const unknownBeast = (w) => (NO_HORSE.includes(culture) && /Horse/.test(w)) || (NO_BEAR.includes(culture) && /Bear\b/.test(w));
+  // As with "Stone Circle" (brief 6d fixes §2), each word passed over takes a plain word in its place, so the pool keeps its length and every other word its position.
+  let swap = 0;
+  const worldPre = () => pools.pre.map((w) => (NORTHERN_HEROIC.test(w) || unknownBeast(w) ? pools.preWorld[swap++ % pools.preWorld.length] : w));
+  take(own && module === "epithets" ? worldPre() : pools.pre, () => ["AN", "MD", "EM"].filter((e) => offer.includes(e)).every((e) => eraCount(lists, nt, e) >= 6));
   take(pools.mod, () => ["ST", "MO"].filter((e) => offer.includes(e)).every((e) => eraCount(lists, nt, e) >= 6));
   take(pools.fant, () => fantasticCount(nt) >= 3);
 }
