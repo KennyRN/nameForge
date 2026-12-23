@@ -10,6 +10,12 @@ import PEOPLE from "./data/people.json";
  * "Mills's Spear") keeps 's unless "the" or "of" shows it is the noun.
  */
 const PLURAL_NOUNS = "Ancestors|Baboons|Bats|Books|Chicks|Chiefs|Clouds|Councils|Crossroads|Eagles|Embers|Emperors|Farmers|Fathers|Fields|Founders|Gallows|Gods|Herbs|Herders|Herds|Hummingbirds|Jarls|Kings|Lands|Letters|Lords|Masks|Orchards|Origins|Passes|Peasants|Pilgrims|Rains|Railways|Rapids|Reeds|Regiments|Sages|Saints|Seasons|Settlers|Shrines|Stars|Storms|Tapirs|Thresholds|Tides|Towns|Voyages|Wars|Waters|Weavers|Wells";
+/** Given names, which stay singular whatever they end in ("the Blessed Agnes's Bridge"). */
+const PERSON_NAMES = new Set(
+  Object.values((PEOPLE as unknown as { cultures: Record<string, Record<string, Record<string, unknown>>> }).cultures).flatMap((periods) =>
+    Object.values(periods).flatMap((t) => ["male", "female", "regnalMale", "regnalFemale", "holy", "surnames"].flatMap((k) => (Array.isArray(t[k]) ? (t[k] as unknown[]).map((e) => (Array.isArray(e) ? String(e[0]) : String(e))) : []))),
+  ),
+);
 const SURNAMES = new Set(
   Object.values((PEOPLE as unknown as { cultures: Record<string, Record<string, { surnames?: [string][] }>> }).cultures).flatMap((periods) => Object.values(periods).flatMap((t) => (t.surnames ?? []).map((e) => e[0]))),
 );
@@ -130,8 +136,8 @@ export function grammarFix(text: string): string {
   // "The Gang of Market", "The Dark Court of Lake": a common noun that ends a name after "of" takes "the" ("Year of Frost" is a season, and stands).
   out = out.replace(/\bof (Lake|Sky|Coast|Forest|Mountain|Sea|River|Hearth|Market|Moon|Sun)$/, "of the $1");
   out = pluralApostrophes(out);
-  // 5D: a plural after "the" or a number takes an apostrophe alone ("River of the Lions' Holy Rock", "Three Herons' Spring"), a plural being one that ends in -s after any letter but s, i, u, a or o ("the Ibis's", "the Negus's" and "Diodoros's" are singular and stand); a name that opens with "The" is left alone ("The Ras's Troops").
-  out = out.replace(/\b(the|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Twelve|Hundred|Thousand) ((?:[A-Z][a-z]+ )*?[A-Z][a-z]*[^\Wsiuao])s's(?![\p{L}])/gu, "$1 $2s'");
+  // 5D: a plural after "the" or a number takes an apostrophe alone ("River of the Lions' Holy Rock", "Three Herons' Spring"), a plural being one that ends in -s after any letter but s, i, u, a or o ("the Ibis's", "the Negus's" and "Diodoros's" are singular and stand, as is any given name or surname: "the Blessed Agnes's Bridge"); a name that opens with "The" is left alone ("The Ras's Troops").
+  out = out.replace(/\b(the|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Twelve|Hundred|Thousand) ((?:[A-Z][a-z]+ )*?)([A-Z][a-z]*[^\Wsiuao]s)'s(?![\p{L}])/gu, (m, lead: string, before: string, noun: string) => (PERSON_NAMES.has(noun) ? m : `${lead} ${before}${noun}'`));
   if (/'s\b|s'(?= )/.test(out)) {
     if (STACKED_POSSESSIVES.test(out)) out = outerToOf(out);
     out = out.replace(/\b([A-Z][a-z]*(?:ies|ves))'s\b/g, (m, w: string) => (POSSESSIVE_SURNAMES.has(w) ? m : `${w}'`));
