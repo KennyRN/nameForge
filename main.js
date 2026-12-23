@@ -67285,6 +67285,11 @@ function withoutFantasy(options) {
 
 // src/grammarFix.ts
 var PLURAL_NOUNS = "Ancestors|Baboons|Bats|Books|Chicks|Chiefs|Clouds|Councils|Crossroads|Eagles|Embers|Emperors|Farmers|Fathers|Fields|Founders|Gallows|Gods|Herbs|Herders|Herds|Hummingbirds|Jarls|Kings|Lands|Letters|Lords|Masks|Orchards|Origins|Passes|Peasants|Pilgrims|Rains|Railways|Rapids|Reeds|Regiments|Sages|Saints|Seasons|Settlers|Shrines|Stars|Storms|Tapirs|Thresholds|Tides|Towns|Voyages|Wars|Waters|Weavers|Wells";
+var PERSON_NAMES = new Set(
+  Object.values(people_default.cultures).flatMap(
+    (periods) => Object.values(periods).flatMap((t) => ["male", "female", "regnalMale", "regnalFemale", "holy", "surnames"].flatMap((k) => Array.isArray(t[k]) ? t[k].map((e) => Array.isArray(e) ? String(e[0]) : String(e)) : []))
+  )
+);
 var SURNAMES = new Set(
   Object.values(people_default.cultures).flatMap((periods) => Object.values(periods).flatMap((t) => {
     var _a9;
@@ -67369,7 +67374,7 @@ function grammarFix(text) {
   let out = dropOwner(sayOnce(text.replace(/\bHoly Holy Ghost\b/g, "Holy Cross")), UNRECORDED);
   out = out.replace(/\bof (Lake|Sky|Coast|Forest|Mountain|Sea|River|Hearth|Market|Moon|Sun)$/, "of the $1");
   out = pluralApostrophes(out);
-  out = out.replace(/\b(the|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Twelve|Hundred|Thousand) ((?:[A-Z][a-z]+ )*?[A-Z][a-z]*[^\Wsiuao])s's(?![\p{L}])/gu, "$1 $2s'");
+  out = out.replace(/((?<=\S )the|\b(?:Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Twelve|Hundred|Thousand)) ((?:[A-Z][a-z]+ )*?)([A-Z][a-z]*[^\Wsiuao]s)'s(?![\p{L}])/gu, (m, lead, before, noun) => PERSON_NAMES.has(noun) ? m : `${lead} ${before}${noun}'`);
   if (/'s\b|s'(?= )/.test(out)) {
     if (STACKED_POSSESSIVES.test(out)) out = outerToOf(out);
     out = out.replace(/\b([A-Z][a-z]*(?:ies|ves))'s\b/g, (m, w) => POSSESSIVE_SURNAMES.has(w) ? m : `${w}'`);
