@@ -369,26 +369,26 @@ export const FOLKLORE_5A = {
  },
  "nWetMarsh": {
   "portuguese": [
-   "Mermaid Fen!"
+   "Mermaid Marsh!"
   ],
   "aztec": [
-   "Water Dog Fen!",
-   "Mountain Dwarf Fen!"
+   "Water Dog Marsh!",
+   "Mountain Dwarf Marsh!"
   ],
   "chinese": [
-   "Mountain Ghost Fen!"
+   "Mountain Ghost Marsh!"
   ],
   "egyptian": [
-   "Sphinx Mere!"
+   "Sphinx Lake!"
   ],
   "maya": [
-   "Forest Dwarf Fen!"
+   "Forest Dwarf Marsh!"
   ],
   "steppe": [
    "Winged Horse Marsh!"
   ],
   "turkic": [
-   "Phoenix Fen!"
+   "Phoenix Marsh!"
   ]
  },
  "nDesertDune": {
@@ -423,11 +423,11 @@ export const FOLKLORE_5A = {
    "Mountain Ghost Knoll!"
   ],
   "egyptian": [
-   "Sphinx Down!",
-   "Griffin Down!"
+   "Sphinx Hill!",
+   "Griffin Hill!"
   ],
   "ethiopian": [
-   "Forest Giant Down!"
+   "Forest Giant Hill!"
   ],
   "maya": [
    "Forest Dwarf Knoll!"
@@ -442,7 +442,7 @@ export const FOLKLORE_5A = {
    "Phoenix Knoll!"
   ],
   "west-african": [
-   "Water Mother Down!"
+   "Water Mother Hill!"
   ]
  },
  "nMountainPeak": {
@@ -451,21 +451,21 @@ export const FOLKLORE_5A = {
    "Hill Giant Crag!"
   ],
   "chinese": [
-   "Jade Rabbit Tor!"
+   "Jade Rabbit Crag!"
   ],
   "egyptian": [
-   "Griffin Tor!",
-   "Phoenix Tor!"
+   "Griffin Crag!",
+   "Phoenix Crag!"
   ],
   "ethiopian": [
-   "Dragon Tor!"
+   "Dragon Crag!"
   ],
   "maya": [
    "Stone Giant Crag!"
   ],
   "mongol": [
    "Desert Ghost Crag!",
-   "Many-Headed Giant Tor!"
+   "Many-Headed Giant Crag!"
   ],
   "steppe": [
    "Wind Horse Peak!",
@@ -473,10 +473,10 @@ export const FOLKLORE_5A = {
   ],
   "turkic": [
    "Water Fairy Crag!",
-   "Winged Horse Tor!"
+   "Winged Horse Crag!"
   ],
   "west-african": [
-   "Spider Trickster Tor!"
+   "Spider Trickster Crag!"
   ]
  },
  "nRiverLake": {
@@ -491,10 +491,10 @@ export const FOLKLORE_5A = {
    "Mountain Ghost Water!"
   ],
   "egyptian": [
-   "Sphinx Tarn!"
+   "Sphinx Pool!"
   ],
   "ethiopian": [
-   "Forest Giant Tarn!"
+   "Forest Giant Pool!"
   ],
   "maya": [
    "Forest Dwarf Water!"
@@ -511,7 +511,7 @@ export const FOLKLORE_5A = {
    "Water Fairy Water!"
   ],
   "west-african": [
-   "Water Mother Tarn!"
+   "Water Mother Pool!"
   ]
  }
 };

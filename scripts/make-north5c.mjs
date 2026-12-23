@@ -85,7 +85,10 @@ function fillFromPools(module, culture, lists, nt) {
       nt[Number(k)].push(tag);
     }
   };
-  take(pools.pre, () => ["AN", "MD", "EM"].filter((e) => offer.includes(e)).every((e) => eraCount(lists, nt, e) >= 6));
+  // Tidy-up after brief 8 5D: the shared epithet pool is Old English heroic verse ("Giver of Rings", "Hall-Builder", "Peace-Weaver"). The 6b, 6c and 6d cultures
+  // pass over those words and draw plain deeds and looks of their own pool instead, so an Indian or Aztec ruler is not a ring-giver of the mead hall.
+  const NORTHERN_HEROIC = /Giver of Rings|Hall-Builder|Peace-Weaver|Spear-Breaker|Oath-Keeper|Winter-Born|Hawk-Master|Long-Shanks/;
+  take(own && module === "epithets" ? [...pools.pre.filter((w) => !NORTHERN_HEROIC.test(w)), ...(pools.preWorld ?? [])] : pools.pre, () => ["AN", "MD", "EM"].filter((e) => offer.includes(e)).every((e) => eraCount(lists, nt, e) >= 6));
   take(pools.mod, () => ["ST", "MO"].filter((e) => offer.includes(e)).every((e) => eraCount(lists, nt, e) >= 6));
   take(pools.fant, () => fantasticCount(nt) >= 3);
 }
