@@ -74,7 +74,7 @@ export const POOLS = {
     fant: p("0:Tree-Speakers@*|0:Star-Folk@*|0:Mountain Giants@*|1:Dragon Tongue@*|1:Fey Speech@*|2:Elf Wood@*|2:Fey Hollow@*"),
   },
   ships: {
-    pre: p("2:Fair Wind@AN-EM|2:Safe Harbour@AN-EM|2:Good Voyage@AN-EM|2:Sea Queen@AN-EM|2:Wave Dancer@AN-EM|2:Tide Runner@AN-EM|2:Blessing@MD-EM|2:Holy Cross@MD-EM|2:Our Lady's Grace@MD-EM|1:Sea Hawk@AN-EM|1:Sea Stallion@AN-EM|1:Oak Hart@AN-EM|0:Sea Galley@AN-EM|0:Oared Ship@AN-EM"),
+    pre: p("2:Fair Wind@AN-EM|2:Safe Harbour@AN-EM|2:Good Voyage@AN-EM|2:Sea Queen@AN-EM|2:Wave Dancer@AN-EM|2:Tide Runner@AN-EM|2:Blessing@MD-EM|2:Holy Cross@MD-EM|2:Grace@MD-EM|1:Sea Hawk@AN-EM|1:Sea Stallion@AN-EM|1:Oak Hart@AN-EM|0:Sea Galley@AN-EM|0:Oared Ship@AN-EM"),
     mod: p("2:Pioneer@ST-MO|2:Progress@ST-MO|2:Industry@ST-MO|2:Enterprise@ST-MO|2:Ocean Spray@ST-MO|2:Morning Star@ST-MO|2:Brave Endeavour@ST-MO|2:Steam Queen@ST-MO|1:Steam Lion@ST-MO|1:Iron Gannet@ST-MO|1:Silver Herring@ST-MO|0:Motor Vessel@MO|0:Tug@ST-MO"),
     fant: p("2:Deep Ghost@*|2:Mist Walker@*|1:Kraken@*|1:Leviathan@*|0:Sky Galley@*|0:Wraith Ship@*"),
   },

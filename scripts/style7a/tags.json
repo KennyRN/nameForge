@@ -59,7 +59,7 @@
  "{hfAdj} Bow of {town}": [
   "high-fantasy"
  ],
- "{hfAdj} Crown": [
+ "{hfAdj} Coin of {town}": [
   "high-fantasy"
  ],
  "{hfAdj} Edge of {town}": [
@@ -71,7 +71,7 @@
  "{hfAdj} Lord": [
   "high-fantasy"
  ],
- "{hfAdj} Note": [
+ "{hfAdj} Note of {town}": [
   "high-fantasy"
  ],
  "{hfAdj}vale": [
@@ -89,7 +89,7 @@
  "{hfMark} Beck": [
   "high-fantasy"
  ],
- "{hfMark} Bond": [
+ "{hfMark} Bond of {town}": [
   "high-fantasy"
  ],
  "{hfMark} Cascade": [
@@ -152,7 +152,7 @@
  "{hfMark} Lea": [
   "high-fantasy"
  ],
- "{hfMark} Mark": [
+ "{hfMark} Mark of {town}": [
   "high-fantasy"
  ],
  "{hfMark} Market": [
@@ -389,7 +389,7 @@
  "{hfOwner:poss} Parish": [
   "high-fantasy"
  ],
- "{hfOwner:poss} Penny": [
+ "{hfOwner:poss} Penny of {town}": [
   "high-fantasy"
  ],
  "{hfOwner:poss} Pillar": [
@@ -1450,7 +1450,7 @@
  "Cog Alley": [
   "steampunk"
  ],
- "Coinage of the {hfFolk}": [
+ "{town} Coinage of the {hfFolk}": [
   "high-fantasy"
  ],
  "Colossus of {deity}": [
@@ -5327,7 +5327,7 @@
  "Nixie's Tarn": [
   "high-fantasy"
  ],
- "Note of the {hfFolk}": [
+ "{town} Note of the {hfFolk}": [
   "high-fantasy"
  ],
  "Note of Unwritten Value": [
@@ -7579,7 +7579,7 @@
  "The {hfAdj} Square": [
   "high-fantasy"
  ],
- "The {hfAdj} Standard": [
+ "The {hfAdj} Standard of {town}": [
   "high-fantasy"
  ],
  "The {hfAdj} Statue": [
@@ -7651,7 +7651,7 @@
  "the {hfMark} Lantern": [
   "high-fantasy"
  ],
- "The {hfMark} Mint": [
+ "The {hfMark} Mint of {town}": [
   "high-fantasy"
  ],
  "The {hfMark} Sands": [

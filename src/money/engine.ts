@@ -4,7 +4,7 @@
 // vocabulary packs); places, realms and figures from the route engine, saints and companies from group
 // names, animals from bynames. No Obsidian imports.
 
-import { WordSpread } from "../styleFaults";
+import { phraseAfterPreposition, WordSpread } from "../styleFaults";
 import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
@@ -675,8 +675,8 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
     case "goodsAnimal":
       return listWord(ctx, MONEY_DATA.lists.goodsAnimal);
   }
-  // Batch 7b: the shared pools of space opera and science fiction (soAdj, sfMark…).
-  if (/^s[of](?:Adj|Owner|Folk|Mark|Code)$/.test(name)) {
+  // Batches 7a-2 and 7b: the styles' shared pools (hfAdj, soFolk, sfMark…).
+  if (/^(?:hf|so|sf)(?:Adj|Owner|Folk|Mark|Code)$/.test(name)) {
     const w = fromPool(ctx, name)?.w;
     return w === undefined ? undefined : mod === "poss" ? groupPossessive(w, false) : w;
   }
@@ -734,6 +734,8 @@ function cultureFactor(ctx: Ctx, s: MoneyShape): number {
   if (namesSaint(s.p)) return saintsAllowed(ctx.saintCulture, ctx.era) ? (DUTCH_AMERICAN.has(ctx.saintCulture) ? 0.3 : 1) : 0;
   return cultureAllowed(s.c, ctx.culture.key, ctx.era) ? 1 : 0;
 }
+
+const PHRASE_PLACE = /\b(?:of|from) (?:Between|Above|Below|Near|Beyond|Under|Beside|Behind|Within|Among)\b|\bBetween the\b/;
 
 function shapeWeight(ctx: Ctx, s: MoneyShape): number {
   if (s.e && !s.e.includes(ctx.era)) return 0;
@@ -1155,6 +1157,8 @@ function generateMoneyNamesCore(options: MoneyOptions): MoneyBatch {
     if (counted.length === 1 && /^(Sword|Spear|Axe|Bow|Arrow|Shield|Hammer|Mace|Dagger|Lance|Knife|Club)s?$/i.test(text)) return false;
     if (breaksMoneyWords(text, kind === "goods") || breaksSaintsOrStones(text, base.saintCulture, era)) return false;
     if ((era === "NF" || era === "IS") && hasSpaceBlock(text)) return false;
+    // A place that is a phrase of its own ("Between the Gandra and the Gandakini") fits no coin pattern.
+    if (fantastic && (phraseAfterPreposition(text, { era, fantastic }) || PHRASE_PLACE.test(text))) return false;
     return spread.take(text);
   };
 

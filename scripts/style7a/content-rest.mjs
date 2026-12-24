@@ -14,9 +14,9 @@ export const REST = {
     era: ["The Age of the {beast} of the {hfFolk}|The {hfAdj} Age|Age of {hfMark}", "The Age of Dragons|The Golden Age of Mages;The Age of Ashes|The Long Night of Kings;The Age of Good Soup|The Merry Century;The Age Between Ages|The Backward Years"],
   },
   moneyNames: {
-    coin: ["{hfAdj} Crown|{hfMark} Mark|{hfOwner:poss} Penny", "Dragon Sovereign|Starfire Crown;Hollow Penny|Wyrm Tithe;Merry Farthing|Teapot Groat;Mirror Mark|Echo Penny"],
-    paper: ["{hfAdj} Note|{hfMark} Bond|Note of the {hfFolk}", "Star-Throne Note|Crown Bill of the Dawn;Ashen Debt Note|Hollow Bond;Teapot Promise|Merry IOU;Note of Unwritten Value|The Mirror Bond"],
-    currency: ["The {hfAdj} Standard|Coinage of the {hfFolk}|The {hfMark} Mint", "The Dragon Standard|The Starlit Mint;The Hollow Tithe|The Black Treasury;The Cheerful Mint|The Teapot Standard;The Coin of Tomorrow's Weight|The Unweighed Standard"],
+    coin: ["{hfAdj} Coin of {town}|{hfMark} Mark of {town}|{hfOwner:poss} Penny of {town}", "Dragon Sovereign|Starfire Crown;Hollow Penny|Wyrm Tithe;Merry Farthing|Teapot Groat;Mirror Mark|Echo Penny"],
+    paper: ["{hfAdj} Note of {town}|{hfMark} Bond of {town}|{town} Note of the {hfFolk}", "Star-Throne Note|Crown Bill of the Dawn;Ashen Debt Note|Hollow Bond;Teapot Promise|Merry IOU;Note of Unwritten Value|The Mirror Bond"],
+    currency: ["The {hfAdj} Standard of {town}|{town} Coinage of the {hfFolk}|The {hfMark} Mint of {town}", "The Dragon Standard|The Starlit Mint;The Hollow Tithe|The Black Treasury;The Cheerful Mint|The Teapot Standard;The Coin of Tomorrow's Weight|The Unweighed Standard"],
   },
   deityNames: {
     deity: ["the {hfAdj} One of the {sacredLand}|Lord of the {hfMark} {sacredLand}|the {animal}-Crowned", "the Starfather|the Dawn-Crowned Queen;the Hollow Lord|the Lady of Last Breaths;the Laughing Hearth-Mother|the Jolly Lantern;the Unnamed Hour|the God Who Walks Backward"],

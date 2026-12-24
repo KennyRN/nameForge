@@ -1032,3 +1032,14 @@ test("§11: a plural god takes the OUP apostrophe: the Twins' Bull, Venus's Laur
   for (const n of names) assert.ok(!/Twins's/.test(n), n);
   assert.ok(names.some((n) => /^Venus's /.test(n)));
 });
+
+test("batch 7a-2: high fantasy's own words reach the money (hfAdj, hfMark, hfOwner, hfFolk); no fantastic word reaches a realistic or a sensitive one", () => {
+  const drawn = (culture: string, fantastic: boolean) =>
+    Array.from({ length: 30 }, (_, i) => generateMoneyNames({ culture, era: "MD", fantastic, people: "invented", count: 12, seed: i + 1 }).names)
+      .flat()
+      .filter((n) => /\{hf(?:Adj|Mark|Owner|Folk)/.test(n.shape));
+  const found = drawn("general", true);
+  for (const pool of ["hfAdj", "hfMark", "hfOwner", "hfFolk"]) assert.ok(found.some((n) => n.shape.includes(`{${pool}`)), pool);
+  assert.equal(drawn("general", false).length, 0);
+  for (const culture of ["polynesian", "andean"]) assert.equal(drawn(culture, true).length, 0, culture);
+});

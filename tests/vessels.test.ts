@@ -1,5 +1,6 @@
 // Ships and spacecraft (Ships and spacecraft brief §16).
 import { fantasyClosed } from "../src/fantasyGate";
+import REAL_PLACES from "../src/data/real-places.json";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -330,4 +331,15 @@ test("§14.3: living religions' divine names become [deity]", async () => {
   assert.equal(withDeityPlaceholders("The Maize God's Canoe"), "The Maize [deity]'s Canoe");
   assert.equal(withDeityPlaceholders("Grace of God"), "Grace of [deity]");
   assert.equal(withDeityPlaceholders("Godwin"), "Godwin");
+});
+
+test("no real battle in a craft style, and no ship is named \"of the Our …\"", () => {
+  const battles = new Set(JSON.stringify(REAL_PLACES).match(/(?<="Battle of )[^"]+/g) ?? []);
+  assert.ok(battles.has("Trafalgar") && battles.has("Salamis"));
+  const pool = (VESSEL_DATA.styles as unknown as { key: string; pools?: Record<string, { w: string }[]> }[]).flatMap((s) => s.pools?.battle ?? []).map((e) => e.w);
+  assert.ok(pool.length >= 9);
+  assert.deepEqual(pool.filter((w) => battles.has(w)), []);
+  for (const culture of ["welsh", "german", "indian", "japanese"]) {
+    for (let seed = 1; seed <= 40; seed++) for (const n of generateVesselNames({ module: "ships", culture, count: 12, seed }).names) assert.doesNotMatch(n.text, /\bthe (?:Our|The) /i, `${culture} ${seed}: ${n.text}`);
+  }
 });

@@ -1280,17 +1280,17 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {hero:poss} {hfMark}-String | high-fantasy | 1 | named-things |
 | {hfAdj} Axe of {town} | high-fantasy | 1 | named-things |
 | {hfAdj} Bow of {town} | high-fantasy | 1 | named-things |
-| {hfAdj} Crown | high-fantasy | 1 | money-names |
+| {hfAdj} Coin of {town} | high-fantasy | 1 | money-names |
 | {hfAdj} Edge of {town} | high-fantasy | 1 | named-things |
 | {hfAdj} Gem of {town} | high-fantasy | 1 | named-things |
 | {hfAdj} Lord | high-fantasy | 1 | bynames |
-| {hfAdj} Note | high-fantasy | 1 | money-names |
+| {hfAdj} Note of {town} | high-fantasy | 1 | money-names |
 | {hfAdj}vale | high-fantasy | 1 | bynames |
 | {hfMark} Acre | high-fantasy | 1 | places |
 | {hfMark} Banner of {town} | high-fantasy | 1 | group-names |
 | {hfMark} Bay | high-fantasy | 1 | waters |
 | {hfMark} Beck | high-fantasy | 1 | places |
-| {hfMark} Bond | high-fantasy | 1 | money-names |
+| {hfMark} Bond of {town} | high-fantasy | 1 | money-names |
 | {hfMark} Cascade | high-fantasy | 1 | places |
 | {hfMark} Chapter of {town} | high-fantasy | 1 | group-names |
 | {hfMark} Chartered Company of {town} | high-fantasy | 1 | group-names |
@@ -1311,7 +1311,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {hfMark} Inlet | high-fantasy | 1 | waters |
 | {hfMark} Keep | high-fantasy | 1 | building-names |
 | {hfMark} Lea | high-fantasy | 1 | wilds |
-| {hfMark} Mark | high-fantasy | 1 | money-names |
+| {hfMark} Mark of {town} | high-fantasy | 1 | money-names |
 | {hfMark} Market | high-fantasy | 1 | street-names |
 | {hfMark} Mire | high-fantasy | 1 | wilds |
 | {hfMark} Moor | high-fantasy | 1 | wilds |
@@ -1390,7 +1390,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | {hfOwner:poss} Ness | high-fantasy | 1 | waters |
 | {hfOwner:poss} Paddock | high-fantasy | 1 | places |
 | {hfOwner:poss} Parish | high-fantasy | 1 | places |
-| {hfOwner:poss} Penny | high-fantasy | 1 | money-names |
+| {hfOwner:poss} Penny of {town} | high-fantasy | 1 | money-names |
 | {hfOwner:poss} Pillar | high-fantasy | 1 | wilds |
 | {hfOwner:poss} Plot | high-fantasy | 1 | places |
 | {hfOwner:poss} Point | high-fantasy | 1 | waters |
@@ -1737,7 +1737,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Codex of the Unwritten Spell | high-fantasy | 1 | named-things |
 | Cog | steampunk | 1 | settlement-vocab |
 | Cog Alley | steampunk | 1 | settlement-vocab |
-| Coinage of the {hfFolk} | high-fantasy | 1 | money-names |
+| {town} Coinage of the {hfFolk} | high-fantasy | 1 | money-names |
 | Colossus of {deity} | high-fantasy | 1 | monument-names |
 | Combe of the Piskies | high-fantasy | 1 | north5a |
 | Company of {town} | high-fantasy | 1 | group-names |
@@ -3002,7 +3002,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | Nixie's Brook | high-fantasy | 1 | north5a |
 | Nixie's Stream | high-fantasy | 1 | north5a |
 | Nixie's Tarn | high-fantasy | 2 | north5a |
-| Note of the {hfFolk} | high-fantasy | 1 | money-names |
+| {town} Note of the {hfFolk} | high-fantasy | 1 | money-names |
 | Note of Unwritten Value | high-fantasy | 1 | money-names |
 | Nymph | high-fantasy | 2 | north5a |
 | Nymph Path | high-fantasy | 1 | north5a |
@@ -3740,7 +3740,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The {hfAdj} Shires | high-fantasy | 1 | places |
 | the {hfAdj} Shrine | high-fantasy | 1 | deity-names |
 | The {hfAdj} Square | high-fantasy | 1 | street-names |
-| The {hfAdj} Standard | high-fantasy | 1 | money-names |
+| The {hfAdj} Standard of {town} | high-fantasy | 1 | money-names |
 | The {hfAdj} Statue | high-fantasy | 1 | monument-names |
 | The {hfAdj} Stone | high-fantasy | 2 | monument-names, wilds |
 | the {hfAdj} Tankard | high-fantasy | 1 | inn-names |
@@ -3764,7 +3764,7 @@ Added where the retagging left a culture with fewer than three fantastic words i
 | The {hfMark} Host of {town} | high-fantasy | 1 | group-names |
 | The {hfMark} Lands | high-fantasy | 1 | places |
 | the {hfMark} Lantern | high-fantasy | 1 | inn-names |
-| The {hfMark} Mint | high-fantasy | 1 | money-names |
+| The {hfMark} Mint of {town} | high-fantasy | 1 | money-names |
 | The {hfMark} Sands | high-fantasy | 1 | wilds |
 | The {hfMark} Sea | high-fantasy | 1 | waters |
 | The {hfMark} See of {place} | high-fantasy | 1 | realms |
