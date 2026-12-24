@@ -171,8 +171,9 @@ test("realms: hand-counted cells (words/shapes), counted by hand from realms.jso
   assert.equal(cell("realms", "egyptian"), "41/10", "forms 1 + cultQualExtra 3 + tribal 1, and (brief 6b) the culture's own thirty words and ten shapes");
   assert.equal(cell("realms", "english"), "53/10", "anglo-saxon tribal 1; norman-british forms 2 + tribal 1 + homeland 1, and the batch's own 30 and 10");
   // Entries confined to an era: the weighted forms (era weights above nought), the modifiers and the
-  // ideology words; ST has none because the realms have no steam age (5d: the batch's era words are tagged to the eras the module offers).
-  assert.deepEqual(moduleCoverage(adapterOf("realms")).eras, { AN: 400, MD: 538, EM: 464, ST: 0, MO: 243, NF: 34, IS: 42 }); // Brief 6d: the five cultures of the batch add their realm words, tagged to their eras. Second pass (brief §12): the 6b cultures' timeless words are tagged to the eras they stand in, and Aurora left the Scandinavian orders;  Anglo-Saxon adds its own realms words (sibling-distinctness brief); batch 6b adds its eight cultures' and the mixes' era words
+  // ideology words (5d: the batch's era words are tagged to the eras the module offers). Batch 7c gives the realms a steam age: an entry that now
+  // fits five eras or more reads as open and leaves the count, so the other eras fall by up to 12, and no entry is lost.
+  assert.deepEqual(moduleCoverage(adapterOf("realms")).eras, { AN: 399, MD: 535, EM: 452, ST: 18, MO: 232, NF: 25, IS: 30 }); // Brief 6d: the five cultures of the batch add their realm words, tagged to their eras. Second pass (brief §12): the 6b cultures' timeless words are tagged to the eras they stand in, and Aurora left the Scandinavian orders;  Anglo-Saxon adds its own realms words (sibling-distinctness brief); batch 6b adds its eight cultures' and the mixes' era words
 });
 
 test("every module in the lens has an adapter and reports, none left 'not yet reported'", () => {

@@ -12,18 +12,18 @@ const D = (lens as unknown as { distinctness: StyleLimits }).distinctness;
 /** Mean share, in percent, of a culture's names that the two worlds have in common; and the pairs of cultures over the style limits in each world. */
 export interface FutureRecord { worldsShare: number; spaceOperaPairs: number; scienceFictionPairs: number }
 
-const ROOT = process.env.NAMEFORGE_ROOT ?? process.cwd();
+export const ROOT = process.env.NAMEFORGE_ROOT ?? process.cwd();
 const FILE = join(ROOT, "tests", "fixtures", "style7b-limits.json");
-const SEEDS = Array.from({ length: 10 }, (_, i) => i + 1);
+export const SEEDS = Array.from({ length: 10 }, (_, i) => i + 1);
 /** The kit is made of the other modules' names, and Rivers' realistic names are its towns' own. */
-const LEFT_OUT = ["settlementKit", "riverNames"];
+export const LEFT_OUT = ["settlementKit", "riverNames"];
 /** Cultures whose fantasy routes are closed draw the same names in both worlds by rule. */
-const CLOSED = new Set(["polynesian", "andean", "hawaiian"]);
+export const CLOSED = new Set(["polynesian", "andean", "hawaiian"]);
 
 const isSibling = (module: string, a: string, b: string): boolean =>
   D.siblings.some(([x, y]) => (x === a && y === b) || (x === b && y === a)) || (D.styleSiblingsExtra.modules.includes(module) && D.styleSiblingsExtra.cultures.includes(a) && D.styleSiblingsExtra.cultures.includes(b));
 
-function pairsOver(m: Measured, module: string): number {
+export function pairsOver(m: Measured, module: string): number {
   const core = new Set(D.general);
   const cs = Object.keys(m.names[module] ?? {}).filter((c) => core.has(c));
   let over = 0;

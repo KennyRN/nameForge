@@ -68,13 +68,16 @@ export function groupTraditionFor(culture: string): string {
   return REALM_DATA.tribal[culture] ?? "general";
 }
 
-/** §3: the realms era for a route era (the steam age reads as modern). */
-export function realmEraFor(era: RouteEra): string {
-  return (REALM_ERAS.find((e) => e.code === era) ?? REALM_ERAS.find((e) => e.code === "MO")!).key;
+/** §3: the realms era for a route era (a realistic steam age reads as modern, as it did before realms had a steam age; batch 7c). */
+export function realmEraFor(era: RouteEra, fantastic = false): string {
+  return (REALM_ERAS.find((e) => e.code === era && (era !== "ST" || fantastic)) ?? REALM_ERAS.find((e) => e.code === "MO")!).key;
 }
 
-/** GN's genre for a route era: fantasy before the steam age, modern to the modern era, sci-fi after. */
-export function groupGenreFor(era: RouteEra): "fantasy" | "modern" | "scifi" {
+/** GN's genre for a route era: fantasy before the steam age, modern to the modern era, sci-fi after. `steampunk` (batch 7c), for the modules that have that genre, is the steam age's fantastic world. */
+export function groupGenreFor(era: RouteEra): "fantasy" | "modern" | "scifi";
+export function groupGenreFor(era: RouteEra, steampunk: boolean): "fantasy" | "steam" | "modern" | "scifi";
+export function groupGenreFor(era: RouteEra, steampunk = false): "fantasy" | "steam" | "modern" | "scifi" {
+  if (era === "ST" && steampunk) return "steam";
   const setting = routeSetting(era, false);
   return setting === "SF" ? "scifi" : setting === "MR" || setting === "MF" ? "modern" : "fantasy";
 }
@@ -183,7 +186,7 @@ export function buildContext(o: ContextOptions, rng: () => number): SettlementCo
   if (!(o.village && rng() < 0.5)) {
     const r = generateRealmNames({ signature: false,
       culture: o.culture,
-      era: realmEraFor(o.era),
+      era: realmEraFor(o.era, o.fantastic),
       genre: groupGenreFor(o.era),
       fantastic: o.fantastic,
       character: isFuture(o.era) ? undefined : "territorial",

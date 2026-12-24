@@ -6173,6 +6173,291 @@
     "{joNoun} of {star}",
     "The {joAdj} {beast}"
    ]
+  },
+  {
+   "key": "stsmog",
+   "label": "smog and iron",
+   "settings": [
+    "MF",
+    "FH"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Coal smoke, bad boilers and hard masters",
+   "tone": "grim",
+   "name": [
+    {
+     "w": "Widow of the Works"
+    },
+    {
+     "w": "No Coal for the Poor"
+    },
+    {
+     "w": "The Last Shift"
+    },
+    {
+     "w": "Ashes and Interest"
+    },
+    {
+     "w": "The Stoker's Curse"
+    },
+    {
+     "w": "Paid in Smoke"
+    }
+   ],
+   "pools": {
+    "smAdj": [
+     {
+      "w": "Scalded"
+     },
+     {
+      "w": "Rusted"
+     },
+     {
+      "w": "Condemned"
+     },
+     {
+      "w": "Soot-Black"
+     },
+     {
+      "w": "Fog-Drowned"
+     },
+     {
+      "w": "Smoke-Choked"
+     },
+     {
+      "w": "Iron-Ribbed"
+     },
+     {
+      "w": "Bankrupt"
+     }
+    ],
+    "smNoun": [
+     {
+      "w": "Baron"
+     },
+     {
+      "w": "Stoker"
+     },
+     {
+      "w": "Furnace"
+     },
+     {
+      "w": "Chimney"
+     },
+     {
+      "w": "Undertaker"
+     },
+     {
+      "w": "Boiler"
+     },
+     {
+      "w": "Widow"
+     },
+     {
+      "w": "Foreman"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{smAdj} {smNoun}",
+    "{smNoun} of the Lost Miners",
+    "The {smAdj} {beast}",
+    "{womanName:poss} {smNoun}"
+   ]
+  },
+  {
+   "key": "stcontraption",
+   "label": "contraption",
+   "settings": [
+    "MF",
+    "FH"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Tea, tinkering and machines that nearly work",
+   "tone": "light",
+   "name": [
+    {
+     "w": "Mostly Bolted On"
+    },
+    {
+     "w": "Mind Your Moustache"
+    },
+    {
+     "w": "The Professor's Second Attempt"
+    },
+    {
+     "w": "Kettle's On"
+    },
+    {
+     "w": "Patent Pending"
+    },
+    {
+     "w": "Wind Before Use"
+    }
+   ],
+   "pools": {
+    "coAdj": [
+     {
+      "w": "Rattling"
+     },
+     {
+      "w": "Whistling"
+     },
+     {
+      "w": "Puffing"
+     },
+     {
+      "w": "Overwound"
+     },
+     {
+      "w": "Wobbling"
+     },
+     {
+      "w": "Tea-Stained"
+     },
+     {
+      "w": "Well-Oiled"
+     },
+     {
+      "w": "Goggled"
+     }
+    ],
+    "coNoun": [
+     {
+      "w": "Kettle"
+     },
+     {
+      "w": "Teapot"
+     },
+     {
+      "w": "Bicycle"
+     },
+     {
+      "w": "Contraption"
+     },
+     {
+      "w": "Bowler Hat"
+     },
+     {
+      "w": "Crumpet"
+     },
+     {
+      "w": "Whistle"
+     },
+     {
+      "w": "Tinkerer"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{coAdj} {coNoun}",
+    "{womanName:poss} {coNoun}",
+    "The {coAdj} {beast}",
+    "The {coNoun} and {coNoun}"
+   ]
+  },
+  {
+   "key": "stgalvanic",
+   "label": "galvanic",
+   "settings": [
+    "MF",
+    "FH"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Lightning in jars, thinking machines, the far aether",
+   "tone": "strange",
+   "name": [
+    {
+     "w": "The Thinking Engine"
+    },
+    {
+     "w": "Ghost in the Mainspring"
+    },
+    {
+     "w": "Lightning in a Jar"
+    },
+    {
+     "w": "Dream of the Automaton"
+    },
+    {
+     "w": "The Unheard Frequency"
+    },
+    {
+     "w": "Second Heart"
+    }
+   ],
+   "pools": {
+    "gaAdj": [
+     {
+      "w": "Galvanic"
+     },
+     {
+      "w": "Aetheric"
+     },
+     {
+      "w": "Magnetic"
+     },
+     {
+      "w": "Phosphorescent"
+     },
+     {
+      "w": "Self-Winding"
+     },
+     {
+      "w": "Humming"
+     },
+     {
+      "w": "Electric"
+     },
+     {
+      "w": "Unwound"
+     }
+    ],
+    "gaNoun": [
+     {
+      "w": "Oracle"
+     },
+     {
+      "w": "Orrery"
+     },
+     {
+      "w": "Mainspring"
+     },
+     {
+      "w": "Medium"
+     },
+     {
+      "w": "Filament"
+     },
+     {
+      "w": "Automaton"
+     },
+     {
+      "w": "Pendulum"
+     },
+     {
+      "w": "Phantasm"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{gaAdj} {gaNoun}",
+    "{gaNoun} of the Upper Air",
+    "The {gaAdj} {beast}",
+    "{womanName:poss} {gaNoun}"
+   ]
   }
  ],
  "styleShare": {

@@ -59,17 +59,28 @@ export function overlap(m: Measured, module: string, a: string, b: string, seeds
   return total === 0 ? undefined : Math.round((100 * shared) / total);
 }
 
-/** A world to measure: high fantasy by default; batch 7b measures space opera and science fiction (the interstellar era's two worlds). */
+/** A world to measure: high fantasy by default; batch 7b measures space opera and science fiction (the interstellar era's two worlds), and 7c steampunk. */
 export interface StyleWorld {
   era: string;
   genre: string;
   fantastic: boolean;
 }
-export const STYLE_WORLDS: Record<"high-fantasy" | "space-opera" | "realistic", StyleWorld> = {
+export const STYLE_WORLDS: Record<"high-fantasy" | "space-opera" | "realistic" | "steampunk" | "steam-age", StyleWorld> = {
   "high-fantasy": { era: "MD", genre: "fantasy", fantastic: true },
   "space-opera": { era: "IS", genre: "scifi", fantastic: true },
   realistic: { era: "IS", genre: "scifi", fantastic: false },
+  steampunk: { era: "ST", genre: "steam", fantastic: true },
+  /** The realistic steam age, to measure steampunk against (the group and byname modules read it as the modern band). */
+  "steam-age": { era: "ST", genre: "modern", fantastic: false },
 };
+/** Batch 7c: the vessels keep their three genres, and realms take the steam age's genre from their era. */
+const NO_STEAM_GENRE = new Set(["ships", "aircraft", "landVehicles", "spacecraft", "supernaturalCourts", "realms"]);
+/** A module's own state in a world: realms name their eras in full, and only the group and byname modules have a steampunk genre. */
+export function worldState(module: string, base: object, world: StyleWorld): Record<string, unknown> {
+  const era = module === "realms" ? { IS: "interstellar", ST: "steamAge" }[world.era] ?? world.era : world.era;
+  const genre = world.genre === "steam" && NO_STEAM_GENRE.has(module) ? "modern" : world.genre;
+  return { era, fantastic: world.fantastic, ...("genre" in base ? { genre } : {}) };
+}
 
 /**
  * Batch 7a-2 Part B: every module (less `skip`) in one style's world, for each culture it offers (General left out), over `seeds`. A module the style does not reach
@@ -83,9 +94,7 @@ export function measureStyle(seeds: readonly number[], skip: readonly string[], 
     out.offered[spec.key] = offered;
     for (const culture of offered) {
       const base = spec.state();
-      // Realms name their eras in full, and read the interstellar one beside the genre.
-      const era = spec.key === "realms" && world.era === "IS" ? "interstellar" : world.era;
-      const state: Record<string, unknown> = { ...base, [spec.culture]: culture, era, fantastic: world.fantastic, ...("genre" in base ? { genre: world.genre } : {}) };
+      const state: Record<string, unknown> = { ...base, [spec.culture]: culture, ...worldState(spec.key, base, world) };
       for (const seed of seeds) {
         try {
           ((out.names[spec.key] ??= {})[culture] ??= {})[seed] = spec.run(state, seed);

@@ -5,7 +5,13 @@
    "FH": "high or epic fantasy",
    "MR": "real-world modern",
    "MF": "contemporary fantasy",
-   "SF": "science fiction"
+   "SF": "science fiction",
+   "SP": "steampunk"
+  },
+  "steam": {
+   "$comment": "Batch 7c: steampunk draws its own entries (SP) and the real modern world's (MR), less these lists and shapes of the present day.",
+   "leaveOutLists": ["corpSuffix", "securitySuffix", "brandStart", "brandEnd", "urban", "gangWear", "agencyPursuit"],
+   "leaveOutShapes": "Task (?:Force|Group)|Resolution|Logistics"
   }
  },
  "families": [
@@ -23,6 +29,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -289,7 +296,18 @@
   {"p": "The Secret Tea Society", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Order of the Working Kettle", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Lodge of the Radio Hush", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Circle Outside the Airlock", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Circle Outside the Airlock", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Lodge of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Lodge of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Circle of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Grand Lodge of the Perpetual Engine", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Order of the Golden Mainspring", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Lodge of the Cold Furnace", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Brotherhood of the Black Valve", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Society of the Warm Teapot", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Order of the Mislaid Spectacles", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Order of the Second Clock-Face", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Circle That Meets in the Wires", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -298,6 +316,7 @@
      "sentence": "arcane orders",
      "settings": [
       "FH",
+      "SP",
       "MF",
       "SF"
      ],
@@ -601,7 +620,18 @@
   {"p": "The Society for Improbable Results", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Whiteboard Club", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Institute of Unrepeatable Results", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Double-Blind Circle", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Double-Blind Circle", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} College of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Adepts of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Laboratory of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Imperial College of Aether", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Academy of Tamed Lightning", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Expelled Galvanists", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Laboratory of Stopped Hearts", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Society for Harmless Explosions", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The College of Singed Moustaches", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Seminar of Speaking Machines", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Adepts of the Inner Dynamo", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -611,6 +641,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -857,7 +888,18 @@
   {"p": "The Order of Hot Soup", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Sunday Airlock Choir", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Order of the Unanswered Call", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Contemplatives of the Far Side", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Contemplatives of the Far Side", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Order of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Chapter of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "Brotherhood of the {stFolk}", "f": "B", "w": 6, "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Order of the Great Engineer", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Chapter of the Radiant Boiler", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Penitents of the Pit", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Sisters of the Smog Ward", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Order of Free Soup and Hymns", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Brothers of the Blessed Oil-Can", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Clockwork Friars", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Chapter of the Unlit Lamp", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -867,6 +909,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -956,6 +999,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF"
      ],
@@ -1028,6 +1072,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -1102,6 +1147,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -1420,7 +1466,18 @@
   {"p": "The Muddy Boots Brigade", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Late for Breakfast Platoon", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Remote Regiment", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Zero-G Fusiliers", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Zero-G Fusiliers", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Regiment of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Fusiliers of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Guards of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Imperial Airship Marines", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Brass Lancers", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Scalded Hundred", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Gas-Mask Grenadiers", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Velocipede Hussars", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Tea-Urn Brigade", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Wind-Up Infantry", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Regiment of Spare Parts", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -1430,6 +1487,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -1762,7 +1820,18 @@
   {"p": "The Order of the Spanner", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Honourable Order of Overtime", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Order of the Dark Dish", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Order of the Turning Ring", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Order of the Turning Ring", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Knights of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "Knights of the {stMark} of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Order of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Knights of the Iron Horse", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Order of the Golden Propeller", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Knights of the Broken Piston", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Order of the Mourning Whistle", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Order of the Polished Goggles", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Knights of the Penny-Farthing", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Knights Who Never Unscrew Their Helms", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Order of the Living Armour", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -1772,6 +1841,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -2035,7 +2105,18 @@
   {"p": "The Nine-to-Five Guns", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "Guns and Sandwiches", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Remote Contractors", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Company With No Address", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Company With No Address", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Company of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Irregulars of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Rifles of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Sky Freebooters", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Ten-Guinea Dragoons", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Strike-Breakers' Company", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Vitriol Boys", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Moderately Accurate Rifles", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Cash-on-Delivery Grenadiers", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Automaton Free Company", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Company With One Shared Heart", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -2045,6 +2126,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -2152,6 +2234,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -2288,6 +2371,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MF",
       "SF"
      ],
@@ -2357,6 +2441,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MF",
       "SF"
      ],
@@ -2417,6 +2502,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MF"
      ],
      "weight": 25,
@@ -2632,7 +2718,18 @@
        "sty": [
         "high-fantasy"
        ]
-      }
+      },
+  {"p": "The {stAdj} Thieves of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Light-Fingers of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Cracksmen of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Crown Jewel Balloonists", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Gentlemen of the Night Express", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Coffin-Lid Cracksmen", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Pickpockets of the Fever Ward", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Umbrella-Stand Burglars", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Clumsy Cracksmen", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Magnetic Fingers", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Thieves Inside the Clock", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -2642,6 +2739,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MF",
       "SF"
      ],
@@ -2860,7 +2958,18 @@
   {"p": "The Accident Department", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Retirement Planners", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Unlogged Visitors", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Static on the Line", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Static on the Line", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Blades of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Silence of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Poisoners of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Velvet Regicides", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Opera-Box Marksmen", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Gas-Tap Killers", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Order of the Last Whistle", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Exploding Cigar Club", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Assassins by Appointment", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Clockwork Spiders", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Smiling Automatons", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ],
      "listFilter": {
       "agents": [
@@ -2879,6 +2988,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -3115,7 +3225,18 @@
   {"p": "The Laundry Level Lot", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Spanner Boys", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Dead Channel Crew", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Night-Side Mob", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Night-Side Mob", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Gang of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Boys of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Mob of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Kings of the Coal Wharf", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Silver Cane Swells", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Vitriol-Alley Mob", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Brass Knuckle Orphans", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Bowler-Hat Rowdies", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Toffee-Hammer Boys", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Goggle-Eyed Gang", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Lamp-Snuffers", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -3125,6 +3246,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -3230,6 +3352,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -3303,6 +3426,7 @@
      "menu": "Heist and hacker crews",
      "sentence": "heist and hacker crews",
      "settings": [
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -3372,6 +3496,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -3610,7 +3735,18 @@
   {"p": "The Kettle Descalers' Guild", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Society of Practical Plumbers", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Zero-G Glassblowers", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Guild of Unmanned Hands", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Guild of Unmanned Hands", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Guild of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Wrights of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "Guild of the {stFolk}", "f": "B", "w": 6, "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Worshipful Dynamo-Wrights", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Guild of Airship Builders", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Coffin-Boiler Makers", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Guild of False Limbs", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Guild of Whistle Tuners", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Goggle-Polishers' Guild", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Makers of Glass Eyes and Glass Hearts", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Guild of Artificial Songbirds", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ],
      "commodity": false
     },
@@ -3621,6 +3757,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -3957,7 +4094,18 @@
   {"p": "Tea, Tape and Toothpaste", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Everything But Cheese Company", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Automatic Merchant", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Slow Freight Company", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Slow Freight Company", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Traders of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Trading House of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Emporium of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Aerial Merchant Princes", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Universal Emporium", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Bankrupt Stock Company", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Dealers in Dead Men's Boots", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Patent Moustache-Wax Company", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "Crumpet and Cog", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Dealers in Bottled Weather", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Emporium of Second-Hand Memories", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ],
      "commodity": true
     },
@@ -3968,6 +4116,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -4230,7 +4379,18 @@
   {"p": "The Overdue Colony Company", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Colony Company, Under New Management", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Company That Owns the Weather", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Chartered Silence", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Chartered Silence", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Chartered Company of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Charter Company of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Charter of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Honourable Airship Company", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Imperial Aether Company", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Company of the Broken Treaty", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Indentured Labour Company", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Royal Marmalade Company", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Chartered Balloon Excursions", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Company Chartered to Mine the Moon", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Hollow Earth Company", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ],
      "listFilter": {
       "compass": [
@@ -4249,6 +4409,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -4362,6 +4523,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -4473,6 +4635,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -4575,6 +4738,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -4697,6 +4861,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -4931,6 +5096,7 @@
      "menu": "Unions and workers' associations",
      "sentence": "unions",
      "settings": [
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -5032,6 +5198,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -5158,6 +5325,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MF",
       "SF"
      ],
@@ -5417,7 +5585,18 @@
   {"p": "The Odd Socks Crew", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Weekend Astronauts", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Long Sleep Crew", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Crew Not on the Manifest", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Crew Not on the Manifest", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Company of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Adventurers of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Company of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Society of Gallant Aeronauts", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Extraordinary Voyagers", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Company of the Crashed Balloon", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Uninsured", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Explorers' Tea Club", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Wrong-Map Adventurers", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Company From the Hollow Earth", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Travellers in the Iron Mole", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ],
      "borrow": [
       {
@@ -5455,6 +5634,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -5714,7 +5894,18 @@
   {"p": "The Field Trip", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Expedition That Forgot the Tent Pegs", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The One-Way Survey", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Unmanned Expedition", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Unmanned Expedition", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Expedition from {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Expedition to {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Voyage from {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Imperial Subterranean Expedition", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Grand Polar Airship Voyage", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Expedition of Frozen Boilers", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Search for the Lost Search Party", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Expedition With Nine Hampers", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Round-the-World Bicycle Wager", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Expedition to the Inside of the Storm", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Voyage by Cannon to the Moon", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -5724,6 +5915,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MF",
       "SF"
      ],
@@ -5982,7 +6174,18 @@
   {"p": "The Lost Drone Finders", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Rat Catchers of Deck Nine", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Signal Hunters", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Trackers of Dead Satellites", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Trackers of Dead Satellites", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Hunters of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Hunters of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Trackers of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Royal Leviathan Hunt", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Sky-Serpent Harpooners", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Runaway Convict Hunters", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Body-Snatcher Catchers", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Butterfly Net Irregulars", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Escaped Parrot Patrol", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Hunters of Feral Machines", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Ghost-Lamp Trackers", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     }
    ]
@@ -6001,6 +6204,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -6259,7 +6463,18 @@
   {"p": "The Committee for the Biscuit Budget", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Subcommittee on Kettles", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Council in Four Time Zones", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Automated Council", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Automated Council", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Council of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Committee of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "Council of the {stFolk}", "f": "B", "w": 6, "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Concert of Engine Lords", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The High Board of Progress", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Smog Committee", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Council of Mill Owners", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Committee on Hat Sizes", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Council of Conflicting Timetables", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Council of Calculating Engines", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Board That Meets in a Balloon", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -6269,6 +6484,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -6522,7 +6738,18 @@
   {"p": "The Longer Weekend Party", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Better Coffee Bloc", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Party of the Long Signal", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The Abstainers", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The Abstainers", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} League of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stMark} Party of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "Friends of the {stFolk}", "f": "B", "w": 6, "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Party of Perpetual Progress", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Crown and Engine League", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Machine-Breakers' League", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Party of the Ten-Hour Day", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Shorter Sermons Party", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The League for Better Biscuits", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Automaton Franchise League", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Party of Yesterday's Tomorrow", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -6532,6 +6759,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -6762,7 +6990,18 @@
   {"p": "The After-Hours Committee", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Suggestion Box", "f": "B", "w": 1, "t": ["light"], "s": ["SF"], "sty": ["realistic"]},
   {"p": "The Dead Channel", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
-  {"p": "The People Behind the Update", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]}
+  {"p": "The People Behind the Update", "f": "B", "w": 1, "t": ["strange"], "s": ["SF"], "sty": ["realistic"]},
+  {"p": "The {stAdj} Cabal of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Whisper in {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "Cabal of the {stMark} of {town}", "f": "B", "w": 6, "s": ["SP"], "self": false, "sty": ["steampunk"]},
+  {"p": "The Hidden Shareholders of the World", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Velvet Governor", "f": "B", "w": 1, "t": ["grand"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Black Ledger", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Bomb-Makers' Reading Circle", "f": "B", "w": 1, "t": ["grim"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Cabal of the Shared Moustache", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Conspiracy of Tea-Ladies", "f": "B", "w": 1, "t": ["light"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Hand on the Mainspring", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]},
+  {"p": "The Voices in the Pneumatic Tube", "f": "B", "w": 1, "t": ["strange"], "s": ["SP"], "sty": ["steampunk"]}
      ]
     },
     {
@@ -6772,6 +7011,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -6880,6 +7120,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -6958,6 +7199,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MR",
       "MF",
       "SF"
@@ -7107,6 +7349,7 @@
      "settings": [
       "FL",
       "FH",
+      "SP",
       "MF",
       "SF"
      ],
@@ -25802,7 +26045,139 @@
   {"w": "FN-441", "sty": ["realistic"]},
   {"w": "UB-66", "sty": ["realistic"]},
   {"w": "DM-130", "sty": ["realistic"]},
-  {"w": "HT-9", "sty": ["realistic"]}]
+  {"w": "HT-9", "sty": ["realistic"]}],
+  "stAdj": [
+  {"w": "Steam-Driven", "sty": ["steampunk"]},
+  {"w": "Gaslit", "sty": ["steampunk"]},
+  {"w": "Riveted", "sty": ["steampunk"]},
+  {"w": "Geared", "sty": ["steampunk"]},
+  {"w": "Copper-Bound", "sty": ["steampunk"]},
+  {"w": "Iron-Ribbed", "sty": ["steampunk"]},
+  {"w": "Coal-Fired", "sty": ["steampunk"]},
+  {"w": "Brass-Plated", "sty": ["steampunk"]},
+  {"w": "Imperial", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Gilded", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Magnificent", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Monumental", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Patented", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Brass-Crowned", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Smoke-Choked", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Rusted", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Condemned", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Scalded", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Fog-Drowned", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Soot-Black", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Whistling", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Well-Oiled", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Rattling", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Tea-Stained", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Overwound", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Puffing", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Aetheric", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Galvanic", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Self-Winding", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Phosphorescent", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Humming", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Unwound", "t": ["strange"], "sty": ["steampunk"]}],
+  "stOwner": [
+  {"w": "Engineer", "sty": ["steampunk"]},
+  {"w": "Stoker", "sty": ["steampunk"]},
+  {"w": "Aeronaut", "sty": ["steampunk"]},
+  {"w": "Clockmaker", "sty": ["steampunk"]},
+  {"w": "Signalman", "sty": ["steampunk"]},
+  {"w": "Boilermaker", "sty": ["steampunk"]},
+  {"w": "Airship Captain", "sty": ["steampunk"]},
+  {"w": "Lamplighter", "sty": ["steampunk"]},
+  {"w": "Steam Baron", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Lord Inventor", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Railway Queen", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Sky Admiral", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Brass Empress", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Grand Engineer", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Mad Inventor", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Ruined Baron", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Smog Doctor", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Widowed Duchess", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "One-Eyed Stoker", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Body-Snatcher", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Tinkering Aunt", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Absent-Minded Professor", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Tea-Lady", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Goggled Cook", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Weekend Balloonist", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Clumsy Apprentice", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Brass Automaton", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Clockwork Duke", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Aether Medium", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Galvanist", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Sleepless Watchmaker", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Lamp-Eyed Stranger", "t": ["strange"], "sty": ["steampunk"]}],
+  "stFolk": [
+  {"w": "Boilermakers", "sty": ["steampunk"]},
+  {"w": "Stokers", "sty": ["steampunk"]},
+  {"w": "Aeronauts", "sty": ["steampunk"]},
+  {"w": "Clockmakers", "sty": ["steampunk"]},
+  {"w": "Steam Navvies", "sty": ["steampunk"]},
+  {"w": "Signalmen", "sty": ["steampunk"]},
+  {"w": "Riveters", "sty": ["steampunk"]},
+  {"w": "Lamplighters", "sty": ["steampunk"]},
+  {"w": "Steam Barons", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Grand Engineers", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Sky Admirals", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Engine Lords", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Crown Inventors", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Railway Kings", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Mill Orphans", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Smog Widows", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Lost Miners", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Coal Strikers", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Body-Snatchers", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Scalded Stokers", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Weekend Balloonists", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Tinkering Aunts", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Tea-Ladies", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Penny Showmen", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Goggled Cooks", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Bicycle Racers", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Automatons", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Galvanists", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Aether Mediums", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Clockwork Monks", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Sleepless Watchmakers", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Brass Choir", "t": ["strange"], "sty": ["steampunk"]}],
+  "stMark": [
+  {"w": "Steam", "sty": ["steampunk"]},
+  {"w": "Piston", "sty": ["steampunk"]},
+  {"w": "Boiler", "sty": ["steampunk"]},
+  {"w": "Cog", "sty": ["steampunk"]},
+  {"w": "Rivet", "sty": ["steampunk"]},
+  {"w": "Copper", "sty": ["steampunk"]},
+  {"w": "Airship", "sty": ["steampunk"]},
+  {"w": "Signal", "sty": ["steampunk"]},
+  {"w": "Exhibition", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Jubilee", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Great Engine", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Gilt", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Brass Crown", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Iron Lion", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Smog", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Soot", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Cinder", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Slag", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Boiler-Burst", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Coffin", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Teakettle", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Whistle", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Bowler Hat", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Bicycle", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Treacle", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Penny", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Aether", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Lightning", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Automaton", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Mainspring", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Orrery", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Ghost-Lamp", "t": ["strange"], "sty": ["steampunk"]}]
  },
  "composites": {
   "emblem": [
@@ -27258,6 +27633,7 @@
    "settings": [
     "FL",
     "FH",
+    "SP",
     "MR",
     "MF"
    ],
@@ -27292,6 +27668,7 @@
    "settings": [
     "FL",
     "FH",
+    "SP",
     "MR",
     "MF"
    ],
@@ -27321,6 +27698,7 @@
    "settings": [
     "FL",
     "FH",
+    "SP",
     "MR",
     "MF"
    ],
@@ -27344,6 +27722,7 @@
    "settings": [
     "FL",
     "FH",
+    "SP",
     "MR",
     "MF"
    ],
@@ -27370,6 +27749,7 @@
    "settings": [
     "FL",
     "FH",
+    "SP",
     "MR",
     "MF"
    ],
@@ -27398,6 +27778,7 @@
    "settings": [
     "FL",
     "FH",
+    "SP",
     "MR",
     "MF"
    ],
@@ -27427,6 +27808,7 @@
    "settings": [
     "FL",
     "FH",
+    "SP",
     "MR",
     "MF"
    ],
@@ -27453,6 +27835,7 @@
    "settings": [
     "FL",
     "FH",
+    "SP",
     "MR",
     "MF"
    ],
@@ -27478,6 +27861,7 @@
    "settings": [
     "FL",
     "FH",
+    "SP",
     "MR",
     "MF"
    ],

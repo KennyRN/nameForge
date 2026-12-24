@@ -11,7 +11,7 @@ import airLandData from "./data/vehicles-air-land.json";
 export const isHighFantasy = (where: { era?: string; fantastic?: boolean }): boolean => styleFor(where.era, where.fantastic) === "high-fantasy";
 
 /** The styles whose own words and shapes are written (7a-2 and 7b): their names are held to the phrase rule and the word spread. */
-const WRITTEN = ["high-fantasy", "space-opera", "realistic"];
+const WRITTEN = ["high-fantasy", "space-opera", "realistic", "steampunk"];
 export const inWrittenStyle = (where: { era?: string; fantastic?: boolean }): boolean => WRITTEN.includes(styleFor(where.era, where.fantastic) ?? "");
 
 /** A phrase name after a preposition ("Spring Above West of the Fen", "Shrine Near Shady Side of Mount Dan"). */

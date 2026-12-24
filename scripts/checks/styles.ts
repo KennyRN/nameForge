@@ -1,5 +1,6 @@
 // Batch 7b (style tables brief §7): how far the two future worlds, and the cultures within one of them, repeat each other. For self-checks before a report:
-//   npm run check styles -- --seeds 1-10 [--modules eventNames,epithets]
+//   npm run check styles -- --seeds 1-10 [--modules eventNames,epithets] [--worlds steam]
+// `--worlds steam` (batch 7c) measures steampunk against the realistic steam age in the same way.
 // Prints, by module: the share of space opera's names that science fiction also gives at the same seed, for the worst cultures (limit 25%); and, under each style, the pairs of
 // core-depth cultures over the style limits (40%, listed siblings 60%).
 import { measureStyle, overlap, STYLE_WORLDS, type Measured } from "../../tests/helpers/probeStates";
@@ -10,14 +11,15 @@ const arg = (name: string, fallback: string) => { const i = args.indexOf(`--${na
 const [from, to] = arg("seeds", "1-10").split("-").map(Number);
 const seeds = Array.from({ length: (to ?? from) - from + 1 }, (_, i) => from + i);
 const only = arg("modules", "");
+const [first, second, firstLabel, secondLabel] = arg("worlds", "future") === "steam" ? (["steampunk", "steam-age", "steampunk", "realistic steam age"] as const) : (["space-opera", "realistic", "space opera", "science fiction"] as const);
 const d = (lens as any).distinctness;
 const core = new Set<string>(d.general);
 const sibling = (module: string, a: string, b: string) =>
   d.siblings.some(([x, y]: string[]) => (x === a && y === b) || (x === b && y === a)) || (d.styleSiblingsExtra.modules.includes(module) && d.styleSiblingsExtra.cultures.includes(a) && d.styleSiblingsExtra.cultures.includes(b));
 
-const run = (key: "space-opera" | "realistic") => measureStyle(seeds, ["settlementKit", "riverNames"], STYLE_WORLDS[key], only ? only.split(",") : undefined);
-const so = run("space-opera");
-const sf = run("realistic");
+const run = (key: keyof typeof STYLE_WORLDS) => measureStyle(seeds, ["settlementKit", "riverNames"], STYLE_WORLDS[key], only ? only.split(",") : undefined);
+const so = run(first);
+const sf = run(second);
 for (const module of Object.keys(so.names)) {
   const shares: [string, number][] = [];
   for (const c of Object.keys(so.names[module])) {
@@ -37,5 +39,5 @@ for (const module of Object.keys(so.names)) {
     return over;
   };
   const [a, b] = [pairs(so), pairs(sf)];
-  console.log(`${module}: worlds share ${mean}% (worst ${shares.slice(0, 3).map(([c, o]) => `${c} ${o}%`).join(", ")}); pairs over: space opera ${a.length}${a.length ? ` (${a.slice(0, 4).join(", ")})` : ""}, science fiction ${b.length}${b.length ? ` (${b.slice(0, 4).join(", ")})` : ""}`);
+  console.log(`${module}: worlds share ${mean}% (worst ${shares.slice(0, 3).map(([c, o]) => `${c} ${o}%`).join(", ")}); pairs over: ${firstLabel} ${a.length}${a.length ? ` (${a.slice(0, 4).join(", ")})` : ""}, ${secondLabel} ${b.length}${b.length ? ` (${b.slice(0, 4).join(", ")})` : ""}`);
 }

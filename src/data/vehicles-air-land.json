@@ -5114,6 +5114,18 @@
   "sfjolly": {
    "aircraft": true,
    "landVehicles": true
+  },
+  "stsmog": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "stcontraption": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "stgalvanic": {
+   "aircraft": true,
+   "landVehicles": true
   }
  },
  "styleLabels": {

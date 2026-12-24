@@ -428,7 +428,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -492,7 +493,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -552,7 +554,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -605,7 +608,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -672,7 +676,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -740,7 +745,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -807,7 +813,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -874,7 +881,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -942,7 +950,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -1006,7 +1015,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -1065,7 +1075,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -1132,7 +1143,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -1200,7 +1212,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -1682,7 +1695,8 @@
      "fantastic"
     ],
     "ST": [
-     "plain"
+     "plain",
+     "fantastic"
     ],
     "MO": [
      "plain",
@@ -1749,12 +1763,16 @@
    "family": "B",
    "eras": [
     "pre-industrial",
+    "steam age",
     "industrial and modern",
     "future"
    ],
    "worlds": {
     "pre-industrial": [
      "plain",
+     "fantastic"
+    ],
+    "steam age": [
      "fantastic"
     ],
     "industrial and modern": [
@@ -1771,12 +1789,16 @@
    "family": "B",
    "eras": [
     "pre-industrial",
+    "steam age",
     "industrial and modern",
     "future"
    ],
    "worlds": {
     "pre-industrial": [
      "plain",
+     "fantastic"
+    ],
+    "steam age": [
      "fantastic"
     ],
     "industrial and modern": [
@@ -1793,12 +1815,16 @@
    "family": "B",
    "eras": [
     "pre-industrial",
+    "steam age",
     "industrial and modern",
     "future"
    ],
    "worlds": {
     "pre-industrial": [
      "plain",
+     "fantastic"
+    ],
+    "steam age": [
      "fantastic"
     ],
     "industrial and modern": [
@@ -1815,12 +1841,16 @@
    "family": "B",
    "eras": [
     "pre-industrial",
+    "steam age",
     "industrial and modern",
     "future"
    ],
    "worlds": {
     "pre-industrial": [
      "plain",
+     "fantastic"
+    ],
+    "steam age": [
      "fantastic"
     ],
     "industrial and modern": [
@@ -1837,12 +1867,16 @@
    "family": "B",
    "eras": [
     "pre-industrial",
+    "steam age",
     "industrial and modern",
     "future"
    ],
    "worlds": {
     "pre-industrial": [
      "plain",
+     "fantastic"
+    ],
+    "steam age": [
      "fantastic"
     ],
     "industrial and modern": [
@@ -1859,12 +1893,16 @@
    "family": "B",
    "eras": [
     "pre-industrial",
+    "steam age",
     "industrial and modern",
     "future"
    ],
    "worlds": {
     "pre-industrial": [
      "plain",
+     "fantastic"
+    ],
+    "steam age": [
      "fantastic"
     ],
     "industrial and modern": [
@@ -1898,12 +1936,16 @@
    "family": "B",
    "eras": [
     "pre-industrial",
+    "steam age",
     "industrial and modern",
     "future"
    ],
    "worlds": {
     "pre-industrial": [
      "plain",
+     "fantastic"
+    ],
+    "steam age": [
      "fantastic"
     ],
     "industrial and modern": [
@@ -1920,12 +1962,16 @@
    "family": "B",
    "eras": [
     "pre-industrial",
+    "steam age",
     "industrial and modern",
     "future"
    ],
    "worlds": {
     "pre-industrial": [
      "plain",
+     "fantastic"
+    ],
+    "steam age": [
      "fantastic"
     ],
     "industrial and modern": [
@@ -1942,12 +1988,16 @@
    "family": "B",
    "eras": [
     "pre-industrial",
+    "steam age",
     "industrial and modern",
     "future"
    ],
    "worlds": {
     "pre-industrial": [
      "plain",
+     "fantastic"
+    ],
+    "steam age": [
      "fantastic"
     ],
     "industrial and modern": [
@@ -2042,11 +2092,16 @@
    "family": "B",
    "eras": [
     "pre-industrial",
+    "steam age",
     "industrial and modern",
     "future"
    ],
    "worlds": {
     "pre-industrial": [
+     "plain",
+     "fantastic"
+    ],
+    "steam age": [
      "plain",
      "fantastic"
     ],
@@ -2067,6 +2122,9 @@
     ],
     [
      "earlyModern"
+    ],
+    [
+     "steamAge"
     ],
     [
      "modern"

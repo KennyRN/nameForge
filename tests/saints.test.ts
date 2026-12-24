@@ -14,8 +14,8 @@ import { fillEra } from "../src/fill/index";
 import { probeOfferedCultures, probeSpecs } from "./fixtures/lensOffersProbe";
 
 const ERAS = ["AN", "MD", "EM", "ST", "MO", "NF", "IS"];
-const REALM_ERAS: Record<string, string> = { ancient: "AN", medieval: "MD", earlyModern: "EM", modern: "MO", nearFuture: "NF", interstellar: "IS" };
-const BANDS = ["fantasy", "modern", "scifi"];
+const REALM_ERAS: Record<string, string> = { ancient: "AN", medieval: "MD", earlyModern: "EM", steamAge: "ST", modern: "MO", nearFuture: "NF", interstellar: "IS" };
+const BANDS = ["fantasy", "steam", "modern", "scifi"];
 const SEEDS = [1, 2, 3];
 
 /** §1.1, as the owner's table has it. */

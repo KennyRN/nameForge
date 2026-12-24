@@ -60,9 +60,9 @@ test("§16: no module gives a Polynesian or Andean name a sacred word", () => {
   for (const spec of probeSpecs() as any[]) {
     for (const culture of KEYS) {
       if (!(probeOfferedCultures(spec) as string[]).includes(culture)) continue;
-      const states: [string, object][] = spec.key === "realms" ? ["ancient", "medieval", "earlyModern", "modern", "nearFuture", "interstellar"].map((e) => [e, { era: e }]) : spec.family === "B" ? ["fantasy", "modern", "scifi"].map((g) => [g, { genre: g }]) : ["AN", "MD", "EM", "ST", "MO", "NF", "IS"].map((e) => [e, { era: e }]);
+      const states: [string, object][] = spec.key === "realms" ? ["ancient", "medieval", "earlyModern", "steamAge", "modern", "nearFuture", "interstellar"].map((e) => [e, { era: e }]) : spec.family === "B" ? ["fantasy", "steam", "modern", "scifi"].map((g) => [g, { genre: g }]) : ["AN", "MD", "EM", "ST", "MO", "NF", "IS"].map((e) => [e, { era: e }]);
       for (const [label, extra] of states) {
-        const era = ({ ancient: "AN", medieval: "MD", earlyModern: "EM", modern: "MO", nearFuture: "NF", interstellar: "IS", fantasy: "MD", scifi: "IS" } as Record<string, string>)[label] ?? label;
+        const era = ({ ancient: "AN", medieval: "MD", earlyModern: "EM", steamAge: "ST", modern: "MO", nearFuture: "NF", interstellar: "IS", fantasy: "MD", steam: "ST", scifi: "IS" } as Record<string, string>)[label] ?? label;
         for (const people of ["invented", "real"]) for (const seed of [1, 2, 3]) {
           let names: string[] = [];
           try { names = spec.run({ ...spec.state(), [spec.culture]: culture, ...extra, count: 12, people }, seed); } catch { continue; }
@@ -73,7 +73,7 @@ test("§16: no module gives a Polynesian or Andean name a sacred word", () => {
   }
   for (const w of WORLD_CULTURES.filter((c) => SENSITIVE.includes(c.id))) for (const e of w.eras) for (const seed of [1, 2, 3])
     for (const n of generateWorldPlaceNames({ culture: w.id, era: e.id, count: 30, seed }).names) if (SACRED_WORDS.test(n.text) && !allowed(n.text, "world", w.id, e.id === "inca" ? "AN" : "EM")) bad.push(`world/${w.id}/${e.id}: ${n.text}`);
-  for (const culture of KEYS) for (const family of GROUP_FAMILIES) for (const genre of ["fantasy", "modern", "scifi"]) for (const type of typesInSetting(family, groupSetting(genre as never, false))) for (const seed of [1, 2, 3]) {
+  for (const culture of KEYS) for (const family of GROUP_FAMILIES) for (const genre of ["fantasy", "steam", "modern", "scifi"]) for (const type of typesInSetting(family, groupSetting(genre as never, false))) for (const seed of [1, 2, 3]) {
     const era = ({ fantasy: "MD", modern: "MO", scifi: "IS" } as Record<string, string>)[genre];
     for (const n of generateGroupNames({ family: family.key, type: type.key, culture, tradition: culture, genre: genre as never, people: "invented", count: 12, seed }).names)
       if (SACRED_WORDS.test(n.text) && !allowed(n.text, "groups", sensitiveParent(culture)!, era)) bad.push(`${family.key}:${type.key}/${culture}/${genre}: ${n.text}`);
@@ -107,7 +107,7 @@ test("fantasy is off: every module gives these cultures the same output with fan
     for (const culture of probeOfferedCultures(spec) as string[]) {
       if (!KEYS.includes(culture)) continue;
       assert.notEqual(spec.key, "supernaturalCourts", `supernatural courts are not offered to ${culture}`);
-      const states: object[] = spec.key === "realms" ? ["ancient", "medieval", "earlyModern", "modern", "nearFuture", "interstellar"].map((era) => ({ era })) : spec.family === "B" ? ["fantasy", "modern", "scifi"].map((genre) => ({ genre })) : [{}, ...["AN", "MD", "EM", "ST", "MO", "NF", "IS"].map((era) => ({ era }))];
+      const states: object[] = spec.key === "realms" ? ["ancient", "medieval", "earlyModern", "steamAge", "modern", "nearFuture", "interstellar"].map((era) => ({ era })) : spec.family === "B" ? ["fantasy", "steam", "modern", "scifi"].map((genre) => ({ genre })) : [{}, ...["AN", "MD", "EM", "ST", "MO", "NF", "IS"].map((era) => ({ era }))];
       for (const extra of states) {
         for (const people of ["real", "invented"]) same(`${spec.key} ${culture} ${JSON.stringify(extra)} ${people}`, (fantastic, seed) => spec.run({ ...spec.state(), [spec.culture]: culture, ...extra, people, fantastic }, seed));
         const state = { ...spec.state(), [spec.culture]: culture, ...extra, fantastic: true };
@@ -115,7 +115,7 @@ test("fantasy is off: every module gives these cultures the same output with fan
       }
     }
   }
-  for (const culture of KEYS) for (const family of GROUP_FAMILIES) for (const genre of ["fantasy", "modern", "scifi"] as const) {
+  for (const culture of KEYS) for (const family of GROUP_FAMILIES) for (const genre of ["fantasy", "steam", "modern", "scifi"] as const) {
     const run = (fantastic: boolean, seed: number) => generateGroupNames({ family: family.key, culture, tradition: culture, genre, fantastic, people: "invented", count: 12, seed }).names.map((n) => n.text);
     same(`groups ${family.key} ${culture} ${genre}`, run);
     if (family.key === "supernatural") assert.deepEqual(run(true, 1), [], `${culture}: no courts`);

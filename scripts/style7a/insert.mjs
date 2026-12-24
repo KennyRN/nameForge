@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 /** The offsets of the opening and closing brackets of the array or object at `path`. */
-function span(text, path) {
+export function span(text, path) {
   let i = 0;
   const space = () => { while (/\s/.test(text[i])) i++; };
   const string = () => { const from = i++; while (text[i] !== '"') i += text[i] === "\\" ? 2 : 1; return JSON.parse(text.slice(from, ++i)); };
@@ -49,8 +49,10 @@ export function edit(file, change) {
   const at = (path) => path.split("/").reduce((o, k) => o?.[k], JSON.parse(text));
   change({
     append(path, entries) {
-      const have = new Set(at(path).map((e) => e.p ?? e.w));
-      const fresh = entries.filter((e) => !have.has(e.p ?? e.w));
+      // A named-things pattern is a list, and two kinds may share one, so its key has the module and kind too.
+      const key = (e) => (Array.isArray(e.p) ? JSON.stringify([e.m, e.p, e.k]) : e.p ?? e.w);
+      const have = new Set(at(path).map(key));
+      const fresh = entries.filter((e) => !have.has(key(e)));
       if (fresh.length === 0) return;
       added += fresh.length;
       insert(path, fresh.map((e) => `  ${line(e)}`));
@@ -62,6 +64,10 @@ export function edit(file, change) {
       if (JSON.stringify(next) === JSON.stringify(JSON.parse(text.slice(from, to + 1)))) return;
       added++;
       text = `${text.slice(0, from)}${line(next)}${text.slice(to + 1)}`;
+    },
+    /** An empty list under an object, where it has none by that name. */
+    array(path, name) {
+      if (!at(path)[name]) insert(path, [`   ${JSON.stringify(name)}: []`]);
     },
     read: at,
     /** A list of `lists`, made where the file has none by that name. */

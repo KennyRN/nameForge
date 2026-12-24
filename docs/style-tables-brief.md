@@ -173,3 +173,12 @@ The record is `docs/style-7b.md`. What differs from the sections above:
 - **§6.2.** A craft or arms name made only of shared words is given by two cultures. A culture whose tradition leans on a family of arms names keeps that family whole.
 - **§6.2a.** Peoples and tongues draw space opera's words alone in the future eras. Tribal names have no era or style to sort by, and are unchanged. Supernatural courts are not offered in space opera.
 - **§7, "The styles differ".** The 25% between space opera and science fiction, and the 40% between cultures, are recorded module by module in `tests/fixtures/style7b-limits.json` and may not grow. They are not met everywhere, because four names in ten come from the culture's own route in both worlds.
+
+## 10. Amendment, 24 December 2026: batch 7c as built
+
+The record is `docs/style-7c.md`. What differs from the sections above:
+
+- **§5.** Groups and bynames choose a genre and had no steam age, so steampunk is a genre of its own there. Three vessel styles were added: smog and iron, contraption, and galvanic.
+- **§6.3.** Realms has a steam age in both worlds. The Concert and the Convention are drawn in steampunk only.
+- **§3.** Stars and space, hyperspace charts and supernatural courts are not offered in steampunk.
+- **§7, "The styles differ".** The 30% between steampunk and the realistic steam age, and the 40% between cultures, are recorded module by module in `tests/fixtures/style7c-limits.json` and may not grow. They are not met everywhere.

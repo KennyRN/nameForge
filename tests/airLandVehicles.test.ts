@@ -786,10 +786,11 @@ test("§2.3: resets", () => {
 
 test("§13: styles by module", () => {
   const keys = (module: VesselModule, setting: "FH" | "MR" | "MF" | "SF", tech?: string) => availableStyles(module, groupSetting(setting === "FH" ? "fantasy" : setting === "SF" ? "scifi" : "modern", setting === "FH" || setting === "MF"), tech).map((s) => s.key);
-  assert.deepEqual(keys("aircraft", "FH", "AF").sort(), ["dark", "dwarven", "elven", "fpirate", "heroic", "jolly", "steampunk"].sort());
-  assert.deepEqual(keys("aircraft", "FH", "A1").sort(), ["dark", "steampunk"].sort());
-  assert.deepEqual(keys("landVehicles", "FH", "LF").sort(), ["dark", "dwarven", "elven", "heroic", "jolly", "steampunk"].sort());
-  assert.deepEqual(keys("landVehicles", "FH", "L1").sort(), ["dark", "steampunk"].sort());
+  // Batch 7c: the three other steampunk styles go wherever steampunk goes.
+  assert.deepEqual(keys("aircraft", "FH", "AF").sort(), ["dark", "dwarven", "elven", "fpirate", "heroic", "jolly", "steampunk", "stcontraption", "stgalvanic", "stsmog"].sort());
+  assert.deepEqual(keys("aircraft", "FH", "A1").sort(), ["dark", "steampunk", "stcontraption", "stgalvanic", "stsmog"].sort());
+  assert.deepEqual(keys("landVehicles", "FH", "LF").sort(), ["dark", "dwarven", "elven", "heroic", "jolly", "steampunk", "stcontraption", "stgalvanic", "stsmog"].sort());
+  assert.deepEqual(keys("landVehicles", "FH", "L1").sort(), ["dark", "steampunk", "stcontraption", "stgalvanic", "stsmog"].sort());
   assert.ok(!keys("aircraft", "MR").includes("oceanic") && !keys("landVehicles", "SF").includes("oceanic"));
   assert.ok(keys("aircraft", "SF").includes("sfexplore") && !keys("landVehicles", "SF").includes("sfexplore"));
   for (const k of ["sfmilitary", "corporate", "colony", "ai", "alien", "outlaw"]) assert.ok(keys("aircraft", "SF").includes(k) && keys("landVehicles", "SF").includes(k), k);

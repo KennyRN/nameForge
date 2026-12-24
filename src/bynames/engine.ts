@@ -24,6 +24,7 @@ import {
   groupListWords,
   groupStarIn,
   groupSetting,
+  inSetting,
   groupTown,
   hasBannedWord,
   normForBlock,
@@ -152,13 +153,13 @@ export function moduleKinds(module: BynameModule): Kind[] {
 /** The kinds a module offers for a culture and setting, with their weights (§5.1, §6.1, §7.1). */
 export function availableKinds(module: BynameModule, requested: string, setting: GroupSetting): { kind: Kind; weight: number }[] {
   const culture = engineCulture(requested);
-  const kinds = moduleKinds(module).filter((k) => (!k.s || k.s.includes(setting)) && (!k.cultures || k.cultures.includes(culture)));
+  const kinds = moduleKinds(module).filter((k) => inSetting(k.s, setting) && (!k.cultures || k.cultures.includes(culture)));
   if (module === "familyNames") {
     const system = BYNAMES_DATA.family.cultures[culture];
     return kinds.filter((k) => system?.w[k.key]).map((kind) => ({ kind, weight: system.w[kind.key] }));
   }
   const shapes = module === "epithets" ? BYNAMES_DATA.epithets.shapes : BYNAMES_DATA.titles.shapes;
-  return kinds.filter((k) => shapes.some((s) => s.kind === k.key && (!s.s || s.s.includes(setting)))).map((kind) => ({ kind, weight: kind.w ?? 1 }));
+  return kinds.filter((k) => shapes.some((s) => s.kind === k.key && inSetting(s.s, setting))).map((kind) => ({ kind, weight: kind.w ?? 1 }));
 }
 
 /** §2.2: whether the language link shows (titles and family names with a culture; epithets only for Aztec). */
@@ -277,7 +278,7 @@ export function entryForm(e: BynameEntry, sex: Sex, native: boolean): { text: st
 function drawEntries(ctx: Ctx, entries: BynameEntry[], opts: { nativeOnly?: boolean; englishOnly?: boolean } = {}): { text: string; entry: BynameEntry; native: boolean } | undefined {
   const live: [{ text: string; entry: BynameEntry; native: boolean }, number][] = [];
   for (const e of entries) {
-    if (e.s && !e.s.includes(ctx.setting)) continue;
+    if (!inSetting(e.s, ctx.setting)) continue;
     if (e.bm && !lightOrGrim(ctx.tone)) continue;
     const form = entryForm(e, ctx.sex, opts.englishOnly ? false : ctx.native || !!opts.nativeOnly);
     if (!form) continue;
@@ -609,7 +610,7 @@ const tonesOf = (shapeTones: GroupTone[] | undefined, drawn: Set<GroupTone>) => 
 /** A weighted shape for the kind; setting, gate and tone applied (§3, §5.4, §8). */
 function pickShape(ctx: Ctx, shapes: Shape[], kind: string): Shape | undefined {
   const live = shapes
-    .filter((s) => s.kind === kind && styleAllows(s, ctx.where) && (!s.s || s.s.includes(ctx.setting)) && (!s.gate || lightOrGrim(ctx.tone)) && (!ctx.shapeFilter || ctx.shapeFilter(s.p)))
+    .filter((s) => s.kind === kind && styleAllows(s, ctx.where) && inSetting(s.s, ctx.setting) && (!s.gate || lightOrGrim(ctx.tone)) && (!ctx.shapeFilter || ctx.shapeFilter(s.p)))
     .map((s): [Shape, number] => [s, s.w * toneFactor(s.t ?? [], ctx.tone)]);
   return pickWeighted(styleRoute(ctx, live), ctx.rng);
 }
@@ -782,7 +783,7 @@ function generateBynamesInner(options: BynameOptions): BynameBatch {
   const ok = (text: string) => !breaksSaintsOrStones(text, requested, options.genre ?? "fantasy") && acceptable(guard, { text, part: text, kind: "", shape: "", tones: [] }, 8) && (options.people !== "invented" || noBracket(text));
   const genre = options.genre ?? "fantasy";
   // Brief §16: a family name's word the culture may not say gives way to another of its own list, never to a different kind of name.
-  const ctx = { eras: GENRE_ERAS[genre], fantastic: !!options.fantastic && genre !== "scifi", ...(options.module === "familyNames" ? { unfit: (word: string) => breaksSaintsOrStones(word, requested, genre) } : {}) };
+  const ctx = { eras: GENRE_ERAS[genre], fantastic: genre === "steam" || (!!options.fantastic && genre !== "scifi"), ...(options.module === "familyNames" ? { unfit: (word: string) => breaksSaintsOrStones(word, requested, genre) } : {}) };
   // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
   const spread = new WordSpread(batch.names.length, settingWhere(groupSetting(genre, !!options.fantastic), options.fantastic));
   for (const n of batch.names) spread.take(n.text);

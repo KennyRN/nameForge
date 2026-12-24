@@ -31,8 +31,8 @@ function rows(): CoverageRow[] {
   out.push(...listRows(realmData.landIdentity, { module: MODULE, source: "landIdentity", type: "word" }));
   // Modifiers and the ideology words name the eras they sit in.
   for (const m of realmData.modifiers as { eras?: string[]; t?: string[] }[]) out.push(makeRow({ e: m.eras, t: m.t }, { module: MODULE, source: "modifiers", type: "word" }));
-  const ideology = realmData.ideology as { eras: string[]; words: { t?: string[] }[] };
-  for (const w of ideology.words) out.push(makeRow({ e: ideology.eras, t: w.t }, { module: MODULE, source: "ideology", type: "word" }));
+  const ideology = realmData.ideology as { eras: string[]; words: { eras?: string[]; t?: string[] }[] };
+  for (const w of ideology.words) out.push(makeRow({ e: w.eras ?? ideology.eras, t: w.t }, { module: MODULE, source: "ideology", type: "word" }));
   out.push(...plainWordRows(realmData.political, {}, { module: MODULE, source: "political" }));
   out.push(...plainWordRows(realmData.collQual, {}, { module: MODULE, source: "collQual" }));
   for (const [group, list] of Object.entries(realmData.honorifics as Record<string, unknown[]>)) out.push(...plainWordRows(list, {}, { module: MODULE, source: `honorifics/${group}` }));

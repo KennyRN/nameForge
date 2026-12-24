@@ -277,7 +277,7 @@ function parseGroupPreset(values: Record<string, string>, body: string, fileName
     problems.push("Series needs a type.");
     series = false;
   }
-  const genre = pick<GroupGenre>("genre", "fantasy", (v) => ["fantasy", "modern", "scifi"].includes(v));
+  const genre = pick<GroupGenre>("genre", "fantasy", (v) => (family.key === "supernatural" ? ["fantasy", "modern", "scifi"] : ["fantasy", "steam", "modern", "scifi"]).includes(v));
   const fantastic = flag("fantastic");
   // Companies brief §10: a commodity the preset's setting lacks runs as "any".
   let commodity: string | undefined;
@@ -387,7 +387,7 @@ function parseBynamePreset(values: Record<string, string>, body: string, fileNam
       bynameModule: module,
       culture,
       kind: pick("kind", "any", (v) => v === "any" || moduleKinds(module).some((k) => k.key === v)),
-      genre: pick<GroupGenre>("genre", "fantasy", (v) => ["fantasy", "modern", "scifi"].includes(v)),
+      genre: pick<GroupGenre>("genre", "fantasy", (v) => ["fantasy", "steam", "modern", "scifi"].includes(v)),
       fantastic: fantasticRaw === "true",
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       language: pick<BynameLanguage>("language", "english", (v) => ["english", "native", "mixed"].includes(v)),

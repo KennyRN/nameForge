@@ -136,9 +136,9 @@ const offer = (moduleKey: string): Offer => {
 };
 
 const eraLabel = (code: string): string => LENS_ERAS.find((e) => e.code === code)?.label ?? code;
-const REALM_ERA_LABELS: Record<string, string> = { ancient: "ancient", medieval: "medieval", earlyModern: "early modern", modern: "modern", nearFuture: "near future", interstellar: "interstellar" };
+const REALM_ERA_LABELS: Record<string, string> = { ancient: "ancient", medieval: "medieval", earlyModern: "early modern", steamAge: "steam age", modern: "modern", nearFuture: "near future", interstellar: "interstellar" };
 /** Realms' own era values, and the genre each reads as (§7.3). */
-const REALM_ERA_GENRE: Record<string, string> = { ancient: "fantasy", medieval: "fantasy", earlyModern: "fantasy", modern: "modern", nearFuture: "scifi", interstellar: "scifi" };
+const REALM_ERA_GENRE: Record<string, string> = { ancient: "fantasy", medieval: "fantasy", earlyModern: "fantasy", steamAge: "modern", modern: "modern", nearFuture: "scifi", interstellar: "scifi" };
 
 const get = (state: State, field: string | null | undefined): unknown => (field ? state[field] : undefined);
 
@@ -293,7 +293,7 @@ export function eraOffered(moduleKey: string, id: string): boolean {
 function eraModel(moduleKey: string, entry: SentenceEntry, state: State): { choices: LensChoice[]; current: string } | undefined {
   const f = entry.fields!;
   if (entry.ownEras) {
-    // Realms: the six eras it has as now; the world link reads the genre.
+    // Realms: the eras it has of its own; the world link reads the genre.
     const o = offer(moduleKey);
     const eras = (o.eraRuns ?? []).map((r) => r[0]);
     const current = String(get(state, f.era) ?? eras[0]);
@@ -311,7 +311,7 @@ function eraModel(moduleKey: string, entry: SentenceEntry, state: State): { choi
     if (!run) choices.push({ id: era, label: eraLabel(era) });
     return { choices, current: run ? runId(run) : era };
   }
-  // Family B: the three bands, each stored as a genre.
+  // Family B: the bands, each stored as a genre.
   const offered = (offer(moduleKey).eras as string[]).map((k) => LENS.bands.find((b) => b.key === k)!).filter(Boolean);
   const band = bandOfGenre(get(state, f.genre)) ?? offered[0];
   const choices = offered.map((b) => ({ id: b.key, label: b.label }));
@@ -322,6 +322,8 @@ function eraModel(moduleKey: string, entry: SentenceEntry, state: State): { choi
 /** The world row (§7.1) the stored era or band sits in. */
 function worldRow(entry: SentenceEntry, state: State): WorldRow {
   const f = entry.fields!;
+  // Batch 7c: realms' steam age has the steam age's two worlds; their genre has no band for it.
+  if (entry.ownEras && get(state, f.era) === "steamAge") return LENS.worlds.rows.find((r) => r.eras.includes("ST"))!;
   if (entry.family === "B") {
     const band = bandOfGenre(get(state, f.genre)) ?? LENS.bands[0];
     return LENS.worlds.rows.find((r) => r.key === LENS.worlds.bandRows[band.key])!;
@@ -334,12 +336,15 @@ function worldRow(entry: SentenceEntry, state: State): WorldRow {
 function offeredWorlds(moduleKey: string, entry: SentenceEntry, state: State): string[] {
   const f = entry.fields!;
   const o = offer(moduleKey);
-  const key = entry.family === "B" ? (bandOfGenre(get(state, f.genre)) ?? LENS.bands[0]).key : String(get(state, f.era));
+  const key = entry.ownEras && get(state, f.era) === "steamAge" ? "steam age" : entry.family === "B" ? (bandOfGenre(get(state, f.genre)) ?? LENS.bands[0]).key : String(get(state, f.era));
   return o.worlds[key] ?? ["plain"];
 }
 
 /** Whether a stored state is a future genre in a module whose names are the same in both of its worlds (the vessels, which offer their own styles): one plain choice, whatever the switch holds. */
 const isOneFutureWorld = (moduleKey: string, entry: SentenceEntry, state: State): boolean => entry.family === "B" && get(state, entry.fields!.genre) === "scifi" && !offeredWorlds(moduleKey, entry, state).includes("fantastic");
+
+/** Batch 7c: the steam-age band of the group and byname modules is steampunk, whatever the switch holds (a realistic steam age reads as the industrial and modern band). */
+const isSteampunkBand = (entry: SentenceEntry, state: State): boolean => entry.family === "B" && !entry.ownEras && get(state, entry.fields!.genre) === "steam";
 
 function worldSegment(moduleKey: string, entry: SentenceEntry, state: State): LensSegment | undefined {
   const f = entry.fields!;
@@ -347,7 +352,7 @@ function worldSegment(moduleKey: string, entry: SentenceEntry, state: State): Le
   const row = worldRow(entry, state);
   // A culture closed to fantasy is offered no fantastic world, and a stored one shows, and runs, as the realistic world.
   const closed = [get(state, f.culture ?? "culture"), get(state, "tradition")].some((k) => typeof k === "string" && fantasyClosed(k));
-  const stored = get(state, f.fantastic) === true && !closed ? "fantastic" : "plain";
+  const stored = (get(state, f.fantastic) === true || isSteampunkBand(entry, state)) && !closed ? "fantastic" : "plain";
   const future = isOneFutureWorld(moduleKey, entry, state);
   const current = future ? "plain" : stored;
   let ids = future || closed ? ["plain"] : offeredWorlds(moduleKey, entry, state);
@@ -481,7 +486,7 @@ export function applyLensChoice<S extends object>(moduleKey: string, state: S, f
     case "world": {
       if (!f.fantastic) break;
       // A future genre with one world has no fantastic switch: leave it as stored. So does a culture closed to fantasy, whose one world is shown whatever is stored.
-      if (isOneFutureWorld(moduleKey, entry, previous)) break;
+      if (isOneFutureWorld(moduleKey, entry, previous) || isSteampunkBand(entry, previous)) break;
       if ([get(previous, f.culture ?? "culture"), get(previous, "tradition")].some((k) => typeof k === "string" && fantasyClosed(k))) break;
       put(next, f.fantastic, id === "fantastic");
       break;
