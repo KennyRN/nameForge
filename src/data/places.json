@@ -976,8 +976,10 @@
     {
      "p": "{town}shire",
      "w": 6,
-     "f": "twn"
+     "f": "twn",
+     "c": ["!roman", "!slavic", "!french", "!dutch", "!italian", "!spanish", "!portuguese", "!iberian", "!greek", "!byzantine", "!greek-byzantine"]
     },
+    {"p": "{nLandsShire} of {town}", "w": 6, "f": "twn", "of": true, "c": ["roman", "slavic", "french", "dutch", "italian", "spanish", "portuguese", "iberian", "greek", "byzantine", "greek-byzantine"]},
     {
      "p": "{town} County",
      "w": 4,
@@ -1012,8 +1014,10 @@
     {
      "p": "{kingdom} Shire",
      "w": 2,
-     "f": "ppl"
+     "f": "ppl",
+     "c": ["!roman", "!slavic", "!french", "!dutch", "!italian", "!spanish", "!portuguese", "!iberian", "!greek", "!byzantine", "!greek-byzantine"]
     },
+    {"p": "{town} {nLandsShire}", "w": 2, "f": "twn", "c": ["roman", "slavic", "french", "dutch", "italian", "spanish", "portuguese", "iberian", "greek", "byzantine", "greek-byzantine"]},
     {
      "p": "{person:poss} Lands",
      "w": 2,
@@ -1031,8 +1035,10 @@
      "f": "unc",
      "t": [
       "strange"
-     ]
+     ],
+     "c": ["!roman", "!slavic", "!french", "!dutch", "!italian", "!spanish", "!portuguese", "!iberian", "!greek", "!byzantine", "!greek-byzantine"]
     },
+    {"p": "{folkUncanny} County", "w": 1, "f": "unc", "c": ["roman", "slavic", "french", "dutch", "italian", "spanish", "portuguese", "iberian", "greek", "byzantine", "greek-byzantine"], "t": ["strange"]},
     {"p": "{mythBeast} County", "w": 1, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{mythBeast} Shire", "w": 1, "f": "myth", "c": ["british"], "sty": ["high-fantasy"]},
   {"p": "The {hfAdj} Counties", "w": 6, "f": "myth", "sty": ["high-fantasy"]},

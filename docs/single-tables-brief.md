@@ -897,3 +897,15 @@ Kenny, 23 December: "Do the realm names" (the job found in §45.4).
    - Greek, Byzantine and the steppe cultures, whose invented realms take the plain land compounds ("Exarchate of Oakwick").
    - The kit's dynasty realms for the six cultures, which can take an English house name ("Darrow Lordship").
    - Lands' Shire: `{town}shire`, `{kingdom} Shire` and `{folkUncanny} Shire` reach French, Dutch, Italian, Spanish, Portuguese, Greek, Byzantine, Roman and Slavic lands. It is a lands shape, not a realm's name.
+
+## 47. Amendment, 24 December 2026: Shire lands and ruling families
+
+Kenny, 24 December: "Do the 3 items in the order you gave them" (the first two are here, both found in §46.5; the third is style batch 7c).
+
+1. **Lands: no Shire in eleven European cultures** (Roman, Slavic, French, Dutch, Italian, Spanish, Portuguese, Iberian, Greek, Byzantine, and Greek & Byzantine). Three shared shapes reached them. Each now excludes them, and a shape of the same weight stands beside it for them alone:
+   - `{town}shire` ("Olga's Townshire") gives way to `{nLandsShire} of {town}`: the culture's own word for a district, from its batch's list, by era ("Viscounty of Guy's Vineyard", "Territory of Long Ridge").
+   - `{kingdom} Shire` ("The Golden Principality Shire") gives way to `{town} {nLandsShire}` ("New Town Starosty").
+   - `{folkUncanny} Shire` ("Devil's Shire") gives way to `{folkUncanny} County`. It takes no word from the list, which holds peoples' and faiths' words ("Moorish Emirate", "Papal Domain") that must not follow "Devil's".
+2. **Shire stays** in General and the British and Irish cultures, and in the German, Norse and Scandinavian lands, whose lists give Shire as the plain rendering of their own word (batch 5a).
+3. **A ruling family of the six cultures of §46** (and Iberian) is one of the culture's own families where the realm's people are invented, as it already was with real people: "Kingdom of House Moreau", "Realm of the Hofmanns", in place of the English houses ("Darrow Lordship"). One draw of the stream is taken, as before.
+4. **Left as it is:** Hundred, an English and Nordic word, still reaches every culture that draws the shared county shapes.

@@ -9,7 +9,7 @@ import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
 import { mendBatch } from "../grammarFix";
-import { drawSeed, fillGenre, registerResolver } from "../fill";
+import { drawSeed, fillGenre, fillSlots, registerResolver } from "../fill";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
 import { hasSpaceBlock } from "../space/safeguards";
 import { spaceDirections, type SpaceScale } from "../space/scale";
@@ -520,6 +520,8 @@ function token(ctx: Ctx, name: string, shape: RealmShape, kind: string): string 
       return ctx.mode === "placeholders" ? "[place]" : groupTown("FL", undefined, rng, ctx.catalogue);
     case "dynasty":
       if (ctx.mode === "placeholders" || !REALM_DATA.dynastyCultures.includes(ctx.culture)) return "[dynasty]";
+      // Brief 8 §47: the house names are English ones, so a culture that reads General's tables takes a family name of its own.
+      if (hasRealmTowns(ctx.saintCulture)) return fillSlots("[dynasty]", { culture: ctx.saintCulture, era: ctx.era, mode: "real", rng: mulberry32(drawSeed(rng)) });
       return gnWord(ctx, "house");
     case "star":
       // §6.1: GN stars, plus Sol ×0.3; never a placeholder.
