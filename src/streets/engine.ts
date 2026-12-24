@@ -6,7 +6,7 @@
 
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread } from "../styleFaults";
-import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
+import { isFantasticEntry, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -642,7 +642,7 @@ function shapeWeight(ctx: Ctx, s: StreetShape): number {
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
   if (!styleAllows(s, ctx)) return 0;
   // RN §12.4: no fantastic, light or grim shapes for the sensitive cultures.
-  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
+  if (c.sensitive && (isFantasticEntry(s) || LIGHT_OR_GRIM(s.t))) return 0;
   // §13.4: no trades for indian and west-african.
   if (CASTE.has(c.key) && TRADE_TOKENS.test(s.p)) return 0;
   if (ctx.mode === "invented" && s.p.includes("{founder}") && personNames(peopleCultureOf(ctx.dials, c.key)).length === 0) return 0;
@@ -668,14 +668,13 @@ const live = (ctx: Ctx, shapes: StreetShape[], only?: string): [StreetShape, num
   return ctx.region ? balanceRegion(signed, regional) : signed;
 };
 
-/** §8.1–§8.2: street shapes; in the near future and beyond, sci-fi shapes 70% of the time. */
+/** §8.1–§8.2: street shapes. Batch 7b: in the near future and beyond the station shapes (Deck 17 Concourse) join the list, each in its own world, and the style layer sets their share. */
 function streetShapes(ctx: Ctx, only?: string): [StreetShape, number][] {
   const d = STREET_DATA;
-  if (isFuture(ctx.era) && !only && ctx.rng() < d.scifiStreets.share) return live(ctx, d.scifiStreets.shapes);
-  return live(ctx, [...d.streets, ...d.cultureStreets.filter((s) => s.culture === ctx.culture.key), ...shapesOf(NORTH5B.streets.cultureStreets as unknown as StreetShape[], ctx.culture.key), ...(only ? d.scifiStreets.shapes : [])], only);
+  return live(ctx, [...d.streets, ...d.cultureStreets.filter((s) => s.culture === ctx.culture.key), ...shapesOf(NORTH5B.streets.cultureStreets as unknown as StreetShape[], ctx.culture.key), ...(only || isFuture(ctx.era) ? d.scifiStreets.shapes : [])], only);
 }
 
-/** §7.2–§7.3: a function's district shapes; in the near future and beyond, sci-fi shapes 60% of the time. */
+/** §7.2–§7.3: a function's district shapes, with the station districts (Hab Block Kappa) in the near future and beyond, as for streets. */
 function districtShapes(ctx: Ctx, only?: string): [StreetShape, number][] {
   const d = STREET_DATA;
   // Monuments brief §11.1: with function Any, 8% of district draws are monument districts (never in a village).
@@ -683,7 +682,6 @@ function districtShapes(ctx: Ctx, only?: string): [StreetShape, number][] {
     const monument = live(ctx, d.monumentDistricts);
     if (monument.length > 0) return monument;
   }
-  if (isFuture(ctx.era) && !only && ctx.rng() < d.scifiDistricts.share) return live(ctx, d.scifiDistricts.shapes);
   const fn = ctx.fn!;
   return live(
     ctx,
@@ -694,7 +692,8 @@ function districtShapes(ctx: Ctx, only?: string): [StreetShape, number][] {
       ...d.fantasyDistricts,
       ...d.steampunkDistricts,
       { p: "{districtFixed}", w: d.districtFixedWeight },
-      ...(only ? [...d.monumentDistricts, ...d.scifiDistricts.shapes] : []),
+      ...(only ? d.monumentDistricts : []),
+      ...(only || isFuture(ctx.era) ? d.scifiDistricts.shapes : []),
     ],
     only,
   );

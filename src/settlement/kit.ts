@@ -492,7 +492,7 @@ function generateKitScoped(options: KitOptions): Kit {
   /** §5.2: the group line-up for the size, in order, until the count is reached. */
   function groupsSection(wanted: number) {
     const genre = groupGenreFor(o.era);
-    const setting = groupSetting(genre, genre === "scifi" ? false : o.fantastic);
+    const setting = groupSetting(genre, o.fantastic);
     const sizeIndex = KIT_SIZES.indexOf(o.size);
     // The size's own line-up first, then (full detail) the rest of the list in order.
     const rows = [...KIT_DATA.groups.filter((r) => KIT_SIZES.indexOf(r.from) <= sizeIndex), ...KIT_DATA.groups.filter((r) => KIT_SIZES.indexOf(r.from) > sizeIndex)];

@@ -92,7 +92,7 @@ import {
   groupHistoryLabel,
   type GroupSafeguards,
   groupSetting,
-  SETTING_PHRASES,
+  settingPhrase,
 } from "./groups/engine";
 import { chooseGroup, DEFAULT_GROUP_STATE, effectiveCommodity, effectiveFront, effectiveScale, groupPresetState, groupSentence, groupSentenceText, type GroupSentenceState } from "./groups/sentence";
 import { isGroupSafeguardPackContent } from "./groups/safeguardPacks";
@@ -5294,7 +5294,7 @@ export class NameForgeModal extends Modal {
     const state = this.groupState(family);
     const tradition = findTradition(state.tradition) ?? TRIBAL_TRADITIONS[0];
     const type = family.types.find((t) => t.key === state.type);
-    const name = [tradition.label, type ? type.menu : family.label, SETTING_PHRASES[groupSetting(state.genre, state.fantastic)]].join(" · ");
+    const name = [tradition.label, type ? type.menu : family.label, settingPhrase(groupSetting(state.genre, state.fantastic), state.fantastic)].join(" · ");
     const description = groupSentenceText(groupSentence(state, family));
     new PresetSaveModal(this.app, name, description, async (presetName, text) => {
       if (!presetName) {
@@ -5309,7 +5309,7 @@ export class NameForgeModal extends Modal {
         tradition: state.tradition,
         groupType: state.type ?? "any",
         genre: state.genre,
-        fantastic: state.genre === "scifi" ? false : state.fantastic,
+        fantastic: state.fantastic,
         form: state.form,
         front: effectiveFront(state, family),
         people: state.people,

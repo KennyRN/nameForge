@@ -7,11 +7,12 @@
 
 import { extraFactor, isLandPool, wordExtraSettings, withExtras, type ExtrasOption } from "../tableData";
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
-import { WordSpread, isHighFantasy, neutralFolk, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
-import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
+import { WordSpread, inWrittenStyle, isHighFantasy, neutralFolk, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
+import { isFantasticEntry, markStyled, rollStyle, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
+import { applySignature, noBracket } from "../north5c";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { engineCulture, ENGINE_ALIAS, readCelticView, readsBritishRegionWords, regionsOfCulture, type LensEra } from "../lens";
 import { hasEnglishRank, MODULE_BIOME, OWN_FILL_CULTURES } from "../tier6a";
@@ -827,7 +828,7 @@ function shapeWeight(ctx: Ctx, s: WildsShape, hardOnly = false): number {
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
   if (!styleAllows(s, ctx)) return 0;
-  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
+  if (c.sensitive && (isFantasticEntry(s) || LIGHT_OR_GRIM(s.t))) return 0;
   if (!tokensLive(ctx, s.p)) return 0;
   if (hardOnly) return s.w;
   const D = wildsDataOf(ctx.module);
@@ -1045,7 +1046,7 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
     // Brief 5b §12.3: a name that is a real town ("South Bath") is drawn again.
     if (isRealTownName(text)) return false;
     if (OWN_FILL_CULTURES.includes(newCtx().culture.key) && hasEnglishRank(text)) return false;
-    if (isHighFantasy({ era, fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)) return false;
+    if (inWrittenStyle({ era, fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)) return false;
     return true;
   };
 
@@ -1128,6 +1129,15 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
       // Stars and space (§5.5): one scale per name; a kind with no scale in the era draws its own shapes only.
       const scale = spaceModule ? scaleForDraw(sourced, era, options.scale, rng) : undefined;
       if (spaceModule && sourced && !scale) sourced = { ...sourced, colonial: undefined, delegate: undefined };
+      // Batch 7b: a space feature takes its style's route ahead of its source, so the source is the culture route; a kind with no style shapes rolls nothing.
+      if (spaceModule && kindKey && sourced && !options.series) {
+        const list = listFor(kindKey, parent) ?? [];
+        const routed = rollStyle(list, (p) => p.shape, { era, fantastic, culture: culture.key }, rng);
+        if (routed.route === "style") {
+          const name = drawFromList(routed.list, parent);
+          if (name) return markStyled(name);
+        }
+      }
       if (kindKey && sourced) {
         let own: WildsName | undefined;
         const text = drawKind(sourced, { where, culture: culture.key, region, people: mode, series: !!options.series, oldNames: options.oldNames, rng, ...(scale ? { scale } : {}) }, () => {
@@ -1179,5 +1189,10 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
     first = false;
   }
   if (names.length < count) notices.push(`Only ${names.length} names could be generated.`);
+  // Style tables batch 7b: stars and space take the culture's own frames for their share, by kind; a name on the style route keeps its place, and a series and a tests' pattern their own draw.
+  if (spaceModule && !options.series && !options.shape) {
+    const frames = { allowed: (text: string) => acceptable(text) && (mode !== "invented" || noBracket(text)), ctxOf: (n: WildsName) => ({ eras: [era], fantastic, kind: n.kind }) };
+    return { names: applySignature(names, module, culture.key, seed, frames), seed, notices };
+  }
   return { names, seed, notices };
 }

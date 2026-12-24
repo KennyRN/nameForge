@@ -6,8 +6,8 @@
 // short names. No Obsidian imports.
 
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
-import { WordSpread, isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
-import { rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
+import { WordSpread, inWrittenStyle, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
+import { isFantasticEntry, rollStyle, styleAllows, styleFor, type StyleRoute, withoutStyle } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -651,7 +651,7 @@ function shapeWeight(ctx: Ctx, kind: RouteKind, s: RouteShape, anyEra = false): 
   // Deities brief §10.2: invented sacred places only with the deities engine loaded, never for the sensitive cultures.
   if (s.p.includes("{sacredPlace}") && (c.sensitive || !deityHooks()?.cultureOffered(c.key))) return 0;
   // §12.4: no fantastic shapes, no light or grim shapes, no fixed pilgrim names for the sensitive cultures.
-  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t) || (s.p === "fixed" && kind === "pilgrim"))) return 0;
+  if (c.sensitive && (isFantasticEntry(s) || LIGHT_OR_GRIM(s.t) || (s.p === "fixed" && kind === "pilgrim"))) return 0;
   // §4.2: invented people only where the culture has a name list.
   if (ctx.mode === "invented" && PERSON_TOKENS.test(s.p) && personNames(peopleCultureOf(ctx.dials, c.key)).length === 0) return 0;
   if (s.p.includes("{god}") && godNames(c.key).length === 0) return 0;
@@ -869,7 +869,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
         const plan = choosePlan(ctx, kind);
         if (!plan) break;
         const built = renderPlan(ctx, plan);
-        if (built && acceptable(built, block, future) && !breaksDialRules(built.text, culture.key, era, fillDialsOf(options).dials) && !(isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text))) return built;
+        if (built && acceptable(built, block, future) && !breaksDialRules(built.text, culture.key, era, fillDialsOf(options).dials) && !(inWrittenStyle({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text))) return built;
       }
     }
     return undefined;
@@ -913,7 +913,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
     const draw = (hooks: Hooks, p = plan) => {
       const ctx = newCtx(plan.scale);
       const built = renderPlan(ctx, p, hooks);
-      return built && acceptable(built, block, future) && !breaksDialRules(built.text, culture.key, era, fillDialsOf(options).dials) && !(isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text)) ? built : undefined;
+      return built && acceptable(built, block, future) && !breaksDialRules(built.text, culture.key, era, fillDialsOf(options).dials) && !(inWrittenStyle({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text)) ? built : undefined;
     };
     const fill = (next: () => RouteName | undefined) => {
       for (let idle = 0; idle < 30 && names.length < count; ) idle = add(next()) ? 0 : idle + 1;

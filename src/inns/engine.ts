@@ -7,7 +7,7 @@
 
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread } from "../styleFaults";
-import { creatureAllowed, rollStyle, styleAllows, styleFor, withoutStyle, type StyleRoute } from "../styleLayer";
+import { creatureAllowed, isFantasticEntry, rollStyle, styleAllows, styleFor, type StyleRoute, withoutStyle } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -621,7 +621,7 @@ function shapeWeight(ctx: Ctx, s: InnShape): number {
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
   if (!styleAllows(s, ctx)) return 0;
-  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
+  if (c.sensitive && (isFantasticEntry(s) || LIGHT_OR_GRIM(s.t))) return 0;
   if (ctx.mode === "invented" && s.p.includes("{owner") && ownerNames(ctx).length === 0) return 0;
   if (ctx.mode === "invented" && /\{(patron|founder)/.test(s.p) && personNames(peopleCultureOf(ctx.dials, c.key)).length === 0) return 0;
   if (s.p.includes("{god") && godNames(c.key).length === 0) return 0;

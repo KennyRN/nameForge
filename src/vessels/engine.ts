@@ -3,6 +3,7 @@
 // tags, tone factor, invented people and places, possessives, repetition check and safeguards.
 // No Obsidian imports.
 
+import { givesShared } from "../sharedNames";
 import { foreignAnimalInBritain, phraseAfterPreposition, vesselStyleWords, WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintsAllowed } from "../saints";
@@ -48,7 +49,7 @@ import { selfPatterns, TownTurn, type SettlementContext } from "../settlement/co
 import { findTradition } from "../tribes/engine";
 import { WORLD_CULTURES } from "../world/engine";
 import { cultureSet, engineCulture, lensCultureLabel, lensErasFor } from "../lens";
-import { addNorth5c, applySignature, noBracket } from "../north5c";
+import { addNorth5c, applySignature, noBracket, signatureOwners } from "../north5c";
 
 // ── Data ────────────────────────────────────────────────────────────────────
 
@@ -925,6 +926,40 @@ function acceptable(ctx: Ctx, guard: Guard, name: string): boolean {
   return true;
 }
 
+/** The cultures with a word in a list of their own (or among their flavour animals, lands or gods), by the word. */
+const WORD_OWNERS = new Map<string, string[]>();
+function wordOwners(word: string): string[] {
+  if (WORD_OWNERS.size === 0) {
+    for (const c of VESSEL_CULTURES) {
+      const table = findVesselCulture(c.key);
+      if (!table || table.key === "general") continue;
+      const own = [
+        ...Object.values(table.lists ?? {}).flatMap((list) => list.map((e) => e.w)),
+        ...flavourAnimals(table),
+        ...landWords(table).map(stripPlural),
+        ...godWords(table).map((e) => e.w),
+        ...AIR_LAND.cultureAdds.filter((a) => a.culture === table.key).flatMap((a) => a.words.map((e) => e.w)),
+      ];
+      for (const w of new Set(own)) WORD_OWNERS.set(w, [...(WORD_OWNERS.get(w) ?? []), c.key]);
+    }
+  }
+  return WORD_OWNERS.get(word) ?? [];
+}
+const VESSEL_ROSTER = VESSEL_CULTURES.map((c) => c.key);
+
+/** Style tables brief §6.2: a craft named by one list word and fixed text (Endeavour, The Hawk, Rising Sun Station) is given by two cultures; those that hold the word in lists of their own come first. */
+function sharedElsewhere(ctx: Ctx, built: Built): boolean {
+  if (built.plan.route === "style" || ctx.words.length !== 1 || (built.plan.p.match(/\{/g) ?? []).length !== 1 || ctx.words[0].word.includes("{")) return false;
+  return !givesShared(built.name.replace(/^The /, ""), ctx.asked ?? ctx.culture.key, VESSEL_ROSTER, craftOwners(ctx.module, ctx.words[0].word));
+}
+/** The word's owners in both sources of a culture's own words: the vessels' lists and the culture's frames. */
+const craftOwners = (module: VesselModule, word: string): string[] => [...new Set([...wordOwners(word), ...(signatureOwners(module, VESSEL_ROSTER).get(word) ?? [])])];
+/** The same for a culture frame that is one noun and nothing else. */
+function sharedCraft(module: VesselModule, culture: string | undefined, text: string): boolean {
+  const word = text.replace(/^The /, "");
+  return !!culture && signatureOwners(module, VESSEL_ROSTER).has(word) && !givesShared(word, culture, VESSEL_ROSTER, craftOwners(module, word));
+}
+
 // ── Roles and shapes (§7, §8) ───────────────────────────────────────────────
 
 const SENSITIVE_TOKENS = new RegExp(`\\{(${VESSEL_DATA.safeguards.sensitiveLists.join("|")})[}:]`);
@@ -1206,8 +1241,8 @@ export function generateVesselNames(options: VesselOptions): VesselBatch {
 function generateVesselNamesUnmended(options: VesselOptions): VesselBatch {
   const batch = generateVesselNamesCore(options);
   // Northern Europe brief 5c: a core culture's own frames take their share of the names (the filler path applies them inside, on the placeholders run).
-  // Spacecraft is left to the style tables brief; a series and the settlement kit keep their own names.
-  if (options.signature === false || fillModeOf(options.people) || options.series || options.context || options.module === "spacecraft" || options.function || options.naming === "types" || (options.style && options.style !== "none") || options.shape) return batch;
+  // A series and the settlement kit keep their own names.
+  if (options.signature === false || fillModeOf(options.people) || options.series || options.context || options.function || options.naming === "types" || (options.style && options.style !== "none") || options.shape) return batch;
   const guards = options.safeguards ?? { block: VESSEL_DATA.safeguards.block, flag: VESSEL_DATA.safeguards.flag, flagListBlocks: VESSEL_DATA.safeguards.flagListBlocks };
   const block = new Set([...guards.block, ...(guards.flagListBlocks ? guards.flag : [])].map(normForBlock));
   const ok = (text: string) => !breaksSaintsOrStones(text, options.culture, options.genre ?? "fantasy") && !block.has(normForBlock(text)) && !breaksVesselWords(text, options.module) && (options.people !== "invented" || noBracket(text));
@@ -1218,7 +1253,7 @@ function generateVesselNamesUnmended(options: VesselOptions): VesselBatch {
   return {
     ...batch,
     names: applySignature(batch.names, options.module, options.culture, batch.seed, {
-      allowed: (text) => ok(text) && !phraseAfterPreposition(text, { era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" }) && !foreignAnimalInBritain(text, { culture: options.culture, era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" }) && spread.take(text),
+      allowed: (text) => ok(text) && !sharedCraft(options.module, options.culture, text) && !phraseAfterPreposition(text, { era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" }) && !foreignAnimalInBritain(text, { culture: options.culture, era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" }) && spread.take(text),
       // A registration or a prefix (HMS) belongs to its craft: those keep their names.
       keep: (n) => !!n.code || !!n.prefix,
       set: (n, text) => ({ ...n, name: text, text }),
@@ -1353,6 +1388,8 @@ function generateVesselNamesCore(options: VesselOptions): VesselBatch {
   const levelPool = technology === "any" ? anyLevels(module, culture, setting).filter((l) => !chosenFn || functionAvailableAt(chosenFn, culture, l)) : [technology];
   const fnChoices = (level: string) => functions.filter((f) => functionAvailableAt(f, culture, level));
 
+  /** Off for a batch its own words can't fill (a function with few shapes), so that it still gives its count; and for a chosen shape. */
+  let ownNamesOnly = !options.shape;
   /** One name: technology, function, route, role, shape (§5); undefined after the GN §4 failures. */
   const oneName = (): VesselName | undefined => {
     if (levelPool.length === 0) return undefined;
@@ -1364,7 +1401,9 @@ function generateVesselNamesCore(options: VesselOptions): VesselBatch {
         const ctx = newCtx(level, fn.key);
         const plan = choosePlan(ctx);
         if (!plan) break;
-        const name = result(ctx, renderPlan(ctx, plan));
+        const built = renderPlan(ctx, plan);
+        if (ownNamesOnly && built && sharedElsewhere(ctx, built)) continue;
+        const name = result(ctx, built);
         if (name) return name;
       }
     }
@@ -1396,7 +1435,10 @@ function generateVesselNamesCore(options: VesselOptions): VesselBatch {
   }
   if (options.series && !chosenFn) notices.push("A class needs a function.");
 
-  for (let attempt = 0; attempt < count * 50 && names.length < count; attempt++) add(oneName());
+  for (let attempt = 0; attempt < count * 50 && names.length < count; attempt++) {
+    if (attempt === count * 20) ownNamesOnly = false;
+    add(oneName());
+  }
   if (names.length < count) notices.push(`Only ${names.length} names could be generated.`);
   return { names, seed, notices };
 

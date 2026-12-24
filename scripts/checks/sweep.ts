@@ -1,11 +1,11 @@
 // Pattern sweep over every module's default state, every culture it offers, seeds 1-3 (or --seeds), both people links.
-//   npx tsx scripts/checks/sweep.ts [--seeds 1-3] [--samples 5]
+//   npx tsx scripts/checks/sweep.ts [--seeds 1-3] [--samples 5] [--part 1/4]
 // Prints a count and samples for each pattern, then fixed names that three or more cultures give at the same seed and module.
 // A self-check, not a test: run it before a report and read what it prints. Add a pattern here when a review finds a new fault.
 import "../../src/lensRosterSources";
 import "../../src/fill/batch";
 import "../../src/places/sources";
-import { PHRASE_IN_NAME, PLURAL_GIVEN_S, PLURAL_THEN_SINGULAR, STACKED_POSSESSIVES, UNFINISHED_POSSESSIVE } from "../../src/grammarFix";
+import { PHRASE_IN_NAME, PLURAL_GIVEN_S, pluralApostrophes, PLURAL_THEN_SINGULAR, STACKED_POSSESSIVES, UNFINISHED_POSSESSIVE } from "../../src/grammarFix";
 import { MODULES as TAGGED } from "../tables/tagging/evokers.mjs";
 import { offeredExtras } from "../../src/tableData";
 import { ENGLISH_LAND, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL, isBritish } from "../../src/styleFaults";
@@ -16,6 +16,8 @@ const arg = (name: string, fallback: string) => { const i = args.indexOf(`--${na
 const range = (text: string) => text.split(",").flatMap((part) => { const [a, b] = part.split("-").map(Number); return b ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : [a]; });
 const seeds = range(arg("seeds", "1-3"));
 const samples = Number(arg("samples", "5"));
+// --part 2/4 runs every fourth module from the second, so that four runs at once share the work.
+const [part, parts] = arg("part", "1/1").split("/").map(Number);
 
 const patterns: [string, RegExp][] = [
   ["bracket label", /\[[a-z]+\]/],
@@ -43,11 +45,14 @@ const byCulture: [string, (culture: string, name: string) => boolean][] = [
   ["English folklore being outside Britain and the Norse lands (high fantasy)", (c, n) => !isBritish(c) && !["norse", "scandinavian"].includes(c) && /\b(?:Pixi?e[sd]?|Brownie|Boggart|Hobgoblin|Kelpie|Selkie|Merrow)s?\b/.test(n)],
   ["other lands' animals in a British culture (high fantasy)", (c, n) => isBritish(c) && NOT_BRITISH_ANIMALS.test(n) && /Elephant|Zebra|Saiga|Antelope|Gazelle|Buffalo/.test(n)],
 ];
-const variants: { label: string; extra: Record<string, unknown> }[] = [
+const variants: { label: string; extra: Record<string, unknown>; future?: boolean }[] = [
   { label: "", extra: {} },
   { label: " (high fantasy)", extra: { era: "MD", fantastic: true } },
   // §30.2: the tagged modules with their first two offered extras chosen (the dialect words of the evoking pools belong to the British group and the Norse lands only).
   { label: " (with extras)", extra: {} },
+  // Batch 7b: the future's two worlds, in every module that has them.
+  { label: " (space opera)", extra: { era: "IS", fantastic: true }, future: true },
+  { label: " (science fiction)", extra: { era: "IS", fantastic: false }, future: true },
 ];
 // settlementKit prints markdown (headings, list items, blank lines): only the name patterns apply to it.
 const markdownSafe = new Set(["capitalised 'The' mid-name", "empty or spaced"]);
@@ -58,17 +63,20 @@ const ignoreRunTogether = /^(Mc|Mac|De|Di|Du|La|Le|Van|Von|Fitz|O)[A-Z]/;
 const ENGLISH_LAND_G = new RegExp(ENGLISH_LAND.source, "g");
 const defaultLand: Record<string, Set<string>> = {};
 const found: Record<string, string[]> = {};
+/** A module's state in a future world: family B reads its genre, and realms names its eras in full. */
+const futureOf = (key: string, base: object, extra: Record<string, unknown>): Record<string, unknown> => ({ ...extra, ...(key === "realms" ? { era: "interstellar" } : {}), ...("genre" in base ? { genre: "scifi" } : {}) });
 const fixed: Record<string, Set<string>> = {};
-for (const spec of probeSpecs()) {
+for (const spec of probeSpecs().filter((_s, i) => i % parts === part - 1)) {
   for (const culture of probeOfferedCultures(spec)) {
     for (const people of ["real", "generated"]) {
       for (const variant of variants) {
       const withExtras = variant.label === " (with extras)";
       if (withExtras && !(spec.key in TAGGED)) continue;
-      const base: Record<string, unknown> = { ...spec.state(), [spec.culture]: culture, ...(variant.label && spec.family !== "B" && spec.key !== "realms" ? variant.extra : {}), ...(withExtras ? { extras: offeredExtras(spec.key).slice(0, 2) } : {}) };
+      const base: Record<string, unknown> = { ...spec.state(), [spec.culture]: culture, ...(variant.future ? futureOf(spec.key, spec.state(), variant.extra) : variant.label && spec.family !== "B" && spec.key !== "realms" ? variant.extra : {}), ...(withExtras ? { extras: offeredExtras(spec.key).slice(0, 2) } : {}) };
       const state = "people" in base ? { ...base, people } : base;
       if (!("people" in base) && people === "generated") continue;
-      if (variant.label && (spec.family === "B" || spec.key === "realms")) continue;
+      if (variant.future && spec.key === "supernaturalCourts") continue; // not offered in the future
+      if (variant.label && !variant.future && (spec.family === "B" || spec.key === "realms")) continue;
       for (const seed of seeds) {
         let names: string[] = [];
         try { names = spec.run(state, seed); } catch (error) { (found["run threw"] ??= []).push(`${spec.key}/${culture}: ${String(error).slice(0, 80)}`); continue; }
@@ -76,10 +84,11 @@ for (const spec of probeSpecs()) {
           if (!variant.label) { const w = name.match(ENGLISH_LAND_G); if (w) for (const x of w) (defaultLand[`${spec.key}|${culture}`] ??= new Set()).add(x); }
           // A word counts as a leak only if the culture's names at defaults do not already use it. General is the English default, and Parish and Shire are lands' own kinds.
           if (withExtras) { if (byCulture[0][1](culture, name) && culture !== "general" && (name.match(ENGLISH_LAND_G) ?? []).some((x) => !defaultLand[`${spec.key}|${culture}`]?.has(x) && !(spec.key === "lands" && /^(Parish|Shire)$/.test(x)))) (found["English land word outside Britain and the Norse lands (with extras)"] ??= []).push(`${spec.key}/${culture}/s${seed}: ${name}`); continue; }
-          if (variant.label) for (const [label, test] of byCulture) if (test(culture, name)) (found[label] ??= []).push(`${spec.key}/${culture}/s${seed}: ${name}`);
+          if (variant.label && !variant.future) for (const [label, test] of byCulture) if (test(culture, name)) (found[label] ??= []).push(`${spec.key}/${culture}/s${seed}: ${name}`);
           for (const [label, re] of patterns) {
             const match = name.match(re);
             if (!match) continue;
+            if (label === "plural noun given 's" && pluralApostrophes(name) === name) continue; // a surname spelt like one
             if (spec.key === "settlementKit" && markdownSafe.has(label)) continue;
             if (label === "bracket label" && staysBracketed.has(culture)) continue;
             if (label === "words run together" && ignoreRunTogether.test(match[0])) continue;
@@ -92,7 +101,7 @@ for (const spec of probeSpecs()) {
     }
   }
 }
-for (const label of [...patterns.map(([l]) => l), ...patterns.map(([l]) => `${l} (high fantasy)`), ...byCulture.map(([l]) => l), "English land word outside Britain and the Norse lands (with extras)"]) {
+for (const label of [...patterns.map(([l]) => l), ...[" (high fantasy)", " (space opera)", " (science fiction)"].flatMap((v) => patterns.map(([l]) => `${l}${v}`)), ...byCulture.map(([l]) => l), "English land word outside Britain and the Norse lands (with extras)"]) {
   const list = [...new Set(found[label] ?? [])];
   console.log(`${label}: ${list.length}`);
   for (const line of list.slice(0, samples)) console.log(`  ${line}`);

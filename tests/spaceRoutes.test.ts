@@ -57,8 +57,9 @@ test("§6.2: FTL none removes every FTL shape; gate keeps only gates; none appea
   assert.ok(showsFtl("IS", undefined, "any") && !showsFtl("IS", undefined, "Sy") && !showsFtl("NF", undefined, "any") && !showsFtl("IS", "motor", "any"));
 });
 
-test("§6.5: the borrowed share is 25% at Pl and Sy and 10% at the larger scales", () => {
-  const expected: Record<string, number> = { Pl: 25, Sy: 25, Nb: 10, Se: 10, Ga: 10 };
+test("§6.5: the borrowed share of the culture route is 25% at Pl and Sy and 10% at the larger scales (10% and 4% of all names)", () => {
+  // Batch 7b: science fiction's own lanes take six names in ten, so the shares below are of the four left to the culture route.
+  const expected: Record<string, number> = { Pl: 10, Sy: 10, Nb: 4, Se: 4, Ga: 4 };
   for (const [scale, e] of Object.entries(expected)) {
     const names = draws({ culture: "norman-british", era: "IS", kind: "space", scale: scale as "Pl" }, 3000);
     const share = (names.filter((n) => n.borrowed).length / names.length) * 100;
@@ -67,7 +68,7 @@ test("§6.5: the borrowed share is 25% at Pl and Sy and 10% at the larger scales
 });
 
 test("§6.6: a possessive star drops the word Star; {star}–{star} never repeats", () => {
-  const runs = draws({ culture: "general", era: "IS", kind: "space", scale: "Nb", people: "invented" }, 3000);
+  const runs = draws({ culture: "general", era: "IS", kind: "space", scale: "Nb", people: "invented", fantastic: true }, 3000); // the {star} Run is space opera's (7b)
   for (const n of runs) {
     if (n.shape === "{star} Run" || n.shape === "{star} Road") assert.ok(!/'s Star (Run|Road)$/.test(n.text), n.text);
     const lane = /^(.+)–(.+) Lane$/.exec(n.text);

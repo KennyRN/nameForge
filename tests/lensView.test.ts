@@ -201,7 +201,7 @@ test("the lens choices agree with the modules' own choose functions where both e
 test("rule 4: a stored value the probe wouldn't offer is shown, listed in its menu and kept", () => {
   // 5d §14.1: the fantastic words of every family A module make the switch change something in every era, so no family A module is left with plain only; the near future of a family B module still is.
   // Where only plain is offered and plain is stored, the world is plain text.
-  const fixed = lensClause("realms", stateOf("realms", { genre: "scifi" })).world!;
+  const fixed = lensClause("ships", stateOf("ships", { genre: "scifi" })).world!;
   assert.equal(fixed.fixed, true);
   assert.deepEqual(fixed.choices.map((c) => c.id), ["plain"]);
   // A stored culture the module doesn't list.
@@ -264,22 +264,22 @@ test("world: the table of §7.1, both ways, for every era and band", () => {
     const readOn = lensClause("moneyNames", stateOf("moneyNames", { era, fantastic: true })).world!;
     assert.equal(readOff.text, off, `${era} off`);
     assert.equal(readOn.text, on, `${era} on`);
-    // Batch 7a-1, the owner's decision: money names offers no fantastic world where it changes no name (modern, near future, interstellar). The choices return with 7b–7d.
-    assert.deepEqual(readOff.choices.map((c) => c.label), ["MO", "NF", "IS"].includes(era) ? [off] : [off, on], era);
+    // Batch 7a-1, the owner's decision: money names offers no fantastic world where it changes no name (modern). The near future and interstellar returned with 7b; modern returns with 7c or 7d.
+    assert.deepEqual(readOff.choices.map((c) => c.label), era === "MO" ? [off] : [off, on], era);
     assert.equal(applyLensChoice("moneyNames", stateOf("moneyNames", { era }), "world", "fantastic").fantastic, true);
     assert.equal(applyLensChoice("moneyNames", stateOf("moneyNames", { era, fantastic: true }), "world", "plain").fantastic, false);
   }
-  // Family B: three bands, stored as a genre; the future offers science fiction alone, whatever the switch holds.
-  const band: Record<string, [string, string]> = { fantasy: ["historic or low fantasy", "high or epic fantasy"], modern: ["realistic", "contemporary fantasy"] };
+  // Family B: three bands, stored as a genre; the future offers science fiction and space opera (7b), but the vessels, which choose a style of their own, science fiction alone, whatever the switch holds.
+  const band: Record<string, [string, string]> = { fantasy: ["historic or low fantasy", "high or epic fantasy"], modern: ["realistic", "contemporary fantasy"], scifi: ["science fiction", "space opera"] };
   for (const [genre, [off, on]] of Object.entries(band)) {
     assert.equal(lensClause("powerFactions", stateOf("powerFactions", { genre })).world!.text, off);
     assert.equal(lensClause("powerFactions", stateOf("powerFactions", { genre, fantastic: true })).world!.text, on);
   }
   for (const fantastic of [false, true]) {
-    const future = lensClause("powerFactions", stateOf("powerFactions", { genre: "scifi", fantastic })).world!;
+    const future = lensClause("ships", stateOf("ships", { genre: "scifi", fantastic })).world!;
     assert.equal(future.text, "science fiction");
     assert.equal(future.fixed, true);
-    assert.deepEqual(applyLensChoice("powerFactions", stateOf("powerFactions", { genre: "scifi", fantastic }), "world", "plain"), stateOf("powerFactions", { genre: "scifi", fantastic }));
+    assert.deepEqual(applyLensChoice("ships", stateOf("ships", { genre: "scifi", fantastic }), "world", "plain"), stateOf("ships", { genre: "scifi", fantastic }));
   }
   // Family B has no steam age of its own: no steampunk.
   assert.ok(!lensClause("powerFactions", stateOf("powerFactions", { genre: "modern", fantastic: true })).world!.choices.some((c) => c.label === "steampunk"));
@@ -317,7 +317,7 @@ test("era: runs, bands and their labels, and how choosing one stores an era", ()
   // A realm whose era and genre disagree is shown as it is until the era is changed.
   const odd = realm("medieval", "scifi");
   assert.equal(lensClause("realms", odd).era!.current, "medieval");
-  assert.equal(lensClause("realms", odd).world!.text, "science fiction");
+  assert.equal(lensClause("realms", odd).world!.text, "space opera");
   assert.deepEqual(applyLensChoice("realms", odd, "era", "medieval"), odd, "choosing the same era leaves the disagreement as it is");
   assert.equal(applyLensChoice("realms", odd, "era", "ancient").genre, "fantasy", "choosing another era re-reads the genre");
   assert.equal(applyLensChoice("realms", odd, "era", "interstellar").genre, "scifi");

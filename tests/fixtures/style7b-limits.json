@@ -1,0 +1,222 @@
+{
+ "adventureCompanies": {
+  "worldsShare": 29,
+  "spaceOperaPairs": 1,
+  "scienceFictionPairs": 1
+ },
+ "aircraft": {
+  "worldsShare": 100,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "armsNames": {
+  "worldsShare": 24,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 1
+ },
+ "bookNames": {
+  "worldsShare": 46,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "buildingNames": {
+  "worldsShare": 13,
+  "spaceOperaPairs": 95,
+  "scienceFictionPairs": 37
+ },
+ "calendarNames": {
+  "worldsShare": 33,
+  "spaceOperaPairs": 56,
+  "scienceFictionPairs": 51
+ },
+ "coastsIslands": {
+  "worldsShare": 33,
+  "spaceOperaPairs": 2,
+  "scienceFictionPairs": 5
+ },
+ "deityNames": {
+  "worldsShare": 31,
+  "spaceOperaPairs": 30,
+  "scienceFictionPairs": 16
+ },
+ "desertNames": {
+  "worldsShare": 25,
+  "spaceOperaPairs": 36,
+  "scienceFictionPairs": 38
+ },
+ "epithets": {
+  "worldsShare": 69,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "eventNames": {
+  "worldsShare": 64,
+  "spaceOperaPairs": 14,
+  "scienceFictionPairs": 10
+ },
+ "familyNames": {
+  "worldsShare": 50,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "farmland": {
+  "worldsShare": 30,
+  "spaceOperaPairs": 2,
+  "scienceFictionPairs": 2
+ },
+ "forestNames": {
+  "worldsShare": 25,
+  "spaceOperaPairs": 1,
+  "scienceFictionPairs": 4
+ },
+ "grasslandNames": {
+  "worldsShare": 25,
+  "spaceOperaPairs": 1,
+  "scienceFictionPairs": 2
+ },
+ "hillsValleys": {
+  "worldsShare": 31,
+  "spaceOperaPairs": 1,
+  "scienceFictionPairs": 3
+ },
+ "innNames": {
+  "worldsShare": 21,
+  "spaceOperaPairs": 1,
+  "scienceFictionPairs": 0
+ },
+ "landVehicles": {
+  "worldsShare": 100,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "lands": {
+  "worldsShare": 3,
+  "spaceOperaPairs": 1,
+  "scienceFictionPairs": 0
+ },
+ "martialOrders": {
+  "worldsShare": 52,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "moneyNames": {
+  "worldsShare": 51,
+  "spaceOperaPairs": 1,
+  "scienceFictionPairs": 1
+ },
+ "monumentNames": {
+  "worldsShare": 14,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 2
+ },
+ "moorNames": {
+  "worldsShare": 21,
+  "spaceOperaPairs": 2,
+  "scienceFictionPairs": 2
+ },
+ "mountainNames": {
+  "worldsShare": 23,
+  "spaceOperaPairs": 1,
+  "scienceFictionPairs": 2
+ },
+ "mysticOrders": {
+  "worldsShare": 49,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "peoplesTongues": {
+  "worldsShare": 100,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "powerFactions": {
+  "worldsShare": 63,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "realms": {
+  "worldsShare": 51,
+  "spaceOperaPairs": 14,
+  "scienceFictionPairs": 0
+ },
+ "riversInland": {
+  "worldsShare": 40,
+  "spaceOperaPairs": 1,
+  "scienceFictionPairs": 1
+ },
+ "routeNames": {
+  "worldsShare": 7,
+  "spaceOperaPairs": 191,
+  "scienceFictionPairs": 198
+ },
+ "sacredPlaces": {
+  "worldsShare": 24,
+  "spaceOperaPairs": 15,
+  "scienceFictionPairs": 27
+ },
+ "seaCharts": {
+  "worldsShare": 3,
+  "spaceOperaPairs": 8,
+  "scienceFictionPairs": 0
+ },
+ "seasLakes": {
+  "worldsShare": 41,
+  "spaceOperaPairs": 1,
+  "scienceFictionPairs": 2
+ },
+ "ships": {
+  "worldsShare": 100,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "skyNames": {
+  "worldsShare": 35,
+  "spaceOperaPairs": 67,
+  "scienceFictionPairs": 70
+ },
+ "spacecraft": {
+  "worldsShare": 100,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "starsSpace": {
+  "worldsShare": 31,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "streetNames": {
+  "worldsShare": 16,
+  "spaceOperaPairs": 186,
+  "scienceFictionPairs": 302
+ },
+ "supernaturalCourts": {
+  "worldsShare": 0,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "titles": {
+  "worldsShare": 28,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "tradeGuilds": {
+  "worldsShare": 63,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "treasureNames": {
+  "worldsShare": 46,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "underworldGroups": {
+  "worldsShare": 46,
+  "spaceOperaPairs": 0,
+  "scienceFictionPairs": 0
+ },
+ "wetlandNames": {
+  "worldsShare": 23,
+  "spaceOperaPairs": 1,
+  "scienceFictionPairs": 1
+ }
+}

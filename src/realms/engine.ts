@@ -4,7 +4,7 @@
 // places and culture animals, the biomes' terrain words and the tribal engine's peoples.
 // No Obsidian imports.
 
-import { markStyled, rollStyle } from "../styleLayer";
+import { markStyled, rollStyle, settingWhere, styleAllows, styleFor } from "../styleLayer";
 import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
@@ -38,7 +38,7 @@ import {
   normForBlock,
   pickWeighted,
   repeatsContent,
-  SETTING_PHRASES,
+  settingPhrase,
   toneFactor,
   wordTones as gnWordTones,
 } from "../groups/engine";
@@ -662,7 +662,8 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
   const culture = engineCulture(REALM_CULTURES.some((c) => c.key === options.culture) ? options.culture! : "general");
   const era = eraCode(options.era ?? "medieval");
   const genre = options.genre ?? "fantasy";
-  const setting = groupSetting(genre, genre === "scifi" ? false : !!options.fantastic);
+  const setting = groupSetting(genre, !!options.fantastic);
+  const where = settingWhere(setting, options.fantastic);
   const tone = options.tone ?? "any";
   const length = options.length ?? "plain";
   const output = options.output ?? "official";
@@ -710,10 +711,10 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
         .filter((s) => (!s.eras || s.eras.includes(era)) && (!s.ceremonialOnly || length === "ceremonial") && (!/Colonial/.test(s.p) || (COLONIAL_CULTURES.has(options.culture ?? "general") && !NOT_YET_COLONIAL.has(era))))
         .map((s): [RealmShape, number] => [s, s.w * toneFactor([...extra, ...(s.t ?? [])], tone)])
         .filter(([, w]) => w > 0);
-    // Style tables brief §2: in high fantasy 60% of names take the style's own shapes (a plain tone does not).
-    const styled = setting === "FH" && tone !== "plain" ? weigh(REALM_DATA.styleShapes?.[character] ?? []) : [];
+    // Style tables brief §2: in high fantasy, space opera and science fiction 60% of names take the style's own shapes (a plain tone does not). In a future world a chosen "named for" keeps the module's own shapes, which are the ones that answer it.
+    const styled = tone !== "plain" && (setting === "FH" || namedFor === "anything") && styleFor(where.era, where.fantastic) ? weigh((REALM_DATA.styleShapes?.[character] ?? []).filter((s) => styleAllows(s, where))) : [];
     if (styled.length > 0) {
-      const routed = rollStyle<RealmShape>([...styled, [{ p: "", w: 1, short: "same" }, 1]], (s) => s, { era: "MD", fantastic: true, culture: options.culture ?? "general" }, rng);
+      const routed = rollStyle<RealmShape>([...styled, [{ p: "", w: 1, short: "same" }, 1]], (s) => s, { ...where, culture: options.culture ?? "general" }, rng);
       if (routed.route === "style") {
         const s = pickWeighted(routed.list, rng);
         if (s) {
@@ -839,7 +840,7 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
   const seen = new Set<string>();
   const names: RealmName[] = [];
   const count = Math.max(0, Math.floor(options.count));
-  const spread = new WordSpread(count, { era: "MD", fantastic: setting === "FH" });
+  const spread = new WordSpread(count, where);
   for (let attempt = 0; attempt < count * 50 && names.length < count; attempt++) {
     const name = oneName();
     if (!name) continue;
@@ -874,7 +875,7 @@ export function realmHistoryLabel(genre: GroupGenre, fantastic: boolean, culture
   const label = lensCultureLabel(culture, REALM_CULTURES.find((c) => c.key === culture)?.label ?? "General");
   return [
     "realms and polities",
-    SETTING_PHRASES[groupSetting(genre, genre === "scifi" ? false : fantastic)],
+    settingPhrase(groupSetting(genre, fantastic), fantastic),
     label,
     REALM_ERAS.find((e) => e.key === era)?.label ?? era,
     // Companies brief §9.1: the corporate character reads "company-states".

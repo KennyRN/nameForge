@@ -5,7 +5,7 @@
 // from realms, epithets from bynames, colours and numbers from group names. No Obsidian imports.
 
 import { WordSpread } from "../styleFaults";
-import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
+import { isFantasticEntry, markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -373,7 +373,7 @@ function shapeWeight(ctx: Ctx, s: EventShape): number {
   if (s.e && !s.e.includes(ctx.era)) return 0;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return 0;
   if (!styleAllows(s, ctx)) return 0;
-  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
+  if (c.sensitive && (isFantasticEntry(s) || LIGHT_OR_GRIM(s.t))) return 0;
   if (s.sc && !s.sc.includes(ctx.scale)) return 0;
   if (s.purge && ctx.tone === "light") return 0;
   if (CASTE.has(c.key) && s.p.includes("{trade")) return 0;

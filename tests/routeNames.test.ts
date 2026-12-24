@@ -2,6 +2,7 @@
 import { fantasyClosed } from "../src/fantasyGate";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { isFantasticEntry } from "../src/styleLayer";
 import {
   generateRouteNames,
   kindsOffered,
@@ -96,20 +97,21 @@ test("§15.4: early modern rail is canals only", () => {
   }
 });
 
-test("§15.4: interstellar at star-system scale is space lanes only, at least 10% borrowed from the culture over 2,000 names", () => {
+test("§15.4: interstellar at star-system scale is space lanes only, at least 10% borrowed from the culture over 2,000 names (General 5%)", () => {
   for (const culture of ["norman-british", "arabic-persian", "polynesian", "general"]) {
     const names = many({ culture, era: "IS", scale: "Sy" }, 2000);
     assert.equal(names.length, 2000, culture);
     for (const n of names) assert.equal(n.kind, "space", n.text);
     const borrowed = names.filter((n) => n.borrowed);
-    assert.ok(borrowed.length >= 200, `${culture}: ${borrowed.length} borrowed`);
+    // Batch 7b: General takes 85% of its names from the world's style (science fiction here), so its borrowed share is half the others'.
+    assert.ok(borrowed.length >= (culture === "general" ? 100 : 200), `${culture}: ${borrowed.length} borrowed`);
     // Borrowed shapes put stars where the places were: never a placeholder.
     for (const n of borrowed) assert.ok(!n.text.includes("[place]"), n.text);
   }
 });
 
 test("§15.4, §12.4: Polynesian, 2,000 names: at least 40% sea routes; none light or grim; no fantastic shapes", () => {
-  const fantasticShapes = new Set(Object.values(ROUTE_DATA.shapes).flat().filter((s) => s.sty).map((s) => s.p));
+  const fantasticShapes = new Set(Object.values(ROUTE_DATA.shapes).flat().filter(isFantasticEntry).map((s) => s.p));
   for (const era of ["AN", "MD"] as RouteEra[]) {
     for (const fantastic of [false, true]) {
       const names = many({ culture: "polynesian", era, fantastic, people: "invented" }, 2000);

@@ -737,3 +737,17 @@ Looked up on collinsdictionary.com, sending only the word.
 | Spriggan | no entry found | not used: Cornish takes "Mine Sprite" and "Little People" instead |
 
 Already recorded as found and used again: Huldre, Nixie, Rusalka, Kylin, Manticore, Selkie, Djinn. Every other new word is plain English.
+
+## Batch 7b: the future's culture words, 23 December 2026
+
+Collins could not be reached from this session (every lookup failed), so no new loanword was taken. Every loanword in `src/data/north7b.json` was already in the plugin's data before the batch; a candidate that was not took its English sense instead:
+
+| Candidate | Used instead |
+|---|---|
+| Axolotl | Lake Salamander |
+| Bravura | Flourish |
+| Koi | Garden Carp |
+| Astrolabe | Star Chart, Star Table |
+| Castanet | Fan Dance |
+| Pangolin | Honeyguide |
+| Nilometer (a real monument's name) | Flood Gauge |

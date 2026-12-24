@@ -1,5 +1,6 @@
 // Northern Europe tables brief, 5d Part A (§14.1): era and fantastic tags on the 5c words, ranks by sex, settlement places in titles, native bynames per
 // nation, tribes that show their culture, guild forms, Scandinavian cells counted alone, the stored-tradition highlight and the ship prefixes.
+import north7b from "../src/data/north7b.json";
 import "../src/lensRosterSources";
 import "../src/deities/engine";
 import { test } from "node:test";
@@ -18,7 +19,8 @@ import { guildForm, isLiveryNearMatch } from "../src/guildForms";
 import { containsRealGroup, isRealGroup } from "../src/realPlaces";
 
 const CORE = ["english", "welsh", "scottish", "irish", "cornish", "norse", "scandinavian", "german"];
-const MODULES = Object.keys(NORTH5C.modules);
+// The three future modules have their own targets (batch 7b): tests/style7b.test.ts.
+const MODULES = Object.keys(NORTH5C.modules).filter((m) => !(m in north7b.modules));
 const adapter = (m: string) => COVERAGE_ADAPTERS.find((a) => a.module === m)!;
 const OFFER: Record<string, string[]> = { realms: ["AN", "MD", "EM", "MO"], tribalNames: [] };
 const eras = (m: string) => OFFER[m] ?? ["AN", "MD", "EM", "ST", "MO"];

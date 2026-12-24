@@ -904,7 +904,7 @@
   "MO"
  ],
  "styleLayer": {
-  "$comment": "Style tables brief §2, batch 7a-1: the shared style layer. With a style chosen, `share.default` of names take the style's own shapes (`share.general` with culture General); the rest take the culture's own, with the style's words at ×`wordBoost`. A list with fewer than `fullAt` style shapes takes that fraction of the share, and the culture's patterns fill the rest. On the style route a word list with at least `wordsToFill` of the style's words draws only those. `marks` are the sorting rules for fantastic words that carry no `sty` list (the 5c `*` marks and the shared creatures): see docs/style-7a.md.",
+  "$comment": "Style tables brief §2, batch 7a-1: the shared style layer. With a style chosen, `share.default` of names take the style's own shapes (`share.general` with culture General); `share.modules` lowers it for the town modules, except in the styles of `share.fullShare` (batch 7b: the future's towns were already 60% science fiction shapes); the rest take the culture's own, with the style's words at ×`wordBoost`. A list with fewer than `fullAt` style shapes takes that fraction of the share, and the culture's patterns fill the rest. On the style route a word list with at least `wordsToFill` of the style's words draws only those. `marks` are the sorting rules for fantastic words that carry no `sty` list (the 5c `*` marks and the shared creatures): see docs/style-7a.md.",
   "share": {
    "default": 0.6,
    "general": 0.85,
@@ -913,7 +913,11 @@
     "innNames": 0.3,
     "buildingNames": 0.3,
     "monumentNames": 0.3
-   }
+   },
+   "fullShare": [
+    "realistic",
+    "space-opera"
+   ]
   },
   "fullAt": 4,
   "wordsToFill": 3,
@@ -1124,6 +1128,15 @@
    "pantheon"
   ]
  },
+ "styleMainKindsBy": {
+  "space-opera": {
+   "underworldGroups": [
+    "assassins",
+    "gang",
+    "syndicate"
+   ]
+  }
+ },
  "styleKindless": [
   "ships",
   "aircraft",
@@ -1140,6 +1153,12 @@
    "starsSpace": "high fantasy doesn't reach its eras",
    "spacecraft": "high fantasy doesn't reach its eras",
    "hyperspaceCharts": "high fantasy doesn't reach its eras"
+  },
+  "space-opera": {
+   "lands": "the module has no future eras",
+   "seaCharts": "the module has no future eras",
+   "hyperspaceCharts": "no fantasy switch: the module offers no fantastic world",
+   "supernaturalCourts": "offered in fantasy worlds only: a court of spirits has no place in space opera"
   }
  },
  "styles": [
@@ -1252,6 +1271,16 @@
     "words": 4,
     "shapes": 1
    }
+  },
+  "future": {
+   "$comment": "Style tables brief §3: a core or second-tier culture's own cells in the three future modules, where the style layers supply the rest.",
+   "modules": [
+    "starsSpace",
+    "hyperspaceCharts",
+    "spacecraft"
+   ],
+   "words": 12,
+   "shapes": 4
   },
   "era": 12,
   "style": {
@@ -3127,6 +3156,16 @@
        "IS"
       ]
      }
+    ],
+    "sffeud": [
+     {
+      "style": "space-opera"
+     }
+    ],
+    "sfjolly": [
+     {
+      "style": "space-opera"
+     }
     ]
    },
    "steampunkNames": {
@@ -4829,7 +4868,6 @@
   "styleCells": {
    "$comment": "Style tables brief §3, batch 7a-1: a style cell below target is deferred to the batch that writes the style's content. Realistic and low fantasy have no style targets.",
    "high-fantasy": "7a-2",
-   "space-opera": "7b",
    "steampunk": "7c",
    "contemporary-fantasy": "7d",
    "dieselpunk": "7d",
@@ -4838,43 +4876,8 @@
   },
   "$comment": "Brief 6a §9.6: cells the styles brief owns. A culture of the batch in one of these modules is reported as deferred, not below target.",
   "styles": {
-   "modules": [
-    "starsSpace",
-    "hyperspaceCharts",
-    "spacecraft"
-   ],
-   "cultures": [
-    "french",
-    "dutch",
-    "italian",
-    "spanish",
-    "portuguese",
-    "roman",
-    "greek",
-    "byzantine",
-    "slavic",
-    "iberian",
-    "greek-byzantine",
-    "turkic",
-    "mongol",
-    "arabic",
-    "persian",
-    "egyptian",
-    "ethiopian",
-    "bantu",
-    "west-african",
-    "steppe",
-    "arabic-persian",
-    "indian",
-    "chinese",
-    "japanese",
-    "korean",
-    "aztec",
-    "maya",
-    "andean",
-    "polynesian",
-    "american"
-   ]
+   "modules": [],
+   "cultures": []
   }
  },
  "distinctness": {

@@ -189,7 +189,8 @@ export function moduleCoverage(adapter: CoverageAdapter, rows: readonly Coverage
       if (!cell) continue;
       add(cell, row);
       // A style entry that names no kind serves every kind in a module whose engine draws style entries whatever the kind (lens.json → styleKindless: the vessels' own styles).
-      const served = row.kind ? (STYLE_MAIN_KINDS[module]?.includes(row.kind) ? [row.kind] : []) : STYLE_KINDLESS.includes(module) ? STYLE_MAIN_KINDS[module] ?? [] : [];
+      const main = mainKindsOf(style, module);
+      const served = row.kind ? (main.includes(row.kind) ? [row.kind] : []) : STYLE_KINDLESS.includes(module) ? main : [];
       for (const kind of served) add(((cell.kinds ??= {})[kind] ??= { words: 0, shapes: 0 }), row);
       for (const tone of row.tones ?? []) if (LENS_TONES.includes(tone as never) && tone !== "plain") (cell.tones ??= {})[tone] = (cell.tones[tone] ?? 0) + row.n;
     }
@@ -208,7 +209,7 @@ export function moduleCoverage(adapter: CoverageAdapter, rows: readonly Coverage
       continue;
     }
     const batch = STYLE_DEFERRED[style];
-    if (batch && styleShort(module, cell, LENS_TARGETS.toneKeys.some((t) => (tones[t] ?? 0) > 0))) cell.deferred = batch;
+    if (batch && styleShort(mainKindsOf(style, module), cell, LENS_TARGETS.toneKeys.some((t) => (tones[t] ?? 0) > 0))) cell.deferred = batch;
   }
 
   const profiled = new Set((adapter.profiles?.() ?? []).flatMap((k) => cultureReading(module, k)));
@@ -221,7 +222,9 @@ export function moduleCoverage(adapter: CoverageAdapter, rows: readonly Coverage
   for (const culture of keys) {
     const tier = tierOf(culture);
     const counted = tally.get(culture) ?? { words: 0, shapes: 0 };
-    const target = tier ? LENS_TARGETS.cultures[tier] : undefined;
+    // Style tables brief §3: the future modules have a target of their own, for core and second-tier cultures alike.
+    const future = LENS_TARGETS.future.modules.includes(module) && (tier === "core" || tier === "second");
+    const target = future ? { words: LENS_TARGETS.future.words, shapes: LENS_TARGETS.future.shapes } : tier ? LENS_TARGETS.cultures[tier] : undefined;
     const lensC = lensCulture(culture);
     const isLive = lensC ? isLiveCulture(lensC) : true;
     // Excluded cultures are matched by key or by the lens culture a module's own key feeds.
@@ -328,14 +331,17 @@ export function buildCoverage(adapters: readonly CoverageAdapter[] = COVERAGE_AD
 }
 
 /** Style tables brief §3: whether a style cell misses its module total, a main kind or (where the module offers tones) a tone. */
-export function styleShort(module: string, cell: StyleCell, offersTones: boolean): boolean {
+export function styleShort(mainKinds: readonly string[], cell: StyleCell, offersTones: boolean): boolean {
   const t = LENS_TARGETS.style;
   if (cell.words < t.words || cell.shapes < t.shapes) return true;
-  if ((STYLE_MAIN_KINDS[module] ?? []).some((k) => (cell.kinds?.[k]?.words ?? 0) < t.kindWords || (cell.kinds?.[k]?.shapes ?? 0) < t.kindShapes)) return true;
+  if (mainKinds.some((k) => (cell.kinds?.[k]?.words ?? 0) < t.kindWords || (cell.kinds?.[k]?.shapes ?? 0) < t.kindShapes)) return true;
   return offersTones && LENS_TARGETS.toneKeys.some((tone) => (cell.tones?.[tone] ?? 0) < t.tone);
 }
 
 const STYLE_MAIN_KINDS = (lensDeferred as unknown as { styleMainKinds: Record<string, string[]> }).styleMainKinds;
+/** Batch 7b: a style's own main kinds in a module where one of the usual three is not offered in its world (no thieves in science fiction). */
+const STYLE_MAIN_KINDS_BY = (lensDeferred as unknown as { styleMainKindsBy: Record<string, Record<string, string[]>> }).styleMainKindsBy;
+export const mainKindsOf = (style: string, module: string): string[] => STYLE_MAIN_KINDS_BY[style]?.[module] ?? STYLE_MAIN_KINDS[module] ?? [];
 const STYLE_KINDLESS = (lensDeferred as unknown as { styleKindless: string[] }).styleKindless;
 const STYLE_NOT_OFFERED = (lensDeferred as unknown as { styleNotOffered: Record<string, Record<string, string>> }).styleNotOffered;
 

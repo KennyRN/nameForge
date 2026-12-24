@@ -18,9 +18,11 @@ import { generateTribalNames, TRIBAL_TRADITIONS } from "../src/tribes/engine";
 import { generatePeopleRows } from "../src/peoples/engine";
 import { chooseGroup, cultureMenu, DEFAULT_GROUP_STATE, groupSentence } from "../src/groups/sentence";
 import realPlaces from "../src/data/real-places.json";
+// The three future modules have their own targets (batch 7b): tests/style7b.test.ts.
+import north7b from "../src/data/north7b.json";
 
 const CORE = ["english", "welsh", "scottish", "irish", "cornish", "norse", "scandinavian", "german"];
-const MODULES = Object.keys(NORTH5C.modules).filter((m) => !["moneyNames", "eventNames", "calendarNames", "skyNames", "armsNames", "treasureNames", "bookNames", "deityNames"].includes(m));
+const MODULES = Object.keys(NORTH5C.modules).filter((m) => !["moneyNames", "eventNames", "calendarNames", "skyNames", "armsNames", "treasureNames", "bookNames", "deityNames", ...Object.keys(north7b.modules)].includes(m));
 const adapter = (m: string) => COVERAGE_ADAPTERS.find((a) => a.module === m)!;
 const cultureKey = (module: string, c: string) => (module === "tribalNames" ? c : c === "english" ? "norman-british" : c);
 

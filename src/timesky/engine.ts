@@ -480,8 +480,8 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
       return kin ? groupPossessive(text, false) : text;
     }
   }
-  // Batch 7a-2: the shared high-fantasy pools (hfAdj, hfOwner, hfFolk, hfMark) read like any pool of the module.
-  if (/^hf[A-Z]/.test(name)) {
+  // Batches 7a-2 and 7b: the styles' shared pools (hfAdj, soAdj, sfAdj…) read like any pool of the module.
+  if (/^(?:hf|so|sf)[A-Z]/.test(name)) {
     const w = drawWord(ctx, name, name)?.w;
     return w === undefined ? undefined : mod === "poss" ? groupPossessive(w, false) : w;
   }

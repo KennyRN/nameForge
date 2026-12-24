@@ -1,5 +1,27 @@
 {
- "townSelf": {"self": ["Appearing in {town}", "Crown of {town}", "Lamp of {town}", "Pearl of {town}", "Pride of {town}", "Rose of {town}", "{brandRoot} {town}", "{hNoun} of {town}", "{jNoun} of {town}", "{spNoun} of {town}", "{town} {dpNoun}", "{wrNoun} of {town}"], "other": ["Children of {town}", "New {town}", "Old {town}", "Scourge of {town}", "{town} Road"]},
+ "townSelf": {
+  "self": [
+   "Appearing in {town}",
+   "Crown of {town}",
+   "Lamp of {town}",
+   "Pearl of {town}",
+   "Pride of {town}",
+   "Rose of {town}",
+   "{brandRoot} {town}",
+   "{hNoun} of {town}",
+   "{jNoun} of {town}",
+   "{spNoun} of {town}",
+   "{town} {dpNoun}",
+   "{wrNoun} of {town}"
+  ],
+  "other": [
+   "Children of {town}",
+   "New {town}",
+   "Old {town}",
+   "Scourge of {town}",
+   "{town} Road"
+  ]
+ },
  "$comment": "Ships and spacecraft (docs/ships-and-spacecraft-brief.md). Built from the brief by build_vessels.py; lists are as the brief writes them.",
  "modules": {
   "ships": "ships and boats",
@@ -4582,16 +4604,85 @@
   {
    "key": "jolly",
    "label": "jolly",
-   "settings": ["FH"],
-   "modules": ["ships"],
+   "settings": [
+    "FH"
+   ],
+   "modules": [
+    "ships"
+   ],
    "description": "Merry beasts, teapots and good luck",
    "tone": "light",
-   "name": [{"w": "Tipsy Griffin"}, {"w": "Giggling Kraken"}, {"w": "Merry Barnacle"}, {"w": "Lucky Teapot"}, {"w": "Bumbling Dragonet"}],
+   "name": [
+    {
+     "w": "Tipsy Griffin"
+    },
+    {
+     "w": "Giggling Kraken"
+    },
+    {
+     "w": "Merry Barnacle"
+    },
+    {
+     "w": "Lucky Teapot"
+    },
+    {
+     "w": "Bumbling Dragonet"
+    }
+   ],
    "pools": {
-    "jAdj": [{"w": "Merry"}, {"w": "Jolly"}, {"w": "Tipsy"}, {"w": "Lucky"}, {"w": "Giggling"}, {"w": "Bumbling"}, {"w": "Cheerful"}],
-    "jNoun": [{"w": "Barnacle"}, {"w": "Teapot"}, {"w": "Dumpling"}, {"w": "Kraken"}, {"w": "Gryphon"}, {"w": "Biscuit"}, {"w": "Pudding"}]
+    "jAdj": [
+     {
+      "w": "Merry"
+     },
+     {
+      "w": "Jolly"
+     },
+     {
+      "w": "Tipsy"
+     },
+     {
+      "w": "Lucky"
+     },
+     {
+      "w": "Giggling"
+     },
+     {
+      "w": "Bumbling"
+     },
+     {
+      "w": "Cheerful"
+     }
+    ],
+    "jNoun": [
+     {
+      "w": "Barnacle"
+     },
+     {
+      "w": "Teapot"
+     },
+     {
+      "w": "Dumpling"
+     },
+     {
+      "w": "Kraken"
+     },
+     {
+      "w": "Gryphon"
+     },
+     {
+      "w": "Biscuit"
+     },
+     {
+      "w": "Pudding"
+     }
+    ]
    },
-   "shapes": ["{name}", "{jAdj} {jNoun}", "{jNoun} of {town}", "{beast:poss} Folly"]
+   "shapes": [
+    "{name}",
+    "{jAdj} {jNoun}",
+    "{jNoun} of {town}",
+    "{beast:poss} Folly"
+   ]
   },
   {
    "key": "dark",
@@ -5893,6 +5984,194 @@
     "{oAdj2} {oNoun2}",
     "{tech} {beast}",
     "{figure:poss} {consequence}"
+   ]
+  },
+  {
+   "key": "sffeud",
+   "label": "star feud",
+   "settings": [
+    "SF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Fallen houses, exiles, old grudges between the stars",
+   "tone": "grim",
+   "name": [
+    {
+     "w": "Widow of the Fleet"
+    },
+    {
+     "w": "Last of Her House"
+    },
+    {
+     "w": "No Quarter Given"
+    },
+    {
+     "w": "The Usurper's Regret"
+    },
+    {
+     "w": "Ashes of the Throne"
+    },
+    {
+     "w": "Oath Unpaid"
+    }
+   ],
+   "pools": {
+    "feAdj": [
+     {
+      "w": "Exiled"
+     },
+     {
+      "w": "Forsworn"
+     },
+     {
+      "w": "Sundered"
+     },
+     {
+      "w": "Betrayed"
+     },
+     {
+      "w": "Void-Black"
+     },
+     {
+      "w": "Unforgiven"
+     },
+     {
+      "w": "Widowed"
+     },
+     {
+      "w": "Starless"
+     }
+    ],
+    "feNoun": [
+     {
+      "w": "Regent"
+     },
+     {
+      "w": "Duchess"
+     },
+     {
+      "w": "Heir"
+     },
+     {
+      "w": "Throne"
+     },
+     {
+      "w": "Oath"
+     },
+     {
+      "w": "Banner"
+     },
+     {
+      "w": "Legion"
+     },
+     {
+      "w": "Crown"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{feAdj} {feNoun}",
+    "{feNoun} of the Lost Legions",
+    "Vengeance of House {surname}",
+    "The {feNoun} of {star}"
+   ]
+  },
+  {
+   "key": "sfjolly",
+   "label": "star rogue",
+   "settings": [
+    "SF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Smugglers, bad luck and good noodles",
+   "tone": "light",
+   "name": [
+    {
+     "w": "Mostly Paid For"
+    },
+    {
+     "w": "Aunt Zelda's Getaway"
+    },
+    {
+     "w": "Shiny Side Up"
+    },
+    {
+     "w": "Who Packed the Fuel"
+    },
+    {
+     "w": "Late for Everything"
+    },
+    {
+     "w": "The Dizzy Pilot"
+    }
+   ],
+   "pools": {
+    "joAdj": [
+     {
+      "w": "Dizzy"
+     },
+     {
+      "w": "Bargain"
+     },
+     {
+      "w": "Spacesick"
+     },
+     {
+      "w": "Swashbuckling"
+     },
+     {
+      "w": "Zigzag"
+     },
+     {
+      "w": "Moonhopping"
+     },
+     {
+      "w": "Overconfident"
+     },
+     {
+      "w": "Lucky"
+     }
+    ],
+    "joNoun": [
+     {
+      "w": "Noodle"
+     },
+     {
+      "w": "Smuggler"
+     },
+     {
+      "w": "Comet"
+     },
+     {
+      "w": "Automaton"
+     },
+     {
+      "w": "Dumpling"
+     },
+     {
+      "w": "Space Goat"
+     },
+     {
+      "w": "Stowaway"
+     },
+     {
+      "w": "Teacup"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{joAdj} {joNoun}",
+    "{womanName:poss} {joNoun}",
+    "{joNoun} of {star}",
+    "The {joAdj} {beast}"
    ]
   }
  ],

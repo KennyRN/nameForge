@@ -3,7 +3,7 @@
 // renderer and the batch loop. Moved out of buildings/engine.ts unchanged, so buildings draws the same
 // names for the same seed. No Obsidian imports.
 
-import { styleAllows, type StyleRoute } from "../styleLayer";
+import { isFantasticEntry, styleAllows, type StyleRoute } from "../styleLayer";
 import { holyOverridden, personGuard, peopleCultureOf, type FillDials } from "../dials";
 import { namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { freshNouns, noteNoun } from "../northData";
@@ -269,7 +269,7 @@ export function shapeAllowed(ctx: BaseCtx, s: ShapeLike): boolean {
   if (s.e && !s.e.includes(ctx.era)) return false;
   if (!cultureAllowed(saintShapeCultures(s.p, s.c), c.key, ctx.era)) return false;
   if (!styleAllows(s, ctx)) return false;
-  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return false;
+  if (c.sensitive && (isFantasticEntry(s) || LIGHT_OR_GRIM(s.t))) return false;
   if (CASTE.has(c.key) && s.p.includes("{trade")) return false;
   if (ctx.mode === "invented" && !ctx.founder && s.p.includes("{founder") && personNames(peopleCultureOf(ctx.dials, c.key)).length === 0) return false;
   if (ctx.mode === "invented" && s.p.includes("{patron") && personNames(peopleCultureOf(ctx.dials, c.key)).length === 0) return false;

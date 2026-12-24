@@ -255,9 +255,10 @@ test("group sentence: the default mystic sentence, and which links show", () => 
     "General-themed orders and faiths of any kind of the pre-industrial era, in a historic or low fantasy world, using formal or everyday names of any tone that say what they are, with real-world names for people and places.",
   );
   assert.ok(!fields("martial").includes("front"));
-  // Science fiction has no fantastic setting: the world is plain text there, not a link.
+  // The future has two worlds (style tables brief, batch 7b), so its world is a link too.
   const sciFiWorld = groupSentence({ ...DEFAULT_GROUP_STATE, genre: "scifi" }, family("mystic")).find((s) => typeof s !== "string" && s.field === "fantastic");
-  assert.ok(typeof sciFiWorld === "object" && sciFiWorld.fixed === true && sciFiWorld.text === "science fiction");
+  assert.ok(typeof sciFiWorld === "object" && sciFiWorld.fixed === undefined && sciFiWorld.text === "science fiction");
+  assert.deepEqual(typeof sciFiWorld === "object" && sciFiWorld.choices.map((c) => c.label), ["science fiction", "space opera"]);
 });
 
 test("group sentence: resets", () => {

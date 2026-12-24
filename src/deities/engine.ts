@@ -4,9 +4,10 @@
 // Words come from the shared settlement pools (settlement/vocab.ts, with vocabulary packs); colours
 // from group names, saints from group names, places from the route engine. No Obsidian imports.
 
+import { givesShared } from "../sharedNames";
 import { fillDialsOf, holyOverridden, peopleCultureOf, personGuard, withDials, type Dials, type FillDials } from "../dials";
-import { WordSpread, isHighFantasy, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
-import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
+import { WordSpread, inWrittenStyle, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
+import { markStyled, routePlans, styleAllows, type StyleRoute, withoutStyle } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import lensData from "../data/lens.json";
 import { townSource } from "../bynames/engine";
@@ -171,6 +172,8 @@ export interface DeityOptions {
   dials?: Dials;
   /** Northern Europe brief 5d: false keeps the module's own draw (the other modules that read this one for their pools). */
   signature?: boolean;
+  /** Batch 7b: false keeps the name off the world's style route. The fills that put a name inside another ("[company]", "[deity]") use it: a style's names are whole ones. */
+  style?: false;
   /** Wizard retirement brief §5: the biome lookups the town pools draw from; the built-ins when absent. */
   catalogue?: BiomeCatalogue;
   culture?: string;
@@ -601,11 +604,13 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
   const kindWeights = DEITY_KINDS.filter((k) => allows(k.key)).map((k): [DeityKind, number] => [k.key, k.w * (style.kindX?.[k.key] ?? 1)]);
   const genderFixed = options.gender && options.gender !== "any" ? GENDER_OF[options.gender] : undefined;
 
+  const asked = deityCulture(options.culture).culture;
   const build = (kind: DeityKind, extra: Partial<Ctx> = {}): DeityName | undefined => {
     for (let i = 0; i < 20; i++) {
       const ctx: Ctx = { ...base, drawn: new Set(), words: [], gender: genderFixed ?? pickOne(GENDERS, rng), ...extra };
       if (!extra.domain) ctx.domain = chosenDomain ?? pickWeighted(domainWeights(ctx), rng)!;
-      const routed = routePlans(shapesFor(ctx, kind, options.forms, options.shape), (x) => x, { era, fantastic, culture: ctx.culture }, rng);
+      const plans = shapesFor(ctx, kind, options.forms, options.shape);
+      const routed: { route?: StyleRoute; list: [DeityShape, number][] } = options.style === false ? { list: withoutStyle(plans, (x) => x, { era, fantastic }) } : routePlans(plans, (x) => x, { era, fantastic, culture: ctx.culture }, rng);
       ctx.route = routed.route;
       deitiesHooks.onPlans?.(routed.list.map(([x, w]) => [`${kind}|${x.p}`, w, isOwnSig(x, ctx.culture), false] as [string, number, boolean, boolean]));
       const s = pickWeighted(routed.list, rng);
@@ -615,7 +620,9 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
       if (!raw) continue;
       const title = deityCapitals(raw);
       if (!titleOk(title, ctx) || breaksSaintsOrStones(title, ctx.culture, ctx.era)) continue;
-      if (isHighFantasy(ctx) && PHRASE_AFTER_PREPOSITION.test(title)) continue;
+      if (inWrittenStyle(ctx) && PHRASE_AFTER_PREPOSITION.test(title)) continue;
+      // The same rule for the future styles' whole names (batch 7b): each is given by two core-depth cultures.
+      if (WRITTEN_FUTURE.has(ctx.era) && s.sty && !s.p.includes("{") && CORE_DEPTH.has(asked) && !givesShared(title, asked, CORE_DEPTH_ROSTER)) continue;
       // Brief §16: where no frame of its own stands in for it, a core-depth culture draws again rather than give a shared legacy fixed name. The tests' shapes and forms are left to draw.
       if (CORE_DEPTH.has(ctx.culture) && !takesFrames(options) && !options.shape && !options.forms && options.signature !== false && isLegacyName(title, s.p)) continue;
       let text = title;
@@ -755,7 +762,7 @@ registerResolver("deity", (req) => {
   }
   try {
     const seed = drawSeed(req.rng);
-    const first = generateDeityNamesUnmended({ signature: false, culture: req.culture, era: req.era, kind: "deity", count: 1, seed }).names[0]?.text;
+    const first = generateDeityNamesUnmended({ signature: false, style: false, culture: req.culture, era: req.era, kind: "deity", count: 1, seed }).names[0]?.text;
     if (!first || !collectiveTitle(first)) return first;
     // A collective title is replaced by a person's name (drawn from a stream seeded by the title).
     const person = fillSlots("[name]", { culture: req.culture, era: req.era, region: req.region, mode: req.mode, rng: mulberry32(hashText(first)) });
@@ -773,6 +780,8 @@ const SHARED_DEITY_NAMES = new Set((deityShared as { names: string[] }).names);
 const BATCH_ONLY_NAMES = new Set((deityShared as { batchNames?: string[] }).batchNames ?? []);
 /** The cultures at core depth: those lens.json holds against General, bar Norman & British, which reads the general engine here. */
 const CORE_DEPTH = new Set((lensData as unknown as { distinctness: { general: string[] } }).distinctness.general.filter((c) => c !== "norman-british"));
+const CORE_DEPTH_ROSTER = [...CORE_DEPTH];
+const WRITTEN_FUTURE = new Set<string>(["NF", "IS"]);
 /** A standalone title that is one list entry and nothing else ("the Ember", "Hearth Lady") is a fixed name written out in full; inside a longer name the entry still serves. */
 const ONE_ENTRY_SHAPES = new Set(["{archetype}", "{fixed}"]);
 const isLegacyName = (text: string, shape = ""): boolean => ONE_ENTRY_SHAPES.has(shape) || SHARED_DEITY_NAMES.has(text) || BATCH_ONLY_NAMES.has(text);

@@ -360,7 +360,7 @@ function live(ctx: Ctx, shapes: MonumentShape[], source: MonumentSource, only?: 
   for (const s of shapes) {
     if (only && s.p !== only) continue;
     const w = shapeWeight(ctx, s);
-    if (w > 0) out.push([{ shape: s, source: s.p === "{fixed}" ? "fixed" : source }, w]);
+    if (w > 0) out.push([{ shape: s, source: s.p === "{fixed}" ? "fixed" : isFuture(ctx.era) && s.sty ? "scifi" : source }, w]);
   }
   return out;
 }
@@ -380,7 +380,7 @@ function plans(ctx: Ctx, only?: string): [Plan, number][] {
 /** Brief 8 §42 (milestone 5C) test seam, as buildingsHooks.onPlans: the weights of the shapes a name is drawn from, "kind|pattern", the weight, whether it is the culture's signature shape and whether it is region-bound. */
 export const monumentsHooks: { onPlans?: (plans: [string, number, boolean, boolean][]) => void } = {};
 
-/** §5.1: in the near future and beyond, 50% of names in any kind that has sci-fi shapes are sci-fi shapes. */
+/** §5.1: the plan for one name. Batch 7b: the future's own shapes are each one world's (science fiction or space opera), and the style layer sets their share. */
 function choosePlan(ctx: Ctx, only?: string): Plan | undefined {
   const sf = isFuture(ctx.era) ? live(ctx, MONUMENT_DATA.scifi.shapes, "scifi", only) : [];
   const all = plans(ctx, only);
@@ -396,7 +396,8 @@ function choosePlan(ctx: Ctx, only?: string): Plan | undefined {
   }
   // Brief 8 §42: with the test seam set, the weights of the culture route (the sci-fi share of the future eras and a chosen region are left out).
   if (monumentsHooks.onPlans && !only && !ctx.region) monumentsHooks.onPlans(rest.map(([p, w]) => [`${ctx.kind}|${p.shape.p}`, w, isOwnSig(p.shape, ctx.culture.key), false] as [string, number, boolean, boolean]));
-  if (sf.length > 0 && (rest.length === 0 || ctx.rng() < MONUMENT_DATA.scifi.share)) return pickWeighted(sf, ctx.rng);
+  // Batch 7b: a kind the styles write no names for falls to the sci-fi shapes where it has no others.
+  if (sf.length > 0 && rest.length === 0) return pickWeighted(sf, ctx.rng);
   return pickWeighted(rest, ctx.rng);
 }
 

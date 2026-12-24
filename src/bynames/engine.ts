@@ -2,7 +2,7 @@
 // names for twenty cultures, built from shapes and lists. Reuses the group engine's weighted draws,
 // setting tags, tone factor, invented places and safeguards. No Obsidian imports.
 
-import { markStyled, rollStyle, withoutStyle } from "../styleLayer";
+import { markStyled, rollStyle, settingWhere, styleAllows, styleFor, withoutStyle } from "../styleLayer";
 import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, SAINT_DATA } from "../saints";
@@ -29,7 +29,7 @@ import {
   normForBlock,
   pickWeighted,
   prefixedLand,
-  SETTING_PHRASES,
+  settingPhrase,
   toneFactor,
 } from "../groups/engine";
 import { mulberry32 } from "../markov";
@@ -226,6 +226,8 @@ export interface BynameBatch {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 interface Ctx {
+  /** The era and world the style route reads (style tables brief §2). */
+  where: { era: string; fantastic: boolean };
   /** Set when the name was drawn on the style route: the culture's frames leave it alone. */
   styled?: boolean;
   rng: () => number;
@@ -607,7 +609,7 @@ const tonesOf = (shapeTones: GroupTone[] | undefined, drawn: Set<GroupTone>) => 
 /** A weighted shape for the kind; setting, gate and tone applied (§3, §5.4, §8). */
 function pickShape(ctx: Ctx, shapes: Shape[], kind: string): Shape | undefined {
   const live = shapes
-    .filter((s) => s.kind === kind && (!s.s || s.s.includes(ctx.setting)) && (!s.gate || lightOrGrim(ctx.tone)) && (!ctx.shapeFilter || ctx.shapeFilter(s.p)))
+    .filter((s) => s.kind === kind && styleAllows(s, ctx.where) && (!s.s || s.s.includes(ctx.setting)) && (!s.gate || lightOrGrim(ctx.tone)) && (!ctx.shapeFilter || ctx.shapeFilter(s.p)))
     .map((s): [Shape, number] => [s, s.w * toneFactor(s.t ?? [], ctx.tone)]);
   return pickWeighted(styleRoute(ctx, live), ctx.rng);
 }
@@ -695,11 +697,11 @@ function buildTitle(ctx: Ctx, kind: string, length: BynameLength): Built | undef
 
 const SON_OF = /^(son|daughter|grandson|father|mother) of /;
 
-/** Style tables brief §2: in high fantasy 60% of names take the style's own shapes and 40% the module's (a plain tone takes the module's: the style's shapes are grand, grim, light or strange). */
+/** Style tables brief §2: in high fantasy, space opera and science fiction 60% of names take the style's own shapes and 40% the module's (a plain tone takes the module's: the style's shapes are grand, grim, light or strange). */
 function styleRoute<T extends { sty?: string[] }>(ctx: Ctx, plans: [T, number][]): [T, number][] {
-  if (ctx.setting !== "FH" || ctx.shapeFilter) return plans;
-  if (ctx.tone === "plain") return withoutStyle(plans, (s) => s, { era: "MD", fantastic: true });
-  const routed = rollStyle(plans, (s) => s, { era: "MD", fantastic: true, culture: ctx.culture }, ctx.rng);
+  if (!styleFor(ctx.where.era, ctx.where.fantastic) || ctx.shapeFilter) return plans;
+  if (ctx.tone === "plain") return withoutStyle(plans, (s) => s, ctx.where);
+  const routed = rollStyle(plans, (s) => s, { ...ctx.where, culture: ctx.culture }, ctx.rng);
   if (routed.route === "style") ctx.styled = true;
   return routed.list;
 }
@@ -713,7 +715,7 @@ function buildFamily(ctx: Ctx, kind: string): Built | undefined {
       return p === undefined ? [] : [p === f.p ? f : { ...f, p }];
     });
   const kindTones = BYNAMES_DATA.family.kinds.find((k) => k.key === kind)?.t ?? [];
-  const styleForms = ctx.setting === "FH" ? (BYNAMES_DATA.family as { styleForms?: Record<string, Form[]> }).styleForms?.[kind] ?? [] : [];
+  const styleForms = ((BYNAMES_DATA.family as { styleForms?: Record<string, Form[]> }).styleForms?.[kind] ?? []).filter((f) => styleAllows(f, ctx.where));
   const form = pickWeighted(
     styleRoute(ctx, [...forms, ...styleForms].map((f): [Form, number] => [f, f.w * toneFactor([...kindTones, ...(f.t ?? [])], ctx.tone)])),
     ctx.rng,
@@ -782,7 +784,7 @@ function generateBynamesInner(options: BynameOptions): BynameBatch {
   // Brief §16: a family name's word the culture may not say gives way to another of its own list, never to a different kind of name.
   const ctx = { eras: GENRE_ERAS[genre], fantastic: !!options.fantastic && genre !== "scifi", ...(options.module === "familyNames" ? { unfit: (word: string) => breaksSaintsOrStones(word, requested, genre) } : {}) };
   // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
-  const spread = new WordSpread(batch.names.length, { era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" });
+  const spread = new WordSpread(batch.names.length, settingWhere(groupSetting(genre, !!options.fantastic), options.fantastic));
   for (const n of batch.names) spread.take(n.text);
   return { ...batch, names: applySignature(batch.names, options.module, requested, batch.seed, { allowed: (text) => ok(text) && spread.take(text), native, ctx }) };
 }
@@ -797,7 +799,7 @@ function generateBynamesCore(options: BynameOptions): BynameBatch {
   // Brief 5c: the newer keys read the legacy key's tables (`engineAlias`).
   const culture = engineCulture(requested);
   const genre = options.genre ?? "fantasy";
-  const setting = groupSetting(genre, genre === "scifi" ? false : !!options.fantastic);
+  const setting = groupSetting(genre, !!options.fantastic);
   const tone = options.tone ?? "any";
   // A culture that reads General's tables (German) has no native forms there: its native forms are the batch's own, applied after.
   const language: BynameLanguage = showsLanguage(module, requested) && culture !== "general" ? options.language ?? "english" : "english";
@@ -815,6 +817,7 @@ function generateBynamesCore(options: BynameOptions): BynameBatch {
   const base = {
     rng,
     setting,
+    where: settingWhere(setting, options.fantastic),
     culture,
     ...(["welsh", "scottish", "irish", "cornish"].includes(requested) ? { nation: requested } : {}),
     tone,
@@ -829,7 +832,7 @@ function generateBynamesCore(options: BynameOptions): BynameBatch {
   const kindChoices = kinds.map(({ kind, weight }): [string, number] => [kind.key, weight]);
   const count = Math.max(0, Math.floor(options.count));
   const seen = new Set<string>();
-  const spread = new WordSpread(count, { era: "MD", fantastic: setting === "FH" });
+  const spread = new WordSpread(count, base.where);
   const names: BynameResult[] = [];
   let packFailed = false;
 
@@ -873,7 +876,7 @@ export function bynameHistoryLabel(module: BynameModule, genre: GroupGenre, fant
   const label = lensCultureLabel(culture, BYNAME_CULTURES_5C.find((c) => c.key === culture)?.label ?? "General");
   return [
     BYNAME_MODULE_LABELS[module],
-    SETTING_PHRASES[groupSetting(genre, fantastic)],
+    settingPhrase(groupSetting(genre, fantastic), fantastic),
     label,
     ...(tone !== "any" ? [tone] : []),
     ...(language !== "english" && showsLanguage(module, culture) ? [language] : []),

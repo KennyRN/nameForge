@@ -283,7 +283,7 @@ function parseGroupPreset(values: Record<string, string>, body: string, fileName
   let commodity: string | undefined;
   if (family.key === "trade") {
     commodity = pick("commodity", "any", (v) => v === "any" || !!findCommodity(v));
-    if (commodity !== "any" && !findCommodity(commodity)!.settings.includes(groupSetting(genre, genre === "scifi" ? false : fantastic))) {
+    if (commodity !== "any" && !findCommodity(commodity)!.settings.includes(groupSetting(genre, fantastic))) {
       problems.push(`Commodity “${commodity}” isn't available here.`);
       commodity = "any";
     }
@@ -1392,7 +1392,7 @@ function parseVesselPreset(values: Record<string, string>, body: string, fileNam
   const airLand = isAirLand(module);
   const genre = pick<GroupGenre>("genre", module === "spacecraft" ? "scifi" : airLand ? "modern" : "fantasy", (v) => ["fantasy", "modern", "scifi"].includes(v));
   const fantastic = flag("fantastic");
-  const setting = groupSetting(genre, genre === "scifi" ? false : fantastic);
+  const setting = groupSetting(genre, fantastic);
   const naming = airLand ? pick<VesselNaming>("naming", "craft", (v) => v === "craft" || v === "types") : undefined;
   const fn = pick("function", "any", (v) => v === "any" || moduleFunctions(module).some((f) => f.key === v));
   let technology = pick("technology", "any", (v) => v === "any" || (airLand ? AIR_LAND.technology[module].some((t) => t.code === v) : techChoices(module, "SF").includes(v)));

@@ -1,4 +1,5 @@
 // Seas and coasts: seas and lakes, coasts and islands, sea charts (Seas and coasts brief §17.1–§17.3, §17.5).
+import { isFantasticEntry } from "../src/styleLayer";
 import { WILDS_DATA } from "../src/wilds/engine";
 import { countedWords } from "../src/routes/engine";
 import { test } from "node:test";
@@ -175,9 +176,10 @@ test("§17.1: kennings only for Anglo-Saxon and Norse, cosmological oceans only 
   assert.ok(kennings > 0 && cosmo > 0);
 });
 
-test("§17.1: in the near future and interstellar eras maria shapes are at least 15% of sea names; IS sea monsters appear realistic", () => {
+test("§17.1: in the near future and interstellar eras maria shapes are at least 15% of the sea names the world's own style (batch 7b) leaves; IS sea monsters appear realistic", () => {
   for (const era of ["NF", "IS"] as const) {
-    const names = many({ module: "seasLakes", era, kind: "sea" }, 2000);
+    const ofStyle = new Set(allShapes("seasLakes").filter(({ shape }) => shape.sty?.includes("realistic")).map(({ shape }) => shape.p));
+    const names = many({ module: "seasLakes", era, kind: "sea" }, 2000).filter((n) => !ofStyle.has(n.shape));
     assert.ok(share(names, (n) => familyOf.get(n.shape) === "maria") >= 0.15, era);
   }
   const is = many({ module: "seasLakes", era: "IS", kind: "sea", fantastic: false }, 2000);
@@ -187,7 +189,7 @@ test("§17.1: in the near future and interstellar eras maria shapes are at least
 test("§17.1: with fantastic off no fantastic-only shape appears", () => {
   for (const module of EARTHLY_MODULES) {
     for (const era of waterEras(module)) {
-      const forbidden = new Set(allShapes(module).filter(({ shape }) => shape.sty && (!shape.e || shape.e.includes(era))).map(({ shape }) => shape.p));
+      const forbidden = new Set(allShapes(module).filter(({ shape }) => isFantasticEntry(shape) && (!shape.e || shape.e.includes(era))).map(({ shape }) => shape.p));
       const names = many({ module, era, fantastic: false }, 1000);
       assert.ok(names.every((n) => !forbidden.has(n.shape)), `${module} ${era}: ${names.find((n) => forbidden.has(n.shape))?.shape}`);
     }

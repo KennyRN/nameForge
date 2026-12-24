@@ -1,15 +1,16 @@
 // Batch 7a-2: adds entries to a JSON data file as text, one line each, so the file keeps its layout. Idempotent: an entry already in its array (by `p` or `w`) is left alone.
 import { readFileSync, writeFileSync } from "node:fs";
 
-/** The offset of the closing bracket of the array or object at `path`. */
-function closing(text, path) {
+/** The offsets of the opening and closing brackets of the array or object at `path`. */
+function span(text, path) {
   let i = 0;
   const space = () => { while (/\s/.test(text[i])) i++; };
   const string = () => { const from = i++; while (text[i] !== '"') i += text[i] === "\\" ? 2 : 1; return JSON.parse(text.slice(from, ++i)); };
-  let found = -1;
+  let found;
   const value = (at) => {
     space();
     const open = text[i];
+    const from = i;
     if (open === '"') return string();
     if (open !== "{" && open !== "[") { while (!/[,\]}\s]/.test(text[i])) i++; return; }
     i++;
@@ -22,13 +23,15 @@ function closing(text, path) {
       space();
       if (text[i] === ",") i++;
     }
-    if (at.join("/") === path) found = i;
+    if (at.join("/") === path) found = [from, i];
     i++;
   };
   value([]);
-  if (found < 0) throw new Error(`no ${path}`);
+  if (!found) throw new Error(`no ${path}`);
   return found;
 }
+
+const closing = (text, path) => span(text, path)[1];
 
 const line = (e) => JSON.stringify(e).replace(/":/g, '": ').replace(/,"/g, ', "');
 
@@ -52,6 +55,20 @@ export function edit(file, change) {
       added += fresh.length;
       insert(path, fresh.map((e) => `  ${line(e)}`));
     },
+    /** Rewrites one object of the file: `set` gives the keys to change or add. */
+    set(path, keys) {
+      const [from, to] = span(text, path);
+      const next = { ...JSON.parse(text.slice(from, to + 1)), ...keys };
+      if (JSON.stringify(next) === JSON.stringify(JSON.parse(text.slice(from, to + 1)))) return;
+      added++;
+      text = `${text.slice(0, from)}${line(next)}${text.slice(to + 1)}`;
+    },
+    read: at,
+    /** A list of `lists`, made where the file has none by that name. */
+    list(name, entries) {
+      if (!at("lists")[name]) insert("lists", [`  ${JSON.stringify(name)}: []`]);
+      this.append(`lists/${name}`, entries);
+    },
     pool(name, entries) {
       if (!at("pools")[name]) insert("pools", [`    ${JSON.stringify(name)}: {"entries": []}`]);
       this.append(`pools/${name}/entries`, entries);
@@ -59,5 +76,5 @@ export function edit(file, change) {
   });
   JSON.parse(text);
   writeFileSync(url, text);
-  console.log(file, added, "added");
+  console.log(file, added, "added or changed");
 }

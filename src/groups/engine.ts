@@ -26,7 +26,7 @@ import { engineCulture } from "../lens";
 import { scaleAllows, scaleLabel, type ScaleChoice, type SpaceScale } from "../space/scale";
 import { catalogueWorld, drawStarKind, drawStarOfKind, type DrawStarOptions } from "../space/stars";
 import { hasSpaceBlock } from "../space/safeguards";
-import { markStyled, rollStyle, withoutStyle } from "../styleLayer";
+import { markStyled, rollStyle, settingWhere, styleFor, withoutStyle } from "../styleLayer";
 import { WordSpread } from "../styleFaults";
 
 // ── Data ────────────────────────────────────────────────────────────────────
@@ -150,6 +150,8 @@ const GROUP_SELF = selfPatterns(groupData);
 export const GROUP_FAMILIES = GROUP_DATA.families;
 export const GROUP_SETTINGS: GroupSetting[] = ["FL", "FH", "MR", "MF", "SF"];
 export const SETTING_PHRASES = GROUP_DATA.settings.phrases;
+/** Batch 7b: a setting's phrase in a history label; the future's fantastic world is space opera. */
+export const settingPhrase = (setting: GroupSetting, fantastic: boolean): string => (setting === "SF" && fantastic ? "space opera" : SETTING_PHRASES[setting]);
 export const GROUP_COMMODITIES = GROUP_DATA.commodities;
 
 /** Companies brief §5.2: the commodity groups offered in a setting, in order. */
@@ -360,6 +362,8 @@ export function breaksGroupColourRule(text: string): boolean {
 export interface GroupOptions {
   /** Northern Europe brief 5c: false keeps the module's own draw (the other modules that read this one for their pools). */
   signature?: boolean;
+  /** Batch 7b: false keeps the name off the world's style route. The fills that put a name inside another ("[company]", "[deity]") use it: a style's names are whole ones. */
+  style?: false;
   /** Wizard retirement brief §5: the biome lookups the invented-town pool draws from (a pack can replace Britain); the built-ins when absent. */
   catalogue?: BiomeCatalogue;
   family: string;
@@ -449,7 +453,9 @@ interface Ctx {
   saintEra: string;
   /** Brief 8 follow-up: the people and holy dials of a mixed state (the kit's groups section); unset means the culture. */
   dials?: FillDials;
-  /** The style of the setting (high fantasy in FH), for the style route. */
+  /** The era and world the style route reads (style tables brief §2). */
+  where?: { era: string; fantastic: boolean };
+  /** The style of the setting (high fantasy in FH; space opera or science fiction in SF), for the style route. */
   style?: string;
 }
 
@@ -1073,13 +1079,13 @@ function drawDetailed(ctx: Ctx, type: GroupType, front: boolean): Detailed | und
   else if (type.borrow) ({ shapes, listType } = companySource(ctx, type));
   else shapes = plainShapes(ctx, type);
   let choices = byForm(ctx, shapes);
-  // Style tables brief §2: in high fantasy 60% of names take the style's own shapes and 40% the type's own (no draw is made where the type has none, or in any other setting).
+  // Style tables brief §2: in high fantasy, space opera and science fiction 60% of names take the style's own shapes and 40% the type's own (no draw is made where the type has none, or in any other setting).
   let route: string | undefined;
   if (ctx.style && !front && ctx.tone === "plain") {
-    // High fantasy's own shapes are grand, grim, light or strange; a plain tone draws the type's own.
-    choices = withoutStyle(choices, (x) => x, { era: "MD", fantastic: true });
+    // A style's own shapes are grand, grim, light or strange; a plain tone draws the type's own.
+    choices = withoutStyle(choices, (x) => x, ctx.where!);
   } else if (ctx.style && !front) {
-    const routed = rollStyle(choices, (s) => s, { era: "MD", fantastic: true, culture: ctx.people?.key ?? "general" }, ctx.rng);
+    const routed = rollStyle(choices, (s) => s, { ...ctx.where!, culture: ctx.people?.key ?? "general" }, ctx.rng);
     route = routed.route;
     choices = routed.list;
   }
@@ -1383,7 +1389,7 @@ function generateGroupNamesInner(asked: GroupOptions): GroupBatch {
   // A supernatural court is fantasy whatever the world, so it takes every fantastic word.
   const ctx = { eras: GENRE_ERAS[genre], fantastic: family.section === "supernaturalCourts" || (!!options.fantastic && genre !== "scifi"), anyStyle: family.section === "supernaturalCourts" };
   // Style tables brief: a culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
-  const spread = new WordSpread(batch.names.length, { era: "MD", fantastic: groupSetting(genre, genre === "scifi" ? false : !!options.fantastic) === "FH" });
+  const spread = new WordSpread(batch.names.length, settingWhere(groupSetting(genre, !!options.fantastic), options.fantastic));
   for (const n of batch.names) spread.take(n.text);
   return { ...batch, names: applySignature(batch.names, family.section, culture, batch.seed, { allowed: (text) => ok(text) && spread.take(text), ctx }) };
 }
@@ -1397,7 +1403,7 @@ function generateGroupNamesCore(options: GroupOptions): GroupBatch {
   if (options.series && !options.type) throw new Error("Series needs a type.");
   const seed = options.seed !== undefined && Number.isFinite(options.seed) ? options.seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
   const genre = options.genre ?? "fantasy";
-  const setting = groupSetting(genre, genre === "scifi" ? false : !!options.fantastic);
+  const setting = groupSetting(genre, !!options.fantastic);
   const notices: string[] = [];
   const available = typesInSetting(family, setting);
   if (available.length === 0) throw new Error(`${family.label} aren't offered in ${SETTING_PHRASES[setting]}.`);
@@ -1407,6 +1413,7 @@ function generateGroupNamesCore(options: GroupOptions): GroupBatch {
   const vocab = people && !(people.key === "southAsian" && family.key === "trade") ? people : undefined;
   const guards = options.safeguards ?? { block: GROUP_DATA.safeguards.block, flag: GROUP_DATA.safeguards.flag, flagListBlocks: GROUP_DATA.safeguards.flagListBlocks };
   const block = new Set([...guards.block, ...(guards.flagListBlocks ? guards.flag : [])].map(norm));
+  const where = settingWhere(setting, options.fantastic);
   const ctx: Ctx = {
     rng: mulberry32(seed),
     setting,
@@ -1425,7 +1432,8 @@ function generateGroupNamesCore(options: GroupOptions): GroupBatch {
     saintCulture: options.culture ?? options.tradition ?? "general",
     saintEra: genre,
     ...(options.dials ? { dials: options.dials } : {}),
-    style: setting === "FH" ? "high-fantasy" : undefined,
+    where,
+    style: options.style === false ? undefined : styleFor(where.era, where.fantastic),
   };
   const chosen = options.type ? available.find((t) => t.key === options.type) : undefined;
   if (options.type && !chosen) {
@@ -1455,7 +1463,7 @@ function generateGroupNamesCore(options: GroupOptions): GroupBatch {
     return { names: series.names, seed, notices, seriesTone: series.seriesTone };
   }
   const seen = new Set<string>();
-  const spread = new WordSpread(count, { era: "MD", fantastic: setting === "FH" });
+  const spread = new WordSpread(count, where);
   const names: GroupName[] = [];
   for (let attempt = 0; attempt < count * 50 && names.length < count; attempt++) {
     const name = oneName(ctx, { front }, chosen, types);
@@ -1482,7 +1490,7 @@ export function groupHistoryLabel(
   const t = findTradition(tradition);
   return [
     family.label,
-    SETTING_PHRASES[groupSetting(genre, fantastic)],
+    settingPhrase(groupSetting(genre, fantastic), fantastic),
     t && t.key !== "general" ? t.label : "General",
     ...(tone !== "any" ? [tone] : []),
     ...(series ? ["series"] : []),
@@ -1494,7 +1502,7 @@ export function groupHistoryLabel(
 registerResolver("company", (req) => {
   try {
     const tradition = traditionForCulture(req.culture);
-    return generateGroupNamesUnmended({ family: "trade", tradition, genre: fillGenre(req.era), form: "everyday", people: "invented", count: 1, seed: drawSeed(req.rng) }).names[0]?.text;
+    return generateGroupNamesUnmended({ family: "trade", tradition, genre: fillGenre(req.era), form: "everyday", people: "invented", style: false, count: 1, seed: drawSeed(req.rng) }).names[0]?.text;
   } catch {
     return undefined;
   }

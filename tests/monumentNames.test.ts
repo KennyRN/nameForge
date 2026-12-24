@@ -206,11 +206,11 @@ test("§7.4: steampunk statues only in the steam age with fantastic on; fantasti
   assert.ok(many({ culture: "norman-british", era: "MD", fantastic: true, kind: "statue", people: "invented" }, 600).some((n) => fantasticShapes.has(n.shape)));
 });
 
-test("§7.4: in NF–IS about half the names of a kind with sci-fi shapes are sci-fi shapes", () => {
+test("§7.4: in NF–IS most of General's names of a kind with sci-fi shapes are sci-fi shapes (its share of the style route, batch 7b; about half before)", () => {
   for (const k of ["memorial", "stone"] as const) {
     const names = many({ culture: "general", era: "NF", kind: k, people: "invented" }, 600);
     const sf = names.filter((n) => n.source === "scifi").length / names.length;
-    assert.ok(sf > 0.4 && sf < 0.6, `${k}: ${sf}`);
+    assert.ok(sf > 0.75 && sf < 0.95, `${k}: ${sf}`);
   }
 });
 

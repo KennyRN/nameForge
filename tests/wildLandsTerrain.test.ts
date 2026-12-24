@@ -1,4 +1,5 @@
 // Wild lands brief §16.2–§16.3: the terrain modules' behaviour.
+import { isFantasticEntry } from "../src/styleLayer";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { generateWildsNames, showsWildsRegion, WILDS_CULTURES, WILDS_DATA, WILDS_MODULES, type WildsEra, type WildsModule, type WildsName, type WildsOptions } from "../src/wilds/engine";
@@ -162,7 +163,7 @@ test("grasslands: the steppe gives Steppe, Camp or Wild Horse; the temperate nev
 
 test("all: with fantastic off, no fantastic-only shape or word appears in any era", () => {
   const fantastic = new Set<string>();
-  for (const [m, kinds] of Object.entries(WILDS_DATA.shapes)) for (const [kind, list] of Object.entries(kinds)) for (const s of list) if (s.sty) fantastic.add(`${m}|${kind}|${s.p}`);
+  for (const [m, kinds] of Object.entries(WILDS_DATA.shapes)) for (const [kind, list] of Object.entries(kinds)) for (const s of list) if (isFantasticEntry(s)) fantastic.add(`${m}|${kind}|${s.p}`);
   assert.ok(fantastic.size > 20);
   for (const module of WILDS_MODULES)
     for (const era of WILDS_DATA.modules[module].eras) {

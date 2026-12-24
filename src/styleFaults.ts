@@ -1,5 +1,5 @@
 // Batch 7a-2 (owner's correction after group 1): the faults high fantasy must not show, kept together so the engines, the sweep and the tests read the same patterns.
-// Every rule here applies to high fantasy only. No Obsidian imports.
+// Batch 7b: the phrase rule and the word spread also hold for space opera and science fiction; the other rules apply to high fantasy only. No Obsidian imports.
 
 import { inCultureGroup } from "./lens";
 import { styleFor } from "./styleLayer";
@@ -9,6 +9,10 @@ import lensData from "./data/lens.json";
 import airLandData from "./data/vehicles-air-land.json";
 
 export const isHighFantasy = (where: { era?: string; fantastic?: boolean }): boolean => styleFor(where.era, where.fantastic) === "high-fantasy";
+
+/** The styles whose own words and shapes are written (7a-2 and 7b): their names are held to the phrase rule and the word spread. */
+const WRITTEN = ["high-fantasy", "space-opera", "realistic"];
+export const inWrittenStyle = (where: { era?: string; fantastic?: boolean }): boolean => WRITTEN.includes(styleFor(where.era, where.fantastic) ?? "");
 
 /** A phrase name after a preposition ("Spring Above West of the Fen", "Shrine Near Shady Side of Mount Dan"). */
 export const PHRASE_AFTER_PREPOSITION = /\b(?:of|to|from|at|by|Above|Below|Near|Beyond|Under|Beside|Behind|Within|Among)(?: the)? (?:(?:North|South|East|West)(?:-(?:East|West))?|(?:Shady|Sunny) (?:Side|Bank)) of\b/;
@@ -24,8 +28,8 @@ export const NOT_BRITISH_ANIMALS = /\b(?:Elephant|Zebra|Lion|Saiga|Bison|Antelop
 
 export const isBritish = (culture: string): boolean => inCultureGroup("british", culture, "MD");
 
-/** Whether a name in high fantasy has a phrase name after a preposition (the faults the style layer rejects). */
-export const phraseAfterPreposition = (text: string, where: { era?: string; fantastic?: boolean }): boolean => isHighFantasy(where) && PHRASE_AFTER_PREPOSITION.test(text);
+/** Whether a name in a written style has a phrase name after a preposition (the faults the style layer rejects). */
+export const phraseAfterPreposition = (text: string, where: { era?: string; fantastic?: boolean }): boolean => inWrittenStyle(where) && PHRASE_AFTER_PREPOSITION.test(text);
 
 /** Whether a name in high fantasy gives a British culture an animal of another land ("Elephant" among Welsh ships). */
 export const foreignAnimalInBritain = (text: string, where: { culture?: string; era?: string; fantastic?: boolean }): boolean => !!where.culture && isHighFantasy(where) && isBritish(where.culture) && NOT_BRITISH_ANIMALS.test(text);
@@ -40,19 +44,21 @@ export function neutralFolk(draw: () => string | undefined, where: { culture: st
 
 // ── Word spread ──────────────────────────────────────────────────────────────
 
-let STYLE_WORDS: [string, RegExp][] | undefined;
-/** Every word of the shared high-fantasy lists (the entries tagged for the style and open to every culture), each with the pattern that finds it as a whole word (a hyphenated word is found inside a longer one: "Dragon" in "Dragon-Crown"). */
-function styleWords(): [string, RegExp][] {
-  if (!STYLE_WORDS) {
+const STYLE_WORDS = new Map<string, [string, RegExp][]>();
+/** Every word of a style's shared lists (the entries tagged for the style and open to every culture), each with the pattern that finds it as a whole word (a hyphenated word is found inside a longer one: "Dragon" in "Dragon-Crown"). */
+function styleWords(style: string): [string, RegExp][] {
+  let found = STYLE_WORDS.get(style);
+  if (!found) {
     const words = new Set<string>();
-    for (const pool of Object.values((vocabData as unknown as { pools: Record<string, { entries: { w: string; sty?: string[]; c?: string[] }[] }> }).pools)) for (const e of pool.entries) if (e.sty?.includes("high-fantasy") && !e.c && e.w) words.add(e.w);
-    STYLE_WORDS = [...words].map((w) => [w.toLowerCase(), new RegExp(`(?<![\\p{L}-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "iu")]);
+    for (const pool of Object.values((vocabData as unknown as { pools: Record<string, { entries: { w: string; sty?: string[]; c?: string[] }[] }> }).pools)) for (const e of pool.entries) if (e.sty?.includes(style) && !e.c && e.w) words.add(e.w);
+    found = [...words].map((w) => [w.toLowerCase(), new RegExp(`(?<![\\p{L}-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "iu")]);
+    STYLE_WORDS.set(style, found);
   }
-  return STYLE_WORDS;
+  return found;
 }
 
 /**
- * Over a batch of high fantasy, no style word appears in more than one name in ten (at least once): a name that would repeat one beyond that is drawn again. A batch
+ * Over a batch of a written style, no style word appears in more than one name in ten (at least once): a name that would repeat one beyond that is drawn again. A batch
  * of twelve takes each word once, so over any seeds a word is at most 1 name in 12. Nothing here draws from a random stream, and other styles are never touched.
  */
 let VESSEL_WORDS: [string, RegExp][] | undefined;
@@ -79,8 +85,8 @@ export class WordSpread {
   }
   /** Whether the name may join the batch; if so its words are counted. */
   take(text: string): boolean {
-    if (!isHighFantasy(this.where)) return true;
-    const found = new Set((this.only ?? styleWords()).filter(([, re]) => re.test(text)).map(([w]) => w));
+    if (!inWrittenStyle(this.where)) return true;
+    const found = new Set((this.only ?? styleWords(styleFor(this.where.era, this.where.fantastic)!)).filter(([, re]) => re.test(text)).map(([w]) => w));
     for (const w of found) if ((this.used.get(w) ?? 0) >= this.allowed) return false;
     for (const w of found) this.used.set(w, (this.used.get(w) ?? 0) + 1);
     return true;

@@ -48,6 +48,8 @@ export interface LensRegion {
 }
 
 export interface LensTargets {
+  /** Style tables brief §3: the culture target of the future modules. */
+  future: { modules: string[]; words: number; shapes: number };
   cultures: Record<"core" | "second" | "local", { words: number; shapes: number }>;
   era: number;
   style: { words: number; shapes: number; kindWords: number; kindShapes: number; tone: number };

@@ -2,6 +2,7 @@
 // A module's own shapes and the shared pools it reads are counted as the wild lands' are; so are the
 // entries it borrows from a retired engine (the British generics and the colonial groups a kind's
 // `sources` name), which count for the module that borrows them, as shared pools do.
+import { north5cRows } from "../north5cCoverage";
 import { COLONIAL_FILE as coloniaData } from "../tableData";
 import { PLACES_FILE as placesData, WILDS_FILE as wildsData } from "../tableData";
 import { mergeRegionColumns, NORTH } from "../northData";
@@ -46,6 +47,7 @@ function rows(module: string): CoverageRow[] {
   }
   out.push(...sourceRows(module));
   out.push(...vocabularyRows(module));
+  if (module === "starsSpace") out.push(...north5cRows(module));
   return out;
 }
 

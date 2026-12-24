@@ -7,6 +7,7 @@ import { isStyled, markedStyles, STYLE_LAYER, styleForEras } from "./styleLayer"
 import { hashText } from "./sixD";
 import north from "./data/north5c.json";
 import north5d from "./data/north5d.json";
+import north7b from "./data/north7b.json";
 import { mulberry32 } from "./markov";
 import { cultureSalt, signatureShareFor } from "./northData";
 import { containsRealGroup, isRealGroup } from "./realPlaces";
@@ -34,8 +35,8 @@ interface North5c {
   native: Record<string, Record<string, string[]>>;
 }
 
-// 5d §14.3: the batch's own data sits beside 5c's; one reader serves both.
-export const NORTH5C = { modules: { ...(north as unknown as North5c).modules, ...(north5d as unknown as North5c).modules }, native: (north as unknown as North5c).native } as North5c;
+// 5d §14.3: the batch's own data sits beside 5c's; one reader serves both. Style tables batch 7b adds the three future modules (stars and space, hyperspace charts, spacecraft).
+export const NORTH5C = { modules: { ...(north as unknown as North5c).modules, ...(north5d as unknown as North5c).modules, ...(north7b as unknown as North5c).modules }, native: (north as unknown as North5c).native } as North5c;
 
 /** The seven core cultures of the batch and Celtic. */
 export const CORE_5C = ["english", "welsh", "scottish", "irish", "cornish", "norse", "scandinavian", "german"] as const;
@@ -71,6 +72,21 @@ function sources(module: string, key: string): { content: CultureContent; weight
   if (MIX_HALVES[key]) return [{ content: own, weight: 1 }, ...MIX_HALVES[key].flatMap((k) => (m.cultures[k] ? [{ content: m.cultures[k], weight: MIX_HALF_WEIGHT }] : []))];
   if (key !== "celtic") return [{ content: own, weight: 1 }];
   return [{ content: own, weight: 1 }, ...CELTIC_NATIONS.map((k) => ({ content: m.cultures[k], weight: CELTIC_5C_WEIGHT }))];
+}
+
+const OWNERS = new Map<string, Map<string, string[]>>();
+/** The cultures of a roster that hold a noun in their own lists for a module, by the noun (style tables brief §6.2: the first claim on a name made of that noun alone). */
+export function signatureOwners(module: string, roster: readonly string[]): Map<string, string[]> {
+  let found = OWNERS.get(module);
+  if (!found) {
+    OWNERS.set(module, (found = new Map()));
+    for (const culture of roster) {
+      const key = contentKey(culture);
+      const words = new Set(key ? sources(module, key).flatMap(({ content }) => content.n.flat()) : []);
+      for (const w of words) found.set(w, [...(found.get(w) ?? []), culture]);
+    }
+  }
+  return found;
 }
 
 /** What a name is drawn for (5d §14.1): the eras it may sit in, whether the setting is fantastic, and the bearer's sex (for a rank). */

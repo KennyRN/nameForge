@@ -675,6 +675,11 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
     case "goodsAnimal":
       return listWord(ctx, MONEY_DATA.lists.goodsAnimal);
   }
+  // Batch 7b: the shared pools of space opera and science fiction (soAdj, sfMark…).
+  if (/^s[of](?:Adj|Owner|Folk|Mark|Code)$/.test(name)) {
+    const w = fromPool(ctx, name)?.w;
+    return w === undefined ? undefined : mod === "poss" ? groupPossessive(w, false) : w;
+  }
   return undefined;
 }
 

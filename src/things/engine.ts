@@ -3,8 +3,9 @@
 // packs); people, places, realms, folk, gods and saints from the groups, routes, bynames and deities
 // engines. One seeded stream a batch. No Obsidian imports.
 
-import { isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL, WordSpread } from "../styleFaults";
-import { creatureAllowed, markStyled, routePlans, styleAllows, styleFor, styleWords, type StyleRoute } from "../styleLayer";
+import { givesShared } from "../sharedNames";
+import { inWrittenStyle, neutralFolk, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL, WordSpread } from "../styleFaults";
+import { creatureAllowed, markStyled, routePlans, styleAllows, styleFor, styleWords, type Routed, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -39,7 +40,7 @@ import { countedWords, withinCap, routeCapitals, routeFigure, routeFolk, routeKi
 import { BUILT_IN_VOCAB, entryAllowed, poolEntries, type VocabEntry, type Vocabulary } from "../settlement/vocab";
 import thingsData from "../data/named-things.json";
 import { cultureSet, engineCulture } from "../lens";
-import { applySignature, noBracket } from "../north5c";
+import { applySignature, noBracket, signatureOwners } from "../north5c";
 
 // ── Data ────────────────────────────────────────────────────────────────────
 
@@ -236,6 +237,8 @@ interface Ctx {
   spread?: WordSpread;
   /** Style tables brief §2: the route this name takes. */
   route?: StyleRoute;
+  /** The plan's family, where names of the shared families are held to two cultures (brief 7 §6.2). */
+  family?: string;
   /** Brief §16: the culture asked for, whose saints and saint wording the names take. */
   saintCulture: string;
   rng: () => number;
@@ -615,9 +618,30 @@ function acceptable(ctx: Ctx, name: string): boolean {
   if (breaksDeityWords(name) || hasRealDivineName(name)) return false;
   // High fantasy: no name ending on a describing word with nothing to describe ("Herbal of the Great"), and no phrase name after a preposition.
   // A name that ends on a describing word with nothing to describe ("Roll of the Great") is a fault in every state; a phrase after a preposition only in high fantasy.
-  if (UNFINISHED_FILL.test(name) || (isHighFantasy({ era: ctx.era, fantastic: ctx.fantastic }) && PHRASE_AFTER_PREPOSITION.test(name))) return false;
+  if (UNFINISHED_FILL.test(name) || (inWrittenStyle({ era: ctx.era, fantastic: ctx.fantastic }) && PHRASE_AFTER_PREPOSITION.test(name))) return false;
   if ((ctx.era === "NF" || ctx.era === "IS") && hasSpaceBlock(name)) return false;
   return !ctx.spread || ctx.spread.take(name);
+}
+
+/** The arms families that name a weapon from the lists every culture draws, with nothing of the culture's own (Beast-Bane, the Persuader, Last Resort). */
+const SHARED_ARMS = new Set(["deed", "agent", "mood", "kenning", "light"]);
+/** How often a name left to other cultures is redrawn within its family before any family may take its place. */
+const SHARED_REDRAWS = 80;
+const THING_ROSTER = THING_CULTURES.map((c) => c.key);
+/** Style tables brief §6.2: such a name is given by two cultures only, unless one of its words is kept to some cultures. */
+function sharedArm(ctx: Ctx, name: string): boolean {
+  if (ctx.module !== "arms" || ctx.route === "style" || !SHARED_ARMS.has(ctx.family ?? "")) return false;
+  // A tradition that leans on the family keeps all of it (the Norse deeds and kennings, the Arabic agents).
+  if ((THINGS_DATA.leanings[ctx.culture]?.[ctx.family ?? ""] ?? 1) > 1) return false;
+  if (ctx.log.some(({ pool, word }) => THINGS_DATA.lists[pool]?.some((e) => e.w === word && e.c))) return false;
+  return !givesShared(name, ctx.saintCulture, THING_ROSTER);
+}
+/** The same for a culture frame: a hyphenated by-name (Beast-Bane) or a noun of its lists and nothing else. */
+function sharedArmFrame(module: string, culture: string, text: string): boolean {
+  if (module !== "armsNames") return false;
+  const word = text.replace(/^the /i, "");
+  const owners = signatureOwners(module, THING_ROSTER).get(word);
+  return (!!owners || /^[^\s-]+-[^\s-]+$/.test(word)) && !givesShared(word, culture, THING_ROSTER, owners ?? []);
 }
 
 // ── Description (§10) ───────────────────────────────────────────────────────
@@ -661,12 +685,12 @@ function generateThingNamesUnmended(options: ThingsOptions): ThingsBatch {
   const block = thingBlockSet(options.safeguards);
   const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(squash(text)) && !breaksThingWords(text) && withinCap(text, THINGS_DATA.cap) && (options.people !== "invented" || noBracket(text));
   // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
-  const noFault = (text: string) => !(UNFINISHED_FILL.test(text) || (isHighFantasy({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)));
+  const noFault = (text: string) => !(UNFINISHED_FILL.test(text) || (inWrittenStyle({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)));
   const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
   for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, module, requested, batch.seed, { allowed: (text: string) => ok(text) && noFault(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: thingCapitals(text), name: thingCapitals(text), shape: "signature" }) }),
+    names: applySignature(batch.names, module, requested, batch.seed, { allowed: (text: string) => ok(text) && !sharedArmFrame(module, requested, text) && noFault(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: thingCapitals(text), name: thingCapitals(text), shape: "signature" }) }),
   };
 }
 
@@ -715,12 +739,16 @@ function generateThingNamesCore(options: ThingsOptions): ThingsBatch {
   const kindWeights = offered.map((k): [string, number] => [k.key, thingKindWeight(k, culture, era, fantastic)]);
 
   const build = (kind: string): ThingName | undefined => {
+    // Batch 7b: a name left to two other cultures is redrawn within its own family of shapes, so that each tradition keeps its family shares (§4.3).
+    let kept: Routed<Plan> | undefined;
+    let redraws = 0;
     for (let i = 0; i < 40; i++) {
       const ctx: Ctx = { ...base, kind, drawn: new Set(), log: [], values: new Map(), picked: new Map(), object: undefined, person: false, female: false };
-      const routed = routePlans(plansFor(ctx, options.shape), (p) => p.shape, { era, fantastic, culture }, rng);
+      const routed: Routed<Plan> = kept ?? routePlans(plansFor(ctx, options.shape), (p) => p.shape, { era, fantastic, culture }, rng);
       ctx.route = routed.route;
       const plan = pickWeighted(routed.list, rng);
       if (!plan) return undefined;
+      ctx.family = options.shape || options.draw ? undefined : plan.fam;
       ctx.female = plan.p.includes(":f}");
       let raw = renderPattern(ctx, plan.p);
       if (!raw) continue;
@@ -731,6 +759,11 @@ function generateThingNamesCore(options: ThingsOptions): ThingsBatch {
         raw = made;
       }
       const name = thingCapitals(raw);
+      if (sharedArm(ctx, name)) {
+        kept = redraws < SHARED_REDRAWS ? { route: routed.route, list: routed.list.filter(([p]) => p.fam === plan.fam) } : undefined;
+        if (redraws++ < SHARED_REDRAWS) i--;
+        continue;
+      }
       if (!acceptable(ctx, name)) continue;
       const tones = new Set<GroupTone>([...plan.tones, ...ctx.drawn]);
       const description = options.describe ? describe(ctx, name) : undefined;

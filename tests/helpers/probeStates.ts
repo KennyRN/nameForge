@@ -59,23 +59,33 @@ export function overlap(m: Measured, module: string, a: string, b: string, seeds
   return total === 0 ? undefined : Math.round((100 * shared) / total);
 }
 
-/**
- * Batch 7a-2 Part B: every module (less `skip`) in high fantasy (medieval, fantastic, the fantasy genre where the module has one), for each culture it offers (General left out),
- * over `seeds`. A module the style does not reach (no names in that state) is left out of the result.
- */
-export function measureStyle(seeds: readonly number[], skip: readonly string[]): Measured {
-  return measureStyleNames(seeds, skip);
+/** A world to measure: high fantasy by default; batch 7b measures space opera and science fiction (the interstellar era's two worlds). */
+export interface StyleWorld {
+  era: string;
+  genre: string;
+  fantastic: boolean;
 }
+export const STYLE_WORLDS: Record<"high-fantasy" | "space-opera" | "realistic", StyleWorld> = {
+  "high-fantasy": { era: "MD", genre: "fantasy", fantastic: true },
+  "space-opera": { era: "IS", genre: "scifi", fantastic: true },
+  realistic: { era: "IS", genre: "scifi", fantastic: false },
+};
 
-function measureStyleNames(seeds: readonly number[], skip: readonly string[]): Measured {
+/**
+ * Batch 7a-2 Part B: every module (less `skip`) in one style's world, for each culture it offers (General left out), over `seeds`. A module the style does not reach
+ * (no names in that state) is left out of the result.
+ */
+export function measureStyle(seeds: readonly number[], skip: readonly string[], world: StyleWorld = STYLE_WORLDS["high-fantasy"], only?: readonly string[]): Measured {
   const out: Measured = { names: {}, offered: {}, errors: {} };
   for (const spec of probeSpecs()) {
-    if (skip.includes(spec.key)) continue;
+    if (skip.includes(spec.key) || (only && !only.includes(spec.key))) continue;
     const offered = probeOfferedCultures(spec).filter((c) => c !== "general");
     out.offered[spec.key] = offered;
     for (const culture of offered) {
       const base = spec.state();
-      const state: Record<string, unknown> = { ...base, [spec.culture]: culture, era: "MD", fantastic: true, ...("genre" in base ? { genre: "fantasy" } : {}) };
+      // Realms name their eras in full, and read the interstellar one beside the genre.
+      const era = spec.key === "realms" && world.era === "IS" ? "interstellar" : world.era;
+      const state: Record<string, unknown> = { ...base, [spec.culture]: culture, era, fantastic: world.fantastic, ...("genre" in base ? { genre: world.genre } : {}) };
       for (const seed of seeds) {
         try {
           ((out.names[spec.key] ??= {})[culture] ??= {})[seed] = spec.run(state, seed);
@@ -87,4 +97,3 @@ function measureStyleNames(seeds: readonly number[], skip: readonly string[]): M
   }
   return out;
 }
-

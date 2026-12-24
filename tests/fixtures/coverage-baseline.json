@@ -516,30 +516,30 @@
    "t": 4
   },
   "style|routeNames|space-opera|words": {
-   "v": 0,
+   "v": 139,
    "t": 16
   },
   "style|routeNames|space-opera|shapes": {
-   "v": 3,
+   "v": 40,
    "t": 4
   },
   "tone|routeNames|grand": {
-   "v": 40,
+   "v": 92,
    "t": 8
   },
   "tone|routeNames|plain": {
    "v": 25
   },
   "tone|routeNames|grim": {
-   "v": 35,
+   "v": 87,
    "t": 8
   },
   "tone|routeNames|light": {
-   "v": 34,
+   "v": 85,
    "t": 8
   },
   "tone|routeNames|strange": {
-   "v": 33,
+   "v": 85,
    "t": 8
   },
   "region|routeNames|0": {
@@ -735,15 +735,15 @@
    "t": 6
   },
   "kind|routeNames|road": {
-   "v": 158,
+   "v": 171,
    "t": 6
   },
   "kind|routeNames|trade": {
-   "v": 147,
+   "v": 160,
    "t": 6
   },
   "kind|routeNames|pilgrim": {
-   "v": 153,
+   "v": 165,
    "t": 6
   },
   "kind|routeNames|military": {
@@ -767,7 +767,7 @@
    "t": 6
   },
   "kind|routeNames|space": {
-   "v": 121,
+   "v": 135,
    "t": 6
   },
   "culture|streetNames|general|words": {
@@ -1283,30 +1283,30 @@
    "t": 4
   },
   "style|streetNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|streetNames|space-opera|shapes": {
-   "v": 0,
+   "v": 25,
    "t": 4
   },
   "tone|streetNames|grand": {
-   "v": 39,
+   "v": 87,
    "t": 8
   },
   "tone|streetNames|plain": {
    "v": 15
   },
   "tone|streetNames|grim": {
-   "v": 44,
+   "v": 92,
    "t": 8
   },
   "tone|streetNames|light": {
-   "v": 34,
+   "v": 81,
    "t": 8
   },
   "tone|streetNames|strange": {
-   "v": 29,
+   "v": 77,
    "t": 8
   },
   "region|streetNames|COR": {
@@ -1394,15 +1394,15 @@
    "t": 6
   },
   "kind|streetNames|streets": {
-   "v": 61,
+   "v": 73,
    "t": 6
   },
   "kind|streetNames|squares": {
-   "v": 41,
+   "v": 53,
    "t": 6
   },
   "kind|streetNames|districts": {
-   "v": 239,
+   "v": 251,
    "t": 6
   },
   "culture|innNames|general|words": {
@@ -1920,30 +1920,30 @@
    "t": 4
   },
   "style|innNames|space-opera|words": {
-   "v": 0,
+   "v": 139,
    "t": 16
   },
   "style|innNames|space-opera|shapes": {
-   "v": 0,
+   "v": 34,
    "t": 4
   },
   "tone|innNames|grand": {
-   "v": 27,
+   "v": 79,
    "t": 8
   },
   "tone|innNames|plain": {
    "v": 0
   },
   "tone|innNames|grim": {
-   "v": 35,
+   "v": 87,
    "t": 8
   },
   "tone|innNames|light": {
-   "v": 54,
+   "v": 105,
    "t": 8
   },
   "tone|innNames|strange": {
-   "v": 30,
+   "v": 82,
    "t": 8
   },
   "region|innNames|COR": {
@@ -2031,15 +2031,15 @@
    "t": 6
   },
   "kind|innNames|inn": {
-   "v": 197,
+   "v": 211,
    "t": 6
   },
   "kind|innNames|tavern": {
-   "v": 194,
+   "v": 207,
    "t": 6
   },
   "kind|innNames|eating": {
-   "v": 200,
+   "v": 214,
    "t": 6
   },
   "kind|innNames|wayhouse": {
@@ -2055,7 +2055,7 @@
    "t": 6
   },
   "kind|innNames|bar": {
-   "v": 202,
+   "v": 216,
    "t": 6
   },
   "culture|buildingNames|general|words": {
@@ -2517,11 +2517,11 @@
    "t": 12
   },
   "era|buildingNames|NF": {
-   "v": 37,
+   "v": 40,
    "t": 12
   },
   "era|buildingNames|IS": {
-   "v": 37,
+   "v": 40,
    "t": 12
   },
   "style|buildingNames|high-fantasy|words": {
@@ -2573,30 +2573,30 @@
    "t": 4
   },
   "style|buildingNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|buildingNames|space-opera|shapes": {
-   "v": 0,
+   "v": 25,
    "t": 4
   },
   "tone|buildingNames|grand": {
-   "v": 33,
+   "v": 81,
    "t": 8
   },
   "tone|buildingNames|plain": {
    "v": 12
   },
   "tone|buildingNames|grim": {
-   "v": 37,
+   "v": 85,
    "t": 8
   },
   "tone|buildingNames|light": {
-   "v": 34,
+   "v": 81,
    "t": 8
   },
   "tone|buildingNames|strange": {
-   "v": 33,
+   "v": 81,
    "t": 8
   },
   "region|buildingNames|COR": {
@@ -2684,43 +2684,43 @@
    "t": 6
   },
   "kind|buildingNames|defence": {
-   "v": 54,
+   "v": 71,
    "t": 6
   },
   "kind|buildingNames|residence": {
-   "v": 54,
+   "v": 71,
    "t": 6
   },
   "kind|buildingNames|faith": {
-   "v": 50,
-   "t": 6
-  },
-  "kind|buildingNames|civic": {
-   "v": 29,
-   "t": 6
-  },
-  "kind|buildingNames|crossing": {
-   "v": 51,
-   "t": 6
-  },
-  "kind|buildingNames|water": {
-   "v": 44,
-   "t": 6
-  },
-  "kind|buildingNames|works": {
    "v": 53,
    "t": 6
   },
+  "kind|buildingNames|civic": {
+   "v": 46,
+   "t": 6
+  },
+  "kind|buildingNames|crossing": {
+   "v": 54,
+   "t": 6
+  },
+  "kind|buildingNames|water": {
+   "v": 47,
+   "t": 6
+  },
+  "kind|buildingNames|works": {
+   "v": 56,
+   "t": 6
+  },
   "kind|buildingNames|learning": {
-   "v": 23,
+   "v": 26,
    "t": 6
   },
   "kind|buildingNames|confinement": {
-   "v": 21,
+   "v": 24,
    "t": 6
   },
   "kind|buildingNames|maritime": {
-   "v": 51,
+   "v": 54,
    "t": 6
   },
   "culture|monumentNames|general|words": {
@@ -3178,11 +3178,11 @@
    "t": 12
   },
   "era|monumentNames|NF": {
-   "v": 25,
+   "v": 33,
    "t": 12
   },
   "era|monumentNames|IS": {
-   "v": 23,
+   "v": 31,
    "t": 12
   },
   "style|monumentNames|high-fantasy|words": {
@@ -3234,30 +3234,30 @@
    "t": 4
   },
   "style|monumentNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|monumentNames|space-opera|shapes": {
-   "v": 0,
+   "v": 27,
    "t": 4
   },
   "tone|monumentNames|grand": {
-   "v": 81,
+   "v": 134,
    "t": 8
   },
   "tone|monumentNames|plain": {
    "v": 17
   },
   "tone|monumentNames|grim": {
-   "v": 44,
+   "v": 97,
    "t": 8
   },
   "tone|monumentNames|light": {
-   "v": 40,
+   "v": 92,
    "t": 8
   },
   "tone|monumentNames|strange": {
-   "v": 53,
+   "v": 106,
    "t": 8
   },
   "region|monumentNames|COR": {
@@ -3361,19 +3361,19 @@
    "t": 6
   },
   "kind|monumentNames|statue": {
-   "v": 29,
+   "v": 42,
    "t": 6
   },
   "kind|monumentNames|stone": {
-   "v": 49,
+   "v": 62,
    "t": 6
   },
   "kind|monumentNames|tomb": {
-   "v": 48,
+   "v": 62,
    "t": 6
   },
   "kind|monumentNames|memorial": {
-   "v": 22,
+   "v": 30,
    "t": 6
   },
   "kind|monumentNames|folly": {
@@ -4638,38 +4638,38 @@
    "t": 4
   },
   "style|eventNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|eventNames|space-opera|shapes": {
-   "v": 0,
+   "v": 20,
    "t": 4
   },
   "tone|eventNames|grand": {
-   "v": 10,
+   "v": 63,
    "t": 8
   },
   "tone|eventNames|plain": {
    "v": 13
   },
   "tone|eventNames|grim": {
-   "v": 26,
+   "v": 79,
    "t": 8
   },
   "tone|eventNames|light": {
-   "v": 18,
+   "v": 70,
    "t": 8
   },
   "tone|eventNames|strange": {
-   "v": 18,
+   "v": 71,
    "t": 8
   },
   "kind|eventNames|war": {
-   "v": 19,
+   "v": 31,
    "t": 6
   },
   "kind|eventNames|battle": {
-   "v": 10,
+   "v": 22,
    "t": 6
   },
   "kind|eventNames|rebellion": {
@@ -4697,7 +4697,7 @@
    "t": 6
   },
   "kind|eventNames|era": {
-   "v": 16,
+   "v": 28,
    "t": 6
   },
   "culture|moneyNames|general|words": {
@@ -5222,34 +5222,34 @@
    "t": 4
   },
   "style|moneyNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|moneyNames|space-opera|shapes": {
-   "v": 0,
+   "v": 25,
    "t": 4
   },
   "tone|moneyNames|grand": {
-   "v": 12,
+   "v": 65,
    "t": 8
   },
   "tone|moneyNames|plain": {
    "v": 24
   },
   "tone|moneyNames|grim": {
-   "v": 25,
+   "v": 78,
    "t": 8
   },
   "tone|moneyNames|light": {
-   "v": 29,
+   "v": 81,
    "t": 8
   },
   "tone|moneyNames|strange": {
-   "v": 10,
+   "v": 63,
    "t": 8
   },
   "kind|moneyNames|coin": {
-   "v": 28,
+   "v": 42,
    "t": 6
   },
   "kind|moneyNames|early": {
@@ -5261,7 +5261,7 @@
    "t": 6
   },
   "kind|moneyNames|paper": {
-   "v": 16,
+   "v": 30,
    "t": 6
   },
   "kind|moneyNames|scrip": {
@@ -5269,7 +5269,7 @@
    "t": 6
   },
   "kind|moneyNames|currency": {
-   "v": 19,
+   "v": 33,
    "t": 6
   },
   "kind|moneyNames|nickname": {
@@ -5798,42 +5798,42 @@
    "t": 4
   },
   "style|calendarNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|calendarNames|space-opera|shapes": {
-   "v": 0,
+   "v": 22,
    "t": 4
   },
   "tone|calendarNames|grand": {
-   "v": 15,
+   "v": 68,
    "t": 8
   },
   "tone|calendarNames|plain": {
    "v": 13
   },
   "tone|calendarNames|grim": {
-   "v": 12,
+   "v": 65,
    "t": 8
   },
   "tone|calendarNames|light": {
-   "v": 12,
+   "v": 64,
    "t": 8
   },
   "tone|calendarNames|strange": {
-   "v": 12,
+   "v": 65,
    "t": 8
   },
   "kind|calendarNames|month": {
-   "v": 20,
+   "v": 34,
    "t": 6
   },
   "kind|calendarNames|day": {
-   "v": 10,
+   "v": 24,
    "t": 6
   },
   "kind|calendarNames|festival": {
-   "v": 28,
+   "v": 42,
    "t": 6
   },
   "kind|calendarNames|moon": {
@@ -6362,41 +6362,41 @@
    "t": 4
   },
   "style|skyNames|space-opera|words": {
-   "v": 0,
+   "v": 123,
    "t": 16
   },
   "style|skyNames|space-opera|shapes": {
-   "v": 0,
+   "v": 14,
    "t": 4
   },
   "tone|skyNames|grand": {
-   "v": 7,
+   "v": 56,
    "t": 8
   },
   "tone|skyNames|plain": {
    "v": 1
   },
   "tone|skyNames|grim": {
-   "v": 7,
+   "v": 56,
    "t": 8
   },
   "tone|skyNames|light": {
-   "v": 4,
+   "v": 52,
    "t": 8
   },
   "tone|skyNames|strange": {
-   "v": 13,
+   "v": 62,
    "t": 8
   },
   "kind|skyNames|constellation": {
-   "v": 16,
+   "v": 30,
    "t": 6
   },
   "kind|skyNames|sign": {
    "v": 0
   },
   "kind|skyNames|light": {
-   "v": 15,
+   "v": 29,
    "t": 6
   },
   "culture|mountainNames|general|words": {
@@ -6910,30 +6910,30 @@
    "t": 4
   },
   "style|mountainNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|mountainNames|space-opera|shapes": {
-   "v": 0,
+   "v": 19,
    "t": 4
   },
   "tone|mountainNames|grand": {
-   "v": 54,
+   "v": 102,
    "t": 8
   },
   "tone|mountainNames|plain": {
    "v": 3
   },
   "tone|mountainNames|grim": {
-   "v": 70,
+   "v": 118,
    "t": 8
   },
   "tone|mountainNames|light": {
-   "v": 53,
+   "v": 100,
    "t": 8
   },
   "tone|mountainNames|strange": {
-   "v": 60,
+   "v": 108,
    "t": 8
   },
   "region|mountainNames|COR": {
@@ -7021,15 +7021,15 @@
    "t": 6
   },
   "kind|mountainNames|range": {
-   "v": 61,
+   "v": 74,
    "t": 6
   },
   "kind|mountainNames|peak": {
-   "v": 73,
+   "v": 87,
    "t": 6
   },
   "kind|mountainNames|ridge": {
-   "v": 55,
+   "v": 68,
    "t": 6
   },
   "kind|mountainNames|pass": {
@@ -7581,30 +7581,30 @@
    "t": 4
   },
   "style|forestNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|forestNames|space-opera|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "tone|forestNames|grand": {
-   "v": 44,
+   "v": 92,
    "t": 8
   },
   "tone|forestNames|plain": {
    "v": 3
   },
   "tone|forestNames|grim": {
-   "v": 72,
+   "v": 120,
    "t": 8
   },
   "tone|forestNames|light": {
-   "v": 53,
+   "v": 100,
    "t": 8
   },
   "tone|forestNames|strange": {
-   "v": 55,
+   "v": 103,
    "t": 8
   },
   "region|forestNames|COR": {
@@ -7692,15 +7692,15 @@
    "t": 6
   },
   "kind|forestNames|forest": {
-   "v": 66,
+   "v": 79,
    "t": 6
   },
   "kind|forestNames|grove": {
-   "v": 62,
+   "v": 75,
    "t": 6
   },
   "kind|forestNames|clearing": {
-   "v": 62,
+   "v": 74,
    "t": 6
   },
   "kind|forestNames|ride": {
@@ -8218,38 +8218,38 @@
    "t": 4
   },
   "style|desertNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|desertNames|space-opera|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "tone|desertNames|grand": {
-   "v": 43,
+   "v": 91,
    "t": 8
   },
   "tone|desertNames|plain": {
    "v": 3
   },
   "tone|desertNames|grim": {
-   "v": 74,
+   "v": 122,
    "t": 8
   },
   "tone|desertNames|light": {
-   "v": 51,
+   "v": 98,
    "t": 8
   },
   "tone|desertNames|strange": {
-   "v": 54,
+   "v": 102,
    "t": 8
   },
   "kind|desertNames|desert": {
-   "v": 71,
+   "v": 84,
    "t": 6
   },
   "kind|desertNames|dune": {
-   "v": 61,
+   "v": 74,
    "t": 6
   },
   "kind|desertNames|plain": {
@@ -8257,7 +8257,7 @@
    "t": 6
   },
   "kind|desertNames|rock": {
-   "v": 62,
+   "v": 75,
    "t": 6
   },
   "kind|desertNames|canyon": {
@@ -8797,30 +8797,30 @@
    "t": 4
   },
   "style|moorNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|moorNames|space-opera|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "tone|moorNames|grand": {
-   "v": 39,
+   "v": 87,
    "t": 8
   },
   "tone|moorNames|plain": {
    "v": 3
   },
   "tone|moorNames|grim": {
-   "v": 73,
+   "v": 121,
    "t": 8
   },
   "tone|moorNames|light": {
-   "v": 54,
+   "v": 101,
    "t": 8
   },
   "tone|moorNames|strange": {
-   "v": 52,
+   "v": 100,
    "t": 8
   },
   "region|moorNames|COR": {
@@ -8908,11 +8908,11 @@
    "t": 6
   },
   "kind|moorNames|moor": {
-   "v": 57,
+   "v": 70,
    "t": 6
   },
   "kind|moorNames|hill": {
-   "v": 52,
+   "v": 65,
    "t": 6
   },
   "kind|moorNames|bog": {
@@ -8932,7 +8932,7 @@
    "t": 6
   },
   "kind|moorNames|stone": {
-   "v": 49,
+   "v": 61,
    "t": 6
   },
   "kind|moorNames|track": {
@@ -9456,30 +9456,30 @@
    "t": 4
   },
   "style|wetlandNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|wetlandNames|space-opera|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "tone|wetlandNames|grand": {
-   "v": 42,
+   "v": 90,
    "t": 8
   },
   "tone|wetlandNames|plain": {
    "v": 3
   },
   "tone|wetlandNames|grim": {
-   "v": 72,
+   "v": 120,
    "t": 8
   },
   "tone|wetlandNames|light": {
-   "v": 54,
+   "v": 101,
    "t": 8
   },
   "tone|wetlandNames|strange": {
-   "v": 54,
+   "v": 102,
    "t": 8
   },
   "region|wetlandNames|COR": {
@@ -9567,11 +9567,11 @@
    "t": 6
   },
   "kind|wetlandNames|marsh": {
-   "v": 55,
+   "v": 68,
    "t": 6
   },
   "kind|wetlandNames|bog": {
-   "v": 48,
+   "v": 60,
    "t": 6
   },
   "kind|wetlandNames|swamp": {
@@ -9591,7 +9591,7 @@
    "t": 6
   },
   "kind|wetlandNames|isle": {
-   "v": 46,
+   "v": 58,
    "t": 6
   },
   "kind|wetlandNames|causeway": {
@@ -10119,30 +10119,30 @@
    "t": 4
   },
   "style|grasslandNames|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|grasslandNames|space-opera|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "tone|grasslandNames|grand": {
-   "v": 43,
+   "v": 91,
    "t": 8
   },
   "tone|grasslandNames|plain": {
    "v": 3
   },
   "tone|grasslandNames|grim": {
-   "v": 74,
+   "v": 122,
    "t": 8
   },
   "tone|grasslandNames|light": {
-   "v": 53,
+   "v": 100,
    "t": 8
   },
   "tone|grasslandNames|strange": {
-   "v": 52,
+   "v": 100,
    "t": 8
   },
   "region|grasslandNames|COR": {
@@ -10230,15 +10230,15 @@
    "t": 6
   },
   "kind|grasslandNames|plain": {
-   "v": 51,
+   "v": 64,
    "t": 6
   },
   "kind|grasslandNames|down": {
-   "v": 49,
+   "v": 62,
    "t": 6
   },
   "kind|grasslandNames|meadow": {
-   "v": 91,
+   "v": 104,
    "t": 6
   },
   "kind|grasslandNames|heath": {
@@ -11425,30 +11425,30 @@
    "t": 4
   },
   "style|riversInland|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|riversInland|space-opera|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "tone|riversInland|grand": {
-   "v": 45,
+   "v": 93,
    "t": 8
   },
   "tone|riversInland|plain": {
    "v": 8
   },
   "tone|riversInland|grim": {
-   "v": 53,
+   "v": 101,
    "t": 8
   },
   "tone|riversInland|light": {
-   "v": 40,
+   "v": 87,
    "t": 8
   },
   "tone|riversInland|strange": {
-   "v": 40,
+   "v": 88,
    "t": 8
   },
   "region|riversInland|COR": {
@@ -11539,7 +11539,7 @@
    "v": 0
   },
   "kind|riversInland|stream": {
-   "v": 77,
+   "v": 90,
    "t": 6
   },
   "kind|riversInland|spring": {
@@ -11551,11 +11551,11 @@
    "t": 6
   },
   "kind|riversInland|lake": {
-   "v": 72,
+   "v": 85,
    "t": 6
   },
   "kind|riversInland|falls": {
-   "v": 68,
+   "v": 81,
    "t": 6
   },
   "kind|riversInland|riverland": {
@@ -12077,30 +12077,30 @@
    "t": 4
   },
   "style|hillsValleys|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|hillsValleys|space-opera|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "tone|hillsValleys|grand": {
-   "v": 39,
+   "v": 87,
    "t": 8
   },
   "tone|hillsValleys|plain": {
    "v": 3
   },
   "tone|hillsValleys|grim": {
-   "v": 47,
+   "v": 95,
    "t": 8
   },
   "tone|hillsValleys|light": {
-   "v": 38,
+   "v": 85,
    "t": 8
   },
   "tone|hillsValleys|strange": {
-   "v": 36,
+   "v": 84,
    "t": 8
   },
   "region|hillsValleys|COR": {
@@ -12188,15 +12188,15 @@
    "t": 6
   },
   "kind|hillsValleys|hill": {
-   "v": 60,
+   "v": 73,
    "t": 6
   },
   "kind|hillsValleys|ridge": {
-   "v": 63,
+   "v": 75,
    "t": 6
   },
   "kind|hillsValleys|valley": {
-   "v": 60,
+   "v": 73,
    "t": 6
   },
   "kind|hillsValleys|combe": {
@@ -12725,30 +12725,30 @@
    "t": 4
   },
   "style|farmland|space-opera|words": {
-   "v": 0,
+   "v": 105,
    "t": 16
   },
   "style|farmland|space-opera|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "tone|farmland|grand": {
-   "v": 37,
+   "v": 80,
    "t": 8
   },
   "tone|farmland|plain": {
    "v": 3
   },
   "tone|farmland|grim": {
-   "v": 42,
+   "v": 85,
    "t": 8
   },
   "tone|farmland|light": {
-   "v": 36,
+   "v": 78,
    "t": 8
   },
   "tone|farmland|strange": {
-   "v": 37,
+   "v": 80,
    "t": 8
   },
   "region|farmland|COR": {
@@ -12836,15 +12836,15 @@
    "t": 6
   },
   "kind|farmland|field": {
-   "v": 63,
+   "v": 76,
    "t": 6
   },
   "kind|farmland|enclosure": {
-   "v": 54,
+   "v": 67,
    "t": 6
   },
   "kind|farmland|farm": {
-   "v": 59,
+   "v": 72,
    "t": 6
   },
   "kind|farmland|common": {
@@ -12872,404 +12872,415 @@
    "v": 0
   },
   "culture|starsSpace|english|words": {
-   "v": 1,
-   "t": 30
+   "v": 17,
+   "t": 12
   },
   "culture|starsSpace|english|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|english|profile": {
    "v": 1
   },
   "culture|starsSpace|welsh|words": {
-   "v": 1,
-   "t": 30
+   "v": 16,
+   "t": 12
   },
   "culture|starsSpace|welsh|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|welsh|profile": {
    "v": 1
   },
   "culture|starsSpace|scottish|words": {
-   "v": 1,
-   "t": 30
+   "v": 16,
+   "t": 12
   },
   "culture|starsSpace|scottish|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|scottish|profile": {
    "v": 1
   },
   "culture|starsSpace|irish|words": {
-   "v": 1,
-   "t": 30
+   "v": 16,
+   "t": 12
   },
   "culture|starsSpace|irish|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|irish|profile": {
    "v": 1
   },
   "culture|starsSpace|cornish|words": {
-   "v": 1,
-   "t": 30
+   "v": 16,
+   "t": 12
   },
   "culture|starsSpace|cornish|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|cornish|profile": {
    "v": 1
   },
   "culture|starsSpace|celtic|words": {
-   "v": 1,
+   "v": 16,
    "t": 12
   },
   "culture|starsSpace|celtic|shapes": {
-   "v": 0,
+   "v": 10,
    "t": 4
   },
   "culture|starsSpace|celtic|profile": {
    "v": 1
   },
   "culture|starsSpace|norse|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|starsSpace|norse|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|norse|profile": {
    "v": 1
   },
   "culture|starsSpace|scandinavian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|starsSpace|scandinavian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|scandinavian|profile": {
    "v": 1
   },
   "culture|starsSpace|german|words": {
-   "v": 0
+   "v": 15
   },
   "culture|starsSpace|german|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|german|profile": {
    "v": 0
   },
   "culture|starsSpace|french|words": {
-   "v": 1
+   "v": 16
   },
   "culture|starsSpace|french|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|french|profile": {
    "v": 0
   },
   "culture|starsSpace|dutch|words": {
-   "v": 0
+   "v": 15
   },
   "culture|starsSpace|dutch|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|dutch|profile": {
    "v": 0
   },
   "culture|starsSpace|spanish|words": {
-   "v": 1
+   "v": 16
   },
   "culture|starsSpace|spanish|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|spanish|profile": {
    "v": 0
   },
   "culture|starsSpace|portuguese|words": {
-   "v": 1
+   "v": 16
   },
   "culture|starsSpace|portuguese|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|portuguese|profile": {
    "v": 0
   },
   "culture|starsSpace|iberian|words": {
-   "v": 1
+   "v": 16
   },
   "culture|starsSpace|iberian|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|iberian|profile": {
    "v": 0
   },
   "culture|starsSpace|italian|words": {
-   "v": 0
+   "v": 15
   },
   "culture|starsSpace|italian|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|italian|profile": {
    "v": 0
   },
   "culture|starsSpace|roman|words": {
-   "v": 1,
-   "t": 30
+   "v": 16,
+   "t": 12
   },
   "culture|starsSpace|roman|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|roman|profile": {
    "v": 1
   },
   "culture|starsSpace|greek|words": {
-   "v": 1
+   "v": 16
   },
   "culture|starsSpace|greek|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|greek|profile": {
    "v": 0
   },
   "culture|starsSpace|byzantine|words": {
-   "v": 1
+   "v": 16
   },
   "culture|starsSpace|byzantine|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|byzantine|profile": {
    "v": 0
   },
   "culture|starsSpace|greek-byzantine|words": {
-   "v": 1,
+   "v": 16,
    "t": 12
   },
   "culture|starsSpace|greek-byzantine|shapes": {
-   "v": 0,
+   "v": 10,
    "t": 4
   },
   "culture|starsSpace|greek-byzantine|profile": {
    "v": 1
   },
   "culture|starsSpace|slavic|words": {
-   "v": 1,
-   "t": 30
+   "v": 16,
+   "t": 12
   },
   "culture|starsSpace|slavic|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|slavic|profile": {
    "v": 1
   },
   "culture|starsSpace|turkic|words": {
-   "v": 0
+   "v": 15
   },
   "culture|starsSpace|turkic|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|turkic|profile": {
    "v": 0
   },
   "culture|starsSpace|mongol|words": {
-   "v": 0
+   "v": 15
   },
   "culture|starsSpace|mongol|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|mongol|profile": {
    "v": 0
   },
   "culture|starsSpace|steppe|words": {
-   "v": 2,
+   "v": 17,
    "t": 12
   },
   "culture|starsSpace|steppe|shapes": {
-   "v": 0,
+   "v": 10,
    "t": 4
   },
   "culture|starsSpace|steppe|profile": {
    "v": 1
   },
   "culture|starsSpace|arabic|words": {
-   "v": 0
+   "v": 15
   },
   "culture|starsSpace|arabic|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|arabic|profile": {
    "v": 0
   },
   "culture|starsSpace|persian|words": {
-   "v": 0
+   "v": 15
   },
   "culture|starsSpace|persian|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|persian|profile": {
    "v": 0
   },
   "culture|starsSpace|arabic-persian|words": {
-   "v": 2,
+   "v": 17,
    "t": 12
   },
   "culture|starsSpace|arabic-persian|shapes": {
-   "v": 0,
+   "v": 10,
    "t": 4
   },
   "culture|starsSpace|arabic-persian|profile": {
    "v": 1
   },
   "culture|starsSpace|egyptian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|starsSpace|egyptian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|egyptian|profile": {
    "v": 1
   },
   "culture|starsSpace|ethiopian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|starsSpace|ethiopian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|ethiopian|profile": {
    "v": 1
   },
   "culture|starsSpace|bantu|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|starsSpace|bantu|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|bantu|profile": {
    "v": 1
   },
   "culture|starsSpace|west-african|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|starsSpace|west-african|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|west-african|profile": {
    "v": 1
   },
   "culture|starsSpace|indian|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|starsSpace|indian|shapes": {
-   "v": 0,
+   "v": 10,
    "t": 4
   },
   "culture|starsSpace|indian|profile": {
    "v": 1
   },
   "culture|starsSpace|chinese|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|starsSpace|chinese|shapes": {
-   "v": 0,
+   "v": 10,
    "t": 4
   },
   "culture|starsSpace|chinese|profile": {
    "v": 1
   },
   "culture|starsSpace|japanese|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|starsSpace|japanese|shapes": {
-   "v": 0,
+   "v": 10,
    "t": 4
   },
   "culture|starsSpace|japanese|profile": {
    "v": 1
   },
   "culture|starsSpace|korean|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|starsSpace|korean|shapes": {
-   "v": 0,
+   "v": 10,
    "t": 4
   },
   "culture|starsSpace|korean|profile": {
    "v": 1
   },
   "culture|starsSpace|aztec|words": {
-   "v": 3,
-   "t": 30
+   "v": 18,
+   "t": 12
   },
   "culture|starsSpace|aztec|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|aztec|profile": {
    "v": 1
   },
   "culture|starsSpace|maya|words": {
-   "v": 2,
-   "t": 30
+   "v": 17,
+   "t": 12
   },
   "culture|starsSpace|maya|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|maya|profile": {
    "v": 1
   },
   "culture|starsSpace|andean|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|starsSpace|andean|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|andean|profile": {
    "v": 1
   },
   "culture|starsSpace|polynesian|words": {
-   "v": 2,
-   "t": 30
+   "v": 17,
+   "t": 12
   },
   "culture|starsSpace|polynesian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 10,
+   "t": 4
   },
   "culture|starsSpace|polynesian|profile": {
    "v": 1
   },
   "culture|starsSpace|american|words": {
-   "v": 0
+   "v": 15
   },
   "culture|starsSpace|american|shapes": {
-   "v": 0
+   "v": 10
   },
   "culture|starsSpace|american|profile": {
+   "v": 0
+  },
+  "culture|starsSpace|anglo-saxon|words": {
+   "v": 15,
+   "t": 4
+  },
+  "culture|starsSpace|anglo-saxon|shapes": {
+   "v": 10,
+   "t": 1
+  },
+  "culture|starsSpace|anglo-saxon|profile": {
    "v": 0
   },
   "era|starsSpace|AN": {
@@ -13349,50 +13360,50 @@
    "t": 4
   },
   "style|starsSpace|space-opera|words": {
-   "v": 0,
+   "v": 147,
    "t": 16
   },
   "style|starsSpace|space-opera|shapes": {
-   "v": 5,
+   "v": 37,
    "t": 4
   },
   "tone|starsSpace|grand": {
-   "v": 10,
+   "v": 66,
    "t": 8
   },
   "tone|starsSpace|plain": {
    "v": 3
   },
   "tone|starsSpace|grim": {
-   "v": 8,
+   "v": 64,
    "t": 8
   },
   "tone|starsSpace|light": {
-   "v": 0,
+   "v": 55,
    "t": 8
   },
   "tone|starsSpace|strange": {
-   "v": 6,
+   "v": 62,
    "t": 8
   },
   "kind|starsSpace|world": {
-   "v": 28,
+   "v": 42,
    "t": 6
   },
   "kind|starsSpace|orbit": {
-   "v": 43,
+   "v": 56,
    "t": 6
   },
   "kind|starsSpace|star": {
-   "v": 21,
+   "v": 34,
    "t": 6
   },
   "kind|starsSpace|nebula": {
-   "v": 22,
+   "v": 35,
    "t": 6
   },
   "kind|starsSpace|expanse": {
-   "v": 34,
+   "v": 47,
    "t": 6
   },
   "kind|starsSpace|station": {
@@ -13913,30 +13924,30 @@
    "t": 4
   },
   "style|seasLakes|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|seasLakes|space-opera|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "tone|seasLakes|grand": {
-   "v": 50,
+   "v": 98,
    "t": 8
   },
   "tone|seasLakes|plain": {
    "v": 16
   },
   "tone|seasLakes|grim": {
-   "v": 53,
+   "v": 101,
    "t": 8
   },
   "tone|seasLakes|light": {
-   "v": 41,
+   "v": 88,
    "t": 8
   },
   "tone|seasLakes|strange": {
-   "v": 46,
+   "v": 94,
    "t": 8
   },
   "region|seasLakes|COR": {
@@ -14028,15 +14039,15 @@
    "t": 6
   },
   "kind|seasLakes|sea": {
-   "v": 32,
+   "v": 45,
    "t": 6
   },
   "kind|seasLakes|bay": {
-   "v": 35,
+   "v": 48,
    "t": 6
   },
   "kind|seasLakes|inlet": {
-   "v": 33,
+   "v": 45,
    "t": 6
   },
   "kind|seasLakes|strait": {
@@ -14558,30 +14569,30 @@
    "t": 4
   },
   "style|coastsIslands|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|coastsIslands|space-opera|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "tone|coastsIslands|grand": {
-   "v": 38,
+   "v": 86,
    "t": 8
   },
   "tone|coastsIslands|plain": {
    "v": 17
   },
   "tone|coastsIslands|grim": {
-   "v": 51,
+   "v": 99,
    "t": 8
   },
   "tone|coastsIslands|light": {
-   "v": 45,
+   "v": 92,
    "t": 8
   },
   "tone|coastsIslands|strange": {
-   "v": 32,
+   "v": 80,
    "t": 8
   },
   "region|coastsIslands|COR": {
@@ -14669,7 +14680,7 @@
    "t": 6
   },
   "kind|coastsIslands|headland": {
-   "v": 58,
+   "v": 71,
    "t": 6
   },
   "kind|coastsIslands|cliff": {
@@ -14681,11 +14692,11 @@
    "t": 6
   },
   "kind|coastsIslands|cove": {
-   "v": 54,
+   "v": 66,
    "t": 6
   },
   "kind|coastsIslands|island": {
-   "v": 62,
+   "v": 75,
    "t": 6
   },
   "kind|coastsIslands|coast": {
@@ -15203,7 +15214,7 @@
    "t": 4
   },
   "style|seaCharts|space-opera|words": {
-   "v": 0,
+   "v": 107,
    "t": 16
   },
   "style|seaCharts|space-opera|shapes": {
@@ -15211,22 +15222,22 @@
    "t": 4
   },
   "tone|seaCharts|grand": {
-   "v": 35,
+   "v": 71,
    "t": 8
   },
   "tone|seaCharts|plain": {
    "v": 21
   },
   "tone|seaCharts|grim": {
-   "v": 41,
+   "v": 77,
    "t": 8
   },
   "tone|seaCharts|light": {
-   "v": 37,
+   "v": 72,
    "t": 8
   },
   "tone|seaCharts|strange": {
-   "v": 35,
+   "v": 71,
    "t": 8
   },
   "region|seaCharts|COR": {
@@ -15338,432 +15349,443 @@
    "t": 6
   },
   "culture|hyperspaceCharts|english|words": {
-   "v": 0,
-   "t": 30
+   "v": 16,
+   "t": 12
   },
   "culture|hyperspaceCharts|english|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|english|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|welsh|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|welsh|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|welsh|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|scottish|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|scottish|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|scottish|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|irish|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|irish|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|irish|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|cornish|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|cornish|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|cornish|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|celtic|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|hyperspaceCharts|celtic|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "culture|hyperspaceCharts|celtic|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|norse|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|norse|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|norse|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|scandinavian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|scandinavian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|scandinavian|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|german|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|german|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|german|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|french|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|french|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|french|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|dutch|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|dutch|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|dutch|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|spanish|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|spanish|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|spanish|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|portuguese|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|portuguese|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|portuguese|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|iberian|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|hyperspaceCharts|iberian|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "culture|hyperspaceCharts|iberian|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|italian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|italian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|italian|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|roman|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|roman|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|roman|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|greek|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|greek|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|greek|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|byzantine|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|byzantine|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|byzantine|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|greek-byzantine|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|hyperspaceCharts|greek-byzantine|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "culture|hyperspaceCharts|greek-byzantine|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|slavic|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|slavic|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|slavic|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|turkic|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|turkic|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|turkic|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|mongol|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|mongol|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|mongol|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|steppe|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|hyperspaceCharts|steppe|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "culture|hyperspaceCharts|steppe|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|arabic|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|arabic|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|arabic|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|persian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|persian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|persian|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|arabic-persian|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|hyperspaceCharts|arabic-persian|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "culture|hyperspaceCharts|arabic-persian|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|egyptian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|egyptian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|egyptian|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|ethiopian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|ethiopian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|ethiopian|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|bantu|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|bantu|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|bantu|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|west-african|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|west-african|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|west-african|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|indian|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|hyperspaceCharts|indian|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "culture|hyperspaceCharts|indian|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|chinese|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|hyperspaceCharts|chinese|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "culture|hyperspaceCharts|chinese|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|japanese|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|hyperspaceCharts|japanese|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "culture|hyperspaceCharts|japanese|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|korean|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|hyperspaceCharts|korean|shapes": {
-   "v": 0,
+   "v": 18,
    "t": 4
   },
   "culture|hyperspaceCharts|korean|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|aztec|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|aztec|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|aztec|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|maya|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|maya|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|maya|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|andean|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|andean|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|andean|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|polynesian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|polynesian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|polynesian|profile": {
    "v": 0
   },
   "culture|hyperspaceCharts|american|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|hyperspaceCharts|american|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 18,
+   "t": 4
   },
   "culture|hyperspaceCharts|american|profile": {
+   "v": 0
+  },
+  "culture|hyperspaceCharts|anglo-saxon|words": {
+   "v": 15,
+   "t": 4
+  },
+  "culture|hyperspaceCharts|anglo-saxon|shapes": {
+   "v": 18,
+   "t": 1
+  },
+  "culture|hyperspaceCharts|anglo-saxon|profile": {
    "v": 0
   },
   "era|hyperspaceCharts|AN": {
@@ -16431,34 +16453,34 @@
    "t": 4
   },
   "style|epithets|space-opera|words": {
-   "v": 0,
+   "v": 105,
    "t": 16
   },
   "style|epithets|space-opera|shapes": {
-   "v": 0,
+   "v": 9,
    "t": 4
   },
   "tone|epithets|grand": {
-   "v": 82,
+   "v": 125,
    "t": 8
   },
   "tone|epithets|plain": {
    "v": 34
   },
   "tone|epithets|grim": {
-   "v": 71,
+   "v": 114,
    "t": 8
   },
   "tone|epithets|light": {
-   "v": 70,
+   "v": 112,
    "t": 8
   },
   "tone|epithets|strange": {
-   "v": 52,
+   "v": 95,
    "t": 8
   },
   "kind|epithets|character": {
-   "v": 6,
+   "v": 12,
    "t": 6
   },
   "kind|epithets|body": {
@@ -16466,7 +16488,7 @@
    "t": 6
   },
   "kind|epithets|deeds": {
-   "v": 5,
+   "v": 11,
    "t": 6
   },
   "kind|epithets|beast": {
@@ -16474,7 +16496,7 @@
    "t": 6
   },
   "kind|epithets|mystic": {
-   "v": 5,
+   "v": 11,
    "t": 6
   },
   "kind|epithets|place": {
@@ -17019,42 +17041,42 @@
    "t": 4
   },
   "style|titles|space-opera|words": {
-   "v": 0,
+   "v": 105,
    "t": 16
   },
   "style|titles|space-opera|shapes": {
-   "v": 0,
+   "v": 9,
    "t": 4
   },
   "tone|titles|grand": {
-   "v": 23,
+   "v": 61,
    "t": 8
   },
   "tone|titles|plain": {
    "v": 1
   },
   "tone|titles|grim": {
-   "v": 22,
+   "v": 60,
    "t": 8
   },
   "tone|titles|light": {
-   "v": 21,
+   "v": 58,
    "t": 8
   },
   "tone|titles|strange": {
-   "v": 22,
+   "v": 60,
    "t": 8
   },
   "kind|titles|rank": {
-   "v": 4,
+   "v": 10,
    "t": 6
   },
   "kind|titles|office": {
-   "v": 7,
+   "v": 13,
    "t": 6
   },
   "kind|titles|style": {
-   "v": 4,
+   "v": 10,
    "t": 6
   },
   "culture|familyNames|general|words": {
@@ -17581,42 +17603,42 @@
    "t": 4
   },
   "style|familyNames|space-opera|words": {
-   "v": 0,
+   "v": 76,
    "t": 16
   },
   "style|familyNames|space-opera|shapes": {
-   "v": 0,
+   "v": 9,
    "t": 4
   },
   "tone|familyNames|grand": {
-   "v": 28,
+   "v": 60,
    "t": 8
   },
   "tone|familyNames|plain": {
    "v": 6
   },
   "tone|familyNames|grim": {
-   "v": 25,
+   "v": 57,
    "t": 8
   },
   "tone|familyNames|light": {
-   "v": 38,
+   "v": 70,
    "t": 8
   },
   "tone|familyNames|strange": {
-   "v": 24,
+   "v": 56,
    "t": 8
   },
   "kind|familyNames|patronymic": {
-   "v": 6,
+   "v": 12,
    "t": 6
   },
   "kind|familyNames|occupational": {
-   "v": 4,
+   "v": 10,
    "t": 6
   },
   "kind|familyNames|place": {
-   "v": 5,
+   "v": 11,
    "t": 6
   },
   "kind|familyNames|descriptive": {
@@ -18157,38 +18179,38 @@
    "t": 4
   },
   "style|armsNames|space-opera|words": {
-   "v": 0,
+   "v": 137,
    "t": 16
   },
   "style|armsNames|space-opera|shapes": {
-   "v": 0,
+   "v": 31,
    "t": 4
   },
   "tone|armsNames|grand": {
-   "v": 16,
+   "v": 70,
    "t": 8
   },
   "tone|armsNames|plain": {
    "v": 3
   },
   "tone|armsNames|grim": {
-   "v": 25,
+   "v": 79,
    "t": 8
   },
   "tone|armsNames|light": {
-   "v": 18,
+   "v": 71,
    "t": 8
   },
   "tone|armsNames|strange": {
-   "v": 20,
+   "v": 74,
    "t": 8
   },
   "kind|armsNames|sword": {
-   "v": 27,
+   "v": 35,
    "t": 6
   },
   "kind|armsNames|axe": {
-   "v": 21,
+   "v": 29,
    "t": 6
   },
   "kind|armsNames|spear": {
@@ -18196,7 +18218,7 @@
    "t": 6
   },
   "kind|armsNames|bow": {
-   "v": 18,
+   "v": 26,
    "t": 6
   },
   "kind|armsNames|mace": {
@@ -18204,7 +18226,7 @@
    "t": 6
   },
   "kind|armsNames|knife": {
-   "v": 17,
+   "v": 25,
    "t": 6
   },
   "kind|armsNames|shield": {
@@ -18212,15 +18234,15 @@
    "t": 6
   },
   "kind|armsNames|armour": {
-   "v": 15,
+   "v": 23,
    "t": 6
   },
   "kind|armsNames|gun": {
-   "v": 20,
+   "v": 28,
    "t": 6
   },
   "kind|armsNames|cannon": {
-   "v": 22,
+   "v": 30,
    "t": 6
   },
   "culture|treasureNames|general|words": {
@@ -18749,42 +18771,42 @@
    "t": 4
   },
   "style|treasureNames|space-opera|words": {
-   "v": 0,
+   "v": 105,
    "t": 16
   },
   "style|treasureNames|space-opera|shapes": {
-   "v": 0,
+   "v": 16,
    "t": 4
   },
   "tone|treasureNames|grand": {
-   "v": 36,
+   "v": 79,
    "t": 8
   },
   "tone|treasureNames|plain": {
    "v": 19
   },
   "tone|treasureNames|grim": {
-   "v": 14,
+   "v": 57,
    "t": 8
   },
   "tone|treasureNames|light": {
-   "v": 9,
+   "v": 51,
    "t": 8
   },
   "tone|treasureNames|strange": {
-   "v": 26,
+   "v": 69,
    "t": 8
   },
   "kind|treasureNames|crown": {
-   "v": 18,
+   "v": 26,
    "t": 6
   },
   "kind|treasureNames|ring": {
-   "v": 19,
+   "v": 27,
    "t": 6
   },
   "kind|treasureNames|jewel": {
-   "v": 20,
+   "v": 28,
    "t": 6
   },
   "kind|treasureNames|torc": {
@@ -19349,34 +19371,34 @@
    "t": 4
   },
   "style|bookNames|space-opera|words": {
-   "v": 0,
+   "v": 105,
    "t": 16
   },
   "style|bookNames|space-opera|shapes": {
-   "v": 0,
+   "v": 12,
    "t": 4
   },
   "tone|bookNames|grand": {
-   "v": 13,
+   "v": 56,
    "t": 8
   },
   "tone|bookNames|plain": {
    "v": 8
   },
   "tone|bookNames|grim": {
-   "v": 13,
+   "v": 56,
    "t": 8
   },
   "tone|bookNames|light": {
-   "v": 12,
+   "v": 54,
    "t": 8
   },
   "tone|bookNames|strange": {
-   "v": 17,
+   "v": 60,
    "t": 8
   },
   "kind|bookNames|chronicle": {
-   "v": 20,
+   "v": 28,
    "t": 6
   },
   "kind|bookNames|lay": {
@@ -19392,11 +19414,11 @@
    "t": 6
   },
   "kind|bookNames|lore": {
-   "v": 15,
+   "v": 23,
    "t": 6
   },
   "kind|bookNames|grimoire": {
-   "v": 8,
+   "v": 16,
    "t": 6
   },
   "kind|bookNames|paper": {
@@ -19933,34 +19955,34 @@
    "t": 4
   },
   "style|realms|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|realms|space-opera|shapes": {
-   "v": 0,
+   "v": 9,
    "t": 4
   },
   "tone|realms|grand": {
-   "v": 34,
+   "v": 87,
    "t": 8
   },
   "tone|realms|plain": {
    "v": 14
   },
   "tone|realms|grim": {
-   "v": 35,
+   "v": 88,
    "t": 8
   },
   "tone|realms|light": {
-   "v": 28,
+   "v": 80,
    "t": 8
   },
   "tone|realms|strange": {
-   "v": 34,
+   "v": 87,
    "t": 8
   },
   "kind|realms|territorial": {
-   "v": 28,
+   "v": 34,
    "t": 6
   },
   "kind|realms|merchant": {
@@ -19968,11 +19990,11 @@
    "t": 6
   },
   "kind|realms|religious": {
-   "v": 33,
+   "v": 39,
    "t": 6
   },
   "kind|realms|military": {
-   "v": 34,
+   "v": 40,
    "t": 6
   },
   "kind|realms|colonial": {
@@ -21065,38 +21087,38 @@
    "t": 4
   },
   "style|deityNames|space-opera|words": {
-   "v": 0,
+   "v": 97,
    "t": 16
   },
   "style|deityNames|space-opera|shapes": {
-   "v": 0,
+   "v": 16,
    "t": 4
   },
   "tone|deityNames|grand": {
-   "v": 6,
+   "v": 50,
    "t": 8
   },
   "tone|deityNames|plain": {
    "v": 0
   },
   "tone|deityNames|grim": {
-   "v": 8,
+   "v": 52,
    "t": 8
   },
   "tone|deityNames|light": {
-   "v": 6,
+   "v": 49,
    "t": 8
   },
   "tone|deityNames|strange": {
-   "v": 18,
+   "v": 62,
    "t": 8
   },
   "kind|deityNames|deity": {
-   "v": 21,
+   "v": 35,
    "t": 6
   },
   "kind|deityNames|pantheon": {
-   "v": 15,
+   "v": 27,
    "t": 6
   },
   "culture|sacredPlaces|general|words": {
@@ -21610,34 +21632,34 @@
    "t": 4
   },
   "style|sacredPlaces|space-opera|words": {
-   "v": 0,
+   "v": 97,
    "t": 16
   },
   "style|sacredPlaces|space-opera|shapes": {
-   "v": 0,
+   "v": 8,
    "t": 4
   },
   "tone|sacredPlaces|grand": {
-   "v": 26,
+   "v": 70,
    "t": 8
   },
   "tone|sacredPlaces|plain": {
    "v": 1
   },
   "tone|sacredPlaces|grim": {
-   "v": 29,
+   "v": 73,
    "t": 8
   },
   "tone|sacredPlaces|light": {
-   "v": 29,
+   "v": 72,
    "t": 8
   },
   "tone|sacredPlaces|strange": {
-   "v": 34,
+   "v": 78,
    "t": 8
   },
   "kind|sacredPlaces|place": {
-   "v": 56,
+   "v": 72,
    "t": 6
   },
   "culture|tribalNames|general|words": {
@@ -22830,42 +22852,42 @@
    "t": 4
   },
   "style|mysticOrders|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|mysticOrders|space-opera|shapes": {
-   "v": 0,
+   "v": 9,
    "t": 4
   },
   "tone|mysticOrders|grand": {
-   "v": 103,
+   "v": 156,
    "t": 8
   },
   "tone|mysticOrders|plain": {
    "v": 62
   },
   "tone|mysticOrders|grim": {
-   "v": 60,
+   "v": 113,
    "t": 8
   },
   "tone|mysticOrders|light": {
-   "v": 45,
+   "v": 97,
    "t": 8
   },
   "tone|mysticOrders|strange": {
-   "v": 114,
+   "v": 167,
    "t": 8
   },
   "kind|mysticOrders|esoteric": {
-   "v": 22,
+   "v": 28,
    "t": 6
   },
   "kind|mysticOrders|arcane": {
-   "v": 26,
+   "v": 32,
    "t": 6
   },
   "kind|mysticOrders|holy": {
-   "v": 12,
+   "v": 18,
    "t": 6
   },
   "kind|mysticOrders|cult": {
@@ -23440,42 +23462,42 @@
    "t": 4
   },
   "style|martialOrders|space-opera|words": {
-   "v": 0,
+   "v": 105,
    "t": 16
   },
   "style|martialOrders|space-opera|shapes": {
-   "v": 0,
+   "v": 9,
    "t": 4
   },
   "tone|martialOrders|grand": {
-   "v": 81,
+   "v": 124,
    "t": 8
   },
   "tone|martialOrders|plain": {
    "v": 80
   },
   "tone|martialOrders|grim": {
-   "v": 70,
+   "v": 113,
    "t": 8
   },
   "tone|martialOrders|light": {
-   "v": 34,
+   "v": 76,
    "t": 8
   },
   "tone|martialOrders|strange": {
-   "v": 35,
+   "v": 78,
    "t": 8
   },
   "kind|martialOrders|unit": {
-   "v": 18,
+   "v": 24,
    "t": 6
   },
   "kind|martialOrders|chivalric": {
-   "v": 18,
+   "v": 24,
    "t": 6
   },
   "kind|martialOrders|mercenary": {
-   "v": 11,
+   "v": 17,
    "t": 6
   },
   "kind|martialOrders|fleet": {
@@ -24054,30 +24076,30 @@
    "t": 4
   },
   "style|underworldGroups|space-opera|words": {
-   "v": 0,
+   "v": 105,
    "t": 16
   },
   "style|underworldGroups|space-opera|shapes": {
-   "v": 0,
+   "v": 9,
    "t": 4
   },
   "tone|underworldGroups|grand": {
-   "v": 43,
+   "v": 86,
    "t": 8
   },
   "tone|underworldGroups|plain": {
    "v": 75
   },
   "tone|underworldGroups|grim": {
-   "v": 65,
+   "v": 108,
    "t": 8
   },
   "tone|underworldGroups|light": {
-   "v": 71,
+   "v": 113,
    "t": 8
   },
   "tone|underworldGroups|strange": {
-   "v": 55,
+   "v": 98,
    "t": 8
   },
   "kind|underworldGroups|thieves": {
@@ -24085,15 +24107,15 @@
    "t": 6
   },
   "kind|underworldGroups|assassins": {
-   "v": 14,
+   "v": 20,
    "t": 6
   },
   "kind|underworldGroups|gang": {
-   "v": 14,
+   "v": 20,
    "t": 6
   },
   "kind|underworldGroups|syndicate": {
-   "v": 13,
+   "v": 19,
    "t": 6
   },
   "kind|underworldGroups|smugglers": {
@@ -24664,42 +24686,42 @@
    "t": 4
   },
   "style|tradeGuilds|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|tradeGuilds|space-opera|shapes": {
-   "v": 0,
+   "v": 9,
    "t": 4
   },
   "tone|tradeGuilds|grand": {
-   "v": 59,
+   "v": 107,
    "t": 8
   },
   "tone|tradeGuilds|plain": {
    "v": 63
   },
   "tone|tradeGuilds|grim": {
-   "v": 32,
+   "v": 80,
    "t": 8
   },
   "tone|tradeGuilds|light": {
-   "v": 29,
+   "v": 76,
    "t": 8
   },
   "tone|tradeGuilds|strange": {
-   "v": 33,
+   "v": 81,
    "t": 8
   },
   "kind|tradeGuilds|craft": {
-   "v": 11,
+   "v": 17,
    "t": 6
   },
   "kind|tradeGuilds|merchant": {
-   "v": 18,
+   "v": 24,
    "t": 6
   },
   "kind|tradeGuilds|chartered": {
-   "v": 13,
+   "v": 19,
    "t": 6
   },
   "kind|tradeGuilds|colonial": {
@@ -25294,42 +25316,42 @@
    "t": 4
   },
   "style|adventureCompanies|space-opera|words": {
-   "v": 0,
+   "v": 105,
    "t": 16
   },
   "style|adventureCompanies|space-opera|shapes": {
-   "v": 0,
+   "v": 9,
    "t": 4
   },
   "tone|adventureCompanies|grand": {
-   "v": 47,
+   "v": 90,
    "t": 8
   },
   "tone|adventureCompanies|plain": {
    "v": 39
   },
   "tone|adventureCompanies|grim": {
-   "v": 40,
+   "v": 83,
    "t": 8
   },
   "tone|adventureCompanies|light": {
-   "v": 23,
+   "v": 65,
    "t": 8
   },
   "tone|adventureCompanies|strange": {
-   "v": 31,
+   "v": 74,
    "t": 8
   },
   "kind|adventureCompanies|company": {
-   "v": 14,
+   "v": 20,
    "t": 6
   },
   "kind|adventureCompanies|expedition": {
-   "v": 12,
+   "v": 18,
    "t": 6
   },
   "kind|adventureCompanies|hunters": {
-   "v": 11,
+   "v": 17,
    "t": 6
   },
   "culture|powerFactions|general|words": {
@@ -25892,42 +25914,42 @@
    "t": 4
   },
   "style|powerFactions|space-opera|words": {
-   "v": 0,
+   "v": 131,
    "t": 16
   },
   "style|powerFactions|space-opera|shapes": {
-   "v": 0,
+   "v": 9,
    "t": 4
   },
   "tone|powerFactions|grand": {
-   "v": 63,
+   "v": 116,
    "t": 8
   },
   "tone|powerFactions|plain": {
    "v": 70
   },
   "tone|powerFactions|grim": {
-   "v": 36,
+   "v": 89,
    "t": 8
   },
   "tone|powerFactions|light": {
-   "v": 33,
+   "v": 85,
    "t": 8
   },
   "tone|powerFactions|strange": {
-   "v": 61,
+   "v": 114,
    "t": 8
   },
   "kind|powerFactions|council": {
-   "v": 12,
+   "v": 18,
    "t": 6
   },
   "kind|powerFactions|faction": {
-   "v": 12,
+   "v": 18,
    "t": 6
   },
   "kind|powerFactions|secret": {
-   "v": 17,
+   "v": 23,
    "t": 6
   },
   "kind|powerFactions|rebels": {
@@ -27167,11 +27189,11 @@
    "t": 4
   },
   "style|ships|space-opera|words": {
-   "v": 89,
+   "v": 133,
    "t": 16
   },
   "style|ships|space-opera|shapes": {
-   "v": 18,
+   "v": 28,
    "t": 4
   },
   "tone|ships|grand": {
@@ -27182,11 +27204,11 @@
    "v": 41
   },
   "tone|ships|grim": {
-   "v": 64,
+   "v": 91,
    "t": 8
   },
   "tone|ships|light": {
-   "v": 75,
+   "v": 102,
    "t": 8
   },
   "tone|ships|strange": {
@@ -27194,35 +27216,35 @@
    "t": 8
   },
   "kind|ships|war": {
-   "v": 126,
+   "v": 136,
    "t": 6
   },
   "kind|ships|merchant": {
-   "v": 126,
+   "v": 136,
    "t": 6
   },
   "kind|ships|passenger": {
-   "v": 126,
+   "v": 136,
    "t": 6
   },
   "kind|ships|explore": {
-   "v": 126,
+   "v": 136,
    "t": 6
   },
   "kind|ships|working": {
-   "v": 126,
+   "v": 136,
    "t": 6
   },
   "kind|ships|yacht": {
-   "v": 126,
+   "v": 136,
    "t": 6
   },
   "kind|ships|raider": {
-   "v": 126,
+   "v": 136,
    "t": 6
   },
   "kind|ships|sacred": {
-   "v": 126,
+   "v": 136,
    "t": 6
   },
   "culture|spacecraft|general|words": {
@@ -27235,428 +27257,428 @@
    "v": 0
   },
   "culture|spacecraft|english|words": {
-   "v": 0,
-   "t": 30
+   "v": 16,
+   "t": 12
   },
   "culture|spacecraft|english|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|english|profile": {
    "v": 0
   },
   "culture|spacecraft|welsh|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|welsh|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|welsh|profile": {
    "v": 0
   },
   "culture|spacecraft|scottish|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|scottish|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|scottish|profile": {
    "v": 0
   },
   "culture|spacecraft|irish|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|irish|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|irish|profile": {
    "v": 0
   },
   "culture|spacecraft|cornish|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|cornish|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 5,
+   "t": 4
   },
   "culture|spacecraft|cornish|profile": {
    "v": 0
   },
   "culture|spacecraft|celtic|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|spacecraft|celtic|shapes": {
-   "v": 0,
+   "v": 6,
    "t": 4
   },
   "culture|spacecraft|celtic|profile": {
    "v": 0
   },
   "culture|spacecraft|norse|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|norse|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|norse|profile": {
    "v": 0
   },
   "culture|spacecraft|scandinavian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|scandinavian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|scandinavian|profile": {
    "v": 0
   },
   "culture|spacecraft|german|words": {
-   "v": 0
+   "v": 15
   },
   "culture|spacecraft|german|shapes": {
-   "v": 0
+   "v": 5
   },
   "culture|spacecraft|german|profile": {
    "v": 0
   },
   "culture|spacecraft|french|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|french|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|french|profile": {
    "v": 0
   },
   "culture|spacecraft|dutch|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|dutch|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|dutch|profile": {
    "v": 0
   },
   "culture|spacecraft|spanish|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|spanish|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 5,
+   "t": 4
   },
   "culture|spacecraft|spanish|profile": {
    "v": 0
   },
   "culture|spacecraft|portuguese|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|portuguese|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|portuguese|profile": {
    "v": 0
   },
   "culture|spacecraft|iberian|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|spacecraft|iberian|shapes": {
-   "v": 0,
+   "v": 6,
    "t": 4
   },
   "culture|spacecraft|iberian|profile": {
    "v": 0
   },
   "culture|spacecraft|italian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|italian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|italian|profile": {
    "v": 0
   },
   "culture|spacecraft|roman|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|roman|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|roman|profile": {
    "v": 0
   },
   "culture|spacecraft|greek|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|greek|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 5,
+   "t": 4
   },
   "culture|spacecraft|greek|profile": {
    "v": 0
   },
   "culture|spacecraft|byzantine|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|byzantine|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|byzantine|profile": {
    "v": 0
   },
   "culture|spacecraft|greek-byzantine|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|spacecraft|greek-byzantine|shapes": {
-   "v": 0,
+   "v": 6,
    "t": 4
   },
   "culture|spacecraft|greek-byzantine|profile": {
    "v": 0
   },
   "culture|spacecraft|slavic|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|slavic|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|slavic|profile": {
    "v": 0
   },
   "culture|spacecraft|turkic|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|turkic|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 5,
+   "t": 4
   },
   "culture|spacecraft|turkic|profile": {
    "v": 0
   },
   "culture|spacecraft|mongol|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|mongol|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|mongol|profile": {
    "v": 0
   },
   "culture|spacecraft|steppe|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|spacecraft|steppe|shapes": {
-   "v": 0,
+   "v": 6,
    "t": 4
   },
   "culture|spacecraft|steppe|profile": {
    "v": 0
   },
   "culture|spacecraft|arabic|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|arabic|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|arabic|profile": {
    "v": 0
   },
   "culture|spacecraft|persian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|persian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 5,
+   "t": 4
   },
   "culture|spacecraft|persian|profile": {
    "v": 0
   },
   "culture|spacecraft|arabic-persian|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|spacecraft|arabic-persian|shapes": {
-   "v": 0,
+   "v": 6,
    "t": 4
   },
   "culture|spacecraft|arabic-persian|profile": {
    "v": 0
   },
   "culture|spacecraft|egyptian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|egyptian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|egyptian|profile": {
    "v": 0
   },
   "culture|spacecraft|ethiopian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|ethiopian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|ethiopian|profile": {
    "v": 0
   },
   "culture|spacecraft|bantu|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|bantu|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 5,
+   "t": 4
   },
   "culture|spacecraft|bantu|profile": {
    "v": 0
   },
   "culture|spacecraft|west-african|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|west-african|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|west-african|profile": {
    "v": 0
   },
   "culture|spacecraft|indian|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|spacecraft|indian|shapes": {
-   "v": 0,
+   "v": 6,
    "t": 4
   },
   "culture|spacecraft|indian|profile": {
    "v": 0
   },
   "culture|spacecraft|chinese|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|spacecraft|chinese|shapes": {
-   "v": 0,
+   "v": 6,
    "t": 4
   },
   "culture|spacecraft|chinese|profile": {
    "v": 0
   },
   "culture|spacecraft|japanese|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|spacecraft|japanese|shapes": {
-   "v": 0,
+   "v": 5,
    "t": 4
   },
   "culture|spacecraft|japanese|profile": {
    "v": 0
   },
   "culture|spacecraft|korean|words": {
-   "v": 0,
+   "v": 15,
    "t": 12
   },
   "culture|spacecraft|korean|shapes": {
-   "v": 0,
+   "v": 6,
    "t": 4
   },
   "culture|spacecraft|korean|profile": {
    "v": 0
   },
   "culture|spacecraft|aztec|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|aztec|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|aztec|profile": {
    "v": 0
   },
   "culture|spacecraft|maya|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|maya|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|maya|profile": {
    "v": 0
   },
   "culture|spacecraft|andean|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|andean|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 5,
+   "t": 4
   },
   "culture|spacecraft|andean|profile": {
    "v": 0
   },
   "culture|spacecraft|polynesian|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|polynesian|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|polynesian|profile": {
    "v": 0
   },
   "culture|spacecraft|american|words": {
-   "v": 0,
-   "t": 30
+   "v": 15,
+   "t": 12
   },
   "culture|spacecraft|american|shapes": {
-   "v": 0,
-   "t": 10
+   "v": 6,
+   "t": 4
   },
   "culture|spacecraft|american|profile": {
    "v": 0
@@ -27742,6 +27764,17 @@
   "culture|spacecraft|na-woodlands|profile": {
    "v": 0
   },
+  "culture|spacecraft|anglo-saxon|words": {
+   "v": 15,
+   "t": 4
+  },
+  "culture|spacecraft|anglo-saxon|shapes": {
+   "v": 5,
+   "t": 1
+  },
+  "culture|spacecraft|anglo-saxon|profile": {
+   "v": 0
+  },
   "era|spacecraft|AN": {
    "v": 0,
    "t": 12
@@ -27819,11 +27852,11 @@
    "t": 4
   },
   "style|spacecraft|space-opera|words": {
-   "v": 89,
+   "v": 133,
    "t": 16
   },
   "style|spacecraft|space-opera|shapes": {
-   "v": 18,
+   "v": 28,
    "t": 4
   },
   "tone|spacecraft|grand": {
@@ -27834,11 +27867,11 @@
    "v": 41
   },
   "tone|spacecraft|grim": {
-   "v": 48,
+   "v": 75,
    "t": 8
   },
   "tone|spacecraft|light": {
-   "v": 52,
+   "v": 79,
    "t": 8
   },
   "tone|spacecraft|strange": {
@@ -27846,43 +27879,43 @@
    "t": 8
   },
   "kind|spacecraft|war": {
-   "v": 119,
+   "v": 129,
    "t": 6
   },
   "kind|spacecraft|merchant": {
-   "v": 119,
+   "v": 129,
    "t": 6
   },
   "kind|spacecraft|passenger": {
-   "v": 119,
+   "v": 129,
    "t": 6
   },
   "kind|spacecraft|explore": {
-   "v": 119,
+   "v": 129,
    "t": 6
   },
   "kind|spacecraft|working": {
-   "v": 119,
+   "v": 129,
    "t": 6
   },
   "kind|spacecraft|yacht": {
-   "v": 119,
+   "v": 129,
    "t": 6
   },
   "kind|spacecraft|raider": {
-   "v": 119,
+   "v": 129,
    "t": 6
   },
   "kind|spacecraft|sacred": {
-   "v": 119,
+   "v": 129,
    "t": 6
   },
   "kind|spacecraft|colony": {
-   "v": 119,
+   "v": 129,
    "t": 6
   },
   "kind|spacecraft|station": {
-   "v": 119,
+   "v": 129,
    "t": 6
   },
   "culture|aircraft|general|words": {
@@ -28492,11 +28525,11 @@
    "t": 4
   },
   "style|aircraft|space-opera|words": {
-   "v": 89,
+   "v": 133,
    "t": 16
   },
   "style|aircraft|space-opera|shapes": {
-   "v": 4,
+   "v": 6,
    "t": 4
   },
   "tone|aircraft|grand": {
@@ -28507,11 +28540,11 @@
    "v": 26
   },
   "tone|aircraft|grim": {
-   "v": 53,
+   "v": 75,
    "t": 8
   },
   "tone|aircraft|light": {
-   "v": 62,
+   "v": 84,
    "t": 8
   },
   "tone|aircraft|strange": {
@@ -28519,39 +28552,39 @@
    "t": 8
   },
   "kind|aircraft|war": {
-   "v": 41,
+   "v": 43,
    "t": 6
   },
   "kind|aircraft|bomber": {
-   "v": 41,
+   "v": 43,
    "t": 6
   },
   "kind|aircraft|airliner": {
-   "v": 41,
+   "v": 43,
    "t": 6
   },
   "kind|aircraft|transport": {
-   "v": 41,
+   "v": 43,
    "t": 6
   },
   "kind|aircraft|explore": {
-   "v": 41,
+   "v": 43,
    "t": 6
   },
   "kind|aircraft|private": {
-   "v": 41,
+   "v": 43,
    "t": 6
   },
   "kind|aircraft|working": {
-   "v": 41,
+   "v": 43,
    "t": 6
   },
   "kind|aircraft|state": {
-   "v": 41,
+   "v": 43,
    "t": 6
   },
   "kind|aircraft|raider": {
-   "v": 41,
+   "v": 43,
    "t": 6
   },
   "culture|landVehicles|general|words": {
@@ -29161,11 +29194,11 @@
    "t": 4
   },
   "style|landVehicles|space-opera|words": {
-   "v": 75,
+   "v": 119,
    "t": 16
   },
   "style|landVehicles|space-opera|shapes": {
-   "v": 3,
+   "v": 5,
    "t": 4
   },
   "tone|landVehicles|grand": {
@@ -29176,11 +29209,11 @@
    "v": 25
   },
   "tone|landVehicles|grim": {
-   "v": 44,
+   "v": 66,
    "t": 8
   },
   "tone|landVehicles|light": {
-   "v": 74,
+   "v": 96,
    "t": 8
   },
   "tone|landVehicles|strange": {
@@ -29188,272 +29221,272 @@
    "t": 8
   },
   "kind|landVehicles|locomotive": {
-   "v": 100,
+   "v": 102,
    "t": 6
   },
   "kind|landVehicles|train": {
-   "v": 100,
+   "v": 102,
    "t": 6
   },
   "kind|landVehicles|war": {
-   "v": 100,
+   "v": 102,
    "t": 6
   },
   "kind|landVehicles|coach": {
-   "v": 100,
+   "v": 102,
    "t": 6
   },
   "kind|landVehicles|road": {
-   "v": 100,
+   "v": 102,
    "t": 6
   },
   "kind|landVehicles|wagon": {
-   "v": 100,
+   "v": 102,
    "t": 6
   },
   "kind|landVehicles|working": {
-   "v": 100,
+   "v": 102,
    "t": 6
   },
   "total|culture|english|words": {
-   "v": 3039
+   "v": 3087
   },
   "total|culture|english|shapes": {
-   "v": 2571
+   "v": 2605
   },
   "total|culture|celtic|words": {
-   "v": 1003
+   "v": 1048
   },
   "total|culture|celtic|shapes": {
-   "v": 529
+   "v": 563
   },
   "total|culture|welsh|words": {
-   "v": 2233
+   "v": 2278
   },
   "total|culture|welsh|shapes": {
-   "v": 998
+   "v": 1032
   },
   "total|culture|scottish|words": {
-   "v": 2356
+   "v": 2401
   },
   "total|culture|scottish|shapes": {
-   "v": 1585
+   "v": 1619
   },
   "total|culture|irish|words": {
-   "v": 2160
+   "v": 2205
   },
   "total|culture|irish|shapes": {
-   "v": 783
+   "v": 817
   },
   "total|culture|cornish|words": {
-   "v": 2202
+   "v": 2247
   },
   "total|culture|cornish|shapes": {
-   "v": 987
+   "v": 1020
   },
   "total|culture|roman|words": {
-   "v": 2094
+   "v": 2139
   },
   "total|culture|roman|shapes": {
-   "v": 682
+   "v": 716
   },
   "total|culture|norse|words": {
-   "v": 2094
+   "v": 2139
   },
   "total|culture|norse|shapes": {
-   "v": 1131
+   "v": 1165
   },
   "total|culture|arabic-persian|words": {
-   "v": 760
+   "v": 805
   },
   "total|culture|arabic-persian|shapes": {
-   "v": 407
+   "v": 441
   },
   "total|culture|egyptian|words": {
-   "v": 2119
+   "v": 2164
   },
   "total|culture|egyptian|shapes": {
-   "v": 640
+   "v": 674
   },
   "total|culture|west-african|words": {
-   "v": 1982
-  },
-  "total|culture|west-african|shapes": {
-   "v": 580
-  },
-  "total|culture|ethiopian|words": {
-   "v": 1912
-  },
-  "total|culture|ethiopian|shapes": {
-   "v": 538
-  },
-  "total|culture|steppe|words": {
-   "v": 735
-  },
-  "total|culture|steppe|shapes": {
-   "v": 288
-  },
-  "total|culture|indian|words": {
-   "v": 2144
-  },
-  "total|culture|indian|shapes": {
-   "v": 600
-  },
-  "total|culture|chinese|words": {
-   "v": 2238
-  },
-  "total|culture|chinese|shapes": {
-   "v": 697
-  },
-  "total|culture|slavic|words": {
-   "v": 1971
-  },
-  "total|culture|slavic|shapes": {
-   "v": 660
-  },
-  "total|culture|french|words": {
    "v": 2027
   },
-  "total|culture|french|shapes": {
-   "v": 596
+  "total|culture|west-african|shapes": {
+   "v": 614
   },
-  "total|culture|iberian|words": {
-   "v": 706
+  "total|culture|ethiopian|words": {
+   "v": 1957
   },
-  "total|culture|iberian|shapes": {
-   "v": 312
+  "total|culture|ethiopian|shapes": {
+   "v": 572
   },
-  "total|culture|spanish|words": {
-   "v": 2058
+  "total|culture|steppe|words": {
+   "v": 780
   },
-  "total|culture|spanish|shapes": {
-   "v": 587
+  "total|culture|steppe|shapes": {
+   "v": 322
   },
-  "total|culture|portuguese|words": {
-   "v": 2003
+  "total|culture|indian|words": {
+   "v": 2189
   },
-  "total|culture|portuguese|shapes": {
-   "v": 590
+  "total|culture|indian|shapes": {
+   "v": 634
   },
-  "total|culture|greek-byzantine|words": {
-   "v": 831
+  "total|culture|chinese|words": {
+   "v": 2283
   },
-  "total|culture|greek-byzantine|shapes": {
-   "v": 336
+  "total|culture|chinese|shapes": {
+   "v": 731
   },
-  "total|culture|greek|words": {
-   "v": 2000
-  },
-  "total|culture|greek|shapes": {
-   "v": 582
-  },
-  "total|culture|byzantine|words": {
-   "v": 1970
-  },
-  "total|culture|byzantine|shapes": {
-   "v": 576
-  },
-  "total|culture|japanese|words": {
-   "v": 2199
-  },
-  "total|culture|japanese|shapes": {
-   "v": 649
-  },
-  "total|culture|korean|words": {
-   "v": 2155
-  },
-  "total|culture|korean|shapes": {
-   "v": 616
-  },
-  "total|culture|maya|words": {
-   "v": 2321
-  },
-  "total|culture|maya|shapes": {
-   "v": 651
-  },
-  "total|culture|andean|words": {
-   "v": 1932
-  },
-  "total|culture|andean|shapes": {
-   "v": 629
-  },
-  "total|culture|polynesian|words": {
-   "v": 1871
-  },
-  "total|culture|polynesian|shapes": {
-   "v": 618
-  },
-  "total|culture|bantu|words": {
-   "v": 2055
-  },
-  "total|culture|bantu|shapes": {
-   "v": 551
-  },
-  "total|culture|aztec|words": {
-   "v": 2282
-  },
-  "total|culture|aztec|shapes": {
-   "v": 640
-  },
-  "total|culture|scandinavian|words": {
-   "v": 2218
-  },
-  "total|culture|scandinavian|shapes": {
-   "v": 1192
-  },
-  "total|culture|german|words": {
-   "v": 2177
-  },
-  "total|culture|german|shapes": {
-   "v": 1593
-  },
-  "total|culture|italian|words": {
-   "v": 1922
-  },
-  "total|culture|italian|shapes": {
-   "v": 531
-  },
-  "total|culture|dutch|words": {
-   "v": 1945
-  },
-  "total|culture|dutch|shapes": {
-   "v": 513
-  },
-  "total|culture|turkic|words": {
-   "v": 1996
-  },
-  "total|culture|turkic|shapes": {
-   "v": 532
-  },
-  "total|culture|mongol|words": {
-   "v": 2015
-  },
-  "total|culture|mongol|shapes": {
-   "v": 516
-  },
-  "total|culture|arabic|words": {
+  "total|culture|slavic|words": {
    "v": 2016
   },
-  "total|culture|arabic|shapes": {
+  "total|culture|slavic|shapes": {
+   "v": 694
+  },
+  "total|culture|french|words": {
+   "v": 2072
+  },
+  "total|culture|french|shapes": {
+   "v": 630
+  },
+  "total|culture|iberian|words": {
+   "v": 751
+  },
+  "total|culture|iberian|shapes": {
+   "v": 346
+  },
+  "total|culture|spanish|words": {
+   "v": 2103
+  },
+  "total|culture|spanish|shapes": {
+   "v": 620
+  },
+  "total|culture|portuguese|words": {
+   "v": 2048
+  },
+  "total|culture|portuguese|shapes": {
+   "v": 624
+  },
+  "total|culture|greek-byzantine|words": {
+   "v": 876
+  },
+  "total|culture|greek-byzantine|shapes": {
+   "v": 370
+  },
+  "total|culture|greek|words": {
+   "v": 2045
+  },
+  "total|culture|greek|shapes": {
+   "v": 615
+  },
+  "total|culture|byzantine|words": {
+   "v": 2015
+  },
+  "total|culture|byzantine|shapes": {
+   "v": 610
+  },
+  "total|culture|japanese|words": {
+   "v": 2244
+  },
+  "total|culture|japanese|shapes": {
+   "v": 682
+  },
+  "total|culture|korean|words": {
+   "v": 2200
+  },
+  "total|culture|korean|shapes": {
+   "v": 650
+  },
+  "total|culture|maya|words": {
+   "v": 2366
+  },
+  "total|culture|maya|shapes": {
+   "v": 685
+  },
+  "total|culture|andean|words": {
+   "v": 1977
+  },
+  "total|culture|andean|shapes": {
+   "v": 662
+  },
+  "total|culture|polynesian|words": {
+   "v": 1916
+  },
+  "total|culture|polynesian|shapes": {
+   "v": 652
+  },
+  "total|culture|bantu|words": {
+   "v": 2100
+  },
+  "total|culture|bantu|shapes": {
+   "v": 584
+  },
+  "total|culture|aztec|words": {
+   "v": 2327
+  },
+  "total|culture|aztec|shapes": {
+   "v": 674
+  },
+  "total|culture|scandinavian|words": {
+   "v": 2263
+  },
+  "total|culture|scandinavian|shapes": {
+   "v": 1226
+  },
+  "total|culture|german|words": {
+   "v": 2222
+  },
+  "total|culture|german|shapes": {
+   "v": 1626
+  },
+  "total|culture|italian|words": {
+   "v": 1967
+  },
+  "total|culture|italian|shapes": {
+   "v": 565
+  },
+  "total|culture|dutch|words": {
+   "v": 1990
+  },
+  "total|culture|dutch|shapes": {
+   "v": 547
+  },
+  "total|culture|turkic|words": {
+   "v": 2041
+  },
+  "total|culture|turkic|shapes": {
+   "v": 565
+  },
+  "total|culture|mongol|words": {
+   "v": 2060
+  },
+  "total|culture|mongol|shapes": {
    "v": 550
   },
+  "total|culture|arabic|words": {
+   "v": 2061
+  },
+  "total|culture|arabic|shapes": {
+   "v": 584
+  },
   "total|culture|persian|words": {
-   "v": 1981
+   "v": 2026
   },
   "total|culture|persian|shapes": {
-   "v": 551
+   "v": 584
   },
   "total|culture|american|words": {
-   "v": 1989
+   "v": 2034
   },
   "total|culture|american|shapes": {
-   "v": 582
+   "v": 616
   },
   "total|culture|anglo-saxon|words": {
-   "v": 1144
+   "v": 1189
   },
   "total|culture|anglo-saxon|shapes": {
-   "v": 240
+   "v": 273
   },
   "total|culture|northAmerican|words": {
    "v": 12
@@ -29495,10 +29528,10 @@
    "v": 15921
   },
   "total|era|NF": {
-   "v": 959
+   "v": 970
   },
   "total|era|IS": {
-   "v": 1965
+   "v": 1976
   },
   "total|style|high-fantasy|words": {
    "v": 2289
@@ -29513,10 +29546,10 @@
    "v": 243
   },
   "total|style|space-opera|words": {
-   "v": 342
+   "v": 2414
   },
   "total|style|space-opera|shapes": {
-   "v": 51
+   "v": 708
   },
   "total|style|steampunk|words": {
    "v": 122
@@ -29537,19 +29570,19 @@
    "v": 18
   },
   "total|tone|grand": {
-   "v": 1329
+   "v": 2151
   },
   "total|tone|plain": {
    "v": 822
   },
   "total|tone|grim": {
-   "v": 1142
+   "v": 2062
   },
   "total|tone|light": {
-   "v": 1047
+   "v": 1957
   },
   "total|tone|strange": {
-   "v": 1300
+   "v": 2122
   }
  },
  "thinPools": {

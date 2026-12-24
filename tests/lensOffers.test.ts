@@ -105,16 +105,16 @@ test("mountains: the near future and interstellar are one run; Welsh, Scottish a
   assert.equal(offers.desertNames.views, undefined);
 });
 
-test("powers and factions: three bands; science fiction is realistic only; no region views", () => {
+test("powers and factions: three bands, each with two worlds (the future's are science fiction and space opera, batch 7b); no region views", () => {
   assert.deepEqual(offers.powerFactions.eras, ["pre-industrial", "industrial and modern", "future"]);
-  assert.deepEqual(offers.powerFactions.worlds, { "pre-industrial": ["plain", "fantastic"], "industrial and modern": ["plain", "fantastic"], future: ["plain"] });
+  assert.deepEqual(offers.powerFactions.worlds, { "pre-industrial": ["plain", "fantastic"], "industrial and modern": ["plain", "fantastic"], future: ["plain", "fantastic"] });
   assert.equal(offers.powerFactions.views, undefined);
   const family = familyForSection("powerFactions")!;
   const group = (over: object, seed: number): string[] => names(generateGroupNames({ ...DEFAULT_GROUP_STATE, ...over, family: family.key, count: 12, seed } as never));
   const types = [{}, ...family.types.map((t) => ({ type: t.key }))];
   assert.ok(differsOver(group, types, { genre: "fantasy", fantastic: true }, { genre: "fantasy", fantastic: false }));
   assert.ok(differsOver(group, types, { genre: "modern", fantastic: true }, { genre: "modern", fantastic: false }));
-  for (const seed of SEEDS) assert.deepEqual(group({ genre: "scifi", fantastic: true }, seed), group({ genre: "scifi", fantastic: false }, seed), `science fiction ignores the fantastic switch (${seed})`);
+  assert.ok(differsOver(group, types, { genre: "scifi", fantastic: true }, { genre: "scifi", fantastic: false }));
 });
 
 test("ships and boats: the fantastic switch changes the names in the pre-industrial and the industrial and modern bands (5d §14.1: fantastic words), nothing in the future; the bands are real", () => {

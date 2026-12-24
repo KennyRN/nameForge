@@ -5106,6 +5106,14 @@
   },
   "sfexplore": {
    "aircraft": true
+  },
+  "sffeud": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "sfjolly": {
+   "aircraft": true,
+   "landVehicles": true
   }
  },
  "styleLabels": {

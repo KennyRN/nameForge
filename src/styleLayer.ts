@@ -1,21 +1,27 @@
 // Style tables brief §2, batch 7a-1: the shared style layer, which every module draws through. A fantastic world is one style, set by its era (lens.json → worlds); an entry
-// tagged `sty` is drawn only by those styles; and each name takes either the style's route or the culture's. The shares are in lens.json → styleLayer. With no style chosen
-// nothing here filters, weighs or draws from a random stream, so realistic output is untouched. No Obsidian imports.
+// tagged `sty` is drawn only by those styles; and each name takes either the style's route or the culture's. The shares are in lens.json → styleLayer. The plain
+// world of the future eras is a style too, science fiction (batch 7b). In any other plain world nothing here filters, weighs or draws from a random stream, so realistic output is untouched. No Obsidian imports.
 
 import lensData from "./data/lens.json";
 
 export type StyleRoute = "style" | "culture";
 
 const LENS = lensData as unknown as {
-  worlds: { rows: { eras: string[]; fantastic: { style: string } }[] };
-  styleLayer: { share: { default: number; general: number; modules?: Record<string, number> }; fullAt: number; wordsToFill: number; wordBoost: number; marks: { steam: string; urban: string } };
+  worlds: { rows: { key: string; eras: string[]; plain: { style: string }; fantastic: { style: string } }[] };
+  styleLayer: { share: { default: number; general: number; modules?: Record<string, number>; fullShare?: string[] }; fullAt: number; wordsToFill: number; wordBoost: number; marks: { steam: string; urban: string } };
 };
 export const STYLE_LAYER = LENS.styleLayer;
 
 const BY_ERA = new Map<string, string>(LENS.worlds.rows.flatMap((r) => r.eras.map((e): [string, string] => [e, r.fantastic.style])));
 
-/** The style of a fantastic world in an era; undefined in a realistic one. */
-export const styleFor = (era: string | undefined, fantastic: boolean | undefined): string | undefined => (fantastic && era ? BY_ERA.get(era) : undefined);
+/** Batch 7b: science fiction, the plain world of the future eras, is a layer too: its entries are tagged `realistic`, and only those eras' plain worlds draw them. */
+const PLAIN_LAYER = new Map<string, string>(LENS.worlds.rows.filter((r) => r.key === "future").flatMap((r) => r.eras.map((e): [string, string] => [e, r.plain.style])));
+
+/** The style of a world in an era: a fantastic world's own, science fiction's in a plain future one, and undefined in any other plain world. */
+export const styleFor = (era: string | undefined, fantastic: boolean | undefined): string | undefined => (era ? (fantastic ? BY_ERA : PLAIN_LAYER).get(era) : undefined);
+
+/** Batch 7b: where a genre's names are drawn, for the modules that store a genre and not an era (a setting code: FH is high fantasy, SF the future in either world; the rest take no style layer). */
+export const settingWhere = (setting: string, fantastic: boolean | undefined): { era: string; fantastic: boolean } => (setting === "SF" ? { era: "IS", fantastic: !!fantastic } : { era: "MD", fantastic: setting === "FH" });
 
 /** The one style of a list of eras (a genre's, or a craft's technology level): the modern era's before the steam age's, as the modern genre is labelled. */
 export function styleForEras(eras: readonly string[] | undefined): string | undefined {
@@ -36,6 +42,9 @@ export function styleAllows(e: StyleTagged, where: { era?: string; fantastic?: b
   const style = styleFor(where.era, where.fantastic);
   return !!style && e.sty.includes(style);
 }
+
+/** Batch 7b: whether an entry is a fantastic style's. The sensitive cultures take no fantastic style's shapes; science fiction's are ordinary names and stay open to them. */
+export const isFantasticEntry = (e: StyleTagged): boolean => !!e.sty && !e.sty.includes("realistic");
 
 /** Whether an entry is the chosen style's own. */
 export const isOwnStyle = (e: StyleTagged, style: string | undefined): boolean => !!style && !!e.sty?.includes(style);
@@ -98,7 +107,7 @@ export function rollStyle<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagg
   if (own.length === 0) return { route: "culture", list: plans };
   const shapes = new Set(own.map(([p]) => JSON.stringify(tagOf(p)))).size;
   // Brief 8 §44.2 (5D): a module may take its own share (the town modules, whose style shapes are few and plain); General keeps its own.
-  const base = where.culture === "general" ? STYLE_LAYER.share.general : (where.module !== undefined ? STYLE_LAYER.share.modules?.[where.module] : undefined) ?? STYLE_LAYER.share.default;
+  const base = where.culture === "general" ? STYLE_LAYER.share.general : (where.module !== undefined && !STYLE_LAYER.share.fullShare?.includes(style) ? STYLE_LAYER.share.modules?.[where.module] : undefined) ?? STYLE_LAYER.share.default;
   const share = base * Math.min(1, shapes / STYLE_LAYER.fullAt);
   return rng() < share ? { route: "style", list: own } : { route: "culture", list: plans.filter(([p]) => !isOwnStyle(tagOf(p), style)) };
 }

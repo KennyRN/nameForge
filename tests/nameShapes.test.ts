@@ -4,7 +4,7 @@ import "../src/fill/batch";
 import "../src/places/sources";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { grammarFix, mendBatch, PHRASE_IN_NAME, PLURAL_GIVEN_S, PLURAL_THEN_SINGULAR, STACKED_POSSESSIVES, UNFINISHED_POSSESSIVE } from "../src/grammarFix";
+import { grammarFix, mendBatch, PHRASE_IN_NAME, PLURAL_GIVEN_S, pluralApostrophes, PLURAL_THEN_SINGULAR, STACKED_POSSESSIVES, UNFINISHED_POSSESSIVE } from "../src/grammarFix";
 import { probeOfferedCultures, probeSpecs } from "./fixtures/lensOffersProbe";
 
 function mends(pattern: RegExp, cases: [string, string][]) {
@@ -52,7 +52,8 @@ test("§17: no module gives a plural noun 's at seeds 1 to 3, people real", () =
   for (const spec of probeSpecs() as any[]) for (const culture of probeOfferedCultures(spec) as string[]) for (const seed of [1, 2, 3]) {
     const state = { ...spec.state(), [spec.culture]: culture };
     for (const name of spec.run("people" in state ? { ...state, people: "real" } : state, seed) as string[])
-      if (PLURAL_GIVEN_S.test(name)) bad.push(`${spec.key}/${culture}/s${seed}: ${name}`);
+      // The rule above: a surname spelt like a plural noun keeps 's ("Eddie Wells's Falcon"), so only a name the mending would change is a fault.
+      if (PLURAL_GIVEN_S.test(name) && pluralApostrophes(name) !== name) bad.push(`${spec.key}/${culture}/s${seed}: ${name}`);
   }
   assert.deepEqual(bad.slice(0, 20), []);
 });

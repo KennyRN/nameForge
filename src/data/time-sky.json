@@ -6046,37 +6046,7 @@
     "polynesian"
    ]
   },
-  {
-   "k": "day",
-   "p": [
-    [
-     "Shift {ordinal}"
-    ],
-    [
-     "{ordinal} Sol"
-    ],
-    [
-     "Rest Cycle"
-    ],
-    [
-     "Port Day"
-    ],
-    [
-     "Maintenance Day",
-     [
-      "light"
-     ]
-    ],
-    [
-     "Ration Day",
-     [
-      "grim"
-     ]
-    ]
-   ],
-   "w": 20,
-   "e": "NF-IS"
-  },
+  {"k": "day", "p": [["Shift {ordinal}"],["{ordinal} Sol"],["Rest Cycle"],["Port Day"],["Maintenance Day",["light"]],["Ration Day",["grim"]]], "w": 5, "e": "NF-IS", "sty": ["realistic"]},
   {
    "k": "day",
    "p": "Gear Day",
@@ -6263,46 +6233,8 @@
    ],
    "commem": true
   },
-  {
-   "k": "festival",
-   "p": [
-    [
-     "Landfall Day"
-    ],
-    [
-     "Launch Day"
-    ],
-    [
-     "First Light"
-    ],
-    [
-     "Signal Day"
-    ],
-    [
-     "Long Dark",
-     [
-      "grim"
-     ]
-    ],
-    [
-     "Quarantine's End"
-    ]
-   ],
-   "w": 20,
-   "e": "NF-IS"
-  },
-  {
-   "k": "festival",
-   "p": [
-    "{star} Night",
-    "Perihelion Night"
-   ],
-   "w": 8,
-   "e": "NF-IS",
-   "t": [
-    "strange"
-   ]
-  },
+  {"k": "festival", "p": [["Landfall Day"],["Launch Day"],["First Light"],["Signal Day"],["Long Dark",["grim"]],["Quarantine's End"]], "w": 2, "e": "NF-IS", "sty": ["realistic"]},
+  {"k": "festival", "p": ["{star} Night", "Perihelion Night"], "w": 5, "e": "NF-IS", "t": ["strange"], "sty": ["space-opera"]},
   {
    "k": "festival",
    "p": [
@@ -6518,19 +6450,7 @@
    "sty": ["high-fantasy", "contemporary-fantasy"],
    "ns": true
   },
-  {
-   "k": "constellation",
-   "p": [
-    "the Ark",
-    "the Lander",
-    "the Antenna",
-    "the Old Sun",
-    "the Home Star",
-    "the Probe"
-   ],
-   "w": 15,
-   "e": "NF-IS"
-  },
+  {"k": "constellation", "p": ["the Ark", "the Lander", "the Antenna", "the Old Sun", "the Home Star", "the Probe"], "w": 2, "e": "NF-IS", "sty": ["realistic"]},
   {
    "k": "light",
    "p": "@cn",
@@ -6618,43 +6538,7 @@
     "grand"
    ]
   },
-  {
-   "k": "light",
-   "p": [
-    [
-     "Old Sun",
-     [
-      "light"
-     ]
-    ],
-    [
-     "Home Star",
-     [
-      "light"
-     ]
-    ],
-    [
-     "the Bright Neighbour",
-     [
-      "light"
-     ]
-    ],
-    [
-     "the Gas Giant",
-     [
-      "light"
-     ]
-    ],
-    [
-     "the Ring World",
-     [
-      "light"
-     ]
-    ]
-   ],
-   "w": 15,
-   "e": "NF-IS"
-  },
+  {"k": "light", "p": [["Old Sun",["light"]],["Home Star",["light"]],["the Bright Neighbour",["light"]],["the Gas Giant",["light"]],["the Ring World",["light"]]], "w": 2, "e": "NF-IS", "sty": ["realistic"]},
   {"k": "month", "p": "The {hfAdj} {crop} Moon", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"k": "month", "p": "{tree}-Moon of the {hfFolk}", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"k": "month", "p": "{hfMark}-tide of {god}", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
@@ -6709,7 +6593,157 @@
   {"k": "light", "p": "the Merry Lantern", "w": 0.25, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"k": "light", "p": "the Giggling Comet", "w": 0.25, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"k": "light", "p": "the Star That Winks Back", "w": 0.25, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"k": "light", "p": "the Moon That Walks", "w": 0.25, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"k": "light", "p": "the Moon That Walks", "w": 0.25, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"k": "month", "p": "The {soAdj} Moon", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "month", "p": "Month of the {soMark}", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "month", "p": "Moon of the {soFolk}", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "month", "p": "{soOwner:poss} Moon", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "month", "p": "the {soAdj} {crop} Moon", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "month", "p": "{tree} Moon of the {soFolk}", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "month", "p": "{crop} Month of the {soFolk}", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "month", "p": "Thronetide", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"k": "month", "p": "The Month of Victories", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"k": "month", "p": "The Month of Ashfall Moons", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"k": "month", "p": "Exiles' Moon", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"k": "month", "p": "The Month of Shore Leave", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"k": "month", "p": "Noodlemonth", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"k": "month", "p": "The Month That Comes Twice", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"k": "month", "p": "The Ninefold Moon", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"k": "month", "p": "{sfMark} Month", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "month", "p": "The {sfAdj} Month", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "month", "p": "{sfOwner:poss} Month", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "month", "p": "Month of the {sfFolk}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "month", "p": "{crop} Month of the {sfFolk}", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "month", "p": "the {sfAdj} {tree} Month", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "month", "p": "Dome {crop} Month", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "month", "p": "Landing Month", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"k": "month", "p": "Charter Month", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"k": "month", "p": "Short Rations", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"k": "month", "p": "The Dark Fortnight", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"k": "month", "p": "Annual Leave", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"k": "month", "p": "Stocktake", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"k": "month", "p": "The Leap Month", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"k": "month", "p": "Month Zero", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"k": "day", "p": "The {soAdj} Day", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "day", "p": "{soMark} Day", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "day", "p": "Day of the {soFolk}", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "day", "p": "{soOwner:poss} Day", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "day", "p": "{god:poss} {soMark} Day", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "day", "p": "{town} {soMark} Day", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "day", "p": "{tree} Day of the {soFolk}", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "day", "p": "Fleetday", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"k": "day", "p": "Star Throne Day", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"k": "day", "p": "Mutiny Day", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"k": "day", "p": "Burned Worlds Day", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"k": "day", "p": "Pirates' Day Off", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"k": "day", "p": "Noodleday", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"k": "day", "p": "The Day Between Jumps", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"k": "day", "p": "Echo-Gate Day", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"k": "day", "p": "{sfMark} Day", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "day", "p": "{sfOwner:poss} Day", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "day", "p": "Day of the {sfFolk}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "day", "p": "The {sfAdj} Day", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "day", "p": "{town} {sfMark} Day", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "day", "p": "{tree} Planting Day", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "day", "p": "{town} Landing Day", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "day", "p": "Founders' Day", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"k": "day", "p": "First Air Day", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"k": "day", "p": "Silent Shift", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"k": "day", "p": "Breach Drill Day", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"k": "day", "p": "Laundry Day", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"k": "day", "p": "Kettle Day", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"k": "day", "p": "The Uncounted Day", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"k": "day", "p": "Clock Correction Day", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"k": "festival", "p": "Feast of the {soFolk}", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "festival", "p": "The {soMark} Festival", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "festival", "p": "The {soAdj} Jubilee", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "festival", "p": "{soOwner:poss} Feast", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "festival", "p": "{town} {soMark} Feast", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "festival", "p": "the {soAdj} {crop} Festival", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "festival", "p": "{god:poss} Star Feast", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "festival", "p": "The Star Throne Jubilee", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"k": "festival", "p": "The Parade of the Hundred Fleets", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"k": "festival", "p": "The Vigil for the Burned World", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"k": "festival", "p": "The Night of Dark Ships", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"k": "festival", "p": "The Smugglers' Ball", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"k": "festival", "p": "The Great Hover-Race", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"k": "festival", "p": "The Festival of the Second Self", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"k": "festival", "p": "The Night the Gate Sings", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"k": "festival", "p": "{sfMark} Festival", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "festival", "p": "Feast of the {sfFolk}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "festival", "p": "{sfOwner:poss} Night", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "festival", "p": "The {sfAdj} Fair", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "festival", "p": "{town} {sfMark} Festival", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "festival", "p": "the {sfAdj} {crop} Fair", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "festival", "p": "{crop} Festival of the {sfFolk}", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "festival", "p": "Dome-Raising Day", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"k": "festival", "p": "The Centenary of Landfall", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"k": "festival", "p": "The Vigil of the Missing Shift", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"k": "festival", "p": "Lights-Out Remembrance", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"k": "festival", "p": "Real Cheese Day", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"k": "festival", "p": "The Low-Gravity Games", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"k": "festival", "p": "Midnight Sunrise", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"k": "festival", "p": "The Festival of Late Post", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"k": "constellation", "p": "the {soAdj} Crown", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the {soOwner}", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the {soFolk}", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the {soMark} Throne", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the {soAdj} {beast}", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the {beast} of the {soFolk}", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the {soMark} and the {beast}", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the Star Emperor's Sceptre", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the Hundred Banners", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the Broken Dreadnought", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the Hanged Duke", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the Dancing Automaton", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the Spilled Noodles", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the Eye of the Builders", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the Ninefold Knot", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"k": "constellation", "p": "the {sfOwner}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "constellation", "p": "the {sfMark}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "constellation", "p": "the {sfFolk}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "constellation", "p": "the {sfAdj} Cross", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "constellation", "p": "the {sfAdj} {beast}", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "constellation", "p": "the {sfMark} and the {beast}", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "constellation", "p": "the {beast} of the {sfFolk}", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "constellation", "p": "the Founders' Gate", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"k": "constellation", "p": "the Great Dish", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"k": "constellation", "p": "the Cracked Helmet", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"k": "constellation", "p": "the Empty Berth", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"k": "constellation", "p": "the Spanner", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"k": "constellation", "p": "the Teapot and Two Mugs", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"k": "constellation", "p": "the Question Mark", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"k": "constellation", "p": "the Missing Star", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"k": "light", "p": "the {soAdj} Star", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "light", "p": "{soOwner:poss} Lantern", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "light", "p": "the {soMark} Light", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "light", "p": "the Beacon of the {soFolk}", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"k": "light", "p": "{god:poss} {soMark}", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "light", "p": "the {soMark} {beast}", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "light", "p": "the {soAdj} Eye of the {beast}", "w": 16, "f": "myth", "sty": ["space-opera"]},
+  {"k": "light", "p": "the Throne Star", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"k": "light", "p": "the Emperor's Lamp", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"k": "light", "p": "the Star That Was Murdered", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"k": "light", "p": "the Reaver's Eye", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"k": "light", "p": "the Winking Moon", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"k": "light", "p": "the Lucky Lantern", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"k": "light", "p": "the Light From the Closed Gate", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"k": "light", "p": "the Star That Answers", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"k": "light", "p": "the {sfMark} Light", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "light", "p": "the {sfAdj} Star", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "light", "p": "{sfOwner:poss} Lamp", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "light", "p": "Object {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"k": "light", "p": "{town} {sfMark} Light", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "light", "p": "the {sfMark} {beast}", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "light", "p": "{god:poss} {sfMark}", "w": 16, "f": "myth", "sty": ["realistic"]},
+  {"k": "light", "p": "the Home Lamp", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"k": "light", "p": "the Shipyard Lights", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"k": "light", "p": "the Dead Beacon", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"k": "light", "p": "the Falling Station", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"k": "light", "p": "the Kettle Lamp", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"k": "light", "p": "the Late Shuttle", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"k": "light", "p": "the Blinking Object", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"k": "light", "p": "the Light Nobody Lit", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
  ],
  "themes": {
   "month": [

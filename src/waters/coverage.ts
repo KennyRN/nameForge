@@ -1,4 +1,5 @@
 // Coverage adapters for seas and lakes, coasts and islands, sea charts and hyperspace charts (shared lens brief §6.1).
+import { north5cRows } from "../north5cCoverage";
 import { WATERS_FILE as watersData } from "../tableData";
 import { mergeRegionColumns, NORTH } from "../northData";
 import { type CoverageAdapter, type CoverageRow, at, byKindRows, listRows, makeRow, profileKeys, regionMultipliers, vocabularyRows, NORTH_ROSTER } from "../coverageRows";
@@ -23,6 +24,7 @@ function earthlyRows(module: EarthlyModule): CoverageRow[] {
 function hyperRows(): CoverageRow[] {
   const out = byKindRows(at(watersData, "hyper/shapes"), { module: "hyperspaceCharts", source: "hyper/shapes", eras: ["NF", "IS"] });
   out.push(...vocabularyRows("hyperspaceCharts"));
+  out.push(...north5cRows("hyperspaceCharts"));
   return out;
 }
 

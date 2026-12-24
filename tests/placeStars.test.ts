@@ -184,11 +184,14 @@ test("every kind gives names at every scale it lives at, both ways, as colonial 
 
 // ── Sources: all source, own shapes only where the groups give nothing ──────
 
+/** Batch 7b: science fiction's own shapes. They come ahead of the source for the style route's share of names, so they are left out of the count: what is measured is the culture route. */
+const STYLE_SHAPES = new Set(Object.values((placesData as unknown as { shapes: { starsSpace: Record<string, { p: string; sty?: string[] }[]> } }).shapes.starsSpace).flat().filter((s) => s.sty).map((s) => s.p));
 function ownShare(culture: string, kind: string, where: "new" | "settled"): { own: number; total: number } {
   let own = 0;
   let total = 0;
   for (let seed = 1; seed <= 400; seed++) {
     for (const n of generateWildsNames({ module: S, culture, kind, where, count: 1, seed }).names) {
+      if (STYLE_SHAPES.has(n.shape)) continue;
       total++;
       if (n.shape !== "source") own++;
     }
@@ -200,7 +203,7 @@ test("a culture with a colonial tradition draws every name from the source (both
   for (const where of ["new", "settled"] as const) {
     for (const k of ["world", "orbit", "star", "nebula", "expanse"]) {
       const { own, total } = ownShare("general", k, where);
-      assert.ok(total > 300 && own / total < 0.06, `general ${k} ${where}: ${own}/${total} own`);
+      assert.ok(total > 40 && own / total < 0.06, `general ${k} ${where}: ${own}/${total} own`);
       const none = ownShare("egyptian", k, where);
       assert.equal(none.own, none.total, `egyptian ${k} ${where}: own shapes only`);
     }
@@ -260,12 +263,12 @@ test("the history label names the where and any chosen scale", () => {
   assert.equal(wildsHistoryLabel(S, state, SECTION_LABELS[S]), "stars and space · interstellar · General · settled space · star system · orbits, belts and boundaries");
 });
 
-test("the probe records the two future eras apart, the realistic world only, no views, and two classes", () => {
+test("the probe records the two future eras apart, each with both worlds, no views, and two classes", () => {
   const m = (lensOffers as unknown as { modules: Record<string, { family: string; eras: string[][]; worlds: Record<string, string[]>; views?: string[]; classes?: string[] }> }).modules[S];
   assert.equal(m.family, "A");
   assert.deepEqual(m.eras, [["NF"], ["IS"]]);
-  // Batch 7a-1, the owner's decision: space opera changes no name here until it has content, so it isn't offered. The choice returns with 7b–7d.
-  assert.deepEqual(m.worlds.IS, ["plain"]);
+  // Batch 7b: space opera has content, so the choice of world is back.
+  assert.deepEqual(m.worlds.IS, ["plain", "fantastic"]);
   assert.equal(m.views, undefined);
   assert.deepEqual(m.classes, ["natural", "constructed"]);
 });

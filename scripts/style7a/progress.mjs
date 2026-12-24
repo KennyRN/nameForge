@@ -48,9 +48,7 @@ const PROGRESS = `## 7a-2 progress
 
 **Owner decisions of 3 December 2026.** Realistic faults (phrase names after a preposition in Chinese sacred places, foreign animals in British realistic grasslands, and the Fen words in realistic settlement names) are fixed in Part C's realistic commit, once. Wendigo leaves the American list for the real-names list beside the Thunderbird (to do with group 4's deities or Part C). The remaining sweep items are fixed in the group that owns each module. The full suite runs on the final 7a-2 hash before the batch is reported finished.
 
-**Part B (two cultures share at most 40% under high fantasy).** Not started: \`styleLimit\` is not yet in \`lens.json\` or the distinctness test. The starting point given by the owner: 98 of 20,544 pairs over 40% at seeds 1 to 10, in deserts (now excluded), arms and armour, treasures and regalia, and sky names. Group 1's content changes the land and sea figures, so measure again.
-
-**Part C (no shape over a fifth of a culture's names, seeds 1 to 40).** Not started.
+**Part B (two cultures share at most 40% under high fantasy) and Part C (no shape over a fifth of a culture's names, seeds 1 to 40).** Done: the limits are in \`lens.json\` (\`styleLimit\`, \`shapeShare\`) and tested in \`tests/distinctness.test.ts\`; the pairs still over are counted in \`styleOverLimit\`. The place and town modules followed in brief 8's milestone 5D (\`docs/single-tables-brief.md\` §44).
 `;
 
 export const progress72 = () => [...PROGRESS.split("\n")];

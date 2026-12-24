@@ -2280,19 +2280,7 @@
      "f": "myth",
      "sty": ["high-fantasy"]
     },
-    {
-     "p": "Mountains of {mariaWord}",
-     "w": 4,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    },
+    {"p": "Mountains of {mariaWord}", "w": 4, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]},
   {"p": "The {hfAdj} Mountains", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "The {hfMark} Heights", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "Mountains of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
@@ -2303,7 +2291,36 @@
   {"p": "The Sleepy Giant Hills", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Bumbling Troll Heights", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Mountains That Walk", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Teeth of Yesterday", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Teeth of Yesterday", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Mountains", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The {soMark} Range", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "Mountains of the {soFolk}", "w": 6, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Mountains of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Mountains of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Mountains of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Thrones of the Star Emperors", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Fleet-Watch Mountains", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Broken Dreadnoughts", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Mountains of Fallen Banners", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Bumpy Landing Hills", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Smugglers' Shortcut Range", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Mountains Older Than Their World", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Ninefold Teeth", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The {sfMark} Range", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Range", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfCode} Range", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Mountains", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Mountains of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Mountains", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Mountains of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Founders' Range", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Hundred-Kilometre Wall", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Dead Relay Mountains", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Suffocation Range", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Wrong Side Mountains", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Washing-Line Range", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Magnetic Range", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Mountains That Creep", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "peak": [
     {
@@ -2530,18 +2547,7 @@
      "f": "myth",
      "sty": ["high-fantasy"]
     },
-    {
-     "p": "Mount {mariaWord}",
-     "w": 3,
-     "f": "alien",
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    },
+    {"p": "Mount {mariaWord}", "w": 3, "f": "alien", "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]},
   {"p": "The {hfAdj} Peak", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{hfOwner:poss} Horn", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "Peak of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
@@ -2552,7 +2558,37 @@
   {"p": "The Giant's Nightcap", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "Old Griffin's Perch", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Peak That Dreams", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Backward Summit", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Backward Summit", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Peak", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soOwner:poss} Horn", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Peak", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "Peak of the {soFolk}", "w": 6, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Peak of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Peak of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Peak of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Admiral's Crown", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Summit of a Thousand Suns", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Peak of the Last Broadcast", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "Traitor Regent's Fall", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Pilot's Parking Spot", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "Mount Wrong Coordinates", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Peak That Answers Hails", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Mountain Built by No One", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Peak", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Peak", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Peak {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Peak", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Peak of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Peak", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Peak of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "Centenary Peak", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Mount Landfall", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Lost Rover Peak", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "Mount No Return", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "Mount Overtime", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "Sandwich Break Peak", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "Backscatter Peak", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Peak the Map Forgot", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "ridge": [
     {
@@ -2669,7 +2705,36 @@
   {"p": "The Dancing Pixie Edge", "w": 1, "f": "fixed", "t": ["light"], "c": ["british"], "sty": ["high-fantasy"]},
   {"p": "Troll's Elbow", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Ridge That Hums", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Sleeping Serpent's Back", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Sleeping Serpent's Back", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Ridge", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Ridge", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soOwner:poss} Edge", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The Ridge of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Ridge of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Ridge of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Rampart of the Sun Dukes", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "Sunlance Ridge of the First Fleet", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Edge of the Last Stand", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "Wreckfall Ridge", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Wobbly Wing Ridge", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "Lucky Skid Edge", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Ridge That Hums in Code", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "Starglass Spine", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Ridge", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Ridge", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Ridge {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Ridge", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Ridge of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Ridge", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Ridge of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "Observatory Ridge", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Long View Ridge", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Whiteout Ridge", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "Cracked Visor Ridge", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "Two-Wheeler Ridge", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "Ridge With a Bench", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "Radio Shadow Ridge", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Terminator Edge", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "pass": [
     {
@@ -3057,19 +3122,7 @@
       "grand"
      ]
     },
-    {
-     "p": "Valley of {mariaWord}",
-     "w": 2,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    }
+    {"p": "Valley of {mariaWord}", "w": 2, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]}
    ],
    "stream": [
     {
@@ -3581,16 +3634,7 @@
      "f": "myth",
      "sty": ["high-fantasy"]
     },
-    {
-     "p": "Caverns of {mariaWord}",
-     "w": 2,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ]
-    }
+    {"p": "Caverns of {mariaWord}", "w": 2, "f": "alien", "of": true, "e": ["NF", "IS"], "sty": ["realistic"]}
    ],
    "settlement": [
     {
@@ -4050,19 +4094,7 @@
      ],
      "bt": "cold"
     },
-    {
-     "p": "Forest of {mariaWord}",
-     "w": 2,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    },
+    {"p": "Forest of {mariaWord}", "w": 2, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]},
   {"p": "The {hfAdj} Forest", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "The {hfMark} Wood", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "Forest of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
@@ -4075,7 +4107,36 @@
   {"p": "The Sprites' Tangle", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Pixies' Tangle", "w": 1, "f": "fixed", "t": ["light"], "c": ["british"], "sty": ["high-fantasy"]},
   {"p": "The Forest That Remembers", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Wood That Walks Home", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Wood That Walks Home", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Forest", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The {soMark} Forest", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "Forest of the {soFolk}", "w": 6, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Forest of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Forest of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Forest of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Imperial Star-Oaks", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Emperor's Hunting World-Wood", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Forest of Crashed Ships", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Exile Queen's Thickets", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Forest of Tame Tentacles", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Holiday Fleet's Picnic Woods", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Forest That Thinks in Unison", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Crystal Canopy", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The {sfAdj} Forest", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfMark} Forest", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Forest {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Forest", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Forest of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Forest", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Forest of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The First Planted Forest", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Oxygen Reserve", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Blight-Control Forest", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Burnt Test Rows", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Leftover Christmas Trees", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Forest of Labelled Trees", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Low-Gravity Pines", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Forest Under Glass", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "grove": [
     {
@@ -4214,19 +4275,7 @@
      "f": "myth",
      "sty": ["high-fantasy"]
     },
-    {
-     "p": "Grove of {mariaWord}",
-     "w": 3,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    },
+    {"p": "Grove of {mariaWord}", "w": 3, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]},
   {"p": "The {hfAdj} Grove", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{hfOwner:poss} Grove", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "Grove of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
@@ -4237,7 +4286,36 @@
   {"p": "The Honeyed Fey Bower", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Tipsy Dryad's Copse", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Grove of Backward Leaves", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Singing Mirror Trees", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Singing Mirror Trees", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Grove", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Grove", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soOwner:poss} Grove", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The Grove of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Grove of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Grove of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Grove of the Star Senate", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Sun Duchess's Arbour", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Grove of Broken Treaties", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Widowed Regent's Copse", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Galley Cook's Herb Patch", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Dizzy Pilot's Orchard", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Grove That Sings to Ships", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Grove Beyond the Last Gate", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Grove", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Grove {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Grove", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Grove", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Grove of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Grove", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Grove of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Charter Trees", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Colony Oak Grove", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Quarantine Copse", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Memorial Saplings", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Canteen Orchard", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Break-Time Trees", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Grafted Grove", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Sideways Trees", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "clearing": [
     {
@@ -4367,19 +4445,7 @@
      "f": "mood",
      "of": true
     },
-    {
-     "p": "Glade of {mariaWord}",
-     "w": 3,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    },
+    {"p": "Glade of {mariaWord}", "w": 3, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]},
   {"p": "The {hfAdj} Glade", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{hfMark} Clearing", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{hfOwner:poss} Glade", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
@@ -4390,7 +4456,35 @@
   {"p": "The Fairy Picnic Ground", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Dancing Toadstool Ring", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Clearing Where Time Naps", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Glade That Moves", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Glade That Moves", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Clearing", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Clearing", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soOwner:poss} Landing", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The Clearing of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Clearing of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Clearing of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Glade of First Contact", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Landing of the Star Empress", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Glade of Burnt Shuttles", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Deserters' Clearing", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Bargain Landing Pad", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Automatons' Picnic", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Clearing That Was Here Before the Trees", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Glade of Hovering Stones", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Clearing", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Clearing {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Clearing", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Clearing of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Clearing", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Clearing of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "First Camp Clearing", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Founders' Felling", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Crash Clearing", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Defoliated Strip", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Barbecue Clearing", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Unofficial Football Pitch", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Perfectly Round Clearing", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Drone Graveyard Glade", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "ride": [
     {
@@ -5226,28 +5320,8 @@
      "f": "myth",
      "sty": ["high-fantasy"]
     },
-    {
-     "p": "Desert of {mariaWord}",
-     "w": 3,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    },
-    {
-     "p": "The {wildColour} Dust",
-     "w": 2,
-     "f": "alien",
-     "e": [
-      "NF",
-      "IS"
-     ]
-    },
+    {"p": "Desert of {mariaWord}", "w": 3, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]},
+    {"p": "The {wildColour} Dust", "w": 2, "f": "alien", "e": ["NF", "IS"], "sty": ["realistic"]},
   {"p": "The {hfAdj} Waste", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "The {hfMark} Sands", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "Desert of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
@@ -5258,7 +5332,36 @@
   {"p": "The Djinn's Sandpit", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Merry Mirage", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Desert That Sings at Dusk", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Sea of Sleeping Sands", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Sea of Sleeping Sands", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Waste", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The {soMark} Desert", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "Desert of the {soFolk}", "w": 6, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Desert of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Desert of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Desert of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Throne-World Sands", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Waste of Two Suns", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Desert of the Glassed Cities", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Sea of Burnt Hulls", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Retired Pirates' Beach", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Pilot's Endless Sandpit", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Desert That Remembers an Ocean", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Humming Sands", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The {sfAdj} Desert", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfMark} Desert", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Desert {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Desert", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Desert of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Desert", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Desert of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Great Solar Fields", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Settlers' Crossing", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Perchlorate Flats", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Empty Tank Desert", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Endless Car Park", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Long Way Round", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Static Sands", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Desert With One Tree", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "dune": [
     {
@@ -5334,7 +5437,36 @@
   {"p": "The Tumbling Imp Dunes", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Camel Wizard's Humps", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Dunes That Crawl", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Whispering Red Crests", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Whispering Red Crests", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Dunes", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Dunes", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soOwner:poss} Dunes", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The Dunes of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Dunes of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Dunes of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Golden Dunes of the First Emperor", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Sun-Sail Crests", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Dunes of the Buried Legion", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "Void Reaver Dunes", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Skimmer-Racing Dunes", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Dizzy Dunes", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Dunes That Spell Names", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Glass-Singing Crests", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Dunes", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Dune Field {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Dunes", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Dunes", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Dunes of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Dunes", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Dunes of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Cathedral Dunes", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Horizon Crests", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Rover-Eater Dunes", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Buried Camp Dunes", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Sledging Dunes", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Sand-in-Everything Dunes", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Barking Dunes", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Slow-Motion Dunes", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "plain": [
     {
@@ -5423,16 +5555,7 @@
      "f": "myth",
      "sty": ["high-fantasy"]
     },
-    {
-     "p": "Plain of {mariaWord}",
-     "w": 3,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ]
-    }
+    {"p": "Plain of {mariaWord}", "w": 3, "f": "alien", "of": true, "e": ["NF", "IS"], "sty": ["realistic"]}
    ],
    "rock": [
     {
@@ -5552,7 +5675,36 @@
   {"p": "The Djinn's Footstool", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Winking Stone Face", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Floating Anvil", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Rock with No Shadow", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Rock with No Shadow", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Rock", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Rock", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soOwner:poss} Pillar", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The Rock of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Rock of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Rock of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Pillar of the Sovereign Star", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Colossus of the Gate-Builders", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Execution Rock of the Usurper", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Blackstar Splinter", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Rock Shaped Like an Admiral", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Pirate's Bottle-Opener", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Rock That Fell Upward", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Floating Obelisk", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Rock", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Outcrop {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Rock", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Rock", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Rock of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Rock", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Rock of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Survey Datum", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Plaque Rock", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Cracked Helmet Rock", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "Last Oxygen Rock", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Doorstop", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Rock Everyone Photographs", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Magnetic Boulder", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Warm Rock", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "canyon": [
     {
@@ -5700,16 +5852,7 @@
       "MO"
      ]
     },
-    {
-     "p": "Valley of {mariaWord}",
-     "w": 2,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ]
-    }
+    {"p": "Valley of {mariaWord}", "w": 2, "f": "alien", "of": true, "e": ["NF", "IS"], "sty": ["realistic"]}
    ],
    "oasis": [
     {
@@ -6081,15 +6224,7 @@
      "f": "myth",
      "sty": ["high-fantasy"]
     },
-    {
-     "p": "{mariaWord} Crater",
-     "w": 2,
-     "f": "alien",
-     "e": [
-      "NF",
-      "IS"
-     ]
-    }
+    {"p": "{mariaWord} Crater", "w": 2, "f": "alien", "e": ["NF", "IS"], "sty": ["realistic"]}
    ],
    "settlement": [
     {
@@ -6401,19 +6536,7 @@
      "f": "mood",
      "of": true
     },
-    {
-     "p": "Fells of {mariaWord}",
-     "w": 3,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    },
+    {"p": "Fells of {mariaWord}", "w": 3, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]},
     {
      "p": "The {mrQuality} Barrens",
      "w": 3,
@@ -6438,16 +6561,7 @@
      "f": "myth",
      "sty": ["high-fantasy"]
     },
-    {
-     "p": "Moor of {mariaWord}",
-     "w": 1,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ]
-    },
+    {"p": "Moor of {mariaWord}", "w": 1, "f": "alien", "of": true, "e": ["NF", "IS"], "sty": ["realistic"]},
   {"p": "The {hfAdj} Moor", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{hfMark} Moor", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "Moor of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
@@ -6461,7 +6575,36 @@
   {"p": "The Heath of Wrong Turnings", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Pixie-Led Heath", "w": 1, "f": "fixed", "t": ["light"], "c": ["british"], "sty": ["high-fantasy"]},
   {"p": "The Moor That Rearranges Itself", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Heath of Second Sight", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Heath of Second Sight", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Moor", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The {soMark} Moor", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "Moor of the {soFolk}", "w": 6, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Moor of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Moor of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Moor of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Duelling Moor of the Star Houses", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Moor of the Grand Muster", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Moor of the Vanished Garrison", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Betrayed Fleet's Moor", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Moor of Lost Luggage", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Soggy Landing Grounds", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Moor of Listening Stones", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Moor Under Three Moons", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Moor", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Moor {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Moor", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Moor", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Moor of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Moor", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Moor of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Great Lichen Reserve", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The First Rain Moor", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Acid Rain Moor", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Downed Drone Moor", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Wet Boots Moor", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Wind Farm With a View", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Moor With No Echo", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Orange Fog Moor", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "hill": [
     {
@@ -6594,19 +6737,7 @@
      "w": 2,
      "f": "mood"
     },
-    {
-     "p": "Heights of {mariaWord}",
-     "w": 3,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    },
+    {"p": "Heights of {mariaWord}", "w": 3, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]},
   {"p": "The {hfAdj} Hill", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{hfOwner:poss} Mound", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{hfOwner:poss} Howe", "w": 6, "f": "myth", "c": ["british"], "sty": ["high-fantasy"]},
@@ -6621,7 +6752,36 @@
   {"p": "The Pixie Pudding Hill", "w": 1, "f": "fixed", "t": ["light"], "c": ["british"], "sty": ["high-fantasy"]},
   {"p": "The Snoring Giant", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Hill That Breathes", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Hollow Hill of Echoes", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Hollow Hill of Echoes", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Hill", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Hill", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soOwner:poss} Hill", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The Hill of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Hill of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Hill of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Coronation Hill of the Sun Dukes", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Hill of the Star Parliament", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Hill of the Fallen Cruiser", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "Exile's Last Look", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Hill Where the Ship Won't Start", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Sleepy Gunner's Hill", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Hollow Hill With an Engine Inside", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Hill That Tracks the Sun", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Hill", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Hill {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Hill", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Hill", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Hill of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Hill", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Hill of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "Antenna Hill", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Flagpole Hill", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Empty Dome Hill", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "Slag Heap Hill", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "Kite Hill", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "Good Signal Hill", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Hill on Stilts", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Hill That Reads as Metal", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "bog": [
     {
@@ -6706,19 +6866,7 @@
      "w": 1,
      "f": "mood"
     },
-    {
-     "p": "Mire of {mariaWord}",
-     "w": 3,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    }
+    {"p": "Mire of {mariaWord}", "w": 3, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]}
    ],
    "clough": [
     {
@@ -7067,7 +7215,35 @@
   {"p": "The Wishing Troll", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Tipsy Dancers", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Stone That Answers", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Uncountable Sisters", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Uncountable Sisters", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Stone", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Stone", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "Stones of the {soFolk}", "w": 6, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Stone of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Stone of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Stone of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Oathstone of the Star Houses", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The First Emperor's Marker", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Stone of the Erased World", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Reavers' Tally Stone", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Good Luck Meteorite", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Drunk Navigator's Stone", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Stone That Counts Down", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Speaking Monolith", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Stone", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Marker {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Stone", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Stone of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Stone", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Stone of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Landing Stone", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Boundary Stone of Year One", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Stone of the Missing Shift", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Radiation Marker", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Lunch Stone", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Stone With Everyone's Initials", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Stone From Somewhere Else", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Drilled Monolith", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "track": [
     {
@@ -7367,19 +7543,7 @@
      "f": "myth",
      "sty": ["high-fantasy"]
     },
-    {
-     "p": "Marsh of {mariaWord}",
-     "w": 4,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    },
+    {"p": "Marsh of {mariaWord}", "w": 4, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]},
   {"p": "The {hfAdj} Marsh", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{hfMark} Swamp", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{hfMark} Fen", "w": 6, "f": "myth", "c": ["british"], "sty": ["high-fantasy"]},
@@ -7396,7 +7560,36 @@
   {"p": "The Will-o'-Wisp Dancing Ground", "w": 1, "f": "fixed", "t": ["light"], "c": ["british"], "sty": ["high-fantasy"]},
   {"p": "The Marsh That Dreams", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
   {"p": "The Marsh of Upturned Stars", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Fen of Upturned Stars", "w": 1, "f": "fixed", "t": ["strange"], "c": ["british"], "sty": ["high-fantasy"]}
+  {"p": "The Fen of Upturned Stars", "w": 1, "f": "fixed", "t": ["strange"], "c": ["british"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Marsh", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Marsh", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "Marsh of the {soFolk}", "w": 6, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Marsh of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Marsh of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Marsh of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Lotus Marsh of the Empress", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Marsh of Mirrored Fleets", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Marsh of Sunken Cruisers", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Widowed Regent's Mire", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Marsh That Ate My Shuttle", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Smugglers' Muddy Welcome", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Marsh With One Mind", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Glowing Spore Fens", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Marsh", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Wetland {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Marsh", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Marsh", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Marsh of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Marsh", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Marsh of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Water Reclamation Marsh", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The First Open Water", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Coolant Marsh", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Condemned Reedbeds", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Lost Wellington Marsh", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Duck Trial Wetland", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Methane Shallows", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Marsh That Glows on Schedule", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "bog": [
     {
@@ -7488,7 +7681,35 @@
   {"p": "Old Troll's Bathtub", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Chuckling Mud", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Bog That Gives Things Back", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Mire of Lost Hours", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Mire of Lost Hours", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Bog", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Bog", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soOwner:poss} Mire", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The Bog of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Bog of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Bog of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Bog of the Star-Metal Hoard", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Amber Mire of the First Fleet", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Deserters' Quicksand", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Bog of the Drowned Mech", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Landing Gear Bog", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "Smuggler Aunt's Mud Baths", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Bog That Replays Voices", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Bog of Slow Time", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Bog", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Bog {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Bog", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Bog of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Bog", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Bog of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Carbon Bank Bog", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Peat Reserve", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Swallowed Digger Bog", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Tailings Bog", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Missing Boot Bog", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "Bog Standard", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Bubbling Test Bog", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Bog That Conducts", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "swamp": [
     {
@@ -7587,19 +7808,7 @@
      "f": "myth",
      "sty": ["high-fantasy"]
     },
-    {
-     "p": "Swamp of {mariaWord}",
-     "w": 3,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    }
+    {"p": "Swamp of {mariaWord}", "w": 3, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]}
    ],
    "reed": [
     {
@@ -7747,19 +7956,7 @@
       "IS"
      ]
     },
-    {
-     "p": "Mere of {mariaWord}",
-     "w": 3,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    }
+    {"p": "Mere of {mariaWord}", "w": 3, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]}
    ],
    "channel": [
     {
@@ -7966,7 +8163,35 @@
   {"p": "The Merry Newt Isle", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Islet That Drifts Upstream", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
   {"p": "The Eyot That Drifts Upstream", "w": 1, "f": "fixed", "t": ["strange"], "c": ["british"], "sty": ["high-fantasy"]},
-  {"p": "The Isle Seen Only Once", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Isle Seen Only Once", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Islet", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soOwner:poss} Islet", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "Isle of the {soFolk}", "w": 6, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Islet of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Islet of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Islet of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Isle of the Crystal Beacon", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Star Empress's Retreat", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Isle of the Marooned Captain", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Prison Islet of Dukes", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Card-Sharps' Islet", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Isle of Parked Yachts", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Isle Beneath the Hologram", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Islet That Orbits the Lake", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Islet", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Islet {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Islet", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Islet of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Islet", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Islet of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "Pumphouse Isle", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Signal Fire Isle", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Condemned Jetty Isle", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Evacuation Islet", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Ping-Pong Isle", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "Picnic Pontoon", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Floating Lab", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Isle on the Old Charts Only", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "causeway": [
     {
@@ -8371,16 +8596,7 @@
      "f": "myth",
      "sty": ["high-fantasy"]
     },
-    {
-     "p": "Plain of {mariaWord}",
-     "w": 2,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ]
-    },
+    {"p": "Plain of {mariaWord}", "w": 2, "f": "alien", "of": true, "e": ["NF", "IS"], "sty": ["realistic"]},
   {"p": "The {hfAdj} Plains", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{hfMark} Steppe", "w": 6, "f": "myth", "sty": ["high-fantasy"]},
   {"p": "Plains of the {hfFolk}", "w": 6, "f": "myth", "of": true, "sty": ["high-fantasy"]},
@@ -8391,7 +8607,36 @@
   {"p": "The Centaurs' Gallop", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Laughing Grass Sea", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Plain Where Echoes Graze", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Grass That Walks by Night", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Grass That Walks by Night", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Plain", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The {soMark} Plain", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "Plains of the {soFolk}", "w": 6, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Plain of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Plain of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Plain of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Plain of the Thousand Regiments", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Fleet Review Fields", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Plain of the Scorched Sky", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Plain Where the House Fell", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Hover-Racing Flats", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Plain of Easy Landings", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Plain Drawn for Giants to Read", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Violet Grass Sea", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Plain", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Plain {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Plain", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Plain", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Plain of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Plain", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Plain of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Landing Plain", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Breadbasket Grid", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Crop Failure Plain", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Dust Storm Flats", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Runaway Tractor Plain", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Really Big Lawn", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Plain of Mirrors", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Plain Where Compasses Spin", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "down": [
     {
@@ -8507,7 +8752,36 @@
   {"p": "The Skipping Pixie Wolds", "w": 1, "f": "fixed", "t": ["light"], "c": ["british"], "sty": ["high-fantasy"]},
   {"p": "The Uplands That Turn Over", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
   {"p": "The Downs That Turn Over", "w": 1, "f": "fixed", "t": ["strange"], "c": ["british"], "sty": ["high-fantasy"]},
-  {"p": "The Chalk Figure's Walk", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]}
+  {"p": "The Chalk Figure's Walk", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Downs", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Downs", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soOwner:poss} Rise", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "The Downs of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Downs of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Downs of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Downs of the Grand Admirals' Rest", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Star-Kite Uplands", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Downs of Unmarked Graves", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Ion-Scoured Heights", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Bouncing Moon Downs", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Automatons' Sunday Walk", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Downs With a Pulse", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Uplands of Drifting Boulders", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Downs", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Upland {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Downs", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Downs", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Downs of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Downs", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Downs of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Long Runway Downs", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "Array Downs", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Bare Rock Downs", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Failed Dome Downs", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Escaped Sheep Downs", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Flask of Tea Downs", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Tilting Downs", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Blue Dusk Downs", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "meadow": [
     {
@@ -8614,7 +8888,36 @@
   {"p": "The Buttercup Spell Meadow", "w": 1, "f": "fixed", "t": ["light"], "sty": ["high-fantasy"]},
   {"p": "The Meadow Always at Noon", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
   {"p": "The Pasture of Talking Flowers", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["high-fantasy"]},
-  {"p": "The Lea of Talking Flowers", "w": 1, "f": "fixed", "t": ["strange"], "c": ["british"], "sty": ["high-fantasy"]}
+  {"p": "The Lea of Talking Flowers", "w": 1, "f": "fixed", "t": ["strange"], "c": ["british"], "sty": ["high-fantasy"]},
+  {"p": "The {soAdj} Meadow", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "{soMark} Meadow", "w": 6, "f": "myth", "sty": ["space-opera"]},
+  {"p": "Meadow of the {soFolk}", "w": 6, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Meadow of House {person}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "Meadow of Far {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The {soAdj} Meadow of {town}", "w": 8, "f": "myth", "of": true, "sty": ["space-opera"]},
+  {"p": "The Meadow of the Peace of Suns", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Bridal Meadow of the Elder Houses", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["space-opera"]},
+  {"p": "The Meadow of the Last Duel", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Poisoned Star-Lilies", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["space-opera"]},
+  {"p": "The Space Cows' Meadow", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Picnic at the Edge of the Galaxy", "w": 1, "f": "fixed", "t": ["light"], "sty": ["space-opera"]},
+  {"p": "The Meadow That Blooms at Jump-Time", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "The Meadow of Glass Bees", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["space-opera"]},
+  {"p": "{sfMark} Meadow", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Meadow {sfCode}", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "{sfOwner:poss} Meadow", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Meadow", "w": 6, "f": "myth", "sty": ["realistic"]},
+  {"p": "Meadow of New {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "{person} Colony Meadow", "w": 8, "f": "myth", "sty": ["realistic"]},
+  {"p": "The {sfAdj} Meadow of {town}", "w": 8, "f": "myth", "of": true, "sty": ["realistic"]},
+  {"p": "The Pollinator Reserve", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The First Wildflowers", "w": 1, "f": "fixed", "t": ["grand"], "sty": ["realistic"]},
+  {"p": "The Contaminated Meadow", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "The Meadow Behind the Fence", "w": 1, "f": "fixed", "t": ["grim"], "sty": ["realistic"]},
+  {"p": "Hay Fever Meadow", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Robot Mower's Meadow", "w": 1, "f": "fixed", "t": ["light"], "sty": ["realistic"]},
+  {"p": "The Zero-Wind Meadow", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]},
+  {"p": "The Meadow Grown From One Seed", "w": 1, "f": "fixed", "t": ["strange"], "sty": ["realistic"]}
    ],
    "heath": [
     {
@@ -8768,19 +9071,7 @@
      "w": 2,
      "f": "flora"
     },
-    {
-     "p": "Vale of {mariaWord}",
-     "w": 3,
-     "f": "alien",
-     "of": true,
-     "e": [
-      "NF",
-      "IS"
-     ],
-     "t": [
-      "strange"
-     ]
-    }
+    {"p": "Vale of {mariaWord}", "w": 3, "f": "alien", "of": true, "e": ["NF", "IS"], "t": ["strange"], "sty": ["realistic"]}
    ],
    "stream": [
     {

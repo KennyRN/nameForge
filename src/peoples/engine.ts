@@ -686,7 +686,8 @@ export function generatePeopleRows(options: PeopleOptions): PeopleBatch {
   return {
     rows: rows.map((row) => {
       if (rng() >= signatureShareFor(options.culture, "peoplesTongues")) return row;
-      const ctx = { eras: options.era ? [options.era] : undefined, fantastic: !fantasyClosed(options.culture), anyStyle: true };
+      // Style tables brief §6.2a (batch 7b): the module has no fantasy switch and draws every style's words, but in the future eras only space opera's (no Dragon Tongue among the stars).
+      const ctx = { eras: options.era ? [options.era] : undefined, fantastic: !fantasyClosed(options.culture), anyStyle: options.era !== "NF" && options.era !== "IS" };
       const people = peopleOf(rng, ctx);
       const language = tongueOf(rng, ctx);
       if (!people || !language) return row;

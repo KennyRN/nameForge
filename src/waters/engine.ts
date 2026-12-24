@@ -6,11 +6,12 @@
 
 import { isLandPool, withExtras, type ExtrasOption } from "../tableData";
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
-import { WordSpread, isHighFantasy, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
-import { routePlans, styleAllows, type StyleRoute } from "../styleLayer";
+import { WordSpread, inWrittenStyle, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
+import { isFantasticEntry, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
+import { applySignature, noBracket } from "../north5c";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { ENGINE_ALIAS, engineCulture, readCelticView, readsBritishRegionWords, regionsOfCulture, type LensEra } from "../lens";
 import { hasEnglishRank, MODULE_BIOME, OWN_FILL_CULTURES } from "../tier6a";
@@ -614,7 +615,7 @@ function earthlyWeight(ctx: Ctx, s: WatersShape, hardOnly = false): number {
   // §3.3: home-British shapes are live for the British cultures on home shores only.
   if (s.c?.includes("british") && s.rt && british && ctx.where !== "home") return 0;
   if (s.nb && ctx.homeBritish) return 0;
-  if (c.sensitive && (s.sty || LIGHT_OR_GRIM(s.t))) return 0;
+  if (c.sensitive && (isFantasticEntry(s) || LIGHT_OR_GRIM(s.t))) return 0;
   if (!tokensLive(ctx, s.p)) return 0;
   if (hardOnly) return s.w;
   const cm = WATERS_DATA.cultureMult[c.key] ?? {};
@@ -815,7 +816,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
     // Brief 5b §12.3: a name that is a real town ("South Bath") is drawn again.
     if (!hyper && isRealTownName(text)) return false;
     if (OWN_FILL_CULTURES.includes(culture.key) && hasEnglishRank(text)) return false;
-    if (isHighFantasy({ era, fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)) return false;
+    if (inWrittenStyle({ era, fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)) return false;
     return true;
   };
 
@@ -946,5 +947,10 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
     names.push(name);
   }
   if (names.length < count) notices.push(`Only ${names.length} names could be generated.`);
+  // Style tables batch 7b: a hyperspace chart takes the culture's own frames for their share, by kind; a series and the tests' pattern keep their own draw.
+  if (hyper && !options.series && !options.shape) {
+    const frames = { allowed: (text: string) => acceptable(text) && (mode !== "invented" || noBracket(text)), ctxOf: (n: WatersName) => ({ eras: [era], fantastic, kind: n.kind }) };
+    return { names: applySignature(names, "hyperspaceCharts", culture.key, seed, frames), seed, notices };
+  }
   return { names, seed, notices };
 }
