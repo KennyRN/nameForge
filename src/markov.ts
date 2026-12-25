@@ -119,6 +119,9 @@ export class MarkovModel {
   /** Last pairs, three-letter runs and doubled blocks of source names — phonotactic gates. */
   private readonly shapes: NameShapes;
 
+  /** What a list of Dutch surnames may open with; undefined for any other list. */
+  private readonly dutchOpenings: ReadonlySet<string> | undefined;
+
   /** Blended-distribution cache. Valid only for `cacheWbase`. */
   private distCache = new Map<string, Dist | null>();
   private cacheWbase = Number.NaN;
@@ -131,8 +134,10 @@ export class MarkovModel {
     initials: Set<string>,
     startBigrams: Set<string>,
     bigrams: Set<string>,
-    shapes: NameShapes
+    shapes: NameShapes,
+    dutchOpenings: ReadonlySet<string> | undefined
   ) {
+    this.dutchOpenings = dutchOpenings;
     this.tables = tables;
     this.sourceSet = sourceSet;
     this.minLength = minLength;
@@ -211,7 +216,8 @@ export class MarkovModel {
       initials,
       startBigrams,
       bigrams,
-      nameShapes(sourceSet)
+      nameShapes(sourceSet),
+      dutchOpenings(names)
     );
   }
 
@@ -255,6 +261,8 @@ export class MarkovModel {
       const w = this.trySampleWord(rng, wbase, minP, maxP);
       if (w === null) continue;
       if (!this.validPhonotactics(w, strictness)) continue;
+      const written = this.dutchOpenings ? dutchSurname(w, this.dutchOpenings) : capitaliseFirst(w);
+      if (written === undefined) continue;
 
       if (!allowCopies && this.sourceSet.has(w)) continue;
       if (seen.has(w)) continue;
@@ -268,7 +276,7 @@ export class MarkovModel {
         continue;
 
       seen.add(w);
-      result.push(capitaliseFirst(w));
+      result.push(written);
     }
 
     return { names: result, seed };
@@ -630,6 +638,44 @@ export function capitaliseFirst(w: string): string {
   const arr = Array.from(w);
   if (arr.length === 0) return w;
   return arr[0].toUpperCase() + arr.slice(1).join("");
+}
+
+// ---------------------------------------------------------------------------
+// Dutch surnames
+// ---------------------------------------------------------------------------
+
+/** The words that stand before a Dutch surname's last word, as a model makes them. */
+const DUTCH_PARTICLES: ReadonlySet<string> = new Set(["de", "van", "van de", "van den", "van der"]);
+const DUTCH_PARTICLE = /^(?:van|de|den|der)$/;
+
+/**
+ * What the names of a list that holds Dutch surnames ("Van Dijk", "Van der Meer") open with: the particles,
+ * and whatever stands before the last word of a source name. Undefined for a list with no such surname.
+ */
+function dutchOpenings(names: string[]): ReadonlySet<string> | undefined {
+  if (!names.some((n) => /^Van (?:de[nr]? )?\p{Lu}/u.test(n.trim()))) return undefined;
+  const openings = new Set(DUTCH_PARTICLES);
+  for (const name of names) {
+    const words = name.normalize("NFC").trim().toLowerCase().split(/\s+/);
+    if (words.length > 1) openings.add(words.slice(0, -1).join(" "));
+  }
+  return openings;
+}
+
+/**
+ * A lowercase name made from such a list, as it is written: the surname after the particles has its own
+ * capital ("Van de Vries"). Undefined for a piece of a surname ("Van der", "De grs") or two joined
+ * ("Jan der", "Mulde groot").
+ */
+export function dutchSurname(made: string, openings: ReadonlySet<string> = DUTCH_PARTICLES): string | undefined {
+  const words = made.split(" ");
+  const last = words.pop() ?? "";
+  if (DUTCH_PARTICLE.test(last)) return undefined;
+  if (words.length === 0) return capitaliseFirst(made);
+  const opening = words.join(" ");
+  if (!openings.has(opening)) return undefined;
+  if (!DUTCH_PARTICLES.has(opening)) return capitaliseFirst(made);
+  return last.length > 2 && /[aeiouy]/.test(last.normalize("NFD")) ? `${capitaliseFirst(opening)} ${capitaliseFirst(last)}` : undefined;
 }
 
 // ===========================================================================

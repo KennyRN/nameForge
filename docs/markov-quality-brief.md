@@ -101,3 +101,12 @@ When both milestones are done, push to GitHub and give me a short summary coveri
 - **Which cultures.** Those that invent names, plus any culture that borrows a general invented settlement: Arabic and Persian, Greek and steppe science-fiction names do.
 - **What doesn't move.** The tables, the ageing and takeover modules, and `scoreWord`.
 - **How the baselines were re-recorded.** Each was recorded on `main` and on this work side by side. Only entries where `main` reproduced the stored value and this work gave another were taken, so no older difference was swept in.
+
+## 11. Amendment, 25 December 2026: Dutch surnames keep their capitals
+
+The model works in lower case and gave a capital to the first letter only, so an invented Dutch surname came out as *Van de vries*. Kenny asked for it to be fixed on 25 December 2026.
+
+- **Capitals.** The surname after the particles (*De*, *Van*, *Van de*, *Van den*, *Van der*) takes its own capital: *Van de Vries*, *De Haaf*.
+- **Pieces.** A name that is only particles (*Van der*), one with fewer than three letters or no vowel after them (*De gr*, *De grs*), and two surnames joined (*Jan der*, *Mulde groot*) are refused, and the model draws again.
+- **Where it applies.** Any list that holds a name such as *Van Dijk*: the Dutch people tables and Kenny's Dutch templates. In a mixed list, two-word names that open as a source name does are kept (*Mary Jane*).
+- **What doesn't move.** Every other culture. The same loss of a capital is still there in Irish (*O'byrney*), Italian (*De luci*), and the two-word or hyphenated given names of the steppe, Mongol, Turkic, Arabic, Persian, Ethiopian and West African lists.

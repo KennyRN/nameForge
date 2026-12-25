@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import PEOPLE from "../src/data/people.json";
-import { mulberry32 } from "../src/markov";
+import { dutchSurname, MarkovModel, mulberry32 } from "../src/markov";
 import { builtinTemplates, examplePacks } from "../src/templates";
 import { parseNameSections } from "../src/packs/sections";
 import { peopleTable, PEOPLE_CULTURES, type PeoplePeriod } from "../src/people";
@@ -95,6 +95,23 @@ test("generated names are reproducible from the stream, differ from each other a
   assert.notEqual(again, first);
   // No list, no name: the filler falls back to the real list.
   assert.equal(generatedName("ethiopian", "modern", "surnames", mulberry32(1)), undefined);
+});
+
+test("generated Dutch surnames keep the capital after their particles, and none is a piece of one", () => {
+  assert.equal(dutchSurname("van de vries"), "Van de Vries");
+  assert.equal(dutchSurname("de haaf"), "De Haaf");
+  assert.equal(dutchSurname("bakkers"), "Bakkers");
+  for (const piece of ["van", "van der", "de gr", "de grs", "jan der", "mulde groot"]) assert.equal(dutchSurname(piece), undefined, piece);
+  for (const period of ["historic", "modern"] as const) {
+    const rng = mulberry32(7);
+    const names = Array.from({ length: 400 }, () => generatedName("dutch", period, "surnames", rng));
+    assert.ok(names.every((n) => n), "a draw gave no name");
+    assert.deepEqual(names.filter((n) => !/^(?:(?:De|Van(?: de[nr]?)?) )?\p{Lu}\p{Ll}+$/u.test(n!)), []);
+    assert.ok(names.some((n) => /^Van de[nr]? \p{Lu}/u.test(n!)), "no surname with particles");
+  }
+  // A person's own list that mixes Dutch surnames with other names keeps its other two-word names.
+  const mixed = MarkovModel.build(["Van Dijk", "Van der Meer", "Mary Jane", "Mary Ann", "Mary Anne", "Mary Janet"]).generate({ count: 40, seed: 3 });
+  assert.ok(mixed.some((n) => n.startsWith("Mary ")), mixed.join(", "));
 });
 
 test("Kenny's templates are the training corpus for Old Cornish, Anglo-Saxon and Victorian, with the table's other names after", () => {

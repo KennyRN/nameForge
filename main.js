@@ -6752,10 +6752,11 @@ var END = "$";
 var KMAX = 3;
 var UNIGRAM_KEY = "~";
 var MarkovModel = class _MarkovModel {
-  constructor(tables, sourceSet, minLength, maxLength, initials, startBigrams, bigrams, shapes) {
+  constructor(tables, sourceSet, minLength, maxLength, initials, startBigrams, bigrams, shapes, dutchOpenings2) {
     /** Blended-distribution cache. Valid only for `cacheWbase`. */
     this.distCache = /* @__PURE__ */ new Map();
     this.cacheWbase = Number.NaN;
+    this.dutchOpenings = dutchOpenings2;
     this.tables = tables;
     this.sourceSet = sourceSet;
     this.minLength = minLength;
@@ -6820,7 +6821,8 @@ var MarkovModel = class _MarkovModel {
       initials,
       startBigrams,
       bigrams,
-      nameShapes(sourceSet)
+      nameShapes(sourceSet),
+      dutchOpenings(names)
     );
   }
   /**
@@ -6857,12 +6859,14 @@ var MarkovModel = class _MarkovModel {
       const w = this.trySampleWord(rng, wbase, minP, maxP);
       if (w === null) continue;
       if (!this.validPhonotactics(w, strictness)) continue;
+      const written = this.dutchOpenings ? dutchSurname(w, this.dutchOpenings) : capitaliseFirst(w);
+      if (written === void 0) continue;
       if (!allowCopies && this.sourceSet.has(w)) continue;
       if (seen.has(w)) continue;
       if (novelty > 0 && tooCloseToAny(w, Array.from(w).length, this.sourceByLength, novelty))
         continue;
       seen.add(w);
-      result.push(capitaliseFirst(w));
+      result.push(written);
     }
     return { names: result, seed };
   }
@@ -7119,6 +7123,28 @@ function capitaliseFirst(w) {
   const arr = Array.from(w);
   if (arr.length === 0) return w;
   return arr[0].toUpperCase() + arr.slice(1).join("");
+}
+var DUTCH_PARTICLES = /* @__PURE__ */ new Set(["de", "van", "van de", "van den", "van der"]);
+var DUTCH_PARTICLE = /^(?:van|de|den|der)$/;
+function dutchOpenings(names) {
+  if (!names.some((n) => /^Van (?:de[nr]? )?\p{Lu}/u.test(n.trim()))) return void 0;
+  const openings = new Set(DUTCH_PARTICLES);
+  for (const name of names) {
+    const words = name.normalize("NFC").trim().toLowerCase().split(/\s+/);
+    if (words.length > 1) openings.add(words.slice(0, -1).join(" "));
+  }
+  return openings;
+}
+function dutchSurname(made, openings = DUTCH_PARTICLES) {
+  var _a9;
+  const words = made.split(" ");
+  const last = (_a9 = words.pop()) != null ? _a9 : "";
+  if (DUTCH_PARTICLE.test(last)) return void 0;
+  if (words.length === 0) return capitaliseFirst(made);
+  const opening = words.join(" ");
+  if (!openings.has(opening)) return void 0;
+  if (!DUTCH_PARTICLES.has(opening)) return capitaliseFirst(made);
+  return last.length > 2 && /[aeiouy]/.test(last.normalize("NFD")) ? `${capitaliseFirst(opening)} ${capitaliseFirst(last)}` : void 0;
 }
 var NOISE = /* @__PURE__ */ new Set([
   "and",
