@@ -44,6 +44,9 @@ const PATTERNS = {
     road: "The {Adj} <road>|{Mark} <road>|<road> of the {Folk}|{Owner:poss} <road>;The {town} {Mark} <road>|{person:poss} {Mark} <road>|The {Adj} <road> to {town}",
     trade: "The {Adj} <trade>|{Mark} <trade>|{Owner:poss} <trade2>|<trade2> of the {Folk};The {town} {Mark} <trade2>|{person:poss} {Mark} <trade>|The {Adj} <trade> to {town}",
     pilgrim: "The {Adj} <pilgrim>|{Mark} <pilgrim>|<pilgrim> of the {Folk}|{Owner:poss} <pilgrim>;The {town} {Mark} <pilgrim>|{person:poss} {Mark} <pilgrim>|The {Adj} <pilgrim> to {town}",
+    // Seven modern British routes in ten are motor roads or railways, beside the brief's three main kinds.
+    motor: "The {Adj} <motor>|{Mark} <motor>|<motor> of the {Folk}|{Owner:poss} <motor>;The {town} {Mark} <motor>|{person:poss} {Mark} <motor>|The {Adj} <motor> to {town}",
+    rail: "The {Adj} <rail>|{Mark} <rail>|<rail> of the {Folk}|{Owner:poss} <rail>;The {town} {Mark} <rail>|{person:poss} {Mark} <rail>|The {Adj} <rail> to {town}",
   },
   sacred: {
     place: "the {Adj} <temple>|<temple> of the {Folk}|{Owner:poss} <shrine>|the {Mark} <shrine>;the {Adj} {sacredLand} of the {animal}|the {Mark} <temple> of the {animal}|the {animal} Chapel of the {Folk}|the {Mark} <shrine> of {domainWord}|the {animal} <shrine> of the {Mark}|the {Adj} {animal} <temple>",
@@ -111,7 +114,7 @@ const PATTERNS = {
   },
 };
 /** On a future route {town} is mostly a star, which no culture owns, so cyberpunk's own roads take the culture's people (as batch 7b's do). */
-const FUTURE_ROUTES = Object.fromEntries(["road", "trade", "pilgrim"].map((k) => [k, `{person:poss} {Mark} <${k}>|{person:poss} {Adj} <${k}>|The {person} {Mark} <${k}>`]));
+const FUTURE_ROUTES = Object.fromEntries(["road", "trade", "pilgrim", "motor", "rail"].map((k) => [k, `{person:poss} {Mark} <${k}>|{person:poss} {Adj} <${k}>|The {person} {Mark} <${k}>`]));
 const BYNAMES = {
   epithets: { character: "the {Adj}|of the {Folk}|{Word}-Hearted", deeds: "the {Word}-Breaker|Bane of the {Folk}|the {Adj} Traveller", mystic: "the {Adj} Seer|{Word}-Touched|Voice of the {Folk}" },
   titles: { rank: "Marshal of the {Folk}|{Adj} Commander|Captain of the {Mark} Guard", office: "Keeper of the {Mark} Seal|Envoy to the {Folk}|Inspector of {Adj} Works", style: "the {Adj} Excellency|Heir to the {Mark} Fortune|Patron of the {Folk}" },

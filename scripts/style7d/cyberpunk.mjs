@@ -11,7 +11,7 @@ export default {
   },
   land: "The Leased N of {town}",
   nouns: {
-    road: "Expressway", trade: "Freight Lane", trade2: "Run", pilgrim: "Pilgrim Queue", street: "Street", row: "Alley", square: "Plaza", yard: "Court", quarter: "Sector", ward: "Block",
+    road: "Expressway", motor: "Skyway", rail: "Maglev", trade: "Freight Lane", trade2: "Run", pilgrim: "Pilgrim Queue", street: "Street", row: "Alley", square: "Plaza", yard: "Court", quarter: "Sector", ward: "Block",
     inn: "Capsule Hotel", tavern: "Bar", eating: "Noodle Bar", eating2: "Canteen", fort: "Compound", battery: "Checkpoint", house: "Tower", house2: "Stacks", hall: "Data Hall", civic: "Exchange",
     colossus: "Hologram", stone: "Monolith", column: "Beacon", tomb: "Server Tomb", vault: "Vault", works: "Network", years: "Outage Years", coin: "Credit", bond: "Share", standard: "Credit",
     court: "Network", fair: "Launch Fair", shrine: "Shrine", temple: "Temple",
@@ -81,6 +81,8 @@ export default {
       road: "The Skyline Expressway|The Executive Lane;The Tollway of the Evicted|The Hit-and-Run Expressway;The Noodle Delivery Expressway|The Road With Surge Pricing;The Road the Cars Choose|The Expressway of Empty Taxis",
       trade: "The Golden Container Lane|The Billion-Credit Run;The Black Clinic Run|The Dead Drop Run;The Knock-Off Handbag Run|The Hot Dumpling Express Lane;The Ghost Freight Lane|The Run That Exists Only in Code",
       pilgrim: "The Walk to the First Server|The Way of the Uploaded;The Walk of the Unemployed|The Vigil Road of the Flatlined;The Queue for the New Release|The Fans' Pilgrimage;The Pilgrimage in Headsets|The Way of the Blinking Lights",
+      motor: "The Penthouse Skyway|The Platinum Fast Lane;The Pile-Up Skyway|The Acid-Rain Underpass;The Karaoke Taxi Lane|The Pay-Per-Mile Skyway;The Skyway the Map Denies|The Driverless Loop",
+      rail: "The Shareholders' Maglev|The Cloud-Level Express;The Organ Couriers' Line|The Night Shift Maglev;The Standing-Room Maglev|The Noodle Trolley Line;The Maglev With No Stops|The Line of Sleeping Commuters",
     },
   },
   sacred: "the Cathedral of the First Server|the Temple of the Golden Algorithm|the Skyscraper Basilica|the Temple of the Uploaded Saints;the Chapel of the Flatlined|the Shrine of the Deleted|the Confessional With a Camera|the Altar in the Storm Drain;the Chapel of Low Batteries|the Shrine of the Lucky Vending Machine|the Drive-By Blessing Booth|the Temple of Two-for-One Prayers;the Shrine of the Machine That Prays|the Temple Behind the Login|the Altar of the Endless Loop|the Chapel of Synthetic Tears",

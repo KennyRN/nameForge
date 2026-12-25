@@ -5,7 +5,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 4199,
+   "rowCount": 4319,
    "cultures": {
     "general": {
      "words": 0,
@@ -439,8 +439,8 @@
      }
     },
     "contemporary-fantasy": {
-     "words": 152,
-     "shapes": 23,
+     "words": 168,
+     "shapes": 37,
      "kinds": {
       "road": {
        "words": 8,
@@ -456,10 +456,10 @@
       }
      },
      "tones": {
-      "light": 31,
-      "grand": 30,
-      "grim": 31,
-      "strange": 30
+      "light": 35,
+      "grand": 34,
+      "grim": 35,
+      "strange": 34
      }
     },
     "steampunk": {
@@ -487,8 +487,8 @@
      }
     },
     "dieselpunk": {
-     "words": 152,
-     "shapes": 21,
+     "words": 168,
+     "shapes": 35,
      "kinds": {
       "road": {
        "words": 8,
@@ -504,15 +504,15 @@
       }
      },
      "tones": {
-      "grand": 30,
-      "grim": 30,
-      "light": 30,
-      "strange": 30
+      "grand": 34,
+      "grim": 34,
+      "light": 34,
+      "strange": 34
      }
     },
     "cyberpunk": {
-     "words": 152,
-     "shapes": 21,
+     "words": 168,
+     "shapes": 35,
      "kinds": {
       "road": {
        "words": 8,
@@ -528,15 +528,15 @@
       }
      },
      "tones": {
-      "grand": 30,
-      "grim": 30,
-      "light": 30,
-      "strange": 30
+      "grand": 34,
+      "grim": 34,
+      "light": 34,
+      "strange": 34
      }
     },
     "post-apocalyptic": {
-     "words": 152,
-     "shapes": 21,
+     "words": 168,
+     "shapes": 35,
      "kinds": {
       "road": {
        "words": 8,
@@ -552,10 +552,10 @@
       }
      },
      "tones": {
-      "grand": 30,
-      "grim": 30,
-      "light": 30,
-      "strange": 30
+      "grand": 34,
+      "grim": 34,
+      "light": 34,
+      "strange": 34
      }
     },
     "space-opera": {
@@ -584,11 +584,11 @@
     }
    },
    "tones": {
-    "grand": 242,
+    "grand": 258,
     "plain": 25,
-    "grim": 237,
-    "light": 235,
-    "strange": 235
+    "grim": 253,
+    "light": 251,
+    "strange": 251
    },
    "regions": {
     "0": 28,
@@ -647,8 +647,8 @@
     "military": 143,
     "drove": 142,
     "sea": 143,
-    "rail": 106,
-    "motor": 97,
+    "rail": 134,
+    "motor": 125,
     "space": 135
    },
    "roster": {
@@ -30006,8 +30006,8 @@
     "shapes": 681
    },
    "contemporary-fantasy": {
-    "words": 2553,
-    "shapes": 932
+    "words": 2569,
+    "shapes": 946
    },
    "space-opera": {
     "words": 2422,
@@ -30018,24 +30018,24 @@
     "shapes": 821
    },
    "dieselpunk": {
-    "words": 2412,
-    "shapes": 806
+    "words": 2428,
+    "shapes": 820
    },
    "cyberpunk": {
-    "words": 2368,
-    "shapes": 760
+    "words": 2384,
+    "shapes": 774
    },
    "post-apocalyptic": {
-    "words": 2308,
-    "shapes": 792
+    "words": 2324,
+    "shapes": 806
    }
   },
   "tones": {
-   "grand": 4727,
+   "grand": 4743,
    "plain": 920,
-   "grim": 4638,
-   "light": 4532,
-   "strange": 4797
+   "grim": 4654,
+   "light": 4548,
+   "strange": 4813
   }
  },
  "thinPools": [

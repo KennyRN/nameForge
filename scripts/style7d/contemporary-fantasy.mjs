@@ -13,7 +13,7 @@ export default {
   // The place patterns this style has of its own: `N` is the kind's noun.
   land: "The Other N of {town}",
   nouns: {
-    road: "Road", trade: "Night Run", trade2: "Backroad", pilgrim: "Vigil Walk", street: "Street", row: "Mews", square: "Square", yard: "Court", quarter: "Quarter", ward: "Ward",
+    road: "Road", motor: "Ring Road", rail: "Night Line", trade: "Night Run", trade2: "Backroad", pilgrim: "Vigil Walk", street: "Street", row: "Mews", square: "Square", yard: "Court", quarter: "Quarter", ward: "Ward",
     inn: "Guest House", tavern: "Bar", eating: "Café", eating2: "Kitchen", fort: "Ward-House", battery: "Watch-House", house: "House", house2: "Villas", hall: "Hall", civic: "Archive",
     colossus: "Statue", stone: "Stone", column: "Obelisk", tomb: "Tomb", vault: "Crypt", works: "Underpass", years: "Nights", coin: "Token", bond: "Pledge", standard: "Silver Standard",
     court: "Coven", fair: "Night Market", shrine: "Shrine", temple: "Temple",
@@ -93,6 +93,8 @@ export default {
       road: "The Road of the Hidden Kings|The Avenue of Living Lanterns;The Hitchhiker's Last Road|The Road of the Phantom Hearse;The Road of the Runaway Broomstick|The Scenic Route of the Damned;The Road With One Extra Junction|The Road That Drives You",
       trade: "The Dragon Bankers' Highway|The Moon-Silver Run;The Coffin Couriers' Road|The Midnight Blood Run;The Dodgy Potion Run|The Enchanted Furniture Haul;The Bottled Dreams Run|The Freight Lane Under the City",
       pilgrim: "The Walk to the Last Oracle|The Thousand-Candle Way;The Walk of the Unforgiven|The Road to the Hanging Chapel;The Hen-Night Pilgrimage|The Walk of the Slightly Haunted;The Pilgrimage Through the Mirror|The Walk You Make Asleep",
+      motor: "The Orbital of the Seven Wards|The Moon Queen's Motorway;The Flyover of the Hanged|The Cold Hard Shoulder;The Broomstick Bus Lane|The Contraflow of the Damned;The Slip Road to Yesterday|The Motorway That Runs Widdershins",
+      rail: "The Elder Express|The Silver Phoenix Line;The Last Train of the Dead|The Coffin Branch Line;The Witches' Day Return|The Haunted Buffet Car Line;The Platform Between Platforms|The Line That Stops at Dreams",
     },
   },
   sacred: "the Cathedral of the Hidden Moon|the Temple of the First Spell|the Chapel of the Star Wardens|the Sanctuary of the White Stag;the Chapel of the Unquiet|the Shrine of the Hit-and-Run Victim|the Bone-Lit Altar|the Crypt Beneath the Car Park;the Shrine of Lost Keys|the Chapel Above the Kebab Shop|the Temple of the Lucky Cat|the Drive-Through Chapel of Love Charms;the Temple Between Two Floors|the Shrine in the Lift|the Chapel That Opens After Midnight|the Altar Behind the Vending Machine",

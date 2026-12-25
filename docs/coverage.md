@@ -152,7 +152,7 @@ Style (words/shapes; target 16 and 4). A style counts only the shared entries ta
 
 | module | high or epic fantasy | contemporary fantasy | steampunk | dieselpunk | cyberpunk | post-apocalyptic | space opera |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| route names | 133/17 | 152/23 | 152/28 | 152/21 | 152/21 | 152/21 | 139/40 |
+| route names | 133/17 | 168/37 | 152/28 | 168/35 | 168/35 | 168/35 | 139/40 |
 | streets and districts | 133/9 | 152/18 | 173/28 | 152/18 | 152/18 | 152/18 | 131/25 |
 | inns and taverns | 142/15 | 154/21 | 161/27 | 152/21 | 152/21 | 152/21 | 139/34 |
 | buildings and landmarks | 133/9 | 152/21 | 170/24 | 152/21 | 152/21 | 152/21 | 131/25 |
@@ -207,7 +207,7 @@ Tagged entries per tone (target 8 for grand, grim, light and strange; plain is t
 
 | module | grand | plain | grim | light | strange |
 | --- | --- | --- | --- | --- | --- |
-| route names | 242 | 25 | 237 | 235 | 235 |
+| route names | 258 | 25 | 253 | 251 | 251 |
 | streets and districts | 237 | 15 | 242 | 231 | 227 |
 | inns and taverns | 229 | 0 | 237 | 255 | 232 |
 | buildings and landmarks | 231 | 12 | 235 | 231 | 231 |
@@ -285,7 +285,7 @@ Entries restricted to or multiplied for each British region (target 6), for the 
 
 Shapes open to every culture, per kind (target 6). A shape that names no kind counts for all of the module's kinds. A kind marked *delegated* takes its names from another engine, and one marked *closed* is drawn from a real closed system: neither is held to the target.
 
-- **route names**: road 206, trade 195, pilgrim 200, military 143, drove 142, sea 143, rail 106, motor 97, space 135
+- **route names**: road 206, trade 195, pilgrim 200, military 143, drove 142, sea 143, rail 134, motor 125, space 135
 - **streets and districts**: streets 103, squares 83, districts 281
 - **inns and taverns**: inn 246, tavern 242, eating 249, wayhouse 191, rest 194, club 198, bar 216
 - **buildings and landmarks**: defence 106, residence 106, faith 53, civic 81, crossing 54, water 47, works 56, learning 26, confinement 24, maritime 54
@@ -1067,20 +1067,20 @@ Distinct entries across the reported modules; a shared pool counts once.
 | style | words | shapes |
 | --- | --- | --- |
 | high or epic fantasy | 2297 | 681 |
-| contemporary fantasy | 2553 | 932 |
+| contemporary fantasy | 2569 | 946 |
 | steampunk | 2489 | 821 |
-| dieselpunk | 2412 | 806 |
-| cyberpunk | 2368 | 760 |
-| post-apocalyptic | 2308 | 792 |
+| dieselpunk | 2428 | 820 |
+| cyberpunk | 2384 | 774 |
+| post-apocalyptic | 2324 | 806 |
 | space opera | 2422 | 713 |
 
 | tone | entries |
 | --- | --- |
-| grand | 4727 |
+| grand | 4743 |
 | plain | 920 |
-| grim | 4638 |
-| light | 4532 |
-| strange | 4797 |
+| grim | 4654 |
+| light | 4548 |
+| strange | 4813 |
 
 
 ## Shared tables

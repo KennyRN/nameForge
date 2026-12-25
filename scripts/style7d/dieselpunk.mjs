@@ -11,7 +11,7 @@ export default {
   },
   land: "The {town} Combine N",
   nouns: {
-    road: "Highway", trade: "Haulage Road", trade2: "Run", pilgrim: "March", street: "Avenue", row: "Row", square: "Square", yard: "Motor Yard", quarter: "District", ward: "Block",
+    road: "Highway", motor: "Motor Road", rail: "Express", trade: "Haulage Road", trade2: "Run", pilgrim: "March", street: "Avenue", row: "Row", square: "Square", yard: "Motor Yard", quarter: "District", ward: "Block",
     inn: "Hotel", tavern: "Club", eating: "Diner", eating2: "Canteen", fort: "Fort", battery: "Gun Tower", house: "Tower", house2: "Apartments", hall: "Ministry", civic: "Terminal",
     colossus: "Colossus", stone: "Monument", column: "Pylon", tomb: "Mausoleum", vault: "Vault", works: "Steelworks", years: "Years", coin: "Dime", bond: "War Bond", standard: "Steel Standard",
     court: "Directorate", fair: "Exposition", shrine: "Shrine", temple: "Temple",
@@ -91,6 +91,8 @@ export default {
       road: "The Great Concrete Highway|The Speedway of the Marshals;The Refugees' Road|The Road of Burnt Lorries;The Joyriders' Mile|The Hot-Rod Highway;The Road Not on the Army Map|The Highway of the Midnight Motorcade",
       trade: "The Steel Convoy Road|The Transcontinental Haul;The Black Market Run|The Curfew-Breakers' Run;The Moonshine Run|The Silk Stocking Run;The Heavy Water Run|The Convoy of Unmarked Crates",
       pilgrim: "The March to the Eternal Dynamo|The Way of the Unknown Airman;The Walk to the Shelled Chapel|The Widows' Winter March;The Motorcycle Pilgrimage|The Pilgrims' Charabanc Route;The Pilgrimage to the Silent Transmitter|The March of the Blindfolded",
+      motor: "The Six-Lane Triumph|The Motor Road of the Titans;The Checkpoint Road|The Tank-Scarred Bypass;The Milkshake Mile|The Convertible Coast Road;The Blacked-Out Bypass to Nowhere|The Motor Road Under the Mountain",
+      rail: "The Chrome Meteor Line|The Steel Magnates' Express;The Hospital Train Line|The Armoured Midnight Line;The Dance-Band Express|The Honeymoon Streamliner;The Express Without a Timetable|The Sealed Carriage Line",
     },
   },
   sacred: "the Cathedral of the Steel Eagle|the Temple of the Eternal Dynamo|the Chapel of the Fighter Aces|the Basilica of Concrete and Light;the Chapel With No Roof|the Shrine of the Unknown Gunner|the Bunker Chapel|the Altar of Melted Bells;the Chapel of the Lucky Rabbit's Foot|the Drive-In Chapel|the Shrine of the Saved Parachute|the Chapel of the Second Engine;the Temple of the Silent Broadcast|the Shrine of the Split Atom|the Altar Beneath the Antenna|the Chapel of Numbered Prayers",

@@ -11,7 +11,7 @@ export default {
   },
   land: "The Last N of {town}",
   nouns: {
-    road: "Road", trade: "Caravan Road", trade2: "Salvage Run", pilgrim: "Long Walk", street: "Street", row: "Row", square: "Square", yard: "Scrapyard", quarter: "Quarter", ward: "Camp",
+    road: "Road", motor: "Highway", rail: "Handcart Line", trade: "Caravan Road", trade2: "Salvage Run", pilgrim: "Long Walk", street: "Street", row: "Row", square: "Square", yard: "Scrapyard", quarter: "Quarter", ward: "Camp",
     inn: "Rest", tavern: "Still", eating: "Cookhouse", eating2: "Soup Pot", fort: "Stockade", battery: "Watchtower", house: "Shelter", house2: "Bunker", hall: "Meeting Hall", civic: "Pump-House",
     colossus: "Effigy", stone: "Cairn", column: "Marker", tomb: "Grave", vault: "Bunker", works: "Barricades", years: "Winters", coin: "Washer", bond: "Water Chit", standard: "Bullet Standard",
     court: "Moot", fair: "Swap Meet", shrine: "Shrine", temple: "Temple",
@@ -91,6 +91,8 @@ export default {
       road: "The Road of the Great Return|The Road the Convoy Held;The Road of Burnt-Out Cars|The Bone-Marker Road;The Road of the Shopping-Trolley Racers|The Mostly There Road;The Road Under the Pylons|The Road With No Birds",
       trade: "The Water Caravan Road|The Golden Fuel Run;The Bullet Run|The Black Water Run;The Tinned Beans Run|The Goat and Battery Road;The Relic Run|The Run Through the Glow",
       pilgrim: "The Walk to the First Bonfire|The Way of the Unfallen;The Walk of the Last Winter|The Road to the Burnt Cathedral;The Walk to the Working Jukebox|The Barefoot-by-Accident Way;The Walk to the Sleeping Bunker|The Pilgrimage to the Dead Channel",
+      motor: "The Cleared Highway|The Convoy Kings' Motorway;The Ten-Mile Pile-Up|The Raiders' Toll Bridge Road;The Shopping-Trolley Speedway|The Goat-Drawn Motorway;The Motorway Under the Moss|The Glowing Flyover",
+      rail: "The First Train Running|The Iron Road of the Rebuilders;The Bone Train Line|The Line of Burnt Carriages;The Pedal-Cart Railway|The Mostly Upright Line;The Train Nobody Drives|The Tunnel of Whispering Rails",
     },
   },
   sacred: "the Cathedral of Car Doors|the Temple of the First Fire|the Chapel of the Unfallen|the Shrine of Clean Water;the Chapel of the Counted Dead|the Shrine of the Last Bullet|the Ash Altar|the Temple of Hung Gas Masks;the Shrine of the Tinned Peach|the Chapel of the Working Kettle|the Temple of the Traffic Cone|the Chapel of Good Boots;the Temple of the Glow|the Shrine of the Unexploded Bomb|the Altar of the Dead Television|the Chapel of the Sealed Door",

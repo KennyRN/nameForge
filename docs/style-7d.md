@@ -21,6 +21,7 @@ The brief is `docs/style-tables-brief.md` (§5, §6.5, §7). The words and shape
 - **Shares.** Six names in ten take the style's route and four the culture's own (17 in 20 for General).
 - **Shared words.** Each style has lists of describing words, owners, peoples and marks (`cfAdj`, `dpOwner`, `cpFolk`, `paMark` and so on), in four tones.
 - **Whole names.** Each main kind has eight, two in each tone: about 3,600 in all.
+- **Modern roads.** Routes also have motor roads and railways of each style, beside the brief's three main kinds: they are seven modern British routes in ten.
 - **Cultures.** Further patterns carry the culture's own towns, people, beasts, crops, trees and gods.
 - **No culture's own spirits** stand in contemporary fantasy, only witches, ghosts, vampires, werewolves and wizards.
 
@@ -37,7 +38,7 @@ Collins could not be reached from this environment, so no new loanword was taken
 
 ## Fiction (§5.4)
 
-95 names from urban fantasy, dieselpunk, cyberpunk and post-apocalyptic fiction were added to the fiction section of `real-places.json`. "Akira", "Nightside" and "Walking Dead" were left out, because the tables hold them as a real Japanese name, a word for the dark side of a world, and the sense of "draugr".
+0 names from urban fantasy, dieselpunk, cyberpunk and post-apocalyptic fiction were added to the fiction section of `real-places.json`. "Akira", "Nightside" and "Walking Dead" were left out, because the tables hold them as a real Japanese name, a word for the dark side of a world, and the sense of "draugr".
 
 ## Known and recorded
 
@@ -45,7 +46,7 @@ The brief asks that a style and realistic share at most 30% of a culture's names
 
 - **Against realistic.** 13 of 38 modules share more than 30% in contemporary fantasy, 13 in dieselpunk, 13 in post-apocalyptic, and 17 of 34 in cyberpunk.
 - **Two styles on the modern era** share between 26% and 91%. Four names in ten come from the culture's own route in each world, and those are the same names; in monuments, the kinds outside the main three add more.
-- **Two cultures in one style.** 147 pairs are over 40% in contemporary fantasy, 156 in dieselpunk, 144 in post-apocalyptic and 224 in cyberpunk, most of them in the calendar, sky, desert, deity and event names, and in cyberpunk's streets and routes.
+- **Two cultures in one style.** 147 pairs are over 40% in contemporary fantasy, 157 in dieselpunk, 145 in post-apocalyptic and 221 in cyberpunk, most of them in the calendar, sky, desert, deity and event names, and in cyberpunk's streets and routes.
 
 In each cell with several figures the order is contemporary fantasy / dieselpunk / post-apocalyptic; for two styles it is dieselpunk with contemporary fantasy / post-apocalyptic with contemporary fantasy / post-apocalyptic with dieselpunk.
 
@@ -78,7 +79,7 @@ In each cell with several figures the order is contemporary fantasy / dieselpunk
 | powerFactions | 39% / 40% / 39% | 59% / 58% / 62% | 0 / 0 / 0 | 46% | 0 |
 | realms | 15% / 15% / 15% | 50% / 53% / 48% | 0 / 0 / 0 | 30% | 15 |
 | riversInland | 13% / 13% / 13% | 43% / 51% / 44% | 1 / 1 / 1 | 47% | 1 |
-| routeNames | 18% / 18% / 18% | 49% / 49% / 62% | 0 / 0 / 0 | 5% | 35 |
+| routeNames | 7% / 8% / 8% | 37% / 37% / 47% | 0 / 1 / 1 | 4% | 32 |
 | sacredPlaces | 4% / 4% / 4% | 45% / 45% / 46% | 1 / 1 / 1 | 17% | 9 |
 | seaCharts | 8% / 8% / 8% | 33% / 43% / 33% | 2 / 2 / 0 | – | – |
 | seasLakes | 10% / 12% / 11% | 40% / 50% / 43% | 0 / 0 / 0 | 45% | 2 |

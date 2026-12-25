@@ -298,15 +298,15 @@
    "post-apocalyptic pairs": 1
   },
   "routeNames": {
-   "contemporary-fantasy/present-day": 18,
+   "contemporary-fantasy/present-day": 7,
    "contemporary-fantasy pairs": 0,
-   "dieselpunk/present-day": 18,
-   "dieselpunk/contemporary-fantasy": 49,
-   "dieselpunk pairs": 0,
-   "post-apocalyptic/present-day": 18,
-   "post-apocalyptic/contemporary-fantasy": 49,
-   "post-apocalyptic/dieselpunk": 62,
-   "post-apocalyptic pairs": 0
+   "dieselpunk/present-day": 8,
+   "dieselpunk/contemporary-fantasy": 37,
+   "dieselpunk pairs": 1,
+   "post-apocalyptic/present-day": 8,
+   "post-apocalyptic/contemporary-fantasy": 37,
+   "post-apocalyptic/dieselpunk": 47,
+   "post-apocalyptic pairs": 1
   },
   "sacredPlaces": {
    "contemporary-fantasy/present-day": 4,
@@ -529,8 +529,8 @@
    "cyberpunk pairs": 1
   },
   "routeNames": {
-   "cyberpunk/near-future": 5,
-   "cyberpunk pairs": 35
+   "cyberpunk/near-future": 4,
+   "cyberpunk pairs": 32
   },
   "sacredPlaces": {
    "cyberpunk/near-future": 17,

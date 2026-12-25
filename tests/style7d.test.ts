@@ -12,6 +12,7 @@ import vocab from "../src/data/settlement-vocab.json";
 import coverage from "../docs/coverage.json";
 import { generateGroupNames, groupSetting } from "../src/groups/engine";
 import { isMoreWorld, readFantastic, styleFor, worldIn } from "../src/styleLayer";
+import { generateRouteNames } from "../src/routes/engine";
 import { generateThingNames } from "../src/things/engine";
 import { MIX_HALVES } from "../src/tier6a";
 import { probeOfferedCultures, probeSpecs } from "./fixtures/lensOffersProbe";
@@ -123,5 +124,13 @@ test("7d §3: every module the four styles reach is at its target in the coverag
     if (cell.notOffered) continue;
     assert.equal(cell.deferred, undefined, `${module} ${style}`);
     assert.ok(cell.words >= 16 && cell.shapes >= 4, `${module} ${style}: ${cell.words} words, ${cell.shapes} shapes`);
+  }
+});
+
+test("7d: motor roads and railways take each style, so that a modern British route does as often as any other", () => {
+  for (const [style, era, world] of [["contemporary-fantasy", "MO", true], ["dieselpunk", "MO", "dieselpunk"], ["post-apocalyptic", "MO", "post-apocalyptic"], ["cyberpunk", "NF", "cyberpunk"]] as const) for (const kind of ["motor", "rail"] as const) {
+    const names = [1, 2, 3, 4].flatMap((seed) => generateRouteNames({ culture: "norman-british", kind, era, fantastic: world, count: 12, seed }).names);
+    const styled = names.filter((n) => new RegExp(`\\{${STYLES[style]}[A-Z]`).test(n.shape)).length;
+    assert.ok(styled >= names.length / 4, `${style} ${kind}: ${styled} of ${names.length} from the style's patterns`);
   }
 });
