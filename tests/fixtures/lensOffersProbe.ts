@@ -165,8 +165,10 @@ const offeredCultures = (spec: Spec): string[] => {
   // The group families have no culture link of their own: their tribal tradition link is the culture, unchanged.
   return roster ? rosterCultures(roster).map((c) => c.key) : ids(spec.sentence(spec.state()), spec.culture);
 };
+/** Batch 7c: the modules with a steam age band: a steampunk genre of its own, or, for realms, an era (the vessels choose a steampunk style instead). */
+const STEAM_MODULES = new Set(["mysticOrders", "martialOrders", "underworldGroups", "tradeGuilds", "adventureCompanies", "powerFactions", "epithets", "titles", "familyNames", "realms"]);
 /** The genres a family B module offers, by the module's own rule (it is what its genre menu listed). */
-const offeredGenres = (spec: Spec): string[] => (spec.key === "supernaturalCourts" ? ["fantasy", "modern"] : spec.key === "spacecraft" ? ["modern", "scifi"] : ["fantasy", "modern", "scifi"]);
+const offeredGenres = (spec: Spec): string[] => (spec.key === "supernaturalCourts" ? ["fantasy", "modern"] : spec.key === "spacecraft" ? ["modern", "scifi"] : STEAM_MODULES.has(spec.key) ? ["fantasy", "steam", "modern", "scifi"] : ["fantasy", "modern", "scifi"]);
 
 /** One run's finished strings, or the error it threw, as its own output. */
 function attempt(spec: Spec, state: State, seed: number): string {
@@ -195,9 +197,9 @@ function signature(spec: Spec, variantList: State[], state: State): string {
   return hash.digest("hex");
 }
 
-const BAND_LABEL: Record<string, string> = { fantasy: "pre-industrial", modern: "industrial and modern", scifi: "future" };
+const BAND_LABEL: Record<string, string> = { fantasy: "pre-industrial", steam: "steam age", modern: "industrial and modern", scifi: "future" };
 /** The era a family B module is probed at in each band (realms store an era of their own; the rest store none). */
-const BAND_ERA: Record<string, string> = { fantasy: "medieval", modern: "modern", scifi: "interstellar" };
+const BAND_ERA: Record<string, string> = { fantasy: "medieval", steam: "steamAge", modern: "modern", scifi: "interstellar" };
 
 export interface ModuleOffers {
   family: "A" | "B";
@@ -209,7 +211,7 @@ export interface ModuleOffers {
   views?: string[];
   /** Per where (new, settled): the colonial cultures that change the names, for the modules with a where link. */
   colonial?: Record<string, string[]>;
-  /** Realms only: their own six eras, in runs of adjacent eras that never differ (the genre follows the era). */
+  /** Realms only: their own eras, in runs of adjacent eras that never differ (the genre follows the era). */
   eraRuns?: string[][];
   /** Place modules split brief §6, only for the wild lands and seas and coasts modules: the classes that change the names (choosing one gives names, and not the same names as all). The class link shows when there are two or more. */
   classes?: string[];
@@ -263,9 +265,14 @@ export function probeModule(spec: Spec): ModuleOffers {
     eras = runs;
   } else {
     const offered = offeredGenres(spec);
-    const bands = ["fantasy", "modern", "scifi"].filter((g) => offered.includes(g));
+    const bands = ["fantasy", "steam", "modern", "scifi"].filter((g) => offered.includes(g));
     for (const genre of bands) {
-      const state = { ...base, genre, ...("era" in base ? { era: BAND_ERA[genre] } : {}) };
+      // Batch 7c: the steam age's genre is steampunk alone; a realistic steam age is the industrial and modern band.
+      if (genre === "steam" && spec.key !== "realms") {
+        worlds[BAND_LABEL[genre]] = ["fantastic"];
+        continue;
+      }
+      const state = { ...base, genre: genre === "steam" ? "modern" : genre, ...("era" in base ? { era: BAND_ERA[genre] } : {}) };
       const off = signature(spec, variantList, { ...state, fantastic: false });
       const on = hasFantastic ? signature(spec, variantList, { ...state, fantastic: true }) : off;
       worlds[BAND_LABEL[genre]] = on !== off ? ["plain", "fantastic"] : ["plain"];
@@ -273,7 +280,7 @@ export function probeModule(spec: Spec): ModuleOffers {
     eras = bands.map((g) => BAND_LABEL[g]);
     if (spec.key === "realms") {
       const realmEras = REALM_ERAS.map((e) => e.key);
-      const GENRE_OF: Record<string, string> = { ancient: "fantasy", medieval: "fantasy", earlyModern: "fantasy", modern: "modern", nearFuture: "scifi", interstellar: "scifi" };
+      const GENRE_OF: Record<string, string> = { ancient: "fantasy", medieval: "fantasy", earlyModern: "fantasy", steamAge: "modern", modern: "modern", nearFuture: "scifi", interstellar: "scifi" };
       const sigs = realmEras.map((era) => ({
         era,
         sig: signature(spec, variantList, { ...base, era, genre: GENRE_OF[era], fantastic: false }) + signature(spec, variantList, { ...base, era, genre: GENRE_OF[era], fantastic: true }),

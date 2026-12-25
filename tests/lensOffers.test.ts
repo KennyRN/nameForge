@@ -52,8 +52,8 @@ test("family A: the era runs partition the offered eras in the lens's order, and
   }
 });
 
-test("family B: the bands are a subset of the three, in order, with a world entry each", () => {
-  const BANDS = ["pre-industrial", "industrial and modern", "future"];
+test("family B: the bands are a subset of the four (the steam age since batch 7c), in order, with a world entry each", () => {
+  const BANDS = ["pre-industrial", "steam age", "industrial and modern", "future"];
   for (const [key, m] of Object.entries(offers).filter(([, m]) => m.family === "B")) {
     const bands = m.eras as string[];
     assert.deepEqual(bands, BANDS.filter((b) => bands.includes(b)), key);
@@ -105,9 +105,9 @@ test("mountains: the near future and interstellar are one run; Welsh, Scottish a
   assert.equal(offers.desertNames.views, undefined);
 });
 
-test("powers and factions: three bands, each with two worlds (the future's are science fiction and space opera, batch 7b); no region views", () => {
-  assert.deepEqual(offers.powerFactions.eras, ["pre-industrial", "industrial and modern", "future"]);
-  assert.deepEqual(offers.powerFactions.worlds, { "pre-industrial": ["plain", "fantastic"], "industrial and modern": ["plain", "fantastic"], future: ["plain", "fantastic"] });
+test("powers and factions: four bands; the steam age is steampunk alone (batch 7c), and each of the others has two worlds (the future's are science fiction and space opera, batch 7b); no region views", () => {
+  assert.deepEqual(offers.powerFactions.eras, ["pre-industrial", "steam age", "industrial and modern", "future"]);
+  assert.deepEqual(offers.powerFactions.worlds, { "pre-industrial": ["plain", "fantastic"], "steam age": ["fantastic"], "industrial and modern": ["plain", "fantastic"], future: ["plain", "fantastic"] });
   assert.equal(offers.powerFactions.views, undefined);
   const family = familyForSection("powerFactions")!;
   const group = (over: object, seed: number): string[] => names(generateGroupNames({ ...DEFAULT_GROUP_STATE, ...over, family: family.key, count: 12, seed } as never));

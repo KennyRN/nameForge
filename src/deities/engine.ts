@@ -738,8 +738,8 @@ export const deityTitlePasses = (text: string) => !deityTitleBlocked(text);
 /** §10.3: one deity title for a group-names tradition and setting (sensitive traditions: none). */
 export function deityTitleForTradition(tradition: string, setting: GroupSetting, rng: () => number, tone?: GroupToneChoice): string | undefined {
   if (DEITY_DATA.sensitiveTraditions.includes(sensitiveParent(tradition) ?? tradition)) return undefined;
-  const era: RouteEra = setting === "SF" ? "IS" : setting === "MR" || setting === "MF" ? "MO" : "MD";
-  return deityTitle({ culture: DEITY_DATA.traditionCulture[tradition] ?? "general", era, fantastic: setting === "FH" || setting === "MF", tone, rng });
+  const era: RouteEra = setting === "SF" ? "IS" : setting === "SP" ? "ST" : setting === "MR" || setting === "MF" ? "MO" : "MD";
+  return deityTitle({ culture: DEITY_DATA.traditionCulture[tradition] ?? "general", era, fantastic: setting === "FH" || setting === "MF" || setting === "SP", tone, rng });
 }
 
 // §10: the back-links' helpers, registered for the engines that can't import this one (hook.ts).

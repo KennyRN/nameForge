@@ -9,6 +9,7 @@ import { columns, NORDIC_WATERS, NORDIC_WILDS } from "./north5a/regionColumns.mj
 import { LAND_MODULES, ownFrames, ownRouteFrames, ownSacredFrames, parseList, ROUTE_MODULE, SACRED_MODULE, SHARED, WATER_MODULES } from "./north5a/lib.mjs";
 import { GERMAN_LAKES, REGION_TAGS as REGION_TAGS_BASE, ROUTE_REGIONS } from "./north5a/regions.mjs";
 import { packTags } from "./north5a/regionPacks.mjs";
+import { presentDayEras } from "./tables/presentDay.mjs";
 import { PASS_POOL, passEntries } from "./tables/tagging/pass.mjs";
 const REGION_TAGS = [...REGION_TAGS_BASE, ...packTags()];
 import celtic from "./north5a/celtic.mjs";
@@ -56,7 +57,8 @@ const out = {
 // ── Words ──────────────────────────────────────────────────────────────────
 const pool = (name) => (out.vocab.pools[name] ??= { entries: [] });
 // Brief 7a-1: ordinary words tagged fantastic by their place in a list become realistic, and real names go, once every word has its eras (scripts/style7a/retag.mjs).
-const add = (name, text, base) => pool(name).entries.push(...retag(parseList(text, base)));
+// Then the present-day words leave the steam age (scripts/tables/presentDay.mjs).
+const add = (name, text, base) => pool(name).entries.push(...retag(parseList(text, base)).map(presentDayEras));
 /** §11.4: the older eras' words, for "Old {D}" from the steam age on. */
 const oldOf = (text) => (text ?? "").split("|").map((i) => i.trim()).filter((i) => i.split(";").slice(1).includes("AN-MD")).map((i) => `${i.split(";")[0]};ST-IS`).join("|");
 out.nounPools = [];

@@ -322,7 +322,7 @@ export const SIGNS = {
     "Prairie Gold|Barn Red|Denim Blue|Chrome|Cactus Green|Diner Pink",
     "Pioneer|Trapper|Sheriff|Prospector|Drover|Trucker|Homesteader|Voyageur",
     "Dusty|Lonesome|Lucky|Rusty|Golden|Midnight",
-    "Crossroads|Fork in the Road|Main Street|Depot|Portage|Ghost Town|Interstate Exit",
+    "Crossroads|Fork in the Road|Main Street|Depot|Portage|Ghost Town|Covered Bridge",
   ),
 };
 

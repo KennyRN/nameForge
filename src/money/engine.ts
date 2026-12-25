@@ -355,7 +355,7 @@ interface Ctx {
 }
 
 const pickOne = <T>(items: T[], rng: () => number): T => items[Math.floor(rng() * items.length)];
-const GENRE_OF: Record<GroupSetting, [GroupGenre, boolean]> = { FL: ["fantasy", false], FH: ["fantasy", true], MR: ["modern", false], MF: ["modern", true], SF: ["scifi", false] };
+const GENRE_OF: Record<GroupSetting, [GroupGenre, boolean]> = { FL: ["fantasy", false], FH: ["fantasy", true], MR: ["modern", false], MF: ["modern", true], SF: ["scifi", false], SP: ["steam", true] };
 const CASTE = cultureSet("caste");
 const DUTCH_AMERICAN = cultureSet("dutchAmerican");
 const HYPHEN_FRACTIONS = new Set(["Half", "Quarter"]);
@@ -676,7 +676,7 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
       return listWord(ctx, MONEY_DATA.lists.goodsAnimal);
   }
   // Batches 7a-2 and 7b: the styles' shared pools (hfAdj, soFolk, sfMark…).
-  if (/^(?:hf|so|sf)(?:Adj|Owner|Folk|Mark|Code)$/.test(name)) {
+  if (/^(?:hf|so|sf|st)(?:Adj|Owner|Folk|Mark|Code)$/.test(name)) {
     const w = fromPool(ctx, name)?.w;
     return w === undefined ? undefined : mod === "poss" ? groupPossessive(w, false) : w;
   }

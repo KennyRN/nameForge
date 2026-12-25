@@ -23,12 +23,12 @@ const many = (o: Omit<RealmOptions, "count" | "seed">, n: number): RealmName[] =
   for (let seed = 1; out.length < n && seed < n; seed++) out.push(...generateRealmNames({ ...o, count: 100, seed }).names);
   return out.slice(0, n);
 };
-const ERAS = ["AN", "MD", "EM", "MO", "NF", "IS"];
+const ERAS = ["AN", "MD", "EM", "ST", "MO", "NF", "IS"];
 const words = (entries: { w: string }[]) => entries.map((e) => e.w);
 
 // ── §15.1 Data ──────────────────────────────────────────────────────────────
 
-test("§15.1: forms have plurals, groups and six era weights; culture forms' eras are valid", () => {
+test("§15.1: forms have plurals, groups and seven era weights; culture forms' eras are valid", () => {
   for (const f of REALM_DATA.forms) {
     assert.ok(f.pl && f.g, f.w);
     assert.deepEqual(Object.keys(f.era).sort(), [...ERAS].sort(), f.w);
@@ -135,7 +135,7 @@ test("§15.4: 10,000 names: modifiers and qualifiers only where §7 allows; ideo
   const names: RealmName[] = [];
   let seed = 1;
   while (names.length < 10000) {
-    const era = REALM_ERAS[seed % 6];
+    const era = REALM_ERAS[seed % REALM_ERAS.length];
     const c = REALM_CULTURES[seed % REALM_CULTURES.length];
     const character = REALM_CHARACTERS[seed % 8].key;
     const b = generateRealmNames({ culture: c.key, era: era.key, character: seed % 3 === 0 ? undefined : character, length: seed % 2 ? "plain" : "ceremonial", people: "invented", count: 100, seed });
@@ -246,7 +246,7 @@ test("§15.7: 5,000 names per culture: no blocked names, banned words or living-
   const terms = [...REALM_DATA.safeguards.banned, ...REALM_DATA.safeguards.religious, "God", "Allah", "Christ", "Jesus", "Buddha"];
   const has = (text: string, w: string) => new RegExp(`(^|[^A-Za-z])${w}($|[^A-Za-z])`, "i").test(text);
   for (const c of REALM_CULTURES) {
-    for (const n of many({ culture: c.key, people: "invented", era: REALM_ERAS[c.key.length % 6].key }, 5000)) {
+    for (const n of many({ culture: c.key, people: "invented", era: REALM_ERAS[c.key.length % REALM_ERAS.length].key }, 5000)) {
       for (const x of [n.official, n.short]) assert.ok(!block.has(x.toLowerCase().replace(/^the /, "")), `${c.key}: ${x}`);
       for (const w of terms) assert.ok(!has(n.official, w), `${c.key}: ${n.official}`);
     }
@@ -322,8 +322,8 @@ test("§12.3: living religions' divine names become [deity]", async () => {
 import { realmHistoryLabel } from "../src/realms/engine";
 
 const COMPANY_STATE_SHAPES: [string, string, string[]][] = [
-  ["{commRegion} Company Territories", "{commRegion}", ["EM", "MO", "NF"]],
-  ["Territories of the {place} Company", "{place}", ["EM", "MO"]],
+  ["{commRegion} Company Territories", "{commRegion}", ["EM", "ST", "MO", "NF"]],
+  ["Territories of the {place} Company", "{place}", ["EM", "ST", "MO"]],
   ["{brandRoot} Corporate Dominion", "{brandRoot}", ["NF", "IS"]],
   ["{star} Charter Territory", "{star}", ["NF", "IS"]],
   ["{commRegion} Corporate Authority", "{commRegion}", ["MO", "NF", "IS"]],

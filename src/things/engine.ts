@@ -342,7 +342,7 @@ function gnWord(ctx: Ctx, list: string, setting: GroupSetting = ctx.setting): st
 
 // ── People, places and the like ─────────────────────────────────────────────
 
-const GENRE_OF: Record<GroupSetting, ["fantasy" | "modern" | "scifi", boolean]> = { FL: ["fantasy", false], FH: ["fantasy", true], MR: ["modern", false], MF: ["modern", true], SF: ["scifi", false] };
+const GENRE_OF: Record<GroupSetting, ["fantasy" | "steam" | "modern" | "scifi", boolean]> = { FL: ["fantasy", false], FH: ["fantasy", true], MR: ["modern", false], MF: ["modern", true], SF: ["scifi", false], SP: ["steam", true] };
 const HOUSES = new Map<string, string[]>();
 
 /** §3.2: `{house}`: one BT family name for the culture and setting, from a pool made once with a fixed seed. */

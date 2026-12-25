@@ -840,14 +840,14 @@ const SMALL = new Set([
   "between", "above", "into", "with", "before",
 ]);
 
-/** §13: every word capitalised but the small words; a leading "The" is capitalised (ship names stand alone). */
+/** §13: every word capitalised but the small words, unless one ends the name (Mostly Bolted On); a leading "The" is capitalised (ship names stand alone). */
 export function vesselCapitals(text: string): string {
   return text
     .split(" ")
-    .map((word, i) => {
+    .map((word, i, words) => {
       if (!word || word.startsWith("[")) return word;
       const lower = word.toLowerCase();
-      if (SMALL.has(lower) && i > 0) return lower;
+      if (SMALL.has(lower) && i > 0 && i < words.length - 1) return lower;
       return word.replace(/(^|[-–])([a-z])/g, (_m, sep: string, c: string) => sep + c.toUpperCase());
     })
     .join(" ");

@@ -54,7 +54,7 @@ import { applySignature, noBracket } from "../north5c";
 
 // ── Data ────────────────────────────────────────────────────────────────────
 
-export type EraCode = "AN" | "MD" | "EM" | "MO" | "NF" | "IS";
+export type EraCode = "AN" | "MD" | "EM" | "ST" | "MO" | "NF" | "IS";
 export type RealmNamedFor = "anything" | "land" | "place" | "dynasty" | "people" | "stars";
 export type RealmLength = "plain" | "ceremonial";
 export type RealmOutput = "official" | "short" | "both";
@@ -78,6 +78,8 @@ export interface RealmForm {
   t?: GroupTone[];
   compound?: boolean;
   peoplesOnly?: boolean;
+  /** Batch 7c: a style's own invented form (the steampunk Concert and Convention), drawn in that style alone. */
+  sty?: string[];
 }
 
 export interface RealmShape {
@@ -162,6 +164,9 @@ export function namedForOffered(key: RealmNamedFor, era: string): boolean {
   return !!n && (!n.eras || n.eras.includes(eraCode(era)));
 }
 
+/** The group setting of a realm: its genre's, but a fantastic steam age is steampunk whatever the genre holds (batch 7c). */
+const realmSetting = (genre: GroupGenre, fantastic: boolean, era: EraCode): GroupSetting => (era === "ST" && fantastic ? "SP" : groupSetting(genre, fantastic));
+
 /** §2.2: a culture's homeland biome id. */
 export function homelandBiome(culture: string): string {
   return WORLD_CULTURES.find((c) => c.id === culture)?.homelandBiome ?? REALM_DATA.homeland[culture] ?? "temperate";
@@ -185,13 +190,14 @@ const COLONIAL_CULTURES = new Set(["norman-british", "english", "french", "dutch
 const NOT_YET_COLONIAL = new Set<string>(["AN", "MD"]);
 /** Every form a culture can draw in an era, with its weight before the character (§3.2–§3.4). */
 const FORM_CACHE = new Map<string, [FormChoice, number][]>();
-function cultureForms(culture: string, era: EraCode): [FormChoice, number][] {
-  const key = `${culture}|${era}`;
+function cultureForms(culture: string, era: EraCode, style?: string): [FormChoice, number][] {
+  const key = `${culture}|${era}|${style ?? ""}`;
   const cached = FORM_CACHE.get(key);
   if (cached) return cached;
   const c = REALM_DATA.cultures[culture];
   const out: [FormChoice, number][] = [];
   for (const f of REALM_DATA.forms) {
+    if (f.sty && !(style && f.sty.includes(style))) continue;
     let w = f.era[era] * (c?.mult[f.w] ?? 1) * (c?.eraMult?.[era]?.[f.w] ?? 1);
     if (f.w === "Colonial Authority" && !COLONIAL_CULTURES.has(culture)) w = 0;
     out.push([{ w: f.w, pl: f.pl, g: f.g, t: f.t ?? [], compound: !!f.compound, peoplesOnly: !!f.peoplesOnly, culture: false }, w]);
@@ -311,6 +317,8 @@ interface Ctx {
   rng: () => number;
   setting: GroupSetting;
   era: EraCode;
+  /** The style of the era and world, if it has one (its own forms). */
+  style?: string;
   culture: string;
   character: string;
   tone: GroupToneChoice;
@@ -440,7 +448,7 @@ function gnWord(ctx: Ctx, name: string, keep?: (w: string) => boolean, setting =
 
 /** §3, §5.2: a form, weighted by era, culture, character and tone; `keep` limits the forms. */
 function drawForm(ctx: Ctx, keep: (f: FormChoice) => boolean): FormChoice | undefined {
-  const pool = cultureForms(ctx.culture, ctx.era)
+  const pool = cultureForms(ctx.culture, ctx.era, ctx.style)
     .filter(([f]) => keep(f))
     .map(([f, w]): [FormChoice, number] => [f, w * characterMult(ctx.character, f) * toneFactor(f.t, ctx.tone) * (ctx.scale ? REALM_DATA.spaceForms[f.w]?.[ctx.scale] ?? 1 : 1)])
     .filter(([, w]) => w > 0);
@@ -457,7 +465,7 @@ function drawModifier(ctx: Ctx): string | undefined {
   const ideology = ideologyFor(form, ctx.era);
   const fromIdeology = ideology && (plain.length === 0 || ctx.rng() < REALM_DATA.ideology.share);
   const entries = fromIdeology ? REALM_DATA.ideology.words : plain;
-  const pool = entries.map((e): [RealmEntry, number] => [e, (e.x ?? 1) * toneFactor(e.t ?? [], ctx.tone)]).filter(([, w]) => w > 0);
+  const pool = entries.filter((e) => !e.eras || e.eras.includes(ctx.era)).map((e): [RealmEntry, number] => [e, (e.x ?? 1) * toneFactor(e.t ?? [], ctx.tone)]).filter(([, w]) => w > 0);
   const e = pickWeighted(pool, ctx.rng);
   if (!e) return undefined;
   for (const t of e.t ?? []) ctx.drawn.add(t);
@@ -664,8 +672,9 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
   const culture = engineCulture(REALM_CULTURES.some((c) => c.key === options.culture) ? options.culture! : "general");
   const era = eraCode(options.era ?? "medieval");
   const genre = options.genre ?? "fantasy";
-  const setting = groupSetting(genre, !!options.fantastic);
-  const where = settingWhere(setting, options.fantastic);
+  // Batch 7c: the steam age is read from the era, since the genres have no realistic one of their own; its fantastic world is steampunk.
+  const setting = realmSetting(genre, !!options.fantastic, era);
+  const where = era === "ST" ? { era, fantastic: !!options.fantastic } : settingWhere(setting, options.fantastic);
   const tone = options.tone ?? "any";
   const length = options.length ?? "plain";
   const output = options.output ?? "official";
@@ -756,7 +765,7 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
 
   function build(character: string, choice: { shape: RealmShape; kind: ShapeKind; nf: string; t: GroupTone[] }): RealmName | undefined {
     const { shape, kind } = choice;
-    const ctx: Ctx = { saintCulture: REALM_CULTURES.some((c) => c.key === options.culture) ? options.culture! : "general", rng, setting, era, culture, character, tone, mode, biome: landBiome, lists, pools, tribal, drawn: new Set(), values: new Map(), scale, catalogue: biomes };
+    const ctx: Ctx = { saintCulture: REALM_CULTURES.some((c) => c.key === options.culture) ? options.culture! : "general", rng, setting, era, style: styleFor(where.era, where.fantastic), culture, character, tone, mode, biome: landBiome, lists, pools, tribal, drawn: new Set(), values: new Map(), scale, catalogue: biomes };
     // Forms and collective nouns first: modifiers and qualifiers must suit them (§7).
     if (/\{(form|federalForm)\}/.test(shape.p)) {
       const keep = shape.p.includes("{federalForm}")
@@ -877,7 +886,7 @@ export function realmHistoryLabel(genre: GroupGenre, fantastic: boolean, culture
   const label = lensCultureLabel(culture, REALM_CULTURES.find((c) => c.key === culture)?.label ?? "General");
   return [
     "realms and polities",
-    settingPhrase(groupSetting(genre, fantastic), fantastic),
+    settingPhrase(realmSetting(genre, fantastic, eraCode(era)), fantastic),
     label,
     REALM_ERAS.find((e) => e.key === era)?.label ?? era,
     // Companies brief §9.1: the corporate character reads "company-states".

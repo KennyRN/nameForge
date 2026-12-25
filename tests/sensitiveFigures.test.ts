@@ -44,7 +44,7 @@ test("§17: at seeds 1-40 no flagged name and no holy form appears in any Polyne
     if (spec.key === "peoplesTongues") continue; // the names are the writer's own
     const offered = probeOfferedCultures(spec) as string[];
     for (const culture of KEYS.filter((k) => offered.includes(k))) {
-      const states: object[] = spec.key === "realms" ? ["ancient", "medieval", "earlyModern", "modern", "nearFuture", "interstellar"].map((era) => ({ era })) : spec.family === "B" ? ["fantasy", "modern", "scifi"].map((genre) => ({ genre })) : [{}, ...["AN", "MD", "EM", "ST", "MO", "NF", "IS"].map((era) => ({ era }))];
+      const states: object[] = spec.key === "realms" ? ["ancient", "medieval", "earlyModern", "steamAge", "modern", "nearFuture", "interstellar"].map((era) => ({ era })) : spec.family === "B" ? ["fantasy", "steam", "modern", "scifi"].map((genre) => ({ genre })) : [{}, ...["AN", "MD", "EM", "ST", "MO", "NF", "IS"].map((era) => ({ era }))];
       for (const extra of states) for (const people of ["invented", "real"]) for (let seed = 1; seed <= 40; seed++) {
         let names: string[] = [];
         try { names = spec.run({ ...spec.state(), [spec.culture]: culture, count: 12, people, ...extra }, seed); } catch { continue; }
@@ -57,7 +57,7 @@ test("§17: at seeds 1-40 no flagged name and no holy form appears in any Polyne
 
 test("§17: Polynesian and Andean mystic orders draw no holy person, prophet or sacred word, and their lists stay full", () => {
   const family = GROUP_FAMILIES.find((f) => f.key === "mystic")!;
-  for (const culture of KEYS) for (const genre of ["fantasy", "modern", "scifi"] as const) for (const type of [undefined, ...typesInSetting(family, groupSetting(genre, false)).map((t) => t.key)]) for (const people of ["invented", "real"] as const) for (let seed = 1; seed <= 10; seed++) {
+  for (const culture of KEYS) for (const genre of ["fantasy", "steam", "modern", "scifi"] as const) for (const type of [undefined, ...typesInSetting(family, groupSetting(genre, false)).map((t) => t.key)]) for (const people of ["invented", "real"] as const) for (let seed = 1; seed <= 10; seed++) {
     const names = generateGroupNames({ family: "mystic", type, culture, tradition: culture, genre, people, count: 12, seed }).names;
     assert.equal(names.length, 12, `${culture} ${genre} ${type ?? "any"} ${people} ${seed}`);
     for (const n of names) {

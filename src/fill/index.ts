@@ -14,7 +14,7 @@ import { breaksDialRules, holyCultureOf, holyListFill, peopleCultureOf, type Fil
 export type FillMode = "real" | "generated";
 export type FillPeriod = "historic" | "modern";
 
-/** The lens era codes, and the three bands the group, byname and vehicle modules store as a genre. */
+/** The lens era codes, and the bands the group, byname and vehicle modules store as a genre. */
 export type FillEra = "AN" | "MD" | "EM" | "ST" | "MO" | "NF" | "IS";
 
 /** How a person slot is said (brief §3.4); the people resolver reads these. */
@@ -30,7 +30,7 @@ export interface FillContext {
   noSacred?: boolean;
   /** Brief §16: the era whose saint rules apply, where the fill era doesn't say it (a realm's own era names). */
   saintEra?: string;
-  /** An era code, or a band's genre (`fantasy`, `modern`, `scifi`) for the modules that store only a band. */
+  /** An era code, or a band's genre (`fantasy`, `steam`, `modern`, `scifi`) for the modules that store only a band. */
   era: string;
   region?: string;
   /** Shared tables brief §14.3: the state's biome id, which folk fills are drawn in (a British home is temperate). */
@@ -135,10 +135,10 @@ export function bracketLabels(name: string): string[] {
   return [...name.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]);
 }
 
-const BAND_ERA: Record<string, FillEra> = { fantasy: "MD", modern: "MO", scifi: "IS" };
+const BAND_ERA: Record<string, FillEra> = { fantasy: "MD", steam: "ST", modern: "MO", scifi: "IS" };
 const ERAS: readonly string[] = ["AN", "MD", "EM", "ST", "MO", "NF", "IS"];
 
-/** The era the filler reads: the state's era, or the middle era of a band (MD, MO, IS) for the modules that store only a genre. */
+/** The era the filler reads: the state's era, or the middle era of a band (MD, ST, MO, IS) for the modules that store only a genre. */
 export function fillEra(era: string): FillEra {
   if (ERAS.includes(era)) return era as FillEra;
   return BAND_ERA[era] ?? "MD";

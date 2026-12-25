@@ -30,7 +30,7 @@ const measured = (list: [Shape, number][], culture: string, era = "MD"): number 
 
 test("the shares are in lens.json, and each fantastic world is one style by its era", () => {
   // Brief 8 §44.4 (5D): the four town modules take 30%.
-  assert.deepEqual(STYLE_LAYER.share, { default: 0.6, general: 0.85, modules: { streetNames: 0.3, innNames: 0.3, buildingNames: 0.3, monumentNames: 0.3 }, fullShare: ["realistic", "space-opera"] });
+  assert.deepEqual(STYLE_LAYER.share, { default: 0.6, general: 0.85, modules: { streetNames: 0.3, innNames: 0.3, buildingNames: 0.3, monumentNames: 0.3 }, fullShare: ["realistic", "space-opera", "steampunk"] });
   assert.deepEqual(["AN", "MD", "EM", "ST", "MO", "NF", "IS"].map((e) => styleFor(e, true)), ["high-fantasy", "high-fantasy", "high-fantasy", "steampunk", "contemporary-fantasy", "space-opera", "space-opera"]);
   assert.equal(styleFor("MD", false), undefined);
   // Batch 7b: the plain future is science fiction, a style of its own; every earlier plain era still has none.

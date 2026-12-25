@@ -31,9 +31,10 @@ import { WordSpread } from "../styleFaults";
 
 // ── Data ────────────────────────────────────────────────────────────────────
 
-/** §3.1: the five settings. */
-export type GroupSetting = "FL" | "FH" | "MR" | "MF" | "SF";
-export type GroupGenre = "fantasy" | "modern" | "scifi";
+/** §3.1: the five settings, and steampunk (batch 7c). */
+export type GroupSetting = "FL" | "FH" | "MR" | "MF" | "SF" | "SP";
+/** Batch 7c: `steam` is the steam age as steampunk; a realistic steam age is `modern`, as it always was. */
+export type GroupGenre = "fantasy" | "steam" | "modern" | "scifi";
 export type GroupForm = "any" | "formal" | "everyday";
 export type GroupFront = "say" | "hide" | "may";
 /**
@@ -118,7 +119,7 @@ export interface GroupFamily {
 }
 
 interface GroupData {
-  settings: { phrases: Record<GroupSetting, string> };
+  settings: { phrases: Record<GroupSetting, string>; steam: { leaveOutLists: string[]; leaveOutShapes: string } };
   families: GroupFamily[];
   fronts: Record<string, { shapes: GroupShape[]; typeShapes?: Record<string, GroupShape[]> }>;
   lists: Record<string, GroupEntry[]>;
@@ -148,7 +149,7 @@ export const GROUP_DATA = groupData as unknown as GroupData;
 /** Settlement kit §4: the shapes whose first `{town}` is the settlement. */
 const GROUP_SELF = selfPatterns(groupData);
 export const GROUP_FAMILIES = GROUP_DATA.families;
-export const GROUP_SETTINGS: GroupSetting[] = ["FL", "FH", "MR", "MF", "SF"];
+export const GROUP_SETTINGS: GroupSetting[] = ["FL", "FH", "SP", "MR", "MF", "SF"];
 export const SETTING_PHRASES = GROUP_DATA.settings.phrases;
 /** Batch 7b: a setting's phrase in a history label; the future's fantastic world is space opera. */
 export const settingPhrase = (setting: GroupSetting, fantastic: boolean): string => (setting === "SF" && fantastic ? "space opera" : SETTING_PHRASES[setting]);
@@ -255,6 +256,7 @@ export function familyForSection(section: string): GroupFamily | undefined {
 /** §3.1: the setting code for a genre and the fantastic switch. */
 export function groupSetting(genre: GroupGenre, fantastic: boolean): GroupSetting {
   if (genre === "scifi") return "SF";
+  if (genre === "steam") return "SP";
   if (genre === "modern") return fantastic ? "MF" : "MR";
   return fantastic ? "FH" : "FL";
 }
@@ -276,7 +278,7 @@ export function familySettings(family: GroupFamily): GroupSetting[] {
 
 // ── Rendering helpers (§11) ─────────────────────────────────────────────────
 
-const SMALL = new Set(["of", "the", "and", "for", "in", "at", "by", "on", "to", "from"]);
+const SMALL = new Set(["a", "an", "of", "the", "and", "for", "in", "at", "by", "on", "to", "from"]);
 const PLURALS: Record<string, string> = { Wolf: "Wolves", Knife: "Knives", Ox: "Oxen", Mouse: "Mice", Staff: "Staffs", Thief: "Thieves", Tooth: "Teeth" };
 /** Lists already in the plural (§11.3): never re-pluralised; their possessive is the plural one. */
 const PLURAL_LISTS = new Set([
@@ -480,6 +482,20 @@ function listTag(name: string): GroupSetting[] | undefined {
   return first;
 }
 
+/** Batch 7c: the lists and shapes of the present day (Dynamics, Risk Management, Task Force Omega) that steampunk leaves out of the real modern world's words. */
+const STEAM = GROUP_DATA.settings.steam;
+const STEAM_LISTS = new Set(STEAM.leaveOutLists);
+const STEAM_SHAPES = new RegExp(STEAM.leaveOutShapes);
+const steamShape = (p: string): boolean => !STEAM_SHAPES.test(p) && !deepTokens(p).some((t) => STEAM_LISTS.has(t));
+
+/** Whether an entry tagged `s` is drawn in a setting. Steampunk draws its own entries and the real modern world's, less the present day's lists. */
+export function inSetting(s: readonly GroupSetting[] | undefined, setting: GroupSetting, list?: string): boolean {
+  if (setting === "SP" && list && STEAM_LISTS.has(list)) return false;
+  return !s || s.includes(setting) || (setting === "SP" && s.includes("MR"));
+}
+/** An entry's own multiplier in a setting; steampunk reads the real modern world's. */
+const settingFactor = (sx: Partial<Record<GroupSetting, number>> | undefined, setting: GroupSetting): number => sx?.[setting] ?? (setting === "SP" ? sx?.MR : undefined) ?? 1;
+
 /** The words a list offers here, weighted: setting, type, tradition and flavour applied (§3.3, §9). */
 function pool(ctx: Ctx, name: string, type: GroupType, filter?: string[]): [string, number][] {
   const key = `${name}|${type.key}|${filter?.join(",") ?? ""}|${ctx.tone}|${ctx.scale}`;
@@ -496,11 +512,11 @@ function pool(ctx: Ctx, name: string, type: GroupType, filter?: string[]): [stri
   for (const scaled of ctx.scale === "any" ? [false] : [true, false]) {
     for (const src of sources) {
       for (const e of GROUP_DATA.lists[src] ?? []) {
-        if (e.s && !e.s.includes(S)) continue;
+        if (!inSetting(e.s, S, src)) continue;
         if (e.types && !e.types.includes(type.key)) continue;
         if (e.only && (!trad || !e.only.includes(trad.key))) continue;
         if (scaled && !scaleAllows(e, ctx.scale)) continue;
-        add(e.w, (e.x ?? 1) * (e.sx?.[S] ?? 1) * (trad ? (e.tx?.[trad.key] ?? 1) : 1));
+        add(e.w, (e.x ?? 1) * (settingFactor(e.sx, S)) * (trad ? (e.tx?.[trad.key] ?? 1) : 1));
         if (src !== name) toneList.set(e.w, src);
       }
     }
@@ -512,7 +528,7 @@ function pool(ctx: Ctx, name: string, type: GroupType, filter?: string[]): [stri
     for (const sig of GROUP_DATA.traditions.signatures[trad.key]?.[name] ?? []) {
       const [word, own] = typeof sig === "string" ? [sig, undefined] : sig;
       const settings = own ? GROUP_TAGS[own] : tag;
-      if (settings && !settings.includes(S)) continue;
+      if (!inSetting(settings, S, name)) continue;
       if (weights.has(word)) weights.set(word, weights.get(word)! * 3);
       else add(word, 3);
     }
@@ -542,7 +558,7 @@ function pool(ctx: Ctx, name: string, type: GroupType, filter?: string[]): [stri
   if (ctx.commodity && GOODS_LISTS.includes(name)) {
     const own = new Map<string, number>();
     for (const e of ctx.commodity.words) {
-      if (!e.s || e.s.includes(S)) own.set(e.w, (own.get(e.w) ?? 0) + (e.x ?? 1) * (e.sx?.[S] ?? 1));
+      if (inSetting(e.s, S)) own.set(e.w, (own.get(e.w) ?? 0) + (e.x ?? 1) * (settingFactor(e.sx, S)));
     }
     if (name === "goods") {
       weights.clear();
@@ -761,7 +777,7 @@ function token(ctx: Ctx, name: string, type: GroupType, shape?: GroupShape): Pie
   }
   const patterns = GROUP_DATA.patterns[name];
   if (patterns) {
-    const live = patterns.filter((p) => !p.s || p.s.includes(S)).map((p): [string, number] => [p.p, p.w]);
+    const live = patterns.filter((p) => inSetting(p.s, S)).map((p): [string, number] => [p.p, p.w]);
     const pattern = pickWeighted(live, rng);
     const text = pattern === undefined ? undefined : renderPattern(ctx, pattern, type, shape);
     return text === undefined ? undefined : { text, plural: false };
@@ -978,7 +994,8 @@ function initialsToken(ctx: Ctx, type: GroupType): Piece | undefined {
 
 /** A shape's weight here (§3.3, §8.3, §9). */
 function shapeWeight(ctx: Ctx, shape: GroupShape): number {
-  if (shape.s && !shape.s.includes(ctx.setting)) return 0;
+  if (!inSetting(shape.s, ctx.setting)) return 0;
+  if (ctx.setting === "SP" && !steamShape(shape.p)) return 0;
   if (shape.sty && !(ctx.style && shape.sty.includes(ctx.style))) return 0;
   // §17: a sensitive culture's mystic orders draw no holy person, and no family of its names one where it has no saint.
   if (/\{holy[}:]/.test(shape.p) && (noHolyPeople(ctx) || (!!sensitiveParent(ctx.saintCulture) && !saintsAllowed(sensitiveParent(ctx.saintCulture), ctx.saintEra)))) return 0;
@@ -991,7 +1008,7 @@ function shapeWeight(ctx: Ctx, shape: GroupShape): number {
   // Tone brief §2.4: the shape factor; tone Any multiplies by nothing.
   const tone = ctx.tone === "any" ? 1 : toneFactor(shapeTones(shape), ctx.tone);
   const commodity = ctx.commodity ? commodityFactor(ctx, shape) : 1;
-  return shape.w * (shape.sx?.[ctx.setting] ?? 1) * trad * tone * commodity;
+  return shape.w * settingFactor(shape.sx, ctx.setting) * trad * tone * commodity;
 }
 
 /** Deities brief §10.3: never the sensitive traditions; holy orders of christian traditions only when fantastic. */
@@ -1001,7 +1018,7 @@ function deityShapeAllowed(ctx: Ctx, shape: GroupShape): boolean {
   const tradition = ctx.people?.key ?? "general";
   if (hooks.sensitiveTraditions.includes(sensitiveParent(tradition) ?? tradition)) return false;
   if (ctx.context && !ctx.context.deity) return false;
-  const fantastic = ctx.setting === "FH" || ctx.setting === "MF";
+  const fantastic = ctx.setting === "FH" || ctx.setting === "MF" || ctx.setting === "SP";
   if (shape.p.startsWith("{holyMembers}") && hooks.christianTraditions.includes(tradition) && !fantastic) return false;
   return true;
 }
@@ -1020,10 +1037,10 @@ function commodityFactor(ctx: Ctx, shape: GroupShape): number {
   if (found !== undefined) return found;
   const lists = new Set(deepTokens(shape.p).filter((t) => GOODS_LISTS.includes(t)));
   let factor = lists.size > 0 ? 4 : 1;
-  const own = new Set(ctx.commodity!.words.filter((e) => !e.s || e.s.includes(ctx.setting)).map((e) => e.w));
+  const own = new Set(ctx.commodity!.words.filter((e) => inSetting(e.s, ctx.setting)).map((e) => e.w));
   for (const list of lists) {
     if (list === "goods") continue;
-    if (!GROUP_DATA.lists[list].some((e) => (!e.s || e.s.includes(ctx.setting)) && own.has(e.w))) factor = 0;
+    if (!GROUP_DATA.lists[list].some((e) => inSetting(e.s, ctx.setting, list) && own.has(e.w))) factor = 0;
   }
   cache.set(shape.p, factor);
   return factor;
@@ -1387,7 +1404,7 @@ function generateGroupNamesInner(asked: GroupOptions): GroupBatch {
   // 5d §14.1: the words are drawn to fit the setting's eras and to be fantastic only where it is (a supernatural court always is).
   const genre = options.genre ?? "fantasy";
   // A supernatural court is fantasy whatever the world, so it takes every fantastic word.
-  const ctx = { eras: GENRE_ERAS[genre], fantastic: family.section === "supernaturalCourts" || (!!options.fantastic && genre !== "scifi"), anyStyle: family.section === "supernaturalCourts" };
+  const ctx = { eras: GENRE_ERAS[genre], fantastic: family.section === "supernaturalCourts" || genre === "steam" || (!!options.fantastic && genre !== "scifi"), anyStyle: family.section === "supernaturalCourts" };
   // Style tables brief: a culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
   const spread = new WordSpread(batch.names.length, settingWhere(groupSetting(genre, !!options.fantastic), options.fantastic));
   for (const n of batch.names) spread.take(n.text);

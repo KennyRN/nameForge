@@ -427,7 +427,8 @@ export function routeFolk(cultureKey: string, rng: () => number, catalogue: Biom
 const KINGDOMS = new WeakMap<BiomeCatalogue, Map<string, string[]>>();
 /** Also events and eras' `{realm}` (Events brief §3). */
 export function routeKingdom(cultureKey: string, routeEra: RouteEra, rng: () => number, catalogue: BiomeCatalogue = BUILT_IN_BIOMES): string | undefined {
-  const era = REALM_ERAS.find((e) => e.code === routeEra)?.key ?? "medieval";
+  // The steam age keeps the older crowns it always drew here, though realms now have a steam age of their own (batch 7c).
+  const era = REALM_ERAS.find((e) => e.code === routeEra && e.code !== "ST")?.key ?? "medieval";
   const key = `${engineCulture(cultureKey)}|${era}`;
   let pools = KINGDOMS.get(catalogue);
   if (!pools) KINGDOMS.set(catalogue, (pools = new Map()));

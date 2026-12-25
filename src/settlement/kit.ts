@@ -328,7 +328,7 @@ function generateKitScoped(options: KitOptions): Kit {
       module: "titles",
       culture: o.culture,
       kind: "office",
-      genre: groupGenreFor(o.era),
+      genre: groupGenreFor(o.era, o.fantastic),
       fantastic: o.fantastic,
       tone: o.tone,
       language: "english",
@@ -491,7 +491,7 @@ function generateKitScoped(options: KitOptions): Kit {
 
   /** §5.2: the group line-up for the size, in order, until the count is reached. */
   function groupsSection(wanted: number) {
-    const genre = groupGenreFor(o.era);
+    const genre = groupGenreFor(o.era, o.fantastic);
     const setting = groupSetting(genre, o.fantastic);
     const sizeIndex = KIT_SIZES.indexOf(o.size);
     // The size's own line-up first, then (full detail) the rest of the list in order.

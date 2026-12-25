@@ -17,6 +17,11 @@
    "code": "EM"
   },
   {
+   "key": "steamAge",
+   "label": "steam age",
+   "code": "ST"
+  },
+  {
    "key": "modern",
    "label": "modern",
    "code": "MO"
@@ -41,6 +46,7 @@
     "AN": 30,
     "MD": 30,
     "EM": 20,
+    "ST": 14,
     "MO": 5,
     "NF": 2,
     "IS": 2
@@ -54,6 +60,7 @@
     "AN": 15,
     "MD": 15,
     "EM": 5,
+    "ST": 1,
     "MO": 0,
     "NF": 0,
     "IS": 1
@@ -67,6 +74,7 @@
     "AN": 20,
     "MD": 5,
     "EM": 15,
+    "ST": 20,
     "MO": 3,
     "NF": 2,
     "IS": 5
@@ -83,6 +91,7 @@
     "AN": 5,
     "MD": 5,
     "EM": 10,
+    "ST": 12,
     "MO": 5,
     "NF": 2,
     "IS": 5
@@ -99,6 +108,7 @@
     "AN": 0,
     "MD": 15,
     "EM": 10,
+    "ST": 5,
     "MO": 3,
     "NF": 1,
     "IS": 1
@@ -112,6 +122,7 @@
     "AN": 0,
     "MD": 20,
     "EM": 10,
+    "ST": 4,
     "MO": 2,
     "NF": 0,
     "IS": 1
@@ -125,6 +136,7 @@
     "AN": 0,
     "MD": 3,
     "EM": 5,
+    "ST": 5,
     "MO": 3,
     "NF": 0,
     "IS": 1
@@ -141,6 +153,7 @@
     "AN": 0,
     "MD": 10,
     "EM": 3,
+    "ST": 0,
     "MO": 0,
     "NF": 0,
     "IS": 0
@@ -157,6 +170,7 @@
     "AN": 0,
     "MD": 15,
     "EM": 5,
+    "ST": 1,
     "MO": 0,
     "NF": 0,
     "IS": 1
@@ -170,6 +184,7 @@
     "AN": 0,
     "MD": 8,
     "EM": 2,
+    "ST": 0,
     "MO": 0,
     "NF": 0,
     "IS": 0
@@ -186,6 +201,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 5,
+    "ST": 1,
     "MO": 0,
     "NF": 0,
     "IS": 0
@@ -199,6 +215,7 @@
     "AN": 20,
     "MD": 8,
     "EM": 3,
+    "ST": 2,
     "MO": 2,
     "NF": 3,
     "IS": 2
@@ -212,6 +229,7 @@
     "AN": 0,
     "MD": 10,
     "EM": 5,
+    "ST": 4,
     "MO": 1,
     "NF": 2,
     "IS": 1
@@ -225,6 +243,7 @@
     "AN": 8,
     "MD": 3,
     "EM": 20,
+    "ST": 24,
     "MO": 30,
     "NF": 20,
     "IS": 15
@@ -238,6 +257,7 @@
     "AN": 0,
     "MD": 2,
     "EM": 10,
+    "ST": 10,
     "MO": 10,
     "NF": 10,
     "IS": 10
@@ -251,6 +271,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 2,
+    "ST": 6,
     "MO": 15,
     "NF": 10,
     "IS": 5
@@ -267,6 +288,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 3,
+    "ST": 5,
     "MO": 5,
     "NF": 5,
     "IS": 3
@@ -280,6 +302,7 @@
     "AN": 15,
     "MD": 10,
     "EM": 8,
+    "ST": 5,
     "MO": 2,
     "NF": 3,
     "IS": 5
@@ -293,6 +316,7 @@
     "AN": 5,
     "MD": 3,
     "EM": 8,
+    "ST": 10,
     "MO": 8,
     "NF": 5,
     "IS": 5
@@ -306,6 +330,7 @@
     "AN": 5,
     "MD": 3,
     "EM": 5,
+    "ST": 5,
     "MO": 3,
     "NF": 3,
     "IS": 2
@@ -319,6 +344,7 @@
     "AN": 3,
     "MD": 2,
     "EM": 5,
+    "ST": 9,
     "MO": 15,
     "NF": 15,
     "IS": 15
@@ -332,6 +358,7 @@
     "AN": 2,
     "MD": 0,
     "EM": 2,
+    "ST": 10,
     "MO": 15,
     "NF": 15,
     "IS": 20
@@ -345,6 +372,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 2,
+    "ST": 2,
     "MO": 2,
     "NF": 8,
     "IS": 10
@@ -361,6 +389,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 1,
+    "ST": 2,
     "MO": 3,
     "NF": 8,
     "IS": 10
@@ -377,6 +406,7 @@
     "AN": 3,
     "MD": 2,
     "EM": 3,
+    "ST": 4,
     "MO": 3,
     "NF": 5,
     "IS": 5
@@ -390,6 +420,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 5,
+    "ST": 14,
     "MO": 8,
     "NF": 8,
     "IS": 8
@@ -403,6 +434,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 5,
+    "ST": 10,
     "MO": 8,
     "NF": 8,
     "IS": 5
@@ -419,6 +451,7 @@
     "AN": 3,
     "MD": 0,
     "EM": 8,
+    "ST": 16,
     "MO": 3,
     "NF": 3,
     "IS": 5
@@ -432,6 +465,7 @@
     "AN": 5,
     "MD": 2,
     "EM": 5,
+    "ST": 7,
     "MO": 3,
     "NF": 3,
     "IS": 3
@@ -448,6 +482,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 2,
     "NF": 15,
     "IS": 15
@@ -464,6 +499,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 2,
     "MO": 1,
     "NF": 10,
     "IS": 12
@@ -477,6 +513,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 3,
     "IS": 8
@@ -493,6 +530,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 0,
     "IS": 10
@@ -510,6 +548,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 2,
     "IS": 10
@@ -524,6 +563,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 2,
     "IS": 8
@@ -541,6 +581,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 2,
     "IS": 6
@@ -558,6 +599,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 3,
     "IS": 6
@@ -572,6 +614,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 0,
     "IS": 6
@@ -589,6 +632,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 0,
     "IS": 4
@@ -606,6 +650,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 0,
     "IS": 5
@@ -623,6 +668,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 8,
     "IS": 2
@@ -640,6 +686,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 6,
     "IS": 2
@@ -654,6 +701,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 5,
     "IS": 3
@@ -671,6 +719,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 5,
     "IS": 2
@@ -688,6 +737,7 @@
     "AN": 0,
     "MD": 0,
     "EM": 0,
+    "ST": 0,
     "MO": 0,
     "NF": 5,
     "IS": 2
@@ -705,11 +755,49 @@
     "AN": 15,
     "MD": 15,
     "EM": 15,
+    "ST": 15,
     "MO": 15,
     "NF": 15,
     "IS": 15
    },
    "peoplesOnly": true
+  },
+  {
+   "w": "Concert",
+   "pl": "Concerts",
+   "g": "federal",
+   "era": {
+    "AN": 0,
+    "MD": 0,
+    "EM": 0,
+    "ST": 14,
+    "MO": 0,
+    "NF": 0,
+    "IS": 0
+   },
+   "t": [
+    "grand"
+   ],
+   "sty": [
+    "steampunk"
+   ]
+  },
+  {
+   "w": "Convention",
+   "pl": "Conventions",
+   "g": "federal",
+   "era": {
+    "AN": 0,
+    "MD": 0,
+    "EM": 0,
+    "ST": 12,
+    "MO": 0,
+    "NF": 0,
+    "IS": 0
+   },
+   "sty": [
+    "steampunk"
+   ]
   }
  ],
  "cultures": {
@@ -924,6 +1012,7 @@
      "eras": [
       "MD",
       "EM",
+      "ST",
       "MO"
      ],
      "x": 3
@@ -935,6 +1024,7 @@
      "eras": [
       "MD",
       "EM",
+      "ST",
       "MO"
      ],
      "x": 3
@@ -945,6 +1035,7 @@
      "g": "crown",
      "eras": [
       "EM",
+      "ST",
       "MO"
      ],
      "x": 1
@@ -982,6 +1073,7 @@
      "pl": "Princely States",
      "g": "crown",
      "eras": [
+      "ST",
       "MO"
      ],
      "x": 1
@@ -1172,7 +1264,8 @@
    "eraMult": {
     "AN": 0,
     "MD": 0,
-    "EM": 1
+    "EM": 1,
+    "ST": 1.5
    }
   }
  ],
@@ -2245,7 +2338,139 @@
   {"w": "FN-441", "sty": ["realistic"]},
   {"w": "UB-66", "sty": ["realistic"]},
   {"w": "DM-130", "sty": ["realistic"]},
-  {"w": "HT-9", "sty": ["realistic"]}]
+  {"w": "HT-9", "sty": ["realistic"]}],
+  "stAdj": [
+  {"w": "Steam-Driven", "sty": ["steampunk"]},
+  {"w": "Gaslit", "sty": ["steampunk"]},
+  {"w": "Riveted", "sty": ["steampunk"]},
+  {"w": "Geared", "sty": ["steampunk"]},
+  {"w": "Copper-Bound", "sty": ["steampunk"]},
+  {"w": "Iron-Ribbed", "sty": ["steampunk"]},
+  {"w": "Coal-Fired", "sty": ["steampunk"]},
+  {"w": "Brass-Plated", "sty": ["steampunk"]},
+  {"w": "Imperial", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Gilded", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Magnificent", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Monumental", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Patented", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Brass-Crowned", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Smoke-Choked", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Rusted", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Condemned", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Scalded", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Fog-Drowned", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Soot-Black", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Whistling", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Well-Oiled", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Rattling", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Tea-Stained", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Overwound", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Puffing", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Aetheric", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Galvanic", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Self-Winding", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Phosphorescent", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Humming", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Unwound", "t": ["strange"], "sty": ["steampunk"]}],
+  "stOwner": [
+  {"w": "Engineer", "sty": ["steampunk"]},
+  {"w": "Stoker", "sty": ["steampunk"]},
+  {"w": "Aeronaut", "sty": ["steampunk"]},
+  {"w": "Clockmaker", "sty": ["steampunk"]},
+  {"w": "Signalman", "sty": ["steampunk"]},
+  {"w": "Boilermaker", "sty": ["steampunk"]},
+  {"w": "Airship Captain", "sty": ["steampunk"]},
+  {"w": "Lamplighter", "sty": ["steampunk"]},
+  {"w": "Steam Baron", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Lord Inventor", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Railway Queen", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Sky Admiral", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Brass Empress", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Grand Engineer", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Mad Inventor", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Ruined Baron", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Smog Doctor", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Widowed Duchess", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "One-Eyed Stoker", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Body-Snatcher", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Tinkering Aunt", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Absent-Minded Professor", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Tea-Lady", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Goggled Cook", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Weekend Balloonist", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Clumsy Apprentice", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Brass Automaton", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Clockwork Duke", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Aether Medium", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Galvanist", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Sleepless Watchmaker", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Lamp-Eyed Stranger", "t": ["strange"], "sty": ["steampunk"]}],
+  "stFolk": [
+  {"w": "Boilermakers", "sty": ["steampunk"]},
+  {"w": "Stokers", "sty": ["steampunk"]},
+  {"w": "Aeronauts", "sty": ["steampunk"]},
+  {"w": "Clockmakers", "sty": ["steampunk"]},
+  {"w": "Steam Navvies", "sty": ["steampunk"]},
+  {"w": "Signalmen", "sty": ["steampunk"]},
+  {"w": "Riveters", "sty": ["steampunk"]},
+  {"w": "Lamplighters", "sty": ["steampunk"]},
+  {"w": "Steam Barons", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Grand Engineers", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Sky Admirals", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Engine Lords", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Crown Inventors", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Railway Kings", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Mill Orphans", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Smog Widows", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Lost Miners", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Coal Strikers", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Body-Snatchers", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Scalded Stokers", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Weekend Balloonists", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Tinkering Aunts", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Tea-Ladies", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Penny Showmen", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Goggled Cooks", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Bicycle Racers", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Automatons", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Galvanists", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Aether Mediums", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Clockwork Monks", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Sleepless Watchmakers", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Brass Choir", "t": ["strange"], "sty": ["steampunk"]}],
+  "stMark": [
+  {"w": "Steam", "sty": ["steampunk"]},
+  {"w": "Piston", "sty": ["steampunk"]},
+  {"w": "Boiler", "sty": ["steampunk"]},
+  {"w": "Cog", "sty": ["steampunk"]},
+  {"w": "Rivet", "sty": ["steampunk"]},
+  {"w": "Copper", "sty": ["steampunk"]},
+  {"w": "Airship", "sty": ["steampunk"]},
+  {"w": "Signal", "sty": ["steampunk"]},
+  {"w": "Exhibition", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Jubilee", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Great Engine", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Gilt", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Brass Crown", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Iron Lion", "t": ["grand"], "sty": ["steampunk"]},
+  {"w": "Smog", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Soot", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Cinder", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Slag", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Boiler-Burst", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Coffin", "t": ["grim"], "sty": ["steampunk"]},
+  {"w": "Teakettle", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Whistle", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Bowler Hat", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Bicycle", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Treacle", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Penny", "t": ["light"], "sty": ["steampunk"]},
+  {"w": "Aether", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Lightning", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Automaton", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Mainspring", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Orrery", "t": ["strange"], "sty": ["steampunk"]},
+  {"w": "Ghost-Lamp", "t": ["strange"], "sty": ["steampunk"]}]
  },
  "cultQualExtra": {
   "chinese": [
@@ -2511,7 +2736,18 @@
   {"p": "The Commonwealth of Slightly Late Shuttles", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["realistic"]},
   {"p": "The Free State of Good Coffee", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["realistic"]},
   {"p": "The Distributed Republic", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["realistic"]},
-  {"p": "The Territory With No Surface", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["realistic"]}], "religious": [
+  {"p": "The Territory With No Surface", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["realistic"]},
+  {"p": "The {stAdj} {form} of {place}", "w": 6, "short": "same", "f": "myth", "sty": ["steampunk"]},
+  {"p": "{form} of the {stFolk}", "w": 6, "short": "same", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The {stMark} {form} of {place}", "w": 6, "short": "same", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The Empire of the Upper Air", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Concert of the Seven Crowns", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Bankrupt Principality", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Dominion of Smoke", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Grand Duchy of Marmalade", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Republic of Reasonable Hats", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Clockwork Kingdom", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Empire Under the Earth", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]}], "religious": [
   {"p": "Holy {form} of {place}", "w": 6, "short": "same", "f": "myth", "sty": ["high-fantasy"]},
   {"p": "The {hfAdj} Sanctuary of {place}", "w": 6, "short": "same", "g": "crown", "f": "myth", "sty": ["high-fantasy"]},
   {"p": "The {hfMark} See of {place}", "w": 6, "short": "same", "g": "crown", "f": "myth", "sty": ["high-fantasy"]},
@@ -2544,7 +2780,18 @@
   {"p": "The Parish Beyond the Moon", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["realistic"]},
   {"p": "The Communion of Warm Soup", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["realistic"]},
   {"p": "The Church of the Long Signal", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["realistic"]},
-  {"p": "The Hermit Stations", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["realistic"]}], "military": [
+  {"p": "The Hermit Stations", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["realistic"]},
+  {"p": "The {stAdj} See of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The {stMark} Theocracy of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "Holy {form} of the {stFolk}", "w": 6, "short": "same", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The Holy See of the Great Engine", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Theocracy of the First Spark", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Penitential Collieries", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Diocese of Ash", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Parish-Republic of Hot Soup", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The See of the Blessed Kettle", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Realm of the Praying Machines", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Theocracy of the Stopped Clock", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]}], "military": [
   {"p": "The {hfAdj} Marches of {place}", "w": 6, "short": "same", "g": "crown", "f": "myth", "sty": ["high-fantasy"]},
   {"p": "{hfOwner:poss} Warhost of {place}", "w": 6, "short": "same", "g": "crown", "f": "myth", "sty": ["high-fantasy"]},
   {"p": "The {hfMark} Banner-Lands of {place}", "w": 6, "short": "same", "g": "crown", "f": "myth", "sty": ["high-fantasy"]},
@@ -2577,7 +2824,54 @@
   {"p": "The Tea and Rifles Command", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["realistic"]},
   {"p": "The Barely Armed District", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["realistic"]},
   {"p": "The Uncrewed Command", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["realistic"]},
-  {"p": "The Dark Side District", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["realistic"]}]},
+  {"p": "The Dark Side District", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["realistic"]},
+  {"p": "The {stAdj} Protectorate of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Admiralty of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The {stMark} Marches of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The Sky-Ironclad Protectorate", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Airship Admiralty", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Garrison of the Gassed Valleys", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Occupied Coalfields", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Protectorate of Fancy Uniforms", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Bicycle Marches", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Wound-Up Garrison State", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Marches of the Walking Forts", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]}],
+   "merchant": [
+  {"p": "The {stAdj} Trading Republic of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Free Port of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The {stMark} League of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The Merchant Republic of the Air Lanes", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Golden Freight League", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Mortgaged Republic", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Smugglers' Concessions", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Free Port of Toffee and Tin", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Bargain Boiler Republic", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The League of Vanishing Warehouses", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Republic That Trades in Hours", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]}],
+   "colonial": [
+  {"p": "The {stAdj} Colony of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Settlement of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The {stMark} Territory of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The Crown Colony of the Upper Air", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Imperial Undersea Dominions", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Convict Balloon Colony", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Abandoned Concession", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Colony of Homesick Gardeners", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Territory of Too Many Governors", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Colony Inside the Volcano", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The First Lunar Dominion", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]}],
+   "corporate": [
+  {"p": "The {stAdj} Company Lands of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "{stOwner:poss} Chartered Territory of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The {stMark} Company of {place}", "w": 6, "short": "same", "g": "admin", "f": "myth", "sty": ["steampunk"]},
+  {"p": "The Honourable Aether Company Dominions", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Railway Kings' Concession", "w": 1, "short": "same", "g": "admin", "t": ["grand"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Chain-Gang Concession", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Company of the Starving Coast", "w": 1, "short": "same", "g": "admin", "t": ["grim"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Jam Company Domains", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Patent Medicine Republic", "w": 1, "short": "same", "g": "admin", "t": ["light"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Company That Owns the Night", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]},
+  {"p": "The Lease of the Hollow Earth", "w": 1, "short": "same", "g": "admin", "t": ["strange"], "f": "fixed", "sty": ["steampunk"]}]},
  "characterShapes": {
   "merchant": {
    "share": 0.5,
@@ -2701,6 +2995,7 @@
      "short": "same",
      "g": "admin",
      "eras": [
+      "ST",
       "MO",
       "NF",
       "IS"
@@ -2841,6 +3136,7 @@
      "g": "admin",
      "eras": [
       "EM",
+      "ST",
       "MO"
      ]
     },
@@ -2851,6 +3147,7 @@
      "g": "admin",
      "eras": [
       "EM",
+      "ST",
       "MO",
       "NF"
      ]
@@ -2862,6 +3159,7 @@
      "g": "admin",
      "eras": [
       "EM",
+      "ST",
       "MO"
      ]
     },
@@ -2914,6 +3212,7 @@
     "AN",
     "MD",
     "EM",
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -2930,6 +3229,7 @@
    ],
    "eras": [
     "EM",
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -2946,6 +3246,7 @@
     "Principality"
    ],
    "eras": [
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -2961,6 +3262,7 @@
     "Union"
    ],
    "eras": [
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -2983,6 +3285,7 @@
     "AN",
     "MD",
     "EM",
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -3005,6 +3308,7 @@
     "AN",
     "MD",
     "EM",
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -3019,12 +3323,15 @@
     "Republic",
     "League",
     "Alliance",
-    "Coalition"
+    "Coalition",
+    "Concert",
+    "Convention"
    ],
    "eras": [
     "AN",
     "MD",
     "EM",
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -3064,6 +3371,7 @@
     "AN",
     "MD",
     "EM",
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -3085,6 +3393,7 @@
     "AN",
     "MD",
     "EM",
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -3103,6 +3412,7 @@
    ],
    "eras": [
     "EM",
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -3117,6 +3427,7 @@
    ],
    "eras": [
     "EM",
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -3133,6 +3444,7 @@
     "Commonwealth"
    ],
    "eras": [
+    "ST",
     "MO",
     "NF",
     "IS"
@@ -3149,6 +3461,7 @@
    "Free State"
   ],
   "eras": [
+   "ST",
    "MO",
    "NF",
    "IS"
@@ -3157,20 +3470,40 @@
   "words": [
    {
     "w": "People's",
-    "x": 2
+    "x": 2,
+    "eras": [
+     "MO",
+     "NF",
+     "IS"
+    ]
    },
    {
     "w": "Democratic",
-    "x": 2
+    "x": 2,
+    "eras": [
+     "MO",
+     "NF",
+     "IS"
+    ]
    },
    {
-    "w": "Popular"
+    "w": "Popular",
+    "eras": [
+     "MO",
+     "NF",
+     "IS"
+    ]
    },
    {
     "w": "Citizens'"
    },
    {
-    "w": "Workers'"
+    "w": "Workers'",
+    "eras": [
+     "MO",
+     "NF",
+     "IS"
+    ]
    },
    {
     "w": "Revolutionary",

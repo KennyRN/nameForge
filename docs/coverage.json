@@ -5,7 +5,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3334,
+   "rowCount": 3507,
    "cultures": {
     "general": {
      "words": 0,
@@ -408,7 +408,7 @@
     "AN": 462,
     "MD": 500,
     "EM": 503,
-    "ST": 742,
+    "ST": 616,
     "MO": 437,
     "NF": 150,
     "IS": 168
@@ -458,9 +458,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 7,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 28,
+     "kinds": {
+      "road": {
+       "words": 8,
+       "shapes": 7
+      },
+      "trade": {
+       "words": 8,
+       "shapes": 7
+      },
+      "pilgrim": {
+       "words": 8,
+       "shapes": 7
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -503,11 +522,11 @@
     }
    },
    "tones": {
-    "grand": 92,
+    "grand": 122,
     "plain": 25,
-    "grim": 87,
-    "light": 85,
-    "strange": 85
+    "grim": 117,
+    "light": 115,
+    "strange": 115
    },
    "regions": {
     "0": 28,
@@ -560,9 +579,9 @@
     "b": 2
    },
    "kinds": {
-    "road": 171,
-    "trade": 160,
-    "pilgrim": 165,
+    "road": 178,
+    "trade": 167,
+    "pilgrim": 172,
     "military": 143,
     "drove": 142,
     "sea": 143,
@@ -597,7 +616,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3255,
+   "rowCount": 3425,
    "cultures": {
     "general": {
      "words": 0,
@@ -1001,7 +1020,7 @@
     "AN": 351,
     "MD": 365,
     "EM": 354,
-    "ST": 662,
+    "ST": 624,
     "MO": 272,
     "NF": 70,
     "IS": 68
@@ -1037,22 +1056,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 21,
-     "shapes": 10,
+     "words": 173,
+     "shapes": 28,
      "kinds": {
       "streets": {
-       "words": 0,
-       "shapes": 1
+       "words": 8,
+       "shapes": 7
+      },
+      "squares": {
+       "words": 8,
+       "shapes": 6
       },
       "districts": {
-       "words": 0,
-       "shapes": 9
+       "words": 8,
+       "shapes": 15
       }
      },
      "tones": {
-      "grim": 2
-     },
-     "deferred": "7c"
+      "grand": 30,
+      "grim": 32,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -1095,11 +1120,11 @@
     }
    },
    "tones": {
-    "grand": 87,
+    "grand": 117,
     "plain": 15,
-    "grim": 92,
-    "light": 81,
-    "strange": 77
+    "grim": 122,
+    "light": 111,
+    "strange": 107
    },
    "regions": {
     "COR": 1,
@@ -1125,9 +1150,9 @@
     "OST": 6
    },
    "kinds": {
-    "streets": 73,
-    "squares": 53,
-    "districts": 251
+    "streets": 79,
+    "squares": 59,
+    "districts": 257
    },
    "roster": {
     "localKeys": [],
@@ -1156,7 +1181,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3260,
+   "rowCount": 3433,
    "cultures": {
     "general": {
      "words": 0,
@@ -1558,9 +1583,9 @@
    "eras": {
     "AN": 349,
     "MD": 365,
-    "EM": 361,
-    "ST": 629,
-    "MO": 246,
+    "EM": 360,
+    "ST": 580,
+    "MO": 247,
     "NF": 26,
     "IS": 26
    },
@@ -1595,9 +1620,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 9,
-     "shapes": 6,
-     "deferred": "7c"
+     "words": 161,
+     "shapes": 27,
+     "kinds": {
+      "inn": {
+       "words": 8,
+       "shapes": 7
+      },
+      "tavern": {
+       "words": 8,
+       "shapes": 7
+      },
+      "eating": {
+       "words": 8,
+       "shapes": 7
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -1640,11 +1684,11 @@
     }
    },
    "tones": {
-    "grand": 79,
+    "grand": 109,
     "plain": 0,
-    "grim": 87,
-    "light": 105,
-    "strange": 82
+    "grim": 117,
+    "light": 135,
+    "strange": 112
    },
    "regions": {
     "COR": 1,
@@ -1670,9 +1714,9 @@
     "OST": 6
    },
    "kinds": {
-    "inn": 211,
-    "tavern": 207,
-    "eating": 214,
+    "inn": 218,
+    "tavern": 214,
+    "eating": 221,
     "wayhouse": 191,
     "rest": 194,
     "club": 198,
@@ -1705,7 +1749,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3262,
+   "rowCount": 3435,
    "cultures": {
     "general": {
      "words": 0,
@@ -2107,9 +2151,9 @@
    "eras": {
     "AN": 372,
     "MD": 400,
-    "EM": 391,
-    "ST": 647,
-    "MO": 254,
+    "EM": 390,
+    "ST": 644,
+    "MO": 255,
     "NF": 40,
     "IS": 40
    },
@@ -2144,9 +2188,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 18,
-     "shapes": 3,
-     "deferred": "7c"
+     "words": 170,
+     "shapes": 24,
+     "kinds": {
+      "defence": {
+       "words": 8,
+       "shapes": 7
+      },
+      "residence": {
+       "words": 8,
+       "shapes": 7
+      },
+      "civic": {
+       "words": 8,
+       "shapes": 7
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -2189,11 +2252,11 @@
     }
    },
    "tones": {
-    "grand": 81,
+    "grand": 111,
     "plain": 12,
-    "grim": 85,
-    "light": 81,
-    "strange": 81
+    "grim": 115,
+    "light": 111,
+    "strange": 111
    },
    "regions": {
     "COR": 0,
@@ -2219,10 +2282,10 @@
     "OST": 6
    },
    "kinds": {
-    "defence": 71,
-    "residence": 71,
+    "defence": 78,
+    "residence": 78,
     "faith": 53,
-    "civic": 46,
+    "civic": 53,
     "crossing": 54,
     "water": 47,
     "works": 56,
@@ -2257,7 +2320,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2908,
+   "rowCount": 3081,
    "cultures": {
     "general": {
      "words": 0,
@@ -2662,7 +2725,7 @@
     "AN": 433,
     "MD": 427,
     "EM": 385,
-    "ST": 607,
+    "ST": 601,
     "MO": 257,
     "NF": 33,
     "IS": 31
@@ -2698,15 +2761,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 6,
-     "shapes": 3,
+     "words": 158,
+     "shapes": 24,
      "kinds": {
       "statue": {
-       "words": 0,
-       "shapes": 3
+       "words": 8,
+       "shapes": 10
+      },
+      "stone": {
+       "words": 8,
+       "shapes": 7
+      },
+      "tomb": {
+       "words": 8,
+       "shapes": 7
       }
      },
-     "deferred": "7c"
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -2749,11 +2825,11 @@
     }
    },
    "tones": {
-    "grand": 134,
+    "grand": 164,
     "plain": 17,
-    "grim": 97,
-    "light": 92,
-    "strange": 106
+    "grim": 127,
+    "light": 122,
+    "strange": 136
    },
    "regions": {
     "COR": 7,
@@ -2783,9 +2859,9 @@
     "column": 13,
     "obelisk": 12,
     "arch": 12,
-    "statue": 42,
-    "stone": 62,
-    "tomb": 62,
+    "statue": 49,
+    "stone": 69,
+    "tomb": 69,
     "memorial": 30,
     "folly": 39,
     "figure": 2
@@ -3395,7 +3471,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2858,
+   "rowCount": 3028,
    "cultures": {
     "general": {
      "words": 0,
@@ -3844,18 +3920,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 3,
-     "shapes": 6,
+     "words": 155,
+     "shapes": 24,
      "kinds": {
+      "war": {
+       "words": 8,
+       "shapes": 6
+      },
+      "battle": {
+       "words": 8,
+       "shapes": 6
+      },
       "era": {
-       "words": 0,
-       "shapes": 2
+       "words": 8,
+       "shapes": 8
       }
      },
      "tones": {
-      "grim": 1
-     },
-     "deferred": "7c"
+      "grand": 30,
+      "grim": 31,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -3898,22 +3984,22 @@
     }
    },
    "tones": {
-    "grand": 63,
+    "grand": 93,
     "plain": 13,
-    "grim": 79,
-    "light": 70,
-    "strange": 71
+    "grim": 109,
+    "light": 100,
+    "strange": 101
    },
    "kinds": {
-    "war": 31,
-    "battle": 22,
+    "war": 37,
+    "battle": 28,
     "rebellion": 10,
     "treaty": 8,
     "crisis": 8,
     "migration": 8,
     "disaster": 9,
     "collapse": 6,
-    "era": 28
+    "era": 34
    },
    "roster": {
     "localKeys": [],
@@ -3942,7 +4028,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3135,
+   "rowCount": 3308,
    "cultures": {
     "general": {
      "words": 0,
@@ -4359,7 +4445,7 @@
     "AN": 363,
     "MD": 526,
     "EM": 525,
-    "ST": 465,
+    "ST": 459,
     "MO": 404,
     "NF": 165,
     "IS": 168
@@ -4401,19 +4487,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 9,
-     "shapes": 5,
+     "words": 161,
+     "shapes": 26,
      "kinds": {
       "coin": {
-       "words": 2,
-       "shapes": 3
+       "words": 10,
+       "shapes": 10
       },
       "paper": {
-       "words": 2,
-       "shapes": 1
+       "words": 10,
+       "shapes": 8
+      },
+      "currency": {
+       "words": 8,
+       "shapes": 7
       }
      },
-     "deferred": "7c"
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -4456,19 +4551,19 @@
     }
    },
    "tones": {
-    "grand": 65,
+    "grand": 95,
     "plain": 24,
-    "grim": 78,
-    "light": 81,
-    "strange": 63
+    "grim": 108,
+    "light": 111,
+    "strange": 93
    },
    "kinds": {
-    "coin": 42,
+    "coin": 49,
     "early": 7,
     "goods": 7,
-    "paper": 30,
+    "paper": 37,
     "scrip": 13,
-    "currency": 33,
+    "currency": 40,
     "nickname": 6
    },
    "roster": {
@@ -4498,7 +4593,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3244,
+   "rowCount": 3421,
    "cultures": {
     "general": {
      "words": 0,
@@ -4961,22 +5056,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 2,
+     "words": 152,
+     "shapes": 27,
      "kinds": {
       "day": {
-       "words": 0,
-       "shapes": 1
+       "words": 8,
+       "shapes": 9
       },
       "festival": {
-       "words": 0,
-       "shapes": 1
+       "words": 8,
+       "shapes": 8
+      },
+      "month": {
+       "words": 8,
+       "shapes": 10
       }
      },
      "tones": {
-      "light": 1
-     },
-     "deferred": "7c"
+      "light": 31,
+      "grand": 30,
+      "grim": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -5019,16 +5120,16 @@
     }
    },
    "tones": {
-    "grand": 68,
+    "grand": 98,
     "plain": 13,
-    "grim": 65,
-    "light": 64,
-    "strange": 65
+    "grim": 95,
+    "light": 94,
+    "strange": 95
    },
    "kinds": {
-    "month": 34,
-    "day": 24,
-    "festival": 42,
+    "month": 44,
+    "day": 32,
+    "festival": 49,
     "moon": 8
    },
    "roster": {
@@ -5058,7 +5159,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2587,
+   "rowCount": 2747,
    "cultures": {
     "general": {
      "words": 0,
@@ -5513,9 +5614,24 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 144,
+     "shapes": 16,
+     "kinds": {
+      "constellation": {
+       "words": 8,
+       "shapes": 8
+      },
+      "light": {
+       "words": 8,
+       "shapes": 8
+      }
+     },
+     "tones": {
+      "grand": 28,
+      "grim": 28,
+      "light": 28,
+      "strange": 28
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -5554,16 +5670,16 @@
     }
    },
    "tones": {
-    "grand": 56,
+    "grand": 84,
     "plain": 1,
-    "grim": 56,
-    "light": 52,
-    "strange": 62
+    "grim": 84,
+    "light": 80,
+    "strange": 90
    },
    "kinds": {
-    "constellation": 30,
+    "constellation": 38,
     "sign": 0,
-    "light": 29
+    "light": 37
    },
    "kindFlags": {
     "sign": "closed"
@@ -5595,7 +5711,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 4896,
+   "rowCount": 5067,
    "cultures": {
     "general": {
      "words": 0,
@@ -6036,9 +6152,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 19,
+     "kinds": {
+      "range": {
+       "words": 8,
+       "shapes": 6
+      },
+      "peak": {
+       "words": 8,
+       "shapes": 7
+      },
+      "ridge": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -6081,11 +6216,11 @@
     }
    },
    "tones": {
-    "grand": 102,
+    "grand": 132,
     "plain": 3,
-    "grim": 118,
-    "light": 100,
-    "strange": 108
+    "grim": 148,
+    "light": 130,
+    "strange": 138
    },
    "regions": {
     "COR": 34,
@@ -6111,9 +6246,9 @@
     "OST": 35
    },
    "kinds": {
-    "range": 74,
-    "peak": 87,
-    "ridge": 68,
+    "range": 80,
+    "peak": 94,
+    "ridge": 74,
     "pass": 61,
     "gorge": 101,
     "valley": 102,
@@ -6151,7 +6286,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 4882,
+   "rowCount": 5052,
    "cultures": {
     "general": {
      "words": 0,
@@ -6591,9 +6726,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 18,
+     "kinds": {
+      "forest": {
+       "words": 8,
+       "shapes": 6
+      },
+      "grove": {
+       "words": 8,
+       "shapes": 6
+      },
+      "clearing": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -6636,11 +6790,11 @@
     }
    },
    "tones": {
-    "grand": 92,
+    "grand": 122,
     "plain": 3,
-    "grim": 120,
-    "light": 100,
-    "strange": 103
+    "grim": 150,
+    "light": 130,
+    "strange": 133
    },
    "regions": {
     "COR": 34,
@@ -6666,9 +6820,9 @@
     "OST": 35
    },
    "kinds": {
-    "forest": 79,
-    "grove": 75,
-    "clearing": 74,
+    "forest": 85,
+    "grove": 81,
+    "clearing": 80,
     "ride": 101,
     "stream": 87,
     "river": 57,
@@ -6704,7 +6858,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2888,
+   "rowCount": 3058,
    "cultures": {
     "general": {
      "words": 0,
@@ -7157,9 +7311,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 18,
+     "kinds": {
+      "desert": {
+       "words": 8,
+       "shapes": 6
+      },
+      "dune": {
+       "words": 8,
+       "shapes": 6
+      },
+      "rock": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -7202,17 +7375,17 @@
     }
    },
    "tones": {
-    "grand": 91,
+    "grand": 121,
     "plain": 3,
-    "grim": 122,
-    "light": 98,
-    "strange": 102
+    "grim": 152,
+    "light": 128,
+    "strange": 132
    },
    "kinds": {
-    "desert": 84,
-    "dune": 74,
+    "desert": 90,
+    "dune": 80,
     "plain": 27,
-    "rock": 75,
+    "rock": 81,
     "canyon": 61,
     "oasis": 63,
     "lake": 23,
@@ -7247,7 +7420,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 4396,
+   "rowCount": 4566,
    "cultures": {
     "general": {
      "words": 0,
@@ -7687,9 +7860,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 18,
+     "kinds": {
+      "moor": {
+       "words": 8,
+       "shapes": 6
+      },
+      "hill": {
+       "words": 8,
+       "shapes": 6
+      },
+      "stone": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -7732,11 +7924,11 @@
     }
    },
    "tones": {
-    "grand": 87,
+    "grand": 117,
     "plain": 3,
-    "grim": 121,
-    "light": 101,
-    "strange": 100
+    "grim": 151,
+    "light": 131,
+    "strange": 130
    },
    "regions": {
     "COR": 34,
@@ -7762,13 +7954,13 @@
     "OST": 35
    },
    "kinds": {
-    "moor": 70,
-    "hill": 65,
+    "moor": 76,
+    "hill": 71,
     "bog": 76,
     "clough": 83,
     "stream": 76,
     "pool": 72,
-    "stone": 61,
+    "stone": 67,
     "track": 81,
     "settlement": 15
    },
@@ -7799,7 +7991,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 4639,
+   "rowCount": 4809,
    "cultures": {
     "general": {
      "words": 0,
@@ -8239,9 +8431,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 18,
+     "kinds": {
+      "marsh": {
+       "words": 8,
+       "shapes": 6
+      },
+      "bog": {
+       "words": 8,
+       "shapes": 6
+      },
+      "isle": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -8284,11 +8495,11 @@
     }
    },
    "tones": {
-    "grand": 90,
+    "grand": 120,
     "plain": 3,
-    "grim": 120,
-    "light": 101,
-    "strange": 102
+    "grim": 150,
+    "light": 131,
+    "strange": 132
    },
    "regions": {
     "COR": 34,
@@ -8314,13 +8525,13 @@
     "OST": 35
    },
    "kinds": {
-    "marsh": 68,
-    "bog": 60,
+    "marsh": 74,
+    "bog": 66,
     "swamp": 40,
     "reed": 81,
     "water": 77,
     "channel": 73,
-    "isle": 58,
+    "isle": 64,
     "causeway": 80,
     "delta": 83,
     "settlement": 14
@@ -8352,7 +8563,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 4823,
+   "rowCount": 4993,
    "cultures": {
     "general": {
      "words": 0,
@@ -8792,9 +9003,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 18,
+     "kinds": {
+      "plain": {
+       "words": 8,
+       "shapes": 6
+      },
+      "down": {
+       "words": 8,
+       "shapes": 6
+      },
+      "meadow": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -8837,11 +9067,11 @@
     }
    },
    "tones": {
-    "grand": 91,
+    "grand": 121,
     "plain": 3,
-    "grim": 122,
-    "light": 100,
-    "strange": 100
+    "grim": 152,
+    "light": 130,
+    "strange": 130
    },
    "regions": {
     "COR": 34,
@@ -8867,9 +9097,9 @@
     "OST": 35
    },
    "kinds": {
-    "plain": 64,
-    "down": 62,
-    "meadow": 104,
+    "plain": 70,
+    "down": 68,
+    "meadow": 110,
     "heath": 80,
     "vale": 45,
     "stream": 74,
@@ -8905,7 +9135,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 4079,
+   "rowCount": 4252,
    "cultures": {
     "general": {
      "words": 0,
@@ -9005,7 +9235,7 @@
     },
     "french": {
      "words": 31,
-     "shapes": 10,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9015,7 +9245,7 @@
     },
     "dutch": {
      "words": 30,
-     "shapes": 10,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9025,7 +9255,7 @@
     },
     "spanish": {
      "words": 32,
-     "shapes": 10,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9035,7 +9265,7 @@
     },
     "portuguese": {
      "words": 32,
-     "shapes": 10,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9045,7 +9275,7 @@
     },
     "iberian": {
      "words": 14,
-     "shapes": 10,
+     "shapes": 13,
      "target": {
       "words": 12,
       "shapes": 4
@@ -9055,7 +9285,7 @@
     },
     "italian": {
      "words": 31,
-     "shapes": 10,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9065,7 +9295,7 @@
     },
     "roman": {
      "words": 31,
-     "shapes": 10,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9075,7 +9305,7 @@
     },
     "greek": {
      "words": 31,
-     "shapes": 10,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9085,7 +9315,7 @@
     },
     "byzantine": {
      "words": 31,
-     "shapes": 10,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9095,7 +9325,7 @@
     },
     "greek-byzantine": {
      "words": 13,
-     "shapes": 10,
+     "shapes": 13,
      "target": {
       "words": 12,
       "shapes": 4
@@ -9105,7 +9335,7 @@
     },
     "slavic": {
      "words": 31,
-     "shapes": 10,
+     "shapes": 13,
      "target": {
       "words": 30,
       "shapes": 10
@@ -9346,9 +9576,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 18,
+     "kinds": {
+      "country": {
+       "words": 8,
+       "shapes": 6
+      },
+      "shire": {
+       "words": 8,
+       "shapes": 6
+      },
+      "parish": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -9372,11 +9621,11 @@
     }
    },
    "tones": {
-    "grand": 40,
+    "grand": 70,
     "plain": 3,
-    "grim": 39,
-    "light": 34,
-    "strange": 37
+    "grim": 69,
+    "light": 64,
+    "strange": 68
    },
    "regions": {
     "COR": 34,
@@ -9402,11 +9651,11 @@
     "OST": 35
    },
    "kinds": {
-    "country": 16,
-    "shire": 17,
+    "country": 22,
+    "shire": 23,
     "march": 135,
     "province": 12,
-    "parish": 16,
+    "parish": 22,
     "folk": 131
    },
    "roster": {
@@ -9436,7 +9685,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 4554,
+   "rowCount": 4724,
    "cultures": {
     "general": {
      "words": 0,
@@ -9877,9 +10126,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 18,
+     "kinds": {
+      "stream": {
+       "words": 8,
+       "shapes": 6
+      },
+      "lake": {
+       "words": 8,
+       "shapes": 6
+      },
+      "falls": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -9922,11 +10190,11 @@
     }
    },
    "tones": {
-    "grand": 93,
+    "grand": 123,
     "plain": 8,
-    "grim": 101,
-    "light": 87,
-    "strange": 88
+    "grim": 131,
+    "light": 117,
+    "strange": 118
    },
    "regions": {
     "COR": 34,
@@ -9953,11 +10221,11 @@
    },
    "kinds": {
     "river": 0,
-    "stream": 90,
+    "stream": 96,
     "spring": 94,
     "pool": 96,
-    "lake": 85,
-    "falls": 81,
+    "lake": 91,
+    "falls": 87,
     "riverland": 137,
     "cut": 130
    },
@@ -9991,7 +10259,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 4486,
+   "rowCount": 4656,
    "cultures": {
     "general": {
      "words": 0,
@@ -10432,9 +10700,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 18,
+     "kinds": {
+      "hill": {
+       "words": 8,
+       "shapes": 6
+      },
+      "ridge": {
+       "words": 8,
+       "shapes": 6
+      },
+      "valley": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -10477,11 +10764,11 @@
     }
    },
    "tones": {
-    "grand": 87,
+    "grand": 117,
     "plain": 3,
-    "grim": 95,
-    "light": 85,
-    "strange": 84
+    "grim": 125,
+    "light": 115,
+    "strange": 114
    },
    "regions": {
     "COR": 34,
@@ -10507,9 +10794,9 @@
     "OST": 35
    },
    "kinds": {
-    "hill": 73,
-    "ridge": 75,
-    "valley": 73,
+    "hill": 79,
+    "ridge": 81,
+    "valley": 79,
     "combe": 98,
     "ravine": 88,
     "terrace": 84,
@@ -10545,7 +10832,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 4486,
+   "rowCount": 4624,
    "cultures": {
     "general": {
      "words": 0,
@@ -10986,9 +11273,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 120,
+     "shapes": 18,
+     "kinds": {
+      "field": {
+       "words": 8,
+       "shapes": 6
+      },
+      "enclosure": {
+       "words": 8,
+       "shapes": 6
+      },
+      "farm": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 24,
+      "grim": 24,
+      "light": 24,
+      "strange": 24
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -11031,11 +11337,11 @@
     }
    },
    "tones": {
-    "grand": 80,
+    "grand": 104,
     "plain": 3,
-    "grim": 85,
-    "light": 78,
-    "strange": 80
+    "grim": 109,
+    "light": 102,
+    "strange": 104
    },
    "regions": {
     "COR": 34,
@@ -11061,9 +11367,9 @@
     "OST": 35
    },
    "kinds": {
-    "field": 76,
-    "enclosure": 67,
-    "farm": 72,
+    "field": 82,
+    "enclosure": 73,
+    "farm": 78,
     "common": 53,
     "moot": 91,
     "works": 100,
@@ -11549,7 +11855,7 @@
     "steampunk": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7c"
+     "notOffered": "steampunk doesn't reach its eras"
     },
     "dieselpunk": {
      "words": 0,
@@ -11636,7 +11942,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3599,
+   "rowCount": 3769,
    "cultures": {
     "general": {
      "words": 0,
@@ -12075,9 +12381,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 18,
+     "kinds": {
+      "sea": {
+       "words": 8,
+       "shapes": 6
+      },
+      "bay": {
+       "words": 8,
+       "shapes": 6
+      },
+      "inlet": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -12120,11 +12445,11 @@
     }
    },
    "tones": {
-    "grand": 98,
+    "grand": 128,
     "plain": 16,
-    "grim": 101,
-    "light": 88,
-    "strange": 94
+    "grim": 131,
+    "light": 118,
+    "strange": 124
    },
    "regions": {
     "COR": 14,
@@ -12151,9 +12476,9 @@
    },
    "kinds": {
     "ocean": 23,
-    "sea": 45,
-    "bay": 48,
-    "inlet": 45,
+    "sea": 51,
+    "bay": 54,
+    "inlet": 51,
     "strait": 33,
     "lake": 45
    },
@@ -12184,7 +12509,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3569,
+   "rowCount": 3739,
    "cultures": {
     "general": {
      "words": 0,
@@ -12625,9 +12950,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 18,
+     "kinds": {
+      "headland": {
+       "words": 8,
+       "shapes": 6
+      },
+      "cove": {
+       "words": 8,
+       "shapes": 6
+      },
+      "island": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -12670,11 +13014,11 @@
     }
    },
    "tones": {
-    "grand": 86,
+    "grand": 116,
     "plain": 17,
-    "grim": 99,
-    "light": 92,
-    "strange": 80
+    "grim": 129,
+    "light": 122,
+    "strange": 110
    },
    "regions": {
     "COR": 14,
@@ -12700,11 +13044,11 @@
     "OST": 7
    },
    "kinds": {
-    "headland": 71,
+    "headland": 77,
     "cliff": 107,
     "beach": 109,
-    "cove": 66,
-    "island": 75,
+    "cove": 72,
+    "island": 81,
     "coast": 107
    },
    "roster": {
@@ -12734,7 +13078,7 @@
    "land": true,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3523,
+   "rowCount": 3693,
    "cultures": {
     "general": {
      "words": 0,
@@ -13175,9 +13519,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 18,
+     "kinds": {
+      "bank": {
+       "words": 8,
+       "shapes": 6
+      },
+      "reef": {
+       "words": 8,
+       "shapes": 6
+      },
+      "channel": {
+       "words": 8,
+       "shapes": 6
+      }
+     },
+     "tones": {
+      "grand": 30,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -13207,11 +13570,11 @@
     }
    },
    "tones": {
-    "grand": 71,
+    "grand": 101,
     "plain": 21,
-    "grim": 77,
-    "light": 72,
-    "strange": 71
+    "grim": 107,
+    "light": 102,
+    "strange": 101
    },
    "regions": {
     "COR": 14,
@@ -13237,12 +13600,12 @@
     "OST": 7
    },
    "kinds": {
-    "bank": 30,
-    "reef": 29,
+    "bank": 36,
+    "reef": 35,
     "deep": 31,
     "race": 36,
     "roads": 32,
-    "channel": 17
+    "channel": 23
    },
    "roster": {
     "localKeys": [],
@@ -13697,7 +14060,7 @@
     "steampunk": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7c"
+     "notOffered": "steampunk doesn't reach its eras"
     },
     "dieselpunk": {
      "words": 0,
@@ -13744,7 +14107,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2992,
+   "rowCount": 3117,
    "cultures": {
     "general": {
      "words": 0,
@@ -14193,9 +14556,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 116,
+     "shapes": 9,
+     "kinds": {
+      "character": {
+       "words": 8,
+       "shapes": 3
+      },
+      "deeds": {
+       "words": 8,
+       "shapes": 3
+      },
+      "mystic": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 23,
+      "grim": 23,
+      "light": 23,
+      "strange": 23
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -14238,18 +14620,18 @@
     }
    },
    "tones": {
-    "grand": 125,
+    "grand": 148,
     "plain": 34,
-    "grim": 114,
-    "light": 112,
-    "strange": 95
+    "grim": 137,
+    "light": 135,
+    "strange": 118
    },
    "kinds": {
-    "character": 12,
+    "character": 15,
     "body": 3,
-    "deeds": 11,
+    "deeds": 14,
     "beast": 5,
-    "mystic": 11,
+    "mystic": 14,
     "place": 2,
     "compound": 3,
     "nickname": 1,
@@ -14282,7 +14664,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2684,
+   "rowCount": 2813,
    "cultures": {
     "general": {
      "words": 0,
@@ -14731,9 +15113,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 120,
+     "shapes": 9,
+     "kinds": {
+      "rank": {
+       "words": 8,
+       "shapes": 3
+      },
+      "office": {
+       "words": 8,
+       "shapes": 3
+      },
+      "style": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 24,
+      "grim": 24,
+      "light": 24,
+      "strange": 24
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -14776,16 +15177,16 @@
     }
    },
    "tones": {
-    "grand": 61,
+    "grand": 85,
     "plain": 1,
-    "grim": 60,
-    "light": 58,
-    "strange": 60
+    "grim": 84,
+    "light": 82,
+    "strange": 84
    },
    "kinds": {
-    "rank": 10,
-    "office": 13,
-    "style": 10
+    "rank": 13,
+    "office": 16,
+    "style": 13
    },
    "roster": {
     "localKeys": [],
@@ -14814,7 +15215,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2925,
+   "rowCount": 3017,
    "cultures": {
     "general": {
      "words": 0,
@@ -15264,9 +15665,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 83,
+     "shapes": 9,
+     "kinds": {
+      "patronymic": {
+       "words": 7,
+       "shapes": 3
+      },
+      "occupational": {
+       "words": 8,
+       "shapes": 3
+      },
+      "place": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 17,
+      "grim": 17,
+      "light": 16,
+      "strange": 17
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -15309,16 +15729,16 @@
     }
    },
    "tones": {
-    "grand": 60,
+    "grand": 77,
     "plain": 6,
-    "grim": 57,
-    "light": 70,
-    "strange": 56
+    "grim": 74,
+    "light": 86,
+    "strange": 73
    },
    "kinds": {
-    "patronymic": 12,
-    "occupational": 10,
-    "place": 11,
+    "patronymic": 15,
+    "occupational": 13,
+    "place": 14,
     "descriptive": 1,
     "inherited": 0,
     "clan": 1
@@ -15350,7 +15770,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3163,
+   "rowCount": 3343,
    "cultures": {
     "general": {
      "words": 0,
@@ -15816,9 +16236,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 3,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 31,
+     "kinds": {
+      "sword": {
+       "words": 8,
+       "shapes": 4
+      },
+      "axe": {
+       "words": 8,
+       "shapes": 4
+      },
+      "bow": {
+       "words": 8,
+       "shapes": 4
+      }
+     },
+     "tones": {
+      "grand": 32,
+      "grim": 32,
+      "light": 32,
+      "strange": 32
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -15861,23 +16300,23 @@
     }
    },
    "tones": {
-    "grand": 70,
+    "grand": 102,
     "plain": 3,
-    "grim": 79,
-    "light": 71,
-    "strange": 74
+    "grim": 111,
+    "light": 103,
+    "strange": 106
    },
    "kinds": {
-    "sword": 35,
-    "axe": 29,
+    "sword": 39,
+    "axe": 33,
     "spear": 19,
-    "bow": 26,
+    "bow": 30,
     "mace": 13,
-    "knife": 25,
+    "knife": 29,
     "shield": 12,
-    "armour": 23,
-    "gun": 28,
-    "cannon": 30
+    "armour": 27,
+    "gun": 32,
+    "cannon": 34
    },
    "roster": {
     "localKeys": [],
@@ -15906,7 +16345,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2989,
+   "rowCount": 3121,
    "cultures": {
     "general": {
      "words": 0,
@@ -16372,15 +16811,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 4,
+     "words": 120,
+     "shapes": 16,
      "kinds": {
       "crown": {
-       "words": 0,
-       "shapes": 1
+       "words": 8,
+       "shapes": 5
+      },
+      "ring": {
+       "words": 8,
+       "shapes": 4
+      },
+      "jewel": {
+       "words": 8,
+       "shapes": 4
       }
      },
-     "deferred": "7c"
+     "tones": {
+      "grand": 24,
+      "grim": 24,
+      "light": 24,
+      "strange": 24
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -16423,16 +16875,16 @@
     }
    },
    "tones": {
-    "grand": 79,
+    "grand": 103,
     "plain": 19,
-    "grim": 57,
-    "light": 51,
-    "strange": 69
+    "grim": 81,
+    "light": 75,
+    "strange": 93
    },
    "kinds": {
-    "crown": 26,
-    "ring": 27,
-    "jewel": 28,
+    "crown": 30,
+    "ring": 31,
+    "jewel": 32,
     "torc": 10,
     "cup": 13,
     "instrument": 13,
@@ -16470,7 +16922,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2931,
+   "rowCount": 3063,
    "cultures": {
     "general": {
      "words": 0,
@@ -16936,15 +17388,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 2,
+     "words": 120,
+     "shapes": 14,
      "kinds": {
       "lore": {
-       "words": 0,
-       "shapes": 1
+       "words": 8,
+       "shapes": 5
+      },
+      "chronicle": {
+       "words": 8,
+       "shapes": 4
+      },
+      "grimoire": {
+       "words": 8,
+       "shapes": 4
       }
      },
-     "deferred": "7c"
+     "tones": {
+      "grand": 24,
+      "grim": 24,
+      "light": 24,
+      "strange": 24
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -16987,19 +17452,19 @@
     }
    },
    "tones": {
-    "grand": 56,
+    "grand": 80,
     "plain": 8,
-    "grim": 56,
-    "light": 54,
-    "strange": 60
+    "grim": 80,
+    "light": 78,
+    "strange": 84
    },
    "kinds": {
-    "chronicle": 28,
+    "chronicle": 32,
     "lay": 11,
     "law": 13,
     "holy": 8,
-    "lore": 23,
-    "grimoire": 16,
+    "lore": 27,
+    "grimoire": 20,
     "paper": 9,
     "log": 1
    },
@@ -17030,7 +17495,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2759,
+   "rowCount": 2955,
    "cultures": {
     "general": {
      "words": 0,
@@ -17440,13 +17905,13 @@
     }
    },
    "eras": {
-    "AN": 400,
-    "MD": 538,
-    "EM": 464,
-    "ST": 0,
-    "MO": 243,
-    "NF": 34,
-    "IS": 42
+    "AN": 399,
+    "MD": 535,
+    "EM": 452,
+    "ST": 18,
+    "MO": 232,
+    "NF": 25,
+    "IS": 30
    },
    "styles": {
     "high-fantasy": {
@@ -17479,9 +17944,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 176,
+     "shapes": 18,
+     "tones": {
+      "grand": 36,
+      "grim": 36,
+      "light": 36,
+      "strange": 36
+     },
+     "kinds": {
+      "territorial": {
+       "words": 8,
+       "shapes": 3
+      },
+      "religious": {
+       "words": 8,
+       "shapes": 3
+      },
+      "military": {
+       "words": 8,
+       "shapes": 3
+      }
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -17524,21 +18008,21 @@
     }
    },
    "tones": {
-    "grand": 87,
+    "grand": 123,
     "plain": 14,
-    "grim": 88,
-    "light": 80,
-    "strange": 87
+    "grim": 124,
+    "light": 116,
+    "strange": 123
    },
    "kinds": {
-    "territorial": 34,
-    "merchant": 31,
-    "religious": 39,
-    "military": 40,
-    "colonial": 33,
+    "territorial": 37,
+    "merchant": 34,
+    "religious": 42,
+    "military": 43,
+    "colonial": 36,
     "outlaw": 29,
     "peoples": 25,
-    "corporate": 35
+    "corporate": 38
    },
    "roster": {
     "localKeys": [],
@@ -18057,7 +18541,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2807,
+   "rowCount": 2937,
    "cultures": {
     "general": {
      "words": 0,
@@ -18506,19 +18990,24 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 3,
+     "words": 112,
+     "shapes": 21,
      "kinds": {
       "deity": {
-       "words": 0,
-       "shapes": 2
+       "words": 8,
+       "shapes": 12
       },
       "pantheon": {
-       "words": 0,
-       "shapes": 1
+       "words": 8,
+       "shapes": 9
       }
      },
-     "deferred": "7c"
+     "tones": {
+      "grand": 22,
+      "grim": 22,
+      "light": 22,
+      "strange": 22
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -18557,15 +19046,15 @@
     }
    },
    "tones": {
-    "grand": 50,
+    "grand": 72,
     "plain": 0,
-    "grim": 52,
-    "light": 49,
-    "strange": 62
+    "grim": 74,
+    "light": 71,
+    "strange": 84
    },
    "kinds": {
-    "deity": 35,
-    "pantheon": 27
+    "deity": 45,
+    "pantheon": 35
    },
    "roster": {
     "localKeys": [],
@@ -18594,7 +19083,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2285,
+   "rowCount": 2407,
    "cultures": {
     "general": {
      "words": 0,
@@ -19001,7 +19490,7 @@
     "AN": 331,
     "MD": 316,
     "EM": 328,
-    "ST": 521,
+    "ST": 480,
     "MO": 210,
     "NF": 9,
     "IS": 9
@@ -19023,9 +19512,14 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 2,
-     "deferred": "7c"
+     "words": 112,
+     "shapes": 12,
+     "tones": {
+      "grand": 22,
+      "grim": 22,
+      "light": 22,
+      "strange": 22
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -19054,14 +19548,14 @@
     }
    },
    "tones": {
-    "grand": 70,
+    "grand": 92,
     "plain": 1,
-    "grim": 73,
-    "light": 72,
-    "strange": 78
+    "grim": 95,
+    "light": 94,
+    "strange": 100
    },
    "kinds": {
-    "place": 72
+    "place": 82
    },
    "roster": {
     "localKeys": [],
@@ -19643,7 +20137,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3341,
+   "rowCount": 3502,
    "cultures": {
     "general": {
      "words": 0,
@@ -20101,7 +20595,7 @@
     "AN": 251,
     "MD": 356,
     "EM": 243,
-    "ST": 213,
+    "ST": 250,
     "MO": 312,
     "NF": 0,
     "IS": 23
@@ -20148,9 +20642,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 46,
+     "kinds": {
+      "esoteric": {
+       "words": 8,
+       "shapes": 3
+      },
+      "arcane": {
+       "words": 8,
+       "shapes": 26
+      },
+      "holy": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 36,
+      "grim": 30,
+      "light": 35,
+      "strange": 37
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -20193,16 +20706,16 @@
     }
    },
    "tones": {
-    "grand": 156,
+    "grand": 186,
     "plain": 62,
-    "grim": 113,
-    "light": 97,
-    "strange": 167
+    "grim": 143,
+    "light": 127,
+    "strange": 197
    },
    "kinds": {
-    "esoteric": 28,
-    "arcane": 32,
-    "holy": 18,
+    "esoteric": 31,
+    "arcane": 35,
+    "holy": 21,
     "cult": 17,
     "coven": 14,
     "school": 7
@@ -20240,7 +20753,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3225,
+   "rowCount": 3354,
    "cultures": {
     "general": {
      "words": 0,
@@ -20698,7 +21211,7 @@
     "AN": 229,
     "MD": 441,
     "EM": 407,
-    "ST": 268,
+    "ST": 280,
     "MO": 232,
     "NF": 0,
     "IS": 12
@@ -20740,9 +21253,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 120,
+     "shapes": 21,
+     "kinds": {
+      "unit": {
+       "words": 8,
+       "shapes": 3
+      },
+      "chivalric": {
+       "words": 8,
+       "shapes": 3
+      },
+      "mercenary": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 25,
+      "grim": 25,
+      "light": 25,
+      "strange": 25
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -20785,16 +21317,16 @@
     }
    },
    "tones": {
-    "grand": 124,
+    "grand": 148,
     "plain": 80,
-    "grim": 113,
-    "light": 76,
-    "strange": 78
+    "grim": 137,
+    "light": 100,
+    "strange": 102
    },
    "kinds": {
-    "unit": 24,
-    "chivalric": 24,
-    "mercenary": 17,
+    "unit": 27,
+    "chivalric": 27,
+    "mercenary": 20,
     "fleet": 10,
     "watch": 10,
     "raiders": 7,
@@ -20833,7 +21365,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3045,
+   "rowCount": 3174,
    "cultures": {
     "general": {
      "words": 0,
@@ -21291,7 +21823,7 @@
     "AN": 213,
     "MD": 454,
     "EM": 547,
-    "ST": 305,
+    "ST": 341,
     "MO": 265,
     "NF": 0,
     "IS": 22
@@ -21343,9 +21875,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 120,
+     "shapes": 45,
+     "kinds": {
+      "thieves": {
+       "words": 8,
+       "shapes": 17
+      },
+      "assassins": {
+       "words": 8,
+       "shapes": 14
+      },
+      "gang": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "light": 27,
+      "grand": 25,
+      "grim": 25,
+      "strange": 26
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -21388,16 +21939,16 @@
     }
    },
    "tones": {
-    "grand": 86,
+    "grand": 110,
     "plain": 75,
-    "grim": 108,
-    "light": 113,
-    "strange": 98
+    "grim": 132,
+    "light": 137,
+    "strange": 122
    },
    "kinds": {
-    "thieves": 17,
-    "assassins": 20,
-    "gang": 20,
+    "thieves": 20,
+    "assassins": 23,
+    "gang": 23,
     "syndicate": 19,
     "smugglers": 12,
     "crew": 11
@@ -21435,7 +21986,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3597,
+   "rowCount": 3758,
    "cultures": {
     "general": {
      "words": 0,
@@ -21893,7 +22444,7 @@
     "AN": 219,
     "MD": 491,
     "EM": 433,
-    "ST": 218,
+    "ST": 225,
     "MO": 235,
     "NF": 0,
     "IS": 15
@@ -21933,9 +22484,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 16,
+     "kinds": {
+      "craft": {
+       "words": 8,
+       "shapes": 3
+      },
+      "merchant": {
+       "words": 8,
+       "shapes": 3
+      },
+      "chartered": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 32,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -21978,16 +22548,16 @@
     }
    },
    "tones": {
-    "grand": 107,
+    "grand": 137,
     "plain": 63,
-    "grim": 80,
-    "light": 76,
-    "strange": 81
+    "grim": 110,
+    "light": 106,
+    "strange": 111
    },
    "kinds": {
-    "craft": 17,
-    "merchant": 24,
-    "chartered": 19,
+    "craft": 20,
+    "merchant": 27,
+    "chartered": 22,
     "colonial": 10,
     "resource": 9,
     "league": 9,
@@ -22030,7 +22600,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2862,
+   "rowCount": 2991,
    "cultures": {
     "general": {
      "words": 0,
@@ -22488,7 +23058,7 @@
     "AN": 212,
     "MD": 493,
     "EM": 495,
-    "ST": 247,
+    "ST": 266,
     "MO": 233,
     "NF": 0,
     "IS": 19
@@ -22540,9 +23110,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 120,
+     "shapes": 28,
+     "kinds": {
+      "company": {
+       "words": 8,
+       "shapes": 14
+      },
+      "expedition": {
+       "words": 8,
+       "shapes": 3
+      },
+      "hunters": {
+       "words": 8,
+       "shapes": 11
+      }
+     },
+     "tones": {
+      "light": 29,
+      "strange": 25,
+      "grand": 26,
+      "grim": 25
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -22585,16 +23174,16 @@
     }
    },
    "tones": {
-    "grand": 90,
+    "grand": 114,
     "plain": 39,
-    "grim": 83,
-    "light": 65,
-    "strange": 74
+    "grim": 107,
+    "light": 89,
+    "strange": 98
    },
    "kinds": {
-    "company": 20,
-    "expedition": 18,
-    "hunters": 17
+    "company": 23,
+    "expedition": 21,
+    "hunters": 20
    },
    "roster": {
     "localKeys": [
@@ -22629,7 +23218,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 3156,
+   "rowCount": 3317,
    "cultures": {
     "general": {
      "words": 0,
@@ -23087,7 +23676,7 @@
     "AN": 226,
     "MD": 402,
     "EM": 339,
-    "ST": 231,
+    "ST": 238,
     "MO": 227,
     "NF": 0,
     "IS": 7
@@ -23126,9 +23715,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 0,
-     "shapes": 0,
-     "deferred": "7c"
+     "words": 152,
+     "shapes": 16,
+     "kinds": {
+      "council": {
+       "words": 8,
+       "shapes": 3
+      },
+      "faction": {
+       "words": 8,
+       "shapes": 3
+      },
+      "secret": {
+       "words": 8,
+       "shapes": 3
+      }
+     },
+     "tones": {
+      "grand": 34,
+      "grim": 30,
+      "light": 30,
+      "strange": 30
+     }
     },
     "dieselpunk": {
      "words": 0,
@@ -23171,16 +23779,16 @@
     }
    },
    "tones": {
-    "grand": 116,
+    "grand": 146,
     "plain": 70,
-    "grim": 89,
-    "light": 85,
-    "strange": 114
+    "grim": 119,
+    "light": 115,
+    "strange": 144
    },
    "kinds": {
-    "council": 18,
-    "faction": 18,
-    "secret": 23,
+    "council": 21,
+    "faction": 21,
+    "secret": 26,
     "rebels": 17,
     "league": 8,
     "agency": 15,
@@ -23735,7 +24343,7 @@
     "steampunk": {
      "words": 0,
      "shapes": 0,
-     "deferred": "7c"
+     "notOffered": "offered in fantasy worlds only: a court of spirits has no place in steampunk"
     },
     "dieselpunk": {
      "words": 0,
@@ -23807,7 +24415,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2818,
+   "rowCount": 2899,
    "cultures": {
     "general": {
      "words": 0,
@@ -24372,26 +24980,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 19,
-     "shapes": 4,
+     "words": 85,
+     "shapes": 19,
      "kinds": {
       "war": {
-       "words": 19,
-       "shapes": 4
+       "words": 85,
+       "shapes": 19
       },
       "merchant": {
-       "words": 19,
-       "shapes": 4
+       "words": 85,
+       "shapes": 19
       },
       "explore": {
-       "words": 19,
-       "shapes": 4
+       "words": 85,
+       "shapes": 19
       }
      },
      "tones": {
-      "grand": 23
-     },
-     "deferred": "7c"
+      "grand": 23,
+      "grim": 27,
+      "light": 27,
+      "strange": 27
+     }
     },
     "dieselpunk": {
      "words": 17,
@@ -24468,19 +25078,19 @@
    "tones": {
     "grand": 88,
     "plain": 41,
-    "grim": 91,
-    "light": 102,
-    "strange": 115
+    "grim": 118,
+    "light": 129,
+    "strange": 142
    },
    "kinds": {
-    "war": 136,
-    "merchant": 136,
-    "passenger": 136,
-    "explore": 136,
-    "working": 136,
-    "yacht": 136,
-    "raider": 136,
-    "sacred": 136
+    "war": 151,
+    "merchant": 151,
+    "passenger": 151,
+    "explore": 151,
+    "working": 151,
+    "yacht": 151,
+    "raider": 151,
+    "sacred": 151
    },
    "roster": {
     "localKeys": [
@@ -24519,7 +25129,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 1562,
+   "rowCount": 1643,
    "cultures": {
     "general": {
      "words": 0,
@@ -25055,12 +25665,14 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 19,
-     "shapes": 4,
+     "words": 85,
+     "shapes": 19,
      "tones": {
-      "grand": 23
-     },
-     "deferred": "7c"
+      "grand": 23,
+      "grim": 27,
+      "light": 27,
+      "strange": 27
+     }
     },
     "dieselpunk": {
      "words": 17,
@@ -25095,21 +25707,21 @@
    "tones": {
     "grand": 68,
     "plain": 41,
-    "grim": 75,
-    "light": 79,
-    "strange": 70
+    "grim": 102,
+    "light": 106,
+    "strange": 97
    },
    "kinds": {
-    "war": 129,
-    "merchant": 129,
-    "passenger": 129,
-    "explore": 129,
-    "working": 129,
-    "yacht": 129,
-    "raider": 129,
-    "sacred": 129,
-    "colony": 129,
-    "station": 129
+    "war": 144,
+    "merchant": 144,
+    "passenger": 144,
+    "explore": 144,
+    "working": 144,
+    "yacht": 144,
+    "raider": 144,
+    "sacred": 144,
+    "colony": 144,
+    "station": 144
    },
    "roster": {
     "localKeys": [
@@ -25149,7 +25761,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2722,
+   "rowCount": 2791,
    "cultures": {
     "general": {
      "words": 0,
@@ -25714,26 +26326,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 19,
-     "shapes": 1,
+     "words": 85,
+     "shapes": 4,
      "kinds": {
       "war": {
-       "words": 19,
-       "shapes": 1
+       "words": 85,
+       "shapes": 4
       },
       "transport": {
-       "words": 19,
-       "shapes": 1
+       "words": 85,
+       "shapes": 4
       },
       "explore": {
-       "words": 19,
-       "shapes": 1
+       "words": 85,
+       "shapes": 4
       }
      },
      "tones": {
-      "grand": 19
-     },
-     "deferred": "7c"
+      "grand": 19,
+      "grim": 22,
+      "light": 22,
+      "strange": 22
+     }
     },
     "dieselpunk": {
      "words": 17,
@@ -25810,20 +26424,20 @@
    "tones": {
     "grand": 54,
     "plain": 26,
-    "grim": 75,
-    "light": 84,
-    "strange": 75
+    "grim": 97,
+    "light": 106,
+    "strange": 97
    },
    "kinds": {
-    "war": 43,
-    "bomber": 43,
-    "airliner": 43,
-    "transport": 43,
-    "explore": 43,
-    "private": 43,
-    "working": 43,
-    "state": 43,
-    "raider": 43
+    "war": 46,
+    "bomber": 46,
+    "airliner": 46,
+    "transport": 46,
+    "explore": 46,
+    "private": 46,
+    "working": 46,
+    "state": 46,
+    "raider": 46
    },
    "roster": {
     "localKeys": [
@@ -25862,7 +26476,7 @@
    "land": false,
    "adapter": true,
    "noTables": false,
-   "rowCount": 2882,
+   "rowCount": 2951,
    "cultures": {
     "general": {
      "words": 0,
@@ -26427,26 +27041,28 @@
      "deferred": "7d"
     },
     "steampunk": {
-     "words": 19,
-     "shapes": 1,
+     "words": 85,
+     "shapes": 4,
      "kinds": {
       "locomotive": {
-       "words": 19,
-       "shapes": 1
+       "words": 85,
+       "shapes": 4
       },
       "war": {
-       "words": 19,
-       "shapes": 1
+       "words": 85,
+       "shapes": 4
       },
       "coach": {
-       "words": 19,
-       "shapes": 1
+       "words": 85,
+       "shapes": 4
       }
      },
      "tones": {
-      "grand": 19
-     },
-     "deferred": "7c"
+      "grand": 19,
+      "grim": 22,
+      "light": 22,
+      "strange": 22
+     }
     },
     "dieselpunk": {
      "words": 17,
@@ -26523,18 +27139,18 @@
    "tones": {
     "grand": 57,
     "plain": 25,
-    "grim": 66,
-    "light": 96,
-    "strange": 78
+    "grim": 88,
+    "light": 118,
+    "strange": 100
    },
    "kinds": {
-    "locomotive": 102,
-    "train": 102,
-    "war": 102,
-    "coach": 102,
-    "road": 102,
-    "wagon": 102,
-    "working": 102
+    "locomotive": 105,
+    "train": 105,
+    "war": 105,
+    "coach": 105,
+    "road": 105,
+    "wagon": 105,
+    "working": 105
    },
    "roster": {
     "localKeys": [
@@ -26597,7 +27213,7 @@
    },
    "roman": {
     "words": 2139,
-    "shapes": 716
+    "shapes": 719
    },
    "norse": {
     "words": 2139,
@@ -26633,35 +27249,35 @@
    },
    "slavic": {
     "words": 2016,
-    "shapes": 694
+    "shapes": 697
    },
    "french": {
     "words": 2072,
-    "shapes": 630
+    "shapes": 633
    },
    "iberian": {
     "words": 751,
-    "shapes": 346
+    "shapes": 349
    },
    "spanish": {
     "words": 2103,
-    "shapes": 620
+    "shapes": 623
    },
    "portuguese": {
     "words": 2048,
-    "shapes": 624
+    "shapes": 627
    },
    "greek-byzantine": {
     "words": 876,
-    "shapes": 370
+    "shapes": 373
    },
    "greek": {
     "words": 2045,
-    "shapes": 615
+    "shapes": 618
    },
    "byzantine": {
     "words": 2015,
-    "shapes": 610
+    "shapes": 613
    },
    "japanese": {
     "words": 2244,
@@ -26701,11 +27317,11 @@
    },
    "italian": {
     "words": 1967,
-    "shapes": 565
+    "shapes": 568
    },
    "dutch": {
     "words": 1990,
-    "shapes": 547
+    "shapes": 550
    },
    "turkic": {
     "words": 2041,
@@ -26749,13 +27365,13 @@
    }
   },
   "eras": {
-   "AN": 12758,
-   "MD": 16653,
-   "EM": 18334,
-   "ST": 17713,
-   "MO": 15921,
-   "NF": 970,
-   "IS": 1976
+   "AN": 12757,
+   "MD": 16650,
+   "EM": 18320,
+   "ST": 17580,
+   "MO": 15912,
+   "NF": 961,
+   "IS": 1964
   },
   "styles": {
    "high-fantasy": {
@@ -26771,8 +27387,8 @@
     "shapes": 708
    },
    "steampunk": {
-    "words": 122,
-    "shapes": 66
+    "words": 2481,
+    "shapes": 816
    },
    "dieselpunk": {
     "words": 68,
@@ -26784,11 +27400,11 @@
    }
   },
   "tones": {
-   "grand": 2151,
+   "grand": 2601,
    "plain": 822,
-   "grim": 2062,
-   "light": 1957,
-   "strange": 2122
+   "grim": 2610,
+   "light": 2504,
+   "strange": 2671
   }
  },
  "thinPools": [

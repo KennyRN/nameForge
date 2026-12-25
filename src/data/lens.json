@@ -904,7 +904,7 @@
   "MO"
  ],
  "styleLayer": {
-  "$comment": "Style tables brief §2, batch 7a-1: the shared style layer. With a style chosen, `share.default` of names take the style's own shapes (`share.general` with culture General); `share.modules` lowers it for the town modules, except in the styles of `share.fullShare` (batch 7b: the future's towns were already 60% science fiction shapes); the rest take the culture's own, with the style's words at ×`wordBoost`. A list with fewer than `fullAt` style shapes takes that fraction of the share, and the culture's patterns fill the rest. On the style route a word list with at least `wordsToFill` of the style's words draws only those. `marks` are the sorting rules for fantastic words that carry no `sty` list (the 5c `*` marks and the shared creatures): see docs/style-7a.md.",
+  "$comment": "Style tables brief §2, batch 7a-1: the shared style layer. With a style chosen, `share.default` of names take the style's own shapes (`share.general` with culture General); `share.modules` lowers it for the town modules, except in the styles of `share.fullShare` (batch 7b: the future's towns were already 60% science fiction shapes; batch 7c: steampunk's follow the brief's share); the rest take the culture's own, with the style's words at ×`wordBoost`. A list with fewer than `fullAt` style shapes takes that fraction of the share, and the culture's patterns fill the rest. On the style route a word list with at least `wordsToFill` of the style's words draws only those. `marks` are the sorting rules for fantastic words that carry no `sty` list (the 5c `*` marks and the shared creatures): see docs/style-7a.md.",
   "share": {
    "default": 0.6,
    "general": 0.85,
@@ -916,7 +916,8 @@
    },
    "fullShare": [
     "realistic",
-    "space-opera"
+    "space-opera",
+    "steampunk"
    ]
   },
   "fullAt": 4,
@@ -1159,6 +1160,11 @@
    "seaCharts": "the module has no future eras",
    "hyperspaceCharts": "no fantasy switch: the module offers no fantastic world",
    "supernaturalCourts": "offered in fantasy worlds only: a court of spirits has no place in space opera"
+  },
+  "steampunk": {
+   "starsSpace": "steampunk doesn't reach its eras",
+   "hyperspaceCharts": "steampunk doesn't reach its eras",
+   "supernaturalCourts": "offered in fantasy worlds only: a court of spirits has no place in steampunk"
   }
  },
  "styles": [
@@ -2450,6 +2456,9 @@
     "earlyModern": [
      "EM"
     ],
+    "steamAge": [
+     "ST"
+    ],
     "modern": [
      "MO"
     ],
@@ -3032,6 +3041,12 @@
      ],
      "style": "high-fantasy"
     },
+    "SP": {
+     "eras": [
+      "ST"
+     ],
+     "style": "steampunk"
+    },
     "MR": {
      "eras": [
       "MO"
@@ -3165,6 +3180,21 @@
     "sfjolly": [
      {
       "style": "space-opera"
+     }
+    ],
+    "stsmog": [
+     {
+      "style": "steampunk"
+     }
+    ],
+    "stcontraption": [
+     {
+      "style": "steampunk"
+     }
+    ],
+    "stgalvanic": [
+     {
+      "style": "steampunk"
      }
     ]
    },
@@ -4126,6 +4156,14 @@
    "genre": "fantasy"
   },
   {
+   "key": "steam age",
+   "label": "steam age",
+   "eras": [
+    "ST"
+   ],
+   "genre": "steam"
+  },
+  {
    "key": "industrial and modern",
    "label": "industrial and modern",
    "eras": [
@@ -4208,6 +4246,7 @@
   ],
   "bandRows": {
    "pre-industrial": "pre-industrial",
+   "steam age": "ST",
    "industrial and modern": "MO",
    "future": "future"
   },
@@ -4868,7 +4907,6 @@
   "styleCells": {
    "$comment": "Style tables brief §3, batch 7a-1: a style cell below target is deferred to the batch that writes the style's content. Realistic and low fantasy have no style targets.",
    "high-fantasy": "7a-2",
-   "steampunk": "7c",
    "contemporary-fantasy": "7d",
    "dieselpunk": "7d",
    "cyberpunk": "7d",

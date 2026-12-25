@@ -7,7 +7,9 @@ export const fantasyClosed = (culture: string | undefined): boolean => !!culture
 
 /** The options with fantasy off where the culture, or failing one the stored tradition, is closed to it. */
 export function withoutFantasy<T>(options: T): T {
-  const o = options as { culture?: unknown; tradition?: unknown; fantastic?: unknown };
+  const o = options as { culture?: unknown; tradition?: unknown; fantastic?: unknown; genre?: unknown };
   const named = [o.culture, o.tradition].filter((k): k is string => typeof k === "string");
-  return o.fantastic && named.some(fantasyClosed) ? ({ ...(options as object), fantastic: false } as T) : options;
+  // Batch 7c: the steampunk genre has no realistic side of its own, so it reads as the real modern world, which holds the steam age.
+  const steam = o.genre === "steam";
+  return (o.fantastic || steam) && named.some(fantasyClosed) ? ({ ...(options as object), fantastic: false, ...(steam ? { genre: "modern" } : {}) } as T) : options;
 }

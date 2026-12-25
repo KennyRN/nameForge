@@ -68,7 +68,7 @@ export const DEFAULT_GROUP_STATE: GroupSentenceState = {
   scale: "any",
 };
 
-export const GENRE_TEXT: Record<GroupGenre, string> = { fantasy: "fantasy", modern: "modern", scifi: "science fiction" };
+export const GENRE_TEXT: Record<GroupGenre, string> = { fantasy: "fantasy", steam: "steampunk", modern: "modern", scifi: "science fiction" };
 export const FANTASTIC_TEXT: Record<"fantasy" | "modern", [string, string]> = {
   fantasy: ["of historic or low fantasy", "of high or epic fantasy"],
   modern: ["as it really is", "of contemporary fantasy"],

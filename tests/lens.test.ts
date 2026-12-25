@@ -336,11 +336,10 @@ test("every era value in the data maps to lens eras", () => {
   assert.deepEqual(ROUTE_ERAS.map((e) => e.code), eraCodes);
   for (const code of eraCodes) assert.deepEqual(lensErasFor("routeNames", code), [code]);
   assert.deepEqual(lensErasFor("routeNames", "XX"), []);
-  // Realms: six eras, no steam age.
-  assert.deepEqual(REALM_ERAS.map((e) => (e as { key: string }).key), ["ancient", "medieval", "earlyModern", "modern", "nearFuture", "interstellar"]);
+  // Realms: the lens's seven eras, with a steam age of its own since batch 7c (style tables brief §6.3).
+  assert.deepEqual(REALM_ERAS.map((e) => (e as { key: string }).key), ["ancient", "medieval", "earlyModern", "steamAge", "modern", "nearFuture", "interstellar"]);
   const realmCovered = REALM_ERAS.flatMap((e) => lensErasFor("realms", (e as { key: string }).key));
-  assert.deepEqual(realmCovered, ["AN", "MD", "EM", "MO", "NF", "IS"]);
-  assert.ok(!realmCovered.includes("ST"), "the steam age is not covered");
+  assert.deepEqual(realmCovered, ["AN", "MD", "EM", "ST", "MO", "NF", "IS"]);
   // World named eras, by culture.
   for (const c of WORLD_CULTURES) for (const e of c.eras) assert.ok(lensErasFor("placeShapes", e.id, c.id).length > 0, `world ${c.id}/${e.id}`);
   assert.deepEqual(lensErasFor("placeShapes", "imperial", "roman"), ["AN"]);
@@ -376,8 +375,8 @@ test("vessel, spacecraft, aircraft and land vehicle technology codes all map to 
 
 test("every genre setting and vessel style in the data reads as a lens style", () => {
   const settings = Object.keys((groupData as unknown as { settings: { phrases: Record<string, string> } }).settings.phrases);
-  assert.deepEqual(settings, ["FL", "FH", "MR", "MF", "SF"]);
-  const expected: Record<string, [string, string]> = { FL: ["MD", "low-fantasy"], FH: ["MD", "high-fantasy"], MR: ["MO", "realistic"], MF: ["MO", "contemporary-fantasy"], SF: ["IS", "realistic"] };
+  assert.deepEqual(settings, ["FL", "FH", "MR", "MF", "SF", "SP"]);
+  const expected: Record<string, [string, string]> = { FL: ["MD", "low-fantasy"], FH: ["MD", "high-fantasy"], MR: ["MO", "realistic"], MF: ["MO", "contemporary-fantasy"], SF: ["IS", "realistic"], SP: ["ST", "steampunk"] };
   for (const s of settings) assert.deepEqual(lensStyleFor("mysticOrders", s), [{ style: expected[s][1], eras: [expected[s][0]] }], s);
   for (const era of (ROUTE_ERAS as unknown as { code: string; settings: string[] }[])) for (const s of era.settings) assert.ok(settings.includes(s), `route era ${era.code} setting ${s}`);
 

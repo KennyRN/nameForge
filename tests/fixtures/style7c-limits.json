@@ -1,0 +1,154 @@
+{
+ "adventureCompanies": {
+  "realisticShare": 20,
+  "steampunkPairs": 1
+ },
+ "armsNames": {
+  "realisticShare": 28,
+  "steampunkPairs": 0
+ },
+ "bookNames": {
+  "realisticShare": 53,
+  "steampunkPairs": 0
+ },
+ "buildingNames": {
+  "realisticShare": 3,
+  "steampunkPairs": 0
+ },
+ "calendarNames": {
+  "realisticShare": 30,
+  "steampunkPairs": 45
+ },
+ "coastsIslands": {
+  "realisticShare": 6,
+  "steampunkPairs": 0
+ },
+ "deityNames": {
+  "realisticShare": 15,
+  "steampunkPairs": 36
+ },
+ "desertNames": {
+  "realisticShare": 18,
+  "steampunkPairs": 21
+ },
+ "epithets": {
+  "realisticShare": 56,
+  "steampunkPairs": 0
+ },
+ "eventNames": {
+  "realisticShare": 53,
+  "steampunkPairs": 14
+ },
+ "familyNames": {
+  "realisticShare": 34,
+  "steampunkPairs": 0
+ },
+ "farmland": {
+  "realisticShare": 5,
+  "steampunkPairs": 0
+ },
+ "forestNames": {
+  "realisticShare": 9,
+  "steampunkPairs": 0
+ },
+ "grasslandNames": {
+  "realisticShare": 13,
+  "steampunkPairs": 0
+ },
+ "hillsValleys": {
+  "realisticShare": 5,
+  "steampunkPairs": 0
+ },
+ "innNames": {
+  "realisticShare": 2,
+  "steampunkPairs": 0
+ },
+ "lands": {
+  "realisticShare": 7,
+  "steampunkPairs": 0
+ },
+ "martialOrders": {
+  "realisticShare": 25,
+  "steampunkPairs": 0
+ },
+ "moneyNames": {
+  "realisticShare": 39,
+  "steampunkPairs": 1
+ },
+ "monumentNames": {
+  "realisticShare": 38,
+  "steampunkPairs": 0
+ },
+ "moorNames": {
+  "realisticShare": 7,
+  "steampunkPairs": 1
+ },
+ "mountainNames": {
+  "realisticShare": 8,
+  "steampunkPairs": 0
+ },
+ "mysticOrders": {
+  "realisticShare": 23,
+  "steampunkPairs": 0
+ },
+ "peoplesTongues": {
+  "realisticShare": 100,
+  "steampunkPairs": 0
+ },
+ "powerFactions": {
+  "realisticShare": 37,
+  "steampunkPairs": 0
+ },
+ "realms": {
+  "realisticShare": 5,
+  "steampunkPairs": 0
+ },
+ "riversInland": {
+  "realisticShare": 13,
+  "steampunkPairs": 0
+ },
+ "routeNames": {
+  "realisticShare": 12,
+  "steampunkPairs": 0
+ },
+ "sacredPlaces": {
+  "realisticShare": 4,
+  "steampunkPairs": 7
+ },
+ "seaCharts": {
+  "realisticShare": 7,
+  "steampunkPairs": 0
+ },
+ "seasLakes": {
+  "realisticShare": 10,
+  "steampunkPairs": 0
+ },
+ "skyNames": {
+  "realisticShare": 30,
+  "steampunkPairs": 39
+ },
+ "streetNames": {
+  "realisticShare": 2,
+  "steampunkPairs": 1
+ },
+ "titles": {
+  "realisticShare": 11,
+  "steampunkPairs": 0
+ },
+ "tradeGuilds": {
+  "realisticShare": 34,
+  "steampunkPairs": 0
+ },
+ "treasureNames": {
+  "realisticShare": 50,
+  "steampunkPairs": 0
+ },
+ "underworldGroups": {
+  "realisticShare": 25,
+  "steampunkPairs": 0
+ },
+ "wetlandNames": {
+  "realisticShare": 9,
+  "steampunkPairs": 1
+ }
+}

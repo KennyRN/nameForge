@@ -27,7 +27,7 @@ Targets: core 30 words and 10 shapes; second tier 12 and 4; local 4 and 1. Live 
 | moors and heaths | 72/23 + profile | 42/13 | 42/13 | 42/13 | 42/13 | 26/7 + profile | 30/13 + profile | 30/13 | 30/87 | 34/12 | 30/10 | 34/12 | 34/12 | 16/12 | 30/10 | 34/12 + profile | 34/12 | 34/12 | 16/12 + profile | 34/12 + profile | 32/10 | 32/10 | 14/10 + profile | 30/10 | 30/10 | 12/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 33/10 + profile | 31/10 + profile | excluded | 30/10 |
 | wetlands | 76/72 + profile | 45/14 | 45/110 | 45/14 | 45/38 | 28/8 + profile | 30/35 + profile | 30/35 | 30/42 | 34/11 | 30/10 | 34/11 | 35/11 | 16/11 | 30/10 | 34/11 + profile | 34/11 | 34/11 | 16/11 + profile | 34/11 + profile | 31/10 | 30/10 | 13/10 + profile | 30/10 | 30/10 | 12/10 + profile | 32/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 34/10 + profile | 34/10 + profile | 33/10 + profile | 33/10 + profile | 36/10 + profile | 33/10 + profile | 31/10 + profile | exempt (by design) | 30/10 |
 | grasslands | 75/75 + profile | 47/41 | 46/89 | 45/17 | 46/41 | 29/11 + profile | 31/62 + profile | 30/62 | 30/111 | 35/11 | 30/10 | 36/11 | 36/11 | 18/11 | 31/10 | 35/11 + profile | 35/11 | 34/11 | 17/11 + profile | 35/11 + profile | 32/10 | 32/10 | 15/10 + profile | 30/10 | 30/10 | 12/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 33/10 + profile | 34/10 + profile | 34/10 + profile | 33/10 + profile | 34/10 + profile | 33/10 + profile | 31/10 + profile | exempt (by design) | 30/10 |
-| lands and territories | 77/363 + profile | 47/41 | 47/113 | 47/17 | 47/41 | 29/11 + profile | 30/109 + profile | 30/109 | 30/141 | 31/10 | 30/10 | 32/10 | 32/10 | 14/10 | 31/10 | 31/10 + profile | 31/10 | 31/10 | 13/10 + profile | 31/10 + profile | 31/10 | 31/10 | 13/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | exempt (by design) | exempt (by design) | 30/10 |
+| lands and territories | 77/363 + profile | 47/41 | 47/113 | 47/17 | 47/41 | 29/11 + profile | 30/109 + profile | 30/109 | 30/141 | 31/13 | 30/13 | 32/13 | 32/13 | 14/13 | 31/13 | 31/13 + profile | 31/13 | 31/13 | 13/13 + profile | 31/13 + profile | 31/10 | 31/10 | 13/10 + profile | 30/10 | 30/10 | 12/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | exempt (by design) | exempt (by design) | 30/10 |
 | rivers and inland waters | 71/185 + profile | 41/55 | 41/127 | 41/31 | 41/55 | 23/25 + profile | 30/14 + profile | 30/14 | 30/133 | 31/10 | 30/10 | 31/10 | 31/10 | 13/10 | 30/10 | 31/10 + profile | 31/10 | 31/10 | 14/10 + profile | 31/10 + profile | 32/10 | 31/10 | 16/10 + profile | 30/10 | 30/10 | 12/10 + profile | 32/10 + profile | 31/10 + profile | 33/10 + profile | 32/10 + profile | 31/10 + profile | 35/10 + profile | 33/10 + profile | 32/10 + profile | 33/10 + profile | 31/10 + profile | exempt (by design) | exempt (by design) | 30/10 |
 | hills and valleys | 71/275 + profile | 41/49 | 41/97 | 41/25 | 41/49 | 23/19 + profile | 30/112 + profile | 30/112 | 30/141 | 32/10 | 30/10 | 32/10 | 32/10 | 14/10 | 30/10 | 32/10 + profile | 32/10 | 32/10 | 14/10 + profile | 32/10 + profile | 31/10 | 31/10 | 13/10 + profile | 30/10 | 30/10 | 12/10 + profile | 32/10 + profile | 31/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | 31/10 + profile | 30/10 + profile | 30/10 + profile | 32/10 + profile | 31/10 + profile | exempt (by design) | exempt (by design) | 30/10 |
 | farmland and countryside | 69/362 + profile | 40/40 | 39/112 | 39/16 | 39/40 | 21/10 + profile | 30/110 + profile | 30/110 | 30/138 | 31/10 | 30/10 | 32/10 | 32/10 | 14/10 | 30/10 | 31/10 + profile | 31/10 | 31/10 | 13/10 + profile | 31/10 + profile | 32/10 | 32/10 | 14/10 + profile | 30/10 | 30/10 | 12/10 + profile | 32/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 30/10 + profile | 31/10 + profile | 31/10 + profile | 31/10 + profile | 32/10 + profile | 32/10 + profile | exempt (by design) | exempt (by design) | 30/10 |
@@ -99,15 +99,15 @@ Era-restricted entries per module (target 12 per era the module offers). Land mo
 
 | module | AN | MD | EM | ST | MO | NF | IS |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| route names | 462 | 500 | 503 | 742 | 437 | 150 | 168 |
-| streets and districts | 351 | 365 | 354 | 662 | 272 | 70 | 68 |
-| inns and taverns | 349 | 365 | 361 | 629 | 246 | 26 | 26 |
-| buildings and landmarks | 372 | 400 | 391 | 647 | 254 | 40 | 40 |
-| monuments and statues | 433 | 427 | 385 | 607 | 257 | 33 | 31 |
+| route names | 462 | 500 | 503 | 616 | 437 | 150 | 168 |
+| streets and districts | 351 | 365 | 354 | 624 | 272 | 70 | 68 |
+| inns and taverns | 349 | 365 | 360 | 580 | 247 | 26 | 26 |
+| buildings and landmarks | 372 | 400 | 390 | 644 | 255 | 40 | 40 |
+| monuments and statues | 433 | 427 | 385 | 601 | 257 | 33 | 31 |
 | settlement names | 624 | 1355 | 988 | 1141 | 1168 | **0** | 885 |
 | settlement kit | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
 | events and eras | 220 | 302 | 304 | 240 | 253 | 28 | 31 |
-| money and coins | 363 | 526 | 525 | 465 | 404 | 165 | 168 |
+| money and coins | 363 | 526 | 525 | 459 | 404 | 165 | 168 |
 | calendars and festivals | 388 | 449 | 394 | 237 | 265 | **4** | **4** |
 | sky lore | 218 | 218 | 218 | 213 | 302 | **2** | **2** |
 | mountains (land) | 334 | 322 | 542 | 542 | 542 | **6** | **6** |
@@ -131,17 +131,17 @@ Era-restricted entries per module (target 12 per era the module offers). Land mo
 | arms and armour | 227 | 481 | 637 | 344 | 213 | **11** | **11** |
 | treasures and regalia | 231 | 448 | 351 | 223 | 233 | **11** | **11** |
 | books and writings | 251 | 533 | 412 | 226 | 216 | **8** | **8** |
-| realms and polities | 400 | 538 | 464 | **0** | 243 | 34 | 42 |
+| realms and polities | 399 | 535 | 452 | 18 | 232 | 25 | 30 |
 | peoples and tongues | 237 | 255 | 218 | 213 | 298 | **7** | **7** |
 | deities | 210 | 210 | 210 | 213 | 235 | 14 | 14 |
-| sacred places | 331 | 316 | 328 | 521 | 210 | **9** | **9** |
+| sacred places | 331 | 316 | 328 | 480 | 210 | **9** | **9** |
 | tribes and kin groups | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
-| faiths and mystic orders | 251 | 356 | 243 | 213 | 312 | **0** | 23 |
-| armies and martial orders | 229 | 441 | 407 | 268 | 232 | **0** | 12 |
-| thieves and the underworld | 213 | 454 | 547 | 305 | 265 | **0** | 22 |
-| guilds, companies, and trade | 219 | 491 | 433 | 218 | 235 | **0** | 15 |
-| adventurers and explorers | 212 | 493 | 495 | 247 | 233 | **0** | 19 |
-| powers and factions | 226 | 402 | 339 | 231 | 227 | **0** | **7** |
+| faiths and mystic orders | 251 | 356 | 243 | 250 | 312 | **0** | 23 |
+| armies and martial orders | 229 | 441 | 407 | 280 | 232 | **0** | 12 |
+| thieves and the underworld | 213 | 454 | 547 | 341 | 265 | **0** | 22 |
+| guilds, companies, and trade | 219 | 491 | 433 | 225 | 235 | **0** | 15 |
+| adventurers and explorers | 212 | 493 | 495 | 266 | 233 | **0** | 19 |
+| powers and factions | 226 | 402 | 339 | 238 | 227 | **0** | **7** |
 | supernatural courts and hosts | 273 | 349 | 210 | 210 | 302 | **0** | **0** |
 | ships and boats | 242 | 287 | 434 | 382 | 235 | 51 | 51 |
 | spacecraft and stations | **0** | **0** | **0** | **0** | **0** | 67 | 59 |
@@ -152,54 +152,54 @@ Style (words/shapes; target 16 and 4). A style counts only the shared entries ta
 
 | module | high or epic fantasy | contemporary fantasy | steampunk | dieselpunk | cyberpunk | post-apocalyptic | space opera |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| route names | 133/17 | 0/2 (deferred: 7d) | 0/7 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 139/40 |
-| streets and districts | 133/9 | 0/0 (deferred: 7d) | 21/10 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/25 |
-| inns and taverns | 142/15 | 2/0 (deferred: 7d) | 9/6 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 139/34 |
-| buildings and landmarks | 133/9 | 0/0 (deferred: 7d) | 18/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/25 |
-| monuments and statues | 133/18 | 0/0 (deferred: 7d) | 6/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/27 |
+| route names | 133/17 | 0/2 (deferred: 7d) | 152/28 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 139/40 |
+| streets and districts | 133/9 | 0/0 (deferred: 7d) | 173/28 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/25 |
+| inns and taverns | 142/15 | 2/0 (deferred: 7d) | 161/27 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 139/34 |
+| buildings and landmarks | 133/9 | 0/0 (deferred: 7d) | 170/24 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/25 |
+| monuments and statues | 133/18 | 0/0 (deferred: 7d) | 158/24 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/27 |
 | settlement names | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world |
 | settlement kit | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules | not offered: built from other modules |
-| events and eras | 24/9 | 0/0 (deferred: 7d) | 3/6 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/20 |
-| money and coins | 49/11 | 1/0 (deferred: 7d) | 9/5 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/25 |
-| calendars and festivals | 24/13 | 0/3 (deferred: 7d) | 0/2 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/22 |
-| sky lore | 16/7 | 0/1 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 123/14 |
-| mountains | 149/22 | 1/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/19 |
-| forests and woods | 149/16 | 1/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
-| deserts | 149/14 | 1/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
-| moors and heaths | 149/12 | 1/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
-| wetlands | 149/11 | 1/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
-| grasslands | 149/13 | 1/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
-| lands and territories | 142/15 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | not offered: the module has no future eras |
-| rivers and inland waters | 142/14 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
-| hills and valleys | 142/15 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
-| farmland and countryside | 142/15 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/18 |
-| stars and space | not offered: high fantasy doesn't reach its eras | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 147/37 |
-| seas and bays | 133/11 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
-| coasts and islands | 133/10 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
-| sea charts | 133/11 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | not offered: the module has no future eras |
-| hyperspace charts | not offered: high fantasy doesn't reach its eras | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | not offered: no fantasy switch: the module offers no fantastic world |
-| epithets and bynames | 107/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/9 |
-| titles and honourifics | 107/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/9 |
-| family names | 107/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 76/9 |
-| arms and armour | 30/25 | 1/10 (deferred: 7d) | 0/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 137/31 |
-| treasures and regalia | 25/22 | 0/11 (deferred: 7d) | 0/4 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/16 |
-| books and writings | 25/15 | 0/6 (deferred: 7d) | 0/2 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/12 |
-| realms and polities | 133/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/9 |
+| events and eras | 24/9 | 0/0 (deferred: 7d) | 155/24 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/20 |
+| money and coins | 49/11 | 1/0 (deferred: 7d) | 161/26 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/25 |
+| calendars and festivals | 24/13 | 0/3 (deferred: 7d) | 152/27 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/22 |
+| sky lore | 16/7 | 0/1 (deferred: 7d) | 144/16 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 123/14 |
+| mountains | 149/22 | 1/0 (deferred: 7d) | 152/19 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/19 |
+| forests and woods | 149/16 | 1/0 (deferred: 7d) | 152/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
+| deserts | 149/14 | 1/0 (deferred: 7d) | 152/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
+| moors and heaths | 149/12 | 1/0 (deferred: 7d) | 152/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
+| wetlands | 149/11 | 1/0 (deferred: 7d) | 152/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
+| grasslands | 149/13 | 1/0 (deferred: 7d) | 152/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
+| lands and territories | 142/15 | 0/0 (deferred: 7d) | 152/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | not offered: the module has no future eras |
+| rivers and inland waters | 142/14 | 0/0 (deferred: 7d) | 152/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
+| hills and valleys | 142/15 | 0/0 (deferred: 7d) | 152/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
+| farmland and countryside | 142/15 | 0/0 (deferred: 7d) | 120/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/18 |
+| stars and space | not offered: high fantasy doesn't reach its eras | 0/0 (deferred: 7d) | not offered: steampunk doesn't reach its eras | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 147/37 |
+| seas and bays | 133/11 | 0/0 (deferred: 7d) | 152/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
+| coasts and islands | 133/10 | 0/0 (deferred: 7d) | 152/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/18 |
+| sea charts | 133/11 | 0/0 (deferred: 7d) | 152/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | not offered: the module has no future eras |
+| hyperspace charts | not offered: high fantasy doesn't reach its eras | 0/0 (deferred: 7d) | not offered: steampunk doesn't reach its eras | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | not offered: no fantasy switch: the module offers no fantastic world |
+| epithets and bynames | 107/9 | 0/0 (deferred: 7d) | 116/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/9 |
+| titles and honourifics | 107/9 | 0/0 (deferred: 7d) | 120/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/9 |
+| family names | 107/9 | 0/0 (deferred: 7d) | 83/9 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 76/9 |
+| arms and armour | 30/25 | 1/10 (deferred: 7d) | 152/31 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 137/31 |
+| treasures and regalia | 25/22 | 0/11 (deferred: 7d) | 120/16 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/16 |
+| books and writings | 25/15 | 0/6 (deferred: 7d) | 120/14 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/12 |
+| realms and polities | 133/9 | 0/0 (deferred: 7d) | 176/18 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/9 |
 | peoples and tongues | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world |
-| deities | 20/6 | 0/0 (deferred: 7d) | 0/3 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 97/16 |
-| sacred places | 129/4 | 0/0 (deferred: 7d) | 0/2 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 97/8 |
+| deities | 20/6 | 0/0 (deferred: 7d) | 112/21 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 97/16 |
+| sacred places | 129/4 | 0/0 (deferred: 7d) | 112/12 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 97/8 |
 | tribes and kin groups | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world | not offered: no fantasy switch: the module offers no fantastic world |
-| faiths and mystic orders | 107/46 | 0/37 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/9 |
-| armies and martial orders | 107/21 | 0/12 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/9 |
-| thieves and the underworld | 107/34 | 0/36 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/9 |
-| guilds, companies, and trade | 107/9 | 0/15 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/9 |
-| adventurers and explorers | 81/28 | 0/19 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/9 |
-| powers and factions | 107/16 | 0/7 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/9 |
-| supernatural courts and hosts | 81/85 | 0/76 (deferred: 7d) | 0/0 (deferred: 7c) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | not offered: offered in fantasy worlds only: a court of spirits has no place in space opera |
-| ships and boats | 124/27 | 21/3 (deferred: 7d) | 19/4 (deferred: 7c) | 17/3 (deferred: 7d) | 0/0 (deferred: 7d) | 35/7 (deferred: 7d) | 133/28 |
-| spacecraft and stations | not offered: high fantasy doesn't reach its eras | 21/3 (deferred: 7d) | 19/4 (deferred: 7c) | 17/3 (deferred: 7d) | 0/0 (deferred: 7d) | 35/7 (deferred: 7d) | 133/28 |
-| aircraft and airships | 105/6 | 21/1 (deferred: 7d) | 19/1 (deferred: 7c) | 17/1 (deferred: 7d) | 0/0 (deferred: 7d) | 35/2 (deferred: 7d) | 133/6 |
-| land vehicles | 93/6 | 21/1 (deferred: 7d) | 19/1 (deferred: 7c) | 17/1 (deferred: 7d) | 0/0 (deferred: 7d) | 35/2 (deferred: 7d) | 119/5 |
+| faiths and mystic orders | 107/46 | 0/37 (deferred: 7d) | 152/46 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/9 |
+| armies and martial orders | 107/21 | 0/12 (deferred: 7d) | 120/21 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/9 |
+| thieves and the underworld | 107/34 | 0/36 (deferred: 7d) | 120/45 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/9 |
+| guilds, companies, and trade | 107/9 | 0/15 (deferred: 7d) | 152/16 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/9 |
+| adventurers and explorers | 81/28 | 0/19 (deferred: 7d) | 120/28 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 105/9 |
+| powers and factions | 107/16 | 0/7 (deferred: 7d) | 152/16 | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 131/9 |
+| supernatural courts and hosts | 81/85 | 0/76 (deferred: 7d) | not offered: offered in fantasy worlds only: a court of spirits has no place in steampunk | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | 0/0 (deferred: 7d) | not offered: offered in fantasy worlds only: a court of spirits has no place in space opera |
+| ships and boats | 124/27 | 21/3 (deferred: 7d) | 85/19 | 17/3 (deferred: 7d) | 0/0 (deferred: 7d) | 35/7 (deferred: 7d) | 133/28 |
+| spacecraft and stations | not offered: high fantasy doesn't reach its eras | 21/3 (deferred: 7d) | 85/19 | 17/3 (deferred: 7d) | 0/0 (deferred: 7d) | 35/7 (deferred: 7d) | 133/28 |
+| aircraft and airships | 105/6 | 21/1 (deferred: 7d) | 85/4 | 17/1 (deferred: 7d) | 0/0 (deferred: 7d) | 35/2 (deferred: 7d) | 133/6 |
+| land vehicles | 93/6 | 21/1 (deferred: 7d) | 85/4 | 17/1 (deferred: 7d) | 0/0 (deferred: 7d) | 35/2 (deferred: 7d) | 119/5 |
 
 ## 3. Module × tone
 
@@ -207,54 +207,54 @@ Tagged entries per tone (target 8 for grand, grim, light and strange; plain is t
 
 | module | grand | plain | grim | light | strange |
 | --- | --- | --- | --- | --- | --- |
-| route names | 92 | 25 | 87 | 85 | 85 |
-| streets and districts | 87 | 15 | 92 | 81 | 77 |
-| inns and taverns | 79 | 0 | 87 | 105 | 82 |
-| buildings and landmarks | 81 | 12 | 85 | 81 | 81 |
-| monuments and statues | 134 | 17 | 97 | 92 | 106 |
+| route names | 122 | 25 | 117 | 115 | 115 |
+| streets and districts | 117 | 15 | 122 | 111 | 107 |
+| inns and taverns | 109 | 0 | 117 | 135 | 112 |
+| buildings and landmarks | 111 | 12 | 115 | 111 | 111 |
+| monuments and statues | 164 | 17 | 127 | 122 | 136 |
 | settlement names | **0** | 0 | **0** | **0** | **0** |
 | settlement kit | **0** | 0 | **0** | **0** | **0** |
-| events and eras | 63 | 13 | 79 | 70 | 71 |
-| money and coins | 65 | 24 | 78 | 81 | 63 |
-| calendars and festivals | 68 | 13 | 65 | 64 | 65 |
-| sky lore | 56 | 1 | 56 | 52 | 62 |
-| mountains | 102 | 3 | 118 | 100 | 108 |
-| forests and woods | 92 | 3 | 120 | 100 | 103 |
-| deserts | 91 | 3 | 122 | 98 | 102 |
-| moors and heaths | 87 | 3 | 121 | 101 | 100 |
-| wetlands | 90 | 3 | 120 | 101 | 102 |
-| grasslands | 91 | 3 | 122 | 100 | 100 |
-| lands and territories | 40 | 3 | 39 | 34 | 37 |
-| rivers and inland waters | 93 | 8 | 101 | 87 | 88 |
-| hills and valleys | 87 | 3 | 95 | 85 | 84 |
-| farmland and countryside | 80 | 3 | 85 | 78 | 80 |
+| events and eras | 93 | 13 | 109 | 100 | 101 |
+| money and coins | 95 | 24 | 108 | 111 | 93 |
+| calendars and festivals | 98 | 13 | 95 | 94 | 95 |
+| sky lore | 84 | 1 | 84 | 80 | 90 |
+| mountains | 132 | 3 | 148 | 130 | 138 |
+| forests and woods | 122 | 3 | 150 | 130 | 133 |
+| deserts | 121 | 3 | 152 | 128 | 132 |
+| moors and heaths | 117 | 3 | 151 | 131 | 130 |
+| wetlands | 120 | 3 | 150 | 131 | 132 |
+| grasslands | 121 | 3 | 152 | 130 | 130 |
+| lands and territories | 70 | 3 | 69 | 64 | 68 |
+| rivers and inland waters | 123 | 8 | 131 | 117 | 118 |
+| hills and valleys | 117 | 3 | 125 | 115 | 114 |
+| farmland and countryside | 104 | 3 | 109 | 102 | 104 |
 | stars and space | 66 | 3 | 64 | 55 | 62 |
-| seas and bays | 98 | 16 | 101 | 88 | 94 |
-| coasts and islands | 86 | 17 | 99 | 92 | 80 |
-| sea charts | 71 | 21 | 77 | 72 | 71 |
+| seas and bays | 128 | 16 | 131 | 118 | 124 |
+| coasts and islands | 116 | 17 | 129 | 122 | 110 |
+| sea charts | 101 | 21 | 107 | 102 | 101 |
 | hyperspace charts | **2** | 8 | 9 | **2** | 13 |
-| epithets and bynames | 125 | 34 | 114 | 112 | 95 |
-| titles and honourifics | 61 | 1 | 60 | 58 | 60 |
-| family names | 60 | 6 | 57 | 70 | 56 |
-| arms and armour | 70 | 3 | 79 | 71 | 74 |
-| treasures and regalia | 79 | 19 | 57 | 51 | 69 |
-| books and writings | 56 | 8 | 56 | 54 | 60 |
-| realms and polities | 87 | 14 | 88 | 80 | 87 |
+| epithets and bynames | 148 | 34 | 137 | 135 | 118 |
+| titles and honourifics | 85 | 1 | 84 | 82 | 84 |
+| family names | 77 | 6 | 74 | 86 | 73 |
+| arms and armour | 102 | 3 | 111 | 103 | 106 |
+| treasures and regalia | 103 | 19 | 81 | 75 | 93 |
+| books and writings | 80 | 8 | 80 | 78 | 84 |
+| realms and polities | 123 | 14 | 124 | 116 | 123 |
 | peoples and tongues | **2** | 3 | **2** | **3** | **0** |
-| deities | 50 | 0 | 52 | 49 | 62 |
-| sacred places | 70 | 1 | 73 | 72 | 78 |
+| deities | 72 | 0 | 74 | 71 | 84 |
+| sacred places | 92 | 1 | 95 | 94 | 100 |
 | tribes and kin groups | **0** | 0 | **0** | **0** | **0** |
-| faiths and mystic orders | 156 | 62 | 113 | 97 | 167 |
-| armies and martial orders | 124 | 80 | 113 | 76 | 78 |
-| thieves and the underworld | 86 | 75 | 108 | 113 | 98 |
-| guilds, companies, and trade | 107 | 63 | 80 | 76 | 81 |
-| adventurers and explorers | 90 | 39 | 83 | 65 | 74 |
-| powers and factions | 116 | 70 | 89 | 85 | 114 |
+| faiths and mystic orders | 186 | 62 | 143 | 127 | 197 |
+| armies and martial orders | 148 | 80 | 137 | 100 | 102 |
+| thieves and the underworld | 110 | 75 | 132 | 137 | 122 |
+| guilds, companies, and trade | 137 | 63 | 110 | 106 | 111 |
+| adventurers and explorers | 114 | 39 | 107 | 89 | 98 |
+| powers and factions | 146 | 70 | 119 | 115 | 144 |
 | supernatural courts and hosts | 70 | 30 | 43 | 26 | 73 |
-| ships and boats | 88 | 41 | 91 | 102 | 115 |
-| spacecraft and stations | 68 | 41 | 75 | 79 | 70 |
-| aircraft and airships | 54 | 26 | 75 | 84 | 75 |
-| land vehicles | 57 | 25 | 66 | 96 | 78 |
+| ships and boats | 88 | 41 | 118 | 129 | 142 |
+| spacecraft and stations | 68 | 41 | 102 | 106 | 97 |
+| aircraft and airships | 54 | 26 | 97 | 106 | 97 |
+| land vehicles | 57 | 25 | 88 | 118 | 100 |
 
 ## 4. Module × region
 
@@ -285,52 +285,52 @@ Entries restricted to or multiplied for each British region (target 6), for the 
 
 Shapes open to every culture, per kind (target 6). A shape that names no kind counts for all of the module's kinds. A kind marked *delegated* takes its names from another engine, and one marked *closed* is drawn from a real closed system: neither is held to the target.
 
-- **route names**: road 171, trade 160, pilgrim 165, military 143, drove 142, sea 143, rail 106, motor 97, space 135
-- **streets and districts**: streets 73, squares 53, districts 251
-- **inns and taverns**: inn 211, tavern 207, eating 214, wayhouse 191, rest 194, club 198, bar 216
-- **buildings and landmarks**: defence 71, residence 71, faith 53, civic 46, crossing 54, water 47, works 56, learning 26, confinement 24, maritime 54
-- **monuments and statues**: cross 40, column 13, obelisk 12, arch 12, statue 42, stone 62, tomb 62, memorial 30, folly 39, **figure 2**
+- **route names**: road 178, trade 167, pilgrim 172, military 143, drove 142, sea 143, rail 106, motor 97, space 135
+- **streets and districts**: streets 79, squares 59, districts 257
+- **inns and taverns**: inn 218, tavern 214, eating 221, wayhouse 191, rest 194, club 198, bar 216
+- **buildings and landmarks**: defence 78, residence 78, faith 53, civic 53, crossing 54, water 47, works 56, learning 26, confinement 24, maritime 54
+- **monuments and statues**: cross 40, column 13, obelisk 12, arch 12, statue 49, stone 69, tomb 69, memorial 30, folly 39, **figure 2**
 - **settlement names**: hamlet 0 (delegated), village 0 (delegated), town 0 (delegated), city 0 (delegated), great 0 (delegated)
-- **events and eras**: war 31, battle 22, rebellion 10, treaty 8, crisis 8, migration 8, disaster 9, collapse 6, era 28
-- **money and coins**: coin 42, early 7, goods 7, paper 30, scrip 13, currency 33, nickname 6
-- **calendars and festivals**: month 34, day 24, festival 42, moon 8
-- **sky lore**: constellation 30, sign 0 (closed), light 29
-- **mountains**: range 74, peak 87, ridge 68, pass 61, gorge 101, valley 102, stream 94, river 56, tarn 88, ice 96, cave 102, settlement 28
-- **forests and woods**: forest 79, grove 75, clearing 74, ride 101, stream 87, river 57, pool 85, tree 94, walk 91, settlement 19
-- **deserts**: desert 84, dune 74, plain 27, rock 75, canyon 61, oasis 63, lake 23, route 59, landmark 66, settlement 19
-- **moors and heaths**: moor 70, hill 65, bog 76, clough 83, stream 76, pool 72, stone 61, track 81, settlement 15
-- **wetlands**: marsh 68, bog 60, swamp 40, reed 81, water 77, channel 73, isle 58, causeway 80, delta 83, settlement 14
-- **grasslands**: plain 64, down 62, meadow 104, heath 80, vale 45, stream 74, lake 71, track 86, landmark 74, settlement 17
-- **lands and territories**: country 16, shire 17, march 135, province 12, parish 16, folk 131
-- **rivers and inland waters**: river 0 (delegated), stream 90, spring 94, pool 96, lake 85, falls 81, riverland 137, cut 130
-- **hills and valleys**: hill 73, ridge 75, valley 73, combe 98, ravine 88, terrace 84, settlement 0 (delegated)
-- **farmland and countryside**: field 76, enclosure 67, farm 72, common 53, moot 91, works 100, settlement 0 (delegated)
+- **events and eras**: war 37, battle 28, rebellion 10, treaty 8, crisis 8, migration 8, disaster 9, collapse 6, era 34
+- **money and coins**: coin 49, early 7, goods 7, paper 37, scrip 13, currency 40, nickname 6
+- **calendars and festivals**: month 44, day 32, festival 49, moon 8
+- **sky lore**: constellation 38, sign 0 (closed), light 37
+- **mountains**: range 80, peak 94, ridge 74, pass 61, gorge 101, valley 102, stream 94, river 56, tarn 88, ice 96, cave 102, settlement 28
+- **forests and woods**: forest 85, grove 81, clearing 80, ride 101, stream 87, river 57, pool 85, tree 94, walk 91, settlement 19
+- **deserts**: desert 90, dune 80, plain 27, rock 81, canyon 61, oasis 63, lake 23, route 59, landmark 66, settlement 19
+- **moors and heaths**: moor 76, hill 71, bog 76, clough 83, stream 76, pool 72, stone 67, track 81, settlement 15
+- **wetlands**: marsh 74, bog 66, swamp 40, reed 81, water 77, channel 73, isle 64, causeway 80, delta 83, settlement 14
+- **grasslands**: plain 70, down 68, meadow 110, heath 80, vale 45, stream 74, lake 71, track 86, landmark 74, settlement 17
+- **lands and territories**: country 22, shire 23, march 135, province 12, parish 22, folk 131
+- **rivers and inland waters**: river 0 (delegated), stream 96, spring 94, pool 96, lake 91, falls 87, riverland 137, cut 130
+- **hills and valleys**: hill 79, ridge 81, valley 79, combe 98, ravine 88, terrace 84, settlement 0 (delegated)
+- **farmland and countryside**: field 82, enclosure 73, farm 78, common 53, moot 91, works 100, settlement 0 (delegated)
 - **stars and space**: world 42, orbit 56, star 34, nebula 35, expanse 47, station 0 (delegated)
-- **seas and bays**: ocean 23, sea 45, bay 48, inlet 45, strait 33, lake 45
-- **coasts and islands**: headland 71, cliff 107, beach 109, cove 66, island 75, coast 107
-- **sea charts**: bank 30, reef 29, deep 31, race 36, roads 32, channel 17
+- **seas and bays**: ocean 23, sea 51, bay 54, inlet 51, strait 33, lake 45
+- **coasts and islands**: headland 77, cliff 107, beach 109, cove 72, island 81, coast 107
+- **sea charts**: bank 36, reef 35, deep 31, race 36, roads 32, channel 23
 - **hyperspace charts**: waters 10, shore 17, shoal 21, deep 21, strait 14, current 29, calm 15, divide 19, weather 9
-- **epithets and bynames**: character 12, **body 3**, deeds 11, **beast 5**, mystic 11, **place 2**, **compound 3**, **nickname 1**, **dayName 1**
-- **titles and honourifics**: rank 10, office 13, style 10
-- **family names**: patronymic 12, occupational 10, place 11, **descriptive 1**, **inherited 0**, **clan 1**
-- **arms and armour**: sword 35, axe 29, spear 19, bow 26, mace 13, knife 25, shield 12, armour 23, gun 28, cannon 30
-- **treasures and regalia**: crown 26, ring 27, jewel 28, torc 10, cup 13, instrument 13, sceptre 13, banner 17, seat 17, bell 16, **relic 5**, mirror 15
-- **books and writings**: chronicle 28, lay 11, law 13, holy 8, lore 23, grimoire 16, paper 9, **log 1**
-- **realms and polities**: territorial 34, merchant 31, religious 39, military 40, colonial 33, outlaw 29, peoples 25, corporate 35
-- **deities**: deity 35, pantheon 27
-- **sacred places**: place 72
+- **epithets and bynames**: character 15, **body 3**, deeds 14, **beast 5**, mystic 14, **place 2**, **compound 3**, **nickname 1**, **dayName 1**
+- **titles and honourifics**: rank 13, office 16, style 13
+- **family names**: patronymic 15, occupational 13, place 14, **descriptive 1**, **inherited 0**, **clan 1**
+- **arms and armour**: sword 39, axe 33, spear 19, bow 30, mace 13, knife 29, shield 12, armour 27, gun 32, cannon 34
+- **treasures and regalia**: crown 30, ring 31, jewel 32, torc 10, cup 13, instrument 13, sceptre 13, banner 17, seat 17, bell 16, **relic 5**, mirror 15
+- **books and writings**: chronicle 32, lay 11, law 13, holy 8, lore 27, grimoire 20, paper 9, **log 1**
+- **realms and polities**: territorial 37, merchant 34, religious 42, military 43, colonial 36, outlaw 29, peoples 25, corporate 38
+- **deities**: deity 45, pantheon 35
+- **sacred places**: place 82
 - **tribes and kin groups**: regional 18, settlement 18, kin 18, dynasty 18, confederation 18, warband 18, migrant 18, frontier 18, sanctuary 18, moiety 18, occupational 18
-- **faiths and mystic orders**: esoteric 28, arcane 32, holy 18, cult 17, coven 14, school 7
-- **armies and martial orders**: unit 24, chivalric 24, mercenary 17, fleet 10, watch 10, raiders 7, **guardians 5**
-- **thieves and the underworld**: thieves 17, assassins 20, gang 20, syndicate 19, smugglers 12, crew 11
-- **guilds, companies, and trade**: craft 17, merchant 24, chartered 19, colonial 10, resource 9, league 9, industrial 9, bank 11, corp 8, union 7, caravan 9
-- **adventurers and explorers**: company 20, expedition 18, hunters 17
-- **powers and factions**: council 18, faction 18, secret 23, rebels 17, league 8, agency 15, house 7
+- **faiths and mystic orders**: esoteric 31, arcane 35, holy 21, cult 17, coven 14, school 7
+- **armies and martial orders**: unit 27, chivalric 27, mercenary 20, fleet 10, watch 10, raiders 7, **guardians 5**
+- **thieves and the underworld**: thieves 20, assassins 23, gang 23, syndicate 19, smugglers 12, crew 11
+- **guilds, companies, and trade**: craft 20, merchant 27, chartered 22, colonial 10, resource 9, league 9, industrial 9, bank 11, corp 8, union 7, caravan 9
+- **adventurers and explorers**: company 23, expedition 21, hunters 20
+- **powers and factions**: council 21, faction 21, secret 26, rebels 17, league 8, agency 15, house 7
 - **supernatural courts and hosts**: fey 15, blood 17, pack 17, spirit 12, undead 7, demon 11, celestial 6
-- **ships and boats**: war 136, merchant 136, passenger 136, explore 136, working 136, yacht 136, raider 136, sacred 136
-- **spacecraft and stations**: war 129, merchant 129, passenger 129, explore 129, working 129, yacht 129, raider 129, sacred 129, colony 129, station 129
-- **aircraft and airships**: war 43, bomber 43, airliner 43, transport 43, explore 43, private 43, working 43, state 43, raider 43
-- **land vehicles**: locomotive 102, train 102, war 102, coach 102, road 102, wagon 102, working 102
+- **ships and boats**: war 151, merchant 151, passenger 151, explore 151, working 151, yacht 151, raider 151, sacred 151
+- **spacecraft and stations**: war 144, merchant 144, passenger 144, explore 144, working 144, yacht 144, raider 144, sacred 144, colony 144, station 144
+- **aircraft and airships**: war 46, bomber 46, airliner 46, transport 46, explore 46, private 46, working 46, state 46, raider 46
+- **land vehicles**: locomotive 105, train 105, war 105, coach 105, road 105, wagon 105, working 105
 
 ## 6. Thin pools
 
@@ -1007,17 +1007,17 @@ Distinct entries across the reported modules; a shared pool counts once.
 | Norse | 2139 | 1165 |
 | Scandinavian | 2263 | 1226 |
 | German | 2222 | 1626 |
-| French | 2072 | 630 |
-| Dutch | 1990 | 547 |
-| Spanish | 2103 | 620 |
-| Portuguese | 2048 | 624 |
-| Iberian | 751 | 346 |
-| Italian | 1967 | 565 |
-| Roman | 2139 | 716 |
-| Greek | 2045 | 615 |
-| Byzantine | 2015 | 610 |
-| Greek and Byzantine | 876 | 370 |
-| Slavic | 2016 | 694 |
+| French | 2072 | 633 |
+| Dutch | 1990 | 550 |
+| Spanish | 2103 | 623 |
+| Portuguese | 2048 | 627 |
+| Iberian | 751 | 349 |
+| Italian | 1967 | 568 |
+| Roman | 2139 | 719 |
+| Greek | 2045 | 618 |
+| Byzantine | 2015 | 613 |
+| Greek and Byzantine | 876 | 373 |
+| Slavic | 2016 | 697 |
 | Turkic | 2041 | 565 |
 | Mongol | 2060 | 550 |
 | Turkic and Mongol steppe | 780 | 322 |
@@ -1056,19 +1056,19 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | era | entries |
 | --- | --- |
-| AN ancient | 12758 |
-| MD medieval | 16653 |
-| EM early modern | 18334 |
-| ST steam age | 17713 |
-| MO modern | 15921 |
-| NF near future | 970 |
-| IS interstellar | 1976 |
+| AN ancient | 12757 |
+| MD medieval | 16650 |
+| EM early modern | 18320 |
+| ST steam age | 17580 |
+| MO modern | 15912 |
+| NF near future | 961 |
+| IS interstellar | 1964 |
 
 | style | words | shapes |
 | --- | --- | --- |
 | high or epic fantasy | 2289 | 676 |
 | contemporary fantasy | 89 | 243 |
-| steampunk | 122 | 66 |
+| steampunk | 2481 | 816 |
 | dieselpunk | 68 | 8 |
 | cyberpunk | 0 | 0 |
 | post-apocalyptic | 140 | 18 |
@@ -1076,11 +1076,11 @@ Distinct entries across the reported modules; a shared pool counts once.
 
 | tone | entries |
 | --- | --- |
-| grand | 2151 |
+| grand | 2601 |
 | plain | 822 |
-| grim | 2062 |
-| light | 1957 |
-| strange | 2122 |
+| grim | 2610 |
+| light | 2504 |
+| strange | 2671 |
 
 
 ## Shared tables

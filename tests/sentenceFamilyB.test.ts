@@ -14,12 +14,14 @@ const link = (segments: unknown[], field: string) => segments.find((s) => typeof
 const family = (key: string) => GROUP_DATA.families.find((f) => f.key === key)!;
 const limits = { biomes: [], findBiome: () => undefined };
 const BANDS = ["pre-industrial", "industrial and modern", "future"];
+/** Batch 7c: the group and byname modules have a steam age, which is steampunk; the courts and the vessels have none. */
+const STEAM_BANDS = ["pre-industrial", "steam age", "industrial and modern", "future"];
 
-test("every group family's era link is the three bands, stored as the genre; the tradition link is untouched", () => {
+test("every group family's era link is its bands, stored as the genre; the tradition link is untouched", () => {
   for (const f of GROUP_DATA.families) {
     const segments = groupSentence(DEFAULT_GROUP_STATE, f);
     const era = link(segments, "era")!;
-    assert.deepEqual(era.choices.map((c) => c.id), f.key === "supernatural" ? BANDS.slice(0, 2) : BANDS, f.key);
+    assert.deepEqual(era.choices.map((c) => c.id), f.key === "supernatural" ? BANDS.slice(0, 2) : STEAM_BANDS, f.key);
     assert.equal(era.current, "pre-industrial");
     assert.equal(link(segments, "genre"), undefined, "no genre link any more");
     assert.equal(link(segments, "tradition")!.choices[0].id, "general", "the tribal tradition link stays");
@@ -38,6 +40,15 @@ test("the future: the world is science fiction or space opera (batch 7b); the sc
   assert.match(text, /of the future era, in a science fiction world at /);
 });
 
+test("batch 7c: the steam age band is steampunk, one fixed world, and a group and a byname run in it", () => {
+  const steam = chooseGroup(DEFAULT_GROUP_STATE, "era", "steam age", family("mystic"));
+  assert.equal(steam.genre, "steam");
+  const world = link(groupSentence(steam, family("mystic")), "fantastic")!;
+  assert.deepEqual([world.fixed, world.text], [true, "steampunk"]);
+  assert.match(groupSentence(steam, family("mystic")).map((s) => (typeof s === "string" ? s : s.text)).join(""), /of the steam age era, in a steampunk world/);
+  assert.equal(chooseByname(DEFAULT_BYNAME_STATE, "era", "steam age", "epithets").genre, "steam");
+});
+
 test("supernatural courts: a modern world is contemporary fantasy alone, and choosing it switches the fantastic world on", () => {
   const f = family("supernatural");
   const modern = chooseGroup(DEFAULT_GROUP_STATE, "era", "industrial and modern", f);
@@ -50,7 +61,7 @@ test("bynames: culture from the lens, era band and world replace the genre links
   for (const module of ["epithets", "titles", "familyNames"] as const) {
     const segments = bynameSentence(DEFAULT_BYNAME_STATE, module);
     assert.equal(link(segments, "genre"), undefined);
-    assert.deepEqual(link(segments, "era")!.choices.map((c) => c.id), BANDS);
+    assert.deepEqual(link(segments, "era")!.choices.map((c) => c.id), STEAM_BANDS);
     const culture = link(segments, "culture")!;
     assert.equal(culture.choices[0].id, "general");
     assert.ok(culture.choices.some((c) => c.heading === "British Isles"), "headed menu");
@@ -73,9 +84,9 @@ test("vehicles: era band and world links; technology and style stay; spacecraft'
   assert.equal(link(vesselSentence(defaultVesselState("aircraft"), "aircraft"), "fantastic")!.text, "realistic");
 });
 
-test("realms: the six eras as now; the world is read from the genre, and choosing an era sets the genre", () => {
+test("realms: seven eras, the steam age among them since batch 7c; the world is read from the genre, and choosing an era sets the genre", () => {
   const segments = realmSentence(DEFAULT_REALM_STATE, limits);
-  assert.deepEqual(link(segments, "era")!.choices.map((c) => c.id), ["ancient", "medieval", "earlyModern", "modern", "nearFuture", "interstellar"]);
+  assert.deepEqual(link(segments, "era")!.choices.map((c) => c.id), ["ancient", "medieval", "earlyModern", "steamAge", "modern", "nearFuture", "interstellar"]);
   assert.equal(link(segments, "genre"), undefined);
   const future = chooseRealm(DEFAULT_REALM_STATE, "era", "interstellar", () => undefined);
   assert.deepEqual([future.era, future.genre], ["interstellar", "scifi"]);

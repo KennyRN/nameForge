@@ -105,11 +105,14 @@ test("every module's culture menu is built from the lens headings, one entry per
 
 const FIELDS: LensField[] = ["culture", "era", "world", "region"];
 
+/** Batch 7c: the modules whose steam age band is a genre of its own. */
+const STEAM_GENRE = new Set(["mysticOrders", "martialOrders", "underworldGroups", "tradeGuilds", "adventureCompanies", "powerFactions", "epithets", "titles", "familyNames"]);
+
 function combos(m: string): Record<string, unknown>[] {
   const e = entryOf(m);
   const cultures = e.fields.culture ? rosterCultures(e.roster!).map((c) => c.key) : ["x"];
-  const eras = e.family === "A" ? ERA_CODES : e.ownEras ? ["ancient", "medieval", "earlyModern", "modern", "nearFuture", "interstellar"] : ["x"];
-  const genres = e.family === "B" ? ["fantasy", "modern", "scifi"] : ["x"];
+  const eras = e.family === "A" ? ERA_CODES : e.ownEras ? ["ancient", "medieval", "earlyModern", "steamAge", "modern", "nearFuture", "interstellar"] : ["x"];
+  const genres = e.family === "B" ? [...(STEAM_GENRE.has(m) ? ["steam"] : []), "fantasy", "modern", "scifi"] : ["x"];
   const regions = e.fields.region ? [undefined, ...REGION_CODES] : [undefined];
   const wheres = Object.values(e.region?.requires ?? {}).length ? ["home", "new"] : [undefined];
   const out: Record<string, unknown>[] = [];
@@ -158,7 +161,7 @@ test("every choice in every menu gives a state whose four values are ones the se
           // A colonial tradition offered as a culture at newly explored or settled lands (§7) is the one culture a roster doesn't list.
           if (roster && e.fields.culture) assert.ok(roster.has(String(next[e.fields.culture])) || ["german", "italian", "phoenician", "belgian", "hellenistic"].includes(String(next[e.fields.culture])), `${m}: ${field} “${c.id}” keeps a culture the module has`);
           if (e.family === "A" && e.fields.era) assert.ok(ERA_CODES.includes(String(next[e.fields.era])), `${m}: era stays a code`);
-          if (e.family === "B" && !e.ownEras) assert.ok(["fantasy", "modern", "scifi"].includes(String(next[e.fields.genre!])));
+          if (e.family === "B" && !e.ownEras) assert.ok(["fantasy", "steam", "modern", "scifi"].includes(String(next[e.fields.genre!])));
           if (e.fields.region && next[e.fields.region] !== undefined) assert.ok(REGION_CODES.includes(String(next[e.fields.region])), `${m}: region stays a code`);
           if (e.fields.fantastic) assert.equal(typeof next[e.fields.fantastic], "boolean");
         }
@@ -281,7 +284,14 @@ test("world: the table of §7.1, both ways, for every era and band", () => {
     assert.equal(future.fixed, true);
     assert.deepEqual(applyLensChoice("ships", stateOf("ships", { genre: "scifi", fantastic }), "world", "plain"), stateOf("ships", { genre: "scifi", fantastic }));
   }
-  // Family B has no steam age of its own: no steampunk.
+  // Batch 7c: the group and byname modules' steam age is steampunk, whatever the switch holds, and the modern band never offers it.
+  for (const fantastic of [false, true]) {
+    const steam = lensClause("powerFactions", stateOf("powerFactions", { genre: "steam", fantastic })).world!;
+    assert.deepEqual([steam.text, steam.fixed, steam.choices.length], ["steampunk", true, 1]);
+    assert.deepEqual(applyLensChoice("powerFactions", stateOf("powerFactions", { genre: "steam", fantastic }), "world", "fantastic"), stateOf("powerFactions", { genre: "steam", fantastic }));
+  }
+  // Realms' steam age has the steam age's two worlds.
+  assert.deepEqual(lensClause("realms", stateOf("realms", { era: "steamAge", genre: "modern" })).world!.choices.map((c) => c.label), ["realistic", "steampunk"]);
   assert.ok(!lensClause("powerFactions", stateOf("powerFactions", { genre: "modern", fantastic: true })).world!.choices.some((c) => c.label === "steampunk"));
   // Peoples and tongues have no switch, so no world link.
   assert.equal(lensClause("peoplesTongues", stateOf("peoplesTongues", {})).world, undefined);
@@ -296,8 +306,8 @@ test("era: runs, bands and their labels, and how choosing one stores an era", ()
   assert.deepEqual(labels("skyNames"), ["pre-industrial", "steam age", "modern", "future"]);
   assert.deepEqual(labels("deityNames"), ["ancient", "medieval", "early modern", "steam age", "modern", "future"]);
   assert.deepEqual(labels("mountainNames"), ["ancient", "medieval", "early modern", "steam age", "modern", "future"]);
-  assert.deepEqual(labels("powerFactions"), ["pre-industrial", "industrial and modern", "future"]);
-  assert.deepEqual(labels("realms"), ["ancient", "medieval", "early modern", "modern", "near future", "interstellar"]);
+  assert.deepEqual(labels("powerFactions"), ["pre-industrial", "steam age", "industrial and modern", "future"]);
+  assert.deepEqual(labels("realms"), ["ancient", "medieval", "early modern", "steam age", "modern", "near future", "interstellar"]);
   // Choosing a run keeps the stored era if the run holds it; otherwise medieval if it does; otherwise the run's first.
   const peoples = (era: string) => stateOf("peoplesTongues", { era });
   assert.equal(lensClause("peoplesTongues", peoples("ST")).era!.current, "ST");

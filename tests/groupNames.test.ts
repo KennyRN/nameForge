@@ -6,6 +6,7 @@ import {
   canFront,
   generateGroupNames,
   GROUP_DATA,
+  inSetting,
   GROUP_FAMILIES,
   GROUP_SETTINGS,
   GROUP_TAGS,
@@ -30,6 +31,7 @@ const SETTING_OPTIONS: Record<GroupSetting, { genre: GroupGenre; fantastic: bool
   FH: { genre: "fantasy", fantastic: true },
   MR: { genre: "modern", fantastic: false },
   MF: { genre: "modern", fantastic: true },
+  SP: { genre: "steam", fantastic: true },
   SF: { genre: "scifi", fantastic: false },
 };
 const settingsOf = (family: string) => GROUP_SETTINGS.filter((s) => GROUP_FAMILIES.find((f) => f.key === family)!.types.some((t) => t.settings.includes(s)));
@@ -84,11 +86,11 @@ test("group names: every shape token resolves and every weight is positive", () 
 
 test("group names: every type has shapes in its settings, and front types have front shapes there", () => {
   for (const f of GROUP_FAMILIES) for (const t of f.types) for (const s of t.settings) {
-    assert.ok(t.shapes.some((sh) => !sh.s || sh.s.includes(s)), `${t.key} in ${s}`);
+    assert.ok(t.shapes.some((sh) => inSetting(sh.s, s)), `${t.key} in ${s}`);
     if (!t.front) continue;
     const front = GROUP_DATA.fronts[t.front];
     assert.ok(front, `${t.key}: ${t.front}`);
-    assert.ok([...front.shapes, ...(front.typeShapes?.[t.key] ?? [])].some((sh) => !sh.s || sh.s.includes(s)), `${t.key} front in ${s}`);
+    assert.ok([...front.shapes, ...(front.typeShapes?.[t.key] ?? [])].some((sh) => inSetting(sh.s, s)), `${t.key} front in ${s}`);
   }
 });
 
@@ -607,7 +609,9 @@ test("companies: the trade family's eleven types, label and any phrase", () => {
   for (const [, key, menu, sentence, settings, weight, person, commodity] of rows) {
     const t = TRADE.types.find((x) => x.key === key)!;
     assert.deepEqual([t.menu, t.sentence, t.weight, t.person, !!t.commodity], [menu, sentence, Number(weight), person, commodity === "yes"], key);
-    assert.deepEqual(t.settings, CODES[settings] ?? GROUP_SETTINGS, key);
+    // Batch 7c: steampunk offers every type that the real modern world has, but for the present day's corporation.
+    const steam = key !== "corp";
+    assert.deepEqual(t.settings, CODES[settings] ? GROUP_SETTINGS.filter((s) => (s === "SP" ? steam && CODES[settings]!.includes("MR") : CODES[settings]!.includes(s))) : GROUP_SETTINGS, key);
   }
 });
 
@@ -664,7 +668,7 @@ test("companies: every §4.7 series anchor names a token in its shape", () => {
  * 4 frontiers, 9 new lands and three "[place]" names; industrial formal shapes in the past give
  * "[place] Industrial Syndicate/Consortium" and "[place] Canal/Water Works/Turnpike Company". */
 const PLACEHOLDER_CEILINGS: Record<string, number> = {
-  ...Object.fromEntries(["FL", "FH", "MR", "MF"].map((s) => [`colonial ${s} everyday`, 16])),
+  ...Object.fromEntries(["FL", "FH", "SP", "MR", "MF"].map((s) => [`colonial ${s} everyday`, 16])),
   "industrial FL formal": 5,
   "industrial FH formal": 5,
 };

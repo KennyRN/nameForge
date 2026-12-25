@@ -20,8 +20,8 @@ const PLAIN_LAYER = new Map<string, string>(LENS.worlds.rows.filter((r) => r.key
 /** The style of a world in an era: a fantastic world's own, science fiction's in a plain future one, and undefined in any other plain world. */
 export const styleFor = (era: string | undefined, fantastic: boolean | undefined): string | undefined => (era ? (fantastic ? BY_ERA : PLAIN_LAYER).get(era) : undefined);
 
-/** Batch 7b: where a genre's names are drawn, for the modules that store a genre and not an era (a setting code: FH is high fantasy, SF the future in either world; the rest take no style layer). */
-export const settingWhere = (setting: string, fantastic: boolean | undefined): { era: string; fantastic: boolean } => (setting === "SF" ? { era: "IS", fantastic: !!fantastic } : { era: "MD", fantastic: setting === "FH" });
+/** Batch 7b: where a genre's names are drawn, for the modules that store a genre and not an era (a setting code: FH is high fantasy, SF the future in either world, SP steampunk; the rest take no style layer). */
+export const settingWhere = (setting: string, fantastic: boolean | undefined): { era: string; fantastic: boolean } => (setting === "SF" ? { era: "IS", fantastic: !!fantastic } : setting === "SP" ? { era: "ST", fantastic: true } : { era: "MD", fantastic: setting === "FH" });
 
 /** The one style of a list of eras (a genre's, or a craft's technology level): the modern era's before the steam age's, as the modern genre is labelled. */
 export function styleForEras(eras: readonly string[] | undefined): string | undefined {

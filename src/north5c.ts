@@ -139,7 +139,7 @@ export function tagOk(tag: string | undefined, ctx: DrawCtx | undefined, word = 
   return true;
 }
 /** The eras a genre reads as, for the modules whose engine has no era of its own (5d §14.1). */
-export const GENRE_ERAS: Readonly<Record<string, readonly string[]>> = { fantasy: ["AN", "MD", "EM"], modern: ["ST", "MO"], scifi: ["NF", "IS"] };
+export const GENRE_ERAS: Readonly<Record<string, readonly string[]>> = { fantasy: ["AN", "MD", "EM"], steam: ["ST"], modern: ["ST", "MO"], scifi: ["NF", "IS"] };
 /** The rank of a pair for a sex. */
 const rankOf = (pair: [string, string], sex: "male" | "female"): string => (sex === "female" ? pair[1] : pair[0]);
 /** `{Graf/Graefin}` in a native form: the man's and the woman's. */
