@@ -6,7 +6,7 @@
 // group names, dynasties from realms, and the settings and rendering from inns. No Obsidian imports.
 
 import { breaksDialRules, peopleCultureOf, withDials, fillDialsOf, type Dials } from "../dials";
-import { rollStyle, withoutStyle } from "../styleLayer";
+import { type Fantastic, rollStyle, withoutStyle } from "../styleLayer";
 import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
@@ -125,7 +125,7 @@ export interface BuildingOptions {
   /** §11: Any limited to these kinds (back-links). */
   kinds?: BuildingKind[];
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   region?: string;
   setting?: InnSetting;
   tone?: GroupToneChoice;
@@ -302,7 +302,7 @@ interface Setup {
   rng: () => number;
   culture: RouteCulture;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   setting: GroupSetting;
   settingKey: InnSetting;
   mode: GroupPeople;
@@ -355,7 +355,7 @@ export function buildingKindWeights(o: Pick<BuildingOptions, "culture" | "era" |
 function setup(options: BuildingOptions, seed = 0): Setup {
   const culture = findRouteCulture(options.culture) ?? findRouteCulture("norman-british")!;
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
-  const fantastic = !!options.fantastic;
+  const fantastic = (options.fantastic ?? false);
   const settingKey: InnSetting = INN_SETTINGS.some((s) => s.key === options.setting) ? options.setting! : "anywhere";
   const settingInfo = INN_SETTINGS.find((s) => s.key === settingKey)!;
   return {
@@ -454,7 +454,7 @@ function generateBuildingNamesUnmended(options: BuildingOptions): BuildingBatch 
     build,
     founderUses: BUILDING_DATA.series.founderUses,
     keyed: ["q:"],
-    spread: new WordSpread(count, { era, fantastic: !!options.fantastic }),
+    spread: new WordSpread(count, { era, fantastic: (options.fantastic ?? false) }),
   });
   if (names.length < count) notices.push(`Only ${names.length} names could be generated.`);
   return { names, seed, notices };
@@ -465,7 +465,7 @@ function generateBuildingNamesUnmended(options: BuildingOptions): BuildingBatch 
 export function buildingName(o: {
   culture?: string;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   region?: string;
   people?: GroupPeople;
   kinds: BuildingKind[];

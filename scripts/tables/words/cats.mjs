@@ -102,7 +102,7 @@ const RULES = [
   [/^innDescription$|^grimCoast$|^moodOf$/, "quality"],
   [/^innLocation$|^innHome$|^lightPlace$|^bookPlace$/, "place"],
   [/^innFable$|^streetSteampunk$|^bookOpening$/, "fixed"],
-  [/^(hf|so|sf|st)Mark$|^sfCode$|^bookSecret$|^innWorn$/, "object"],
+  [/^(hf|so|sf|st|cf|dp|cp|pa)Mark$|^sfCode$|^bookSecret$|^innWorn$/, "object"],
   [/^kenning(First|Second)$/, "kenning"],
   [/^thingGiven$/, "nickname"],
   [/^romanRoadNomen$/, "nomen"],

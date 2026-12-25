@@ -7,6 +7,7 @@ import { sweepEveryModule } from "./helpers/everyModule";
 import { generateSettlementNames } from "../src/settlement/names";
 import { WORLD_CULTURES } from "../src/world/engine";
 import { foreignGod } from "../src/sixD";
+import { isBritish } from "../src/styleFaults";
 import { STACKED_POSSESSIVES } from "../src/grammarFix";
 
 const SPACE_MODULES = new Set(["starsSpace", "hyperspaceCharts", "spacecraft"]);
@@ -42,10 +43,10 @@ const sweep = () => {
   const outside = new Map<string, number>();
   const { modules, runs } = sweepEveryModule([1, 2, 3], (module, culture, text, era) => {
     // Real gods: another culture's god never stands in a culture's names. Vesta, Ceres and Helios are space names in the space modules and the near-future and interstellar eras only.
-    // "Mercury" ends a newspaper's name: an ordinary newspaper word for the seven below; the other cultures' uses are listed in second-tier-tables-brief.md §15 for brief 7.
+    // "Mercury" ends a newspaper's name: an ordinary newspaper word for the British cultures and American, and no other culture's paper has it (style tables brief §6.5, batch 7d).
     let checked = text;
     if (SPACE_MODULES.has(module) || ["NF", "IS", "scifi"].includes(era ?? "")) checked = checked.replace(/\b(?:Vesta|Ceres|Helios)\b/g, " ");
-    if (module === "bookNames") checked = checked.replace(/\bMercury(?= and Sentinel$|$)/, " ");
+    if (module === "bookNames" && (isBritish(culture) || culture === "american")) checked = checked.replace(/\bMercury(?= and Sentinel$|$)/, " ");
     if (foreignGod(checked, culture)) {
       const list = inBatch.get("anotherCulturesGod") ?? [];
       inBatch.set("anotherCulturesGod", list);

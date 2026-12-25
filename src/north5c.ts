@@ -3,7 +3,7 @@
 // groups, the bynames modules, realms, peoples and tongues, ships, aircraft and land vehicles. A culture's own frames take
 // `SIGNATURE_SHARE` of a batch's names (§11.3); the rest come from the module's own draw. No Obsidian imports.
 
-import { isStyled, markedStyles, STYLE_LAYER, styleForEras } from "./styleLayer";
+import { type Fantastic, isStyled, markedStyles, STYLE_LAYER, styleForEras } from "./styleLayer";
 import { hashText } from "./sixD";
 import north from "./data/north5c.json";
 import north5d from "./data/north5d.json";
@@ -94,7 +94,7 @@ export interface DrawCtx {
   /** 5d §14.3: the kind of name drawn (a calendar's month or festival, a sky's constellation): a frame written for one kind is drawn only for it. */
   kind?: string;
   eras?: readonly string[];
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   /** Style tables brief §2: a draw with no style of its own to hold to (peoples, tribes, supernatural courts), which takes every fantastic word. */
   anyStyle?: boolean;
   sex?: "male" | "female";
@@ -127,7 +127,7 @@ export function readTag(tag: string | undefined): { eras: string[] | null; h: bo
   return r;
 }
 /** The one style a context draws, where it has eras to say it; none for a draw that takes every style's words (`anyStyle`). */
-const contextStyle = (ctx: DrawCtx | undefined): string | undefined => (ctx?.fantastic && !ctx.anyStyle ? styleForEras(ctx.eras) : undefined);
+const contextStyle = (ctx: DrawCtx | undefined): string | undefined => (ctx?.fantastic && !ctx.anyStyle ? styleForEras(ctx.eras, ctx.fantastic) : undefined);
 /** Whether a tagged entry may be drawn in a context: a fantastic one only in a fantastic setting of one of its styles, an era one only where its eras meet the context's (unknown eras filter nothing). */
 export function tagOk(tag: string | undefined, ctx: DrawCtx | undefined, word = ""): boolean {
   if (!tag) return true;

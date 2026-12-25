@@ -30,12 +30,12 @@ test("every group family's era link is its bands, stored as the genre; the tradi
   }
 });
 
-test("the future: the world is science fiction or space opera (batch 7b); the scale link follows it", () => {
+test("the future: the world is science fiction or space opera (batch 7b), cyberpunk or post-apocalyptic (batch 7d); the scale link follows it", () => {
   const sciFi = groupSentence({ ...DEFAULT_GROUP_STATE, genre: "scifi" }, family("mystic"));
   const world = link(sciFi, "fantastic")!;
   assert.equal(world.fixed, undefined);
   assert.equal(world.text, "science fiction");
-  assert.deepEqual(world.choices.map((c) => c.label), ["science fiction", "space opera"]);
+  assert.deepEqual(world.choices.map((c) => c.label), ["science fiction", "space opera", "cyberpunk", "post-apocalyptic"]);
   const text = sciFi.map((s) => (typeof s === "string" ? s : s.text)).join("");
   assert.match(text, /of the future era, in a science fiction world at /);
 });

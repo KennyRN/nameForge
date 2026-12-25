@@ -3,13 +3,14 @@
 // and places, ‹each one separate›". The words link shows for cultures with loan forms. Built as segments
 // like the events sentence. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { lensCultureLabel } from "../lens";
 import { registerRoster } from "../lensRosters";
 import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
 import { lensClause } from "../lensView";
 import { type GroupPeople, type GroupToneChoice, GROUP_TONES, TONE_PHRASES } from "../groups/engine";
 import { ROUTE_ERAS, routeEraLabel, type RouteEra } from "../routes/engine";
-import { fantasticWords } from "../routes/sentence";
+import { fantasticWord } from "../routes/sentence";
 import {
   findMoneyCulture,
   findMoneyKind,
@@ -34,7 +35,7 @@ export interface MoneySentenceState {
   /** A kind key; undefined is Any. */
   kind?: MoneyKind;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   value: MoneyValue;
   words: MoneyWords;
   tone: GroupToneChoice;
@@ -209,7 +210,7 @@ export function moneyHistoryLabel(state: MoneySentenceState): string {
     ...(kind ? [kind.plural] : []),
     ...(showsMoneyValue(state) && state.value !== "any" ? [VALUE_LABEL[state.value]] : []),
     ...(showsMoneyWords(state) && state.words === "loanwords" ? ["loanwords"] : []),
-    ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...(state.fantastic ? [fantasticWord(state.era, state.fantastic)] : []),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(showsMoneySeries(state) && state.series === "coinage" ? ["one coinage"] : []),
     ...(showsMoneySeries(state) && state.series === "values" ? ["one coinage with values"] : []),

@@ -3,6 +3,7 @@
 // words as variants›, ‹of any tone›, with ‹placeholders for› people and places, ‹each one separate›".
 // Built as segments like the route sentence. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { offeredExtras } from "../tableData";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { chooseMix, isMixField, mixHistory, type MixField, type MixState, extrasClause } from "../mixSentence";
@@ -14,7 +15,7 @@ import { regionPhrase } from "../colonialSentence";
 import { type GroupPeople, type GroupToneChoice, GROUP_TONES, TONE_PHRASES } from "../groups/engine";
 import { PLACE_SHAPE_REGIONS } from "../placeShapes";
 import { findRouteCulture, ROUTE_CULTURES, ROUTE_ERAS, routeEraLabel, type RouteEra } from "../routes/engine";
-import { fantasticWords, routeRegionText, showsRegion, showsRouteRegion } from "../routes/sentence";
+import { fantasticWord, routeRegionText, showsRegion, showsRouteRegion } from "../routes/sentence";
 import { functionsForSize, kindsForSize, sizeLabel, STREET_ANY, STREET_FUNCTIONS, STREET_KINDS, STREET_SIZES, type StreetDialect, type StreetKind, type StreetSize } from "./engine";
 
 export interface StreetSentenceState extends MixState {
@@ -24,7 +25,7 @@ export interface StreetSentenceState extends MixState {
   /** A district function key; undefined is any. */
   function?: string;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   region?: string;
   size: StreetSize;
   dialect: StreetDialect;
@@ -216,7 +217,7 @@ export function streetHistoryLabel(state: StreetSentenceState): string {
     ...(kind ? [kind.plural] : []),
     sizeLabel(state.size, state.era),
     ...(state.region && showsRouteRegion(state) ? [regionPhrase(state.region)] : []),
-    ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...(state.fantastic ? [fantasticWord(state.era, state.fantastic)] : []),
     ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["one town"] : []),

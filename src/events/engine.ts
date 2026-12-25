@@ -5,7 +5,7 @@
 // from realms, epithets from bynames, colours and numbers from group names. No Obsidian imports.
 
 import { WordSpread } from "../styleFaults";
-import { isFantasticEntry, markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
+import { type Fantastic, isFantasticEntry, markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -116,7 +116,7 @@ export interface EventOptions {
   culture?: string;
   kind?: EventKind;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   scale?: EventScale;
   tone?: GroupToneChoice;
   people?: GroupPeople;
@@ -161,7 +161,7 @@ interface Ctx {
   culture: RouteCulture;
   era: RouteEra;
   setting: GroupSetting;
-  fantastic: boolean;
+  fantastic: Fantastic;
   mode: GroupPeople;
   tone: GroupToneChoice;
   catalogue: BiomeCatalogue;
@@ -421,11 +421,11 @@ function generateEventNamesUnmended(options: EventOptions): EventBatch {
   const block = eventBlockSet(options.safeguards);
   const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(bare(text)) && !breaksEventWords(text) && withinCap(text, EVENT_DATA.cap) && (options.people !== "invented" || noBracket(text));
   // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
-  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: (options.fantastic ?? false) });
   for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, "eventNames", requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: eventCapitals(text), shape: "signature" }) }),
+    names: applySignature(batch.names, "eventNames", requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: (options.fantastic ?? false) }, set: (n, text) => ({ ...n, text: eventCapitals(text), shape: "signature" }) }),
   };
 }
 
@@ -439,7 +439,7 @@ function generateEventNamesCore(options: EventOptions): EventBatch {
   // Brief 5d: the newer culture keys read the legacy key's tables (`engineAlias`).
   const culture = findRouteCulture(engineCulture(options.culture ?? "")) ?? findRouteCulture("norman-british")!;
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
-  const fantastic = !!options.fantastic;
+  const fantastic = (options.fantastic ?? false);
   const scale: EventScale = EVENT_SCALES.some((s) => s.key === options.scale) ? options.scale! : "realm";
   const mode = options.people ?? "placeholders";
   const count = Math.max(0, Math.floor(options.count));

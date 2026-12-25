@@ -45,15 +45,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -76,7 +81,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -99,15 +106,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -155,15 +167,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -211,15 +228,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -267,15 +289,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -298,7 +325,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -321,15 +350,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -433,15 +467,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -475,7 +514,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -498,15 +539,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -559,7 +605,9 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -590,7 +638,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -613,15 +663,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -658,7 +713,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -681,15 +738,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -727,7 +789,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -750,15 +814,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -795,7 +864,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -818,15 +889,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -863,7 +939,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -886,15 +964,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -932,7 +1015,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -955,15 +1040,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -1020,7 +1110,9 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -1057,7 +1149,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -1080,15 +1174,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -1125,7 +1224,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -1148,15 +1249,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -1194,7 +1300,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -1217,15 +1325,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    },
    "colonial": {
@@ -1326,15 +1439,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1381,15 +1499,21 @@
      "fantastic"
     ],
     "MO": [
-     "plain"
+     "plain",
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1412,7 +1536,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -1435,15 +1561,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1466,7 +1597,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -1489,15 +1622,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1520,7 +1658,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -1543,15 +1683,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1574,7 +1719,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -1596,15 +1743,21 @@
      "fantastic"
     ],
     "MO": [
-     "plain"
+     "plain",
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1627,7 +1780,9 @@
      "MO"
     ],
     [
-     "NF",
+     "NF"
+    ],
+    [
      "IS"
     ]
    ],
@@ -1650,15 +1805,20 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1700,15 +1860,19 @@
     ],
     "MO": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "NF": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ],
     "IS": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1777,11 +1941,15 @@
     ],
     "industrial and modern": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "future": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1803,11 +1971,15 @@
     ],
     "industrial and modern": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "future": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1829,11 +2001,15 @@
     ],
     "industrial and modern": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "future": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1855,11 +2031,15 @@
     ],
     "industrial and modern": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "future": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1881,11 +2061,15 @@
     ],
     "industrial and modern": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "future": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1907,11 +2091,15 @@
     ],
     "industrial and modern": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "future": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1950,11 +2138,15 @@
     ],
     "industrial and modern": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "future": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ]
    }
   },
@@ -1976,11 +2168,15 @@
     ],
     "industrial and modern": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "future": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ]
    }
   },
@@ -2002,11 +2198,15 @@
     ],
     "industrial and modern": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "future": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ]
    }
   },
@@ -2106,11 +2306,16 @@
      "fantastic"
     ],
     "industrial and modern": [
-     "plain"
+     "plain",
+     "fantastic",
+     "dieselpunk",
+     "post-apocalyptic"
     ],
     "future": [
      "plain",
-     "fantastic"
+     "fantastic",
+     "cyberpunk",
+     "post-apocalyptic"
     ]
    },
    "eraRuns": [

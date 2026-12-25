@@ -4,7 +4,7 @@
 // places and culture animals, the biomes' terrain words and the tribal engine's peoples.
 // No Obsidian imports.
 
-import { markStyled, rollStyle, settingWhere, styleAllows, styleFor } from "../styleLayer";
+import { type Fantastic, markStyled, rollStyle, settingWhere, styleAllows, styleFor, worldIn } from "../styleLayer";
 import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones } from "../saints";
@@ -165,7 +165,7 @@ export function namedForOffered(key: RealmNamedFor, era: string): boolean {
 }
 
 /** The group setting of a realm: its genre's, but a fantastic steam age is steampunk whatever the genre holds (batch 7c). */
-const realmSetting = (genre: GroupGenre, fantastic: boolean, era: EraCode): GroupSetting => (era === "ST" && fantastic ? "SP" : groupSetting(genre, fantastic));
+const realmSetting = (genre: GroupGenre, fantastic: Fantastic, era: EraCode): GroupSetting => (era === "ST" && fantastic ? "SP" : groupSetting(genre, worldIn(era, fantastic)));
 
 /** §2.2: a culture's homeland biome id. */
 export function homelandBiome(culture: string): string {
@@ -265,7 +265,7 @@ export interface RealmOptions {
   character?: string;
   era?: string;
   genre?: GroupGenre;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   namedFor?: RealmNamedFor;
   /** A biome id; undefined or "homeland" is the culture's homeland. */
   biome?: string;
@@ -584,7 +584,7 @@ function renderTokens(ctx: Ctx, pattern: string, shape: RealmShape, kind: string
 
 // ── Rendering (§10) ─────────────────────────────────────────────────────────
 
-const SMALL = new Set(["of", "the", "and", "for", "in", "at", "by", "on", "to", "from"]);
+const SMALL = new Set(["a", "an", "of", "the", "and", "for", "in", "at", "by", "on", "to", "from"]);
 
 /** §10: capitals, a lower-case leading "the", no doubled "the". */
 export function realmCapitals(text: string): string {
@@ -656,7 +656,7 @@ function generateRealmNamesUnmended(options: RealmOptions): RealmBatch {
       allowed: ok,
       set: (n, text) => ({ ...n, text, official: text, short: text }),
       // 5d §14.1: the era's words only, and fantastic ones only in a fantastic setting.
-      ctx: { eras: [eraCode(options.era ?? "medieval")], fantastic: !!options.fantastic && options.genre !== "scifi" },
+      ctx: { eras: [eraCode(options.era ?? "medieval")], fantastic: (options.fantastic ?? false) && options.genre !== "scifi" },
     }),
   };
 }
@@ -673,8 +673,8 @@ function generateRealmNamesCore(options: RealmOptions): RealmBatch {
   const era = eraCode(options.era ?? "medieval");
   const genre = options.genre ?? "fantasy";
   // Batch 7c: the steam age is read from the era, since the genres have no realistic one of their own; its fantastic world is steampunk.
-  const setting = realmSetting(genre, !!options.fantastic, era);
-  const where = era === "ST" ? { era, fantastic: !!options.fantastic } : settingWhere(setting, options.fantastic);
+  const setting = realmSetting(genre, (options.fantastic ?? false), era);
+  const where = era === "ST" ? { era, fantastic: (options.fantastic ?? false) } : settingWhere(setting, options.fantastic);
   const tone = options.tone ?? "any";
   const length = options.length ?? "plain";
   const output = options.output ?? "official";
@@ -882,7 +882,7 @@ function renderShort(ctx: Ctx, template: string, plain: string): string {
 }
 
 /** §1.2: "realms and polities · historic or low fantasy · Steppe · medieval", then character and tone. */
-export function realmHistoryLabel(genre: GroupGenre, fantastic: boolean, culture: string, era: string, character?: string, tone: GroupToneChoice = "any"): string {
+export function realmHistoryLabel(genre: GroupGenre, fantastic: Fantastic, culture: string, era: string, character?: string, tone: GroupToneChoice = "any"): string {
   const label = lensCultureLabel(culture, REALM_CULTURES.find((c) => c.key === culture)?.label ?? "General");
   return [
     "realms and polities",

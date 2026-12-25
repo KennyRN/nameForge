@@ -2,17 +2,17 @@
 // Batch 7b: the phrase rule and the word spread also hold for space opera and science fiction; the other rules apply to high fantasy only. No Obsidian imports.
 
 import { inCultureGroup } from "./lens";
-import { styleFor } from "./styleLayer";
+import { type Fantastic, styleFor } from "./styleLayer";
 import { VOCAB_FILE as vocabData } from "./tableData";
 import vesselData from "./data/vessels.json";
 import lensData from "./data/lens.json";
 import airLandData from "./data/vehicles-air-land.json";
 
-export const isHighFantasy = (where: { era?: string; fantastic?: boolean }): boolean => styleFor(where.era, where.fantastic) === "high-fantasy";
+export const isHighFantasy = (where: { era?: string; fantastic?: Fantastic }): boolean => styleFor(where.era, where.fantastic) === "high-fantasy";
 
-/** The styles whose own words and shapes are written (7a-2 and 7b): their names are held to the phrase rule and the word spread. */
-const WRITTEN = ["high-fantasy", "space-opera", "realistic", "steampunk"];
-export const inWrittenStyle = (where: { era?: string; fantastic?: boolean }): boolean => WRITTEN.includes(styleFor(where.era, where.fantastic) ?? "");
+/** The styles whose own words and shapes are written (batches 7a-2 to 7d): their names are held to the phrase rule and the word spread. */
+const WRITTEN = ["high-fantasy", "space-opera", "realistic", "steampunk", "contemporary-fantasy", "dieselpunk", "cyberpunk", "post-apocalyptic"];
+export const inWrittenStyle = (where: { era?: string; fantastic?: Fantastic }): boolean => WRITTEN.includes(styleFor(where.era, where.fantastic) ?? "");
 
 /** A phrase name after a preposition ("Spring Above West of the Fen", "Shrine Near Shady Side of Mount Dan"). */
 export const PHRASE_AFTER_PREPOSITION = /\b(?:of|to|from|at|by|Above|Below|Near|Beyond|Under|Beside|Behind|Within|Among)(?: the)? (?:(?:North|South|East|West)(?:-(?:East|West))?|(?:Shady|Sunny) (?:Side|Bank)) of\b/;
@@ -29,13 +29,13 @@ export const NOT_BRITISH_ANIMALS = /\b(?:Elephant|Zebra|Lion|Saiga|Bison|Antelop
 export const isBritish = (culture: string): boolean => inCultureGroup("british", culture, "MD");
 
 /** Whether a name in a written style has a phrase name after a preposition (the faults the style layer rejects). */
-export const phraseAfterPreposition = (text: string, where: { era?: string; fantastic?: boolean }): boolean => inWrittenStyle(where) && PHRASE_AFTER_PREPOSITION.test(text);
+export const phraseAfterPreposition = (text: string, where: { era?: string; fantastic?: Fantastic }): boolean => inWrittenStyle(where) && PHRASE_AFTER_PREPOSITION.test(text);
 
 /** Whether a name in high fantasy gives a British culture an animal of another land ("Elephant" among Welsh ships). */
-export const foreignAnimalInBritain = (text: string, where: { culture?: string; era?: string; fantastic?: boolean }): boolean => !!where.culture && isHighFantasy(where) && isBritish(where.culture) && NOT_BRITISH_ANIMALS.test(text);
+export const foreignAnimalInBritain = (text: string, where: { culture?: string; era?: string; fantastic?: Fantastic }): boolean => !!where.culture && isHighFantasy(where) && isBritish(where.culture) && NOT_BRITISH_ANIMALS.test(text);
 
 /** A people for `{folk}`: in high fantasy, a culture outside Britain draws again rather than take one named with an English land word. */
-export function neutralFolk(draw: () => string | undefined, where: { culture: string; era?: string; fantastic?: boolean }): string | undefined {
+export function neutralFolk(draw: () => string | undefined, where: { culture: string; era?: string; fantastic?: Fantastic }): string | undefined {
   let folk = draw();
   if (!isHighFantasy(where) || isBritish(where.culture)) return folk;
   for (let i = 0; i < 10 && folk && ENGLISH_LAND.test(folk); i++) folk = draw();
@@ -80,7 +80,7 @@ export function vesselStyleWords(): [string, RegExp][] {
 export class WordSpread {
   private readonly used = new Map<string, number>();
   private readonly allowed: number;
-  constructor(count: number, private readonly where: { era?: string; fantastic?: boolean }, private readonly only?: [string, RegExp][]) {
+  constructor(count: number, private readonly where: { era?: string; fantastic?: Fantastic }, private readonly only?: [string, RegExp][]) {
     this.allowed = Math.max(1, Math.floor(count / 10));
   }
   /** Whether the name may join the batch; if so its words are counted. */

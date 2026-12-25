@@ -7,7 +7,7 @@
 
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, inWrittenStyle, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
-import { isFantasticEntry, rollStyle, styleAllows, styleFor, type StyleRoute, withoutStyle } from "../styleLayer";
+import { type Fantastic, isFantasticEntry, rollStyle, styleAllows, styleFor, type StyleRoute, withoutStyle, worldIn } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -33,6 +33,7 @@ import {
   groupSaint,
   groupTown,
   hasBannedWord,
+  MORE_SETTINGS,
   ordinalText,
   pickWeighted,
   repeatsContent,
@@ -163,13 +164,14 @@ export const findRouteKind = (key: string | undefined) => ROUTE_KINDS.find((k) =
 export const routeEraLabel = (code: string) => ROUTE_ERAS.find((e) => e.code === code)?.label ?? code;
 
 /** §4.3: the group setting for an era and the fantastic switch. */
-export function routeSetting(era: RouteEra, fantastic: boolean): GroupSetting {
+export function routeSetting(era: RouteEra, fantastic: Fantastic): GroupSetting {
   const e = ROUTE_ERAS.find((x) => x.code === era) ?? ROUTE_ERAS[1];
-  return e.settings[fantastic ? 1 : 0];
+  const world = worldIn(e.code, fantastic);
+  return typeof world === "string" ? MORE_SETTINGS[world] : e.settings[world ? 1 : 0];
 }
 
 /** §5.2: a kind's weight in an era (pilgrim in the near future and beyond only when fantastic). */
-export function kindEraWeight(kind: RouteKindInfo, era: RouteEra, fantastic: boolean, scale?: SpaceScale): number {
+export function kindEraWeight(kind: RouteKindInfo, era: RouteEra, fantastic: Fantastic, scale?: SpaceScale): number {
   // Stellar brief §6.3: in the future eras the scale decides the row; pilgrim roads stay at planetary scale only.
   const row = (era === "NF" || era === "IS") && scale ? ROUTE_DATA.scaleKinds[era]?.[scale] : undefined;
   if (row) return (fantastic && scale === "Pl" ? kind.fantasticEra?.[era] : undefined) ?? row[kind.key] ?? 0;
@@ -182,7 +184,7 @@ export function routeScales(era: RouteEra): SpaceScale[] {
 }
 
 /** §2.2, §5.2: the kinds offered in an era; in the future eras, those with weight at some scale. */
-export function kindsOffered(era: RouteEra, fantastic: boolean): RouteKindInfo[] {
+export function kindsOffered(era: RouteEra, fantastic: Fantastic): RouteKindInfo[] {
   const scales: (SpaceScale | undefined)[] = routeScales(era).length > 0 ? routeScales(era) : [undefined];
   return ROUTE_KINDS.filter((k) => scales.some((sc) => kindEraWeight(k, era, fantastic, sc) > 0));
 }
@@ -208,7 +210,7 @@ export interface RouteOptions {
   /** A kind key; undefined is Any. */
   kind?: string;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   /** A place-shape region code; undefined is all of Britain. British cultures only. */
   region?: string;
   tone?: GroupToneChoice;
@@ -263,7 +265,7 @@ interface Ctx {
   culture: RouteCulture;
   era: RouteEra;
   setting: GroupSetting;
-  fantastic: boolean;
+  fantastic: Fantastic;
   mode: GroupPeople;
   tone: GroupToneChoice;
   catalogue: BiomeCatalogue;
@@ -564,7 +566,7 @@ function renderPattern(ctx: Ctx, pattern: string, hooks?: Hooks): string | undef
 
 // ── Rendering (§10) ─────────────────────────────────────────────────────────
 
-const SMALL = new Set(["of", "the", "and", "to", "from", "in", "at", "by", "on", "for"]);
+const SMALL = new Set(["a", "an", "of", "the", "and", "to", "from", "in", "at", "by", "on", "for"]);
 
 /** §10: capitals (after hyphens and dashes too), small words lower case after the first word, so a
  * leading "The" (fixed space names) keeps its capital. */
@@ -780,7 +782,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
   // Brief 5b §12.1: a chosen region draws from its own stream.
   if (readsRegions(culture.key) && options.region && options.region !== "all") rng = mulberry32(regionSeed(seed, options.region, "routeNames"));
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
-  const fantastic = !!options.fantastic;
+  const fantastic = (options.fantastic ?? false);
   const setting = routeSetting(era, fantastic);
   const offered = kindsOffered(era, fantastic);
   const chosen = options.kind ? offered.find((k) => k.key === options.kind) : undefined;
@@ -871,7 +873,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
         const plan = choosePlan(ctx, kind);
         if (!plan) break;
         const built = renderPlan(ctx, plan);
-        if (built && acceptable(built, block, future) && !breaksDialRules(built.text, culture.key, era, fillDialsOf(options).dials) && !(inWrittenStyle({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text))) return built;
+        if (built && acceptable(built, block, future) && !breaksDialRules(built.text, culture.key, era, fillDialsOf(options).dials) && !(inWrittenStyle({ era, fantastic: (options.fantastic ?? false) }) && PHRASE_AFTER_PREPOSITION.test(built.text))) return built;
       }
     }
     return undefined;
@@ -879,7 +881,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
 
   const seen = new Set<string>();
   const names: RouteName[] = [];
-  const spread = new WordSpread(count, { era, fantastic: !!options.fantastic });
+  const spread = new WordSpread(count, { era, fantastic: (options.fantastic ?? false) });
   const add = (name: RouteName | undefined): boolean => {
     if (!name) return false;
     const key = name.text.toLowerCase();
@@ -915,7 +917,7 @@ function generateRouteNamesUnmended(options: RouteOptions): RouteBatch {
     const draw = (hooks: Hooks, p = plan) => {
       const ctx = newCtx(plan.scale);
       const built = renderPlan(ctx, p, hooks);
-      return built && acceptable(built, block, future) && !breaksDialRules(built.text, culture.key, era, fillDialsOf(options).dials) && !(inWrittenStyle({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(built.text)) ? built : undefined;
+      return built && acceptable(built, block, future) && !breaksDialRules(built.text, culture.key, era, fillDialsOf(options).dials) && !(inWrittenStyle({ era, fantastic: (options.fantastic ?? false) }) && PHRASE_AFTER_PREPOSITION.test(built.text)) ? built : undefined;
     };
     const fill = (next: () => RouteName | undefined) => {
       for (let idle = 0; idle < 30 && names.length < count; ) idle = add(next()) ? 0 : idle + 1;

@@ -4,6 +4,7 @@ import "../../src/lensRosterSources";
 import "../../src/fill/batch";
 import "../../src/places/sources";
 import { probeOfferedCultures, probeSpecs } from "../fixtures/lensOffersProbe";
+import type { Fantastic } from "../../src/styleLayer";
 
 export type StateMode = "default" | "probe";
 export interface Measured {
@@ -59,25 +60,32 @@ export function overlap(m: Measured, module: string, a: string, b: string, seeds
   return total === 0 ? undefined : Math.round((100 * shared) / total);
 }
 
-/** A world to measure: high fantasy by default; batch 7b measures space opera and science fiction (the interstellar era's two worlds), and 7c steampunk. */
+/** A world to measure: high fantasy by default; batch 7b measures space opera and science fiction (the interstellar era's two worlds), 7c steampunk, and 7d the four worlds of the present day and the near future. */
 export interface StyleWorld {
   era: string;
   genre: string;
-  fantastic: boolean;
+  fantastic: Fantastic;
 }
-export const STYLE_WORLDS: Record<"high-fantasy" | "space-opera" | "realistic" | "steampunk" | "steam-age", StyleWorld> = {
+export const STYLE_WORLDS: Record<"high-fantasy" | "space-opera" | "realistic" | "steampunk" | "steam-age" | "contemporary-fantasy" | "dieselpunk" | "cyberpunk" | "post-apocalyptic" | "present-day" | "near-future", StyleWorld> = {
   "high-fantasy": { era: "MD", genre: "fantasy", fantastic: true },
   "space-opera": { era: "IS", genre: "scifi", fantastic: true },
   realistic: { era: "IS", genre: "scifi", fantastic: false },
   steampunk: { era: "ST", genre: "steam", fantastic: true },
   /** The realistic steam age, to measure steampunk against (the group and byname modules read it as the modern band). */
   "steam-age": { era: "ST", genre: "modern", fantastic: false },
+  // Batch 7d: the four worlds of the present day and the near future, and the two realistic ones to measure them against.
+  "contemporary-fantasy": { era: "MO", genre: "modern", fantastic: true },
+  dieselpunk: { era: "MO", genre: "modern", fantastic: "dieselpunk" },
+  cyberpunk: { era: "NF", genre: "scifi", fantastic: "cyberpunk" },
+  "post-apocalyptic": { era: "MO", genre: "modern", fantastic: "post-apocalyptic" },
+  "present-day": { era: "MO", genre: "modern", fantastic: false },
+  "near-future": { era: "NF", genre: "scifi", fantastic: false },
 };
 /** Batch 7c: the vessels keep their three genres, and realms take the steam age's genre from their era. */
 const NO_STEAM_GENRE = new Set(["ships", "aircraft", "landVehicles", "spacecraft", "supernaturalCourts", "realms"]);
 /** A module's own state in a world: realms name their eras in full, and only the group and byname modules have a steampunk genre. */
 export function worldState(module: string, base: object, world: StyleWorld): Record<string, unknown> {
-  const era = module === "realms" ? { IS: "interstellar", ST: "steamAge" }[world.era] ?? world.era : world.era;
+  const era = module === "realms" ? { IS: "interstellar", ST: "steamAge", MO: "modern", NF: "nearFuture" }[world.era] ?? world.era : world.era;
   const genre = world.genre === "steam" && NO_STEAM_GENRE.has(module) ? "modern" : world.genre;
   return { era, fantastic: world.fantastic, ...("genre" in base ? { genre } : {}) };
 }

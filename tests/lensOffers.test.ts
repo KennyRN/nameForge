@@ -19,6 +19,8 @@ const file = JSON.parse(readFileSync(FILE, "utf8")) as { modules: Record<string,
 const offers = file.modules;
 const names = (r: { names: { text: string }[] }) => r.names.map((n) => n.text);
 const SEEDS = [1, 42, 2024];
+/** Style tables brief, batch 7d: the further worlds of the modern era and the future, listed after the realistic world and the first fantastic one. */
+const FURTHER: Record<string, string[]> = { MO: ["dieselpunk", "post-apocalyptic"], NF: ["cyberpunk", "post-apocalyptic"], IS: ["post-apocalyptic"] };
 /** Two states differ if any variant (kind, type …) at any of the three seeds gives a different list: the probe's own rule. */
 const differsOver = (run: (state: object, seed: number) => string[], variants: object[], a: object, b: object) => variants.some((v) => differs(run, { ...v, ...a }, { ...v, ...b }));
 /** Two states differ if any of the three seeds gives a different list. */
@@ -46,7 +48,8 @@ test("family A: the era runs partition the offered eras in the lens's order, and
       // Adjacent in the lens's order: a run is a stretch of the offered eras.
       assert.equal(flat.indexOf(run[run.length - 1]) - flat.indexOf(run[0]), run.length - 1, `${key}: a run is contiguous`);
     }
-    for (const w of Object.values(m.worlds)) assert.ok(w[0] === "plain" && w.length <= 2, `${key}: plain first`);
+    // Batch 7d: then the first fantastic world, then any of the era's further ones, in their order.
+    for (const [era, w] of Object.entries(m.worlds)) assert.deepEqual(w, ["plain", "fantastic", ...(FURTHER[era] ?? [])].filter((id) => id === "plain" || w.includes(id)), `${key}: plain first`);
     // Eras in one run share their worlds.
     for (const run of m.eras as string[][]) for (const c of run) assert.deepEqual(m.worlds[c], m.worlds[run[0]], `${key}: ${c} reads as ${run[0]}`);
   }
@@ -79,7 +82,7 @@ test("views appear only on modules with a region link, and only for Welsh, Scott
 
 test("inns and taverns: all seven eras apart; the fantastic world differs in every era; Welsh, Scottish and Cornish are real", () => {
   assert.deepEqual(offers.innNames.eras, [["AN"], ["MD"], ["EM"], ["ST"], ["MO"], ["NF"], ["IS"]]);
-  for (const era of LENS_ERAS.map((e) => e.code)) assert.deepEqual(offers.innNames.worlds[era], ["plain", "fantastic"], era);
+  for (const era of LENS_ERAS.map((e) => e.code)) assert.deepEqual(offers.innNames.worlds[era], ["plain", "fantastic", ...(FURTHER[era] ?? [])], era);
   const inn = (over: object, seed: number): string[] => {
     const state = { ...DEFAULT_INN_STATE, ...over } as typeof DEFAULT_INN_STATE;
     return names(generateInnNames({ ...state, form: innFormFor(state), count: 12, seed }));
@@ -88,16 +91,17 @@ test("inns and taverns: all seven eras apart; the fantastic world differs in eve
   const codes = LENS_ERAS.map((e) => e.code);
   for (let i = 0; i < codes.length - 1; i++) assert.ok(differs(inn, { era: codes[i] }, { era: codes[i + 1] }), `${codes[i]} and ${codes[i + 1]} differ`);
   for (const era of codes) assert.ok(differs(inn, { era, fantastic: true }, { era, fantastic: false }), `${era}: fantastic differs`);
+  for (const [era, more] of Object.entries(FURTHER)) for (const world of more) for (const other of [false, true]) assert.ok(differs(inn, { era, fantastic: world }, { era, fantastic: other }), `${era}: ${world} differs`);
   // Brief 5b: Welsh, Cornish and Scottish are cultures of their own in inns and taverns, so the probe records no views.
   assert.equal(offers.innNames.views, undefined);
 });
 
-test("mountains: the near future and interstellar are one run; Welsh, Scottish and Cornish are real; deserts read no region", () => {
-  assert.deepEqual(offers.mountainNames.eras, [["AN"], ["MD"], ["EM"], ["ST"], ["MO"], ["NF", "IS"]]);
-  assert.deepEqual(offers.mountainNames.worlds.IS, offers.mountainNames.worlds.NF);
+test("mountains: the near future and interstellar part only by cyberpunk (batch 7d); Welsh, Scottish and Cornish are real; deserts read no region", () => {
+  assert.deepEqual(offers.mountainNames.eras, [["AN"], ["MD"], ["EM"], ["ST"], ["MO"], ["NF"], ["IS"]]);
+  assert.deepEqual(offers.mountainNames.worlds.IS, offers.mountainNames.worlds.NF.filter((w) => w !== "cyberpunk"));
   const wilds = (over: object, seed: number): string[] => names(generateWildsNames({ ...defaultWildsState("mountainNames"), module: "mountainNames", ...over, count: 12, seed } as never));
-  // At the defaults the two future eras give the same names, with the world either way and at every seed: what a merge needs.
-  for (const seed of SEEDS) for (const fantastic of [false, true]) assert.deepEqual(wilds({ era: "NF", fantastic }, seed), wilds({ era: "IS", fantastic }, seed), `NF = IS, ${fantastic}, ${seed}`);
+  // At the defaults the two future eras give the same names, in every world but cyberpunk, which the near future alone has, and at every seed.
+  for (const seed of SEEDS) for (const fantastic of [false, true, "post-apocalyptic"]) assert.deepEqual(wilds({ era: "NF", fantastic }, seed), wilds({ era: "IS", fantastic }, seed), `NF = IS, ${fantastic}, ${seed}`);
   // The earlier eras differ from their neighbours.
   for (const [a, b] of [["AN", "MD"], ["MD", "EM"], ["EM", "ST"], ["ST", "MO"], ["MO", "NF"]]) assert.ok(differs(wilds, { era: a }, { era: b }), `${a} and ${b}`);
   assert.ok(differs(wilds, { culture: "celtic", region: "WAL" }, { culture: "celtic" }), "Welsh");
@@ -105,9 +109,9 @@ test("mountains: the near future and interstellar are one run; Welsh, Scottish a
   assert.equal(offers.desertNames.views, undefined);
 });
 
-test("powers and factions: four bands; the steam age is steampunk alone (batch 7c), and each of the others has two worlds (the future's are science fiction and space opera, batch 7b); no region views", () => {
+test("powers and factions: four bands; the steam age is steampunk alone (batch 7c), and each of the others has a realistic and a fantastic world (the future's are science fiction and space opera, batch 7b), with two more in the modern era and in the future (batch 7d); no region views", () => {
   assert.deepEqual(offers.powerFactions.eras, ["pre-industrial", "steam age", "industrial and modern", "future"]);
-  assert.deepEqual(offers.powerFactions.worlds, { "pre-industrial": ["plain", "fantastic"], "steam age": ["fantastic"], "industrial and modern": ["plain", "fantastic"], future: ["plain", "fantastic"] });
+  assert.deepEqual(offers.powerFactions.worlds, { "pre-industrial": ["plain", "fantastic"], "steam age": ["fantastic"], "industrial and modern": ["plain", "fantastic", ...FURTHER.MO], future: ["plain", "fantastic", ...FURTHER.NF] });
   assert.equal(offers.powerFactions.views, undefined);
   const family = familyForSection("powerFactions")!;
   const group = (over: object, seed: number): string[] => names(generateGroupNames({ ...DEFAULT_GROUP_STATE, ...over, family: family.key, count: 12, seed } as never));

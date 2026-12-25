@@ -7,7 +7,7 @@
 import { isLandPool, withExtras, type ExtrasOption } from "../tableData";
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, inWrittenStyle, neutralFolk, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
-import { isFantasticEntry, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
+import { type Fantastic, isFantasticEntry, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -214,7 +214,7 @@ export interface WatersOptions {
   kindClass?: PlaceClass;
   era?: WatersEra;
   where?: WatersWhere;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   /** A place-shape region code; undefined is all of Britain. */
   region?: string;
   /** A biome id; undefined is any land. */
@@ -272,7 +272,7 @@ interface Ctx {
   culture: RouteCulture;
   era: WatersEra;
   setting: GroupSetting;
-  fantastic: boolean;
+  fantastic: Fantastic;
   where: WatersWhere;
   /** A British culture on home shores: the region tags apply. */
   homeBritish: boolean;
@@ -674,7 +674,7 @@ function generateWatersNamesUnmended(options: WatersOptions): WatersBatch {
   const eras = earthlyModule ? waterEras(earthlyModule) : (["IS"] as WatersEra[]);
   const era: WatersEra = eras.includes(options.era as WatersEra) ? options.era! : hyper ? "IS" : "MD";
   const where: WatersWhere = !hyper && (options.where === "new" || options.where === "settled") ? options.where : "home";
-  const fantastic = !hyper && !!options.fantastic;
+  const fantastic = !hyper && (options.fantastic ?? false);
   const homeBritish = !hyper && isBritishCulture(culture.key) && where === "home";
   const homeRegional = !homeBritish && !hyper && watersReadsRegion(culture.key, where);
   const region = (homeBritish || homeRegional) && options.region && options.region !== "all" ? options.region : undefined;

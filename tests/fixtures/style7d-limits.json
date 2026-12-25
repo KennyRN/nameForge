@@ -1,0 +1,568 @@
+{
+ "modern": {
+  "adventureCompanies": {
+   "contemporary-fantasy/present-day": 20,
+   "contemporary-fantasy pairs": 1,
+   "dieselpunk/present-day": 20,
+   "dieselpunk/contemporary-fantasy": 27,
+   "dieselpunk pairs": 1,
+   "post-apocalyptic/present-day": 21,
+   "post-apocalyptic/contemporary-fantasy": 26,
+   "post-apocalyptic/dieselpunk": 29,
+   "post-apocalyptic pairs": 1
+  },
+  "armsNames": {
+   "contemporary-fantasy/present-day": 44,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 50,
+   "dieselpunk/contemporary-fantasy": 41,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 50,
+   "post-apocalyptic/contemporary-fantasy": 41,
+   "post-apocalyptic/dieselpunk": 60,
+   "post-apocalyptic pairs": 0
+  },
+  "bookNames": {
+   "contemporary-fantasy/present-day": 38,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 42,
+   "dieselpunk/contemporary-fantasy": 37,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 42,
+   "post-apocalyptic/contemporary-fantasy": 37,
+   "post-apocalyptic/dieselpunk": 57,
+   "post-apocalyptic pairs": 0
+  },
+  "buildingNames": {
+   "contemporary-fantasy/present-day": 12,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 12,
+   "dieselpunk/contemporary-fantasy": 57,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 12,
+   "post-apocalyptic/contemporary-fantasy": 56,
+   "post-apocalyptic/dieselpunk": 60,
+   "post-apocalyptic pairs": 0
+  },
+  "calendarNames": {
+   "contemporary-fantasy/present-day": 35,
+   "contemporary-fantasy pairs": 30,
+   "dieselpunk/present-day": 32,
+   "dieselpunk/contemporary-fantasy": 34,
+   "dieselpunk pairs": 41,
+   "post-apocalyptic/present-day": 31,
+   "post-apocalyptic/contemporary-fantasy": 34,
+   "post-apocalyptic/dieselpunk": 36,
+   "post-apocalyptic pairs": 41
+  },
+  "coastsIslands": {
+   "contemporary-fantasy/present-day": 7,
+   "contemporary-fantasy pairs": 2,
+   "dieselpunk/present-day": 7,
+   "dieselpunk/contemporary-fantasy": 38,
+   "dieselpunk pairs": 2,
+   "post-apocalyptic/present-day": 7,
+   "post-apocalyptic/contemporary-fantasy": 46,
+   "post-apocalyptic/dieselpunk": 38,
+   "post-apocalyptic pairs": 1
+  },
+  "deityNames": {
+   "contemporary-fantasy/present-day": 17,
+   "contemporary-fantasy pairs": 14,
+   "dieselpunk/present-day": 17,
+   "dieselpunk/contemporary-fantasy": 50,
+   "dieselpunk pairs": 14,
+   "post-apocalyptic/present-day": 17,
+   "post-apocalyptic/contemporary-fantasy": 50,
+   "post-apocalyptic/dieselpunk": 51,
+   "post-apocalyptic pairs": 14
+  },
+  "desertNames": {
+   "contemporary-fantasy/present-day": 19,
+   "contemporary-fantasy pairs": 24,
+   "dieselpunk/present-day": 19,
+   "dieselpunk/contemporary-fantasy": 53,
+   "dieselpunk pairs": 29,
+   "post-apocalyptic/present-day": 19,
+   "post-apocalyptic/contemporary-fantasy": 57,
+   "post-apocalyptic/dieselpunk": 52,
+   "post-apocalyptic pairs": 24
+  },
+  "epithets": {
+   "contemporary-fantasy/present-day": 62,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 62,
+   "dieselpunk/contemporary-fantasy": 67,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 62,
+   "post-apocalyptic/contemporary-fantasy": 67,
+   "post-apocalyptic/dieselpunk": 69,
+   "post-apocalyptic pairs": 0
+  },
+  "eventNames": {
+   "contemporary-fantasy/present-day": 46,
+   "contemporary-fantasy pairs": 14,
+   "dieselpunk/present-day": 57,
+   "dieselpunk/contemporary-fantasy": 55,
+   "dieselpunk pairs": 14,
+   "post-apocalyptic/present-day": 58,
+   "post-apocalyptic/contemporary-fantasy": 54,
+   "post-apocalyptic/dieselpunk": 65,
+   "post-apocalyptic pairs": 14
+  },
+  "familyNames": {
+   "contemporary-fantasy/present-day": 43,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 42,
+   "dieselpunk/contemporary-fantasy": 47,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 42,
+   "post-apocalyptic/contemporary-fantasy": 47,
+   "post-apocalyptic/dieselpunk": 48,
+   "post-apocalyptic pairs": 0
+  },
+  "farmland": {
+   "contemporary-fantasy/present-day": 6,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 6,
+   "dieselpunk/contemporary-fantasy": 35,
+   "dieselpunk pairs": 1,
+   "post-apocalyptic/present-day": 6,
+   "post-apocalyptic/contemporary-fantasy": 45,
+   "post-apocalyptic/dieselpunk": 36,
+   "post-apocalyptic pairs": 0
+  },
+  "forestNames": {
+   "contemporary-fantasy/present-day": 9,
+   "contemporary-fantasy pairs": 1,
+   "dieselpunk/present-day": 9,
+   "dieselpunk/contemporary-fantasy": 38,
+   "dieselpunk pairs": 1,
+   "post-apocalyptic/present-day": 9,
+   "post-apocalyptic/contemporary-fantasy": 47,
+   "post-apocalyptic/dieselpunk": 40,
+   "post-apocalyptic pairs": 1
+  },
+  "grasslandNames": {
+   "contemporary-fantasy/present-day": 13,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 14,
+   "dieselpunk/contemporary-fantasy": 46,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 14,
+   "post-apocalyptic/contemporary-fantasy": 54,
+   "post-apocalyptic/dieselpunk": 48,
+   "post-apocalyptic pairs": 0
+  },
+  "hillsValleys": {
+   "contemporary-fantasy/present-day": 6,
+   "contemporary-fantasy pairs": 2,
+   "dieselpunk/present-day": 6,
+   "dieselpunk/contemporary-fantasy": 36,
+   "dieselpunk pairs": 2,
+   "post-apocalyptic/present-day": 6,
+   "post-apocalyptic/contemporary-fantasy": 45,
+   "post-apocalyptic/dieselpunk": 35,
+   "post-apocalyptic pairs": 1
+  },
+  "innNames": {
+   "contemporary-fantasy/present-day": 9,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 9,
+   "dieselpunk/contemporary-fantasy": 58,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 9,
+   "post-apocalyptic/contemporary-fantasy": 56,
+   "post-apocalyptic/dieselpunk": 65,
+   "post-apocalyptic pairs": 0
+  },
+  "lands": {
+   "contemporary-fantasy/present-day": 7,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 8,
+   "dieselpunk/contemporary-fantasy": 35,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 8,
+   "post-apocalyptic/contemporary-fantasy": 43,
+   "post-apocalyptic/dieselpunk": 39,
+   "post-apocalyptic pairs": 0
+  },
+  "martialOrders": {
+   "contemporary-fantasy/present-day": 33,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 34,
+   "dieselpunk/contemporary-fantasy": 41,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 34,
+   "post-apocalyptic/contemporary-fantasy": 42,
+   "post-apocalyptic/dieselpunk": 54,
+   "post-apocalyptic pairs": 0
+  },
+  "moneyNames": {
+   "contemporary-fantasy/present-day": 43,
+   "contemporary-fantasy pairs": 1,
+   "dieselpunk/present-day": 43,
+   "dieselpunk/contemporary-fantasy": 51,
+   "dieselpunk pairs": 1,
+   "post-apocalyptic/present-day": 46,
+   "post-apocalyptic/contemporary-fantasy": 50,
+   "post-apocalyptic/dieselpunk": 50,
+   "post-apocalyptic pairs": 1
+  },
+  "monumentNames": {
+   "contemporary-fantasy/present-day": 45,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 56,
+   "dieselpunk/contemporary-fantasy": 73,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 56,
+   "post-apocalyptic/contemporary-fantasy": 73,
+   "post-apocalyptic/dieselpunk": 91,
+   "post-apocalyptic pairs": 0
+  },
+  "moorNames": {
+   "contemporary-fantasy/present-day": 8,
+   "contemporary-fantasy pairs": 1,
+   "dieselpunk/present-day": 8,
+   "dieselpunk/contemporary-fantasy": 37,
+   "dieselpunk pairs": 2,
+   "post-apocalyptic/present-day": 8,
+   "post-apocalyptic/contemporary-fantasy": 43,
+   "post-apocalyptic/dieselpunk": 40,
+   "post-apocalyptic pairs": 2
+  },
+  "mountainNames": {
+   "contemporary-fantasy/present-day": 8,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 9,
+   "dieselpunk/contemporary-fantasy": 39,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 9,
+   "post-apocalyptic/contemporary-fantasy": 47,
+   "post-apocalyptic/dieselpunk": 40,
+   "post-apocalyptic pairs": 0
+  },
+  "mysticOrders": {
+   "contemporary-fantasy/present-day": 28,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 29,
+   "dieselpunk/contemporary-fantasy": 49,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 29,
+   "post-apocalyptic/contemporary-fantasy": 49,
+   "post-apocalyptic/dieselpunk": 54,
+   "post-apocalyptic pairs": 0
+  },
+  "peoplesTongues": {
+   "contemporary-fantasy/present-day": 100,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 100,
+   "dieselpunk/contemporary-fantasy": 100,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 100,
+   "post-apocalyptic/contemporary-fantasy": 100,
+   "post-apocalyptic/dieselpunk": 100,
+   "post-apocalyptic pairs": 0
+  },
+  "powerFactions": {
+   "contemporary-fantasy/present-day": 39,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 40,
+   "dieselpunk/contemporary-fantasy": 59,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 39,
+   "post-apocalyptic/contemporary-fantasy": 58,
+   "post-apocalyptic/dieselpunk": 62,
+   "post-apocalyptic pairs": 0
+  },
+  "realms": {
+   "contemporary-fantasy/present-day": 15,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 15,
+   "dieselpunk/contemporary-fantasy": 50,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 15,
+   "post-apocalyptic/contemporary-fantasy": 53,
+   "post-apocalyptic/dieselpunk": 48,
+   "post-apocalyptic pairs": 0
+  },
+  "riversInland": {
+   "contemporary-fantasy/present-day": 13,
+   "contemporary-fantasy pairs": 1,
+   "dieselpunk/present-day": 13,
+   "dieselpunk/contemporary-fantasy": 43,
+   "dieselpunk pairs": 1,
+   "post-apocalyptic/present-day": 13,
+   "post-apocalyptic/contemporary-fantasy": 51,
+   "post-apocalyptic/dieselpunk": 44,
+   "post-apocalyptic pairs": 1
+  },
+  "routeNames": {
+   "contemporary-fantasy/present-day": 18,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 18,
+   "dieselpunk/contemporary-fantasy": 49,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 18,
+   "post-apocalyptic/contemporary-fantasy": 49,
+   "post-apocalyptic/dieselpunk": 62,
+   "post-apocalyptic pairs": 0
+  },
+  "sacredPlaces": {
+   "contemporary-fantasy/present-day": 4,
+   "contemporary-fantasy pairs": 1,
+   "dieselpunk/present-day": 4,
+   "dieselpunk/contemporary-fantasy": 45,
+   "dieselpunk pairs": 1,
+   "post-apocalyptic/present-day": 4,
+   "post-apocalyptic/contemporary-fantasy": 45,
+   "post-apocalyptic/dieselpunk": 46,
+   "post-apocalyptic pairs": 1
+  },
+  "seaCharts": {
+   "contemporary-fantasy/present-day": 8,
+   "contemporary-fantasy pairs": 2,
+   "dieselpunk/present-day": 8,
+   "dieselpunk/contemporary-fantasy": 33,
+   "dieselpunk pairs": 2,
+   "post-apocalyptic/present-day": 8,
+   "post-apocalyptic/contemporary-fantasy": 43,
+   "post-apocalyptic/dieselpunk": 33,
+   "post-apocalyptic pairs": 0
+  },
+  "seasLakes": {
+   "contemporary-fantasy/present-day": 10,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 12,
+   "dieselpunk/contemporary-fantasy": 40,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 11,
+   "post-apocalyptic/contemporary-fantasy": 50,
+   "post-apocalyptic/dieselpunk": 43,
+   "post-apocalyptic pairs": 0
+  },
+  "skyNames": {
+   "contemporary-fantasy/present-day": 30,
+   "contemporary-fantasy pairs": 44,
+   "dieselpunk/present-day": 28,
+   "dieselpunk/contemporary-fantasy": 32,
+   "dieselpunk pairs": 41,
+   "post-apocalyptic/present-day": 28,
+   "post-apocalyptic/contemporary-fantasy": 32,
+   "post-apocalyptic/dieselpunk": 33,
+   "post-apocalyptic pairs": 40
+  },
+  "streetNames": {
+   "contemporary-fantasy/present-day": 3,
+   "contemporary-fantasy pairs": 5,
+   "dieselpunk/present-day": 3,
+   "dieselpunk/contemporary-fantasy": 29,
+   "dieselpunk pairs": 2,
+   "post-apocalyptic/present-day": 3,
+   "post-apocalyptic/contemporary-fantasy": 26,
+   "post-apocalyptic/dieselpunk": 33,
+   "post-apocalyptic pairs": 1
+  },
+  "supernaturalCourts": {
+   "contemporary-fantasy/present-day": 0,
+   "contemporary-fantasy pairs": 0
+  },
+  "titles": {
+   "contemporary-fantasy/present-day": 11,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 12,
+   "dieselpunk/contemporary-fantasy": 29,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 12,
+   "post-apocalyptic/contemporary-fantasy": 31,
+   "post-apocalyptic/dieselpunk": 30,
+   "post-apocalyptic pairs": 0
+  },
+  "tradeGuilds": {
+   "contemporary-fantasy/present-day": 47,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 37,
+   "dieselpunk/contemporary-fantasy": 38,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 38,
+   "post-apocalyptic/contemporary-fantasy": 39,
+   "post-apocalyptic/dieselpunk": 58,
+   "post-apocalyptic pairs": 0
+  },
+  "treasureNames": {
+   "contemporary-fantasy/present-day": 45,
+   "contemporary-fantasy pairs": 3,
+   "dieselpunk/present-day": 51,
+   "dieselpunk/contemporary-fantasy": 45,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 51,
+   "post-apocalyptic/contemporary-fantasy": 45,
+   "post-apocalyptic/dieselpunk": 64,
+   "post-apocalyptic pairs": 0
+  },
+  "underworldGroups": {
+   "contemporary-fantasy/present-day": 35,
+   "contemporary-fantasy pairs": 0,
+   "dieselpunk/present-day": 34,
+   "dieselpunk/contemporary-fantasy": 46,
+   "dieselpunk pairs": 0,
+   "post-apocalyptic/present-day": 33,
+   "post-apocalyptic/contemporary-fantasy": 45,
+   "post-apocalyptic/dieselpunk": 51,
+   "post-apocalyptic pairs": 0
+  },
+  "wetlandNames": {
+   "contemporary-fantasy/present-day": 10,
+   "contemporary-fantasy pairs": 1,
+   "dieselpunk/present-day": 10,
+   "dieselpunk/contemporary-fantasy": 40,
+   "dieselpunk pairs": 1,
+   "post-apocalyptic/present-day": 10,
+   "post-apocalyptic/contemporary-fantasy": 49,
+   "post-apocalyptic/dieselpunk": 41,
+   "post-apocalyptic pairs": 1
+  }
+ },
+ "nearFuture": {
+  "adventureCompanies": {
+   "cyberpunk/near-future": 22,
+   "cyberpunk pairs": 1
+  },
+  "armsNames": {
+   "cyberpunk/near-future": 23,
+   "cyberpunk pairs": 0
+  },
+  "bookNames": {
+   "cyberpunk/near-future": 38,
+   "cyberpunk pairs": 0
+  },
+  "buildingNames": {
+   "cyberpunk/near-future": 6,
+   "cyberpunk pairs": 0
+  },
+  "calendarNames": {
+   "cyberpunk/near-future": 28,
+   "cyberpunk pairs": 44
+  },
+  "coastsIslands": {
+   "cyberpunk/near-future": 38,
+   "cyberpunk pairs": 6
+  },
+  "deityNames": {
+   "cyberpunk/near-future": 31,
+   "cyberpunk pairs": 12
+  },
+  "desertNames": {
+   "cyberpunk/near-future": 27,
+   "cyberpunk pairs": 41
+  },
+  "epithets": {
+   "cyberpunk/near-future": 58,
+   "cyberpunk pairs": 0
+  },
+  "eventNames": {
+   "cyberpunk/near-future": 61,
+   "cyberpunk pairs": 0
+  },
+  "familyNames": {
+   "cyberpunk/near-future": 47,
+   "cyberpunk pairs": 0
+  },
+  "farmland": {
+   "cyberpunk/near-future": 38,
+   "cyberpunk pairs": 3
+  },
+  "forestNames": {
+   "cyberpunk/near-future": 26,
+   "cyberpunk pairs": 2
+  },
+  "grasslandNames": {
+   "cyberpunk/near-future": 27,
+   "cyberpunk pairs": 1
+  },
+  "hillsValleys": {
+   "cyberpunk/near-future": 37,
+   "cyberpunk pairs": 3
+  },
+  "innNames": {
+   "cyberpunk/near-future": 11,
+   "cyberpunk pairs": 0
+  },
+  "martialOrders": {
+   "cyberpunk/near-future": 36,
+   "cyberpunk pairs": 0
+  },
+  "moneyNames": {
+   "cyberpunk/near-future": 49,
+   "cyberpunk pairs": 0
+  },
+  "monumentNames": {
+   "cyberpunk/near-future": 13,
+   "cyberpunk pairs": 0
+  },
+  "moorNames": {
+   "cyberpunk/near-future": 23,
+   "cyberpunk pairs": 2
+  },
+  "mountainNames": {
+   "cyberpunk/near-future": 23,
+   "cyberpunk pairs": 1
+  },
+  "mysticOrders": {
+   "cyberpunk/near-future": 37,
+   "cyberpunk pairs": 0
+  },
+  "peoplesTongues": {
+   "cyberpunk/near-future": 100,
+   "cyberpunk pairs": 0
+  },
+  "powerFactions": {
+   "cyberpunk/near-future": 46,
+   "cyberpunk pairs": 0
+  },
+  "realms": {
+   "cyberpunk/near-future": 30,
+   "cyberpunk pairs": 15
+  },
+  "riversInland": {
+   "cyberpunk/near-future": 47,
+   "cyberpunk pairs": 1
+  },
+  "routeNames": {
+   "cyberpunk/near-future": 5,
+   "cyberpunk pairs": 35
+  },
+  "sacredPlaces": {
+   "cyberpunk/near-future": 17,
+   "cyberpunk pairs": 9
+  },
+  "seasLakes": {
+   "cyberpunk/near-future": 45,
+   "cyberpunk pairs": 2
+  },
+  "streetNames": {
+   "cyberpunk/near-future": 15,
+   "cyberpunk pairs": 45
+  },
+  "titles": {
+   "cyberpunk/near-future": 25,
+   "cyberpunk pairs": 0
+  },
+  "tradeGuilds": {
+   "cyberpunk/near-future": 42,
+   "cyberpunk pairs": 0
+  },
+  "treasureNames": {
+   "cyberpunk/near-future": 58,
+   "cyberpunk pairs": 0
+  },
+  "underworldGroups": {
+   "cyberpunk/near-future": 32,
+   "cyberpunk pairs": 0
+  },
+  "wetlandNames": {
+   "cyberpunk/near-future": 23,
+   "cyberpunk pairs": 1
+  }
+ }
+}

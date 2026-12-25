@@ -3,6 +3,7 @@
 // ‹of any tone›, with ‹placeholders for› people and places, ‹each one separate›." One builder for all
 // six modules, as segments like the waters sentence. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { offeredExtras } from "../tableData";
 import { lensCultureLabel } from "../lens";
 import { chooseMix, isMixField, mixHistory, mixSegments, type MixField, type MixSegment, type MixState, extrasClause } from "../mixSentence";
@@ -18,7 +19,7 @@ import { findColonialCulture } from "../places/colonialCultures";
 import { classSegment, isPlaceClass, kindInClass, type PlaceClass } from "../places/classes";
 import { isSpaceModule, kindScalesAt, scaleOf } from "../places/space";
 import { scaleInfo, scaleLabel, scalePhrase, scalesFor, type ScaleChoice } from "../space/scale";
-import { fantasticWords } from "../routes/sentence";
+import { fantasticWord } from "../routes/sentence";
 import { ROUTE_CULTURES } from "../routes/engine";
 import {
   findWildsCulture,
@@ -55,7 +56,7 @@ export interface WildsSentenceState extends MixState {
   where: WildsWhere;
   /** Stars and space (§5.5): the scale link; undefined is any scale, and nothing is stored for it. */
   scale?: ScaleChoice;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** A place-shape region code; undefined is all of Britain. */
   region?: string;
   /** A biome id; undefined is any land. */
@@ -304,7 +305,7 @@ export function wildsHistoryLabel(module: WildsLikeModule, state: WildsSentenceS
     ...(regionRead && state.region ? [regionPhrase(state.region)] : []),
     ...(!regionShown && biome ? [biome.label] : []),
     ...(kind ? [kind.plural] : state.kindClass ? [state.kindClass] : []),
-    ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...(state.fantastic ? [fantasticWord(state.era, state.fantastic)] : []),
     ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["series"] : []),

@@ -3,7 +3,7 @@
 // renderer and the batch loop. Moved out of buildings/engine.ts unchanged, so buildings draws the same
 // names for the same seed. No Obsidian imports.
 
-import { isFantasticEntry, styleAllows, type StyleRoute } from "../styleLayer";
+import { type Fantastic, isFantasticEntry, styleAllows, type StyleRoute } from "../styleLayer";
 import { holyOverridden, personGuard, peopleCultureOf, type FillDials } from "../dials";
 import { namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { freshNouns, noteNoun } from "../northData";
@@ -46,7 +46,7 @@ export interface BaseCtx {
   era: RouteEra;
   setting: GroupSetting;
   settingKey: InnSetting;
-  fantastic: boolean;
+  fantastic: Fantastic;
   mode: GroupPeople;
   tone: GroupToneChoice;
   vocab: Vocabulary;

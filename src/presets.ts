@@ -3,6 +3,7 @@
 // presets are recipes (Presets brief §7.1).
 // No Obsidian imports: the frontmatter is flat `key: value` lines.
 
+import { readFantastic, type Fantastic } from "./styleLayer";
 import type { Dials } from "./dials";
 import { type BiomeCatalogue, BUILT_IN_BIOMES, findBiome, NATURAL_BIOME_IDS, TERRAIN_CHOICES } from "./biomes";
 import { findTradition, TRIBAL_GROUP_TYPES, TRIBAL_PERSPECTIVES, TRIBAL_REGISTERS } from "./tribes/engine";
@@ -44,6 +45,13 @@ import { AIR_LAND, availableStyles, findVesselCulture, isAirLand, VESSEL_DATA, m
 import { findCommodity, findFamily, GROUP_TONES, groupSetting, type GroupForm, type GroupFront, type GroupGenre, type GroupPeople, type GroupToneChoice, isGroupPeople } from "./groups/engine";
 import { scalesFor, type ScaleChoice } from "./space/scale";
 import { findHyperKind, findWaterKind, findWatersCulture, HYPER_SCALES, hyperKindsAt, waterEras, WATERS_MEDIA, WATERS_REGISTERS, watersHasSeries, type HyperMedium, type HyperRegister, type WatersEra, type WatersModule, type WatersWhere } from "./waters/engine";
+
+/** The world of a preset: the fantastic switch or a further world's name (batch 7d); anything else is reported and reads as realistic. */
+function readWorld(value: string | undefined, problems: string[]): Fantastic {
+  const world = readFantastic(value);
+  if (value && world === undefined) problems.push(`Unknown fantastic “${value}”.`);
+  return world ?? false;
+}
 
 export const TRIBAL_PRESET_MODULE = "tribal-names";
 
@@ -237,7 +245,7 @@ export interface GroupPreset {
   /** "any" or a type key of the family. */
   groupType: string;
   genre: GroupGenre;
-  fantastic: boolean;
+  fantastic: Fantastic;
   form: GroupForm;
   front: GroupFront;
   people: GroupPeople;
@@ -278,7 +286,7 @@ function parseGroupPreset(values: Record<string, string>, body: string, fileName
     series = false;
   }
   const genre = pick<GroupGenre>("genre", "fantasy", (v) => (family.key === "supernatural" ? ["fantasy", "modern", "scifi"] : ["fantasy", "steam", "modern", "scifi"]).includes(v));
-  const fantastic = flag("fantastic");
+  const fantastic = readWorld(values.fantastic, problems);
   // Companies brief §10: a commodity the preset's setting lacks runs as "any".
   let commodity: string | undefined;
   if (family.key === "trade") {
@@ -348,7 +356,7 @@ export interface BynamePreset {
   culture: string;
   kind: string;
   genre: GroupGenre;
-  fantastic: boolean;
+  fantastic: Fantastic;
   tone: GroupToneChoice;
   language: BynameLanguage;
   gender: BynameGender;
@@ -376,8 +384,7 @@ function parseBynamePreset(values: Record<string, string>, body: string, fileNam
     problems.push(`Unknown ${key} “${v}”.`);
     return fallback;
   };
-  const fantasticRaw = values.fantastic;
-  if (fantasticRaw && fantasticRaw !== "true" && fantasticRaw !== "false") problems.push(`Unknown fantastic “${fantasticRaw}”.`);
+  const world = readWorld(values.fantastic, problems);
   const culture = pick("culture", "general", (v) => BYNAME_CULTURES_5C.some((c) => c.key === v));
   return {
     byname: {
@@ -388,7 +395,7 @@ function parseBynamePreset(values: Record<string, string>, body: string, fileNam
       culture,
       kind: pick("kind", "any", (v) => v === "any" || moduleKinds(module).some((k) => k.key === v)),
       genre: pick<GroupGenre>("genre", "fantasy", (v) => ["fantasy", "steam", "modern", "scifi"].includes(v)),
-      fantastic: fantasticRaw === "true",
+      fantastic: world,
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       language: pick<BynameLanguage>("language", "english", (v) => ["english", "native", "mixed"].includes(v)),
       gender: pick<BynameGender>("gender", "anyone", (v) => ["men", "women", "anyone"].includes(v)),
@@ -442,7 +449,7 @@ export interface RealmPreset {
   character: string;
   era: string;
   genre: GroupGenre;
-  fantastic: boolean;
+  fantastic: Fantastic;
   namedFor: RealmNamedFor;
   /** "homeland" or a biome id. */
   biome: string;
@@ -486,7 +493,7 @@ function parseRealmPreset(values: Record<string, string>, body: string, fileName
       character: pick("character", "any", (v) => v === "any" || REALM_CHARACTERS.some((c) => c.key === v)),
       era,
       genre: pick<GroupGenre>("genre", "fantasy", (v) => ["fantasy", "modern", "scifi"].includes(v)),
-      fantastic: flag("fantastic"),
+      fantastic: readWorld(values.fantastic, problems),
       namedFor,
       biome: pick("biome", "homeland", (v) => v === "homeland" || !!findBiome(v) || /^\[\[.+\]\]$/.test(v)),
       terrain: pick("terrain", "any", (v) => TERRAIN_CHOICES.some((t) => t.id === v) || /^[a-z0-9-]+$/.test(v)),
@@ -548,7 +555,7 @@ export interface RoutePreset {
   /** "any" or a kind key (the note's `kind`). */
   routeKind: string;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   tone: GroupToneChoice;
   people: GroupPeople;
   series: boolean;
@@ -573,7 +580,7 @@ function parseRoutePreset(values: Record<string, string>, body: string, fileName
     return false;
   };
   const era = pick<RouteEra>("era", "MD", (v) => ROUTE_ERAS.some((e) => e.code === v));
-  const fantastic = flag("fantastic");
+  const fantastic = readWorld(values.fantastic, problems);
   let kind = pick<string>("kind", "any", (v) => v === "any" || !!findRouteKind(v));
   // §13: a kind not offered in the era runs as any.
   if (kind !== "any" && !kindsOffered(era, fantastic).some((k) => k.key === kind)) {
@@ -647,7 +654,7 @@ export interface StreetPreset {
   /** "any" or a function key. */
   function: string;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   size: StreetSize;
   dialect: StreetDialect;
   tone: GroupToneChoice;
@@ -687,7 +694,7 @@ function parseStreetPreset(values: Record<string, string>, body: string, fileNam
       streetKind: kind,
       function: pick("function", "any", (v) => v === "any" || STREET_FUNCTIONS.some((f) => f.key === v)),
       era: pick<RouteEra>("era", "MD", (v) => ROUTE_ERAS.some((e) => e.code === v)),
-      fantastic: flag("fantastic"),
+      fantastic: readWorld(values.fantastic, problems),
       size,
       dialect: pick<StreetDialect>("dialect", "variants", (v) => ["plain", "variants", "instead"].includes(v)),
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
@@ -744,7 +751,7 @@ export interface InnPreset {
   /** "any" or a kind key (the note's `kind`). */
   innKind: "any" | InnKind;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** Where the house stands (the note's `setting` is the preset's own setting line). */
   innSetting: InnSetting;
   form: InnForm;
@@ -783,7 +790,7 @@ function parseInnPreset(values: Record<string, string>, body: string, fileName: 
       region: pick("region", "all", (v) => v === "all" || PLACE_SHAPE_REGIONS.some((r) => r.code === v)),
       innKind: kind,
       era,
-      fantastic: flag("fantastic"),
+      fantastic: readWorld(values.fantastic, problems),
       innSetting: pick<InnSetting>("setting", "anywhere", (v) => INN_SETTINGS.some((s) => s.key === v)),
       form: pick<InnForm>("form", "either", (v) => ["signs", "house", "either"].includes(v)),
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
@@ -838,7 +845,7 @@ export interface BuildingPreset {
   /** "any" or a kind key (the note's `kind`). */
   buildingKind: "any" | BuildingKind;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** Where the buildings stand (the note's `setting`, as for inns). */
   buildingSetting: InnSetting;
   tone: GroupToneChoice;
@@ -879,7 +886,7 @@ function parseBuildingPreset(values: Record<string, string>, body: string, fileN
       region: pick("region", "all", (v) => v === "all" || PLACE_SHAPE_REGIONS.some((r) => r.code === v)),
       buildingKind: kind,
       era,
-      fantastic: flag("fantastic"),
+      fantastic: readWorld(values.fantastic, problems),
       buildingSetting: pick<InnSetting>("setting", "anywhere", (v) => INN_SETTINGS.some((s) => s.key === v)),
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       people: pick<GroupPeople>("people", "real", isGroupPeople),
@@ -932,7 +939,7 @@ export interface MonumentPreset {
   /** "any" or a kind key (the note's `kind`). */
   monumentKind: "any" | MonumentKind;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** Where the monuments stand (the note's `setting`, as for inns). */
   monumentSetting: InnSetting;
   tone: GroupToneChoice;
@@ -973,7 +980,7 @@ function parseMonumentPreset(values: Record<string, string>, body: string, fileN
       region: pick("region", "all", (v) => v === "all" || PLACE_SHAPE_REGIONS.some((r) => r.code === v)),
       monumentKind: kind,
       era,
-      fantastic: flag("fantastic"),
+      fantastic: readWorld(values.fantastic, problems),
       monumentSetting: pick<InnSetting>("setting", "anywhere", (v) => INN_SETTINGS.some((s) => s.key === v)),
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       people: pick<GroupPeople>("people", "real", isGroupPeople),
@@ -1026,7 +1033,7 @@ export interface KitPreset {
   /** "all" or a place-shape region code. */
   region: string;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   size: KitSize;
   position: KitPosition;
   tone: GroupToneChoice;
@@ -1044,8 +1051,7 @@ function parseKitPreset(values: Record<string, string>, body: string, fileName: 
     problems.push(`Unknown ${key} “${v}”.`);
     return fallback;
   };
-  const fantastic = values.fantastic === "true";
-  if (values.fantastic && values.fantastic !== "true" && values.fantastic !== "false") problems.push(`Unknown fantastic “${values.fantastic}”.`);
+  const fantastic = readWorld(values.fantastic, problems);
   return {
     kit: {
       packName: values.packName || fileName,
@@ -1103,7 +1109,7 @@ export interface EventPreset {
   /** "any" or a kind key (the note's `kind`). */
   eventKind: "any" | EventKind;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   scale: EventScale;
   tone: GroupToneChoice;
   people: GroupPeople;
@@ -1139,7 +1145,7 @@ function parseEventPreset(values: Record<string, string>, body: string, fileName
       culture: pick("culture", "norman-british", (v) => !!findRouteCulture(v)),
       eventKind: kind,
       era,
-      fantastic: flag("fantastic"),
+      fantastic: readWorld(values.fantastic, problems),
       scale: pick<EventScale>("scale", "realm", (v) => EVENT_SCALES.some((s) => s.key === v)),
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       people: pick<GroupPeople>("people", "real", isGroupPeople),
@@ -1182,7 +1188,7 @@ export interface MoneyPreset {
   /** "any" or a kind key (the note's `kind`). */
   moneyKind: "any" | MoneyKind;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   value: MoneyValue;
   words: MoneyWords;
   tone: GroupToneChoice;
@@ -1205,8 +1211,7 @@ function parseMoneyPreset(values: Record<string, string>, body: string, fileName
   const era = pick<RouteEra>("era", "MD", (v) => ROUTE_ERAS.some((e) => e.code === v));
   const culture = pick("culture", "norman-british", (v) => !!findMoneyCulture(v));
   let kind = pick<"any" | MoneyKind>("kind", "any", (v) => v === "any" || MONEY_KINDS.some((k) => k.key === v));
-  const fantasticRaw = values.fantastic;
-  if (fantasticRaw && fantasticRaw !== "true" && fantasticRaw !== "false") problems.push(`Unknown fantastic “${fantasticRaw}”.`);
+  const world = readWorld(values.fantastic, problems);
   const draft = {
     packName: values.packName || fileName,
     setting: "",
@@ -1214,7 +1219,7 @@ function parseMoneyPreset(values: Record<string, string>, body: string, fileName
     culture,
     moneyKind: kind,
     era,
-    fantastic: fantasticRaw === "true",
+    fantastic: world,
     value: pick<MoneyValue>("value", "any", (v) => MONEY_VALUES.some((x) => x.key === v)),
     words: pick<MoneyWords>("words", "translated", (v) => MONEY_WORDS.some((x) => x.key === v)),
     tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
@@ -1270,7 +1275,7 @@ export interface DeityPreset {
   domain: string;
   gender: DeityGender;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   tone: GroupToneChoice;
   names: DeityNames;
   /** BT §12: the name pack and its section. */
@@ -1308,7 +1313,7 @@ function parseDeityPreset(values: Record<string, string>, body: string, fileName
       domain: pick("domain", "any", (v) => v === "any" || DEITY_DOMAINS.some((d) => d.key === v)),
       gender: pick<DeityGender>("gender", "any", (v) => ["any", "male", "female", "neither"].includes(v)),
       era: pick<RouteEra>("era", "MD", (v) => ROUTE_ERAS.some((e) => e.code === v)),
-      fantastic: flag("fantastic"),
+      fantastic: readWorld(values.fantastic, problems),
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       names: pick<DeityNames>("names", "titles", (v) => ["titles", "placeholder", "pack"].includes(v)),
       ...(values.pack ? { pack: values.pack } : {}),
@@ -1359,7 +1364,7 @@ export interface VesselPreset {
   function: string;
   technology: string;
   genre: GroupGenre;
-  fantastic: boolean;
+  fantastic: Fantastic;
   style: string;
   tone: GroupToneChoice;
   prefixes: boolean;
@@ -1391,7 +1396,7 @@ function parseVesselPreset(values: Record<string, string>, body: string, fileNam
   };
   const airLand = isAirLand(module);
   const genre = pick<GroupGenre>("genre", module === "spacecraft" ? "scifi" : airLand ? "modern" : "fantasy", (v) => ["fantasy", "modern", "scifi"].includes(v));
-  const fantastic = flag("fantastic");
+  const fantastic = readWorld(values.fantastic, problems);
   const setting = groupSetting(genre, fantastic);
   const naming = airLand ? pick<VesselNaming>("naming", "craft", (v) => v === "craft" || v === "types") : undefined;
   const fn = pick("function", "any", (v) => v === "any" || moduleFunctions(module).some((f) => f.key === v));
@@ -1482,7 +1487,7 @@ export interface WatersPreset {
   /** Earthly modules only. */
   era: WatersEra;
   where: WatersWhere;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** "all" or a place-shape region code. */
   region: string;
   /** "any" or a biome id. */
@@ -1546,7 +1551,7 @@ function parseWatersPreset(values: Record<string, string>, body: string, fileNam
       ...(kindClass ? { waterClass: kindClass } : {}),
       era: hyper ? "IS" : pick<WatersEra>("era", "MD", (v) => waterEras(module).includes(v as WatersEra)),
       where: hyper ? "home" : pick<WatersWhere>("where", "home", (v) => v === "home" || v === "new" || v === "settled"),
-      fantastic: hyper ? false : flag("fantastic"),
+      fantastic: hyper ? false : readWorld(values.fantastic, problems),
       region: hyper ? "all" : pick("region", "all", (v) => v === "all" || PLACE_SHAPE_REGIONS.some((r) => r.code === v)),
       // A built-in's id, or a biome pack's path (a pack's biome shows in seas and coasts where its root built-in does).
       biome: hyper ? "any" : pick("biome", "any", (v) => v === "any" || NATURAL_BIOME_IDS.includes(v) || /\.md$/i.test(v)),
@@ -1621,7 +1626,7 @@ export interface WildsPreset {
   where: WildsWhere;
   /** Stars and space (§5.5): the scale link; absent is any scale (and nothing is written for it). */
   wildsScale?: SpaceScale;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** "all" or a place-shape region code. */
   region: string;
   /** "any" or a biome id. */
@@ -1695,7 +1700,7 @@ function parseWildsPreset(values: Record<string, string>, body: string, fileName
       era,
       where: pick<WildsWhere>("where", wildsDefaultWhere(module), (v) => v === "home" || v === "new" || v === "settled"),
       ...(scaleValue ? { wildsScale: scaleValue } : {}),
-      fantastic: flag("fantastic"),
+      fantastic: readWorld(values.fantastic, problems),
       region: pick("region", "all", (v) => v === "all" || PLACE_SHAPE_REGIONS.some((r) => r.code === v)),
       biome: pick("biome", "any", (v) => v === "any" || wildsBiomes(module).some((b) => b.id === v) || /\.md$/i.test(v)),
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
@@ -1780,7 +1785,7 @@ export interface TimePreset {
   culture: string;
   kind: TimeKind;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** "homeland", a biome id or a pack path. */
   biome: string;
   /** "own" or a season key. */
@@ -1805,8 +1810,7 @@ function parseTimePreset(values: Record<string, string>, body: string, fileName:
   const culture = pick("culture", "norman-british", (v) => !!findTimeCulture(v));
   const fallbackKind: TimeKind = timeModule === "calendar" ? "month" : "constellation";
   const kind = pick<TimeKind>("kind", fallbackKind, (v) => findTimeKind(v)?.module === timeModule);
-  const fantasticRaw = values.fantastic;
-  if (fantasticRaw && fantasticRaw !== "true" && fantasticRaw !== "false") problems.push(`Unknown fantastic “${fantasticRaw}”.`);
+  const world = readWorld(values.fantastic, problems);
   const sensitive = isSensitive(culture);
   let tone = pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v));
   if (sensitive && (tone === "light" || tone === "grim")) tone = "any";
@@ -1819,7 +1823,7 @@ function parseTimePreset(values: Record<string, string>, body: string, fileName:
     culture,
     kind,
     era,
-    fantastic: !sensitive && fantasticRaw === "true",
+    fantastic: !sensitive && world,
     biome: pick("biome", "homeland", (v) => v === "homeland" || !!findBiome(v) || /^\[\[.+\]\]$/.test(v)),
     start: pick("start", "own", (v) => v === "own" || Object.keys(TIME_SKY.seasons).includes(v)),
     words: pick<TimeWords>("words", "translated", (v) => v === "translated" || v === "loanwords"),
@@ -1871,7 +1875,7 @@ export interface ThingPreset {
   /** "any" or a kind key (the note's `kind`). */
   kind: string;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   tone: GroupToneChoice;
   people: GroupPeople;
   /** "anyone", "none", or the owner pack's name (written as a link). */
@@ -1893,9 +1897,7 @@ function parseThingPreset(values: Record<string, string>, body: string, fileName
   };
   const era = pick<RouteEra>("era", "MD", (v) => ROUTE_ERAS.some((e) => e.code === v));
   const culture = pick("culture", "norman-british", (v) => !!findThingCulture(v));
-  const fantasticRaw = values.fantastic;
-  if (fantasticRaw && fantasticRaw !== "true" && fantasticRaw !== "false") problems.push(`Unknown fantastic “${fantasticRaw}”.`);
-  const fantastic = fantasticRaw === "true";
+  const fantastic = readWorld(values.fantastic, problems);
   let kind = pick<string>("kind", "any", (v) => v === "any" || findThingKind(v)?.module === thingModule);
   if (kind !== "any" && !thingKindsOffered(thingModule, culture, era, fantastic).some((k) => k.key === kind)) {
     problems.push(`Kind “${kind}” isn't offered here.`);

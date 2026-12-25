@@ -2,6 +2,7 @@
 // Pure: they walk plain JSON and never run a generator.
 
 import { type CoverageRow, type EntryTags, listRows, makeRow, type RowOptions } from "./coverageRows";
+import { LENS_ERAS } from "./lens";
 
 /** Every `{name}` and `{name:form}` token in any string inside a JSON node: the lists a set of patterns draws on. */
 export function tokensOf(node: unknown, found: Set<string> = new Set()): Set<string> {
@@ -53,5 +54,5 @@ export function withReadings(row: CoverageRow, readings: readonly { style: strin
   if (count >= total || row.styles) return row;
   const eras = [...new Set(readings.flatMap((r) => r.eras ?? []))];
   const styles = [...new Set(readings.map((r) => r.style).filter((s) => s !== "realistic"))];
-  return { ...row, ...(eras.length > 0 && eras.length < 5 ? { eras } : {}), ...(styles.length > 0 ? { styles } : {}) };
+  return { ...row, ...(eras.length > 0 && eras.length < LENS_ERAS.length ? { eras } : {}), ...(styles.length > 0 ? { styles } : {}) };
 }

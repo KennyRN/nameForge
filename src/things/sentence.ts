@@ -3,6 +3,7 @@
 // ‹placeholders for› people and places, ‹names only›". Built as segments like the money sentence.
 // No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { lensCultureLabel } from "../lens";
 import { registerRoster } from "../lensRosters";
 import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
@@ -10,7 +11,7 @@ import { lensClause } from "../lensView";
 import type { BynamePackInfo } from "../bynames/sentence";
 import { type GroupPeople, type GroupToneChoice, GROUP_TONES, TONE_PHRASES } from "../groups/engine";
 import { ROUTE_ERAS, routeEraLabel, type RouteEra } from "../routes/engine";
-import { fantasticWords } from "../routes/sentence";
+import { fantasticWord } from "../routes/sentence";
 import { findThingCulture, findThingKind, THING_CULTURES, thingKindsOffered, thingModuleInfo, type ThingModule, type ThingOwner } from "./engine";
 
 registerRoster("thing", THING_CULTURES);
@@ -20,7 +21,7 @@ export interface ThingSentenceState {
   /** A kind key; undefined is Any. */
   kind?: string;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   tone: GroupToneChoice;
   people: GroupPeople;
   owner: ThingOwner;
@@ -210,7 +211,7 @@ export function thingHistoryLabel(module: ThingModule, state: ThingSentenceState
     routeEraLabel(state.era),
     lensCultureLabel(state.culture, findThingCulture(state.culture)?.label ?? "General"),
     ...(state.kind ? [findThingKind(state.kind)?.plural ?? state.kind] : []),
-    ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...(state.fantastic ? [fantasticWord(state.era, state.fantastic)] : []),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.owner === "pack" ? ["owner: pack"] : state.owner === "none" ? ["owner: none"] : []),
     ...(state.describe ? ["described"] : []),

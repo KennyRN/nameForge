@@ -2,7 +2,7 @@
 // names for twenty cultures, built from shapes and lists. Reuses the group engine's weighted draws,
 // setting tags, tone factor, invented places and safeguards. No Obsidian imports.
 
-import { markStyled, rollStyle, settingWhere, styleAllows, styleFor, withoutStyle } from "../styleLayer";
+import { type Fantastic, markStyled, rollStyle, settingWhere, styleAllows, styleFor, withoutStyle } from "../styleLayer";
 import { WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, SAINT_DATA } from "../saints";
@@ -183,7 +183,9 @@ export interface BynameOptions {
   /** A kind key of the module; undefined is Any. */
   kind?: string;
   genre?: GroupGenre;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
+  /** `false`: no style layer (a caller that wants the setting's ordinary names). */
+  style?: false;
   tone?: GroupToneChoice;
   language?: BynameLanguage;
   gender?: BynameGender;
@@ -228,7 +230,7 @@ export interface BynameBatch {
 
 interface Ctx {
   /** The era and world the style route reads (style tables brief §2). */
-  where: { era: string; fantastic: boolean };
+  where: { era: string; fantastic: Fantastic };
   /** Set when the name was drawn on the style route: the culture's frames leave it alone. */
   styled?: boolean;
   rng: () => number;
@@ -783,9 +785,9 @@ function generateBynamesInner(options: BynameOptions): BynameBatch {
   const ok = (text: string) => !breaksSaintsOrStones(text, requested, options.genre ?? "fantasy") && acceptable(guard, { text, part: text, kind: "", shape: "", tones: [] }, 8) && (options.people !== "invented" || noBracket(text));
   const genre = options.genre ?? "fantasy";
   // Brief §16: a family name's word the culture may not say gives way to another of its own list, never to a different kind of name.
-  const ctx = { eras: GENRE_ERAS[genre], fantastic: genre === "steam" || (!!options.fantastic && genre !== "scifi"), ...(options.module === "familyNames" ? { unfit: (word: string) => breaksSaintsOrStones(word, requested, genre) } : {}) };
+  const ctx = { eras: GENRE_ERAS[genre], fantastic: genre === "steam" || ((options.fantastic ?? false) && genre !== "scifi"), ...(options.module === "familyNames" ? { unfit: (word: string) => breaksSaintsOrStones(word, requested, genre) } : {}) };
   // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
-  const spread = new WordSpread(batch.names.length, settingWhere(groupSetting(genre, !!options.fantastic), options.fantastic));
+  const spread = new WordSpread(batch.names.length, settingWhere(groupSetting(genre, (options.fantastic ?? false)), options.fantastic));
   for (const n of batch.names) spread.take(n.text);
   return { ...batch, names: applySignature(batch.names, options.module, requested, batch.seed, { allowed: (text) => ok(text) && spread.take(text), native, ctx }) };
 }
@@ -800,7 +802,7 @@ function generateBynamesCore(options: BynameOptions): BynameBatch {
   // Brief 5c: the newer keys read the legacy key's tables (`engineAlias`).
   const culture = engineCulture(requested);
   const genre = options.genre ?? "fantasy";
-  const setting = groupSetting(genre, !!options.fantastic);
+  const setting = groupSetting(genre, (options.fantastic ?? false));
   const tone = options.tone ?? "any";
   // A culture that reads General's tables (German) has no native forms there: its native forms are the batch's own, applied after.
   const language: BynameLanguage = showsLanguage(module, requested) && culture !== "general" ? options.language ?? "english" : "english";
@@ -818,7 +820,7 @@ function generateBynamesCore(options: BynameOptions): BynameBatch {
   const base = {
     rng,
     setting,
-    where: settingWhere(setting, options.fantastic),
+    where: options.style === false ? { era: "MD", fantastic: false } : settingWhere(setting, options.fantastic),
     culture,
     ...(["welsh", "scottish", "irish", "cornish"].includes(requested) ? { nation: requested } : {}),
     tone,
@@ -873,7 +875,7 @@ function generateBynamesCore(options: BynameOptions): BynameBatch {
 }
 
 /** §1.2: "titles and honourifics · high or epic fantasy · Norse · grim · native". */
-export function bynameHistoryLabel(module: BynameModule, genre: GroupGenre, fantastic: boolean, culture: string, tone: GroupToneChoice = "any", language: BynameLanguage = "english"): string {
+export function bynameHistoryLabel(module: BynameModule, genre: GroupGenre, fantastic: Fantastic, culture: string, tone: GroupToneChoice = "any", language: BynameLanguage = "english"): string {
   const label = lensCultureLabel(culture, BYNAME_CULTURES_5C.find((c) => c.key === culture)?.label ?? "General");
   return [
     BYNAME_MODULE_LABELS[module],

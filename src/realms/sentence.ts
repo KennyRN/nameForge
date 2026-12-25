@@ -4,6 +4,7 @@
 // culture, era and world links are the lens clause's: the six eras as now, the world read from the genre
 // (one sentence brief §4, §7.3). Built as segments like the group sentence. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { availableTerrains, type Biome, SPACE_BIOMES, TERRAIN_CHOICES } from "../biomes";
 import { biomeLinkTitle, biomeMenuItems } from "../biomeMenus";
 import { type GroupGenre, type GroupPeople, type GroupToneChoice, GROUP_TONES, TONE_PHRASES } from "../groups/engine";
@@ -20,7 +21,7 @@ export interface RealmSentenceState {
   character?: string;
   era: string;
   genre: GroupGenre;
-  fantastic: boolean;
+  fantastic: Fantastic;
   namedFor: RealmNamedFor;
   /** A biome id or pack path; undefined is their homeland. */
   biome?: string;

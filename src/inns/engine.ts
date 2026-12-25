@@ -7,7 +7,7 @@
 
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread } from "../styleFaults";
-import { creatureAllowed, isFantasticEntry, rollStyle, styleAllows, styleFor, type StyleRoute, withoutStyle } from "../styleLayer";
+import { type Fantastic, creatureAllowed, isFantasticEntry, rollStyle, styleAllows, styleFor, type StyleRoute, withoutStyle } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -170,7 +170,7 @@ export interface InnOptions {
   culture?: string;
   kind?: InnKind;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   region?: string;
   setting?: InnSetting;
   form?: InnForm;
@@ -233,7 +233,7 @@ interface Ctx {
   culture: RouteCulture;
   era: RouteEra;
   setting: GroupSetting;
-  fantastic: boolean;
+  fantastic: Fantastic;
   mode: GroupPeople;
   tone: GroupToneChoice;
   vocab: Vocabulary;
@@ -700,7 +700,7 @@ function generateInnNamesUnmended(options: InnOptions): InnBatch {
   const notices: string[] = [];
   const culture = findRouteCulture(options.culture) ?? findRouteCulture("norman-british")!;
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
-  const fantastic = !!options.fantastic;
+  const fantastic = (options.fantastic ?? false);
   const setting = routeSetting(era, fantastic);
   const settingKey: InnSetting = INN_SETTINGS.some((s) => s.key === options.setting) ? options.setting! : "anywhere";
   const settingInfo = INN_SETTINGS.find((s) => s.key === settingKey)!;

@@ -6,7 +6,7 @@
 
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread } from "../styleFaults";
-import { isFantasticEntry, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
+import { type Fantastic, isFantasticEntry, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -175,7 +175,7 @@ export interface StreetOptions {
   /** A district function key; undefined is any. */
   function?: string;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   region?: string;
   size?: StreetSize;
   dialect?: StreetDialect;
@@ -236,7 +236,7 @@ interface Ctx {
   culture: RouteCulture;
   era: RouteEra;
   setting: GroupSetting;
-  fantastic: boolean;
+  fantastic: Fantastic;
   mode: GroupPeople;
   tone: GroupToneChoice;
   catalogue: BiomeCatalogue;
@@ -732,7 +732,7 @@ function generateStreetNamesUnmended(options: StreetOptions): StreetBatch {
   const notices: string[] = [];
   const culture = findRouteCulture(options.culture) ?? findRouteCulture("norman-british")!;
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
-  const fantastic = !!options.fantastic;
+  const fantastic = (options.fantastic ?? false);
   const setting = routeSetting(era, fantastic);
   const size: StreetSize = SIZE_ORDER.includes(options.size as StreetSize) ? options.size! : "town";
   const british = BRITISH_CULTURES.includes(culture.key);
@@ -944,7 +944,7 @@ export interface NeighbourOptions {
   catalogue?: BiomeCatalogue;
   culture?: string;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   region?: string;
   setting?: InnSetting;
   people?: GroupPeople;
@@ -965,7 +965,7 @@ const NEIGHBOUR_POOLS: Record<string, string> = { jw: "junctionWord", sw: "stree
 export function monumentNeighbours(site: string, districtWorthy: boolean, o: NeighbourOptions): string[] {
   const culture = findRouteCulture(o.culture) ?? findRouteCulture("norman-british")!;
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === o.era) ? o.era! : "MD";
-  const fantastic = !!o.fantastic;
+  const fantastic = (o.fantastic ?? false);
   const rng = o.rng;
   const vocab = o.vocab ?? BUILT_IN_VOCAB;
   const themes = INN_SETTINGS.find((s) => s.key === o.setting)?.themes ?? {};

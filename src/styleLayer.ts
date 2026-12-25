@@ -7,10 +7,23 @@ import lensData from "./data/lens.json";
 export type StyleRoute = "style" | "culture";
 
 const LENS = lensData as unknown as {
-  worlds: { rows: { key: string; eras: string[]; plain: { style: string }; fantastic: { style: string } }[] };
+  worlds: { rows: { key: string; eras: string[]; plain: { style: string }; fantastic: { style: string }; more?: { style: string }[] }[] };
+  styles: { key: string; eras: string[] }[];
   styleLayer: { share: { default: number; general: number; modules?: Record<string, number>; fullShare?: string[] }; fullAt: number; wordsToFill: number; wordBoost: number; marks: { steam: string; urban: string } };
 };
 export const STYLE_LAYER = LENS.styleLayer;
+
+/** Batch 7d: the worlds an era has beside its realistic and its first fantastic one, named by their style. */
+export type MoreWorld = "dieselpunk" | "cyberpunk" | "post-apocalyptic";
+/** The fantastic switch every module stores: off; on, for the era's first fantastic world; or one of its further worlds. Any value but `false` is a fantastic world. */
+export type Fantastic = boolean | MoreWorld;
+const MORE = new Map<string, string[]>(LENS.styles.filter((s) => LENS.worlds.rows.some((r) => r.more?.some((m) => m.style === s.key))).map((s) => [s.key, s.eras]));
+export const MORE_WORLDS = [...MORE.keys()] as MoreWorld[];
+export const isMoreWorld = (value: unknown): value is MoreWorld => typeof value === "string" && MORE.has(value);
+/** A further world where the era has it; elsewhere the era's first fantastic world, so that a stored state runs in any era. */
+export const worldIn = (era: string | undefined, fantastic: Fantastic): Fantastic => (isMoreWorld(fantastic) && era !== undefined && !MORE.get(fantastic)!.includes(era) ? true : fantastic);
+/** The switch as a preset stores it: "true", "false" or a further world's name; undefined for anything else. */
+export const readFantastic = (text: string | undefined): Fantastic | undefined => (text === "true" ? true : text === "false" ? false : isMoreWorld(text) ? text : undefined);
 
 const BY_ERA = new Map<string, string>(LENS.worlds.rows.flatMap((r) => r.eras.map((e): [string, string] => [e, r.fantastic.style])));
 
@@ -18,14 +31,32 @@ const BY_ERA = new Map<string, string>(LENS.worlds.rows.flatMap((r) => r.eras.ma
 const PLAIN_LAYER = new Map<string, string>(LENS.worlds.rows.filter((r) => r.key === "future").flatMap((r) => r.eras.map((e): [string, string] => [e, r.plain.style])));
 
 /** The style of a world in an era: a fantastic world's own, science fiction's in a plain future one, and undefined in any other plain world. */
-export const styleFor = (era: string | undefined, fantastic: boolean | undefined): string | undefined => (era ? (fantastic ? BY_ERA : PLAIN_LAYER).get(era) : undefined);
+export const styleFor = (era: string | undefined, fantastic: Fantastic | undefined): string | undefined => {
+  if (!era) return undefined;
+  const world = worldIn(era, fantastic ?? false);
+  return typeof world === "string" ? world : (world ? BY_ERA : PLAIN_LAYER).get(era);
+};
 
-/** Batch 7b: where a genre's names are drawn, for the modules that store a genre and not an era (a setting code: FH is high fantasy, SF the future in either world, SP steampunk; the rest take no style layer). */
-export const settingWhere = (setting: string, fantastic: boolean | undefined): { era: string; fantastic: boolean } => (setting === "SF" ? { era: "IS", fantastic: !!fantastic } : setting === "SP" ? { era: "ST", fantastic: true } : { era: "MD", fantastic: setting === "FH" });
+/**
+ * Batch 7b: where a genre's names are drawn, for the modules that store a genre and not an era (a setting code: FH is high fantasy, SF the future in either world, SP steampunk,
+ * and, since batch 7d, MF contemporary fantasy, DP dieselpunk, CP cyberpunk and PA the post-apocalyptic world; the rest take no style layer).
+ */
+export function settingWhere(setting: string, fantastic: Fantastic | undefined): { era: string; fantastic: Fantastic } {
+  switch (setting) {
+    case "SF": return { era: "IS", fantastic: !!fantastic };
+    case "SP": return { era: "ST", fantastic: true };
+    case "MF": return { era: "MO", fantastic: true };
+    case "DP": return { era: "MO", fantastic: "dieselpunk" };
+    case "CP": return { era: "NF", fantastic: "cyberpunk" };
+    case "PA": return { era: "MO", fantastic: "post-apocalyptic" };
+    default: return { era: "MD", fantastic: setting === "FH" };
+  }
+}
 
 /** The one style of a list of eras (a genre's, or a craft's technology level): the modern era's before the steam age's, as the modern genre is labelled. */
-export function styleForEras(eras: readonly string[] | undefined): string | undefined {
+export function styleForEras(eras: readonly string[] | undefined, fantastic: Fantastic = true): string | undefined {
   if (!eras || eras.length === 0) return undefined;
+  if (typeof fantastic === "string") return eras.some((e) => worldIn(e, fantastic) === fantastic) ? fantastic : styleForEras(eras);
   return styleFor(eras.includes("MO") ? "MO" : eras[0], true);
 }
 
@@ -36,7 +67,7 @@ export interface StyleTagged {
 }
 
 /** Whether an entry may be drawn here. */
-export function styleAllows(e: StyleTagged, where: { era?: string; fantastic?: boolean }): boolean {
+export function styleAllows(e: StyleTagged, where: { era?: string; fantastic?: Fantastic }): boolean {
   if (e.h === false && where.fantastic) return false;
   if (!e.sty) return true;
   const style = styleFor(where.era, where.fantastic);
@@ -75,7 +106,7 @@ export function creatureAllowed(name: string, style: string | undefined): boolea
  * The style's words in a list, by the route. The culture route (and a module with no style shapes) weighs them ×`wordBoost`; the style route draws only them where the list
  * has enough of them to fill a batch, and otherwise weighs them the same way.
  */
-export function styleWords<E extends StyleTagged>(items: [E, number][], where: { era?: string; fantastic?: boolean; route?: StyleRoute }): [E, number][] {
+export function styleWords<E extends StyleTagged>(items: [E, number][], where: { era?: string; fantastic?: Fantastic; route?: StyleRoute }): [E, number][] {
   const style = styleFor(where.era, where.fantastic);
   if (!style) return items;
   const own = items.filter(([e]) => isOwnStyle(e, style));
@@ -100,7 +131,7 @@ export interface Routed<T> {
  * than `fullAt` style shapes takes that fraction of the share, so that no shape carries it alone. With no style, or no style plans, nothing is drawn from the stream. An engine
  * with several routes rolls this first and then runs its own.
  */
-export function rollStyle<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagged, where: { era?: string; fantastic?: boolean; culture: string; module?: string }, rng: () => number): Routed<T> {
+export function rollStyle<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagged, where: { era?: string; fantastic?: Fantastic; culture: string; module?: string }, rng: () => number): Routed<T> {
   const style = styleFor(where.era, where.fantastic);
   if (!style) return { list: plans };
   const own = plans.filter(([p]) => isOwnStyle(tagOf(p), style));
@@ -113,13 +144,13 @@ export function rollStyle<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagg
 }
 
 /** The route for one name from every plan it could take; where the culture has no plans of its own, the style's draw them all. */
-export function routePlans<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagged, where: { era?: string; fantastic?: boolean; culture: string; module?: string }, rng: () => number): Routed<T> {
+export function routePlans<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagged, where: { era?: string; fantastic?: Fantastic; culture: string; module?: string }, rng: () => number): Routed<T> {
   const found = rollStyle(plans, tagOf, where, rng);
   return found.list.length === 0 && plans.length > 0 ? { route: "style", list: plans } : found;
 }
 
 /** A culture-route list without the style's shapes (all of it where nothing else is left). With no style, the list itself. */
-export function withoutStyle<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagged, where: { era?: string; fantastic?: boolean }): [T, number][] {
+export function withoutStyle<T>(plans: [T, number][], tagOf: (plan: T) => StyleTagged, where: { era?: string; fantastic?: Fantastic }): [T, number][] {
   const style = styleFor(where.era, where.fantastic);
   if (!style) return plans;
   return plans.filter(([p]) => !isOwnStyle(tagOf(p), style));

@@ -1,5 +1,5 @@
 // Pattern sweep over every module's default state, every culture it offers, seeds 1-3 (or --seeds), both people links.
-//   npx tsx scripts/checks/sweep.ts [--seeds 1-3] [--samples 5] [--part 1/4] [--worlds steampunk]
+//   npx tsx scripts/checks/sweep.ts [--seeds 1-3] [--samples 5] [--part 1/4] [--worlds steampunk[,dieselpunk]]
 // Prints a count and samples for each pattern, then fixed names that three or more cultures give at the same seed and module.
 // A self-check, not a test: run it before a report and read what it prints. Add a pattern here when a review finds a new fault.
 import "../../src/lensRosterSources";
@@ -11,6 +11,7 @@ import { offeredExtras } from "../../src/tableData";
 import { ENGLISH_LAND, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL, isBritish } from "../../src/styleFaults";
 import { probeOfferedCultures, probeSpecs } from "../../tests/fixtures/lensOffersProbe";
 import { STYLE_WORLDS, worldState } from "../../tests/helpers/probeStates";
+import lens from "../../src/data/lens.json";
 
 const args = process.argv.slice(2);
 const arg = (name: string, fallback: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : fallback; };
@@ -48,7 +49,7 @@ const byCulture: [string, (culture: string, name: string) => boolean][] = [
   ["English folklore being outside Britain and the Norse lands (high fantasy)", (c, n) => !isBritish(c) && !["norse", "scandinavian"].includes(c) && /\b(?:Pixi?e[sd]?|Brownie|Boggart|Hobgoblin|Kelpie|Selkie|Merrow)s?\b/.test(n)],
   ["other lands' animals in a British culture (high fantasy)", (c, n) => isBritish(c) && NOT_BRITISH_ANIMALS.test(n) && /Elephant|Zebra|Saiga|Antelope|Gazelle|Buffalo/.test(n)],
 ];
-const variants: { label: string; extra: Record<string, unknown>; future?: boolean; steam?: boolean }[] = [
+const variants: { label: string; extra: Record<string, unknown>; future?: boolean; world?: keyof typeof STYLE_WORLDS }[] = [
   { label: "", extra: {} },
   { label: " (high fantasy)", extra: { era: "MD", fantastic: true } },
   // §30.2: the tagged modules with their first two offered extras chosen (the dialect words of the evoking pools belong to the British group and the Norse lands only).
@@ -57,7 +58,9 @@ const variants: { label: string; extra: Record<string, unknown>; future?: boolea
   { label: " (space opera)", extra: { era: "IS", fantastic: true }, future: true },
   { label: " (science fiction)", extra: { era: "IS", fantastic: false }, future: true },
   // Batch 7c: steampunk, in every module that has it.
-  { label: " (steampunk)", extra: {}, future: true, steam: true },
+  { label: " (steampunk)", extra: {}, future: true, world: "steampunk" },
+  // Batch 7d: the present day's and the near future's.
+  ...(["contemporary-fantasy", "dieselpunk", "cyberpunk", "post-apocalyptic"] as const).map((world) => ({ label: ` (${world})`, extra: {}, future: true, world })),
 ];
 // settlementKit prints markdown (headings, list items, blank lines): only the name patterns apply to it.
 const markdownSafe = new Set(["capitalised 'The' mid-name", "empty or spaced"]);
@@ -70,18 +73,23 @@ const defaultLand: Record<string, Set<string>> = {};
 const found: Record<string, string[]> = {};
 /** A module's state in a future world: family B reads its genre, and realms names its eras in full. */
 const futureOf = (key: string, base: object, extra: Record<string, unknown>): Record<string, unknown> => ({ ...extra, ...(key === "realms" ? { era: "interstellar" } : {}), ...("genre" in base ? { genre: "scifi" } : {}) });
+/** The modules a world does not have; a court of spirits is not offered in the future either. */
+const notOffered = (variant: { world?: string }, module: string): boolean =>
+  variant.world ? module in ((lens.styleNotOffered as Record<string, Record<string, string>>)[variant.world] ?? {}) || (SHIPS.has(module) && variant.world !== "steampunk") : module === "supernaturalCourts";
+/** The vessels choose their style in their own sentence, so their names are the same in every world: the passes above have them. */
+const SHIPS = new Set(["ships", "aircraft", "landVehicles", "spacecraft"]);
 const fixed: Record<string, Set<string>> = {};
 for (const spec of probeSpecs().filter((_s, i) => i % parts === part - 1)) {
   for (const culture of probeOfferedCultures(spec)) {
     for (const people of ["real", "generated"]) {
       for (const variant of variants) {
-      if (worlds && variant.label !== ` (${worlds})`) continue;
+      if (worlds && !worlds.split(",").some((w) => variant.label === ` (${w})`)) continue;
       const withExtras = variant.label === " (with extras)";
       if (withExtras && !(spec.key in TAGGED)) continue;
-      const base: Record<string, unknown> = { ...spec.state(), [spec.culture]: culture, ...(variant.steam ? worldState(spec.key, spec.state(), STYLE_WORLDS.steampunk) : variant.future ? futureOf(spec.key, spec.state(), variant.extra) : variant.label && spec.family !== "B" && spec.key !== "realms" ? variant.extra : {}), ...(withExtras ? { extras: offeredExtras(spec.key).slice(0, 2) } : {}) };
+      const base: Record<string, unknown> = { ...spec.state(), [spec.culture]: culture, ...(variant.world ? worldState(spec.key, spec.state(), STYLE_WORLDS[variant.world]) : variant.future ? futureOf(spec.key, spec.state(), variant.extra) : variant.label && spec.family !== "B" && spec.key !== "realms" ? variant.extra : {}), ...(withExtras ? { extras: offeredExtras(spec.key).slice(0, 2) } : {}) };
       const state = "people" in base ? { ...base, people } : base;
       if (!("people" in base) && people === "generated") continue;
-      if (variant.future && spec.key === "supernaturalCourts") continue; // not offered in the future or in steampunk
+      if (variant.future && notOffered(variant, spec.key)) continue;
       if (variant.label && !variant.future && (spec.family === "B" || spec.key === "realms")) continue;
       for (const seed of seeds) {
         let names: string[] = [];
@@ -107,7 +115,7 @@ for (const spec of probeSpecs().filter((_s, i) => i % parts === part - 1)) {
     }
   }
 }
-for (const label of [...patterns.map(([l]) => l), ...[" (high fantasy)", " (space opera)", " (science fiction)", " (steampunk)"].flatMap((v) => patterns.map(([l]) => `${l}${v}`)), ...byCulture.map(([l]) => l), "English land word outside Britain and the Norse lands (with extras)"]) {
+for (const label of [...patterns.map(([l]) => l), ...[" (high fantasy)", " (space opera)", " (science fiction)", " (steampunk)", " (contemporary-fantasy)", " (dieselpunk)", " (cyberpunk)", " (post-apocalyptic)"].flatMap((v) => patterns.map(([l]) => `${l}${v}`)), ...byCulture.map(([l]) => l), "English land word outside Britain and the Norse lands (with extras)"]) {
   const list = [...new Set(found[label] ?? [])];
   console.log(`${label}: ${list.length}`);
   for (const line of list.slice(0, samples)) console.log(`  ${line}`);
