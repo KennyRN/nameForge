@@ -54,6 +54,7 @@ Object.assign(RANKS, RANKS6, RANKS6B, RANKS6C, RANKS6D);
 const isMix = (c) => c === "celtic" || MIXES6.includes(c) || MIXES6B.includes(c);
 const ENGLISH_WORD = /^[A-Za-z][A-Za-z' -]*$/;
 
+const NO_HUNDRED = new Set(["roman", "slavic", "french", "dutch", "italian", "spanish", "portuguese", "greek", "byzantine"]);
 const modules = {};
 const problems = [];
 const eraCount = (lists, nt, e) => lists.flatMap((l, i) => l.map((_w, j) => readTagEras(nt[i][j]))).filter((x) => x && x.length < 5 && x.includes(e)).length;
@@ -81,7 +82,9 @@ function fillFromPools(module, culture, lists, nt) {
       if (NEW6D.includes(culture) && /Stone Circle/.test(word)) continue;
       if (own && (FOREIGN.test(word) || (module === "moneyNames" && FOREIGN_MONEY.test(word)) || (!keepsChurch && CHRISTIAN.test(word)))) continue;
       if (lists.some((l) => l.some((w) => w.toLowerCase() === word.toLowerCase()))) continue;
-      lists[Number(k)].push(!STONE_CIRCLES.has(culture) && word === "Stone Circle" ? "Boundary Stone" : word);
+      // Brief 8 §48: a hundred moot is English (and the Nordic and German lands' own word is rendered so); the rest of Europe takes an Assembly in its place.
+      const held = !STONE_CIRCLES.has(culture) && word === "Stone Circle" ? "Boundary Stone" : NO_HUNDRED.has(culture) && word === "Hundred Moot" ? "Assembly" : word;
+      lists[Number(k)].push(held);
       nt[Number(k)].push(tag);
     }
   };

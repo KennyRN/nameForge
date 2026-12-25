@@ -681,7 +681,7 @@ Keys: spanish. Names with the generic first.
 - **grasslandNames, vale (nGrassVale):** Orchard Vale ‹AN-MD›, Mill Vale ‹AN-MD›, Fertile Vale ‹AN-MD›, Water Meadow ‹EM-ST›, Wine Vale ‹EM-ST›, Reservoir Vale ‹EM-ST›, Hidden Vale ‹ST-MO›, Bypass Vale ‹ST-MO›, Moorish Vale ‹h›, Vale
 - **lands, country (nLandsCountry):** Border March ‹AN-MD›, County ‹AN-MD›, Kingdom ‹AN-MD›, Lordship ‹EM-ST›, Captaincy ‹EM-ST›, Province ‹EM-ST›, Region ‹ST-MO›, Autonomous Community ‹ST-MO›, Lost Kingdom ‹h›, Lands
 - **lands, shire (nLandsShire):** Royal Domain ‹AN-MD›, Duchy ‹AN-MD›, Frontier March ‹AN-MD›, Marquisate ‹EM-ST›, Province ‹EM-ST›, Viceroyalty ‹EM-ST›, District ‹ST-MO›, Council District ‹ST-MO›, Moorish Emirate ‹h›, Territory
-- **lands, parish (nLandsParish):** Hundred ‹AN-MD›, Town Lands ‹AN-MD›, Parish ‹AN-MD›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Municipality ‹EM-ST›, Neighbourhood ‹ST-MO›, Commune ‹ST-MO›, Haunted Parish ‹h›, Lands
+- **lands, parish (nLandsParish):** Village Lands ‹AN-MD›, Town Lands ‹AN-MD›, Parish ‹AN-MD›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Municipality ‹EM-ST›, Neighbourhood ‹ST-MO›, Commune ‹ST-MO›, Haunted Parish ‹h›, Lands
 - **farmland, field (nFarmField):** Open Field ‹AN-MD›, Olive Field ‹AN-MD›, Wheat Field ‹AN-MD›, Vine Field ‹EM-ST›, Orange Field ‹EM-ST›, Irrigated Field ‹EM-ST›, Solar Field ‹ST-MO›, Greenhouse Field ‹ST-MO›, Moorish Field ‹h›, Field
 - **farmland, farm (nFarmFarm):** Hacienda ‹AN-MD›, Sheepfold Farm ‹AN-MD›, Farmhouse ‹AN-MD›, Wine Estate ‹EM-ST›, Olive Estate ‹EM-ST›, Bull Farm ‹EM-ST›, Organic Farm ‹ST-MO›, Rural Hotel ‹ST-MO›, Enchanted Farm ‹h›, Farm
 - **farmland, enclosure (nFarmEnclosure):** Cattle Enclosure ‹AN-MD›, Stud Enclosure ‹AN-MD›, Sheep Pen ‹AN-MD›, Hunting Enclosure ‹EM-ST›, Orchard ‹EM-ST›, Walled Garden ‹EM-ST›, Allotment ‹ST-MO›, Paddock ‹ST-MO›, Giant's Fold ‹h›, Enclosure
@@ -753,7 +753,7 @@ Keys: portuguese. Names with the generic last.
 - **grasslandNames, vale (nGrassVale):** Mill Vale ‹AN-MD›, Fertile Vale ‹AN-MD›, Orchard Vale ‹AN-MD›, Reservoir Vale ‹EM-ST›, Water Meadow ‹EM-ST›, Port Wine Vale ‹EM-ST›, Bypass Vale ‹ST-MO›, Hidden Vale ‹ST-MO›, Cork Vale ‹h›, Vale
 - **lands, country (nLandsCountry):** County ‹AN-MD›, Kingdom ‹AN-MD›, Border County ‹AN-MD›, Province ‹EM-ST›, Lordship ‹EM-ST›, Captaincy ‹EM-ST›, Region ‹ST-MO›, District ‹ST-MO›, Lost Kingdom ‹h›, Lands
 - **lands, shire (nLandsShire):** Duchy ‹AN-MD›, Frontier March ‹AN-MD›, Royal Domain ‹AN-MD›, Colony ‹EM-ST›, Marquisate ‹EM-ST›, Province ‹EM-ST›, Council District ‹ST-MO›, Metropolitan Area ‹ST-MO›, Overseas Province ‹h›, Territory
-- **lands, parish (nLandsParish):** Town Lands ‹AN-MD›, Parish ‹AN-MD›, Hundred ‹AN-MD›, Municipality ‹EM-ST›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Civil Parish ‹ST-MO›, Neighbourhood ‹ST-MO›, Haunted Parish ‹h›, Lands
+- **lands, parish (nLandsParish):** Town Lands ‹AN-MD›, Parish ‹AN-MD›, Village Lands ‹AN-MD›, Municipality ‹EM-ST›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Civil Parish ‹ST-MO›, Neighbourhood ‹ST-MO›, Haunted Parish ‹h›, Lands
 - **farmland, field (nFarmField):** Olive Field ‹AN-MD›, Wheat Field ‹AN-MD›, Open Field ‹AN-MD›, Irrigated Field ‹EM-ST›, Vine Field ‹EM-ST›, Orange Field ‹EM-ST›, Greenhouse Field ‹ST-MO›, Solar Field ‹ST-MO›, Fig Field ‹h›, Field
 - **farmland, farm (nFarmFarm):** Sheepfold Farm ‹AN-MD›, Quinta ‹AN-MD›, Large Farm ‹AN-MD›, Bull Farm ‹EM-ST›, Wine Estate ‹EM-ST›, Olive Estate ‹EM-ST›, Rural Hotel ‹ST-MO›, Organic Farm ‹ST-MO›, Enchanted Farm ‹h›, Farm
 - **farmland, enclosure (nFarmEnclosure):** Stud Enclosure ‹AN-MD›, Sheep Pen ‹AN-MD›, Cattle Enclosure ‹AN-MD›, Walled Garden ‹EM-ST›, Hunting Enclosure ‹EM-ST›, Orchard ‹EM-ST›, Paddock ‹ST-MO›, Allotment ‹ST-MO›, Giant's Fold ‹h›, Enclosure
@@ -825,7 +825,7 @@ Keys: french. Names with the generic first.
 - **grasslandNames, vale (nGrassVale):** Fertile Vale ‹AN-MD›, Mill Vale ‹AN-MD›, Orchard Vale ‹AN-MD›, Canal Vale ‹EM-ST›, Wine Vale ‹EM-ST›, Water Meadow ‹EM-ST›, Hidden Vale ‹ST-MO›, Bypass Vale ‹ST-MO›, Fairy Vale ‹h›, Vale
 - **lands, country (nLandsCountry):** Kingdom ‹AN-MD›, Duchy ‹AN-MD›, County ‹AN-MD›, Province ‹EM-ST›, Bailiwick ‹EM-ST›, Lordship ‹EM-ST›, Department ‹ST-MO›, Region ‹ST-MO›, Lost Kingdom ‹h›, Lands
 - **lands, shire (nLandsShire):** Royal Domain ‹AN-MD›, Viscounty ‹AN-MD›, Marquisate ‹AN-MD›, Intendancy ‹EM-ST›, Province ‹EM-ST›, Barony ‹EM-ST›, Arrondissement ‹ST-MO›, Canton ‹ST-MO›, Fairy Kingdom ‹h›, Territory
-- **lands, parish (nLandsParish):** Parish ‹AN-MD›, Town Lands ‹AN-MD›, Hundred ‹AN-MD›, Commune ‹EM-ST›, Council Area ‹EM-ST›, Common Lands ‹EM-ST›, Neighbourhood ‹ST-MO›, Civil Parish ‹ST-MO›, Haunted Parish ‹h›, Lands
+- **lands, parish (nLandsParish):** Parish ‹AN-MD›, Town Lands ‹AN-MD›, Village Lands ‹AN-MD›, Commune ‹EM-ST›, Council Area ‹EM-ST›, Common Lands ‹EM-ST›, Neighbourhood ‹ST-MO›, Civil Parish ‹ST-MO›, Haunted Parish ‹h›, Lands
 - **farmland, field (nFarmField):** Wheat Field ‹AN-MD›, Beet Field ‹AN-MD›, Open Field ‹AN-MD›, Irrigated Field ‹EM-ST›, Orchard Field ‹EM-ST›, Vine Field ‹EM-ST›, Solar Field ‹ST-MO›, Sunflower Field ‹ST-MO›, Fairy Field ‹h›, Field
 - **farmland, farm (nFarmFarm):** Grange ‹AN-MD›, Sheepfold Farm ‹AN-MD›, Manor Farm ‹AN-MD›, Dairy Farm ‹EM-ST›, Cider Farm ‹EM-ST›, Wine Estate ‹EM-ST›, Organic Farm ‹ST-MO›, Farm Inn ‹ST-MO›, Enchanted Farm ‹h›, Farm
 - **farmland, enclosure (nFarmEnclosure):** Sheep Pen ‹AN-MD›, Stud Enclosure ‹AN-MD›, Cattle Enclosure ‹AN-MD›, Walled Garden ‹EM-ST›, Orchard ‹EM-ST›, Hunting Enclosure ‹EM-ST›, Allotment ‹ST-MO›, Paddock ‹ST-MO›, Giant's Fold ‹h›, Enclosure
@@ -897,7 +897,7 @@ Keys: italian. Names with the generic first.
 - **grasslandNames, vale (nGrassVale):** Mill Vale ‹AN-MD›, Orchard Vale ‹AN-MD›, Fertile Vale ‹AN-MD›, Water Meadow ‹EM-ST›, Wine Vale ‹EM-ST›, Canal Vale ‹EM-ST›, Bypass Vale ‹ST-MO›, Hidden Vale ‹ST-MO›, Fairy Vale ‹h›, Vale
 - **lands, country (nLandsCountry):** Duchy ‹AN-MD›, County ‹AN-MD›, Kingdom ‹AN-MD›, Lordship ‹EM-ST›, Republic ‹EM-ST›, Free Commune ‹EM-ST›, Region ‹ST-MO›, Province ‹ST-MO›, Lost Kingdom ‹h›, Lands
 - **lands, shire (nLandsShire):** Seigniory ‹AN-MD›, Marquisate ‹AN-MD›, Papal Domain ‹AN-MD›, Barony ‹EM-ST›, Province ‹EM-ST›, League ‹EM-ST›, Canton ‹ST-MO›, Metropolitan Area ‹ST-MO›, Etruscan League ‹h›, Territory
-- **lands, parish (nLandsParish):** Town Lands ‹AN-MD›, Hundred ‹AN-MD›, Parish ‹AN-MD›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Commune ‹EM-ST›, Civil Parish ‹ST-MO›, Neighbourhood ‹ST-MO›, Haunted Parish ‹h›, Lands
+- **lands, parish (nLandsParish):** Town Lands ‹AN-MD›, Village Lands ‹AN-MD›, Parish ‹AN-MD›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Commune ‹EM-ST›, Civil Parish ‹ST-MO›, Neighbourhood ‹ST-MO›, Haunted Parish ‹h›, Lands
 - **farmland, field (nFarmField):** Rice Field ‹AN-MD›, Open Field ‹AN-MD›, Wheat Field ‹AN-MD›, Vine Field ‹EM-ST›, Orchard Field ‹EM-ST›, Irrigated Field ‹EM-ST›, Sunflower Field ‹ST-MO›, Solar Field ‹ST-MO›, Fairy Field ‹h›, Field
 - **farmland, farm (nFarmFarm):** Sheepfold Farm ‹AN-MD›, Manor Farm ‹AN-MD›, Villa Farm ‹AN-MD›, Wine Estate ‹EM-ST›, Olive Estate ‹EM-ST›, Dairy Farm ‹EM-ST›, Farm Stay ‹ST-MO›, Organic Farm ‹ST-MO›, Enchanted Farm ‹h›, Farm
 - **farmland, enclosure (nFarmEnclosure):** Stud Enclosure ‹AN-MD›, Cattle Enclosure ‹AN-MD›, Sheep Pen ‹AN-MD›, Hunting Enclosure ‹EM-ST›, Orchard ‹EM-ST›, Walled Garden ‹EM-ST›, Paddock ‹ST-MO›, Allotment ‹ST-MO›, Giant's Fold ‹h›, Enclosure
@@ -969,7 +969,7 @@ Keys: dutch. Names with the generic last.
 - **grasslandNames, vale (nGrassVale):** Orchard Vale ‹AN-MD›, Fertile Vale ‹AN-MD›, Mill Vale ‹AN-MD›, Canal Vale ‹EM-ST›, Water Meadow ‹EM-ST›, Bulb Vale ‹EM-ST›, Hidden Vale ‹ST-MO›, Bypass Vale ‹ST-MO›, Elf Vale ‹h›, Vale
 - **lands, country (nLandsCountry):** County ‹AN-MD›, Lordship ‹AN-MD›, Duchy ‹AN-MD›, Province ‹EM-ST›, Water Board ‹EM-ST›, Bailiwick ‹EM-ST›, Land ‹ST-MO›, Region ‹ST-MO›, Lost Land ‹h›, Lands
 - **lands, shire (nLandsShire):** Marquisate ‹AN-MD›, Bishop's Domain ‹AN-MD›, Seigniory ‹AN-MD›, Republic ‹EM-ST›, Barony ‹EM-ST›, Province ‹EM-ST›, Metropolitan Area ‹ST-MO›, Canton ‹ST-MO›, Sunken Kingdom ‹h›, Territory
-- **lands, parish (nLandsParish):** Hundred ‹AN-MD›, Parish ‹AN-MD›, Town Lands ‹AN-MD›, Municipality ‹EM-ST›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Neighbourhood ‹ST-MO›, Civil Parish ‹ST-MO›, Haunted Parish ‹h›, Lands
+- **lands, parish (nLandsParish):** Village Lands ‹AN-MD›, Parish ‹AN-MD›, Town Lands ‹AN-MD›, Municipality ‹EM-ST›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Neighbourhood ‹ST-MO›, Civil Parish ‹ST-MO›, Haunted Parish ‹h›, Lands
 - **farmland, field (nFarmField):** Open Field ‹AN-MD›, Dike Field ‹AN-MD›, Flax Field ‹AN-MD›, Irrigated Field ‹EM-ST›, Reclaimed Field ‹EM-ST›, Orchard Field ‹EM-ST›, Solar Field ‹ST-MO›, Tulip Field ‹ST-MO›, Elf Field ‹h›, Field
 - **farmland, farm (nFarmFarm):** Manor Farm ‹AN-MD›, Terp Farm ‹AN-MD›, Dairy Farm ‹AN-MD›, Cattle Farm ‹EM-ST›, Cheese Farm ‹EM-ST›, Bulb Farm ‹EM-ST›, Organic Farm ‹ST-MO›, Farm Stay ‹ST-MO›, Enchanted Farm ‹h›, Farm
 - **farmland, enclosure (nFarmEnclosure):** Cattle Enclosure ‹AN-MD›, Sheep Pen ‹AN-MD›, Stud Enclosure ‹AN-MD›, Walled Garden ‹EM-ST›, Hunting Enclosure ‹EM-ST›, Orchard ‹EM-ST›, Allotment ‹ST-MO›, Paddock ‹ST-MO›, Giant's Fold ‹h›, Enclosure
@@ -1041,7 +1041,7 @@ Keys: roman. Names with the generic first.
 - **grasslandNames, vale (nGrassVale):** Fertile Vale ‹AN-MD›, Orchard Vale ‹AN-MD›, Mill Vale ‹AN-MD›, Aqueduct Vale ‹EM-ST›, Wine Vale ‹EM-ST›, Water Meadow ‹EM-ST›, Bypass Vale ‹ST-MO›, Hidden Vale ‹ST-MO›, Fairy Vale ‹h›, Vale
 - **lands, country (nLandsCountry):** Province ‹AN-MD›, Colony ‹AN-MD›, Kingdom ‹AN-MD›, Municipium ‹EM-ST›, Republic ‹EM-ST›, Duchy ‹EM-ST›, Region ‹ST-MO›, Prefecture ‹ST-MO›, Lost Province ‹h›, Lands
 - **lands, shire (nLandsShire):** Imperial Domain ‹AN-MD›, Papal Domain ‹AN-MD›, Marquisate ‹AN-MD›, League ‹EM-ST›, Diocese ‹EM-ST›, Seigniory ‹EM-ST›, Canton ‹ST-MO›, Metropolitan Area ‹ST-MO›, Shades' Province ‹h›, Territory
-- **lands, parish (nLandsParish):** Parish ‹AN-MD›, Hundred ‹AN-MD›, Town Lands ‹AN-MD›, Commune ‹EM-ST›, Council Area ‹EM-ST›, Common Lands ‹EM-ST›, Civil Parish ‹ST-MO›, Neighbourhood ‹ST-MO›, Haunted Parish ‹h›, Lands
+- **lands, parish (nLandsParish):** Parish ‹AN-MD›, Village Lands ‹AN-MD›, Town Lands ‹AN-MD›, Commune ‹EM-ST›, Council Area ‹EM-ST›, Common Lands ‹EM-ST›, Civil Parish ‹ST-MO›, Neighbourhood ‹ST-MO›, Haunted Parish ‹h›, Lands
 - **farmland, field (nFarmField):** Wheat Field ‹AN-MD›, Open Field ‹AN-MD›, Grain Field ‹AN-MD›, Irrigated Field ‹EM-ST›, Orchard Field ‹EM-ST›, Vine Field ‹EM-ST›, Sunflower Field ‹ST-MO›, Solar Field ‹ST-MO›, Fairy Field ‹h›, Field
 - **farmland, farm (nFarmFarm):** Villa Farm ‹AN-MD›, Latifundium ‹AN-MD›, Sheepfold Farm ‹AN-MD›, Dairy Farm ‹EM-ST›, Olive Estate ‹EM-ST›, Wine Estate ‹EM-ST›, Farm Stay ‹ST-MO›, Organic Farm ‹ST-MO›, Enchanted Farm ‹h›, Farm
 - **farmland, enclosure (nFarmEnclosure):** Sheep Pen ‹AN-MD›, Cattle Enclosure ‹AN-MD›, Stud Enclosure ‹AN-MD›, Walled Garden ‹EM-ST›, Orchard ‹EM-ST›, Hunting Enclosure ‹EM-ST›, Paddock ‹ST-MO›, Allotment ‹ST-MO›, Giant's Fold ‹h›, Enclosure
@@ -1113,7 +1113,7 @@ Keys: slavic. Names with the generic last.
 - **grasslandNames, vale (nGrassVale):** Orchard Vale ‹AN-MD›, Mill Vale ‹AN-MD›, Fertile Vale ‹AN-MD›, Water Meadow ‹EM-ST›, Apple Vale ‹EM-ST›, Canal Vale ‹EM-ST›, Hidden Vale ‹ST-MO›, Bypass Vale ‹ST-MO›, Fairy Vale ‹h›, Vale
 - **lands, country (nLandsCountry):** Duchy ‹AN-MD›, County ‹AN-MD›, Principality ‹AN-MD›, Land ‹EM-ST›, Margraviate ‹EM-ST›, Voivodeship ‹EM-ST›, Province ‹ST-MO›, Region ‹ST-MO›, Lost Land ‹h›, Lands
 - **lands, shire (nLandsShire):** Grand Duchy ‹AN-MD›, Starosty ‹AN-MD›, Boyar Domain ‹AN-MD›, Barony ‹EM-ST›, Province ‹EM-ST›, Governorate ‹EM-ST›, Metropolitan Area ‹ST-MO›, Canton ‹ST-MO›, Enchanted Kingdom ‹h›, Territory
-- **lands, parish (nLandsParish):** Hundred ‹AN-MD›, Town Lands ‹AN-MD›, Parish ‹AN-MD›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Municipality ‹EM-ST›, Neighbourhood ‹ST-MO›, Civil Parish ‹ST-MO›, Haunted Parish ‹h›, Lands
+- **lands, parish (nLandsParish):** Village Lands ‹AN-MD›, Town Lands ‹AN-MD›, Parish ‹AN-MD›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Municipality ‹EM-ST›, Neighbourhood ‹ST-MO›, Civil Parish ‹ST-MO›, Haunted Parish ‹h›, Lands
 - **farmland, field (nFarmField):** Open Field ‹AN-MD›, Flax Field ‹AN-MD›, Rye Field ‹AN-MD›, Strip Field ‹EM-ST›, Orchard Field ‹EM-ST›, Irrigated Field ‹EM-ST›, Collective Field ‹ST-MO›, Sunflower Field ‹ST-MO›, Fairy Field ‹h›, Field
 - **farmland, farm (nFarmFarm):** Boyar Farm ‹AN-MD›, Beekeeper's Farm ‹AN-MD›, Manor Farm ‹AN-MD›, Dairy Farm ‹EM-ST›, Collective Farm ‹EM-ST›, Cattle Farm ‹EM-ST›, Organic Farm ‹ST-MO›, Dacha Farm ‹ST-MO›, Enchanted Farm ‹h›, Farm
 - **farmland, enclosure (nFarmEnclosure):** Cattle Enclosure ‹AN-MD›, Stud Enclosure ‹AN-MD›, Sheep Pen ‹AN-MD›, Hunting Enclosure ‹EM-ST›, Orchard ‹EM-ST›, Walled Garden ‹EM-ST›, Allotment ‹ST-MO›, Paddock ‹ST-MO›, Giant's Fold ‹h›, Enclosure
@@ -1185,7 +1185,7 @@ Keys: greek. Names with the generic first.
 - **grasslandNames, vale (nGrassVale):** Mill Vale ‹AN-MD›, Fertile Vale ‹AN-MD›, Orchard Vale ‹AN-MD›, Olive Vale ‹EM-ST›, Water Meadow ‹EM-ST›, Wine Vale ‹EM-ST›, Bypass Vale ‹ST-MO›, Hidden Vale ‹ST-MO›, Nymph's Vale ‹h›, Vale
 - **lands, country (nLandsCountry):** Kingdom ‹AN-MD›, City-State ‹AN-MD›, Colony ‹AN-MD›, Federation ‹EM-ST›, League ‹EM-ST›, Tyranny ‹EM-ST›, Region ‹ST-MO›, District ‹ST-MO›, Lost Kingdom ‹h›, Lands
 - **lands, shire (nLandsShire):** Confederacy ‹AN-MD›, Sacred Land ‹AN-MD›, Hegemony ‹AN-MD›, Province ‹EM-ST›, Satrapy ‹EM-ST›, Island Realm ‹EM-ST›, Canton ‹ST-MO›, Metropolitan Area ‹ST-MO›, Titans' Realm ‹h›, Territory
-- **lands, parish (nLandsParish):** Town Lands ‹AN-MD›, Deme ‹AN-MD›, Hundred ‹AN-MD›, Municipality ‹EM-ST›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Civil Parish ‹ST-MO›, Neighbourhood ‹ST-MO›, Haunted Parish ‹h›, Lands
+- **lands, parish (nLandsParish):** Town Lands ‹AN-MD›, Deme ‹AN-MD›, Village Lands ‹AN-MD›, Municipality ‹EM-ST›, Common Lands ‹EM-ST›, Council Area ‹EM-ST›, Civil Parish ‹ST-MO›, Neighbourhood ‹ST-MO›, Haunted Parish ‹h›, Lands
 - **farmland, field (nFarmField):** Olive Field ‹AN-MD›, Barley Field ‹AN-MD›, Open Field ‹AN-MD›, Irrigated Field ‹EM-ST›, Vine Field ‹EM-ST›, Orchard Field ‹EM-ST›, Sunflower Field ‹ST-MO›, Solar Field ‹ST-MO›, Nymph's Field ‹h›, Field
 - **farmland, farm (nFarmFarm):** Sheepfold Farm ‹AN-MD›, Estate Farm ‹AN-MD›, Manor Farm ‹AN-MD›, Dairy Farm ‹EM-ST›, Wine Estate ‹EM-ST›, Olive Estate ‹EM-ST›, Farm Stay ‹ST-MO›, Organic Farm ‹ST-MO›, Enchanted Farm ‹h›, Farm
 - **farmland, enclosure (nFarmEnclosure):** Stud Enclosure ‹AN-MD›, Sheep Pen ‹AN-MD›, Goat Enclosure ‹AN-MD›, Walled Garden ‹EM-ST›, Hunting Enclosure ‹EM-ST›, Orchard ‹EM-ST›, Paddock ‹ST-MO›, Allotment ‹ST-MO›, Giant's Fold ‹h›, Enclosure
@@ -3604,7 +3604,7 @@ Every dictionary loanword the batch uses, and where; no other non-English word i
 | Hopfield | regions |
 | Howe | English, Scottish, Norse, Scandinavian |
 | Hummock | regions |
-| Hundred | English, Welsh, Irish, Cornish, Norse, Scandinavian, German, Spanish, Portuguese, French, Italian, Dutch, Roman, Slavic, Greek, Anglo-Saxon |
+| Hundred | English, Welsh, Irish, Cornish, Norse, Scandinavian, German, Anglo-Saxon |
 | Hurst | English, Anglo-Saxon |
 | Hythe | English, Anglo-Saxon |
 | Inch | Scottish |

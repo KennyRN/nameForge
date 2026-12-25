@@ -1,4 +1,4 @@
-// Brief 8 §47: the lands of continental Europe take no English shire, and a ruling family of the six cultures that read General's tables is one of its own.
+// Brief 8 §47, §48: the lands of continental Europe take no English shire or hundred, and a ruling family of the six cultures that read General's tables is one of its own.
 import "../src/lensRosterSources";
 import "../src/places/sources";
 import { test } from "node:test";
@@ -20,6 +20,18 @@ test("lands: no Shire in the European cultures, whose own words stand in its pla
       if (/\{nLandsShire\}/.test(n.shape)) own++;
     }
     assert.ok(own > 0, culture);
+  }
+});
+
+test("lands: no Hundred in the European cultures, of a town, of the parish list or of a realm (brief 8 §48)", () => {
+  for (const culture of LANDS) for (const era of ["AN", "MD", "EM", "ST", "MO"]) for (const fantastic of [false, true]) for (const where of ["home", "new", "settled"]) for (const kind of ["shire", undefined]) for (const seed of [1, 2]) for (const n of lands(culture, kind, era, seed, fantastic, where).names)
+    assert.doesNotMatch(n.text, /\bHundred(?!-)\b/, `${culture} ${era} ${where}: ${n.text}`);
+});
+
+test("lands: the English, Welsh and Nordic lands keep the Hundred", () => {
+  for (const culture of ["general", "norman-british", "anglo-saxon", "welsh", "scandinavian"]) {
+    const names = [1, 2, 3, 4, 5, 6].flatMap((seed) => lands(culture, "shire", "MD", seed, false, "home").names);
+    assert.ok(names.some((n) => /\bHundred\b/.test(n.text)), culture);
   }
 });
 
