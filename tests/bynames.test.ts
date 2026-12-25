@@ -406,3 +406,20 @@ test("bynames: Andean, Polynesian and American frames draw only General's ranks 
     assert.deepEqual(NORTH5C.modules.titles.cultures[culture].r!.map(([man]) => man), [...anySetting], culture);
   }
 });
+
+// Kenny, 25 December 2026: a man was "Princess of …" (Chinese, Japanese, Korean), and a few were "Queen", "Queen Mother" or "Lady" (Ethiopian, Bantu, West African, Roman).
+
+test("bynames: a man never has a woman's rank", () => {
+  for (const [culture, ranks] of Object.entries(BYNAMES_DATA.ranks)) {
+    for (const e of ranks) if (e.nm === null && e.nf) assert.equal(entryForm(e, "male", false), undefined, `${culture}: ${e.f}`);
+  }
+  // Snake Woman (Cihuacoatl) was a man's office among the Aztecs.
+  const WOMANS = /^(?:Grand |Great )?(?:Queen|Queen Mother|Princess|Empress|Duchess|Countess|Baroness|Lady)\b/;
+  for (const { key } of BYNAME_CULTURES_5C) {
+    for (const setting of Object.values(SETTINGS)) {
+      for (const language of ["english", "mixed"] as const) {
+        for (const n of gen({ module: "titles", culture: key, gender: "men", language, source: "none", ...setting }, 40).names) assert.doesNotMatch(n.text, WOMANS, key);
+      }
+    }
+  }
+});

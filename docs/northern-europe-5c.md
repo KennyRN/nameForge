@@ -868,9 +868,9 @@ Welsh, Cornish, Irish and Scottish put the generic first (`of`); English names b
 - **steppe:** Sultan and Sultana, Khan and Khatun, Bey and Lady, Pasha and Lady
 - **arabic-persian:** Caliph and Lady, Sultan and Sultana, Emir and Emira, Sheikh and Sheikha
 - **indian:** King and Queen, Great King and Great Queen, Emperor and Empress, Crown Prince and Crown Princess, General and Lady, Minister and Lady, Nawab and Begum
-- **chinese:** Emperor and Empress, King and Queen, Duke and Lady, Marquis and Lady, General and Lady, Chancellor and Lady, Princess and Lady
-- **japanese:** Emperor and Empress, Shogun and Lady, Regent and Lady, Lord and Lady, Princess and Lady, Governor and Lady
-- **korean:** King and Queen, Great King and Lady, Emperor and Lady, Crown Prince and Lady, Princess and Lady, General and Lady, Chief Minister and Lady
+- **chinese:** Emperor and Empress, King and Queen, Duke and Lady, Marquis and Lady, General and Lady, Chancellor and Lady
+- **japanese:** Emperor and Empress, Shogun and Lady, Regent and Lady, Lord and Lady, Governor and Lady
+- **korean:** King and Queen, Great King and Lady, Emperor and Lady, Crown Prince and Lady, General and Lady, Chief Minister and Lady
 - **aztec:** Ruler and Lady, Great Speaker and Lady, Lord and Lady, Snake Woman and Lady, Noble and Lady, Eagle Lord and Lady
 - **maya:** Holy Lord and Holy Lady, Lord and Lady, Overlord and Overlady, Governor and Lady, Keeper of the Holy Books and Lady
 - **andean:** King and Queen, Lord and Lady, Duke and Duchess, Count and Countess, Baron and Baroness, Prince and Princess, Marshal and Lady, Warden and Lady, Steward and Lady, Chancellor and Lady

@@ -61,7 +61,7 @@ const CAPPED = new Set(["turkic", "mongol", "arabic", "persian", "egyptian", "et
 const ROYAL = /king|queen|prince|emperor|empress|pharaoh|khan|sultan|shah|caliph|tsar|inca|sovereign|chief$/i;
 function officialTitle(culture: string, female: boolean, rng: () => number): string | undefined {
   const map = (PEOPLE.officialTitles.bynamesCulture as Record<string, string>)[culture] ?? "general";
-  const ranks = ((BYNAMES.ranks as Record<string, { m?: string | null; f?: string | null; w?: string; x?: number; s?: string[] }[]>)[map] ?? []).filter((r) => !r.s);
+  const ranks = ((BYNAMES.ranks as Record<string, { m?: string | null; f?: string | null; w?: string; x?: number; s?: string[]; g?: string }[]>)[map] ?? []).filter((r) => !r.s && (female || r.g !== "f"));
   const options = ranks
     .map((r) => ({ word: r.w ?? (female ? r.f ?? r.m : r.m), x: r.x ?? 1 }))
     .filter((r): r is { word: string; x: number } => !!r.word && !ROYAL.test(r.word));

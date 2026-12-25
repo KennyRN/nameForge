@@ -38,7 +38,8 @@ export const ADJ6C = {
   japanese: "Old|Grey|Golden|Bright|Fair|Eastern|Silent|Crimson|Cherry|Great", korean: "Old|Grey|Golden|Bright|Fair|Morning|Silent|Pine|Azure|Great",
 };
 export const STYLE6C = { indian: "poss", chinese: "of", japanese: "cp", korean: "adj" };
+// A women's rank (Princess, `g`: "f") has no man's form to pair with, so it stays out.
 // The four keep the rank tables they had (the titles module and its tests read them): the English forms of the legacy ranks, man's form first.
 const legacy = JSON.parse(readFileSync(new URL("../../src/data/bynames.json", import.meta.url), "utf8")).ranks;
-export const RANKS6C = Object.fromEntries(NEW6C.map((c) => [c, legacy[c].map((e) => `${e.m}/${e.f && e.f !== e.m ? e.f : "Lady"}`).join("|")]));
+export const RANKS6C = Object.fromEntries(NEW6C.map((c) => [c, legacy[c].filter((e) => e.g !== "f").map((e) => `${e.m}/${e.f && e.f !== e.m ? e.f : "Lady"}`).join("|")]));
 export { NEW6C };

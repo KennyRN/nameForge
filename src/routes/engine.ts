@@ -399,7 +399,8 @@ export function routeFigure(cultureKey: string, setting: GroupSetting, rng: () =
   const items: [string, number][] = [];
   for (const r of ranks) {
     if (r.s && !r.s.includes(setting)) continue;
-    const form = entryForm(r, "male", false);
+    // A women's rank with a word of its own (Princess, Queen Mother) names a road as well as a man's does.
+    const form = entryForm(r.m ? { ...r, g: undefined } : r, "male", false);
     if (form) items.push([form.text, (r.x ?? 1) * (r.cx?.[engineCulture(cultureKey)] ?? 1)]);
   }
   return pickWeighted(items, rng);
