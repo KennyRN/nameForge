@@ -180,7 +180,7 @@ for (const [module, byCulture] of Object.entries(WORDS)) {
       for (const token of [...lists.flat(), ...patterns.map((p) => p.replace(/\{[^}]+\}|\[[^\]]+\]/g, " "))].flatMap((x) => x.toLowerCase().split(/[ '-]/)).filter(Boolean)) if (SEXED.has(token)) problems.push(`titles ${culture}: “${token}” is a rank with a sex`);
     }
     const ranks = module === "titles" ? (RANKS[culture] ?? "").split("|").filter(Boolean).map((p) => p.split("/")) : undefined;
-    if (module === "titles" && (!ranks || ranks.length < 4 || ranks.some((r) => r.length !== 2))) problems.push(`titles ${culture}: ranks`);
+    if (module === "titles" && (!ranks || ranks.length < 4 || ranks.some((r) => r.length !== 2 || r.some((form) => !form || form === "undefined" || form === "null")))) problems.push(`titles ${culture}: ranks`);
     modules[module].cultures[culture] = { n: lists, nt, a: ADJ[culture].split("|"), f: frames, ...(ranks ? { r: ranks } : {}) };
   }
 }

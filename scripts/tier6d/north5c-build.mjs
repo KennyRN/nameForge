@@ -43,5 +43,8 @@ export const ADJ6D = {
 export const STYLE6D = { aztec: "of", maya: "poss", andean: "adj", polynesian: "cp", american: "poss" };
 // The five keep the rank tables they had (the titles module and its tests read them): the English forms of the legacy ranks, man's form first.
 const legacy = JSON.parse(readFileSync(new URL("../../src/data/bynames.json", import.meta.url), "utf8")).ranks;
-export const RANKS6D = Object.fromEntries(NEW6D.map((c) => [c, (legacy[c] ?? legacy.general).map((e) => `${e.m}/${e.f && e.f !== e.m ? e.f : "Lady"}`).join("|")]));
+// Andean, Polynesian and American have no table of their own and take General's, whose ranks are partly one word for both sexes (`w`: Marshal, Warden) and
+// partly held to a setting (`s`: Chairman, Archmage). A frame's rank knows no setting, so only the ranks of every setting come across.
+const general = legacy.general.filter((e) => !e.s);
+export const RANKS6D = Object.fromEntries(NEW6D.map((c) => [c, (legacy[c] ?? general).map((e) => `${e.m ?? e.w}/${e.f && e.f !== e.m ? e.f : "Lady"}`).join("|")]));
 export { NEW6D };
