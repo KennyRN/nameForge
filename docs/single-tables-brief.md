@@ -910,7 +910,17 @@ Kenny, 24 December: "Do the 3 items in the order you gave them" (the first two a
 3. **A ruling family of the six cultures of §46** (and Iberian) is one of the culture's own families where the realm's people are invented, as it already was with real people: "Kingdom of House Moreau", "Realm of the Hofmanns", in place of the English houses ("Darrow Lordship"). One draw of the stream is taken, as before.
 4. **Left as it is:** Hundred, an English and Nordic word, still reaches every culture that draws the shared county shapes.
 
-## 48. Amendment, 25 December 2026: present-day words out of the steam age
+## 48. Amendment, 25 December 2026: no Hundred in continental Europe
+
+Kenny, 25 December: "Fix the hundred issue too" (§47.4). The eleven cultures of §47.1 no longer draw Hundred, from any of its three sources:
+
+1. **`{town} Hundred`** ("Citadel of Nicephorus Hundred") is drawn again in their lands, as an English rank already is in the cultures of briefs 6b to 6d (`hasForeignHundred`, src/tier6a.ts). The shape itself stays open, since each kind keeps six shapes open to General, so the other cultures' names do not change.
+2. **The parish list** (`nLandsParish`, batch 5a) gave eight of them Hundred for the ancient and medieval eras ("Hundred of the Boar"). It is now Village Lands, already the word of other cultures' lists, in the same place in the list.
+3. **The realm types** (batch 5c) filled each culture's list with Hundred Moot, an English court, and a land can be named after a realm ("The Hundred Moot of the Hill Folk Lands"). It is now Assembly, in the same place in the list, so only names that held it change. This reaches the realms module and every module that names a realm.
+
+**Hundred stays** in General, the British and Irish cultures, and the German, Norse and Scandinavian lands, as Shire does (§47.2). A plain number ("Land of the Hundred-Headed Lord") is not touched.
+
+## 49. Amendment, 25 December 2026: present-day words out of the steam age
 
 Kenny, 25 December: "Please do fix" (the fault found in style batch 7c: "Solar Plain" and "Container Terminal" in steam-age names, realistic ones too).
 

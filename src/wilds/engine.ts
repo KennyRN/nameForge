@@ -15,7 +15,7 @@ import { mendBatch } from "../grammarFix";
 import { applySignature, noBracket } from "../north5c";
 import { SIX_D_TOWNS, collectiveTitle, hashText } from "../sixD";
 import { engineCulture, ENGINE_ALIAS, readCelticView, readsBritishRegionWords, regionsOfCulture, type LensEra } from "../lens";
-import { hasEnglishRank, MODULE_BIOME, OWN_FILL_CULTURES } from "../tier6a";
+import { hasEnglishRank, hasForeignHundred, MODULE_BIOME, OWN_FILL_CULTURES } from "../tier6a";
 import { isRealTownName } from "../realPlaces";
 import { balanceRegion, balanceSignature, weighLegacyKinds, regionSeed, regionWeighted, combeFor, freshNouns, mergeRegionColumns, NORTH, noteNoun, shapesOf, isOwnSig } from "../northData";
 import { fillModeOf, fillPeopleBatch } from "../fill/batch";
@@ -1046,6 +1046,7 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
     // Brief 5b §12.3: a name that is a real town ("South Bath") is drawn again.
     if (isRealTownName(text)) return false;
     if (OWN_FILL_CULTURES.includes(newCtx().culture.key) && hasEnglishRank(text)) return false;
+    if (hasForeignHundred(newCtx().culture.key, text)) return false;
     if (inWrittenStyle({ era, fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)) return false;
     return true;
   };

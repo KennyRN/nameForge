@@ -12,6 +12,7 @@ import {
   type BynameOptions,
 } from "../src/bynames/engine";
 import { GROUP_DATA, type GroupSetting, type GroupToneChoice } from "../src/groups/engine";
+import { NORTH5C } from "../src/north5c";
 
 const SETTINGS: Record<GroupSetting, Pick<BynameOptions, "genre" | "fantastic">> = {
   FL: { genre: "fantasy", fantastic: false },
@@ -379,4 +380,29 @@ test("bynames presets: round trip, unknown values and a missing pack", () => {
   const run = gen({ module: "titles", culture: "steppe", source: "pack", draw: () => null, packName: "Steppe names" }, 5);
   assert.ok(run.names.every((n) => n.text.includes("[name]")));
   assert.ok(run.notices.includes("Pack “Steppe names” gave no names; placeholders used."));
+});
+
+// Kenny, 25 December 2026: "Undefined of Mesa Heights" (a rank of one word for both sexes read as a man's form that isn't there).
+
+test("bynames: every rank of a culture's own title frames is a word, and no title reads “Undefined”", () => {
+  for (const [culture, content] of Object.entries(NORTH5C.modules.titles.cultures)) {
+    for (const pair of content.r ?? []) {
+      assert.equal(pair.length, 2, `${culture}: ${pair}`);
+      for (const form of pair) assert.ok(form && !/undefined|null/i.test(form), `${culture}: ${pair}`);
+    }
+  }
+  for (const { key } of BYNAME_CULTURES_5C) {
+    for (const setting of Object.values(SETTINGS)) {
+      for (const gender of ["men", "women"] as const) {
+        for (const n of gen({ module: "titles", culture: key, gender, ...setting }, 40).names) assert.doesNotMatch(n.text, /\bundefined\b|\bnull\b/i, `${key} ${gender}`);
+      }
+    }
+  }
+});
+
+test("bynames: Andean, Polynesian and American frames draw only General's ranks of every setting", () => {
+  const anySetting = new Set(BYNAMES_DATA.ranks.general.filter((e) => !e.s).map((e) => e.m ?? e.w));
+  for (const culture of ["andean", "polynesian", "american"]) {
+    assert.deepEqual(NORTH5C.modules.titles.cultures[culture].r!.map(([man]) => man), [...anySetting], culture);
+  }
 });

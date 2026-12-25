@@ -1,4 +1,4 @@
-// Brief 8 §48: present-day words (motorways, airports, solar farms, package holidays) belong to the modern era and later, never to the steam age or before.
+// Brief 8 §49: present-day words (motorways, airports, solar farms, package holidays) belong to the modern era and later, never to the steam age or before.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";

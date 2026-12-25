@@ -31,6 +31,9 @@ export const FILL_POOLS: readonly string[] = ["wildTree", "streetTree", "wildFus
 /** Second pass (brief §12 §3): a 6b culture's names take no English rank or administrative word (a duke, a bishop, a shire, a hundred, a parish). */
 const ENGLISH_RANKS = /(^|[^A-Za-z])(Duke|Duchess|Dukes|Bishop|Abbot|Abbess|Earl|Baron|Knight|Shire|[A-Za-z]*shire|Hundred(?! [A-Z])|Parish|Manor|Abbey|Priory|Vicar|Squire|Reeve|Thane|Rector|Dean|Prince|Princess|Duchy|Dukedom|County|Barony|Wapentake)('s|s)?($|[^A-Za-z])/;
 export const hasEnglishRank = (text: string): boolean => ENGLISH_RANKS.test(text);
+/** Brief 8 §48: the cultures of continental Europe whose lands are no English hundred ("Citadel of Nicephorus Hundred"); such a name is drawn again. A number ("Hundred Marshes") stands. */
+const NO_HUNDRED: readonly string[] = ["roman", "slavic", "french", "dutch", "italian", "spanish", "portuguese", "iberian", "greek", "byzantine", "greek-byzantine"];
+export const hasForeignHundred = (culture: string, text: string): boolean => NO_HUNDRED.includes(culture) && /(^|[^A-Za-z])Hundred(?! [A-Z]|-)/.test(text);
 
 /** Labels as the rosters read them. */
 export const TIER6A_LABELS: Readonly<Record<string, string>> = {

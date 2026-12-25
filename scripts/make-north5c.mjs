@@ -54,6 +54,7 @@ Object.assign(RANKS, RANKS6, RANKS6B, RANKS6C, RANKS6D);
 const isMix = (c) => c === "celtic" || MIXES6.includes(c) || MIXES6B.includes(c);
 const ENGLISH_WORD = /^[A-Za-z][A-Za-z' -]*$/;
 
+const NO_HUNDRED = new Set(["roman", "slavic", "french", "dutch", "italian", "spanish", "portuguese", "greek", "byzantine"]);
 const modules = {};
 const problems = [];
 const eraCount = (lists, nt, e) => lists.flatMap((l, i) => l.map((_w, j) => readTagEras(nt[i][j]))).filter((x) => x && x.length < 5 && x.includes(e)).length;
@@ -81,7 +82,9 @@ function fillFromPools(module, culture, lists, nt) {
       if (NEW6D.includes(culture) && /Stone Circle/.test(word)) continue;
       if (own && (FOREIGN.test(word) || (module === "moneyNames" && FOREIGN_MONEY.test(word)) || (!keepsChurch && CHRISTIAN.test(word)))) continue;
       if (lists.some((l) => l.some((w) => w.toLowerCase() === word.toLowerCase()))) continue;
-      lists[Number(k)].push(!STONE_CIRCLES.has(culture) && word === "Stone Circle" ? "Boundary Stone" : word);
+      // Brief 8 §48: a hundred moot is English (and the Nordic and German lands' own word is rendered so); the rest of Europe takes an Assembly in its place.
+      const held = !STONE_CIRCLES.has(culture) && word === "Stone Circle" ? "Boundary Stone" : NO_HUNDRED.has(culture) && word === "Hundred Moot" ? "Assembly" : word;
+      lists[Number(k)].push(held);
       nt[Number(k)].push(tag);
     }
   };
@@ -177,7 +180,7 @@ for (const [module, byCulture] of Object.entries(WORDS)) {
       for (const token of [...lists.flat(), ...patterns.map((p) => p.replace(/\{[^}]+\}|\[[^\]]+\]/g, " "))].flatMap((x) => x.toLowerCase().split(/[ '-]/)).filter(Boolean)) if (SEXED.has(token)) problems.push(`titles ${culture}: “${token}” is a rank with a sex`);
     }
     const ranks = module === "titles" ? (RANKS[culture] ?? "").split("|").filter(Boolean).map((p) => p.split("/")) : undefined;
-    if (module === "titles" && (!ranks || ranks.length < 4 || ranks.some((r) => r.length !== 2))) problems.push(`titles ${culture}: ranks`);
+    if (module === "titles" && (!ranks || ranks.length < 4 || ranks.some((r) => r.length !== 2 || r.some((form) => !form || form === "undefined" || form === "null")))) problems.push(`titles ${culture}: ranks`);
     modules[module].cultures[culture] = { n: lists, nt, a: ADJ[culture].split("|"), f: frames, ...(ranks ? { r: ranks } : {}) };
   }
 }
