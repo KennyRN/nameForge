@@ -452,7 +452,7 @@
    "t": 12
   },
   "era|routeNames|ST": {
-   "v": 742,
+   "v": 616,
    "t": 12
   },
   "era|routeNames|MO": {
@@ -1219,7 +1219,7 @@
    "t": 12
   },
   "era|streetNames|ST": {
-   "v": 662,
+   "v": 624,
    "t": 12
   },
   "era|streetNames|MO": {
@@ -1852,15 +1852,15 @@
    "t": 12
   },
   "era|innNames|EM": {
-   "v": 361,
+   "v": 360,
    "t": 12
   },
   "era|innNames|ST": {
-   "v": 629,
+   "v": 580,
    "t": 12
   },
   "era|innNames|MO": {
-   "v": 246,
+   "v": 247,
    "t": 12
   },
   "era|innNames|NF": {
@@ -2505,15 +2505,15 @@
    "t": 12
   },
   "era|buildingNames|EM": {
-   "v": 391,
+   "v": 390,
    "t": 12
   },
   "era|buildingNames|ST": {
-   "v": 647,
+   "v": 644,
    "t": 12
   },
   "era|buildingNames|MO": {
-   "v": 254,
+   "v": 255,
    "t": 12
   },
   "era|buildingNames|NF": {
@@ -3170,7 +3170,7 @@
    "t": 12
   },
   "era|monumentNames|ST": {
-   "v": 607,
+   "v": 601,
    "t": 12
   },
   "era|monumentNames|MO": {
@@ -5158,7 +5158,7 @@
    "t": 12
   },
   "era|moneyNames|ST": {
-   "v": 465,
+   "v": 459,
    "t": 12
   },
   "era|moneyNames|MO": {
@@ -21568,7 +21568,7 @@
    "t": 12
   },
   "era|sacredPlaces|ST": {
-   "v": 521,
+   "v": 480,
    "t": 12
   },
   "era|sacredPlaces|MO": {
@@ -29519,13 +29519,13 @@
    "v": 16650
   },
   "total|era|EM": {
-   "v": 18322
+   "v": 18320
   },
   "total|era|ST": {
-   "v": 17849
+   "v": 17580
   },
   "total|era|MO": {
-   "v": 15910
+   "v": 15912
   },
   "total|era|NF": {
    "v": 961

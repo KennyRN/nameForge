@@ -4,6 +4,7 @@ import { ENGLISH, WELSH, SCOTTISH, IRISH, CORNISH } from "./content-a.mjs";
 import { NORSE, SCANDINAVIAN, GERMAN, CELTIC } from "./content-b.mjs";
 import { REGIONS } from "./regions.mjs";
 import { ANIMALS, ORDINARY, retag } from "../style7a/retag.mjs";
+import { presentDayEras } from "../tables/presentDay.mjs";
 import { added, FOLKLORE_5B } from "../style7a/folklore.mjs";
 import { FOLKLORE_5D } from "../style7a/folklore-5d.mjs";
 import * as C6 from "../tier6a/north5b-content.mjs";
@@ -81,7 +82,7 @@ const words = (text, base) => {
       else e.e = eras;
     }
     return e;
-  }));
+  })).map(presentDayEras);
 };
 
 /** Two-letter era spans for the nouns: AN-MD, EM-ST, ST-MO. */

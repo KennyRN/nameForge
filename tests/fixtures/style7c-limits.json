@@ -81,7 +81,7 @@
  },
  "moorNames": {
   "realisticShare": 7,
-  "steampunkPairs": 0
+  "steampunkPairs": 1
  },
  "mountainNames": {
   "realisticShare": 8,
@@ -104,7 +104,7 @@
   "steampunkPairs": 0
  },
  "riversInland": {
-  "realisticShare": 12,
+  "realisticShare": 13,
   "steampunkPairs": 0
  },
  "routeNames": {
@@ -128,7 +128,7 @@
   "steampunkPairs": 39
  },
  "streetNames": {
-  "realisticShare": 1,
+  "realisticShare": 2,
   "steampunkPairs": 1
  },
  "titles": {

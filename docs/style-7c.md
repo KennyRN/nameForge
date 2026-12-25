@@ -24,7 +24,7 @@ The brief is `docs/style-tables-brief.md` (§5, §6.3, §7). The words and shape
 
 ## Known and recorded
 
-The brief asks that a style and realistic share at most 30% of a culture's names, and that two cultures in one style share at most 40%. 9 modules share more than 30% with the realistic steam age (epithets, bookNames, eventNames, treasureNames, moneyNames, monumentNames, powerFactions, familyNames, tradeGuilds), because four names in ten come from the culture's own route, which both worlds have, and the kinds outside a module's main three have no steampunk names of their own. 166 pairs of cultures are over 40%, against 729 in space opera for the same modules; nearly all are in calendarNames, skyNames, deityNames, desertNames. `tests/fixtures/style7c-limits.json` records each module's figures at seeds 1 to 10, and `tests/style7cWorldsA.test.ts` and `tests/style7cWorldsB.test.ts` fail if any of them grows. `npm run check styles -- --worlds steam` prints the pairs.
+The brief asks that a style and realistic share at most 30% of a culture's names, and that two cultures in one style share at most 40%. 9 modules share more than 30% with the realistic steam age (epithets, bookNames, eventNames, treasureNames, moneyNames, monumentNames, powerFactions, familyNames, tradeGuilds), because four names in ten come from the culture's own route, which both worlds have, and the kinds outside a module's main three have no steampunk names of their own. 167 pairs of cultures are over 40%, against 729 in space opera for the same modules; nearly all are in calendarNames, skyNames, deityNames, desertNames. `tests/fixtures/style7c-limits.json` records each module's figures at seeds 1 to 10, and `tests/style7cWorldsA.test.ts` and `tests/style7cWorldsB.test.ts` fail if any of them grows. `npm run check styles -- --worlds steam` prints the pairs.
 
 | Module | Shared with the realistic steam age | Pairs over 40% |
 |---|---|---|
@@ -48,19 +48,19 @@ The brief asks that a style and realistic share at most 30% of a culture's names
 | martialOrders | 25% | 0 |
 | moneyNames | 39% | 1 |
 | monumentNames | 38% | 0 |
-| moorNames | 7% | 0 |
+| moorNames | 7% | 1 |
 | mountainNames | 8% | 0 |
 | mysticOrders | 23% | 0 |
 | peoplesTongues | 100% | 0 |
 | powerFactions | 37% | 0 |
 | realms | 5% | 0 |
-| riversInland | 12% | 0 |
+| riversInland | 13% | 0 |
 | routeNames | 12% | 0 |
 | sacredPlaces | 4% | 7 |
 | seaCharts | 7% | 0 |
 | seasLakes | 10% | 0 |
 | skyNames | 30% | 39 |
-| streetNames | 1% | 1 |
+| streetNames | 2% | 1 |
 | titles | 11% | 0 |
 | tradeGuilds | 34% | 0 |
 | treasureNames | 50% | 0 |

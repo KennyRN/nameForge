@@ -909,3 +909,15 @@ Kenny, 24 December: "Do the 3 items in the order you gave them" (the first two a
 2. **Shire stays** in General and the British and Irish cultures, and in the German, Norse and Scandinavian lands, whose lists give Shire as the plain rendering of their own word (batch 5a).
 3. **A ruling family of the six cultures of §46** (and Iberian) is one of the culture's own families where the realm's people are invented, as it already was with real people: "Kingdom of House Moreau", "Realm of the Hofmanns", in place of the English houses ("Darrow Lordship"). One draw of the stream is taken, as before.
 4. **Left as it is:** Hundred, an English and Nordic word, still reaches every culture that draws the shared county shapes.
+
+## 48. Amendment, 25 December 2026: present-day words out of the steam age
+
+Kenny, 25 December: "Please do fix" (the fault found in style batch 7c: "Solar Plain" and "Container Terminal" in steam-age names, realistic ones too).
+
+1. **The cause.** The ten-word lists of batches 5a to 6d give their seventh and eighth words one tag for the steam age and the modern era together (`ST-MO`), so a word of the motor car, the wireless or the package holiday was read in the steam age as well. A few stood in the lists for the early modern era and the steam age (`EM-ST`: Collective Farm, Pipeline Dune, Pylon Ridge, Hangar Hill).
+2. **The rule** is in one place, `scripts/tables/presentDay.mjs`: the line is about 1914. The generators (`make-north5a.mjs`, `north5b/modules.mjs`) take every era before the modern one off a present-day word. About 520 words are named by it, in every culture of the batches. Every list keeps at least three words for the steam age, so nothing was written to fill a gap.
+3. **What stays,** because the steam age had it: railways, telegraphs, oilfields, factories, dams, reservoirs, hill stations, tourists, viewpoints, yachts, trawlers, state forest reserves, "Highway" by itself, "Resort Hotel", and "National Park" in America alone (1872).
+4. **By culture:** "Commune" before a landscape word is of today in Chinese only (France and Italy had communes). "Council Area" goes in Scottish only, "Ring Road" stays in German, and the Norse keep their old "Ski Glade".
+5. **Town names** have no era for each word, only for a list, so the present-day words in lists that also serve earlier eras gave way to older ones: Mongol Collective Farm, Airfield and People's Square (now Brickworks, Sawmill and Station Square), Arabic Airport and Pipeline (Shipyard and Lighthouse), Persian Pipeline (Brickworks), Ethiopian Wetland (Marsh). The same for the American inn sign "Interstate Exit" (Covered Bridge), which has no era.
+6. **Money slang** of the 1920s and after (Smackers, Readies, Moolah, Lolly, Dosh, Wonga) starts in the modern era.
+7. `tests/presentDay.test.ts` holds the tables, the batch lists, the settlement pools and the settlement eras to the rule.

@@ -99,15 +99,15 @@ Era-restricted entries per module (target 12 per era the module offers). Land mo
 
 | module | AN | MD | EM | ST | MO | NF | IS |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| route names | 462 | 500 | 503 | 742 | 437 | 150 | 168 |
-| streets and districts | 351 | 365 | 354 | 662 | 272 | 70 | 68 |
-| inns and taverns | 349 | 365 | 361 | 629 | 246 | 26 | 26 |
-| buildings and landmarks | 372 | 400 | 391 | 647 | 254 | 40 | 40 |
-| monuments and statues | 433 | 427 | 385 | 607 | 257 | 33 | 31 |
+| route names | 462 | 500 | 503 | 616 | 437 | 150 | 168 |
+| streets and districts | 351 | 365 | 354 | 624 | 272 | 70 | 68 |
+| inns and taverns | 349 | 365 | 360 | 580 | 247 | 26 | 26 |
+| buildings and landmarks | 372 | 400 | 390 | 644 | 255 | 40 | 40 |
+| monuments and statues | 433 | 427 | 385 | 601 | 257 | 33 | 31 |
 | settlement names | 624 | 1355 | 988 | 1141 | 1168 | **0** | 885 |
 | settlement kit | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
 | events and eras | 220 | 302 | 304 | 240 | 253 | 28 | 31 |
-| money and coins | 363 | 526 | 525 | 465 | 404 | 165 | 168 |
+| money and coins | 363 | 526 | 525 | 459 | 404 | 165 | 168 |
 | calendars and festivals | 388 | 449 | 394 | 237 | 265 | **4** | **4** |
 | sky lore | 218 | 218 | 218 | 213 | 302 | **2** | **2** |
 | mountains (land) | 334 | 322 | 542 | 542 | 542 | **6** | **6** |
@@ -134,7 +134,7 @@ Era-restricted entries per module (target 12 per era the module offers). Land mo
 | realms and polities | 399 | 535 | 452 | 18 | 232 | 25 | 30 |
 | peoples and tongues | 237 | 255 | 218 | 213 | 298 | **7** | **7** |
 | deities | 210 | 210 | 210 | 213 | 235 | 14 | 14 |
-| sacred places | 331 | 316 | 328 | 521 | 210 | **9** | **9** |
+| sacred places | 331 | 316 | 328 | 480 | 210 | **9** | **9** |
 | tribes and kin groups | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
 | faiths and mystic orders | 251 | 356 | 243 | 250 | 312 | **0** | 23 |
 | armies and martial orders | 229 | 441 | 407 | 280 | 232 | **0** | 12 |
@@ -1058,9 +1058,9 @@ Distinct entries across the reported modules; a shared pool counts once.
 | --- | --- |
 | AN ancient | 12757 |
 | MD medieval | 16650 |
-| EM early modern | 18322 |
-| ST steam age | 17849 |
-| MO modern | 15910 |
+| EM early modern | 18320 |
+| ST steam age | 17580 |
+| MO modern | 15912 |
 | NF near future | 961 |
 | IS interstellar | 1964 |
 
