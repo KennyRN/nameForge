@@ -904,7 +904,7 @@
   "MO"
  ],
  "styleLayer": {
-  "$comment": "Style tables brief §2, batch 7a-1: the shared style layer. With a style chosen, `share.default` of names take the style's own shapes (`share.general` with culture General); `share.modules` lowers it for the town modules, except in the styles of `share.fullShare` (batch 7b: the future's towns were already 60% science fiction shapes; batch 7c: steampunk's follow the brief's share); the rest take the culture's own, with the style's words at ×`wordBoost`. A list with fewer than `fullAt` style shapes takes that fraction of the share, and the culture's patterns fill the rest. On the style route a word list with at least `wordsToFill` of the style's words draws only those. `marks` are the sorting rules for fantastic words that carry no `sty` list (the 5c `*` marks and the shared creatures): see docs/style-7a.md.",
+  "$comment": "Style tables brief §2, batch 7a-1: the shared style layer. With a style chosen, `share.default` of names take the style's own shapes (`share.general` with culture General); `share.modules` lowers it for the town modules, except in the styles of `share.fullShare` (batch 7b: the future's towns were already 60% science fiction shapes; batch 7c: steampunk's, and batch 7d's four styles, follow the brief's share); the rest take the culture's own, with the style's words at ×`wordBoost`. A list with fewer than `fullAt` style shapes takes that fraction of the share, and the culture's patterns fill the rest. On the style route a word list with at least `wordsToFill` of the style's words draws only those. `marks` are the sorting rules for fantastic words that carry no `sty` list (the 5c `*` marks and the shared creatures): see docs/style-7a.md.",
   "share": {
    "default": 0.6,
    "general": 0.85,
@@ -917,7 +917,11 @@
    "fullShare": [
     "realistic",
     "space-opera",
-    "steampunk"
+    "steampunk",
+    "contemporary-fantasy",
+    "dieselpunk",
+    "cyberpunk",
+    "post-apocalyptic"
    ]
   },
   "fullAt": 4,
@@ -1165,6 +1169,28 @@
    "starsSpace": "steampunk doesn't reach its eras",
    "hyperspaceCharts": "steampunk doesn't reach its eras",
    "supernaturalCourts": "offered in fantasy worlds only: a court of spirits has no place in steampunk"
+  },
+  "contemporary-fantasy": {
+   "starsSpace": "contemporary fantasy doesn't reach its eras",
+   "hyperspaceCharts": "contemporary fantasy doesn't reach its eras"
+  },
+  "dieselpunk": {
+   "starsSpace": "dieselpunk doesn't reach its eras",
+   "hyperspaceCharts": "dieselpunk doesn't reach its eras",
+   "supernaturalCourts": "offered in fantasy worlds only: a court of spirits has no place in dieselpunk"
+  },
+  "cyberpunk": {
+   "lands": "the module has no future eras",
+   "seaCharts": "the module has no future eras",
+   "hyperspaceCharts": "no fantasy switch: the module offers no fantastic world",
+   "supernaturalCourts": "offered in fantasy worlds only: a court of spirits has no place in cyberpunk",
+   "skyNames": "the city lights hide the stars: cyberpunk keeps no sky lore",
+   "starsSpace": "cyberpunk keeps to its cities: its worlds and stars are science fiction's"
+  },
+  "post-apocalyptic": {
+   "hyperspaceCharts": "no fantasy switch: the module offers no fantastic world",
+   "supernaturalCourts": "offered in fantasy worlds only: a court of spirits has no place in a post-apocalyptic world",
+   "starsSpace": "nobody left on a fallen world is naming new stars"
   }
  },
  "styles": [
@@ -3064,6 +3090,24 @@
       "IS"
      ],
      "style": "realistic"
+    },
+    "DP": {
+     "eras": [
+      "MO"
+     ],
+     "style": "dieselpunk"
+    },
+    "CP": {
+     "eras": [
+      "NF"
+     ],
+     "style": "cyberpunk"
+    },
+    "PA": {
+     "eras": [
+      "MO"
+     ],
+     "style": "post-apocalyptic"
     }
    },
    "vessel": {
@@ -3195,6 +3239,81 @@
     "stgalvanic": [
      {
       "style": "steampunk"
+     }
+    ],
+    "cfmoon": [
+     {
+      "style": "contemporary-fantasy"
+     }
+    ],
+    "cfgrave": [
+     {
+      "style": "contemporary-fantasy"
+     }
+    ],
+    "cfhex": [
+     {
+      "style": "contemporary-fantasy"
+     }
+    ],
+    "cfveil": [
+     {
+      "style": "contemporary-fantasy"
+     }
+    ],
+    "dpvictory": [
+     {
+      "style": "dieselpunk"
+     }
+    ],
+    "dptrench": [
+     {
+      "style": "dieselpunk"
+     }
+    ],
+    "dpswing": [
+     {
+      "style": "dieselpunk"
+     }
+    ],
+    "dpcipher": [
+     {
+      "style": "dieselpunk"
+     }
+    ],
+    "cpchrome": [
+     {
+      "style": "cyberpunk"
+     }
+    ],
+    "cpplatinum": [
+     {
+      "style": "cyberpunk"
+     }
+    ],
+    "cpflatline": [
+     {
+      "style": "cyberpunk"
+     }
+    ],
+    "cpglitch": [
+     {
+      "style": "cyberpunk"
+     }
+    ],
+    "cpghost": [
+     {
+      "style": "cyberpunk"
+     }
+    ],
+    "padawn": [
+     {
+      "style": "post-apocalyptic"
+     }
+    ],
+    "paglow": [
+     {
+      "style": "post-apocalyptic"
      }
     ]
    },
@@ -4226,7 +4345,17 @@
     "fantastic": {
      "label": "contemporary fantasy",
      "style": "contemporary-fantasy"
-    }
+    },
+    "more": [
+     {
+      "label": "dieselpunk",
+      "style": "dieselpunk"
+     },
+     {
+      "label": "post-apocalyptic",
+      "style": "post-apocalyptic"
+     }
+    ]
    },
    {
     "key": "future",
@@ -4241,7 +4370,17 @@
     "fantastic": {
      "label": "space opera",
      "style": "space-opera"
-    }
+    },
+    "more": [
+     {
+      "label": "cyberpunk",
+      "style": "cyberpunk"
+     },
+     {
+      "label": "post-apocalyptic",
+      "style": "post-apocalyptic"
+     }
+    ]
    }
   ],
   "bandRows": {
@@ -4906,11 +5045,7 @@
  "deferred": {
   "styleCells": {
    "$comment": "Style tables brief §3, batch 7a-1: a style cell below target is deferred to the batch that writes the style's content. Realistic and low fantasy have no style targets.",
-   "high-fantasy": "7a-2",
-   "contemporary-fantasy": "7d",
-   "dieselpunk": "7d",
-   "cyberpunk": "7d",
-   "post-apocalyptic": "7d"
+   "high-fantasy": "7a-2"
   },
   "$comment": "Brief 6a §9.6: cells the styles brief owns. A culture of the batch in one of these modules is reported as deferred, not below target.",
   "styles": {

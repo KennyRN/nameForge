@@ -3,6 +3,7 @@
 // ‹each one separate›"; and, since the line-up brief's split (§2.3), the sacred places sentence on the
 // same engine. Built as segments like the event sentence. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { chooseMix, extrasClause, isMixField, mixHistory, type MixField, type MixState } from "../mixSentence";
 import { offeredExtras } from "../tableData";
@@ -13,7 +14,7 @@ import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
 import { lensClause } from "../lensView";
 import { type GroupToneChoice, GROUP_TONES, TONE_PHRASES } from "../groups/engine";
 import { ROUTE_ERAS, routeEraLabel, type RouteEra } from "../routes/engine";
-import { fantasticWords } from "../routes/sentence";
+import { fantasticWord } from "../routes/sentence";
 import { DEITY_ANY, DEITY_CULTURES, DEITY5A_CULTURES, DEITY_DOMAINS, DEITY_KINDS, domainsOffered, type DeityGender, type DeityKind, type DeityNames } from "./engine";
 
 registerRoster("deity", DEITY_CULTURES);
@@ -28,7 +29,7 @@ export interface DeitySentenceState extends MixState {
   domain?: string;
   gender: DeityGender;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   tone: GroupToneChoice;
   names: DeityNames;
   /** §2.2: the name pack, when names come from a pack. */
@@ -214,7 +215,7 @@ export function deityHistoryLabel(state: DeitySentenceState): string {
     ...(kind ? [kind.plural] : []),
     ...(domain ? [domain.label] : []),
     ...(s.gender !== "any" ? [s.gender] : []),
-    ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...(state.fantastic ? [fantasticWord(state.era, state.fantastic)] : []),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["one pantheon"] : []),
   ].join(" · ");
@@ -228,7 +229,7 @@ export interface SacredPlaceSentenceState extends MixState {
   /** A domain key; undefined is any. */
   domain?: string;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   tone: GroupToneChoice;
 }
 
@@ -283,7 +284,7 @@ export function sacredPlaceHistoryLabel(state: SacredPlaceSentenceState): string
     routeEraLabel(state.era),
     culture,
     ...(domain ? [domain.label] : []),
-    ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...(state.fantastic ? [fantasticWord(state.era, state.fantastic)] : []),
     ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
   ].join(" · ");

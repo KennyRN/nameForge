@@ -11,6 +11,7 @@ import { chooseRoute } from "../src/routes/sentence";
 import { chooseWilds } from "../src/wilds/sentence";
 import { chooseVessel } from "../src/vessels/sentence";
 import { PLACE_SHAPE_REGIONS } from "../src/placeShapes";
+import { type Fantastic, isMoreWorld, MORE_WORLDS, worldIn } from "../src/styleLayer";
 
 type Entry = { family: "A" | "B"; fields: Record<"culture" | "era" | "fantastic" | "genre" | "region", string | null>; roster?: string; region?: { group: string; requires: Record<string, string> | null; keepWhenHidden: boolean }; ownEras?: boolean };
 const LENS = lensData as unknown as { modules: Record<string, { sentence: Entry | { family: "none" } }>; menu: { heading: string | null; entries: { key?: string; label?: string | null; view?: string; scope?: string }[] }[] };
@@ -108,6 +109,11 @@ const FIELDS: LensField[] = ["culture", "era", "world", "region"];
 /** Batch 7c: the modules whose steam age band is a genre of its own. */
 const STEAM_GENRE = new Set(["mysticOrders", "martialOrders", "underworldGroups", "tradeGuilds", "adventureCompanies", "powerFactions", "epithets", "titles", "familyNames"]);
 
+/** Batch 7d: the values the world link stores in an era: the switch, and the further worlds the era has. */
+const worldsOf = (era: string | undefined): Fantastic[] => [false, true, ...(era ? MORE_WORLDS.filter((w) => worldIn(era, w) === w) : [])];
+const GENRE_CODES: Record<string, string> = { modern: "MO", scifi: "NF" };
+const REALM_CODES: Record<string, [string, string]> = { modern: ["MO", "modern"], nearFuture: ["NF", "scifi"], interstellar: ["IS", "scifi"] };
+
 function combos(m: string): Record<string, unknown>[] {
   const e = entryOf(m);
   const cultures = e.fields.culture ? rosterCultures(e.roster!).map((c) => c.key) : ["x"];
@@ -116,7 +122,7 @@ function combos(m: string): Record<string, unknown>[] {
   const regions = e.fields.region ? [undefined, ...REGION_CODES] : [undefined];
   const wheres = Object.values(e.region?.requires ?? {}).length ? ["home", "new"] : [undefined];
   const out: Record<string, unknown>[] = [];
-  for (const culture of cultures) for (const era of eras) for (const genre of genres) for (const fantastic of [false, true]) for (const region of regions) for (const where of wheres) {
+  for (const culture of cultures) for (const era of eras) for (const genre of genres) for (const fantastic of worldsOf(e.ownEras ? (REALM_CODES[era]?.[1] === genre ? REALM_CODES[era][0] : undefined) : e.family === "A" ? era : GENRE_CODES[genre])) for (const region of regions) for (const where of wheres) {
     // A module that drops the region away from the British cultures never holds one there.
     if (region && e.region && !e.region.keepWhenHidden && !britain.includes(culture)) continue;
     out.push(stateOf(m, { culture, era: e.family === "A" || e.ownEras ? era : undefined, genre: e.family === "B" ? genre : undefined, fantastic, region, where }));
@@ -163,7 +169,7 @@ test("every choice in every menu gives a state whose four values are ones the se
           if (e.family === "A" && e.fields.era) assert.ok(ERA_CODES.includes(String(next[e.fields.era])), `${m}: era stays a code`);
           if (e.family === "B" && !e.ownEras) assert.ok(["fantasy", "steam", "modern", "scifi"].includes(String(next[e.fields.genre!])));
           if (e.fields.region && next[e.fields.region] !== undefined) assert.ok(REGION_CODES.includes(String(next[e.fields.region])), `${m}: region stays a code`);
-          if (e.fields.fantastic) assert.equal(typeof next[e.fields.fantastic], "boolean");
+          if (e.fields.fantastic) assert.ok(typeof next[e.fields.fantastic] === "boolean" || isMoreWorld(next[e.fields.fantastic]), `${m}: the world is a switch or a further world (batch 7d)`);
         }
       }
     }
@@ -267,8 +273,14 @@ test("world: the table of §7.1, both ways, for every era and band", () => {
     const readOn = lensClause("moneyNames", stateOf("moneyNames", { era, fantastic: true })).world!;
     assert.equal(readOff.text, off, `${era} off`);
     assert.equal(readOn.text, on, `${era} on`);
-    // Batch 7a-1, the owner's decision: money names offers no fantastic world where it changes no name (modern). The near future and interstellar returned with 7b; modern returns with 7c or 7d.
-    assert.deepEqual(readOff.choices.map((c) => c.label), era === "MO" ? [off] : [off, on], era);
+    // Batch 7d: the modern era and the future have further worlds of their own, listed after the two.
+    const more: Record<string, string[]> = { MO: ["dieselpunk", "post-apocalyptic"], NF: ["cyberpunk", "post-apocalyptic"], IS: ["post-apocalyptic"] };
+    assert.deepEqual(readOff.choices.map((c) => c.label), [off, on, ...(more[era] ?? [])], era);
+    for (const world of more[era] ?? []) {
+      const chosen = applyLensChoice("moneyNames", stateOf("moneyNames", { era }), "world", world);
+      assert.equal(chosen.fantastic, world, `${era} ${world}`);
+      assert.equal(lensClause("moneyNames", chosen).world!.text, world);
+    }
     assert.equal(applyLensChoice("moneyNames", stateOf("moneyNames", { era }), "world", "fantastic").fantastic, true);
     assert.equal(applyLensChoice("moneyNames", stateOf("moneyNames", { era, fantastic: true }), "world", "plain").fantastic, false);
   }
@@ -284,6 +296,9 @@ test("world: the table of §7.1, both ways, for every era and band", () => {
     assert.equal(future.fixed, true);
     assert.deepEqual(applyLensChoice("ships", stateOf("ships", { genre: "scifi", fantastic }), "world", "plain"), stateOf("ships", { genre: "scifi", fantastic }));
   }
+  // Batch 7d: a stored world that the chosen era lacks becomes that era's first fantastic one.
+  assert.equal(applyLensChoice("moneyNames", stateOf("moneyNames", { era: "NF", fantastic: "cyberpunk" }), "era", "MO").fantastic, true);
+  assert.equal(applyLensChoice("moneyNames", stateOf("moneyNames", { era: "NF", fantastic: "post-apocalyptic" }), "era", "MO").fantastic, "post-apocalyptic");
   // Batch 7c: the group and byname modules' steam age is steampunk, whatever the switch holds, and the modern band never offers it.
   for (const fantastic of [false, true]) {
     const steam = lensClause("powerFactions", stateOf("powerFactions", { genre: "steam", fantastic })).world!;
@@ -304,8 +319,9 @@ test("era: runs, bands and their labels, and how choosing one stores an era", ()
   assert.deepEqual(labels("peoplesTongues"), ["ancient", "medieval", "early modern", "steam age", "modern", "future"]);
   // 5d §14.1: the era-tagged words of 5d make the sky's eras differ band by band.
   assert.deepEqual(labels("skyNames"), ["pre-industrial", "steam age", "modern", "future"]);
-  assert.deepEqual(labels("deityNames"), ["ancient", "medieval", "early modern", "steam age", "modern", "future"]);
-  assert.deepEqual(labels("mountainNames"), ["ancient", "medieval", "early modern", "steam age", "modern", "future"]);
+  // Batch 7d: cyberpunk is the near future's alone, so the near future and the interstellar age part in the modules that offer it.
+  assert.deepEqual(labels("deityNames"), ["ancient", "medieval", "early modern", "steam age", "modern", "near future", "interstellar"]);
+  assert.deepEqual(labels("mountainNames"), ["ancient", "medieval", "early modern", "steam age", "modern", "near future", "interstellar"]);
   assert.deepEqual(labels("powerFactions"), ["pre-industrial", "steam age", "industrial and modern", "future"]);
   assert.deepEqual(labels("realms"), ["ancient", "medieval", "early modern", "steam age", "modern", "near future", "interstellar"]);
   // Choosing a run keeps the stored era if the run holds it; otherwise medieval if it does; otherwise the run's first.

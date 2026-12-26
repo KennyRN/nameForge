@@ -3,6 +3,7 @@
 // placeholder name›". The culture, era and world links are the lens clause's (one sentence brief §4).
 // Built as segments like the group sentence. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { type GroupGenre, type GroupPeople, type GroupToneChoice, GROUP_TONES, groupSetting, TONE_PHRASES } from "../groups/engine";
 import { asSegment, chooseLens, eraWorldSegments, type LensedSegment } from "../lensSentence";
 import { lensClause } from "../lensView";
@@ -28,7 +29,7 @@ export interface BynameSentenceState {
   /** A kind key; undefined is Any. */
   kind?: string;
   genre: GroupGenre;
-  fantastic: boolean;
+  fantastic: Fantastic;
   tone: GroupToneChoice;
   language: BynameLanguage;
   gender: BynameGender;
@@ -274,7 +275,7 @@ export function bynamePresetState(preset: {
   culture: string;
   kind: string;
   genre: GroupGenre;
-  fantastic: boolean;
+  fantastic: Fantastic;
   tone: GroupToneChoice;
   language: BynameLanguage;
   gender: BynameGender;

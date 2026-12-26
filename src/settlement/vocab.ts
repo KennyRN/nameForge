@@ -5,7 +5,7 @@
 
 import LENS from "../data/lens.json";
 import { isHighFantasy } from "../styleFaults";
-import { creatureAllowed, styleAllows, styleFor, styleWords, type StyleRoute } from "../styleLayer";
+import { type Fantastic, creatureAllowed, styleAllows, styleFor, styleWords, type StyleRoute } from "../styleLayer";
 import { VOCAB_FILE as vocabData } from "../tableData";
 import { CELTIC_MIX, CELTIC_MIX_WEIGHT } from "../northData";
 import { FILL_KIND, FILL_POOLS, splitFill, MIX_HALF_WEIGHT, MIX_HALVES, OWN_FILL_CULTURES } from "../tier6a";
@@ -133,7 +133,7 @@ export function cultureAllowed(c: readonly string[] | undefined, culture: string
 export interface VocabWhere {
   culture: string;
   era: SettlementEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** Style tables brief §2: the route this name takes; absent reads as the culture's. */
   route?: StyleRoute;
   /** Streets brief §3.1: a region code; only the British cultures read it. */
@@ -429,5 +429,5 @@ export const VOCABULARY_PACK_TEMPLATE = [
 
 /** Brief 8 §4.4 (M4D): the weight multiplier of a rich colour in place names: full in high fantasy and under the grand or strange tone, a fifth otherwise. */
 const RICH_SHARE = (LENS as unknown as { lexicon: { richPlaceShare: number } }).lexicon.richPlaceShare;
-export const richPlaceX = (e: { reg?: string }, where: { era?: string; fantastic?: boolean; tone?: string }): number =>
+export const richPlaceX = (e: { reg?: string }, where: { era?: string; fantastic?: Fantastic; tone?: string }): number =>
   e.reg === "rich" && !isHighFantasy(where) && where.tone !== "grand" && where.tone !== "strange" ? RICH_SHARE : 1;

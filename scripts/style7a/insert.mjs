@@ -57,6 +57,12 @@ export function edit(file, change) {
       added += fresh.length;
       insert(path, fresh.map((e) => `  ${line(e)}`));
     },
+    /** Adds entries as they are, for a list where two may share a word (one word, two cultures or two kinds). */
+    push(path, entries) {
+      if (entries.length === 0) return;
+      added += entries.length;
+      insert(path, entries.map((e) => `  ${line(e)}`));
+    },
     /** Rewrites one object of the file: `set` gives the keys to change or add. */
     set(path, keys) {
       const [from, to] = span(text, path);

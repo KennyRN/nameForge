@@ -4,6 +4,7 @@
 // clause's (one sentence brief §4, §7.2). Built as segments like the tribal sentence.
 // No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { fantasyClosed, withoutFantasy } from "../fantasyGate";
 import { chooseLens, eraWorldSegments } from "../lensSentence";
 import { lensClause, registerLensRules } from "../lensView";
@@ -33,7 +34,7 @@ export interface GroupSentenceState {
   /** A type key; undefined is Any. */
   type?: string;
   genre: GroupGenre;
-  fantastic: boolean;
+  fantastic: Fantastic;
   form: GroupForm;
   front: GroupFront;
   people: GroupPeople;
@@ -108,7 +109,7 @@ export function effectiveCommodity(state: GroupSentenceState, family: GroupFamil
  */
 registerLensRules("supernaturalCourts", {
   worlds: (state, ids) => (state.genre === "modern" ? ids.filter((id) => id === "fantastic") : ids),
-  after: (_previous, next, field) => (field === "era" && next.genre === "modern" && next.fantastic !== true ? { ...next, fantastic: true } : next),
+  after: (_previous, next, field) => (field === "era" && next.genre === "modern" && !next.fantastic ? { ...next, fantastic: true } : next),
 });
 
 /**
@@ -326,7 +327,7 @@ export function groupPresetState(preset: {
   tradition: string;
   groupType: string;
   genre: GroupGenre;
-  fantastic: boolean;
+  fantastic: Fantastic;
   form: GroupForm;
   front: GroupFront;
   people: GroupPeople;

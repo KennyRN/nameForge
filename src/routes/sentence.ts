@@ -3,6 +3,7 @@
 // for› people and places, ‹each one separate›". Built as segments like the group sentence.
 // No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { offeredExtras } from "../tableData";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { chooseMix, isMixField, mixHistory, type MixField, type MixState, extrasClause } from "../mixSentence";
@@ -42,7 +43,7 @@ export interface RouteSentenceState extends MixState {
   /** A kind key; undefined is Any. */
   kind?: string;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** A place-shape region code; undefined is all of Britain. */
   region?: string;
   tone: GroupToneChoice;
@@ -79,8 +80,8 @@ export type RouteSegment = string | { field: RouteField; text: string; title: st
 const PEOPLE_TEXT: Record<GroupPeople, string> = { real: "real-world names for", generated: "generated names for", placeholders: "placeholders for", invented: "invented" };
 const SERIES_TEXT = { off: "each one separate", on: "as one network" };
 
-/** §2.2: the fantastic link's words: steampunk in the steam age. */
-export const fantasticWords = (era: RouteEra): [string, string] => ["realistic", era === "ST" ? "steampunk" : "fantastic"];
+/** §2.2: a fantastic world's word in a history label: steampunk in the steam age, and a further world of the era (dieselpunk, say) by its own name. */
+export const fantasticWord = (era: RouteEra, fantastic: Fantastic): string => (typeof fantastic === "string" ? fantastic : era === "ST" ? "steampunk" : "fantastic");
 
 /** §2.2: the region link shows for the three British cultures only. */
 export const showsRegion = (state: Pick<RouteSentenceState, "culture">) => BRITISH_CULTURES.includes(state.culture);
@@ -228,7 +229,7 @@ export function routeHistoryLabel(state: RouteSentenceState): string {
     culture,
     ...(state.region && showsRouteRegion(state) ? [regionPhrase(state.region)] : []),
     ...(kind ? [kind.plural] : []),
-    ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...(state.fantastic ? [fantasticWord(state.era, state.fantastic)] : []),
     ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["network"] : []),

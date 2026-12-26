@@ -33,6 +33,10 @@ const SETTING_OPTIONS: Record<GroupSetting, { genre: GroupGenre; fantastic: bool
   MF: { genre: "modern", fantastic: true },
   SP: { genre: "steam", fantastic: true },
   SF: { genre: "scifi", fantastic: false },
+  // Batch 7d.
+  DP: { genre: "modern", fantastic: "dieselpunk" },
+  CP: { genre: "scifi", fantastic: "cyberpunk" },
+  PA: { genre: "modern", fantastic: "post-apocalyptic" },
 };
 const settingsOf = (family: string) => GROUP_SETTINGS.filter((s) => GROUP_FAMILIES.find((f) => f.key === family)!.types.some((t) => t.settings.includes(s)));
 const run = (o: Partial<GroupOptions> & { family: string }, setting: GroupSetting, count: number, seed = 1) =>
@@ -257,10 +261,10 @@ test("group sentence: the default mystic sentence, and which links show", () => 
     "General-themed orders and faiths of any kind of the pre-industrial era, in a historic or low fantasy world, using formal or everyday names of any tone that say what they are, with real-world names for people and places.",
   );
   assert.ok(!fields("martial").includes("front"));
-  // The future has two worlds (style tables brief, batch 7b), so its world is a link too.
+  // The future has two worlds (style tables brief, batch 7b), and two more (batch 7d), so its world is a link too.
   const sciFiWorld = groupSentence({ ...DEFAULT_GROUP_STATE, genre: "scifi" }, family("mystic")).find((s) => typeof s !== "string" && s.field === "fantastic");
   assert.ok(typeof sciFiWorld === "object" && sciFiWorld.fixed === undefined && sciFiWorld.text === "science fiction");
-  assert.deepEqual(typeof sciFiWorld === "object" && sciFiWorld.choices.map((c) => c.label), ["science fiction", "space opera"]);
+  assert.deepEqual(typeof sciFiWorld === "object" && sciFiWorld.choices.map((c) => c.label), ["science fiction", "space opera", "cyberpunk", "post-apocalyptic"]);
 });
 
 test("group sentence: resets", () => {
@@ -611,7 +615,13 @@ test("companies: the trade family's eleven types, label and any phrase", () => {
     assert.deepEqual([t.menu, t.sentence, t.weight, t.person, !!t.commodity], [menu, sentence, Number(weight), person, commodity === "yes"], key);
     // Batch 7c: steampunk offers every type that the real modern world has, but for the present day's corporation.
     const steam = key !== "corp";
-    assert.deepEqual(t.settings, CODES[settings] ? GROUP_SETTINGS.filter((s) => (s === "SP" ? steam && CODES[settings]!.includes("MR") : CODES[settings]!.includes(s))) : GROUP_SETTINGS, key);
+    // Batch 7d: so do dieselpunk and the post-apocalyptic world; cyberpunk offers every type that the real modern world or the future has.
+    const offers = (s: GroupSetting): boolean => {
+      const from = CODES[settings] ?? GROUP_SETTINGS;
+      if (s === "SP" || s === "DP" || s === "PA") return steam && from.includes("MR");
+      return s === "CP" ? from.includes("MR") || from.includes("SF") : from.includes(s);
+    };
+    assert.deepEqual(t.settings, GROUP_SETTINGS.filter(offers), key);
   }
 });
 
@@ -668,7 +678,7 @@ test("companies: every §4.7 series anchor names a token in its shape", () => {
  * 4 frontiers, 9 new lands and three "[place]" names; industrial formal shapes in the past give
  * "[place] Industrial Syndicate/Consortium" and "[place] Canal/Water Works/Turnpike Company". */
 const PLACEHOLDER_CEILINGS: Record<string, number> = {
-  ...Object.fromEntries(["FL", "FH", "SP", "MR", "MF"].map((s) => [`colonial ${s} everyday`, 16])),
+  ...Object.fromEntries(["FL", "FH", "SP", "MR", "MF", "DP", "PA", "CP"].map((s) => [`colonial ${s} everyday`, 16])),
   "industrial FL formal": 5,
   "industrial FH formal": 5,
 };

@@ -5,7 +5,7 @@
 
 import { givesShared } from "../sharedNames";
 import { inWrittenStyle, neutralFolk, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL, WordSpread } from "../styleFaults";
-import { creatureAllowed, markStyled, routePlans, styleAllows, styleFor, styleWords, type Routed, type StyleRoute } from "../styleLayer";
+import { type Fantastic, creatureAllowed, markStyled, routePlans, styleAllows, styleFor, styleWords, type Routed, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -38,6 +38,7 @@ import { breaksDeityWords, deityTitle, hasRealDivineName, isChristianCulture } f
 import { MONEY_DATA } from "../money/engine";
 import { countedWords, withinCap, routeCapitals, routeFigure, routeFolk, routeKingdom, routeNorm, routeSetting, ROUTE_ERAS, type RouteEra } from "../routes/engine";
 import { BUILT_IN_VOCAB, entryAllowed, poolEntries, type VocabEntry, type Vocabulary } from "../settlement/vocab";
+import { MIX_HALVES } from "../tier6a";
 import thingsData from "../data/named-things.json";
 import { cultureSet, engineCulture } from "../lens";
 import { applySignature, noBracket, signatureOwners } from "../north5c";
@@ -126,7 +127,7 @@ const inEras = (spec: string | undefined, era: RouteEra) => eraSpan(spec).includ
 // ── Kinds (§4) ──────────────────────────────────────────────────────────────
 
 /** §4: a kind's final weight for a culture, era and the fantastic switch. */
-export function thingKindWeight(kind: ThingKindInfo, requested: string, era: RouteEra, fantastic: boolean): number {
+export function thingKindWeight(kind: ThingKindInfo, requested: string, era: RouteEra, fantastic: Fantastic): number {
   const culture = engineCulture(requested);
   let w = kind.era[ERA_ORDER.indexOf(era)] ?? 0;
   const christian = isChristianCulture(culture, era);
@@ -147,7 +148,7 @@ export function thingKindWeight(kind: ThingKindInfo, requested: string, era: Rou
 }
 
 /** §4: the kinds offered for a module, culture, era and fantastic switch (a final weight of 0 is not offered). */
-export const thingKindsOffered = (module: ThingModule, culture: string, era: RouteEra, fantastic: boolean) =>
+export const thingKindsOffered = (module: ThingModule, culture: string, era: RouteEra, fantastic: Fantastic) =>
   THING_KINDS.filter((k) => k.module === module && thingKindWeight(k, culture, era, fantastic) > 0);
 
 // ── Options and results ─────────────────────────────────────────────────────
@@ -162,7 +163,7 @@ export interface ThingsOptions {
   /** A kind key; undefined is Any. */
   kind?: string;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   tone?: GroupToneChoice;
   people?: GroupPeople;
   owner?: ThingOwner;
@@ -239,6 +240,8 @@ interface Ctx {
   route?: StyleRoute;
   /** The plan's family, where names of the shared families are held to two cultures (brief 7 §6.2). */
   family?: string;
+  /** Style tables brief §6.5: the culture asked for, before a newer key reads an older one's tables: its newspaper words are its own. */
+  asked: string;
   /** Brief §16: the culture asked for, whose saints and saint wording the names take. */
   saintCulture: string;
   rng: () => number;
@@ -246,7 +249,7 @@ interface Ctx {
   culture: string;
   era: RouteEra;
   setting: GroupSetting;
-  fantastic: boolean;
+  fantastic: Fantastic;
   mode: GroupPeople;
   tone: GroupToneChoice;
   catalogue: BiomeCatalogue;
@@ -274,9 +277,17 @@ const PERSON_TOKENS = ["hero", "ruler", "author", "smith"];
 
 const POOL_CACHE = new WeakMap<Vocabulary, Map<string, [VocabEntry, number][]>>();
 
+/** Style tables brief §6.5: the built-in newspaper words, which the culture asked for keeps to itself (a mix reads its halves'). A culture with none reads its tables' culture. */
+const PAPER_WORDS = new Set(BUILT_IN_VOCAB.pools.thingObject.entries.filter((e) => e.k?.includes("paper")));
+const PAPER_CULTURES = new Set([...PAPER_WORDS].flatMap((e) => e.c ?? []));
+const paperReaders = (ctx: Ctx): readonly string[] => {
+  const own = MIX_HALVES[ctx.asked] ?? [ctx.asked];
+  return own.some((c) => PAPER_CULTURES.has(c)) ? own : [ctx.culture];
+};
+
 /** A pool's words here, not merged by word (a word may serve several kinds), for the kind when the entries carry one. */
 function poolWords(ctx: Ctx, pool: string, kind?: string): [VocabEntry, number][] {
-  const key = `${pool}|${ctx.culture}|${ctx.era}|${ctx.fantastic}|${ctx.route}`;
+  const key = `${pool}|${ctx.culture}|${ctx.asked}|${ctx.era}|${ctx.fantastic}|${ctx.route}`;
   let cache = POOL_CACHE.get(ctx.vocab);
   if (!cache) {
     cache = new Map();
@@ -287,7 +298,8 @@ function poolWords(ctx: Ctx, pool: string, kind?: string): [VocabEntry, number][
     const source = ctx.vocab.pools[pool];
     const where = { culture: ctx.culture, era: ctx.era, fantastic: ctx.fantastic, route: ctx.route };
     all = [];
-    for (const e of source?.entries ?? []) if (entryAllowed(e, where)) all.push([e, e.x ?? 1]);
+    const papers = paperReaders(ctx);
+    for (const e of source?.entries ?? []) if (PAPER_WORDS.has(e) ? papers.some((culture) => entryAllowed(e, { ...where, culture })) : entryAllowed(e, where)) all.push([e, e.x ?? 1]);
     for (const e of source?.cultureExtra?.[ctx.culture] ?? []) if (entryAllowed(e, where)) all.push([e, (e.x ?? 1) * 3]);
     cache.set(key, (all = styleWords(all, where)));
   }
@@ -342,16 +354,18 @@ function gnWord(ctx: Ctx, list: string, setting: GroupSetting = ctx.setting): st
 
 // ── People, places and the like ─────────────────────────────────────────────
 
-const GENRE_OF: Record<GroupSetting, ["fantasy" | "steam" | "modern" | "scifi", boolean]> = { FL: ["fantasy", false], FH: ["fantasy", true], MR: ["modern", false], MF: ["modern", true], SF: ["scifi", false], SP: ["steam", true] };
+const GENRE_OF: Record<GroupSetting, ["fantasy" | "steam" | "modern" | "scifi", Fantastic]> = { FL: ["fantasy", false], FH: ["fantasy", true], MR: ["modern", false], MF: ["modern", true], SF: ["scifi", false], SP: ["steam", true], DP: ["modern", "dieselpunk"], CP: ["scifi", "cyberpunk"], PA: ["modern", "post-apocalyptic"] };
 const HOUSES = new Map<string, string[]>();
 
 /** §3.2: `{house}`: one BT family name for the culture and setting, from a pool made once with a fixed seed. */
 function housePool(ctx: Ctx): string[] {
-  const key = `${ctx.culture}|${ctx.setting}`;
+  // Batch 7d: the steam age shares the modern fantastic setting, but not contemporary fantasy's own names.
+  const steam = ctx.era === "ST";
+  const key = `${ctx.culture}|${ctx.setting}|${steam}`;
   let pool = HOUSES.get(key);
   if (!pool) {
     const [genre, fantastic] = GENRE_OF[ctx.setting];
-    const batch = generateBynames({ signature: false, module: "familyNames", culture: ctx.culture, genre, fantastic, language: "english", source: "placeholder", count: 80, seed: 1789 });
+    const batch = generateBynames({ signature: false, module: "familyNames", culture: ctx.culture, genre, fantastic, language: "english", source: "placeholder", ...(steam ? { style: false as const } : {}), count: 80, seed: 1789 });
     pool = [...new Set(batch.names.map((n) => n.text.replace(/^the /i, "")).filter((t) => t && !t.includes("[")))];
     HOUSES.set(key, pool);
   }
@@ -485,7 +499,7 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
     case "thingAgent":
     case "kenningSecond":
     case "thingBodyPart":
-      return drawPool(ctx, name, { kind: ctx.kind, keep: name === "deedTarget" ? (e) => !e.sty || ctx.fantastic : undefined })?.w;
+      return drawPool(ctx, name, { kind: ctx.kind, keep: name === "deedTarget" ? (e) => !e.sty || !!ctx.fantastic : undefined })?.w;
     default:
       if (THINGS_DATA.lists[name]) return drawList(ctx, name);
       // The remaining naming pools have no kind.
@@ -685,12 +699,12 @@ function generateThingNamesUnmended(options: ThingsOptions): ThingsBatch {
   const block = thingBlockSet(options.safeguards);
   const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(squash(text)) && !breaksThingWords(text) && withinCap(text, THINGS_DATA.cap) && (options.people !== "invented" || noBracket(text));
   // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
-  const noFault = (text: string) => !(UNFINISHED_FILL.test(text) || (inWrittenStyle({ era, fantastic: !!options.fantastic }) && PHRASE_AFTER_PREPOSITION.test(text)));
-  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  const noFault = (text: string) => !(UNFINISHED_FILL.test(text) || (inWrittenStyle({ era, fantastic: (options.fantastic ?? false) }) && PHRASE_AFTER_PREPOSITION.test(text)));
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: (options.fantastic ?? false) });
   for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, module, requested, batch.seed, { allowed: (text: string) => ok(text) && !sharedArmFrame(module, requested, text) && noFault(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: thingCapitals(text), name: thingCapitals(text), shape: "signature" }) }),
+    names: applySignature(batch.names, module, requested, batch.seed, { allowed: (text: string) => ok(text) && !sharedArmFrame(module, requested, text) && noFault(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: (options.fantastic ?? false) }, set: (n, text) => ({ ...n, text: thingCapitals(text), name: thingCapitals(text), shape: "signature" }) }),
   };
 }
 
@@ -704,7 +718,7 @@ function generateThingNamesCore(options: ThingsOptions): ThingsBatch {
   // Brief 5d: the newer culture keys read the legacy key's tables (`engineAlias`).
   const culture = findThingCulture(engineCulture(options.culture ?? ""))?.key ?? "norman-british";
   const era: RouteEra = ERA_ORDER.includes(options.era as RouteEra) ? options.era! : "MD";
-  const fantastic = !!options.fantastic;
+  const fantastic = (options.fantastic ?? false);
   const count = Math.max(0, Math.floor(options.count));
   const offered = thingKindsOffered(module, culture, era, fantastic);
   const chosen = options.kind && offered.some((k) => k.key === options.kind) ? options.kind : undefined;
@@ -712,6 +726,7 @@ function generateThingNamesCore(options: ThingsOptions): ThingsBatch {
   const notices = new Set<string>();
   const base: Ctx = {
     spread: new WordSpread(count, { era, fantastic }),
+    asked: options.culture ?? culture,
     saintCulture: options.culture && findThingCulture(options.culture) ? options.culture : "norman-british",
     rng,
     module,

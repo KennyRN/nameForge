@@ -182,3 +182,11 @@ The record is `docs/style-7c.md`. What differs from the sections above:
 - **§6.3.** Realms has a steam age in both worlds. The Concert and the Convention are drawn in steampunk only.
 - **§3.** Stars and space, hyperspace charts and supernatural courts are not offered in steampunk.
 - **§7, "The styles differ".** The 30% between steampunk and the realistic steam age, and the 40% between cultures, are recorded module by module in `tests/fixtures/style7c-limits.json` and may not grow. They are not met everywhere.
+
+## 11. Amendment, 25 December 2026: batch 7d as built
+
+The record is `docs/style-7d.md`. What differs from the sections above:
+
+- **§3.** Dieselpunk, cyberpunk and post-apocalyptic are worlds of their own beside the fantastic one, and the menus list them. Cyberpunk is not offered in lands, sea charts, sky lore or stars and space; none of the three is offered in supernatural courts, hyperspace charts or stars and space.
+- **§6.5.** Each culture outside the English-language ones has newspaper words of its own. "Mercury" stays with the British cultures, American and Roman.
+- **§7, "The styles differ".** The 30%, 25% and 40% are recorded module by module in `tests/fixtures/style7d-limits.json` and may not grow. They are not met everywhere: two styles on one era both keep the culture's own route, which is four names in ten.

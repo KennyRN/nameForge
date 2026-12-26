@@ -6458,6 +6458,1423 @@
     "The {gaAdj} {beast}",
     "{womanName:poss} {gaNoun}"
    ]
+  },
+  {
+   "key": "cfmoon",
+   "label": "hidden moon",
+   "settings": [
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Old powers with a parking permit",
+   "tone": "grand",
+   "name": [
+    {
+     "w": "Queen of the Hidden Moon"
+    },
+    {
+     "w": "The Ninth Ward"
+    },
+    {
+     "w": "Dragon's Dividend"
+    },
+    {
+     "w": "Star Oracle"
+    },
+    {
+     "w": "The Last Archmage"
+    },
+    {
+     "w": "Silver Covenant"
+    }
+   ],
+   "pools": {
+    "cfmoonAdj": [
+     {
+      "w": "Starlit"
+     },
+     {
+      "w": "Elder"
+     },
+     {
+      "w": "Fateful"
+     },
+     {
+      "w": "Silver-Warded"
+     },
+     {
+      "w": "Moonlit"
+     },
+     {
+      "w": "Thrice-Blessed"
+     },
+     {
+      "w": "Everlit"
+     },
+     {
+      "w": "Warded"
+     }
+    ],
+    "cfmoonNoun": [
+     {
+      "w": "Oracle"
+     },
+     {
+      "w": "Archmage"
+     },
+     {
+      "w": "Dragon"
+     },
+     {
+      "w": "Moon"
+     },
+     {
+      "w": "Phoenix"
+     },
+     {
+      "w": "Coven"
+     },
+     {
+      "w": "Spellbook"
+     },
+     {
+      "w": "Sentinel"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{cfmoonAdj} {cfmoonNoun}",
+    "{womanName:poss} {cfmoonNoun}",
+    "The {cfmoonAdj} {beast}",
+    "{cfmoonNoun} of the {cfmoonNoun}ine Wards"
+   ]
+  },
+  {
+   "key": "cfgrave",
+   "label": "night shift",
+   "settings": [
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Hearses, revenants and unpaid debts",
+   "tone": "grim",
+   "name": [
+    {
+     "w": "Last Passenger"
+    },
+    {
+     "w": "The Body Was Never Found"
+    },
+    {
+     "w": "Hearse Without a Driver"
+    },
+    {
+     "w": "Paid in Souls"
+    },
+    {
+     "w": "Cold Hands on the Wheel"
+    },
+    {
+     "w": "Midnight Autopsy"
+    }
+   ],
+   "pools": {
+    "cfgraveAdj": [
+     {
+      "w": "Blood-Marked"
+     },
+     {
+      "w": "Grave-Cold"
+     },
+     {
+      "w": "Unquiet"
+     },
+     {
+      "w": "Bone-White"
+     },
+     {
+      "w": "Forsaken"
+     },
+     {
+      "w": "Soul-Sold"
+     },
+     {
+      "w": "Haunted"
+     },
+     {
+      "w": "Cursed"
+     }
+    ],
+    "cfgraveNoun": [
+     {
+      "w": "Hearse"
+     },
+     {
+      "w": "Revenant"
+     },
+     {
+      "w": "Coffin"
+     },
+     {
+      "w": "Vampire"
+     },
+     {
+      "w": "Widow"
+     },
+     {
+      "w": "Gallows"
+     },
+     {
+      "w": "Nightmare"
+     },
+     {
+      "w": "Undertaker"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{cfgraveAdj} {cfgraveNoun}",
+    "{womanName:poss} {cfgraveNoun}",
+    "The {cfgraveAdj} {beast}",
+    "{cfgraveNoun} of the Restless Dead"
+   ]
+  },
+  {
+   "key": "cfhex",
+   "label": "hedge magic",
+   "settings": [
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Second-hand broomsticks and familiars",
+   "tone": "light",
+   "name": [
+    {
+     "w": "My Other Ride Is a Broomstick"
+    },
+    {
+     "w": "Hardly a Hex at All"
+    },
+    {
+     "w": "The Cat Is Driving"
+    },
+    {
+     "w": "Cauldron to Go"
+    },
+    {
+     "w": "No Refunds on Curses"
+    },
+    {
+     "w": "Witch Way Now"
+    }
+   ],
+   "pools": {
+    "cfhexAdj": [
+     {
+      "w": "Slightly Cursed"
+     },
+     {
+      "w": "Second-Hand"
+     },
+     {
+      "w": "Overbrewed"
+     },
+     {
+      "w": "Wobbling"
+     },
+     {
+      "w": "Hexed"
+     },
+     {
+      "w": "Unlicensed"
+     },
+     {
+      "w": "Purring"
+     },
+     {
+      "w": "Moth-Eaten"
+     }
+    ],
+    "cfhexNoun": [
+     {
+      "w": "Broomstick"
+     },
+     {
+      "w": "Cauldron"
+     },
+     {
+      "w": "Black Cat"
+     },
+     {
+      "w": "Familiar"
+     },
+     {
+      "w": "Toad"
+     },
+     {
+      "w": "Teacup"
+     },
+     {
+      "w": "Hedge Wizard"
+     },
+     {
+      "w": "Pumpkin"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{cfhexAdj} {cfhexNoun}",
+    "{womanName:poss} {cfhexNoun}",
+    "The {cfhexAdj} {beast}",
+    "{cfhexNoun} and {cfhexNoun}"
+   ]
+  },
+  {
+   "key": "cfveil",
+   "label": "behind the veil",
+   "settings": [
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Things seen in mirrors and side streets",
+   "tone": "strange",
+   "name": [
+    {
+     "w": "The Street That Was Not There"
+    },
+    {
+     "w": "Seen Twice at Once"
+    },
+    {
+     "w": "The Mirror Passenger"
+    },
+    {
+     "w": "Dreaming in Traffic"
+    },
+    {
+     "w": "Thirteenth Floor"
+    },
+    {
+     "w": "Whose Reflection"
+    }
+   ],
+   "pools": {
+    "cfveilAdj": [
+     {
+      "w": "Mirrored"
+     },
+     {
+      "w": "Half-Seen"
+     },
+     {
+      "w": "Dreaming"
+     },
+     {
+      "w": "Whispering"
+     },
+     {
+      "w": "Unmapped"
+     },
+     {
+      "w": "Shadowless"
+     },
+     {
+      "w": "Veiled"
+     },
+     {
+      "w": "Unblinking"
+     }
+    ],
+    "cfveilNoun": [
+     {
+      "w": "Reflection"
+     },
+     {
+      "w": "Doorway"
+     },
+     {
+      "w": "Shadow"
+     },
+     {
+      "w": "Whisper"
+     },
+     {
+      "w": "Sleepwalker"
+     },
+     {
+      "w": "Mirage"
+     },
+     {
+      "w": "Stranger"
+     },
+     {
+      "w": "Apparition"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{cfveilAdj} {cfveilNoun}",
+    "{womanName:poss} {cfveilNoun}",
+    "The {cfveilAdj} {beast}",
+    "{cfveilNoun} Behind the Mirror"
+   ]
+  },
+  {
+   "key": "dpvictory",
+   "label": "steel parade",
+   "settings": [
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Record-breakers and giants in chrome",
+   "tone": "grand",
+   "name": [
+    {
+     "w": "Steel Eagle"
+    },
+    {
+     "w": "Conqueror of the Air Lanes"
+    },
+    {
+     "w": "The Great Dynamo"
+    },
+    {
+     "w": "Pride of the Combine"
+    },
+    {
+     "w": "Colossus of the Line"
+    },
+    {
+     "w": "Chrome Thunder"
+    }
+   ],
+   "pools": {
+    "dpvictoryAdj": [
+     {
+      "w": "Colossal"
+     },
+     {
+      "w": "Triumphant"
+     },
+     {
+      "w": "Streamlined"
+     },
+     {
+      "w": "Chrome-Plated"
+     },
+     {
+      "w": "Record-Breaking"
+     },
+     {
+      "w": "Steel-Crowned"
+     },
+     {
+      "w": "Armoured"
+     },
+     {
+      "w": "Sky-Scraping"
+     }
+    ],
+    "dpvictoryNoun": [
+     {
+      "w": "Eagle"
+     },
+     {
+      "w": "Titan"
+     },
+     {
+      "w": "Dynamo"
+     },
+     {
+      "w": "Marshal"
+     },
+     {
+      "w": "Skyscraper"
+     },
+     {
+      "w": "Turbine"
+     },
+     {
+      "w": "Champion"
+     },
+     {
+      "w": "Condor"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{dpvictoryAdj} {dpvictoryNoun}",
+    "{womanName:poss} {dpvictoryNoun}",
+    "The {dpvictoryAdj} {beast}",
+    "{dpvictoryNoun} of the Great Dam"
+   ]
+  },
+  {
+   "key": "dptrench",
+   "label": "blackout",
+   "settings": [
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Total war, rationing and searchlights",
+   "tone": "grim",
+   "name": [
+    {
+     "w": "No Lights After Ten"
+    },
+    {
+     "w": "Nobody's Homecoming"
+    },
+    {
+     "w": "The Last Ration"
+    },
+    {
+     "w": "Barbed-Wire Bride"
+    },
+    {
+     "w": "Telegram for Mother"
+    },
+    {
+     "w": "Smoke Over the Refinery"
+    }
+   ],
+   "pools": {
+    "dptrenchAdj": [
+     {
+      "w": "Bombed-Out"
+     },
+     {
+      "w": "Blacked-Out"
+     },
+     {
+      "w": "Shell-Scarred"
+     },
+     {
+      "w": "Rationed"
+     },
+     {
+      "w": "Bullet-Riddled"
+     },
+     {
+      "w": "Oil-Stained"
+     },
+     {
+      "w": "Gas-Masked"
+     },
+     {
+      "w": "Burnt-Out"
+     }
+    ],
+    "dptrenchNoun": [
+     {
+      "w": "Deserter"
+     },
+     {
+      "w": "Bunker"
+     },
+     {
+      "w": "Siren"
+     },
+     {
+      "w": "Widow"
+     },
+     {
+      "w": "Profiteer"
+     },
+     {
+      "w": "Shrapnel"
+     },
+     {
+      "w": "Sentry"
+     },
+     {
+      "w": "Orphan"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{dptrenchAdj} {dptrenchNoun}",
+    "{womanName:poss} {dptrenchNoun}",
+    "The {dptrenchAdj} {beast}",
+    "{dptrenchNoun} of the {dptrenchNoun}inth Division"
+   ]
+  },
+  {
+   "key": "dpswing",
+   "label": "gin and swing",
+   "settings": [
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Nose art, bathtub gin and dance halls",
+   "tone": "light",
+   "name": [
+    {
+     "w": "Two-Bit Trumpet"
+    },
+    {
+     "w": "Lipstick on the Windscreen"
+    },
+    {
+     "w": "Gin and Gasoline"
+    },
+    {
+     "w": "Too Loud for Church"
+    },
+    {
+     "w": "Lucky Garter"
+    },
+    {
+     "w": "Hot Brass Baby"
+    }
+   ],
+   "pools": {
+    "dpswingAdj": [
+     {
+      "w": "Jitterbugging"
+     },
+     {
+      "w": "Backfiring"
+     },
+     {
+      "w": "Wisecracking"
+     },
+     {
+      "w": "Bootleg"
+     },
+     {
+      "w": "Two-Tone"
+     },
+     {
+      "w": "Greased"
+     },
+     {
+      "w": "Fast-Talking"
+     },
+     {
+      "w": "Gin-Soaked"
+     }
+    ],
+    "dpswingNoun": [
+     {
+      "w": "Crooner"
+     },
+     {
+      "w": "Showgirl"
+     },
+     {
+      "w": "Jukebox"
+     },
+     {
+      "w": "Trombone"
+     },
+     {
+      "w": "Bootlegger"
+     },
+     {
+      "w": "Milkshake"
+     },
+     {
+      "w": "Fedora"
+     },
+     {
+      "w": "Barnstormer"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{dpswingAdj} {dpswingNoun}",
+    "{womanName:poss} {dpswingNoun}",
+    "The {dpswingAdj} {beast}",
+    "{dpswingNoun} and {dpswingNoun}"
+   ]
+  },
+  {
+   "key": "dpcipher",
+   "label": "dead air",
+   "settings": [
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Number stations and secret rockets",
+   "tone": "strange",
+   "name": [
+    {
+     "w": "The Voice Between Stations"
+    },
+    {
+     "w": "Unlisted Number"
+    },
+    {
+     "w": "Nobody Built This"
+    },
+    {
+     "w": "Signal From Nowhere"
+    },
+    {
+     "w": "The Masked Announcer"
+    },
+    {
+     "w": "Cathode Dream"
+    }
+   ],
+   "pools": {
+    "dpcipherAdj": [
+     {
+      "w": "Radio-Haunted"
+     },
+     {
+      "w": "Cathode-Lit"
+     },
+     {
+      "w": "Atomic"
+     },
+     {
+      "w": "Sleepless"
+     },
+     {
+      "w": "Coded"
+     },
+     {
+      "w": "Unlisted"
+     },
+     {
+      "w": "Humming"
+     },
+     {
+      "w": "Masked"
+     }
+    ],
+    "dpcipherNoun": [
+     {
+      "w": "Cipher"
+     },
+     {
+      "w": "Static"
+     },
+     {
+      "w": "Rocket"
+     },
+     {
+      "w": "Atom"
+     },
+     {
+      "w": "Announcer"
+     },
+     {
+      "w": "Sleepwalker"
+     },
+     {
+      "w": "Transmitter"
+     },
+     {
+      "w": "Double Agent"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{dpcipherAdj} {dpcipherNoun}",
+    "{womanName:poss} {dpcipherNoun}",
+    "The {dpcipherAdj} {beast}",
+    "{dpcipherNoun} on the Short Wave"
+   ]
+  },
+  {
+   "key": "cpchrome",
+   "label": "chrome and neon",
+   "settings": [
+    "SF",
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Neon, chrome and cable",
+   "tone": "plain",
+   "name": [
+    {
+     "w": "Hot Wire"
+    },
+    {
+     "w": "Neon Courier"
+    },
+    {
+     "w": "Fast Lane Fixer"
+    },
+    {
+     "w": "Cable Runner"
+    },
+    {
+     "w": "Red Light Relay"
+    },
+    {
+     "w": "Chrome Commuter"
+    }
+   ],
+   "pools": {
+    "cpchromeAdj": [
+     {
+      "w": "Neon-Lit"
+     },
+     {
+      "w": "Chromed"
+     },
+     {
+      "w": "Networked"
+     },
+     {
+      "w": "Rain-Slicked"
+     },
+     {
+      "w": "Encrypted"
+     },
+     {
+      "w": "Wired"
+     },
+     {
+      "w": "Overclocked"
+     },
+     {
+      "w": "Franchised"
+     }
+    ],
+    "cpchromeNoun": [
+     {
+      "w": "Courier"
+     },
+     {
+      "w": "Hacker"
+     },
+     {
+      "w": "Drone"
+     },
+     {
+      "w": "Circuit"
+     },
+     {
+      "w": "Firewall"
+     },
+     {
+      "w": "Fixer"
+     },
+     {
+      "w": "Splicer"
+     },
+     {
+      "w": "Hologram"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{cpchromeAdj} {cpchromeNoun}",
+    "{womanName:poss} {cpchromeNoun}",
+    "The {cpchromeAdj} {beast}",
+    "{cpchromeNoun} of the Lower Levels"
+   ]
+  },
+  {
+   "key": "cpplatinum",
+   "label": "boardroom",
+   "settings": [
+    "SF",
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Company fleets with gold trim",
+   "tone": "grand",
+   "name": [
+    {
+     "w": "Record Quarterly Profits"
+    },
+    {
+     "w": "The Golden Share"
+    },
+    {
+     "w": "Skyline Sovereign"
+    },
+    {
+     "w": "Majority Holding"
+    },
+    {
+     "w": "Chairwoman's Choice"
+    },
+    {
+     "w": "Above the Clouds and the Law"
+    }
+   ],
+   "pools": {
+    "cpplatinumAdj": [
+     {
+      "w": "Platinum"
+     },
+     {
+      "w": "Executive"
+     },
+     {
+      "w": "Gold-Tier"
+     },
+     {
+      "w": "Penthouse"
+     },
+     {
+      "w": "Skyline"
+     },
+     {
+      "w": "Billion-Credit"
+     },
+     {
+      "w": "Exclusive"
+     },
+     {
+      "w": "Prime"
+     }
+    ],
+    "cpplatinumNoun": [
+     {
+      "w": "Shareholder"
+     },
+     {
+      "w": "Boardroom"
+     },
+     {
+      "w": "Skybridge"
+     },
+     {
+      "w": "Chairwoman"
+     },
+     {
+      "w": "Satellite"
+     },
+     {
+      "w": "Dividend"
+     },
+     {
+      "w": "Tycoon"
+     },
+     {
+      "w": "Monolith"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{cpplatinumAdj} {cpplatinumNoun}",
+    "{womanName:poss} {cpplatinumNoun}",
+    "The {cpplatinumAdj} {beast}",
+    "{cpplatinumNoun} of the Upper Floors"
+   ]
+  },
+  {
+   "key": "cpflatline",
+   "label": "flatline",
+   "settings": [
+    "SF",
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Repossessed, burned and wanted",
+   "tone": "grim",
+   "name": [
+    {
+     "w": "Organ Donor"
+    },
+    {
+     "w": "Nothing Left to Repossess"
+    },
+    {
+     "w": "Terms Violated"
+    },
+    {
+     "w": "Acid Rain Sunday"
+    },
+    {
+     "w": "No Next of Kin"
+    },
+    {
+     "w": "Last Known Address"
+    }
+   ],
+   "pools": {
+    "cpflatlineAdj": [
+     {
+      "w": "Blacklisted"
+     },
+     {
+      "w": "Repossessed"
+     },
+     {
+      "w": "Burned-Out"
+     },
+     {
+      "w": "Toxic"
+     },
+     {
+      "w": "Foreclosed"
+     },
+     {
+      "w": "Flatlined"
+     },
+     {
+      "w": "Acid-Washed"
+     },
+     {
+      "w": "Bankrupt"
+     }
+    ],
+    "cpflatlineNoun": [
+     {
+      "w": "Repo Agent"
+     },
+     {
+      "w": "Clone"
+     },
+     {
+      "w": "Kill Switch"
+     },
+     {
+      "w": "Scalpel"
+     },
+     {
+      "w": "Debtor"
+     },
+     {
+      "w": "Malware"
+     },
+     {
+      "w": "Morgue"
+     },
+     {
+      "w": "Informer"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{cpflatlineAdj} {cpflatlineNoun}",
+    "{womanName:poss} {cpflatlineNoun}",
+    "The {cpflatlineAdj} {beast}",
+    "{cpflatlineNoun} of the Drowned Blocks"
+   ]
+  },
+  {
+   "key": "cpglitch",
+   "label": "noodle run",
+   "settings": [
+    "SF",
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Takeaway, karaoke and pirated parts",
+   "tone": "light",
+   "name": [
+    {
+     "w": "Extra Noodles"
+    },
+    {
+     "w": "Have You Tried Restarting"
+    },
+    {
+     "w": "Free Delivery"
+    },
+    {
+     "w": "Five Stars or Else"
+    },
+    {
+     "w": "Skip This Advert"
+    },
+    {
+     "w": "Low Battery Blues"
+    }
+   ],
+   "pools": {
+    "cpglitchAdj": [
+     {
+      "w": "Pirated"
+     },
+     {
+      "w": "Knock-Off"
+     },
+     {
+      "w": "Glitchy"
+     },
+     {
+      "w": "Discount"
+     },
+     {
+      "w": "Noodle-Stained"
+     },
+     {
+      "w": "Ad-Supported"
+     },
+     {
+      "w": "Karaoke"
+     },
+     {
+      "w": "Half-Charged"
+     }
+    ],
+    "cpglitchNoun": [
+     {
+      "w": "Dumpling"
+     },
+     {
+      "w": "Pixel"
+     },
+     {
+      "w": "Intern"
+     },
+     {
+      "w": "Arcade Champion"
+     },
+     {
+      "w": "Vending Machine"
+     },
+     {
+      "w": "Pop Idol"
+     },
+     {
+      "w": "Robot Dog"
+     },
+     {
+      "w": "Smiley"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{cpglitchAdj} {cpglitchNoun}",
+    "{womanName:poss} {cpglitchNoun}",
+    "The {cpglitchAdj} {beast}",
+    "{cpglitchNoun} and {cpglitchNoun}"
+   ]
+  },
+  {
+   "key": "cpghost",
+   "label": "ghost code",
+   "settings": [
+    "SF",
+    "MF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Rogue programs and borrowed minds",
+   "tone": "strange",
+   "name": [
+    {
+     "w": "I Think I Am Driving"
+    },
+    {
+     "w": "User Not Found"
+    },
+    {
+     "w": "Somebody Else's Memory"
+    },
+    {
+     "w": "Dream of the Deleted"
+    },
+    {
+     "w": "Zero Passengers Detected"
+    },
+    {
+     "w": "The Unsaved"
+    }
+   ],
+   "pools": {
+    "cpghostAdj": [
+     {
+      "w": "Ghosted"
+     },
+     {
+      "w": "Simulated"
+     },
+     {
+      "w": "Self-Aware"
+     },
+     {
+      "w": "Dreaming"
+     },
+     {
+      "w": "Recursive"
+     },
+     {
+      "w": "Unindexed"
+     },
+     {
+      "w": "Synthetic"
+     },
+     {
+      "w": "Deleted"
+     }
+    ],
+    "cpghostNoun": [
+     {
+      "w": "Persona"
+     },
+     {
+      "w": "Program"
+     },
+     {
+      "w": "Synapse"
+     },
+     {
+      "w": "Memory"
+     },
+     {
+      "w": "Oracle"
+     },
+     {
+      "w": "Twin"
+     },
+     {
+      "w": "Echo"
+     },
+     {
+      "w": "Algorithm"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{cpghostAdj} {cpghostNoun}",
+    "{womanName:poss} {cpghostNoun}",
+    "The {cpghostAdj} {beast}",
+    "{cpghostNoun} in the Deep {cpghostNoun}et"
+   ]
+  },
+  {
+   "key": "padawn",
+   "label": "first harvest",
+   "settings": [
+    "MF",
+    "SF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Those who rebuild",
+   "tone": "grand",
+   "name": [
+    {
+     "w": "First Green Shoot"
+    },
+    {
+     "w": "The Wall Held"
+    },
+    {
+     "w": "Queen of the Great Dam"
+    },
+    {
+     "w": "Bringer of Clean Water"
+    },
+    {
+     "w": "Unfallen"
+    },
+    {
+     "w": "Light the Beacons"
+    }
+   ],
+   "pools": {
+    "padawnAdj": [
+     {
+      "w": "Unfallen"
+     },
+     {
+      "w": "Rebuilt"
+     },
+     {
+      "w": "Sun-Forged"
+     },
+     {
+      "w": "Hard-Held"
+     },
+     {
+      "w": "First-Lit"
+     },
+     {
+      "w": "Salvaged"
+     },
+     {
+      "w": "High-Walled"
+     },
+     {
+      "w": "Fire-Bringing"
+     }
+    ],
+    "padawnNoun": [
+     {
+      "w": "Beacon"
+     },
+     {
+      "w": "Wall-Builder"
+     },
+     {
+      "w": "Seed-Keeper"
+     },
+     {
+      "w": "Sunrise"
+     },
+     {
+      "w": "Bonfire"
+     },
+     {
+      "w": "Watchtower"
+     },
+     {
+      "w": "Harvest"
+     },
+     {
+      "w": "Road King"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{padawnAdj} {padawnNoun}",
+    "{womanName:poss} {padawnNoun}",
+    "The {padawnAdj} {beast}",
+    "{padawnNoun} of the Free Holds"
+   ]
+  },
+  {
+   "key": "paglow",
+   "label": "crater glow",
+   "settings": [
+    "MF",
+    "SF"
+   ],
+   "modules": [
+    "ships",
+    "spacecraft"
+   ],
+   "description": "Old machines and glowing ground",
+   "tone": "strange",
+   "name": [
+    {
+     "w": "The Hatch Was Open"
+    },
+    {
+     "w": "Still Transmitting"
+    },
+    {
+     "w": "What the Crater Kept"
+    },
+    {
+     "w": "Green Sky at Morning"
+    },
+    {
+     "w": "The Quiet After"
+    },
+    {
+     "w": "It Clicks When Parked"
+    }
+   ],
+   "pools": {
+    "paglowAdj": [
+     {
+      "w": "Glowing"
+     },
+     {
+      "w": "Mutated"
+     },
+     {
+      "w": "Silent"
+     },
+     {
+      "w": "Half-Remembered"
+     },
+     {
+      "w": "Still-Ticking"
+     },
+     {
+      "w": "Unlooted"
+     },
+     {
+      "w": "Masked"
+     },
+     {
+      "w": "Luminous"
+     }
+    ],
+    "paglowNoun": [
+     {
+      "w": "Crater"
+     },
+     {
+      "w": "Geiger"
+     },
+     {
+      "w": "Mutant"
+     },
+     {
+      "w": "Bunker Child"
+     },
+     {
+      "w": "Hatch"
+     },
+     {
+      "w": "Siren"
+     },
+     {
+      "w": "Sleeper"
+     },
+     {
+      "w": "Dead Channel"
+     }
+    ]
+   },
+   "shapes": [
+    "{name}",
+    "{paglowAdj} {paglowNoun}",
+    "{womanName:poss} {paglowNoun}",
+    "The {paglowAdj} {beast}",
+    "{paglowNoun} of the Old World"
+   ]
   }
  ],
  "styleShare": {

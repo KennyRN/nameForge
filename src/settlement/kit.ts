@@ -3,6 +3,7 @@
 // settlement context once (context.ts) and running the modules already built with it, in order (§6),
 // then applying the kit's rules (§8). The kit has no word lists of its own. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { fillDialsOf, withDials, type Dials } from "../dials";
 import { withExtras, type ExtrasOption } from "../tableData";
 import { fantasyClosed } from "../fantasyGate";
@@ -102,7 +103,7 @@ export interface KitOptions {
   catalogue?: BiomeCatalogue;
   culture?: string;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   region?: string;
   size?: KitSize;
   position?: KitPosition;
@@ -209,7 +210,7 @@ export function resolveKitOptions(o: KitOptions): ResolvedKitOptions {
   return {
     culture,
     era,
-    fantastic: !!o.fantastic && !fantasyClosed(o.culture),
+    fantastic: (o.fantastic ?? false) && !fantasyClosed(o.culture),
     region: regionOf(culture, o.region),
     size: KIT_SIZES.includes(o.size as KitSize) ? o.size! : "town",
     position: KIT_POSITIONS.some((p) => p.key === o.position) ? o.position! : "inland",
@@ -328,7 +329,7 @@ function generateKitScoped(options: KitOptions): Kit {
       module: "titles",
       culture: o.culture,
       kind: "office",
-      genre: groupGenreFor(o.era, o.fantastic),
+      genre: groupGenreFor(o.era, !!o.fantastic),
       fantastic: o.fantastic,
       tone: o.tone,
       language: "english",
@@ -491,7 +492,7 @@ function generateKitScoped(options: KitOptions): Kit {
 
   /** §5.2: the group line-up for the size, in order, until the count is reached. */
   function groupsSection(wanted: number) {
-    const genre = groupGenreFor(o.era, o.fantastic);
+    const genre = groupGenreFor(o.era, !!o.fantastic);
     const setting = groupSetting(genre, o.fantastic);
     const sizeIndex = KIT_SIZES.indexOf(o.size);
     // The size's own line-up first, then (full detail) the rest of the list in order.

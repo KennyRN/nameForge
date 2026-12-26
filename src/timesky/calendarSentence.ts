@@ -3,6 +3,7 @@
 // set in ‹their homeland›, starting in ‹their own new year›, ‹of any tone›, with ‹placeholders for›
 // gods and people, ‹as one calendar›". Built as segments like the money sentence. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { engineCulture, lensCultureLabel } from "../lens";
 import { registerRoster } from "../lensRosters";
 import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
@@ -11,7 +12,7 @@ import { type Biome, isSpaceBiome, SPACE_BIOMES } from "../biomes";
 import { biomeLinkTitle, biomeMenuItems } from "../biomeMenus";
 import { type GroupPeople, type GroupToneChoice, GROUP_TONES, TONE_PHRASES } from "../groups/engine";
 import { ROUTE_ERAS, routeEraLabel, type RouteEra } from "../routes/engine";
-import { fantasticWords } from "../routes/sentence";
+import { fantasticWord } from "../routes/sentence";
 import {
   homelandOf,
   isFutureEra,
@@ -37,7 +38,7 @@ export interface TimeSentenceState {
   culture: string;
   kind: TimeKind;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** A biome id or pack path; undefined is their homeland. */
   biome?: string;
   /** "own" (their own new year) or a season key. */
@@ -278,7 +279,7 @@ export function timeHistoryLabel(module: TimeModule, state: TimeSentenceState, l
     ...(biome ? [biome.label] : []),
     ...(module === "calendar" && showsTimeStart(state, limits) && state.start !== "own" ? [`from ${seasonPhrase(state.start)}`] : []),
     ...(showsTimeWords(state) && state.words === "loanwords" ? ["loanwords"] : []),
-    ...(!isSensitive(state.culture) && state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...(!isSensitive(state.culture) && state.fantastic ? [fantasticWord(state.era, state.fantastic)] : []),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series && seriesOffered(state.kind, state.culture, state.era, landKind(biome)) ? [TIME_SKY.series[state.kind].text] : []),
   ].join(" · ");

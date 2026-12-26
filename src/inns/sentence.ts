@@ -3,6 +3,7 @@
 // house word›, ‹of any tone›, with ‹placeholders for› people and places, ‹each one separate›".
 // Built as segments like the route and street sentences. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { offeredExtras } from "../tableData";
 import { type BiomeCatalogue, BUILT_IN_BIOMES } from "../biomes";
 import { chooseMix, isMixField, mixHistory, type MixField, type MixState, extrasClause } from "../mixSentence";
@@ -14,7 +15,7 @@ import { regionPhrase } from "../colonialSentence";
 import { type GroupPeople, type GroupToneChoice, GROUP_TONES, TONE_PHRASES } from "../groups/engine";
 import { PLACE_SHAPE_REGIONS } from "../placeShapes";
 import { findRouteCulture, ROUTE_CULTURES, ROUTE_ERAS, routeEraLabel, type RouteEra } from "../routes/engine";
-import { fantasticWords, routeRegionText, showsRouteRegion } from "../routes/sentence";
+import { fantasticWord, routeRegionText, showsRouteRegion } from "../routes/sentence";
 import { hasSignTradition, INN_ANY, INN_FORMS, INN_KINDS, INN_SETTINGS, innKindsOffered, type InnForm, type InnKind, type InnSetting } from "./engine";
 
 export interface InnSentenceState extends MixState {
@@ -22,7 +23,7 @@ export interface InnSentenceState extends MixState {
   /** A kind key; undefined is Any. */
   kind?: InnKind;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   region?: string;
   setting: InnSetting;
   form: InnForm;
@@ -194,7 +195,7 @@ export function innHistoryLabel(state: InnSentenceState): string {
     ...(kind ? [kind.plural] : []),
     ...(state.setting !== "anywhere" ? [settingText(state.setting)] : []),
     ...(state.region && showsRouteRegion(state) ? [regionPhrase(state.region)] : []),
-    ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...(state.fantastic ? [fantasticWord(state.era, state.fantastic)] : []),
     ...mixHistory(state),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["one town"] : []),

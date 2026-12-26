@@ -4,7 +4,7 @@
 // groups, routes and events engines; lands from biomes. One seeded stream a batch. No Obsidian imports.
 
 import { WordSpread } from "../styleFaults";
-import { markStyled, routePlans, styleAllows, styleWords, type StyleRoute } from "../styleLayer";
+import { type Fantastic, markStyled, routePlans, styleAllows, styleWords, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -84,7 +84,7 @@ export interface TimeSkyOptions {
   culture?: string;
   kind?: TimeKind;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   /** A resolved biome; undefined is the culture's homeland. */
   biome?: CycleBiome;
   /** Wizard retirement brief §5: the biome lookups (a pack can replace a built-in, including a culture's homeland); the built-ins when absent. */
@@ -178,7 +178,7 @@ interface Ctx {
   requested?: string;
   era: RouteEra;
   setting: GroupSetting;
-  fantastic: boolean;
+  fantastic: Fantastic;
   mode: GroupPeople;
   tone: GroupToneChoice;
   catalogue: BiomeCatalogue;
@@ -481,7 +481,7 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
     }
   }
   // Batches 7a-2 to 7c: the styles' shared pools (hfAdj, soAdj, sfAdj…) read like any pool of the module.
-  if (/^(?:hf|so|sf|st)[A-Z]/.test(name)) {
+  if (/^(?:hf|so|sf|st|cf|dp|cp|pa)[A-Z]/.test(name)) {
     const w = drawWord(ctx, name, name)?.w;
     return w === undefined ? undefined : mod === "poss" ? groupPossessive(w, false) : w;
   }
@@ -1402,11 +1402,11 @@ function generateTimeSkyNamesUnmended(options: TimeSkyOptions): TimeBatch {
   const block = timeBlockSet(guards, kind);
   const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(bare(text)) && !breaksTimeWords(text) && withinCap(text, TIME_SKY.cap) && (options.people !== "invented" || !text.includes("["));
   // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
-  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: (options.fantastic ?? false) });
   for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, module, requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic, kind }, keep: (n) => !!n.real || !!n.loan || !!n.leap || !!n.extra, set: (n, text) => ({ ...n, text: timeCapitals(text), shape: "signature" }) }),
+    names: applySignature(batch.names, module, requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: (options.fantastic ?? false), kind }, keep: (n) => !!n.real || !!n.loan || !!n.leap || !!n.extra, set: (n, text) => ({ ...n, text: timeCapitals(text), shape: "signature" }) }),
   };
 }
 
@@ -1421,7 +1421,7 @@ function generateTimeSkyNamesCore(options: TimeSkyOptions): TimeBatch {
   const culture = findTimeCulture(engineCulture(options.culture ?? "", "time"))?.key ?? "norman-british";
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
   const sensitive = isSensitive(culture);
-  const fantastic = !sensitive && !!options.fantastic;
+  const fantastic = !sensitive && (options.fantastic ?? false);
   const biome = options.biome;
   const home = homelandOf(culture);
   const atHome = !biome || biome.id === home;

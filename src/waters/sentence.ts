@@ -5,6 +5,7 @@
 // ‹in any words›, ‹of any tone›, with ‹placeholders for› people". Built as segments like the route
 // sentence. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { offeredExtras } from "../tableData";
 import { chooseMix, isMixField, mixHistory, type MixField, type MixState, extrasClause } from "../mixSentence";
 import { mixClauseFor } from "../mixClause";
@@ -19,7 +20,7 @@ import { regionPhrase } from "../colonialSentence";
 import { type GroupPeople, type GroupToneChoice, GROUP_TONES, TONE_PHRASES } from "../groups/engine";
 import { PLACE_SHAPE_REGIONS } from "../placeShapes";
 import { classSegment, isPlaceClass, kindInClass, type PlaceClass } from "../places/classes";
-import { fantasticWords } from "../routes/sentence";
+import { fantasticWord } from "../routes/sentence";
 import { scaleInfo, scaleLabel, scalePhrase, type ScaleChoice } from "../space/scale";
 import {
   findHyperKind,
@@ -56,7 +57,7 @@ export interface WatersSentenceState extends MixState {
   kindClass?: PlaceClass;
   era: WatersEra;
   where: WatersWhere;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** A place-shape region code; undefined is all of Britain. */
   region?: string;
   /** A biome id; undefined is any land. */
@@ -352,7 +353,7 @@ export function watersHistoryLabel(module: WatersModule, state: WatersSentenceSt
     ...(regionRead && state.region ? [regionPhrase(state.region)] : []),
     ...(!regionShown && biome ? [biome.label] : []),
     ...(kind ? [kind.plural] : state.kindClass ? [state.kindClass] : []),
-    ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...(state.fantastic ? [fantasticWord(state.era, state.fantastic)] : []),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series && watersHasSeries(module) ? ["series"] : []),
   ].join(" · ");

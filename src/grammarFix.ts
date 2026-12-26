@@ -25,7 +25,7 @@ export const pluralApostrophes = (text: string): string => text.replace(pluralGi
 export const PLURAL_GIVEN_S = new RegExp(`\\b(?:${PLURAL_NOUNS})'s(?![\\p{L}])`, "u");
 const pluralGivenS = new RegExp(`(\\b(?:the|of) (?:[\\p{Lu}][\\p{L}-]* )*?)?\\b(${PLURAL_NOUNS})'s(?![\\p{L}])`, "gu");
 
-const SMALL = new Set(["of", "the", "and", "to", "from", "in", "at", "by", "on", "for"]);
+const SMALL = new Set(["a", "an", "of", "the", "and", "to", "from", "in", "at", "by", "on", "for"]);
 const POSSESSIVE_SURNAMES = new Set(["Davies", "Alves", "Goncalves", "Gonçalves", "Menzies", "Vries", "Reeves", "Graves", "Eaves", "Hodges", "Mathies", "Ives", "Moves"]);
 
 const OUTER = /^[A-Z][A-Za-z-]*(?:'s|s')$/;

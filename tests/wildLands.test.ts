@@ -113,8 +113,9 @@ test("pools: every pool of wilds-pools.json is in settlement-vocab.json, unchang
   // Style tables brief, batch 7a-2 adds 4: high fantasy's shared words (hfAdj, hfOwner, hfFolk, hfMark).
   // Style tables brief, batch 7b adds 9: the shared words of space opera (soAdj, soOwner, soFolk, soMark) and science fiction (sfAdj, sfOwner, sfFolk, sfMark, sfCode).
   // Style tables brief, batch 7c adds 4: the shared words of steampunk (stAdj, stOwner, stFolk, stMark).
+  // Style tables brief, batch 7d adds 16: the shared words of contemporary fantasy, dieselpunk, cyberpunk and the post-apocalyptic world (cf, dp, cp and pa, each Adj, Owner, Folk and Mark).
   // Brief 8 milestone 5C adds 1 more, the pass words nMountainPass (§30.3), and 22, then the open sea's two (evSea, evSeaCompound; batch 3): the pools of words, and of compounds, that evoke a neighbouring setting (evRiver, evRiverCompound and the rest), and the urban hill words (evHillTown, §41), the urban near words (evMountainNear, evCoastNear, evFarmlandNear, §42), and the two of the urban river words (evRiverTown, evRiverTownCompound; §37.3) and the one of the heights (evRiverTownHeight; §38.3).
-  assert.equal(Object.keys(pools).length, 253 + 51 + 27 - 2 + 61 + 16 + 4 + 9 + 4 + 22 + 1 + 2 + 3 + 1 + 3);
+  assert.equal(Object.keys(pools).length, 253 + 51 + 27 - 2 + 61 + 16 + 4 + 9 + 4 + 16 + 22 + 1 + 2 + 3 + 1 + 3);
   for (const name of ["direction", "directionAdj", "explorerMood", "folkUncanny", "devilFeature", "gateWord", "lakeQuality", "lakeCreature", "lakeFuse", "lakeShape", "stackGroup", "fordBeast", "mariaWord"]) assert.ok(pools[name], name);
 });
 

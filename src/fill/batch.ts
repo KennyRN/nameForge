@@ -2,6 +2,7 @@
 // its engine with `people: placeholders` when the link is `real` or `generated`, then passes the batch here.
 // The filler draws from a stream seeded from the batch's seed, so a seed still gives one batch.
 
+import type { Fantastic } from "../styleLayer";
 import { isBritish, isHighFantasy } from "../styleFaults";
 import { mulberry32 } from "../markov";
 import { fillSlots, type FillMode } from "./index";
@@ -33,7 +34,7 @@ export interface FillWhere {
   /** Brief 8 §46: the batch is of realms (see FillContext). */
   realmTowns?: boolean;
   /** The state's fantastic switch, for the fills high fantasy treats differently. */
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   /** §17: no saint and no sacred word in any fill. */
   noSacred?: boolean;
   /** Brief 8 §7 (M4B): the dials of a mixed state. */

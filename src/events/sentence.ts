@@ -2,12 +2,13 @@
 // ‹medieval› era, in a ‹realistic› world, on ‹a realm's› scale, ‹of any tone›, with ‹placeholders for›
 // people and places, ‹each one separate›". Built as segments like the building sentence. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { lensCultureLabel } from "../lens";
 import { asSegment, chooseLens, eraWorldSegments } from "../lensSentence";
 import { lensClause } from "../lensView";
 import { type GroupPeople, type GroupToneChoice, GROUP_TONES, TONE_PHRASES } from "../groups/engine";
 import { findRouteCulture, ROUTE_CULTURES, ROUTE_ERAS, routeEraLabel, type RouteEra } from "../routes/engine";
-import { fantasticWords } from "../routes/sentence";
+import { fantasticWord } from "../routes/sentence";
 import { EVENT_ANY, EVENT_KINDS, EVENT_SCALES, eventKindsOffered, type EventKind, type EventScale } from "./engine";
 
 export interface EventSentenceState {
@@ -15,7 +16,7 @@ export interface EventSentenceState {
   /** A kind key; undefined is Any. */
   kind?: EventKind;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   scale: EventScale;
   tone: GroupToneChoice;
   people: GroupPeople;
@@ -151,7 +152,7 @@ export function eventHistoryLabel(state: EventSentenceState): string {
     culture,
     ...(kind ? [kind.plural] : []),
     ...(state.scale !== "realm" ? [state.scale] : []),
-    ...(state.fantastic ? [fantasticWords(state.era)[1]] : []),
+    ...(state.fantastic ? [fantasticWord(state.era, state.fantastic)] : []),
     ...(state.tone !== "any" ? [state.tone] : []),
     ...(state.series ? ["one history"] : []),
   ].join(" · ");

@@ -7,7 +7,7 @@
 import { givesShared } from "../sharedNames";
 import { fillDialsOf, holyOverridden, peopleCultureOf, personGuard, withDials, type Dials, type FillDials } from "../dials";
 import { WordSpread, inWrittenStyle, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
-import { markStyled, routePlans, styleAllows, type StyleRoute, withoutStyle } from "../styleLayer";
+import { type Fantastic, markStyled, routePlans, settingWhere, styleAllows, type StyleRoute, withoutStyle } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import lensData from "../data/lens.json";
 import { townSource } from "../bynames/engine";
@@ -158,7 +158,7 @@ export const deityCultureOffered = (key: string) => DEITY_CULTURES.some((c) => c
 export const DEITY5A_CULTURES = DEITY_CULTURES;
 
 /** §4.1: the domains offered in an era (steampunk: the steam age with fantastic). */
-export const domainsOffered = (era: RouteEra, fantastic: boolean) => DEITY_DOMAINS.filter((d) => (!d.e || d.e.includes(era)) && styleAllows(d, { era, fantastic }));
+export const domainsOffered = (era: RouteEra, fantastic: Fantastic) => DEITY_DOMAINS.filter((d) => (!d.e || d.e.includes(era)) && styleAllows(d, { era, fantastic }));
 
 /** §6: the christian cultures (the vocabulary's group, and Ethiopian). */
 export const isChristianCulture = (culture: string, era: RouteEra) => inCultureGroup("christian", culture, era) || DEITY_DATA.christian.cultures.includes(culture);
@@ -181,7 +181,7 @@ export interface DeityOptions {
   domain?: string;
   gender?: DeityGender;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   tone?: GroupToneChoice;
   names?: DeityNames;
   /** §7.1: a pack name for the gender (BT §2.4); null when the pack gives nothing. */
@@ -229,7 +229,7 @@ interface Ctx {
   culture: string;
   era: RouteEra;
   setting: GroupSetting;
-  fantastic: boolean;
+  fantastic: Fantastic;
   tone: GroupToneChoice;
   vocab: Vocabulary;
   catalogue?: BiomeCatalogue;
@@ -558,11 +558,11 @@ function generateDeityNamesUnmended(options: DeityOptions): DeityBatch {
     return out;
   };
   // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
-  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: (options.fantastic ?? false) });
   for (const n of batch.names) sigSpread.take(n.text);
   const signed = {
     ...batch,
-    names: applySignature(batch.names, "deityNames", requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, keep: (n) => n.kind !== "deity" && !mustChange(n), force: mustChange, set: (n, text) => ({ ...n, text: deityCapitals(text), title: deityCapitals(text), shape: "signature" }) }),
+    names: applySignature(batch.names, "deityNames", requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: (options.fantastic ?? false) }, keep: (n) => n.kind !== "deity" && !mustChange(n), force: mustChange, set: (n, text) => ({ ...n, text: deityCapitals(text), title: deityCapitals(text), shape: "signature" }) }),
   };
   return { ...signed, names: signed.names.map((n, i) => (/\[(place|holy person)\]/.test(n.text) ? { ...n, text: deityCapitals(placed(n.text, i)), title: deityCapitals(placed(n.title ?? n.text, i)) } : n)) };
 }
@@ -574,7 +574,7 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
   const { culture, notice } = deityCulture(options.culture);
   if (notice) notices.push(notice);
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
-  const fantastic = !!options.fantastic;
+  const fantastic = (options.fantastic ?? false);
   const count = Math.max(0, Math.floor(options.count));
   const offered = domainsOffered(era, fantastic);
   const chosenDomain = options.domain && options.domain !== "any" ? offered.find((d) => d.key === options.domain) : undefined;
@@ -719,14 +719,14 @@ function generateDeityNamesCore(options: DeityOptions): DeityBatch {
 }
 
 /** §10: one deity title for the back-links (archetype, A, B or D; any gender; the culture's style). */
-export function deityTitle(o: { culture?: string; era?: RouteEra; fantastic?: boolean; tone?: GroupToneChoice; rng: () => number; safeguards?: GroupSafeguards; vocab?: Vocabulary }): string | undefined {
+export function deityTitle(o: { culture?: string; era?: RouteEra; fantastic?: Fantastic; tone?: GroupToneChoice; rng: () => number; safeguards?: GroupSafeguards; vocab?: Vocabulary }): string | undefined {
   if (o.culture && DEITY_DATA.unoffered.includes(o.culture)) return undefined;
   const b = generateDeityNamesUnmended({ ...o, kind: "deity", forms: ["archetype", "A", "B", "D"], count: 1, seed: Math.floor(o.rng() * 0xffffffff) });
   return b.names[0]?.title;
 }
 
 /** §10.2: one sacred place for pilgrim roads ("Mountain of the Storm Lord", "Holy Mountain"), without "the". */
-export function sacredPlace(o: { culture?: string; era?: RouteEra; fantastic?: boolean; tone?: GroupToneChoice; rng: () => number; safeguards?: GroupSafeguards; vocab?: Vocabulary }): string | undefined {
+export function sacredPlace(o: { culture?: string; era?: RouteEra; fantastic?: Fantastic; tone?: GroupToneChoice; rng: () => number; safeguards?: GroupSafeguards; vocab?: Vocabulary }): string | undefined {
   if (o.culture && DEITY_DATA.unoffered.includes(o.culture)) return undefined;
   const b = generateDeityNamesUnmended({ ...o, kind: "place", forms: ["L1", "L2"], count: 1, seed: Math.floor(o.rng() * 0xffffffff) });
   return b.names[0]?.title.replace(/^the /, "");
@@ -738,6 +738,8 @@ export const deityTitlePasses = (text: string) => !deityTitleBlocked(text);
 /** §10.3: one deity title for a group-names tradition and setting (sensitive traditions: none). */
 export function deityTitleForTradition(tradition: string, setting: GroupSetting, rng: () => number, tone?: GroupToneChoice): string | undefined {
   if (DEITY_DATA.sensitiveTraditions.includes(sensitiveParent(tradition) ?? tradition)) return undefined;
+  const more = setting === "DP" || setting === "CP" || setting === "PA" ? settingWhere(setting, true) : undefined;
+  if (more) return deityTitle({ culture: DEITY_DATA.traditionCulture[tradition] ?? "general", era: more.era as RouteEra, fantastic: more.fantastic, tone, rng });
   const era: RouteEra = setting === "SF" ? "IS" : setting === "SP" ? "ST" : setting === "MR" || setting === "MF" ? "MO" : "MD";
   return deityTitle({ culture: DEITY_DATA.traditionCulture[tradition] ?? "general", era, fantastic: setting === "FH" || setting === "MF" || setting === "SP", tone, rng });
 }

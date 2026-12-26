@@ -53,6 +53,7 @@ import "../../src/lensRosterSources";
 import { ROUTE_ERAS } from "../../src/routes/engine";
 import { waterEras } from "../../src/waters/engine";
 import { wildsEras } from "../../src/wilds/engine";
+import { MORE_WORLDS, worldIn, type MoreWorld } from "../../src/styleLayer";
 
 const SEEDS = [1, 42, 2024];
 const COUNT = 12;
@@ -170,6 +171,11 @@ const STEAM_MODULES = new Set(["mysticOrders", "martialOrders", "underworldGroup
 /** The genres a family B module offers, by the module's own rule (it is what its genre menu listed). */
 const offeredGenres = (spec: Spec): string[] => (spec.key === "supernaturalCourts" ? ["fantasy", "modern"] : spec.key === "spacecraft" ? ["modern", "scifi"] : STEAM_MODULES.has(spec.key) ? ["fantasy", "steam", "modern", "scifi"] : ["fantasy", "modern", "scifi"]);
 
+/** Batch 7d: the further worlds a module may offer in an era or band: those its era has, less the ones lens.json → styleNotOffered leaves out. The vessels choose a style instead. */
+const NOT_OFFERED = (lensData as unknown as { styleNotOffered: Record<string, Record<string, string>> }).styleNotOffered;
+const VESSEL_KEYS = ["ships", "spacecraft", "aircraft", "landVehicles"];
+const furtherWorlds = (spec: Spec, eras: string[]): MoreWorld[] => (VESSEL_KEYS.includes(spec.key) ? [] : MORE_WORLDS.filter((w) => eras.some((e) => worldIn(e, w) === w) && !NOT_OFFERED[w]?.[spec.key]));
+
 /** One run's finished strings, or the error it threw, as its own output. */
 function attempt(spec: Spec, state: State, seed: number): string {
   try {
@@ -205,7 +211,7 @@ export interface ModuleOffers {
   family: "A" | "B";
   /** Family A: runs of adjacent eras that never differ. Family B: the bands offered. */
   eras: string[][] | string[];
-  /** Per era (family A) or band (family B): "plain" always, "fantastic" where switching it changes the names. */
+  /** Per era (family A) or band (family B): "plain" always, "fantastic" where switching it changes the names, then each further world of the era that does (batch 7d). */
   worlds: Record<string, string[]>;
   /** Only for modules with a region field: the views of Celtic that change the names. */
   views?: string[];
@@ -249,17 +255,21 @@ export function probeModule(spec: Spec): ModuleOffers {
     const codes = LENS_ERAS.map((e) => e.code).filter((c) => offered.includes(c));
     const plain = new Map<string, string>();
     const fantastic = new Map<string, string>();
+    const further = new Map<string, string>();
     for (const era of codes) {
       plain.set(era, signature(spec, variantList, { ...base, era, fantastic: false }));
       if (hasFantastic) fantastic.set(era, signature(spec, variantList, { ...base, era, fantastic: true }));
       worlds[era] = hasFantastic && fantastic.get(era) !== plain.get(era) ? ["plain", "fantastic"] : ["plain"];
+      const more = hasFantastic ? furtherWorlds(spec, [era]).map((w): [string, string] => [w, signature(spec, variantList, { ...base, era, fantastic: w })]) : [];
+      further.set(era, JSON.stringify(more));
+      worlds[era].push(...more.filter(([, sig]) => sig !== plain.get(era) && sig !== fantastic.get(era)).map(([w]) => w));
     }
     const runs: string[][] = [];
     for (const era of codes) {
       const last = runs[runs.length - 1];
       const previous = last?.[last.length - 1];
       // Adjacent eras merge when neither world ever differs between them.
-      if (previous && plain.get(previous) === plain.get(era) && fantastic.get(previous) === fantastic.get(era)) last.push(era);
+      if (previous && plain.get(previous) === plain.get(era) && fantastic.get(previous) === fantastic.get(era) && further.get(previous) === further.get(era)) last.push(era);
       else runs.push([era]);
     }
     eras = runs;
@@ -276,6 +286,8 @@ export function probeModule(spec: Spec): ModuleOffers {
       const off = signature(spec, variantList, { ...state, fantastic: false });
       const on = hasFantastic ? signature(spec, variantList, { ...state, fantastic: true }) : off;
       worlds[BAND_LABEL[genre]] = on !== off ? ["plain", "fantastic"] : ["plain"];
+      const bandEras = genre === "modern" ? ["MO"] : genre === "scifi" ? ["NF", "IS"] : [];
+      if (hasFantastic) for (const w of furtherWorlds(spec, bandEras)) { const sig = signature(spec, variantList, { ...state, ...("era" in base && genre === "scifi" && w === "cyberpunk" ? { era: "nearFuture" } : {}), fantastic: w }); if (sig !== off && sig !== on) worlds[BAND_LABEL[genre]].push(w); }
     }
     eras = bands.map((g) => BAND_LABEL[g]);
     if (spec.key === "realms") {

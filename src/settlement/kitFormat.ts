@@ -1,6 +1,7 @@
 // The settlement kit's output (docs/settlement-kit-brief.md §9): the markdown block, the note's
 // frontmatter and reading it back for "Regenerate settlement from note". No Obsidian imports.
 
+import { readFantastic, type Fantastic } from "../styleLayer";
 import { ROUTE_ERAS, type RouteEra } from "../routes/engine";
 import { PLACE_SHAPE_REGIONS } from "../placeShapes";
 import { GROUP_TONES, type GroupPeople, type GroupToneChoice } from "../groups/engine";
@@ -27,7 +28,7 @@ export function kitMarkdown(kit: Kit): string {
 export interface KitNoteSettings {
   culture: string;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   region: string;
   size: KitSize;
   position: KitPosition;
@@ -84,8 +85,8 @@ export function parseKitNote(content: string): { settings?: KitNoteSettings; pro
   };
   const seed = Number(values.seed);
   if (!Number.isInteger(seed) || seed < 0) problems.push(`Unknown seed “${values.seed ?? ""}”.`);
-  const fantastic = values.fantastic === "true";
-  if (values.fantastic && values.fantastic !== "true" && values.fantastic !== "false") problems.push(`Unknown fantastic “${values.fantastic}”.`);
+  const fantastic = readFantastic(values.fantastic) ?? false;
+  if (values.fantastic && readFantastic(values.fantastic) === undefined) problems.push(`Unknown fantastic “${values.fantastic}”.`);
   return {
     settings: {
       culture: pick("culture", "norman-british", (v) => !!findRouteCulture(v)),

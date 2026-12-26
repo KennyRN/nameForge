@@ -12,6 +12,7 @@ import offersData from "./data/lens-offers.json";
 import { cultureRegionInfo, LENS_CULTURE_GROUPS, LENS_ERAS, LENS_REGIONS, regionsOfCulture } from "./lens";
 import { rosterCultures } from "./lensRosters";
 import { PLACE_SHAPE_REGIONS } from "./placeShapes";
+import { type Fantastic, isMoreWorld, worldIn } from "./styleLayer";
 
 export type LensField = "culture" | "era" | "world" | "region";
 
@@ -78,6 +79,8 @@ interface WorldRow {
   eras: string[];
   plain: { label: string; style: string };
   fantastic: { label: string; style: string };
+  /** Batch 7d: the further worlds of the era, each its own choice, by its style's key. */
+  more?: { label: string; style: string }[];
 }
 interface View {
   label: string;
@@ -137,6 +140,7 @@ const offer = (moduleKey: string): Offer => {
 
 const eraLabel = (code: string): string => LENS_ERAS.find((e) => e.code === code)?.label ?? code;
 const REALM_ERA_LABELS: Record<string, string> = { ancient: "ancient", medieval: "medieval", earlyModern: "early modern", steamAge: "steam age", modern: "modern", nearFuture: "near future", interstellar: "interstellar" };
+const REALM_ERA_CODE: Record<string, string> = { ancient: "AN", medieval: "MD", earlyModern: "EM", steamAge: "ST", modern: "MO", nearFuture: "NF", interstellar: "IS" };
 /** Realms' own era values, and the genre each reads as (§7.3). */
 const REALM_ERA_GENRE: Record<string, string> = { ancient: "fantasy", medieval: "fantasy", earlyModern: "fantasy", steamAge: "modern", modern: "modern", nearFuture: "scifi", interstellar: "scifi" };
 
@@ -332,12 +336,32 @@ function worldRow(entry: SentenceEntry, state: State): WorldRow {
   return LENS.worlds.rows.find((r) => r.eras.includes(era)) ?? LENS.worlds.rows[0];
 }
 
+/** A world's words: the realistic one, the row's first fantastic one, or a further one by its style. */
+const worldLabel = (row: WorldRow, id: string): string => (id === "plain" ? row.plain : id === "fantastic" ? row.fantastic : row.more?.find((m) => m.style === id) ?? row.fantastic).label;
+
+/** The era a stored state is in, where it holds one that says it (realms name theirs in full; the other genre modules have none). */
+const stateEra = (entry: SentenceEntry, state: State): string | undefined => {
+  const era = get(state, entry.fields!.era);
+  if (entry.ownEras) return REALM_ERA_CODE[String(era)];
+  return entry.family === "A" ? String(era) : undefined;
+};
+/** Batch 7d: the stored world where the state's era has it. A further world the era lacks reads, and runs, as the row's first fantastic one. */
+function storedWorld(entry: SentenceEntry, state: State): "plain" | "fantastic" | string {
+  const value = get(state, entry.fields!.fantastic) as Fantastic | undefined;
+  if (!isMoreWorld(value)) return value === true ? "fantastic" : "plain";
+  const has = worldRow(entry, state).more?.some((m) => m.style === value) && worldIn(stateEra(entry, state), value) === value;
+  return has ? value : "fantastic";
+}
+
 /** The probe's offered worlds for the stored era (family A) or band (family B). */
 function offeredWorlds(moduleKey: string, entry: SentenceEntry, state: State): string[] {
   const f = entry.fields!;
   const o = offer(moduleKey);
   const key = entry.ownEras && get(state, f.era) === "steamAge" ? "steam age" : entry.family === "B" ? (bandOfGenre(get(state, f.genre)) ?? LENS.bands[0]).key : String(get(state, f.era));
-  return o.worlds[key] ?? ["plain"];
+  const worlds = o.worlds[key] ?? ["plain"];
+  // Realms store an era within the band: cyberpunk is the near future's alone.
+  const era = stateEra(entry, state);
+  return worlds.filter((id) => !isMoreWorld(id) || worldIn(era, id) === id);
 }
 
 /** Whether a stored state is a future genre in a module whose names are the same in both of its worlds (the vessels, which offer their own styles): one plain choice, whatever the switch holds. */
@@ -352,17 +376,17 @@ function worldSegment(moduleKey: string, entry: SentenceEntry, state: State): Le
   const row = worldRow(entry, state);
   // A culture closed to fantasy is offered no fantastic world, and a stored one shows, and runs, as the realistic world.
   const closed = [get(state, f.culture ?? "culture"), get(state, "tradition")].some((k) => typeof k === "string" && fantasyClosed(k));
-  const stored = (get(state, f.fantastic) === true || isSteampunkBand(entry, state)) && !closed ? "fantastic" : "plain";
+  const stored = closed ? "plain" : isSteampunkBand(entry, state) ? "fantastic" : storedWorld(entry, state);
   const future = isOneFutureWorld(moduleKey, entry, state);
   const current = future ? "plain" : stored;
   let ids = future || closed ? ["plain"] : offeredWorlds(moduleKey, entry, state);
   ids = RULES[moduleKey]?.worlds?.(state, [...ids]) ?? ids;
   // Rule 4: the stored world is always among the choices.
-  if (!ids.includes(current)) ids = [...ids, current].sort((a, b) => (a === "plain" ? -1 : b === "plain" ? 1 : 0));
-  const choices = ids.map((id) => ({ id, label: row[id as "plain" | "fantastic"].label }));
+  if (!ids.includes(current)) ids = current === "plain" ? [current, ...ids] : [...ids, current];
+  const choices = ids.map((id) => ({ id, label: worldLabel(row, id) }));
   return {
     field: "world",
-    text: row[current as "plain" | "fantastic"].label,
+    text: worldLabel(row, current),
     title: LENS.tooltips.world,
     choices,
     current,
@@ -488,7 +512,7 @@ export function applyLensChoice<S extends object>(moduleKey: string, state: S, f
       // A future genre with one world has no fantastic switch: leave it as stored. So does a culture closed to fantasy, whose one world is shown whatever is stored.
       if (isOneFutureWorld(moduleKey, entry, previous) || isSteampunkBand(entry, previous)) break;
       if ([get(previous, f.culture ?? "culture"), get(previous, "tradition")].some((k) => typeof k === "string" && fantasyClosed(k))) break;
-      put(next, f.fantastic, id === "fantastic");
+      put(next, f.fantastic, isMoreWorld(id) ? id : id === "fantastic");
       break;
     }
     case "region": {
@@ -500,6 +524,8 @@ export function applyLensChoice<S extends object>(moduleKey: string, state: S, f
       break;
     }
   }
+  // Batch 7d: an era without the stored further world takes its own first fantastic one.
+  if (field === "era" && f.fantastic && isMoreWorld(next[f.fantastic])) put(next, f.fantastic, storedWorld(entry, next) === "fantastic" ? true : next[f.fantastic]);
   // The region link hides away from the British cultures; most modules then drop the value, wild lands keep it.
   if (f.region && entry.region && !entry.region.keepWhenHidden && !regionShown(entry, next)) put(next, f.region, undefined);
   const after = RULES[moduleKey]?.after;

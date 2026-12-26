@@ -4,6 +4,7 @@
 // one separate›". The culture, era and world links are the lens clause's (one sentence brief §4, §7.4);
 // technology and style stay the module's own. Built as segments like the group sentence. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { lensCultureLabel } from "../lens";
 import { type GroupGenre, type GroupPeople, type GroupToneChoice, GROUP_TONES, groupSetting, SETTING_PHRASES, TONE_PHRASES } from "../groups/engine";
@@ -35,7 +36,7 @@ export interface VesselSentenceState {
   function?: string;
   technology: string;
   genre: GroupGenre;
-  fantastic: boolean;
+  fantastic: Fantastic;
   /** A style key, or "none". */
   style: string;
   tone: GroupToneChoice;

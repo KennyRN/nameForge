@@ -5,7 +5,7 @@
 // names, animals from bynames. No Obsidian imports.
 
 import { phraseAfterPreposition, WordSpread } from "../styleFaults";
-import { markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
+import { type Fantastic, markStyled, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, namesSaint, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -262,7 +262,7 @@ export interface MoneyOptions {
   culture?: string;
   kind?: MoneyKind;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   value?: MoneyValue;
   words?: MoneyWords;
   tone?: GroupToneChoice;
@@ -323,7 +323,7 @@ interface Ctx {
   culture: MoneyCulture;
   era: RouteEra;
   setting: GroupSetting;
-  fantastic: boolean;
+  fantastic: Fantastic;
   mode: GroupPeople;
   tone: GroupToneChoice;
   catalogue: BiomeCatalogue;
@@ -355,7 +355,7 @@ interface Ctx {
 }
 
 const pickOne = <T>(items: T[], rng: () => number): T => items[Math.floor(rng() * items.length)];
-const GENRE_OF: Record<GroupSetting, [GroupGenre, boolean]> = { FL: ["fantasy", false], FH: ["fantasy", true], MR: ["modern", false], MF: ["modern", true], SF: ["scifi", false], SP: ["steam", true] };
+const GENRE_OF: Record<GroupSetting, [GroupGenre, Fantastic]> = { FL: ["fantasy", false], FH: ["fantasy", true], MR: ["modern", false], MF: ["modern", true], SF: ["scifi", false], SP: ["steam", true], DP: ["modern", "dieselpunk"], CP: ["scifi", "cyberpunk"], PA: ["modern", "post-apocalyptic"] };
 const CASTE = cultureSet("caste");
 const DUTCH_AMERICAN = cultureSet("dutchAmerican");
 const HYPHEN_FRACTIONS = new Set(["Half", "Quarter"]);
@@ -430,7 +430,9 @@ const COMPANIES = new WeakMap<BiomeCatalogue, Map<string, string[]>>();
 /** §8.5: the trade family's company names for a culture, setting and tone, forms B and E only, without the last word "Company". */
 function companyPool(ctx: Ctx, type: string): string[] {
   const tradition = (REALM_DATA.tribal)[ctx.culture.key] ?? "general";
-  const key = `${ctx.setting}|${tradition}|${ctx.tone}|${type}`;
+  // Batch 7d: the steam age shares the modern fantastic setting, but not contemporary fantasy's own names.
+  const steam = ctx.era === "ST";
+  const key = `${ctx.setting}|${steam}|${tradition}|${ctx.tone}|${type}`;
   let pools = COMPANIES.get(ctx.catalogue);
   if (!pools) COMPANIES.set(ctx.catalogue, (pools = new Map()));
   let pool = pools.get(key);
@@ -440,7 +442,7 @@ function companyPool(ctx: Ctx, type: string): string[] {
     if (typesInSetting(family, ctx.setting).some((t) => t.key === type)) {
       const [genre, fantastic] = GENRE_OF[ctx.setting];
       const drop = new Set(MONEY_DATA.companyDrop);
-      const batch = generateGroupNames({ signature: false, family: "trade", type, tradition, genre, fantastic, form: "everyday", people: "invented", tone: ctx.tone, count: 40, seed: 1789, catalogue: ctx.catalogue });
+      const batch = generateGroupNames({ signature: false, family: "trade", type, tradition, genre, fantastic, form: "everyday", people: "invented", tone: ctx.tone, ...(steam ? { style: false as const } : {}), count: 40, seed: 1789, catalogue: ctx.catalogue });
       for (const n of batch.names) {
         const words = n.text.replace(/^the /i, "").split(" ");
         if (words.length > 1 && drop.has(words[words.length - 1])) words.pop();
@@ -676,7 +678,7 @@ function token(ctx: Ctx, name: string, mod?: string): string | undefined {
       return listWord(ctx, MONEY_DATA.lists.goodsAnimal);
   }
   // Batches 7a-2 and 7b: the styles' shared pools (hfAdj, soFolk, sfMark…).
-  if (/^(?:hf|so|sf|st)(?:Adj|Owner|Folk|Mark|Code)$/.test(name)) {
+  if (/^(?:hf|so|sf|st|cf|dp|cp|pa)(?:Adj|Owner|Folk|Mark|Code)$/.test(name)) {
     const w = fromPool(ctx, name)?.w;
     return w === undefined ? undefined : mod === "poss" ? groupPossessive(w, false) : w;
   }
@@ -1086,11 +1088,11 @@ function generateMoneyNamesUnmended(options: MoneyOptions): MoneyBatch {
   const block = new Set([...guards.block, ...(guards.flagListBlocks ? guards.flag : [])].map((w) => w.toLowerCase()));
   const ok = (text: string) => !breaksSaintsOrStones(text, requested, era) && !block.has(text.toLowerCase()) && !breaksMoneyWords(text) && withinCap(text, MONEY_DATA.cap) && (options.people !== "invented" || noBracket(text));
   // A culture frame that would repeat a high-fantasy style word beyond one name in ten is not taken (the batch's own names are counted first).
-  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: !!options.fantastic });
+  const sigSpread = new WordSpread(batch.names.length, { era, fantastic: (options.fantastic ?? false) });
   for (const n of batch.names) sigSpread.take(n.text);
   return {
     ...batch,
-    names: applySignature(batch.names, "moneyNames", requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: !!options.fantastic }, set: (n, text) => ({ ...n, text: moneyCapitals(text), name: moneyCapitals(text), loan: false, shape: "signature" }), keep: (n) => !!n.loan || !!n.real || n.value !== undefined }),
+    names: applySignature(batch.names, "moneyNames", requested, batch.seed, { allowed: (text: string) => ok(text) && sigSpread.take(text), ctx: { eras: [era], fantastic: (options.fantastic ?? false) }, set: (n, text) => ({ ...n, text: moneyCapitals(text), name: moneyCapitals(text), loan: false, shape: "signature" }), keep: (n) => !!n.loan || !!n.real || n.value !== undefined }),
   };
 }
 
@@ -1104,7 +1106,7 @@ function generateMoneyNamesCore(options: MoneyOptions): MoneyBatch {
   // Brief 5d: the newer culture keys read the legacy key's tables (`engineAlias`).
   const culture = findMoneyCulture(engineCulture(options.culture ?? "", "money")) ?? findMoneyCulture(DEFAULT_CULTURE)!;
   const era: RouteEra = ROUTE_ERAS.some((e) => e.code === options.era) ? options.era! : "MD";
-  const fantastic = !!options.fantastic;
+  const fantastic = (options.fantastic ?? false);
   const count = Math.max(0, Math.floor(options.count));
   const offered = moneyKindsOffered(culture.key, era);
   const chosen = options.kind && offered.some((k) => k.key === options.kind) ? options.kind : undefined;

@@ -375,8 +375,8 @@ test("vessel, spacecraft, aircraft and land vehicle technology codes all map to 
 
 test("every genre setting and vessel style in the data reads as a lens style", () => {
   const settings = Object.keys((groupData as unknown as { settings: { phrases: Record<string, string> } }).settings.phrases);
-  assert.deepEqual(settings, ["FL", "FH", "MR", "MF", "SF", "SP"]);
-  const expected: Record<string, [string, string]> = { FL: ["MD", "low-fantasy"], FH: ["MD", "high-fantasy"], MR: ["MO", "realistic"], MF: ["MO", "contemporary-fantasy"], SF: ["IS", "realistic"], SP: ["ST", "steampunk"] };
+  assert.deepEqual(settings, ["FL", "FH", "MR", "MF", "SF", "SP", "DP", "CP", "PA"]);
+  const expected: Record<string, [string, string]> = { FL: ["MD", "low-fantasy"], FH: ["MD", "high-fantasy"], MR: ["MO", "realistic"], MF: ["MO", "contemporary-fantasy"], SF: ["IS", "realistic"], SP: ["ST", "steampunk"], DP: ["MO", "dieselpunk"], CP: ["NF", "cyberpunk"], PA: ["MO", "post-apocalyptic"] };
   for (const s of settings) assert.deepEqual(lensStyleFor("mysticOrders", s), [{ style: expected[s][1], eras: [expected[s][0]] }], s);
   for (const era of (ROUTE_ERAS as unknown as { code: string; settings: string[] }[])) for (const s of era.settings) assert.ok(settings.includes(s), `route era ${era.code} setting ${s}`);
 

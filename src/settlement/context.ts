@@ -3,6 +3,7 @@
 // runs through each engine's optional `context` option. Also the small helpers the engines share for
 // it: which `{town}` is this place, and the ×4 weights for the context's words. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { holyOverridden, peopleCultureOf, personGuard, type FillDials } from "../dials";
 import { breaksSaintsOrStones } from "../saints";
 import { fitFor, townList } from "../sixD";
@@ -41,7 +42,7 @@ export interface ContextOptions {
   catalogue?: BiomeCatalogue;
   culture: string;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   region?: string;
   people: GroupPeople;
   tone?: GroupToneChoice;
@@ -69,7 +70,7 @@ export function groupTraditionFor(culture: string): string {
 }
 
 /** §3: the realms era for a route era (a realistic steam age reads as modern, as it did before realms had a steam age; batch 7c). */
-export function realmEraFor(era: RouteEra, fantastic = false): string {
+export function realmEraFor(era: RouteEra, fantastic: Fantastic = false): string {
   return (REALM_ERAS.find((e) => e.code === era && (era !== "ST" || fantastic)) ?? REALM_ERAS.find((e) => e.code === "MO")!).key;
 }
 

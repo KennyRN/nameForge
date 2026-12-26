@@ -3,6 +3,7 @@
 // tags, tone factor, invented people and places, possessives, repetition check and safeguards.
 // No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { givesShared } from "../sharedNames";
 import { foreignAnimalInBritain, phraseAfterPreposition, vesselStyleWords, WordSpread } from "../styleFaults";
 import { withoutFantasy } from "../fantasyGate";
@@ -361,7 +362,7 @@ export interface VesselOptions {
   /** A level code, or "any" (the default). */
   technology?: string;
   genre?: GroupGenre;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   /** A style key; undefined or "none" is no style. */
   style?: string;
   tone?: GroupToneChoice;
@@ -1712,7 +1713,7 @@ function generateVesselNamesCore(options: VesselOptions): VesselBatch {
 }
 
 /** §1.2: "ships and boats · historic or low fantasy · Hawaiian · steam and iron". */
-export function vesselHistoryLabel(module: VesselModule, genre: GroupGenre, fantastic: boolean, culture: string, technology: string): string {
+export function vesselHistoryLabel(module: VesselModule, genre: GroupGenre, fantastic: Fantastic, culture: string, technology: string): string {
   const label = lensCultureLabel(culture, findVesselCulture(culture)?.label ?? "General");
   return [VESSEL_MODULE_LABELS[module], SETTING_PHRASES[groupSetting(genre, fantastic)], label, technology === "any" ? "any technology" : techLabel(module, technology)].join(
     " · ",

@@ -3,6 +3,7 @@
 // cycle; instead it registers these helpers when it loads (the modal and the kit always load it), and
 // an engine without them leaves its deity shapes out. No imports.
 
+import type { Fantastic } from "../styleLayer";
 import type { GroupSafeguards, GroupSetting, GroupToneChoice } from "../groups/engine";
 import type { RouteEra } from "../routes/engine";
 import type { Vocabulary } from "../settlement/vocab";
@@ -10,7 +11,7 @@ import type { Vocabulary } from "../settlement/vocab";
 export interface DeityLookup {
   culture?: string;
   era?: RouteEra;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   tone?: GroupToneChoice;
   rng: () => number;
   safeguards?: GroupSafeguards;

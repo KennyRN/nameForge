@@ -8,7 +8,7 @@
 import { extraFactor, isLandPool, wordExtraSettings, withExtras, type ExtrasOption } from "../tableData";
 import { holyOverridden, personGuard, peopleCultureOf, breaksDialRules, holyReaches, withDials, fillDialsOf, type Dials, type FillDials } from "../dials";
 import { WordSpread, inWrittenStyle, isHighFantasy, neutralFolk, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION } from "../styleFaults";
-import { isFantasticEntry, markStyled, rollStyle, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
+import { type Fantastic, isFantasticEntry, markStyled, rollStyle, routePlans, styleAllows, type StyleRoute } from "../styleLayer";
 import { withoutFantasy } from "../fantasyGate";
 import { breaksSaintsOrStones, saintShapeCultures, saintsAllowed } from "../saints";
 import { mendBatch } from "../grammarFix";
@@ -254,7 +254,7 @@ export interface WildsOptions {
   where?: WildsWhere;
   /** Stars and space (§5.5): the scale link; undefined is any scale. */
   scale?: ScaleChoice;
-  fantastic?: boolean;
+  fantastic?: Fantastic;
   /** A place-shape region code; undefined is all of Britain. */
   region?: string;
   /** A biome id; undefined is any land. */
@@ -453,7 +453,7 @@ interface Ctx {
   culture: RouteCulture;
   era: WildsEra;
   setting: GroupSetting;
-  fantastic: boolean;
+  fantastic: Fantastic;
   where: WildsWhere;
   /** A British culture in home country, not deserts: the region tags apply and the Britain biome is used. */
   homeBritish: boolean;
@@ -923,7 +923,7 @@ function generateWildsNamesUnmended(options: WildsOptions): WildsBatch {
   const sourceReaches = (s: KindSources) => !!s.delegate || sourceFor(s, { where, culture: culture.key }) !== undefined;
   // Stars and space has no home country: a stored `home` reads as newly explored space.
   const where: WildsWhere = options.where === "new" || options.where === "settled" ? options.where : spaceModule ? "new" : "home";
-  const fantastic = !!options.fantastic;
+  const fantastic = (options.fantastic ?? false);
   // Brief 8 §23.2: a name from a place source that holds the naming culture's own people words is not drawn while the people dial is another culture.
   const avoidPerson = personGuard(fillDialsOf(options).dials, culture.key, era);
   const resolved = resolveWildsBiome(module, culture.key, where, options.biome, options.catalogue);

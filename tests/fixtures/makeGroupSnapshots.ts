@@ -4,7 +4,7 @@ import { writeFileSync } from "node:fs";
 import "../../src/deities/engine";
 import { GROUP_FAMILIES, GROUP_SETTINGS, generateGroupNames, typesInSetting } from "../../src/groups/engine";
 
-const genreOf = { FL: ["fantasy", false], FH: ["fantasy", true], MR: ["modern", false], MF: ["modern", true], SP: ["steam", true], SF: ["scifi", false] } as const;
+const genreOf = { FL: ["fantasy", false], FH: ["fantasy", true], MR: ["modern", false], MF: ["modern", true], SP: ["steam", true], SF: ["scifi", false], DP: ["modern", "dieselpunk"], CP: ["scifi", "cyberpunk"], PA: ["modern", "post-apocalyptic"] } as const;
 const out: Record<string, string[]> = {};
 for (const f of GROUP_FAMILIES) {
   for (const s of GROUP_SETTINGS) {

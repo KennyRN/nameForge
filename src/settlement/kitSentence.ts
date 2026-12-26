@@ -3,6 +3,7 @@
 // ‹the whole settlement› in ‹standard› detail, with ‹placeholders for› people and places".
 // Built as segments like the route, street, inn and building sentences. No Obsidian imports.
 
+import type { Fantastic } from "../styleLayer";
 import { chooseMix, extrasClause, isMixField, type MixField, type MixState } from "../mixSentence";
 import { offeredExtras } from "../tableData";
 import { mixClauseFor } from "../mixClause";
@@ -13,14 +14,14 @@ import { lensClause } from "../lensView";
 import { type GroupPeople, type GroupToneChoice, GROUP_TONES, TONE_PHRASES } from "../groups/engine";
 import { PLACE_SHAPE_REGIONS } from "../placeShapes";
 import { findRouteCulture, ROUTE_CULTURES, ROUTE_ERAS, routeEraLabel, type RouteEra } from "../routes/engine";
-import { fantasticWords, routeRegionText, showsRouteRegion } from "../routes/sentence";
+import { fantasticWord, routeRegionText, showsRouteRegion } from "../routes/sentence";
 import { sizeLabel } from "../streets/engine";
 import { KIT_CONTENTS, KIT_DETAILS, KIT_POSITIONS, KIT_SIZES, positionText, type KitContents, type KitDetail, type KitPosition, type KitSize } from "./kit";
 
 export interface KitSentenceState extends MixState {
   culture: string;
   era: RouteEra;
-  fantastic: boolean;
+  fantastic: Fantastic;
   region?: string;
   size: KitSize;
   position: KitPosition;

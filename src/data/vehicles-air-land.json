@@ -5126,6 +5126,66 @@
   "stgalvanic": {
    "aircraft": true,
    "landVehicles": true
+  },
+  "cfmoon": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "cfgrave": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "cfhex": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "cfveil": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "dpvictory": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "dptrench": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "dpswing": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "dpcipher": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "cpchrome": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "cpplatinum": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "cpflatline": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "cpglitch": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "cpghost": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "padawn": {
+   "aircraft": true,
+   "landVehicles": true
+  },
+  "paglow": {
+   "aircraft": true,
+   "landVehicles": true
   }
  },
  "styleLabels": {
