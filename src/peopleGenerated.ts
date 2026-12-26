@@ -68,7 +68,7 @@ export function generatedName(culture: string, period: PeoplePeriod, list: Gener
   for (let attempt = 0; attempt < (words ? 24 : 6); attempt++) {
     const seed = Math.floor(rng() * 0x7fffffff);
     const [name] = model.generate({ count: 1, seed });
-    if (name && !avoid.has(name) && !FUNCTION_WORD.test(name) && (!words || wholeName(name, words))) return name;
+    if (name && !avoid.has(name) && !FUNCTION_WORD.test(name) && (!words || wholeName(name, words, list))) return name;
   }
   return undefined;
 }
@@ -85,7 +85,12 @@ function trainingWords(culture: string, period: PeoplePeriod, list: GeneratedLis
   return set;
 }
 /**
- * Brief 8 (M4 close and follow-up): a generated name made of several words is whole: every word after the first is a word of the training names or starts with a capital.
- * A fragment such as "Ce toni ol" (the Markov model joining the pieces of "Ome Tochtli" and "Chicuace Xochitl") is not drawn. By default only Aztec and Maya are held to this (the other cultures' output is unchanged); the people dial holds every culture to it.
+ * Brief 8 (M4 close and follow-up): a generated name made of several words is whole. In a given name every word is a word of the training names;
+ * in a surname the words after the first are, or start with a capital ("Van de Grouwer").
+ * A fragment such as "Ce Toni Ol" (the Markov model joining the pieces of "Ome Tochtli" and "Chicuace Xochitl") is not drawn. By default only Aztec and Maya are held to this; the people dial holds every culture to it.
  */
-const wholeName = (name: string, words: ReadonlySet<string>): boolean => name.split(/\s+/).slice(1).every((w) => words.has(w) || /^\p{Lu}/u.test(w) && w.length > 2);
+function wholeName(name: string, words: ReadonlySet<string>, list: GeneratedList): boolean {
+  const made = name.split(/\s+/);
+  if (made.length === 1) return true;
+  return list === "surnames" ? made.slice(1).every((w) => words.has(w) || (/^\p{Lu}/u.test(w) && w.length > 2)) : made.every((w) => words.has(w));
+}

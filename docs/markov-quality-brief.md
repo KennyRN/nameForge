@@ -110,3 +110,13 @@ The model works in lower case and gave a capital to the first letter only, so an
 - **Pieces.** A name that is only particles (*Van der*), one with fewer than three letters or no vowel after them (*De gr*, *De grs*), and two surnames joined (*Jan der*, *Mulde groot*) are refused, and the model draws again.
 - **Where it applies.** Any list that holds a name such as *Van Dijk*: the Dutch people tables and Kenny's Dutch templates. In a mixed list, two-word names that open as a source name does are kept (*Mary Jane*).
 - **What doesn't move.** Every other culture. The same loss of a capital is still there in Irish (*O'byrney*), Italian (*De luci*), and the two-word or hyphenated given names of the steppe, Mongol, Turkic, Arabic, Persian, Ethiopian and West African lists.
+
+## 12. Amendment, 26 December 2026: every culture keeps its capitals
+
+Kenny asked on 26 December 2026 for the fix in §11 to reach every culture that lost a capital, so its last bullet no longer holds.
+
+- **Capitals.** The model learns from the source names where capitals fall inside a name, and writes its own the same way: after a space, a hyphen or an apostrophe (*O'Byrney*, *De Luci*, *Ariq Beg*, *Munkh-Amgalan*), and after an opening such as *Mac* or *Mc* (*MacCarty*, *McGratrick*). What the source names write small stays small: *al-Durr*, *Asma'u*, *K'uk'*, the second syllable of Korean names.
+- **Pieces.** In such a list, a later word that is too short or has no vowel (*O'Sh*, *Osei Tu*), an apostrophe after the wrong opening (*No'Con*, *Co'Mahony*) and an opening after an opening (*O'MacBride*) are refused, and the model draws again.
+- **Where it applies.** Any list with a capital inside one of its names, packs and a person's own lists included: Irish, Italian and American surnames; steppe, Turkic, Mongol, Arabic, Persian, Ethiopian, Bantu, West African, Indian, Aztec and Maya given names.
+- **Whole names.** The Aztec and Maya check (and the people dial's) looked for a capital to tell a whole word from a fragment, so it refused every invented given name of two words. Now every word of such a name must be one of the list's own (*Nahui Ocelotl*, never *Ome Xoclara*). Surnames are checked as before.
+- **What doesn't move.** Lists with no capital inside a name, the Dutch surnames of §11, `scoreWord`, ageing and takeover.

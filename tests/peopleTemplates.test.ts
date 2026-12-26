@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import PEOPLE from "../src/data/people.json";
-import { dutchSurname, MarkovModel, mulberry32 } from "../src/markov";
+import { dutchSurname, innerCapitals, MarkovModel, mulberry32, withInnerCapitals } from "../src/markov";
 import { builtinTemplates, examplePacks } from "../src/templates";
 import { parseNameSections } from "../src/packs/sections";
 import { peopleTable, PEOPLE_CULTURES, type PeoplePeriod } from "../src/people";
@@ -112,6 +112,50 @@ test("generated Dutch surnames keep the capital after their particles, and none 
   // A person's own list that mixes Dutch surnames with other names keeps its other two-word names.
   const mixed = MarkovModel.build(["Van Dijk", "Van der Meer", "Mary Jane", "Mary Ann", "Mary Anne", "Mary Janet"]).generate({ count: 40, seed: 3 });
   assert.ok(mixed.some((n) => n.startsWith("Mary ")), mixed.join(", "));
+});
+
+test("generated names have their capitals where the culture's own names have them", () => {
+  const write = (names: string[]) => { const capitals = innerCapitals(names)!; return (made: string) => withInnerCapitals(made, capitals); };
+  const irish = write(["O'Neill", "O'Brien", "MacCarthy", "MacDermot", "MacBride", "McGrath", "Maguire"]);
+  assert.equal(irish("o'byrney"), "O'Byrney");
+  assert.equal(irish("maccarty"), "MacCarty");
+  assert.equal(irish("mcgratrick"), "McGratrick");
+  assert.equal(irish("maguiney"), "Maguiney");
+  for (const piece of ["o'sh", "o'", "no'con", "o'ro'moore", "o'macbride", "mconnolly"]) assert.equal(irish(piece), undefined, piece);
+  assert.equal(write(["Shajar al-Durr", "Umm Kulthum"])("najar al-dima"), "Najar al-Dima");
+  assert.equal(write(["Nana Asma'u", "Afua Kobi"])("yaa asma'u"), "Yaa Asma'u");
+  assert.equal(write(["Sak K'uk'", "Yohl Ik'nal"])("wak k'uk'"), "Wak K'uk'");
+  assert.equal(write(["Stoke-on-Trent", "St Ives"])("st arke-on-wenn"), "St Arke-on-Wenn");
+  assert.equal(write(["LaMont", "Lamar", "Lamarr", "DeShawn"])("lamant"), "Lamant");
+  // A list with no capital inside a name is written as before.
+  assert.equal(innerCapitals(["Min-jun", "Seo-jun", "Anna"]), undefined);
+
+  for (const culture of PEOPLE_CULTURES)
+    for (const period of ["historic", "modern"] as const)
+      for (const list of ["male", "female", "surnames"] as const) {
+        const names = trainingNames(culture, period, list);
+        // The words the list itself writes small after a space, a hyphen or an apostrophe: "al", "den", the Korean second syllable.
+        const small = new Set(["de", ...names.flatMap((n) => [...n.matchAll(/[ '-](\p{Ll}\p{L}*)/gu)].map((m) => m[1]))]);
+        const hasCapital = (joiner: string) => names.some((n) => new RegExp(`${joiner}\\p{Lu}`, "u").test(n));
+        const joiners = [" ", "-", "'"].filter(hasCapital);
+        const rng = mulberry32(11);
+        for (let i = 0; i < 120; i++) {
+          const name = generatedName(culture, period, list, rng);
+          for (const m of name?.matchAll(/([ '-])(\p{Ll}\p{L}*)/gu) ?? [])
+            assert.ok(!joiners.includes(m[1]) || small.has(m[2]) || m[1] === "'", `${culture}/${period}/${list}: ${name}`);
+          if (culture === "irish" && list === "surnames") assert.doesNotMatch(name!, /'\p{Ll}|^Mc\p{Ll}/u);
+        }
+      }
+});
+
+test("generated Aztec and Maya given names of several words are made of the list's own words", () => {
+  for (const culture of ["aztec", "maya"]) {
+    const words = new Set(trainingNames(culture, "historic", "male").flatMap((n) => n.split(" ")));
+    const rng = mulberry32(5);
+    const several = Array.from({ length: 200 }, () => generatedName(culture, "historic", "male", rng)).filter((n) => n?.includes(" "));
+    assert.ok(several.length > 0, culture);
+    for (const name of several) assert.ok(name!.split(" ").every((w) => words.has(w)), name);
+  }
 });
 
 test("Kenny's templates are the training corpus for Old Cornish, Anglo-Saxon and Victorian, with the table's other names after", () => {

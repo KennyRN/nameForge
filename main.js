@@ -6887,11 +6887,12 @@ var END = "$";
 var KMAX = 3;
 var UNIGRAM_KEY = "~";
 var MarkovModel = class _MarkovModel {
-  constructor(tables, sourceSet, minLength, maxLength, initials, startBigrams, bigrams, shapes, dutchOpenings2) {
+  constructor(tables, sourceSet, minLength, maxLength, initials, startBigrams, bigrams, shapes, dutchOpenings2, capitals) {
     /** Blended-distribution cache. Valid only for `cacheWbase`. */
     this.distCache = /* @__PURE__ */ new Map();
     this.cacheWbase = Number.NaN;
     this.dutchOpenings = dutchOpenings2;
+    this.innerCapitals = capitals;
     this.tables = tables;
     this.sourceSet = sourceSet;
     this.minLength = minLength;
@@ -6904,7 +6905,7 @@ var MarkovModel = class _MarkovModel {
   }
   /**
    * Build the interpolated model from a list of names. Names are lowercased;
-   * casing is reapplied (first letter only) at generation time.
+   * casing is reapplied at generation time, as the source names have it.
    */
   static build(names) {
     var _a9;
@@ -6957,7 +6958,8 @@ var MarkovModel = class _MarkovModel {
       startBigrams,
       bigrams,
       nameShapes(sourceSet),
-      dutchOpenings(names)
+      dutchOpenings(names),
+      innerCapitals(names)
     );
   }
   /**
@@ -6994,7 +6996,7 @@ var MarkovModel = class _MarkovModel {
       const w = this.trySampleWord(rng, wbase, minP, maxP);
       if (w === null) continue;
       if (!this.validPhonotactics(w, strictness)) continue;
-      const written = this.dutchOpenings ? dutchSurname(w, this.dutchOpenings) : capitaliseFirst(w);
+      const written = this.write(w);
       if (written === void 0) continue;
       if (!allowCopies && this.sourceSet.has(w)) continue;
       if (seen.has(w)) continue;
@@ -7004,6 +7006,14 @@ var MarkovModel = class _MarkovModel {
       result.push(written);
     }
     return { names: result, seed };
+  }
+  /** A lowercase word as it is written, with its capitals, or undefined for one that is only a piece of a name. */
+  write(w) {
+    if (this.dutchOpenings) {
+      const dutch = dutchSurname(w, this.dutchOpenings);
+      if (dutch === void 0 || dutch !== capitaliseFirst(w)) return dutch;
+    }
+    return this.innerCapitals ? withInnerCapitals(w, this.innerCapitals) : capitaliseFirst(w);
   }
   /**
    * @internal Reset the blended-distribution cache if `wbase` changed.
@@ -7280,6 +7290,86 @@ function dutchSurname(made, openings = DUTCH_PARTICLES) {
   if (!openings.has(opening)) return void 0;
   if (!DUTCH_PARTICLES.has(opening)) return capitaliseFirst(made);
   return last.length > 2 && /[aeiouy]/.test(last.normalize("NFD")) ? `${capitaliseFirst(opening)} ${capitaliseFirst(last)}` : void 0;
+}
+var WORD_JOINER = /([\s'’‘ʼ\-‐‑])/u;
+var startsUpper = (w) => /^\p{Lu}/u.test(w);
+var APOSTROPHE = /['’‘ʼ]/u;
+var PREFIX = /^(\p{Lu}?\p{Ll}+)(\p{Lu})\p{Ll}/u;
+var hasVowel = (w) => /[aeiouwy]/.test(w.normalize("NFD")) || /[^\p{Script=Latin}\p{M}\P{L}]/u.test(w);
+function wordFrom(parts, start) {
+  let word = parts[start];
+  for (let i = start + 2; i < parts.length && APOSTROPHE.test(parts[i - 1]); i += 2) word += parts[i - 1] + parts[i];
+  return word;
+}
+var letterCount = (w) => {
+  var _a9;
+  return ((_a9 = w.match(/\p{L}/gu)) != null ? _a9 : []).length;
+};
+function innerCapitals(names) {
+  var _a9, _b4, _c3;
+  const small2 = /* @__PURE__ */ new Set();
+  const before = /* @__PURE__ */ new Map();
+  const joiners = /* @__PURE__ */ new Set();
+  const capitals = /* @__PURE__ */ new Map();
+  const plain = [];
+  let shortest = 3;
+  for (const name of names) {
+    const parts = name.normalize("NFC").trim().split(WORD_JOINER);
+    for (let i = 0; i < parts.length; i += 2) {
+      const word = parts[i];
+      if (!word) continue;
+      const prefix = PREFIX.exec(word);
+      if (prefix) {
+        const key3 = prefix[1].toLowerCase();
+        const letter = prefix[2].toLowerCase();
+        const letters2 = (_a9 = capitals.get(key3)) != null ? _a9 : /* @__PURE__ */ new Map();
+        capitals.set(key3, letters2.set(letter, ((_b4 = letters2.get(letter)) != null ? _b4 : 0) + 1));
+      } else plain.push(word.toLowerCase());
+      if (i === 0) continue;
+      const upper = startsUpper(word);
+      const key2 = (parts[i - 2] + parts[i - 1]).toLowerCase();
+      before.set(key2, upper || ((_c3 = before.get(key2)) != null ? _c3 : false));
+      if (upper) {
+        joiners.add(parts[i - 1]);
+        shortest = Math.min(shortest, letterCount(wordFrom(parts, i)));
+      } else small2.add(word.toLowerCase());
+    }
+  }
+  const prefixes = /* @__PURE__ */ new Map();
+  for (const [prefix, letters2] of capitals) {
+    const kept = [...letters2].filter(([letter, count]) => plain.filter((w) => w.startsWith(prefix + letter)).length < count);
+    if (kept.length) prefixes.set(prefix, new Set(kept.map(([letter]) => letter)));
+  }
+  return joiners.size || prefixes.size ? { small: small2, before, joiners, prefixes, shortest } : void 0;
+}
+function withInnerCapitals(made, capitals) {
+  var _a9, _b4;
+  const parts = made.split(WORD_JOINER);
+  let written = "";
+  let openings = 0;
+  for (let i = 0; i < parts.length; i += 2) {
+    const word = parts[i];
+    const joiner = i > 0 ? parts[i - 1] : "";
+    const key2 = i > 0 ? parts[i - 2] + joiner : "";
+    const upper = i === 0 || !capitals.small.has(word) && ((_a9 = capitals.before.get(key2)) != null ? _a9 : capitals.joiners.has(joiner));
+    if (i > 0 && upper) {
+      const whole = wordFrom(parts, i);
+      if (letterCount(whole) < capitals.shortest || !hasVowel(whole)) return void 0;
+      if (!capitals.before.has(key2) && !hasVowel(parts[i - 2])) return void 0;
+      if (APOSTROPHE.test(joiner) && (!capitals.before.has(key2) || ++openings > 1)) return void 0;
+    }
+    const prefix = [...capitals.prefixes.keys()].filter((p) => word.startsWith(p)).sort((a, b) => b.length - a.length)[0];
+    let cased = upper ? capitaliseFirst(word) : word;
+    if (prefix !== void 0) {
+      const rest = word.slice(prefix.length);
+      if (capitals.prefixes.get(prefix).has((_b4 = Array.from(rest)[0]) != null ? _b4 : "")) {
+        if (openings > 0 || !hasVowel(rest)) return void 0;
+        cased = (upper ? capitaliseFirst(prefix) : prefix) + capitaliseFirst(rest);
+      } else if (!hasVowel(prefix)) return void 0;
+    }
+    written += joiner + cased;
+  }
+  return written;
 }
 var NOISE = /* @__PURE__ */ new Set([
   "and",
@@ -10344,7 +10434,7 @@ function segment(word) {
   return segments;
 }
 var join = (segments) => segments.map((s) => s.units.join("")).join("");
-var letterCount = (s) => Array.from(s.replace(/[ \-'’‘.]/g, "")).length;
+var letterCount2 = (s) => Array.from(s.replace(/[ \-'’‘.]/g, "")).length;
 function splitForm(form) {
   return form.split(/([ \-'’‘.])/).filter((p) => p.length > 0);
 }
@@ -10414,7 +10504,7 @@ function weightedDistance(a, b, wear = true) {
   return total;
 }
 function normalisedDistance(a, b, wear = true) {
-  const longer = Math.max(letterCount(a), letterCount(b));
+  const longer = Math.max(letterCount2(a), letterCount2(b));
   return longer === 0 ? 0 : weightedDistance(a, b, wear) / longer;
 }
 function recognisability(a, b, wear = true) {
@@ -80150,7 +80240,7 @@ function pickWeighted3(weights, rng) {
 }
 var pickUniform3 = (items, rng) => items[Math.floor(rng() * items.length)];
 var titleCase2 = (text) => text.replace(/(^|[\s-])(\p{L})/gu, (_, sep, ch) => sep + ch.toUpperCase());
-var letterCount2 = (w) => Array.from(w.replace(/[^\p{L}]/gu, "")).length;
+var letterCount3 = (w) => Array.from(w.replace(/[^\p{L}]/gu, "")).length;
 var regionKey = (region) => region && RIVER_DATA.regionCorpora[region] ? region : "all";
 function waterWordWeights(setting, region) {
   return setting === "british" ? RIVER_DATA.waterWords.british[regionKey(region)] : RIVER_DATA.waterWords[setting];
@@ -80179,7 +80269,7 @@ function ancientName(options, rng) {
       seed
     }).names[0];
     if (!name) continue;
-    const letters2 = letterCount2(name);
+    const letters2 = letterCount3(name);
     if (letters2 < minLetters || letters2 > maxLetters || REAL_NAMES.has(name.trim().toLowerCase())) continue;
     return titleCase2(name.trim().toLowerCase());
   }
@@ -80208,7 +80298,7 @@ function descriptiveName(options, rng, bare7) {
   const water = pickWeighted3(waterWordWeights(options.setting, options.region), rng);
   if (british) {
     const joined = entry.fuses === "yes" ? smoothJoin(word, water) : null;
-    const fuses = joined !== null && letterCount2(joined) <= NAMES.maxFusedLetters && rng() < RIVER_DATA.britishFuseChance;
+    const fuses = joined !== null && letterCount3(joined) <= NAMES.maxFusedLetters && rng() < RIVER_DATA.britishFuseChance;
     const name = fuses ? titleCase2(joined.toLowerCase()) : titleCase2(`${word} ${water}`);
     if (bare7) return { text: name, water, form: "bare" };
     const form2 = pickWeighted3(RIVER_DATA.forms.britishDescriptive, rng);
@@ -80470,7 +80560,7 @@ function smoothJoin(specific, generic) {
   return (a + b).replace(/(.)\1{2,}/gi, "$1$1");
 }
 var fusedCase = (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
-var letterCount3 = (w) => Array.from(w.replace(/[^\p{L}]/gu, "")).length;
+var letterCount4 = (w) => Array.from(w.replace(/[^\p{L}]/gu, "")).length;
 var _a2;
 var NameRenderer = class {
   constructor(recipe, slots, regionCode, options = {}) {
@@ -80846,7 +80936,7 @@ var NameRenderer = class {
       specific += "s";
     }
     const joined = smoothJoin(specific, generic);
-    if (joined === null || letterCount3(joined) > NAMES.maxFusedLetters) return spaced;
+    if (joined === null || letterCount4(joined) > NAMES.maxFusedLetters) return spaced;
     return { text: fusedCase(joined), fused: true };
   }
   /** §4.4: a name or placeholder with a generic-first order stays generic first. */
@@ -80865,7 +80955,7 @@ var NameRenderer = class {
     const base = fill.kind === "placeholder" ? `${fill.label}ing` : `${fusedCase(fillWord(fill))}ing`;
     if (fill.kind !== "placeholder" && this.fusionClass(generic) >= 0.5 && !generic.includes(" ")) {
       const joined = smoothJoin(base, generic);
-      if (joined && letterCount3(joined) <= NAMES.maxFusedLetters) return fusedCase(joined);
+      if (joined && letterCount4(joined) <= NAMES.maxFusedLetters) return fusedCase(joined);
     }
     return `${base} ${titleWord(generic)}`;
   }
@@ -80966,7 +81056,7 @@ var NameRenderer = class {
             this.fusionClass(nextWord, shape.stackedGenericId) * NAMES.joining[this.recipe.render.joining]
           );
           const fused = first.fused && rng() < chance ? smoothJoin(text, nextWord) : null;
-          text = fused && letterCount3(fused) <= NAMES.maxFusedLetters ? fusedCase(fused) : capitaliseSpaced(`${text} ${nextWord}`);
+          text = fused && letterCount4(fused) <= NAMES.maxFusedLetters ? fusedCase(fused) : capitaliseSpaced(`${text} ${nextWord}`);
         }
       }
     }
@@ -81044,7 +81134,7 @@ var NameRenderer = class {
           const second = this.genericWord(effective.stackedGenericId, false, rng);
           const chance = Math.min(NAMES.fuseCap, this.fusionClass(second) * NAMES.joining[this.recipe.render.joining]);
           const fused = first.fused && rng() < chance ? smoothJoin(text, second) : null;
-          text = fused && letterCount3(fused) <= NAMES.maxFusedLetters ? fusedCase(fused) : capitaliseSpaced(`${text} ${second}`);
+          text = fused && letterCount4(fused) <= NAMES.maxFusedLetters ? fusedCase(fused) : capitaliseSpaced(`${text} ${second}`);
         }
       }
     }
@@ -94683,7 +94773,7 @@ function generatedName(culture, period, list, rng, avoid = /* @__PURE__ */ new S
   for (let attempt2 = 0; attempt2 < (words ? 24 : 6); attempt2++) {
     const seed = Math.floor(rng() * 2147483647);
     const [name] = model.generate({ count: 1, seed });
-    if (name && !avoid.has(name) && !FUNCTION_WORD.test(name) && (!words || wholeName(name, words))) return name;
+    if (name && !avoid.has(name) && !FUNCTION_WORD.test(name) && (!words || wholeName(name, words, list))) return name;
   }
   return void 0;
 }
@@ -94695,7 +94785,11 @@ function trainingWords(culture, period, list) {
   if (!set) WORDS.set(key2, set = new Set(trainingNames(culture, period, list).flatMap((n) => n.split(/\s+/))));
   return set;
 }
-var wholeName = (name, words) => name.split(/\s+/).slice(1).every((w) => words.has(w) || /^\p{Lu}/u.test(w) && w.length > 2);
+function wholeName(name, words, list) {
+  const made = name.split(/\s+/);
+  if (made.length === 1) return true;
+  return list === "surnames" ? made.slice(1).every((w) => words.has(w) || /^\p{Lu}/u.test(w) && w.length > 2) : made.every((w) => words.has(w));
+}
 
 // src/fill/people.ts
 var SLOTS = PERSON_SLOT_FORMS;
@@ -95032,7 +95126,7 @@ function pickWeighted6(entries, rng) {
   }
   return live5[live5.length - 1][0];
 }
-var letterCount4 = (w) => Array.from(w.replace(/[^\p{L}]/gu, "")).length;
+var letterCount5 = (w) => Array.from(w.replace(/[^\p{L}]/gu, "")).length;
 function parseEntry(raw) {
   const noFuse = raw.endsWith("~");
   const body = noFuse ? raw.slice(0, -1) : raw;
@@ -95326,7 +95420,7 @@ var WorldRenderer = class {
       }).names[0];
       if (!raw) continue;
       const name = titleWord2(raw.trim());
-      const letters2 = letterCount4(name);
+      const letters2 = letterCount5(name);
       if (letters2 < source.min || letters2 > source.max) continue;
       if (real.has(name.toLowerCase()) || avoid.includes(name)) continue;
       return name;
@@ -95417,7 +95511,7 @@ var WorldRenderer = class {
       for (const p of group.slice(1)) {
         joined = joined === null ? null : smoothJoin(joined, p.text);
       }
-      if (joined !== null && letterCount4(joined) <= WORLD_PLACE_NAMES.maxFusedLetters) {
+      if (joined !== null && letterCount5(joined) <= WORLD_PLACE_NAMES.maxFusedLetters) {
         return { text: joined.charAt(0).toUpperCase() + joined.slice(1).toLowerCase(), etym, fusable: false };
       }
     }

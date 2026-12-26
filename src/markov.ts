@@ -21,6 +21,8 @@
 //     run of three letters must occur in a source name too.
 //   * Its perplexity must fall in the window strictness sets, and it may not copy a
 //     source name unless `allowSourceCopies` is set.
+//   * Capitals are put back where the source names have them ("O'Byrne", "MacCarthy",
+//     "Van de Vries"), and a piece of such a name ("O'Sh", "Van der") is dropped.
 //   * The same seed, list and options always give the same names.
 //
 // Use:
@@ -122,6 +124,9 @@ export class MarkovModel {
   /** What a list of Dutch surnames may open with; undefined for any other list. */
   private readonly dutchOpenings: ReadonlySet<string> | undefined;
 
+  /** Where the source names have capitals inside them; undefined when none has. */
+  private readonly innerCapitals: InnerCapitals | undefined;
+
   /** Blended-distribution cache. Valid only for `cacheWbase`. */
   private distCache = new Map<string, Dist | null>();
   private cacheWbase = Number.NaN;
@@ -135,9 +140,11 @@ export class MarkovModel {
     startBigrams: Set<string>,
     bigrams: Set<string>,
     shapes: NameShapes,
-    dutchOpenings: ReadonlySet<string> | undefined
+    dutchOpenings: ReadonlySet<string> | undefined,
+    capitals: InnerCapitals | undefined
   ) {
     this.dutchOpenings = dutchOpenings;
+    this.innerCapitals = capitals;
     this.tables = tables;
     this.sourceSet = sourceSet;
     this.minLength = minLength;
@@ -151,7 +158,7 @@ export class MarkovModel {
 
   /**
    * Build the interpolated model from a list of names. Names are lowercased;
-   * casing is reapplied (first letter only) at generation time.
+   * casing is reapplied at generation time, as the source names have it.
    */
   static build(names: string[]): MarkovModel {
     const tables: Array<Map<string, Map<string, number>>> = [
@@ -217,7 +224,8 @@ export class MarkovModel {
       startBigrams,
       bigrams,
       nameShapes(sourceSet),
-      dutchOpenings(names)
+      dutchOpenings(names),
+      innerCapitals(names)
     );
   }
 
@@ -261,7 +269,7 @@ export class MarkovModel {
       const w = this.trySampleWord(rng, wbase, minP, maxP);
       if (w === null) continue;
       if (!this.validPhonotactics(w, strictness)) continue;
-      const written = this.dutchOpenings ? dutchSurname(w, this.dutchOpenings) : capitaliseFirst(w);
+      const written = this.write(w);
       if (written === undefined) continue;
 
       if (!allowCopies && this.sourceSet.has(w)) continue;
@@ -280,6 +288,15 @@ export class MarkovModel {
     }
 
     return { names: result, seed };
+  }
+
+  /** A lowercase word as it is written, with its capitals, or undefined for one that is only a piece of a name. */
+  private write(w: string): string | undefined {
+    if (this.dutchOpenings) {
+      const dutch = dutchSurname(w, this.dutchOpenings);
+      if (dutch === undefined || dutch !== capitaliseFirst(w)) return dutch;
+    }
+    return this.innerCapitals ? withInnerCapitals(w, this.innerCapitals) : capitaliseFirst(w);
   }
 
   /**
@@ -676,6 +693,113 @@ export function dutchSurname(made: string, openings: ReadonlySet<string> = DUTCH
   if (!openings.has(opening)) return undefined;
   if (!DUTCH_PARTICLES.has(opening)) return capitaliseFirst(made);
   return last.length > 2 && /[aeiouy]/.test(last.normalize("NFD")) ? `${capitaliseFirst(opening)} ${capitaliseFirst(last)}` : undefined;
+}
+
+// ---------------------------------------------------------------------------
+// Capitals inside a name
+// ---------------------------------------------------------------------------
+
+/** Where a list's names have a capital after the first letter, as learned from the source names. All keys are lowercase. */
+export interface InnerCapitals {
+  /** Words written small inside a source name: "al" in "Shajar al-Durr", "upon" in "Stoke-upon-Trent". */
+  small: ReadonlySet<string>;
+  /** What stands before a later word, with its joiner ("o'", "alp "), and whether a capital ever follows it. */
+  before: ReadonlyMap<string, boolean>;
+  /** The joiners (space, hyphen, apostrophe) a capital follows anywhere in the list. */
+  joiners: ReadonlySet<string>;
+  /** Openings with a capital straight after them, and the letters it is found on: "mac" with "c", "d", "m". */
+  prefixes: ReadonlyMap<string, ReadonlySet<string>>;
+  /** The fewest letters in a later word that has a capital, at most three. */
+  shortest: number;
+}
+
+const WORD_JOINER = /([\s'’‘ʼ\-‐‑])/u;
+const startsUpper = (w: string): boolean => /^\p{Lu}/u.test(w);
+const APOSTROPHE = /['’‘ʼ]/u;
+const PREFIX = /^(\p{Lu}?\p{Ll}+)(\p{Lu})\p{Ll}/u;
+const hasVowel = (w: string): boolean => /[aeiouwy]/.test(w.normalize("NFD")) || /[^\p{Script=Latin}\p{M}\P{L}]/u.test(w);
+
+/** The word that starts at a part, with what its apostrophes join on: "k'uk'" from "k". */
+function wordFrom(parts: string[], start: number): string {
+  let word = parts[start];
+  for (let i = start + 2; i < parts.length && APOSTROPHE.test(parts[i - 1]); i += 2) word += parts[i - 1] + parts[i];
+  return word;
+}
+const letterCount = (w: string): number => (w.match(/\p{L}/gu) ?? []).length;
+
+/** Reads the capitals inside a list's names. Undefined for a list with none, whose names take a first capital only. */
+export function innerCapitals(names: string[]): InnerCapitals | undefined {
+  const small = new Set<string>();
+  const before = new Map<string, boolean>();
+  const joiners = new Set<string>();
+  /** Openings with a capital after them ("mac"), each with how often every letter has it. */
+  const capitals = new Map<string, Map<string, number>>();
+  const plain: string[] = [];
+  let shortest = 3;
+  for (const name of names) {
+    // Words and joiners by turns: ["O", "'", "Neill"].
+    const parts = name.normalize("NFC").trim().split(WORD_JOINER);
+    for (let i = 0; i < parts.length; i += 2) {
+      const word = parts[i];
+      if (!word) continue;
+      const prefix = PREFIX.exec(word);
+      if (prefix) {
+        const key = prefix[1].toLowerCase();
+        const letter = prefix[2].toLowerCase();
+        const letters = capitals.get(key) ?? new Map<string, number>();
+        capitals.set(key, letters.set(letter, (letters.get(letter) ?? 0) + 1));
+      } else plain.push(word.toLowerCase());
+      if (i === 0) continue;
+      const upper = startsUpper(word);
+      const key = (parts[i - 2] + parts[i - 1]).toLowerCase();
+      before.set(key, upper || (before.get(key) ?? false));
+      if (upper) {
+        joiners.add(parts[i - 1]);
+        shortest = Math.min(shortest, letterCount(wordFrom(parts, i)));
+      } else small.add(word.toLowerCase());
+    }
+  }
+  // A letter that as many names or more have small after the opening keeps no capital ("Lamar" beside "LaMont").
+  const prefixes = new Map<string, Set<string>>();
+  for (const [prefix, letters] of capitals) {
+    const kept = [...letters].filter(([letter, count]) => plain.filter((w) => w.startsWith(prefix + letter)).length < count);
+    if (kept.length) prefixes.set(prefix, new Set(kept.map(([letter]) => letter)));
+  }
+  return joiners.size || prefixes.size ? { small, before, joiners, prefixes, shortest } : undefined;
+}
+
+/**
+ * A lowercase name made from such a list, as it is written: "o'byrney" is "O'Byrney", "maccarty" is
+ * "MacCarty". Undefined for a piece of a name ("O'Sh", "Osei T") or for two joined ("Co'Mahony", "O'MacBride").
+ */
+export function withInnerCapitals(made: string, capitals: InnerCapitals): string | undefined {
+  const parts = made.split(WORD_JOINER);
+  let written = "";
+  let openings = 0;
+  for (let i = 0; i < parts.length; i += 2) {
+    const word = parts[i];
+    const joiner = i > 0 ? parts[i - 1] : "";
+    const key = i > 0 ? parts[i - 2] + joiner : "";
+    const upper = i === 0 || (!capitals.small.has(word) && (capitals.before.get(key) ?? capitals.joiners.has(joiner)));
+    if (i > 0 && upper) {
+      const whole = wordFrom(parts, i);
+      if (letterCount(whole) < capitals.shortest || !hasVowel(whole)) return undefined;
+      if (!capitals.before.has(key) && !hasVowel(parts[i - 2])) return undefined;
+      // An apostrophe with a capital after it follows an opening the list has, once: "O'", never "No'" or "O'Ro'".
+      if (APOSTROPHE.test(joiner) && (!capitals.before.has(key) || ++openings > 1)) return undefined;
+    }
+    const prefix = [...capitals.prefixes.keys()].filter((p) => word.startsWith(p)).sort((a, b) => b.length - a.length)[0];
+    let cased = upper ? capitaliseFirst(word) : word;
+    if (prefix !== undefined) {
+      const rest = word.slice(prefix.length);
+      if (capitals.prefixes.get(prefix)!.has(Array.from(rest)[0] ?? "")) {
+        if (openings > 0 || !hasVowel(rest)) return undefined;
+        cased = (upper ? capitaliseFirst(prefix) : prefix) + capitaliseFirst(rest);
+      } else if (!hasVowel(prefix)) return undefined;
+    }
+    written += joiner + cased;
+  }
+  return written;
 }
 
 // ===========================================================================
