@@ -1,5 +1,5 @@
 import { App, normalizePath, Notice, TFile, TFolder } from "obsidian";
-import { isValidNamePackContent } from "./nameParser";
+import { isValidNamePackContent } from "nameforge-core/internal/nameParser";
 import {
   DEFAULT_NAMES_FOLDER,
   ensureVaultFolder,

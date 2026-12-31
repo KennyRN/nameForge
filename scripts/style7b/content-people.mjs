@@ -177,7 +177,7 @@ const realm = (spec) => both(spec, ([patterns, names], sty) => [
 
 if (process.argv[1]?.endsWith("content-people.mjs")) {
   const lists = Object.entries(poolEntries());
-  const data = JSON.parse(readFileSync(new URL("../../src/data/group-names.json", import.meta.url), "utf8"));
+  const data = JSON.parse(readFileSync(new URL("../../packages/core/src/data/group-names.json", import.meta.url), "utf8"));
   edit("group-names.json", (j) => {
     for (const [name, entries] of lists) j.list(name, entries);
     for (const [module, types] of Object.entries(GROUPS)) {

@@ -1,7 +1,7 @@
 // Single tables brief §8.2 (milestone 6): the features that can be named with what is inside them. `one` is the anchor's word in the sentence ("everything in a ‹pass›"); `contains` lists the child
 // features with their weights, in the order the groups are shown. tags.mjs copies both onto the feature rows of tags.json. A child is named by its own module (its default main setting), except a
 // settlement, which is named in the anchor's setting. Urban features (inn, defence, faith …) are kinds of the urban modules. Which children a culture or an era has is the engines' business: a child
-// with no live kind there is never drawn (src/contents/engine.ts).
+// with no live kind there is never drawn (packages/core/src/contents/engine.ts).
 
 /** The ways through, most places have them. */
 const WAYS = { road: 9, drove: 4, trade: 3, rail: 3 };

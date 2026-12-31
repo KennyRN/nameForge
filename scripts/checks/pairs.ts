@@ -2,8 +2,8 @@
 //   npx tsx scripts/checks/pairs.ts --seeds 21-50 [--limit 30] [--sibling 25] [--modules innNames,streetNames]
 // §24.6: the default is 30 fresh seeds (21-50). The overlap of a cell is pooled over the seeds (the mean, as batches are the same size); a cell counts only if it is over its limit on that mean.
 // Prints each module and culture pair over its limit (siblings from lens.json at the sibling limit), largest first, then a count by module.
-import { measureStates, overlap } from "../../tests/helpers/probeStates";
-import lens from "../../src/data/lens.json";
+import { measureStates, overlap } from "../../packages/core/tests/helpers/probeStates";
+import lens from "../../packages/core/src/data/lens.json";
 
 const args = process.argv.slice(2);
 const arg = (name: string, fallback: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : fallback; };

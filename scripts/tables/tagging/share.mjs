@@ -4,7 +4,7 @@ import { buildConfig } from "../config/build.mjs";
 import { readFileSync } from "node:fs";
 import { MODULES, SKIP_KINDS, POLITICAL_KINDS } from "./evokers.mjs";
 
-const load = (name) => JSON.parse(readFileSync(`src/data/tables/${name}.json`, "utf8"));
+const load = (name) => JSON.parse(readFileSync(`packages/core/src/data/tables/${name}.json`, "utf8"));
 
 export const firstSetting = (row) => Object.keys(row.setting)[0];
 let LISTS;

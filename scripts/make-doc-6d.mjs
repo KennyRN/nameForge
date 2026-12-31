@@ -35,7 +35,7 @@ P("- **American in the group modules:** the group families (orders, guilds, trib
 P("- **Calendars:** each culture's months, festivals and moons are its own words, tagged to eras so that no English farming month (lambing, threshing) is drawn for them.");
 P("- **Distinctness:** the five join `distinctness.general` (30% against every other culture and General) and the sibling pairs Aztec / Maya, Aztec / Andean and Maya / Andean and American / Norman and British at 25%; the inn limit of 5% covers every pair. Weights, own-list order and pool offsets were used, never the random stream.");
 P("- **Loanwords:** every loanword was looked up; the results and the 8 swaps are in `docs/loanwords.md`.");
-P("- **Real names:** 348 real places, events, objects, groups, realms and craft were added to `src/data/real-places.json` for these cultures (Alamo, Battle of Little Bighorn, Boston Tea Party, Chichen Itza, Machu Picchu and the like); no generated name is one.");
+P("- **Real names:** 348 real places, events, objects, groups, realms and craft were added to `packages/core/src/data/real-places.json` for these cultures (Alamo, Battle of Little Bighorn, Boston Tea Party, Chichen Itza, Machu Picchu and the like); no generated name is one.");
 P();
 P("## Land and sea (lands, farmland, hills, rivers, deserts, wild lands, seas, coasts, sea charts, route names, sacred places)");
 for (const c of CULTURES) {

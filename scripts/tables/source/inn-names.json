@@ -1,5 +1,5 @@
 {
-  "$comment": "Inns and taverns (docs/inns-and-taverns-brief.md §5–§8, §12). Words come from settlement-vocab.json through src/settlement/vocab.ts.",
+  "$comment": "Inns and taverns (docs/inns-and-taverns-brief.md §5–§8, §12). Words come from settlement-vocab.json through packages/core/src/settlement/vocab.ts.",
   "version": 1,
   "any": "houses of any kind",
   "kinds": [

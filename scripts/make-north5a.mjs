@@ -240,7 +240,7 @@ out.vocab.pools[PASS_POOL] = { entries: passEntries() };
 {
   const weights = {};
   for (const part of ["wilds", "waters"]) { const { cultureMult, homeland, ...rest } = out[part]; weights[part] = { cultureMult, homeland }; out[part] = rest; }
-  const lensFile = new URL("../src/data/lens.json", import.meta.url);
+  const lensFile = new URL("../packages/core/src/data/lens.json", import.meta.url);
   const text = readFileSync(lensFile, "utf8");
   if (!/^ {2}"north5a": .*$/m.test(text)) throw new Error("lens.json: placeWeights has no north5a line");
   writeFileSync(lensFile, text.replace(/^ {2}"north5a": .*$/m, () => `  "north5a": ${JSON.stringify(weights)}`));

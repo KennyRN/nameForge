@@ -19,12 +19,12 @@ const STYLES = [
     shapes: ["{name}", "{joAdj} {joNoun}", "{womanName:poss} {joNoun}", "{joNoun} of {star}", "The {joAdj} {beast}"],
   },
 ];
-const vessels = read("src/data/vessels.json");
+const vessels = read("packages/core/src/data/vessels.json");
 vessels.styles = [...vessels.styles.filter((s) => !STYLES.some((n) => n.key === s.key)), ...STYLES];
-write("src/data/vessels.json", vessels);
-const air = read("src/data/vehicles-air-land.json");
+write("packages/core/src/data/vessels.json", vessels);
+const air = read("packages/core/src/data/vehicles-air-land.json");
 for (const s of STYLES) air.styles[s.key] = { aircraft: true, landVehicles: true };
-write("src/data/vehicles-air-land.json", air);
-const lens = read("src/data/lens.json");
+write("packages/core/src/data/vehicles-air-land.json", air);
+const lens = read("packages/core/src/data/lens.json");
 for (const s of STYLES) lens.mappings.styles.vessel[s.key] = [{ style: "space-opera" }];
-write("src/data/lens.json", lens);
+write("packages/core/src/data/lens.json", lens);

@@ -2,16 +2,16 @@
 //   npx tsx scripts/checks/sweep.ts [--seeds 1-3] [--samples 5] [--part 1/4] [--worlds steampunk[,dieselpunk]]
 // Prints a count and samples for each pattern, then fixed names that three or more cultures give at the same seed and module.
 // A self-check, not a test: run it before a report and read what it prints. Add a pattern here when a review finds a new fault.
-import "../../src/lensRosterSources";
-import "../../src/fill/batch";
-import "../../src/places/sources";
-import { PHRASE_IN_NAME, PLURAL_GIVEN_S, pluralApostrophes, PLURAL_THEN_SINGULAR, STACKED_POSSESSIVES, UNFINISHED_POSSESSIVE } from "../../src/grammarFix";
+import "../../packages/core/src/lensRosterSources";
+import "../../packages/core/src/fill/batch";
+import "../../packages/core/src/places/sources";
+import { PHRASE_IN_NAME, PLURAL_GIVEN_S, pluralApostrophes, PLURAL_THEN_SINGULAR, STACKED_POSSESSIVES, UNFINISHED_POSSESSIVE } from "../../packages/core/src/grammarFix";
 import { MODULES as TAGGED } from "../tables/tagging/evokers.mjs";
-import { offeredExtras } from "../../src/tableData";
-import { ENGLISH_LAND, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL, isBritish } from "../../src/styleFaults";
-import { probeOfferedCultures, probeSpecs } from "../../tests/fixtures/lensOffersProbe";
-import { STYLE_WORLDS, worldState } from "../../tests/helpers/probeStates";
-import lens from "../../src/data/lens.json";
+import { offeredExtras } from "../../packages/core/src/tableData";
+import { ENGLISH_LAND, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL, isBritish } from "../../packages/core/src/styleFaults";
+import { probeOfferedCultures, probeSpecs } from "../../packages/core/tests/fixtures/lensOffersProbe";
+import { STYLE_WORLDS, worldState } from "../../packages/core/tests/helpers/probeStates";
+import lens from "../../packages/core/src/data/lens.json";
 
 const args = process.argv.slice(2);
 const arg = (name: string, fallback: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : fallback; };

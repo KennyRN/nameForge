@@ -8,7 +8,7 @@ Polynesian and Andean, set on the holy dial, read this table. Every entry is an 
 - **Domains:** Sea, Reef, Rain, Harvest, Fire, Wind, Forest, Stars, River, Stone.
 - **Forms:** "the {Domain} {Role}" ("the Sea Ancestor", "the Star Elder"), and "the Keeper of the {Domain}".
 - **Entries:** 61.
-- **Checked:** every entry against `src/data/real-places.json` (places, towns, groups and fiction) when the tables are built.
+- **Checked:** every entry against `packages/core/src/data/real-places.json` (places, towns, groups and fiction) when the tables are built.
 
 ## Left out
 

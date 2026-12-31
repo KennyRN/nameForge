@@ -14,25 +14,32 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "20"
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build plugin
+      - name: Build plugin and nameforge-core
         run: npm run build
 
+      - name: Run tests
+        run: npm test
+
+      - name: Pack nameforge-core
+        run: npm pack -w nameforge-core
+
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
         with:
           subject-path: |
             main.js
             manifest.json
             styles.css
+            nameforge-core-*.tgz
 
       - name: Create GitHub release
         env:
@@ -42,4 +49,4 @@ jobs:
           gh release create "$tag" \
             --title "$tag" \
             --generate-notes \
-            main.js manifest.json styles.css
+            main.js manifest.json styles.css nameforge-core-*.tgz

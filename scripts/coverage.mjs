@@ -1,4 +1,4 @@
-// `npm run coverage`: bundles src/coverageReport.ts with esbuild, runs it and writes docs/coverage.md
+// `npm run coverage`: bundles packages/core/src/coverageReport.ts with esbuild, runs it and writes docs/coverage.md
 // and docs/coverage.json (shared lens brief §6.2). Nothing here runs a name generator.
 import esbuild from "esbuild";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -10,7 +10,7 @@ const outdir = mkdtempSync(join(tmpdir(), "nameforge-coverage-"));
 try {
   const outfile = join(outdir, "coverageReport.mjs");
   await esbuild.build({
-    entryPoints: [join("src", "coverageReport.ts")],
+    entryPoints: [join("packages", "core", "src", "coverageReport.ts")],
     outfile,
     bundle: true,
     platform: "node",

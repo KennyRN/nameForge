@@ -1,7 +1,7 @@
 // The rules that sort a fantastic entry into styles (docs/style-7a.md), shared by sort.mjs (the table) and apply-tags.mjs (the data).
 import { readFileSync } from "node:fs";
 
-const STYLES = Object.fromEntries(JSON.parse(readFileSync(new URL("../../src/data/lens.json", import.meta.url), "utf8")).styles.map((s) => [s.key, s.eras]));
+const STYLES = Object.fromEntries(JSON.parse(readFileSync(new URL("../../packages/core/src/data/lens.json", import.meta.url), "utf8")).styles.map((s) => [s.key, s.eras]));
 export const ERAS = ["AN", "MD", "EM", "ST", "MO", "NF", "IS"];
 
 const word = (w) => new RegExp(`(?<![\\p{L}])(?:${w})`, "iu");

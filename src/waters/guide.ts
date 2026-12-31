@@ -2,7 +2,7 @@
 // The text is markdown, drawn with Obsidian's own renderer, as the word list guide is.
 
 import { App, Component, MarkdownRenderer, Modal } from "obsidian";
-import { HYPERSPACE_GUIDE } from "./guideText";
+import { HYPERSPACE_GUIDE } from "nameforge-core/internal/waters/guideText";
 
 export class HyperspaceGuideModal extends Modal {
   private readonly component = new Component();

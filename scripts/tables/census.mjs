@@ -8,7 +8,7 @@ const census = (rows, keys) => { const out = {}; for (const r of rows) for (cons
 const keysOf = (rows) => { const s = {}; for (const r of rows) for (const k of Object.keys(r)) s[k] = (s[k] ?? 0) + 1; return s; };
 console.log("SHAPE keys", JSON.stringify(keysOf(shapes)));
 console.log("WORD keys", JSON.stringify(keysOf(words)));
-const lens = readJson("src/data/lens.json");
+const lens = readJson("packages/core/src/data/lens.json");
 const canon = {
   e: new Set(lens.eras.map((e) => e.code)), sty: new Set(lens.styles.map((s) => s.key)), t: new Set(lens.tones.map((t) => t.key)),
 };

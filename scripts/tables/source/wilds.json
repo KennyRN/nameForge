@@ -1,5 +1,5 @@
 {
- "$comment": "Wild lands brief (docs/wild-lands-brief.md). Six terrain modules sharing one engine (src/wilds/engine.ts). Fixed data: don't re-derive or reweight. Pools live in settlement-vocab.json.",
+ "$comment": "Wild lands brief (docs/wild-lands-brief.md). Six terrain modules sharing one engine (packages/core/src/wilds/engine.ts). Fixed data: don't re-derive or reweight. Pools live in settlement-vocab.json.",
  "version": 1,
  "regions": [
   "COR",

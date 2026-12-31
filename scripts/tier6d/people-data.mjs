@@ -4,7 +4,7 @@
 // Polynesian names keep each language's standard marks (Maori macrons; Hawaiian kahako and okina written as the okina U+02BB); Spanish given names are written as the existing Spanish tables write them, without accents.
 // SPECIALIST REVIEW: the Aztec, Maya and Andean historic lists (the Nahuatl, Yucatec and Quechua names, and the numeral-and-day-sign forms) and the Polynesian lists should be checked by a speaker; see docs/people-tables.md.
 import { readFileSync } from "node:fs";
-const old = JSON.parse(readFileSync(new URL("../../src/data/people.json", import.meta.url), "utf8")).cultures;
+const old = JSON.parse(readFileSync(new URL("../../packages/core/src/data/people.json", import.meta.url), "utf8")).cultures;
 const names = (table) => table.map((e) => e[0]);
 const colonial = (list) => list.split("|").map((n) => `${n}@EM ST`).join("|");
 

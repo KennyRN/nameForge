@@ -2,7 +2,7 @@
 
 nameForge's own source code is licensed under the MIT Licence. This document covers the third-party icon assets bundled with the plugin.
 
-Icons from the sets below are sourced via [Iconify](https://iconify.design) and inlined into the plugin's build output. Each set retains its original licence. The obligations below are satisfied by shipping this file alongside the plugin distribution.
+Icons from the sets below are sourced via [Iconify](https://iconify.design), or from the set itself, and inlined into the plugin's build output. Each set retains its original licence. The obligations below are satisfied by shipping this file alongside the plugin distribution.
 
 | Icon set               | Author                          | Licence    | Attribution required? |
 | ---------------------- | ------------------------------- | ---------- | --------------------- |
@@ -18,9 +18,28 @@ Icons from the sets below are sourced via [Iconify](https://iconify.design) and 
 | Akar Icons             | Arturo Wibawa                   | MIT        | Retain notice         |
 | IconOven               | Appic Marketing                 | MIT        | Retain notice         |
 | Phosphor Icons         | Phosphor Icons                  | MIT        | Retain notice         |
+| andrsrxn/icons         | Andrés Raxón                    | MIT        | Retain notice         |
+| Bootstrap Icons        | The Bootstrap Authors           | MIT        | Retain notice         |
+| Boxicons               | Boxicons                        | MIT        | Retain notice         |
+| Famicons               | Family                          | MIT        | Retain notice         |
+| Griddy Icons           | Zuzana Benova                   | MIT        | Retain notice         |
+| Heroicons              | Tailwind Labs                   | MIT        | Retain notice         |
+| Hugeicons              | Hugeicons                       | MIT        | Retain notice         |
+| IconMind               | IconMind                        | MIT        | Retain notice         |
+| Jam Icons              | Michael Amprimo                 | MIT        | Retain notice         |
+| Vadivam                | Praveen Juge                    | MIT        | Retain notice         |
+| Lucide                 | Lucide Icons and Contributors   | ISC        | Retain notice         |
+| IconPark               | ByteDance                       | Apache 2.0 | Retain notice         |
+| MingCute Icon          | MingCute Design                 | Apache 2.0 | Retain notice         |
 | Font Awesome Free      | Fonticons, Inc.                 | CC BY 4.0  | Credit and link       |
 | Röntgen                | Sergey Vartanov                 | CC BY 4.0  | Credit and link       |
+| Codicons               | Microsoft Corporation           | CC BY 4.0  | Credit and link       |
+| coolicons              | Kryston Schwarze                | CC BY 4.0  | Credit and link       |
+| Font-GIS               | Jean-Marc Viglino               | CC BY 4.0  | Credit and link       |
+| Streamline Ultimate    | Streamline                      | CC BY 4.0  | Credit and link       |
 | Pinhead Icons          | Quincy Morgan (Wayside Mapping) | CC0 1.0    | None (public domain)  |
+| Health Icons           | Resolve to Save Lives           | CC0 1.0    | None (public domain)  |
+| Osmic                  | GMGeo                           | CC0 1.0    | None (public domain)  |
 
 ---
 
@@ -279,6 +298,66 @@ Icons from the sets below are sourced via [Iconify](https://iconify.design) and 
 	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 	SOFTWARE.
 
+### Further MIT-licensed sets
+
+Each of these sets is under the MIT Licence with the copyright line given, and the permission notice below them applies to each.
+
+- **andrsrxn/icons**, by Andrés Raxón: https://github.com/andrsrxn/icons. Copyright (c) 2026 Andrés Raxón (andrsrxn)
+- **Bootstrap Icons**, by The Bootstrap Authors: https://github.com/twbs/icons. Copyright (c) 2019-2024 The Bootstrap Authors
+- **Boxicons**, by Boxicons: https://github.com/box-icons/boxicons-core. Copyright (c) 2026 Boxicons
+- **Famicons**, by Family: https://github.com/familyjs/famicons. Copyright (c) 2022-present Family
+- **Griddy Icons**, by Zuzana Benova: https://github.com/griddy-icons/griddy-icons. Copyright (c) 2025 Griddy Icons
+- **Heroicons**, by Tailwind Labs: https://github.com/tailwindlabs/heroicons. Copyright (c) Tailwind Labs, Inc.
+- **Hugeicons**, by Hugeicons: https://hugeicons.com. Copyright (c) 2025 Hugeicons
+- **IconMind**, by IconMind: https://github.com/Iconmind/iconmind. Copyright (c) 2026 IconMind contributors
+- **Jam Icons**, by Michael Amprimo: https://github.com/cyberalien/jam-backup. Copyright (c) 2017-Present Michael Amprimo
+- **Vadivam**, by Praveen Juge: https://github.com/praveenjuge/vadivam. Copyright (c) Praveen Juge
+
+	MIT License
+	
+	Permission is hereby granted, free of charge, to any person obtaining a copy
+	of this software and associated documentation files (the "Software"), to deal
+	in the Software without restriction, including without limitation the rights
+	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+	copies of the Software, and to permit persons to whom the Software is
+	furnished to do so, subject to the following conditions:
+	
+	The above copyright notice and this permission notice shall be included in all
+	copies or substantial portions of the Software.
+	
+	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+	SOFTWARE.
+
+---
+
+## ISC-licensed icon set
+
+### Lucide
+- Author: Lucide Icons and Contributors
+- Source: https://lucide.dev / https://github.com/lucide-icons/lucide
+- Used for: the crown.
+
+	ISC License
+	
+	Copyright (c) 2026 Lucide Icons and Contributors
+	
+	Permission to use, copy, modify, and/or distribute this software for any
+	purpose with or without fee is hereby granted, provided that the above
+	copyright notice and this permission notice appear in all copies.
+	
+	THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+	WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+	MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+	ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+	WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+	ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+	OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
 ---
 
 ## Apache 2.0-licensed icon sets
@@ -316,7 +395,15 @@ of which appears once at the end of this section.
 - Author: Google
 - Source: https://github.com/google/material-design-icons
 
-### Apache License 2.0 (applies to all three sets above)
+### IconPark
+- Author: ByteDance
+- Source: https://github.com/bytedance/IconPark
+
+### MingCute Icon
+- Author: MingCute Design
+- Source: https://github.com/Richard9394/MingCute
+
+### Apache License 2.0 (applies to all five sets above)
 
 	
 	                                 Apache License
@@ -531,7 +618,7 @@ of which appears once at the end of this section.
 - Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
 - Copyright: Font Awesome Free by @fontawesome, https://fontawesome.com. Copyright Fonticons, Inc.
 - Changes: the icons were converted to inline SVG fragments, with the background rectangle removed where present, and scaled and repositioned to fit Obsidian's 100×100 icon box. Their shapes are unchanged.
-- Used for: the advanced cogs, recipe map, vehicles, sea charts anchor, spacecraft, monument, tavern tankard, guild scales and previous-generations icons, among others (see the comments in src/icons.ts).
+- Used for: the advanced cogs, recipe map, vehicles, sea charts anchor, spacecraft, monument, tavern tankard, guild scales and previous-generations icons, among others (see packages/core/src/generatorIcons.ts and the comments in src/icons.ts).
 
 ### Röntgen
 - Author: Sergey Vartanov
@@ -539,11 +626,53 @@ of which appears once at the end of this section.
 - Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
 - Copyright: Röntgen icons by Sergey Vartanov, https://github.com/enzet/Roentgen
 - Changes: the icon was converted to an inline SVG fragment and scaled to fit Obsidian's 100×100 icon box. Its shape is unchanged.
-- Used for: the buildings and landmarks icon (city gate; see src/icons.ts).
+- Used for: the buildings and landmarks icon (city gate; see packages/core/src/generatorIcons.ts).
+
+### Codicons
+- Author: Microsoft Corporation
+- Source: https://github.com/microsoft/vscode-codicons, via https://iconify.design
+- Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+- Copyright: Codicons by Microsoft Corporation
+- Changes: the icon was converted to an inline SVG fragment and scaled to fit Obsidian's 100×100 icon box. Its shape is unchanged.
+- Used for: the tree list icon.
+
+### coolicons
+- Author: Kryston Schwarze
+- Source: https://github.com/krystonschwarze/coolicons, via https://iconify.design
+- Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+- Copyright: coolicons by Kryston Schwarze
+- Changes: the icon was converted to an inline SVG fragment and scaled to fit Obsidian's 100×100 icon box. Its shape is unchanged.
+- Used for: the help icon.
+
+### Font-GIS
+- Author: Jean-Marc Viglino
+- Source: https://github.com/viglino/font-gis, via https://iconify.design
+- Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+- Copyright: Font-GIS by Jean-Marc Viglino
+- Changes: the icon was converted to an inline SVG fragment and scaled to fit Obsidian's 100×100 icon box. Its shape is unchanged.
+- Used for: see packages/core/src/generatorIcons.ts.
+
+### Streamline Ultimate
+- Author: Streamline
+- Source: https://github.com/webalys-hq/streamline-vectors, via https://iconify.design
+- Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+- Copyright: Streamline Ultimate free icons by Streamline, https://streamlinehq.com
+- Changes: the icon was converted to an inline SVG fragment and scaled to fit Obsidian's 100×100 icon box. Its shape is unchanged.
+- Used for: see packages/core/src/generatorIcons.ts.
 
 ---
 
-## Public domain icon set
+## Public domain icon sets
+
+### Health Icons
+- Author: Resolve to Save Lives
+- Source: https://github.com/resolvetosavelives/healthicons
+- The icons are released under CC0 1.0, in full below.
+
+### Osmic
+- Author: GMGeo
+- Source: https://github.com/gmgeo/osmic
+- Released under CC0 1.0, in full below.
 
 ### Pinhead Icons
 - Author: Quincy Morgan (Wayside Mapping)

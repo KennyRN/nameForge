@@ -1,4 +1,4 @@
-// Second-tier tables brief 6a: mythic creatures of the batch's cultures (12 each at core depth), written into src/data/creatures.json.
+// Second-tier tables brief 6a: mythic creatures of the batch's cultures (12 each at core depth), written into packages/core/src/data/creatures.json.
 // An entry is "name|habitats|tone"; habitats are comma-separated. The five cultures that already had eight gain four; the four the splits make have twelve.
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -13,7 +13,7 @@ const MORE = {
   greek: ["minotaur|underground|grim", "hydra|water|grim", "siren|sea|strange", "cyclops|mountain|grim", "centaur|forest|grand", "gorgon|underground|grim", "chimera|mountain|strange", "harpy|sky|grim", "satyr|forest|light", "nymph|water|light", "sphinx|desert|strange", "cerberus|underground|grim"],
   byzantine: ["neraida|water|light", "vrykolakas|home|grim", "kallikantzaros|home|strange", "gello|home|grim", "lamia|home|grim", "dragon|mountain|grand", "basilisk|underground|grim", "siren|sea|strange", "centaur|forest|grand", "sea monster|sea|grim", "griffin|mountain|grand", "werewolf|forest|grim"],
 };
-const FILE = new URL("../../src/data/creatures.json", import.meta.url);
+const FILE = new URL("../../packages/core/src/data/creatures.json", import.meta.url);
 const j = JSON.parse(readFileSync(FILE, "utf8"));
 const parse = (s) => {
   const [name, habitats, tone] = s.split("|");

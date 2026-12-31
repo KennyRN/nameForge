@@ -1,10 +1,10 @@
-// Second-tier tables brief 6b §B4: writes the people tables of Turkic, Mongol, Arabic and Persian into src/data/people.json, flags the famous figures of the four cultures
+// Second-tier tables brief 6b §B4: writes the people tables of Turkic, Mongol, Arabic and Persian into packages/core/src/data/people.json, flags the famous figures of the four cultures
 // already there (Egyptian, Ethiopian, Bantu, West African) and updates `resolve`, and writes a section of docs/people-tables.md. Content: scripts/tier6b/people-data.mjs. Idempotent.
 import { readFileSync, writeFileSync } from "node:fs";
 import { ARABIC, MONGOL, PERSIAN, TURKIC } from "./tier6b/people-data.mjs";
 import { serialisePeople } from "./tier6a/peopleJson.mjs";
 
-const FILE = new URL("../src/data/people.json", import.meta.url);
+const FILE = new URL("../packages/core/src/data/people.json", import.meta.url);
 const DOC = new URL("../docs/people-tables.md", import.meta.url);
 const people = JSON.parse(readFileSync(FILE, "utf8"));
 const problems = [];

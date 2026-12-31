@@ -1,12 +1,12 @@
 // Single tables brief §18.5 (M3 step 3D): the borrowed British and colonial grammars. `place-shapes.json`, `colonial-shapes.json` and `name-words.json` build names from
-// categories, tiers, structures and contexts, so they stay grammars: `src/data/tables/grammars.json` holds them without their words (affix forms, colonial generics,
+// categories, tiers, structures and contexts, so they stay grammars: `packages/core/src/data/tables/grammars.json` holds them without their words (affix forms, colonial generics,
 // prefix forms, linking words: word rows, `grammarWords` below; the category words and the shape words were rows already) and without their reference-only text
 // (examples, senses, source elements: `scripts/tables/reference/`).
 import { readJson } from "../lib.mjs";
 import { catOfPool } from "../words/cats.mjs";
 import { dataPath } from "../source/index.mjs";
 
-/** The keys whose values are reference text only: no engine reads them (checked against src/placeShapes.ts, src/colonialShapes.ts and src/names/). */
+/** The keys whose values are reference text only: no engine reads them (checked against packages/core/src/placeShapes.ts, packages/core/src/colonialShapes.ts and packages/core/src/names/). */
 export const REFERENCE_KEYS = new Set(["sense", "sourceElements", "examples", "covers", "semanticForm", "frequency", "notes", "section"]);
 
 /** A value without its reference keys, and the reference keys on their own in the same shape (arrays aligned by index, null where there is nothing). */

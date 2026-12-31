@@ -1,11 +1,11 @@
-// Second-tier tables brief 6a §3: writes the people tables of Spanish, Portuguese, Greek and Byzantine into src/data/people.json and a section of docs/people-tables.md.
+// Second-tier tables brief 6a §3: writes the people tables of Spanish, Portuguese, Greek and Byzantine into packages/core/src/data/people.json and a section of docs/people-tables.md.
 // Run with `node scripts/make-tier6a-people.mjs`. Content: scripts/tier6a/people-data.mjs. Idempotent.
 import { readFileSync, writeFileSync } from "node:fs";
 import { BYZANTINE, GREEK, PORTUGUESE, SPANISH } from "./tier6a/people-data.mjs";
 import { serialisePeople } from "./tier6a/peopleJson.mjs";
 import { FLAG, list as famousList, REWRITE } from "./tier6a/people-famous.mjs";
 
-const FILE = new URL("../src/data/people.json", import.meta.url);
+const FILE = new URL("../packages/core/src/data/people.json", import.meta.url);
 const DOC = new URL("../docs/people-tables.md", import.meta.url);
 const people = JSON.parse(readFileSync(FILE, "utf8"));
 const problems = [];

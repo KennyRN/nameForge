@@ -1,4 +1,4 @@
-import { generateAny } from "../../tests/helpers/generate";
+import { generateAny } from "../../packages/core/tests/helpers/generate";
 const [module, a, b, extra] = process.argv.slice(2);
 const cnt: Record<string, number> = {};
 for (let seed = 301; seed <= 340; seed++) {

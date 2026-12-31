@@ -1,4 +1,4 @@
-// Writes src/data/people.json in the layout the file has: top-level keys on their own lines, the cultures expanded to their tables (each list on one line,
+// Writes packages/core/src/data/people.json in the layout the file has: top-level keys on their own lines, the cultures expanded to their tables (each list on one line,
 // compact), and every other top-level value on one line with ", " and ": " separators.
 const py = (v) => {
   if (Array.isArray(v)) return `[${v.map(py).join(", ")}]`;

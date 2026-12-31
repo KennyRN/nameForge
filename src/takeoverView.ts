@@ -1,234 +1,26 @@
-// Name takeover section (takeover brief §6). The modal hosts it; the engine (ageing/engine.ts) and
-// batch filling (takeover/batch.ts) carry no Obsidian imports.
+// Name takeover's results (takeover brief §6): the native name, the adopted one, and the ways they can be inserted. The names themselves come from the module's definition.
 
-import { normalizePath, Notice, setIcon } from "obsidian";
-import { compoundSettings } from "./packs/compound";
-import { placePackDraw } from "./packs/placeDraw";
-import { placeBuildOptions } from "./packs/placeParts";
-import { adoptName, type Adoption, prepareTakeoverTarget } from "./ageing/engine";
-import {
-  generateCompoundNamesDetailed,
-  ListGenerator,
-  MarkovModel,
-  mulberry32,
-  PlaceNameModel,
-  buildWeightedCorpus,
-  extractNamesFromMarkdown,
-} from "./markov";
-import { type MixPackIndexEntry, resolveMixSources } from "./nameParser";
-import { samePackNotice, type TakeoverBatchResult, takeOverSteps } from "./takeover/batch";
-import {
-  DEFAULT_TAKEOVER_INSERT_FORMAT,
-  formatAdoptedName,
-  TAKEOVER_INSERT_FORMATS,
-  type TakeoverInsertFormat,
-} from "./takeover/format";
+import { setIcon } from "obsidian";
 import { ICON_BULLET_INSERT, ICON_CHECKLIST_INSERT, ICON_TEXT_INSERT } from "./icons";
-import { renderLoading, waitForPaint, waitForTask } from "./loading";
-import { takeoverScorer } from "./takeover/recipe";
+import { DEFAULT_TAKEOVER_INSERT_FORMAT, formatAdoptedName, TAKEOVER_INSERT_FORMATS, type TakeoverInsertFormat } from "nameforge-core/internal/takeover/format";
 
-export interface TakeoverPackOption {
-  path: string;
-  label: string;
-  /** Why the pack can't be used here; unset when it can. */
-  reason?: string;
-}
+export interface AdoptedRow { native: string; adopted: string }
 
-/** What the takeover view needs from the modal. */
+/** What the view needs from the modal. */
 export interface TakeoverHost {
-  settings(): { faithfulness?: number; strictness?: number };
-  scanFolderPacks(): Promise<MixPackIndexEntry[]>;
-  /** The ageing target rules (ageing §1): the names a pack contributes, or why it can't be one. */
-  targetNames(entry: MixPackIndexEntry, index: MixPackIndexEntry[]): { names: string[]; corpus: string[]; endings: string[] } | string;
-  /** Why a pack can't be a target (ageing §1), or undefined. */
-  targetReason(entry: MixPackIndexEntry, index: MixPackIndexEntry[]): string | undefined;
-  lockedSeed(): number | undefined;
-  setCurrentSeed(seed: number): void;
   buildSeedControls(container: HTMLElement): void;
   insertPlainText(text: string): void;
   insertNamesAsList(lines: string[], listType: "bullet" | "checklist"): void;
   setClearSelection(clear: () => void): void;
-  setStatus(text: string): void;
-  onNativeLabelChange(): void;
 }
-
-const SEED_MASK = 0x100000000;
-const subSeed = (rng: () => number) => Math.floor(rng() * SEED_MASK) >>> 0;
-
-/**
- * A one-name-at-a-time drawer for a native pack, using the generator and settings the Generate
- * view uses for that pack type (§2). Models are built once per run.
- */
-export function nativeDrawer(
-  entry: MixPackIndexEntry,
-  index: MixPackIndexEntry[],
-  settings: { faithfulness?: number; strictness?: number },
-): ((rng: () => number) => string | null) | string {
-  const { parsed } = entry;
-  const faithfulness = settings.faithfulness ?? 2;
-  const strictness = settings.strictness ?? 3;
-  switch (parsed.packType) {
-    case "listPack": {
-      const generator = new ListGenerator();
-      generator.train(extractNamesFromMarkdown(parsed.names.join("\n")));
-      return (rng) => generator.generateMultiple(1, mulberry32(subSeed(rng)))[0] ?? null;
-    }
-    case "placePack": {
-      // Place generators brief §2.4: list and compound place packs; breakdown as before.
-      if (parsed.placeGenerator === "list" || parsed.placeGenerator === "compound") {
-        const draw = placePackDraw(parsed, settings);
-        return (rng) => draw({}, "whole", rng);
-      }
-      const model = PlaceNameModel.build(extractNamesFromMarkdown(parsed.names.join("\n")), placeBuildOptions(parsed));
-      return (rng) => model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed(rng) }).names[0] ?? null;
-    }
-    case "compoundPack": {
-      const parts = parsed.parts ?? [];
-      // Compound brief §4.5: frequencies and per-part generators; no titles.
-      return (rng) =>
-        generateCompoundNamesDetailed(parts, {
-          count: 1,
-          ...compoundSettings(parsed),
-          faithfulness,
-          strictness,
-          seed: subSeed(rng),
-        }).names[0] ?? null;
-    }
-    case "mixPack": {
-      const resolved = resolveMixSources(normalizePath(entry.path), parsed, index);
-      if (resolved.error) return resolved.error;
-      const corpus = buildWeightedCorpus(resolved.sources.filter((s) => s.names.length > 0 && s.weight > 0));
-      if (corpus.length === 0) return "the mix pack has no names";
-      // Markov quality brief §7: a mix made only of breakdown place packs keeps its openings and endings.
-      const model = resolved.placeParts ? PlaceNameModel.build(corpus, placeBuildOptions(resolved.placeParts)) : MarkovModel.build(corpus);
-      return (rng) => model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed(rng) }).names[0] ?? null;
-    }
-    default: {
-      const names = extractNamesFromMarkdown(parsed.names.join("\n"));
-      if (names.length === 0) return "the pack has no names";
-      const model = MarkovModel.build(names);
-      return (rng) => model.generateDetailed({ count: 1, faithfulness, strictness, seed: subSeed(rng) }).names[0] ?? null;
-    }
-  }
-}
-
-const packLabel = (entry: MixPackIndexEntry) =>
-  entry.parsed.packName || entry.path.split("/").pop()?.replace(/\.md$/i, "") || entry.path;
 
 export class TakeoverView {
-  nativePacks: TakeoverPackOption[] = [];
-  nativePath: string | undefined;
-  /** Takeover pack options; the modal shows them in the box beneath the native pack box. */
-  takeoverPacks: TakeoverPackOption[] = [];
-  takeoverPath: string | undefined;
   private format: TakeoverInsertFormat = DEFAULT_TAKEOVER_INSERT_FORMAT;
 
   constructor(private readonly host: TakeoverHost) {}
 
-  /** Lists every pack as a native option, and marks takeover packs that fail the ageing target rules. */
-  async refresh() {
-    const index = await this.host.scanFolderPacks();
-    const usable = index.filter((entry) => !entry.parsed.template);
-    const byLabel = (a: TakeoverPackOption, b: TakeoverPackOption) => a.label.localeCompare(b.label);
-    this.nativePacks = usable
-      .map((entry) => ({ path: entry.path, label: packLabel(entry), reason: entry.templateError?.replace(/\.$/, "") }))
-      .sort(byLabel);
-    this.takeoverPacks = usable
-      .map((entry) => ({ path: entry.path, label: packLabel(entry), reason: this.host.targetReason(entry, index) }))
-      .sort(byLabel);
-    if (this.nativePath && !this.nativePacks.some((p) => p.path === this.nativePath && !p.reason)) this.nativePath = undefined;
-    if (this.takeoverPath && !this.takeoverPacks.some((p) => p.path === this.takeoverPath && !p.reason)) {
-      this.takeoverPath = undefined;
-    }
-    this.host.onNativeLabelChange();
-  }
-
-  selectTakeover(path: string) {
-    this.takeoverPath = path;
-    this.host.onNativeLabelChange();
-    this.showSamePackNotice();
-  }
-
-  takeoverLabel(): string {
-    return this.takeoverPacks.find((p) => p.path === this.takeoverPath)?.label ?? "choose a takeover pack";
-  }
-
-  selectNative(path: string) {
-    this.nativePath = path;
-    this.host.onNativeLabelChange();
-    this.showSamePackNotice();
-  }
-
-  nativeLabel(): string {
-    return this.nativePacks.find((p) => p.path === this.nativePath)?.label ?? "choose a native pack";
-  }
-
-  private showSamePackNotice() {
-    this.host.setStatus(samePackNotice(this.nativePath, this.takeoverPath) ?? "");
-  }
-
-  async run(batchSize: number) {
-    if (!this.nativePath) {
-      new Notice("nameForge: choose a native pack to generate names from.");
-      return;
-    }
-    if (!this.takeoverPath) {
-      new Notice("nameForge: choose a takeover pack.");
-      return;
-    }
-    const same = samePackNotice(this.nativePath, this.takeoverPath);
-    if (same) {
-      this.host.setStatus(same);
-      new Notice(`nameForge: ${same}`);
-      return;
-    }
-    const index = await this.host.scanFolderPacks();
-    const nativeEntry = index.find((e) => e.path === this.nativePath);
-    const takeoverEntry = index.find((e) => e.path === this.takeoverPath);
-    const draw = nativeEntry ? nativeDrawer(nativeEntry, index, this.host.settings()) : "the native pack was not found";
-    if (typeof draw === "string") {
-      new Notice(`nameForge: ${draw}.`);
-      return;
-    }
-    const reason = takeoverEntry ? this.host.targetReason(takeoverEntry, index) : "the takeover pack was not found";
-    const target = takeoverEntry && !reason ? this.host.targetNames(takeoverEntry, index) : reason;
-    if (typeof target === "string" || target === undefined) {
-      new Notice(`nameForge: ${target ?? "the takeover pack can't be used"}.`);
-      return;
-    }
-
-    // A large batch takes seconds: show the loading dots, and yield between names so the count updates.
-    this.host.setStatus("");
-    renderLoading(this.resultsEl, `Taking over 0 of ${batchSize}…`);
-    const loadingText = this.resultsEl?.querySelector(".nameforge-modal__loading-text");
-    await waitForPaint();
-    const prepared = prepareTakeoverTarget(target.corpus, takeoverScorer(this.host.settings().faithfulness ?? 2), target.endings);
-    const steps = takeOverSteps({
-      drawNative: draw,
-      adopt: (native, rng) => adoptName({ native, target: prepared, rng }),
-      adoptNearest: (native, rng) => adoptName({ native, target: prepared, rng, nearest: true }),
-      batchSize,
-      seed: this.host.lockedSeed(),
-    });
-    let result: TakeoverBatchResult;
-    for (;;) {
-      const next = steps.next();
-      if (next.done) {
-        result = next.value;
-        break;
-      }
-      if (loadingText) loadingText.textContent = `Taking over ${next.value} of ${batchSize}…`;
-      await waitForTask();
-    }
-    this.host.setCurrentSeed(result.seed);
-    this.renderResults(this.resultsEl, result.rows);
-    this.host.setStatus(result.notice ?? "");
-  }
-
-  resultsEl: HTMLElement | null = null;
-
   /** One row per adoption: native muted, then →, then the adopted name; selectable and insertable. */
-  renderResults(container: HTMLElement | null, rows: Adoption[]) {
+  renderResults(container: HTMLElement | null, rows: AdoptedRow[]) {
     if (!container) return;
     container.empty();
     const list = container.createEl("ul", { cls: "nameforge-modal__results-list nameforge-modal__takeover-results" });
@@ -259,7 +51,7 @@ export class TakeoverView {
     const checklistButton = button(ICON_CHECKLIST_INSERT, "Insert checklist");
     const bulletButton = button(ICON_BULLET_INSERT, "Insert bullet list");
 
-    const selected = (): Adoption[] =>
+    const selected = (): AdoptedRow[] =>
       Array.from(list.querySelectorAll("li.is-selected")).map((el) => rows[Number((el as HTMLElement).dataset.index)]);
     const update = () => {
       const n = selected().length;

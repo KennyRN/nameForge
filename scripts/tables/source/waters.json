@@ -1,5 +1,5 @@
 {
-  "$comment": "Seas and coasts (docs/seas-and-coasts-brief.md). Words come from settlement-vocab.json through src/settlement/vocab.ts.",
+  "$comment": "Seas and coasts (docs/seas-and-coasts-brief.md). Words come from settlement-vocab.json through packages/core/src/settlement/vocab.ts.",
   "version": 1,
   "regions": ["COR","WCY","SEA","EAN","WMM","WAL","EMD","NTH","SBL","SLO","SHH","NSI"],
   "regionTags": {

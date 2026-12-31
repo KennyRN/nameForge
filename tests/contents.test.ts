@@ -1,12 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { anchorOffered, anchorSettings, contentsAnchors, contentsGroups, contentsKinds, type Contents, type ContentsOptions, fillAnchor, generateContents, leadsWell, mentionCap, rerollAll, rerollAnchor, rerollItem, rerollRest, setAnchor, sourceOf, togglePin, anchorModule } from "../src/contents/engine";
-import { contentsMarkdown } from "../src/contents/format";
-import { chooseContents, contentsOptions, contentsSentence, contentsSentenceText, defaultContentsState } from "../src/contents/sentence";
+import { anchorOffered, anchorSettings, contentsAnchors, contentsGroups, contentsKinds, type Contents, type ContentsOptions, fillAnchor, generateContents, leadsWell, mentionCap, rerollAll, rerollAnchor, rerollItem, rerollRest, setAnchor, sourceOf, togglePin, anchorModule } from "../packages/core/src/contents/engine";
+import { contentsMarkdown } from "../packages/core/src/contents/format";
+import { chooseContents, contentsOptions, contentsSentence, contentsSentenceText, defaultContentsState } from "../packages/core/src/contents/sentence";
 import { contentsGuardLists, pressGenerate } from "../src/contents/view";
-import { modulePresetContent, parseModulePreset } from "../src/presets";
-import { SECTION_LABELS, historySection } from "../src/sections";
-import { findFeature } from "../src/tableData";
+import { modulePresetContent, parseModulePreset } from "../packages/core/src/presets";
+import { SECTION_LABELS, historySection } from "../packages/core/src/sections";
+import { findFeature } from "../packages/core/src/tableData";
 
 // Single tables brief §8 (milestone 6): a place with its contents.
 const PASS: ContentsOptions = { anchor: "pass", culture: "norman-british", era: "MD", where: "home", people: "real" };

@@ -1,4 +1,4 @@
-// Brief 5a §11: keeps docs/vocabulary-pools.md and src/coverageReaders.ts in step with the pools the batch adds (one noun pool per module kind,
+// Brief 5a §11: keeps docs/vocabulary-pools.md and packages/core/src/coverageReaders.ts in step with the pools the batch adds (one noun pool per module kind,
 // the shared B/C/D and "old" pools). Called by make-north5a.mjs; replaces every `n<Capital>…` pool line.
 import { readFileSync, writeFileSync } from "node:fs";
 import { LAND_MODULES, ROUTE_MODULE, SACRED_MODULE, WATER_MODULES } from "./lib.mjs";
@@ -35,8 +35,8 @@ const kept = lines.filter((l) => !isOurs(l));
 kept.splice(at, 0, ...rows.map(([p, holds, readers, tags]) => `| \`${p}\` | ${holds} | ${tags ?? "x, e, t, c, h"} | ${readers} |`));
 writeFileSync(docPath, kept.join("\n"));
 
-// src/coverageReaders.ts
-const rdPath = new URL("../../src/coverageReaders.ts", import.meta.url);
+// packages/core/src/coverageReaders.ts
+const rdPath = new URL("../../packages/core/src/coverageReaders.ts", import.meta.url);
 const src = readFileSync(rdPath, "utf8").split("\n");
 const from = src.findIndex((l) => l.includes("Northern Europe brief 5a: the signature words"));
 const to = src.findIndex((l, i) => i > from && l.startsWith('  "direction":'));
@@ -47,4 +47,4 @@ const NB_KINDS = { Street: ["Street", "Square", "District", "Region"], Inn: ["In
 const nb = NB.flatMap(([m, r]) => NB_KINDS[m].map((k) => `  "nb${m}${k}": "${r}",`));
 src.splice(from + 1, to - from - 1, ...rows.map(([p, , readers]) => `  "${p}": "${readers}",`), "  // Northern Europe brief 5b: the signature words of the cultures in the batch modules.", ...nb);
 writeFileSync(rdPath, src.join("\n"));
-console.log("patched docs/vocabulary-pools.md and src/coverageReaders.ts:", rows.length, "pools");
+console.log("patched docs/vocabulary-pools.md and packages/core/src/coverageReaders.ts:", rows.length, "pools");

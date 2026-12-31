@@ -1,5 +1,5 @@
 {
-  "$comment": "Deities and sacred places (docs/deities-and-sacred-places-brief.md §3–§7, §11). Words come from settlement-vocab.json through src/settlement/vocab.ts.",
+  "$comment": "Deities and sacred places (docs/deities-and-sacred-places-brief.md §3–§7, §11). Words come from settlement-vocab.json through packages/core/src/settlement/vocab.ts.",
   "version": 1,
   "any": "deities of any kind",
   "kinds": [

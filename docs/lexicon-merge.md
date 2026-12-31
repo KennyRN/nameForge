@@ -109,7 +109,7 @@ Merged: 8 words.
 
 ## Status
 
-The merged lists are in `src/data/lexicon.json` with an accessor in `src/lexicon.ts`. Shared tables brief §13.1: every module list below that is one of the kinds reads the shared list plus its extras (the words already in it), merged once at load by `src/lexiconWiring.ts`.
+The merged lists are in `packages/core/src/data/lexicon.json` with an accessor in `packages/core/src/lexicon.ts`. Shared tables brief §13.1: every module list below that is one of the kinds reads the shared list plus its extras (the words already in it), merged once at load by `packages/core/src/lexiconWiring.ts`.
 
 | Module list | Reads | Extras kept |
 |---|---|---|

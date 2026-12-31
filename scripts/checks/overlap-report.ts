@@ -1,8 +1,8 @@
 // Brief 8 §29.6: the overlap between cultures with no extras, one extra and two, for the tagged modules: the range across pairs and the highest pair.
 //   node scripts/checks/run.mjs overlap-report [modules,comma] [from] [to]
 import { MODULES } from "../tables/tagging/evokers.mjs";
-import { offeredExtras } from "../../src/tableData";
-import { overlapsWith } from "../../tests/helpers/overlapExtras";
+import { offeredExtras } from "../../packages/core/src/tableData";
+import { overlapsWith } from "../../packages/core/tests/helpers/overlapExtras";
 
 const mods = (process.argv[2] ? process.argv[2].split(",") : Object.keys(MODULES));
 const [from, to] = [Number(process.argv[3] ?? 1), Number(process.argv[4] ?? 100)];

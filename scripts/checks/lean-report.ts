@@ -3,8 +3,8 @@
 import { writeFileSync } from "node:fs";
 import { MODULES, SECOND_CULTURE } from "../tables/tagging/evokers.mjs";
 import { targetKinds } from "../tables/tagging/share.mjs";
-import { offeredExtras } from "../../src/tableData";
-import { lean, outsideKinds, range } from "../../tests/helpers/lean";
+import { offeredExtras } from "../../packages/core/src/tableData";
+import { lean, outsideKinds, range } from "../../packages/core/tests/helpers/lean";
 
 const [out, from, to] = [process.argv[2] ?? "/dev/stdout", Number(process.argv[3] ?? 1), Number(process.argv[4] ?? 100)];
 const seeds = range(from, to);

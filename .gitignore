@@ -31,3 +31,8 @@ coverage/
 .claude/
 # Scratch output (reports, samples, temporary files)
 scratchpad/
+packages/core/dist/
+packages/core/icons/
+packages/core/LICENCE
+packages/core/LICENCES - Third Party
+*.tgz

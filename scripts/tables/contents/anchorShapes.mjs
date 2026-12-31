@@ -1,5 +1,5 @@
 // Single tables brief §8.4 (milestone 6): the shapes that name a thing after the place it is in ("‹Alder Gap› Inn", "the Watch Tower above ‹Alder Gap›"). They are shape rows with `in`, the anchor
-// features they suit (`*` is any), and no module but the contents engine ever draws them (src/tableData.ts leaves them out of every other list).
+// features they suit (`*` is any), and no module but the contents engine ever draws them (packages/core/src/tableData.ts leaves them out of every other list).
 // `p` puts the anchor's name first or last. `alt` is how the shape reads when the anchor can't stand in front of a word: a name with "of", one that begins with "The", a possessive, a long one,
 // or one that ends on the shape's own word ("the Inn at the Door of the Winds"). A shape whose anchor follows a preposition needs none.
 import { MODULE_SETTING } from "../shapes/build.mjs";

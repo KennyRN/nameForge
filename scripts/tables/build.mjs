@@ -1,4 +1,4 @@
-// Single tables brief §2 (M1): `npm run tables` builds src/data/tables/*.json from today's data. Nothing in the plugin reads them yet.
+// Single tables brief §2 (M1): `npm run tables` builds packages/core/src/data/tables/*.json from today's data. Nothing in the plugin reads them yet.
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import { root, writeTable } from "./lib.mjs";
@@ -94,11 +94,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const { tables: full, moduleConfig, report } = buildAll();
   const { runtime, provenance } = split(full);
   const tables = runtime;
-  for (const [name, table] of Object.entries(tables)) writeTable(`src/data/tables/${name}.json`, table);
-  writeTable("src/data/tables/module-config.json", moduleConfig);
+  for (const [name, table] of Object.entries(tables)) writeTable(`packages/core/src/data/tables/${name}.json`, table);
+  writeTable("packages/core/src/data/tables/module-config.json", moduleConfig);
   writeRuntime(tables);
   const grammar = buildGrammars();
-  writeTable("src/data/tables/grammars.json", grammar.grammars);
+  writeTable("packages/core/src/data/tables/grammars.json", grammar.grammars);
   for (const [name, ref] of Object.entries(grammar.reference)) writeTable(`scripts/tables/reference/${name}.json`, ref);
   writeProvenance(provenance);
   writeHolyDoc();

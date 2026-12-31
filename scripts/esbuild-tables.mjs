@@ -1,4 +1,4 @@
-// Single tables brief §17.4: the tables of src/data/tables/ are bundled as text and parsed on first use, so that loading the plugin parses none of them.
+// Single tables brief §17.4: the tables of packages/core/src/data/tables/ are bundled as text and parsed on first use, so that loading the plugin parses none of them.
 // The text is compact, and every character beyond Latin-1 is written as a JSON escape: V8 keeps a string with one such character at two bytes a character,
 // and the tables are several megabytes. `JSON.parse` turns the escapes back into the characters.
 import { readFileSync } from "node:fs";

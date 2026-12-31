@@ -1,4 +1,4 @@
-// Single tables brief §5.1 (M1): the roles, from the 59 labels of src/data/fill.json, grouped. The filler and the name sources come in milestone 4.
+// Single tables brief §5.1 (M1): the roles, from the 59 labels of packages/core/src/data/fill.json, grouped. The filler and the name sources come in milestone 4.
 import { readJson } from "../lib.mjs";
 
 const GROUPS = {
@@ -12,7 +12,7 @@ const GROUPS = {
 export const ROLE_GROUPS = Object.keys(GROUPS);
 
 export function buildRoles() {
-  const labels = readJson("src/data/fill.json").labels;
+  const labels = readJson("packages/core/src/data/fill.json").labels;
   const groupOf = {};
   for (const [g, list] of Object.entries(GROUPS)) for (const l of list) { if (groupOf[l]) throw new Error(`role ${l} is in two groups`); groupOf[l] = g; }
   const roles = [];
