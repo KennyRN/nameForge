@@ -1,7 +1,8 @@
 import { normalizePath, Notice, Plugin, TFile } from "obsidian";
 import { BiomeEditorModal } from "./biomeEditor";
 import { NameForgeSettingTab } from "./settings";
-import { AgeingHistoryEntry, GenerationHistoryEntry, MAX_HISTORY_ENTRIES, NameForgeModal, NameForgeSettings } from "./modal";
+import { NameForgeModal, NameForgeSettings } from "./modal";
+import { DEFAULT_GENERATION_SETTINGS, parseConfiguration, writeConfiguration } from "./core/config";
 import { ICON_MEEPLE, registerNameForgeIcons } from "./icons";
 import { folderSettingsData, legacySettingsFileCandidates, mergeFolderSettings, normalizeSettingsFolder } from "./migration";
 import { DEFAULT_NAMES_FOLDER, ensureVaultFolder, resolveNamesFolderPath } from "./paths";
@@ -16,187 +17,21 @@ import { GROUP_SAFEGUARD_TEMPLATE } from "./groups/safeguardPacks";
 import { nameTakenIn } from "./folderNames";
 import { createVocabularyPack, VOCABULARY_PACK_FILE } from "./settlement/vocabPacks";
 import { SETTLEMENT_SAFEGUARD_TEMPLATE } from "./settlement/safeguardPacks";
-import { kitHistorySection, parseKitHistory, parseKitNote } from "./settlement/kitFormat";
+import { parseKitNote } from "./settlement/kitFormat";
 
 const DEFAULT_SETTINGS: NameForgeSettings = {
   namesFilePath: "",
   packName: "",
   folderPath: DEFAULT_NAMES_FOLDER,
-  faithfulness: 2,
-  strictness: 3,
+  ...DEFAULT_GENERATION_SETTINGS,
 };
+
+/** The names folder a configuration note names. */
+const configuredFolder = (settings: NameForgeSettings): string => resolveNamesFolderPath(settings.folderPath, settings.namesFilePath) || DEFAULT_NAMES_FOLDER;
 
 function getSettingsFilePath(settings: NameForgeSettings): string {
   const folderPath = resolveNamesFolderPath(settings.folderPath, settings.namesFilePath);
   return folderPath ? normalizePath(`${folderPath}/nameForgeConfiguration.md`) : "";
-}
-
-/**
- * The history line format is `- {timestamp} | {seed} | {packName} ({count})` —
- * the timestamp and seed are fixed-format tokens matched before the free-text
- * packName, so a pack name containing "|" still parses correctly (it's
- * always "everything after the second pipe"). The trailing "(count)" is
- * optional so lines written before this field existed still parse.
- */
-const HISTORY_LINE_PATTERN = /^-\s*(\d{8}-\d{6})\s*\|\s*(-?\d+)\s*\|\s*(.*)$/;
-const HISTORY_COUNT_SUFFIX_PATTERN = /^(.*)\s\((\d+)\)$/;
-
-/** The lines of one `## Heading` section, up to the next `## ` heading or the end. */
-function sectionLines(body: string, heading: string): string[] | null {
-  const headingIndex = body.indexOf(heading);
-  if (headingIndex === -1) {
-    return null;
-  }
-  const rest = body.slice(headingIndex + heading.length);
-  const next = rest.search(/\n## /);
-  return (next === -1 ? rest : rest.slice(0, next)).split(/\r?\n/);
-}
-
-function parseGenerationHistory(body: string): GenerationHistoryEntry[] {
-  const lines = sectionLines(body, "## Generation History");
-  if (!lines) {
-    return [];
-  }
-
-  const entries: GenerationHistoryEntry[] = [];
-  for (const line of lines) {
-    const match = line.match(HISTORY_LINE_PATTERN);
-    if (!match) {
-      continue;
-    }
-    const [, timestamp, seedText, rest] = match;
-    const seed = Number(seedText);
-    if (!Number.isFinite(seed)) {
-      continue;
-    }
-    const countMatch = rest.match(HISTORY_COUNT_SUFFIX_PATTERN);
-    const packName = (countMatch ? countMatch[1] : rest).trim();
-    const count = countMatch ? Number(countMatch[2]) : undefined;
-    entries.push({ timestamp, seed, packName, count });
-  }
-
-  return entries;
-}
-
-/** Ageing history lines share the generation history's `- {timestamp} | {seed} | {label}` shape. */
-function parseAgeingHistory(body: string): AgeingHistoryEntry[] {
-  const lines = sectionLines(body, "## Ageing History");
-  if (!lines) {
-    return [];
-  }
-  const entries: AgeingHistoryEntry[] = [];
-  for (const line of lines) {
-    const match = line.match(HISTORY_LINE_PATTERN);
-    if (!match) {
-      continue;
-    }
-    const seed = Number(match[2]);
-    if (Number.isFinite(seed)) {
-      entries.push({ timestamp: match[1], seed, label: match[3].trim() });
-    }
-  }
-  return entries;
-}
-
-function createAgeingHistorySection(history?: AgeingHistoryEntry[]): string {
-  if (!history || history.length === 0) {
-    return "";
-  }
-  const lines = history.slice(0, MAX_HISTORY_ENTRIES).map((entry) => `- ${entry.timestamp} | ${entry.seed} | ${entry.label}`);
-  return `\n## Ageing History\n\n${lines.join("\n")}\n`;
-}
-
-function createGenerationHistorySection(history?: GenerationHistoryEntry[]): string {
-  if (!history || history.length === 0) {
-    return "";
-  }
-
-  const lines = history
-    .slice(0, MAX_HISTORY_ENTRIES)
-    .map((entry) => `- ${entry.timestamp} | ${entry.seed} | ${entry.packName}${entry.count !== undefined ? ` (${entry.count})` : ""}`);
-  return `\n## Generation History\n\n${lines.join("\n")}\n`;
-}
-
-function parseSettingsMarkdownContent(content: string): Partial<NameForgeSettings> {
-  const frontmatterMatch = content.match(/^---\s*\n([\s\S]*?)\n---\s*/);
-  if (!frontmatterMatch) {
-    return {};
-  }
-
-  const parsed: Partial<NameForgeSettings> = {};
-  for (const line of frontmatterMatch[1].split("\n")) {
-    const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-    if (!match) {
-      continue;
-    }
-
-    const [, key, value] = match;
-    const trimmedValue = value.trim().replace(/^['"]|['"]$/g, "");
-
-    if (key === "folder") {
-      parsed.folderPath = trimmedValue;
-    } else if (key === "namesFilePath") {
-      parsed.namesFilePath = trimmedValue;
-    } else if (key === "packName") {
-      parsed.packName = trimmedValue;
-    } else if (key === "settlementsFolder") {
-      parsed.settlementsFolder = trimmedValue;
-    } else if (key === "faithfulness") {
-      const numeric = Number(trimmedValue);
-      if (!Number.isNaN(numeric)) {
-        parsed.faithfulness = numeric;
-      }
-    } else if (key === "strictness") {
-      const numeric = Number(trimmedValue);
-      if (!Number.isNaN(numeric)) {
-        parsed.strictness = numeric;
-      }
-    }
-  }
-
-  const body = content.slice(frontmatterMatch[0].length);
-  const history = parseGenerationHistory(body);
-  // Settlement kit §1.2 (and brief 8 §8): each kit's or place's block, kept in its own section.
-  const blocks = parseKitHistory(body);
-  for (const entry of history) {
-    const block = blocks.get(`${entry.timestamp} | ${entry.seed}`);
-    if (block && (entry.packName.startsWith("settlement kit") || entry.packName.startsWith("places and their contents"))) entry.block = block;
-  }
-  if (history.length > 0) {
-    parsed.previousGenerations = history;
-  }
-  const ageing = parseAgeingHistory(body);
-  if (ageing.length > 0) {
-    parsed.ageingHistory = ageing;
-  }
-
-  return parsed;
-}
-
-function createSettingsMarkdownContent(settings: NameForgeSettings): string {
-  const folderPath = resolveNamesFolderPath(settings.folderPath, settings.namesFilePath);
-  const lines = [`folder: ${folderPath || DEFAULT_NAMES_FOLDER}`, `namesFilePath: ${settings.namesFilePath || ""}`];
-
-  const trimmedPackName = (settings.packName || "").trim().replace(/\s+/g, " ");
-  if (trimmedPackName) {
-    lines.push(`packName: ${trimmedPackName}`);
-  }
-
-  const settlements = (settings.settlementsFolder || "").trim();
-  if (settlements) {
-    lines.push(`settlementsFolder: ${settlements}`);
-  }
-
-  lines.push(`faithfulness: ${settings.faithfulness ?? DEFAULT_SETTINGS.faithfulness}`);
-  lines.push(`strictness: ${settings.strictness ?? DEFAULT_SETTINGS.strictness}`);
-
-  const frontmatter = `---\ntype: configurationFile\n${lines.join("\n")}\n---\n`;
-  return (
-    frontmatter +
-    createGenerationHistorySection(settings.previousGenerations) +
-    createAgeingHistorySection(settings.ageingHistory) +
-    kitHistorySection((settings.previousGenerations ?? []).slice(0, MAX_HISTORY_ENTRIES))
-  );
 }
 
 export default class NameForgePlugin extends Plugin {
@@ -468,7 +303,7 @@ export default class NameForgePlugin extends Plugin {
         continue;
       }
 
-      const parsed = parseSettingsMarkdownContent(content);
+      const parsed = parseConfiguration(content);
       this.settings = mergeFolderSettings(legacySettings, parsed, this.settings);
       break;
     }
@@ -484,7 +319,7 @@ export default class NameForgePlugin extends Plugin {
     }
 
     const normalizedPath = normalizePath(settingsFilePath);
-    const content = createSettingsMarkdownContent(this.settings);
+    const content = writeConfiguration(this.settings, configuredFolder(this.settings));
     const existingFile = this.app.vault.getFileByPath(normalizedPath);
     if (existingFile instanceof TFile) {
       await this.app.vault.modify(existingFile, content);

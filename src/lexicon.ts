@@ -7,7 +7,7 @@ export interface LexiconWord {
   t?: string[];
   s?: string[];
 }
-export type LexiconKind = keyof typeof lexicon.kinds;
+export type LexiconKind = "colours" | "metals" | "numbers" | "ordinals" | "virtues" | "weather" | "seasons" | "trades" | "sizes" | "gems" | "directions";
 export const LEXICON_KINDS = Object.keys(lexicon.kinds) as LexiconKind[];
 /** A kind's words, optionally only those allowed in a setting code (words with no setting tag are allowed everywhere). */
 export function lexiconWords(kind: LexiconKind, setting?: string): LexiconWord[] {

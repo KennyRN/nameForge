@@ -1,9 +1,8 @@
-// Obsidian side of recipe packs: reads recipe files, resolves templates and linked packs, and
-// builds the name drawers the names engine needs. The engine itself (names/engine.ts) has no
-// Obsidian imports.
+// Recipe packs over the host's notes: reads recipe notes, resolves templates and linked packs, and builds the name drawers the names engine needs.
 
-import { App, parseYaml, TFile } from "obsidian";
-import { buildWeightedCorpus, generateCompoundNamesDetailed, MarkovModel, PlaceNameModel } from "./markov";
+import type { NoteRef, Yaml } from "./types";
+import type { NoteFolder } from "./folder";
+import { buildWeightedCorpus, generateCompoundNamesDetailed, MarkovModel, PlaceNameModel } from "../markov";
 import {
   applyTemplate,
   isWordListContent,
@@ -14,22 +13,22 @@ import {
   parseWordListFileContent,
   resolveMixSources,
   type WordListFileData,
-} from "./nameParser";
-import type { Biome, BiomeCatalogue } from "./biomes";
-import { placeBuildOptions } from "./packs/placeParts";
-import { placePackDraw } from "./packs/placeDraw";
-import { compoundPartData, compoundPartsFor, compoundSettings, partIsBreakdown } from "./packs/compound";
-import { breakdownSettingsFor, selectSectionNames, smallListNotice, type SectionRequest } from "./packs/sections";
-import { wordListSection } from "./packs/wordList";
-import { NAME_SLOTS, NAME_WORDS, type NativeAdapter, type ResolvedSlot, type ResolvedSource } from "./names/engine";
-import { applyRecipeTemplate, type NameMode, readRecipe, type RecipePartial, type RecipeSettings, withDefaults } from "./names/recipe";
-import { needsItems, resolveWordListItems, toNameWordEntry } from "./names/wordListSource";
-import { PLACE_SHAPE_DATA } from "./placeShapes";
-import { COLONIAL_DATA } from "./colonialShapes";
-import { once } from "./tableData";
-import { type RecipeTakeoverInput, resolveRecipeTakeover } from "./takeover/recipe";
-import { activeSlots, type SlotPart, type SlotSources } from "./names/slotSentence";
-import { isModulePresetContent, parseModulePreset, readTribalPresetSource, tribalPresetDraw, tribalPresetSlot } from "./presets";
+} from "../nameParser";
+import type { Biome, BiomeCatalogue } from "../biomes";
+import { placeBuildOptions } from "../packs/placeParts";
+import { placePackDraw } from "../packs/placeDraw";
+import { compoundPartData, compoundPartsFor, compoundSettings, partIsBreakdown } from "../packs/compound";
+import { breakdownSettingsFor, selectSectionNames, smallListNotice, type SectionRequest } from "../packs/sections";
+import { wordListSection } from "../packs/wordList";
+import { NAME_SLOTS, NAME_WORDS, type NativeAdapter, type ResolvedSlot, type ResolvedSource } from "../names/engine";
+import { applyRecipeTemplate, type NameMode, readRecipe, type RecipePartial, type RecipeSettings, withDefaults } from "../names/recipe";
+import { needsItems, resolveWordListItems, toNameWordEntry } from "../names/wordListSource";
+import { PLACE_SHAPE_DATA } from "../placeShapes";
+import { COLONIAL_DATA } from "../colonialShapes";
+import { once } from "../tableData";
+import { type RecipeTakeoverInput, resolveRecipeTakeover } from "../takeover/recipe";
+import { activeSlots, type SlotPart, type SlotSources } from "../names/slotSentence";
+import { isModulePresetContent, parseModulePreset, readTribalPresetSource, tribalPresetDraw, tribalPresetSlot } from "../presets";
 
 /** The takeover module's target rules, supplied by the modal (the same ones the takeover section uses). */
 export type TakeoverTargets = Pick<RecipeTakeoverInput, "targetReason" | "targetNames">;
@@ -42,12 +41,12 @@ export function isRecipeContent(content: string): boolean {
 }
 
 /** A recipe file's own settings (no template applied), its body, and any problems reading it. */
-export function parseRecipeContent(content: string, catalogue?: BiomeCatalogue): { recipe: RecipePartial; body: string; problems: string[] } {
+export function parseRecipeContent(content: string, catalogue: BiomeCatalogue | undefined, yaml: Yaml): { recipe: RecipePartial; body: string; problems: string[] } {
   const fm = content.match(FRONTMATTER);
   if (!fm) return { recipe: {}, body: content, problems: ["The recipe has no properties."] };
   let raw: unknown;
   try {
-    raw = parseYaml(fm[1]);
+    raw = yaml.parse(fm[1]);
   } catch {
     return { recipe: {}, body: content.slice(fm[0].length), problems: ["The recipe's properties aren't valid YAML."] };
   }
@@ -76,11 +75,12 @@ export interface LoadedRecipe {
   problems: string[];
 }
 
-export class RecipeHost {
+export class RecipeRunner {
   private readonly notices = new Set<string>();
 
   constructor(
-    private readonly app: App,
+    private readonly folder: NoteFolder,
+    private readonly yaml: Yaml,
     private readonly settings: { faithfulness?: number; strictness?: number },
     private readonly index: MixPackIndexEntry[],
     private readonly targets?: TakeoverTargets,
@@ -92,29 +92,24 @@ export class RecipeHost {
     return [...this.notices];
   }
 
-  private async read(file: TFile): Promise<string | null> {
-    try {
-      return await this.app.vault.cachedRead(file);
-    } catch {
-      return null;
-    }
+  private read(file: NoteRef): Promise<string | null> {
+    return this.folder.read(file);
   }
 
-  private resolveLink(target: string, from: string): TFile | null {
-    const file = this.app.metadataCache.getFirstLinkpathDest(target, from);
-    return file instanceof TFile ? file : null;
+  private async resolveLink(target: string, from: string): Promise<NoteRef | null> {
+    return (await this.folder.resolve(target, from)) ?? null;
   }
 
   /** Reads a recipe and applies its template (§7). */
-  async loadRecipe(file: TFile): Promise<LoadedRecipe> {
+  async loadRecipe(file: NoteRef): Promise<LoadedRecipe> {
     const content = await this.read(file);
     if (content === null) return { recipe: withDefaults({}), own: {}, error: `Couldn't read “${file.basename}”.`, problems: [] };
-    const { recipe: own, problems } = parseRecipeContent(content, this.catalogue);
+    const { recipe: own, problems } = parseRecipeContent(content, this.catalogue, this.yaml);
     let template: RecipePartial | undefined;
     if (own.templateOf) {
-      const templateFile = this.resolveLink(own.templateOf, file.path);
+      const templateFile = await this.resolveLink(own.templateOf, file.path);
       const templateContent = templateFile ? await this.read(templateFile) : null;
-      if (templateContent !== null && isRecipeContent(templateContent)) template = parseRecipeContent(templateContent, this.catalogue).recipe;
+      if (templateContent !== null && isRecipeContent(templateContent)) template = parseRecipeContent(templateContent, this.catalogue, this.yaml).recipe;
     }
     const applied = applyRecipeTemplate(own, template, file.basename);
     return { recipe: withDefaults(applied.recipe), own, template, error: applied.error, problems };
@@ -125,9 +120,9 @@ export class RecipeHost {
    * Undefined for organic recipes (the setting is ignored) and when none is set; a missing or
    * ineligible pack adds a notice and generation goes ahead as if none were set.
    */
-  resolveTakeover(recipe: RecipeSettings, recipePath: string): NativeAdapter | undefined {
+  async resolveTakeover(recipe: RecipeSettings, recipePath: string): Promise<NativeAdapter | undefined> {
     if (!recipe.takeover || recipe.shape.part === "organic" || !this.targets) return undefined;
-    const file = this.resolveLink(recipe.takeover, recipePath);
+    const file = await this.resolveLink(recipe.takeover, recipePath);
     const resolved = resolveRecipeTakeover({
       name: recipe.takeover,
       entry: file ? this.index.find((e) => e.path === file.path) : undefined,
@@ -164,7 +159,7 @@ export class RecipeHost {
         }
         // Presets brief §10.1: a linked tribal preset supplies the settings; missing or not a
         // preset, the slot renders its placeholder, as a missing name pack does.
-        const file = this.resolveLink(slot.preset, recipePath);
+        const file = await this.resolveLink(slot.preset, recipePath);
         const found = readTribalPresetSource(slot.preset, file ? await this.read(file) : null);
         if ("notice" in found) {
           this.notices.add(found.notice);
@@ -212,7 +207,7 @@ export class RecipeHost {
 
   /** §9.2: the matching section, the whole list if it has none, else the built-in list with a notice. */
   private async wordListSource(target: string, from: string, categoryId: string): Promise<Omit<ResolvedSource, "weight"> | null> {
-    const file = this.resolveLink(target, from);
+    const file = await this.resolveLink(target, from);
     const content = file ? await this.read(file) : null;
     if (!file || content === null || !isWordListContent(content)) {
       this.notices.add(`Word list “${target}” wasn't found.`);
@@ -220,7 +215,7 @@ export class RecipeHost {
     }
     let list: WordListFileData = parseWordListFileContent(content, file.basename);
     if (list.templateOf) {
-      const templateFile = this.resolveLink(list.templateOf, file.path);
+      const templateFile = await this.resolveLink(list.templateOf, file.path);
       const templateContent = templateFile ? await this.read(templateFile) : null;
       if (templateContent !== null && isWordListContent(templateContent)) {
         list = mergeWordListWithTemplate(list, parseWordListFileContent(templateContent));
@@ -240,7 +235,7 @@ export class RecipeHost {
     if (!needsItems(section) && !NAME_SLOTS.has(categoryId)) return { entries: section.entries.map(toNameWordEntry) };
     const listFile = file;
     const { items, notices } = await resolveWordListItems(section, list.packName || file.basename, async (pack) => {
-      const packFile = this.resolveLink(pack, listFile.path);
+      const packFile = await this.resolveLink(pack, listFile.path);
       const packContent = packFile ? await this.read(packFile) : null;
       if (!packFile || packContent === null) return { missing: true };
       // Presets brief §10.2: a tribal preset draws short tribal names; recipes and word lists stay refused.
@@ -281,7 +276,7 @@ export class RecipeHost {
   }
 
   private async packSource(target: string, from: string): Promise<ResolvedSource["draw"] | null> {
-    const file = this.resolveLink(target, from);
+    const file = await this.resolveLink(target, from);
     const content = file ? await this.read(file) : null;
     if (!file || content === null) {
       this.notices.add(`Pack “${target}” wasn't found.`);
@@ -289,7 +284,7 @@ export class RecipeHost {
     }
     let parsed: NamesFileData = parseNamesFileContent(content);
     if (parsed.templateOf) {
-      const templateFile = this.resolveLink(parsed.templateOf, file.path);
+      const templateFile = await this.resolveLink(parsed.templateOf, file.path);
       const templateContent = templateFile ? await this.read(templateFile) : null;
       const applied = applyTemplate(parsed, templateContent !== null ? parseNamesFileContent(templateContent) : undefined);
       if (applied.error) {

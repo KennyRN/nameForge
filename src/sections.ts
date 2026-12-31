@@ -1,7 +1,5 @@
 // The section switcher's line-up (river brief §1). No Obsidian imports, so it can be tested.
 
-import { GENERIC_PLACE_NAMES_HISTORY_NAME, PLACE_SHAPES_HISTORY_NAME } from "./placeShapes";
-
 /** The sections reachable from the binder icon's switcher menu (renderSectionMenu) — mirrors
  * titleForge's own section switcher. "markov" is today's whole pack-driven generator and the
  * default on every open; "placeShapes" (place names) renders part 1 shapes into British names
@@ -275,6 +273,9 @@ export const SECTION_LABELS: Record<NameForgeSection, string> = {
   grasslandNames: "grasslands",
 };
 
+/** What the generation history recorded for the place name shapes, one per generator. */
+export const PLACE_SHAPES_HISTORY_NAME = "place name shapes";
+export const GENERIC_PLACE_NAMES_HISTORY_NAME = "generic place name generator";
 /** History labels for new runs of the place-name and river modules. */
 export const BRITISH_PLACE_NAMES_HISTORY_NAME = "british place names";
 export const RIVER_NAMES_HISTORY_NAME = "river names";

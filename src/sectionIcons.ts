@@ -11,6 +11,7 @@ import {
   ICON_CALENDAR_DAYS,
   ICON_COASTS_ISLANDS,
   ICON_COINS,
+  ICON_CROWN,
   ICON_DEITIES,
   ICON_DESERTS,
   ICON_EMPIRE_EXPANSION_PLACE_SHAPES,
@@ -56,7 +57,7 @@ import {
   ICON_URBAN,
   ICON_VEHICLES,
   ICON_WETLANDS,
-} from "./icons";
+} from "./generatorIcons";
 import type { NameForgeSection, SectionGroup } from "./sections";
 
 // Each section's icon, shown on the section trigger and in the switcher menu.
@@ -106,7 +107,7 @@ export const SECTION_ICONS: Record<NameForgeSection, string> = {
   skyNames: ICON_MOON_STARS,
   // Named things brief §1.1: custom icons.
   armsNames: ICON_SWORD,
-  treasureNames: "crown",
+  treasureNames: ICON_CROWN,
   bookNames: ICON_BOOK,
   // Deities brief §1.1.
   deityNames: ICON_DEITIES,
@@ -123,7 +124,7 @@ export const SECTION_ICONS: Record<NameForgeSection, string> = {
   peoplesTongues: ICON_LANGUAGES,
   // Bynames brief §1.1: Lucide icons.
   epithets: ICON_EPITHETS,
-  titles: "crown",
+  titles: ICON_CROWN,
   familyNames: ICON_FAMILY_NAMES,
   // Ships brief §1.1, with the supplied ship icon for ships and boats.
   ships: ICON_SHIPS,
@@ -137,8 +138,8 @@ export const SECTION_ICONS: Record<NameForgeSection, string> = {
   underworldGroups: ICON_UNDERWORLD,
   tradeGuilds: ICON_TRADE,
   adventureCompanies: ICON_ADVENTURERS,
-  powerFactions: "crown",
-  supernaturalCourts: "crown",
+  powerFactions: ICON_CROWN,
+  supernaturalCourts: ICON_CROWN,
 };
 
 // Each switcher group's icon in the switcher menu; the trigger wears the open module's own icon.

@@ -22,7 +22,7 @@ import {
 import { chooseNames, chooseSlotSource, freshSlotSources, slotChoiceId } from "../src/names/slotSentence";
 import { createNamesFileContent } from "../src/nameParser";
 import { isModulePresetContent, modulePresetContent, parseModulePreset } from "../src/presets";
-import { RecipeHost } from "../src/recipeHost";
+import { RecipeHost } from "./helpers/recipeHost";
 import { findBiome } from "../src/biomes";
 import { recipeToFrontmatter, readRecipe, withDefaults } from "../src/names/recipe";
 import { generateSettlementNames } from "../src/settlement/names";

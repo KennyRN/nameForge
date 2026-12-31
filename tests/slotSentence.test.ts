@@ -26,7 +26,7 @@ import {
 import { slotCategories, slotChoices, type SlotPart } from "../src/names/slotOptions";
 import { createNamesFileContent, createWordListFileContent } from "../src/nameParser";
 import { PLACE_SHAPE_REGIONS } from "../src/placeShapes";
-import { RecipeHost } from "../src/recipeHost";
+import { RecipeHost } from "./helpers/recipeHost";
 import { generateSettlementNames, type SettlementNamesOptions } from "../src/settlement/names";
 
 const PARTS: SlotPart[] = ["organic", "new-land", "established"];

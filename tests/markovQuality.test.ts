@@ -115,7 +115,7 @@ test("scoreWord is as it was before this work", () => {
 import { buildWeightedCorpus, generateMixNamesDetailed, PlaceNameModel } from "../src/markov";
 import { type MixPackIndexEntry, parseNamesFileContent, resolveMixSources } from "../src/nameParser";
 import { placeBuildOptions } from "../src/packs/placeParts";
-import { nativeDrawer } from "../src/takeoverView";
+import { nativeDrawer } from "../src/core/packTargets";
 import { mulberry32 } from "../src/markov";
 
 const entry = (name: string, type: string, body: string, extra = ""): MixPackIndexEntry => ({
@@ -148,7 +148,7 @@ test("a mix of breakdown place packs keeps both packs' fixed parts, letter for l
     });
     assert.deepEqual(generateMixNamesDetailed(resolved.sources, { count: 25, seed, placeOptions }).names, names);
   }
-  const draw = nativeDrawer(m, [...index, m], {});
+  const draw = nativeDrawer(m, [...index, m], { faithfulness: 2, strictness: 3 });
   assert.equal(typeof draw, "function");
   const subSeed = Math.floor(mulberry32(5)() * 0x100000000) >>> 0;
   assert.equal((draw as (rng: () => number) => string | null)(mulberry32(5)), model.generate({ count: 1, seed: subSeed })[0]);
@@ -201,7 +201,7 @@ test("a mix's place keys combine its sources', through nested mixes", () => {
 });
 
 import { type App, TFile } from "obsidian";
-import { RecipeHost } from "../src/recipeHost";
+import { RecipeHost } from "./helpers/recipeHost";
 
 test("a recipe drawing from a mix of breakdown place packs uses the place model, stems included", async () => {
   const sources = [place("English", "english-towns"), place("Welsh", "welsh-places")];

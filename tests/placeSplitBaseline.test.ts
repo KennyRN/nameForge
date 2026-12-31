@@ -41,7 +41,7 @@ import {
 import { chooseNames, chooseSlotSource, freshSlotSources } from "../src/names/slotSentence";
 import { modulePresetContent, parseModulePreset } from "../src/presets";
 import { PLACE_SHAPE_REGIONS } from "../src/placeShapes";
-import { RecipeHost } from "../src/recipeHost";
+import { RecipeHost } from "./helpers/recipeHost";
 import { ROUTE_CULTURES } from "../src/routes/engine";
 import { generateWatersNames, WATERS_CULTURES, WATERS_DATA, type WatersModule } from "../src/waters/engine";
 import { defaultWatersState } from "../src/waters/sentence";

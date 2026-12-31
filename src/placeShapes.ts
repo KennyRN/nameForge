@@ -10,6 +10,7 @@ import { PLACE_SHAPES_FILE as data, PLACE_SHAPE_WORDS_FILE as wordData } from ".
 import { affixFormAllowed, genericAllowed, type SizeKey } from "./settlement/data";
 import regionData from "./data/place-shape-regions.json";
 import { mulberry32 } from "./markov";
+import { GENERIC_PLACE_NAMES_HISTORY_NAME, PLACE_SHAPES_HISTORY_NAME } from "./sections";
 
 // ── Weights and probabilities ───────────────────────────────────────────────
 
@@ -51,9 +52,7 @@ const PERSONAL_NAME = "personal-name";
 /** How generics are written: their bracketed Meaning (part 1) or a plain English word (part 1a). */
 export type ShapeWording = "meaning" | "plain";
 
-/** The labels recorded in generation history, one per generator. */
-export const PLACE_SHAPES_HISTORY_NAME = "place name shapes";
-export const GENERIC_PLACE_NAMES_HISTORY_NAME = "generic place name generator";
+export { GENERIC_PLACE_NAMES_HISTORY_NAME, PLACE_SHAPES_HISTORY_NAME };
 
 /** History label for a batch: the region is part of what reproduces it, so it travels with the seed. */
 export function placeShapesHistoryLabel(regionCode?: string, wording: ShapeWording = "meaning"): string {
