@@ -455,7 +455,7 @@ export interface RealmPreset {
   genre: GroupGenre;
   fantastic: Fantastic;
   namedFor: RealmNamedFor;
-  /** "homeland" or a biome id. */
+  /** "homeland", a biome id or a biome pack link "[[Salt Marshes]]". */
   biome: string;
   terrain: string;
   tone: GroupToneChoice;
@@ -499,7 +499,8 @@ function parseRealmPreset(values: Record<string, string>, body: string, fileName
       genre: pick<GroupGenre>("genre", "fantasy", (v) => ["fantasy", "modern", "scifi"].includes(v)),
       fantastic: readWorld(values.fantastic, problems),
       namedFor,
-      biome: pick("biome", "homeland", (v) => v === "homeland" || !!findBiome(v) || /^\[\[.+\]\]$/.test(v)),
+      // A pack's path is how presets were written before they linked the pack.
+      biome: pick("biome", "homeland", (v) => v === "homeland" || !!findBiome(v) || /^\[\[.+\]\]$/.test(v) || /\.md$/i.test(v)),
       terrain: pick("terrain", "any", (v) => TERRAIN_CHOICES.some((t) => t.id === v) || /^[a-z0-9-]+$/.test(v)),
       tone: pick<GroupToneChoice>("tone", "any", (v) => v === "any" || (GROUP_TONES as string[]).includes(v)),
       length: pick<RealmLength>("length", "plain", (v) => ["plain", "ceremonial"].includes(v)),
@@ -1817,7 +1818,7 @@ export interface TimePreset {
   kind: TimeKind;
   era: RouteEra;
   fantastic: Fantastic;
-  /** "homeland", a biome id or a pack path. */
+  /** "homeland", a biome id or a biome pack link "[[Salt Marshes]]". */
   biome: string;
   /** "own" or a season key. */
   start: string;
@@ -1855,7 +1856,8 @@ function parseTimePreset(values: Record<string, string>, body: string, fileName:
     kind,
     era,
     fantastic: !sensitive && world,
-    biome: pick("biome", "homeland", (v) => v === "homeland" || !!findBiome(v) || /^\[\[.+\]\]$/.test(v)),
+    // A pack's path is how presets were written before they linked the pack.
+    biome: pick("biome", "homeland", (v) => v === "homeland" || !!findBiome(v) || /^\[\[.+\]\]$/.test(v) || /\.md$/i.test(v)),
     start: pick("start", "own", (v) => v === "own" || Object.keys(TIME_SKY.seasons).includes(v)),
     words: pick<TimeWords>("words", "translated", (v) => v === "translated" || v === "loanwords"),
     tone,
@@ -1880,7 +1882,7 @@ function timePresetContent(preset: TimePreset): string {
     `kind: ${preset.kind}`,
     `era: ${preset.era}`,
     `fantastic: ${preset.fantastic}`,
-    `biome: ${preset.biome}`,
+    `biome: ${quotePlace(preset.biome)}`,
     ...(preset.timeModule === "calendar" ? [`start: ${preset.start}`, `words: ${preset.words}`] : []),
     `tone: ${preset.tone}`,
     `people: ${preset.people}`,

@@ -1467,11 +1467,11 @@ export function homelandSummary(tradition: string): string {
 }
 
 /** §18.3 details line 1: "Kin group · self-name · Tropical islands (homeland)". */
-export function tribalDetailsLine(name: TribalName): string {
+export function tribalDetailsLine(name: TribalName, biomes: BiomeCatalogue = BUILT_IN_BIOMES): string {
   const g = TRIBAL_GROUP_TYPES.find((x) => x.key === name.groupType)!;
   const short = g.label.replace(/ or .*$/, "");
   const persp = TRIBAL_DATA.perspectiveLabels[name.perspective] + (HOSTILE_PERSPECTIVES.has(name.perspective) ? ` (${name.tone})` : "");
-  const biome = findBiome(name.biome)!;
+  const biome = biomes.find(name.biome) ?? findBiome(name.biome)!;
   return `${short} · ${persp} · ${biome.label}${name.biomeMode === "homeland" ? " (homeland)" : ""}`;
 }
 

@@ -76,7 +76,8 @@ export const watersNames = (env: CoreEnv, module: WatersModule) => defineModule<
         culture: p.culture,
         kind: p.waterKind === "any" ? undefined : p.waterKind,
         ...(p.waterClass ? { kindClass: p.waterClass } : {}),
-        era: p.era,
+        // Hyperspace has no era link, so its presets run with the module's own, which its people are drawn from.
+        era: module === "hyperspaceCharts" ? defaultWatersState(module).era : p.era,
         where: p.where,
         fantastic: p.fantastic,
         region: p.region === "all" ? undefined : p.region,

@@ -25,6 +25,12 @@ async function namedDraw(name: string, folder: NoteFolder) {
   return { draw, notices, headings: (await folder.namePacks()).find((p) => p.name === name)?.headings ?? [] };
 }
 
+/** The pack a run uses: the chosen one where the folder still has it, or the first, as the sentence shows, where none was chosen. */
+async function chosenPack(pack: string | undefined, folder: NoteFolder): Promise<string | undefined> {
+  const packs = await folder.namePacks();
+  return pack ? packs.find((p) => p.name === pack)?.name : packs[0]?.name;
+}
+
 async function bynameDraw(state: BynameSentenceState, folder: NoteFolder): Promise<{ draw?: BynameOptions["draw"]; notices: string[]; packName?: string }> {
   if (state.source !== "pack") return { notices: [] };
   const name = state.pack ?? (await folder.namePacks())[0]?.name;
@@ -36,7 +42,7 @@ async function bynameDraw(state: BynameSentenceState, folder: NoteFolder): Promi
 
 async function thingDraw(state: ThingSentenceState, folder: NoteFolder): Promise<{ draw?: (rng: () => number) => string | null; notices: string[]; packName?: string }> {
   if (state.owner !== "pack") return { notices: [] };
-  const name = state.pack && (await folder.namePacks()).some((p) => p.name === state.pack) ? state.pack : undefined;
+  const name = await chosenPack(state.pack, folder);
   if (!name) return { notices: [state.pack ? `Owner pack “${state.pack}” wasn't found; placeholders used.` : "No name packs found; placeholders used."] };
   const { draw, notices, headings } = await namedDraw(name, folder);
   if (!draw) return { notices, packName: name };
@@ -56,7 +62,7 @@ async function deityDraw(state: DeitySentenceState, folder: NoteFolder): Promise
 }
 
 async function peopleDraw(state: PeopleSentenceState, folder: NoteFolder): Promise<{ draw?: (rng: () => number) => string | null; notices: string[] }> {
-  const name = state.pack && (await folder.namePacks()).some((p) => p.name === state.pack) ? state.pack : undefined;
+  const name = await chosenPack(state.pack, folder);
   if (!name) return { notices: [state.pack ? `Pack “${state.pack}” wasn't found; using the typed names.` : "No name packs found; using the typed names."] };
   const { draw, notices, headings } = await namedDraw(name, folder);
   if (!draw) return { notices };
@@ -117,8 +123,7 @@ export const peopleNames = (env: CoreEnv) => defineModule<PeopleSentenceState>(e
   id: "peoplesTongues",
   defaultState: () => ({ ...DEFAULT_PEOPLE_STATE }),
   sentence: (state, ctx) => peopleSentence(state, ctx.packs),
-  // Choosing "from a pack" leaves the pack unset, as the plugin does.
-  choose: (state, field, id, ctx) => choosePeoples(state, field as PeopleField, id, field === "source" ? [] : ctx.packs),
+  choose: (state, field, id, ctx) => choosePeoples(state, field as PeopleField, id, ctx.packs),
   sentenceText: (state, ctx) => peopleSentenceText(peopleSentence(state, ctx.packs)),
   input: {
     label: "Names to work from",
@@ -138,10 +143,10 @@ export const peopleNames = (env: CoreEnv) => defineModule<PeopleSentenceState>(e
   },
   preset: {
     suggestedName: (state) => `${PEOPLE_CULTURES.find((c) => c.key === state.culture)?.label ?? "General"} · Peoples`,
-    fields: (state) => ({
+    fields: (state, ctx) => ({
       culture: state.culture,
       peopleSource: state.source,
-      pack: state.source === "pack" ? state.pack : undefined,
+      pack: state.source === "pack" ? state.pack ?? ctx.packs[0]?.name : undefined,
       section: state.source === "pack" ? state.section ?? "" : "",
       names: parseTypedNames(state.names),
       era: state.era,
@@ -221,7 +226,7 @@ export const thingNames = (env: CoreEnv, module: ThingModule) => defineModule<Th
   id: THINGS_DATA.modules.find((m) => m.key === module)!.section as ModuleId,
   defaultState: () => ({ ...DEFAULT_THING_STATE }),
   sentence: (state, ctx) => thingSentence(module, state, ctx.packs),
-  choose: (state, field, id, ctx) => chooseThings(module, state, field as ThingField, id, field === "owner" ? [] : ctx.packs),
+  choose: (state, field, id, ctx) => chooseThings(module, state, field as ThingField, id, ctx.packs),
   sentenceText: (state, ctx) => thingSentenceText(thingSentence(module, state, ctx.packs)),
   async run(state, request, folder) {
     const guards = await folder.settlementGuards(THINGS_DATA.safeguards);
@@ -252,7 +257,7 @@ export const thingNames = (env: CoreEnv, module: ThingModule) => defineModule<Th
     suggestedName: (state) => {
       return [findThingCulture(state.culture)?.label ?? "General", findThingKind(state.kind)?.menu ?? THINGS_DATA.modules.find((m) => m.key === module)!.label].join(" · ");
     },
-    fields: (state) => ({
+    fields: (state, ctx) => ({
       thingModule: module,
       culture: state.culture,
       kind: state.kind ?? "any",
@@ -260,7 +265,7 @@ export const thingNames = (env: CoreEnv, module: ThingModule) => defineModule<Th
       fantastic: state.fantastic,
       tone: state.tone,
       people: state.people,
-      owner: state.owner === "pack" ? state.pack ?? "anyone" : state.owner,
+      owner: state.owner === "pack" ? state.pack ?? ctx.packs[0]?.name ?? "anyone" : state.owner,
       ownerSection: state.owner === "pack" ? state.section ?? "" : "",
       describe: state.describe,
     }),

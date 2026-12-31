@@ -9,6 +9,7 @@ import { SECTION_LABELS } from "../../sections";
 import { chooseTime, DEFAULT_CALENDAR_STATE, DEFAULT_SKY_STATE, normaliseTime, timeBiomeResetNotice, type TimeField, timeHistoryLabel, timeSentence, type TimeSentenceState, timeSentenceText } from "../../timesky/calendarSentence";
 import { findTimeCulture, findTimeKind, generateTimeSkyNames, TIME_SKY, timeWordBlocked } from "../../timesky/engine";
 import { defineModule, landLimits, plainItems } from "../define";
+import { homelandInPreset } from "../land";
 import type { CoreEnv } from "../types";
 
 export const eventNames = (env: CoreEnv) => defineModule<EventSentenceState>(env, {
@@ -172,20 +173,20 @@ export const timeNames = (env: CoreEnv, module: "calendar" | "sky") => defineMod
     suggestedName: (state) => {
       return [findTimeCulture(state.culture)?.label ?? "General", findTimeKind(state.kind)?.menu ?? state.kind].join(" · ");
     },
-    fields: (state) => ({
+    fields: (state, ctx) => ({
       timeModule: module,
       culture: state.culture,
       kind: state.kind,
       era: state.era,
       fantastic: state.fantastic,
-      biome: state.biome ?? "homeland",
+      biome: homelandInPreset(state.biome, ctx),
       start: state.start,
       words: state.words,
       tone: state.tone,
       people: state.people,
       series: state.series,
     }),
-    read: (parsed, ctx) => {
+    read: async (parsed, ctx, path) => {
       const p = parsed.time;
       if (!p) return undefined;
       if (p.timeModule !== module) return undefined;
@@ -194,7 +195,7 @@ export const timeNames = (env: CoreEnv, module: "calendar" | "sky") => defineMod
         kind: p.kind,
         era: p.era,
         fantastic: p.fantastic,
-        biome: p.biome === "homeland" ? undefined : p.biome,
+        biome: await ctx.folder.linkedBiome(p.biome === "homeland" ? undefined : p.biome, path),
         start: p.start,
         words: p.words,
         tone: p.tone,

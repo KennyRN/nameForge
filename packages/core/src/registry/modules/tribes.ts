@@ -38,7 +38,7 @@ export const tribalNames = (env: CoreEnv) => defineModule<TribalSentenceState>(e
       items: result.names.map((n) => {
         const also = n.alternativeNames.length > 0 ? ` Also: ${n.alternativeNames.join(" · ")}` : "";
         const echo = n.echoesReal ? " Echoes a real historical name." : "";
-        return { text: n.name, hasPlaceholder: false, etymology: `${tribalDetailsLine(n)}\n${n.origin}${also}${echo}` };
+        return { text: n.name, hasPlaceholder: false, etymology: `${tribalDetailsLine(n, catalogue)}\n${n.origin}${also}${echo}` };
       }),
       history: tribalHistoryLabel(TRIBAL_NAMES_HISTORY_NAME, state.tradition, state.biome, state.register as TribalRegister, state.terrain, (await folder.biomes()).biomes),
       notices: [...result.notices, ...guards.notices],

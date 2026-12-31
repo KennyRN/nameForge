@@ -90,3 +90,9 @@ export function landHistorySuffix(land: PlaceLand, custom: readonly Biome[], wit
 
 /** A biome as a preset writes it: its id, a link to the user's own, or nothing. */
 export const biomeInPreset = (biome: Biome | undefined): string => (biome ? (biome.custom ? `[[${biome.label}]]` : biome.id) : "");
+
+/** The same where no biome is the culture's homeland. A pack that replaces a built-in keeps the built-in's id. */
+export const homelandInPreset = (id: string | undefined, ctx: ModuleContext): string => {
+  const biome = ctx.catalogue.find(id);
+  return (biome?.custom?.overrides ? id : biomeInPreset(biome)) || "homeland";
+};

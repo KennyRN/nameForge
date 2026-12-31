@@ -613,3 +613,7 @@ The definitions are in `packages/core/src/registry/`. `tests/coreModules.test.ts
 **One deliberate change in the plugin.** The land menu in routes, buildings and monuments used to miss the user's own biomes until the sentence was next drawn. It now lists them at once. No names change.
 
 **Licences.** The generator icons are in `packages/core/src/generatorIcons.ts`, each with its set and licence. `LICENCES - Third Party` now lists every set, including those the plugin already shipped without an entry, and `corePackage.test.ts` fails if an icon's set is missing from it.
+
+### 16.10 Older faults put right after parity
+
+Recording the plugin showed four faults that were there before the package. Kenny asked for them to be fixed on 31 December 2026, once every module had been shown to match. `packages/core/CHANGELOG.md` lists them, `packages/core/tests/ownBiomesAndPacks.test.ts` holds them, and only the recorded states they touch were recorded again.

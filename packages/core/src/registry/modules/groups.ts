@@ -10,6 +10,7 @@ import { findTradition, TRIBAL_TRADITIONS } from "../../tribes/engine";
 import { generateVesselNames, moduleFunctions, VESSEL_CULTURES, type VesselModule } from "../../vessels/engine";
 import { chooseVessel, defaultVesselState, type VesselField, vesselHistory, vesselSentence, type VesselSentenceState, vesselSentenceText } from "../../vessels/sentence";
 import { defineModule, landLimits, plainItems } from "../define";
+import { homelandInPreset } from "../land";
 import type { CoreEnv, ModuleId } from "../types";
 
 export const vesselNames = (env: CoreEnv, module: VesselModule) => defineModule<VesselSentenceState>(env, {
@@ -190,14 +191,14 @@ export const realmNames = (env: CoreEnv) => defineModule<RealmSentenceState>(env
       const kind = REALM_CHARACTERS.find((c) => c.key === state.character);
       return [culture, kind ? kind.menu : SECTION_LABELS.realms].join(" · ");
     },
-    fields: (state) => ({
+    fields: (state, ctx) => ({
       culture: state.culture,
       character: state.character ?? "any",
       era: state.era,
       genre: state.genre,
       fantastic: state.fantastic,
       namedFor: state.namedFor,
-      biome: state.biome ?? "homeland",
+      biome: homelandInPreset(state.biome, ctx),
       terrain: state.terrain,
       tone: state.tone,
       length: state.length,
@@ -205,7 +206,7 @@ export const realmNames = (env: CoreEnv) => defineModule<RealmSentenceState>(env
       people: state.people,
       peoples: !!state.peoples,
     }),
-    read: (parsed) => {
+    read: async (parsed, ctx, path) => {
       const p = parsed.realm;
       if (!p) return undefined;
       return {
@@ -215,7 +216,7 @@ export const realmNames = (env: CoreEnv) => defineModule<RealmSentenceState>(env
         genre: p.genre,
         fantastic: p.fantastic,
         namedFor: p.namedFor,
-        biome: p.biome === "homeland" ? undefined : p.biome,
+        biome: await ctx.folder.linkedBiome(p.biome === "homeland" ? undefined : p.biome, path),
         terrain: p.terrain,
         tone: p.tone,
         length: p.length,
