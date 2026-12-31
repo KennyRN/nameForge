@@ -4,7 +4,7 @@ import { CULTURES, ERA_MAP, NEW_ERAS } from "./settlement.mjs";
 import { INTERSTELLAR_LIST_FARM2, INTERSTELLAR_TEMPLATES } from "../north5b/settlement.mjs";
 
 // Brief §16: {saint} reads the culture's saint list in people.json, so no era carries a saint list here.
-const people = JSON.parse(readFileSync(new URL("../../src/data/people.json", import.meta.url), "utf8")).cultures;
+const people = JSON.parse(readFileSync(new URL("../../packages/core/src/data/people.json", import.meta.url), "utf8")).cultures;
 const labels = { ...JSON.parse(readFileSync(new URL("../../scripts/tables/source/world-place-names.json", import.meta.url), "utf8")).labels, ...JSON.parse(readFileSync(new URL("../../scripts/tables/source/tier6a.json", import.meta.url), "utf8")).settlement.labels };
 const north5bLabels = JSON.parse(readFileSync(new URL("../../scripts/tables/source/north5b.json", import.meta.url), "utf8")).settlement.labels;
 /** Second pass (6c Part A §3): famous figures and foundations never name a place (a saint of a famous monastery, a vizier, a king). */

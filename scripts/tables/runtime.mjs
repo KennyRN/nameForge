@@ -1,5 +1,5 @@
 // Single tables brief §20.1: the compact runtime copy of the shapes and words tables. The source tables (pretty-printed, with ids) are what the tests and
-// reviewers read; the plugin imports this copy and the loader (src/tableData.ts, `expandRows`) puts each row back as the source holds it, without its id.
+// reviewers read; the plugin imports this copy and the loader (packages/core/src/tableData.ts, `expandRows`) puts each row back as the source holds it, without its id.
 //   - `id` is dropped.
 //   - A word whose forms are only a singular is written `sg: "Word"` instead of `forms: {sg: "Word"}`.
 //   - A key in `defaults` is left out when the row has that value.
@@ -52,6 +52,6 @@ export function expandRows(name, table) {
 export function writeRuntime(tables) {
   for (const name of ["shapes", "words"]) {
     const t = tables[name];
-    writeTable(`src/data/tables/runtime/${name}.json`, compactRows(name, t[name], `Single tables brief §20.1. The compact runtime copy of ${name}.json, written by npm run tables: no ids, singular-only forms as \`sg\`, default values left out, repeated values as indexes into \`dict\`. Do not edit by hand.`));
+    writeTable(`packages/core/src/data/tables/runtime/${name}.json`, compactRows(name, t[name], `Single tables brief §20.1. The compact runtime copy of ${name}.json, written by npm run tables: no ids, singular-only forms as \`sg\`, default values left out, repeated values as indexes into \`dict\`. Do not edit by hand.`));
   }
 }

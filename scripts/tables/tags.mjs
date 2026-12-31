@@ -1,5 +1,5 @@
 // Single tables brief §2, §3.2 and §4.2 (M1): the closed tag lists. Features come from the kinds of the shape rows, settings from the modules, and the
-// canonical eras, styles, tones and cultures from lens.json. Every tag value in the other tables must be in this file (tests/tables.test.ts).
+// canonical eras, styles, tones and cultures from lens.json. Every tag value in the other tables must be in this file (packages/core/tests/tables.test.ts).
 import { readJson } from "./lib.mjs";
 import { MODULE_SETTING } from "./shapes/build.mjs";
 import { CATEGORIES, catOfPool } from "./words/cats.mjs";
@@ -39,7 +39,7 @@ export const NEIGHBOURS = {
 const SETTING_ORDER = Object.values(MODULE_SETTING);
 
 export function buildTags({ shapes, urban = [], urbanParents = {}, poolSources, regions, roles }) {
-  const lens = readJson("src/data/lens.json");
+  const lens = readJson("packages/core/src/data/lens.json");
   const W = readJson("scripts/tables/source/wilds.json"), T = readJson("scripts/tables/source/waters.json"), P = readJson("scripts/tables/source/places.json"), B = readJson("scripts/tables/source/biomes.json"), V = readJson("scripts/tables/source/settlement-vocab.json");
   // Features: every kind, with the settings it appears in, by total shape weight; the heaviest setting is its default main one.
   const feat = new Map();

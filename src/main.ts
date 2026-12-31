@@ -2,22 +2,22 @@ import { normalizePath, Notice, Plugin, TFile } from "obsidian";
 import { BiomeEditorModal } from "./biomeEditor";
 import { NameForgeSettingTab } from "./settings";
 import { NameForgeModal, NameForgeSettings } from "./modal";
-import { DEFAULT_GENERATION_SETTINGS, parseConfiguration, writeConfiguration } from "./core/config";
+import { DEFAULT_GENERATION_SETTINGS, parseConfiguration, writeConfiguration } from "nameforge-core/internal/registry/config";
 import { ICON_MEEPLE, registerNameForgeIcons } from "./icons";
 import { folderSettingsData, legacySettingsFileCandidates, mergeFolderSettings, normalizeSettingsFolder } from "./migration";
 import { DEFAULT_NAMES_FOLDER, ensureVaultFolder, resolveNamesFolderPath } from "./paths";
 import { softConnectWithRetry } from "./hostConnectRetry";
 import { getStoryForgeHostApi } from "./storyforgeBridge";
 import { promptInstallStarterTemplates } from "./starterInstall";
-import { SAFEGUARD_TEMPLATE } from "./tribes/safeguardPacks";
-import { BYNAME_SAFEGUARD_TEMPLATE } from "./bynames/safeguardPacks";
-import { VESSEL_SAFEGUARD_TEMPLATE } from "./vessels/safeguardPacks";
-import { REALM_SAFEGUARD_TEMPLATE } from "./realms/safeguardPacks";
-import { GROUP_SAFEGUARD_TEMPLATE } from "./groups/safeguardPacks";
+import { SAFEGUARD_TEMPLATE } from "nameforge-core/internal/tribes/safeguardPacks";
+import { BYNAME_SAFEGUARD_TEMPLATE } from "nameforge-core/internal/bynames/safeguardPacks";
+import { VESSEL_SAFEGUARD_TEMPLATE } from "nameforge-core/internal/vessels/safeguardPacks";
+import { REALM_SAFEGUARD_TEMPLATE } from "nameforge-core/internal/realms/safeguardPacks";
+import { GROUP_SAFEGUARD_TEMPLATE } from "nameforge-core/internal/groups/safeguardPacks";
 import { nameTakenIn } from "./folderNames";
-import { createVocabularyPack, VOCABULARY_PACK_FILE } from "./settlement/vocabPacks";
-import { SETTLEMENT_SAFEGUARD_TEMPLATE } from "./settlement/safeguardPacks";
-import { parseKitNote } from "./settlement/kitFormat";
+import { createVocabularyPack, VOCABULARY_PACK_FILE } from "nameforge-core/internal/settlement/vocabPacks";
+import { SETTLEMENT_SAFEGUARD_TEMPLATE } from "nameforge-core/internal/settlement/safeguardPacks";
+import { parseKitNote } from "nameforge-core/internal/settlement/kitFormat";
 
 const DEFAULT_SETTINGS: NameForgeSettings = {
   namesFilePath: "",

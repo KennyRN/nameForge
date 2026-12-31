@@ -2,7 +2,7 @@
 
 import { setIcon } from "obsidian";
 import { ICON_BULLET_INSERT, ICON_CHECKLIST_INSERT, ICON_TEXT_INSERT } from "./icons";
-import { DEFAULT_TAKEOVER_INSERT_FORMAT, formatAdoptedName, TAKEOVER_INSERT_FORMATS, type TakeoverInsertFormat } from "./takeover/format";
+import { DEFAULT_TAKEOVER_INSERT_FORMAT, formatAdoptedName, TAKEOVER_INSERT_FORMATS, type TakeoverInsertFormat } from "nameforge-core/internal/takeover/format";
 
 export interface AdoptedRow { native: string; adopted: string }
 

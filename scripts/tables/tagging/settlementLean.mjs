@@ -3,7 +3,7 @@
 //  - the world cultures' templates that already name one ("Mouth of the {#river}", "{adj} Headland", "{animal} Hill") are tagged with the setting they fit, so an extra boosts them as it
 //    boosts any row (§24.2);
 //  - each world culture gains templates written for the three extras (`onlyWith`), in its own list `settlement-extras:<culture>`, which the world engine adds while one is chosen
-//    (src/world/engine.ts). They are plain English words in four forms over the culture's own adjectives, animals and trees, so cultures stay apart. Each culture takes five of each
+//    (packages/core/src/world/engine.ts). They are plain English words in four forms over the culture's own adjectives, animals and trees, so cultures stay apart. Each culture takes five of each
 //    setting's words by a fixed hash (no random draw, §29.2).
 // The British and colonial grammars lean through their generics instead (lens.json → settings.settlementLean).
 

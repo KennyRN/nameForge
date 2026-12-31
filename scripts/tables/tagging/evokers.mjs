@@ -91,15 +91,15 @@ export function dialectCultures(word) {
 
 /** Every culture key the lens knows (the distinctness list, the lens roster and the ones the tagging pass names). */
 export function allCultures(file) {
-  const lens = JSON.parse(readFileSync("src/data/lens.json", "utf8"));
+  const lens = JSON.parse(readFileSync("packages/core/src/data/lens.json", "utf8"));
   // The waters engine reads the settlement vocabulary's cultures (German is not one of them); the wild lands and places read the lens' own.
   const sv = file === "waters" ? JSON.parse(readFileSync("scripts/tables/source/settlement-vocab.json", "utf8")) : undefined;
   const vocab = sv ? new Set(sv.cultures.filter((c) => !(sv.moneyOnly ?? []).includes(c))) : undefined;
   // The route shapes name the cultures the routes engine reads; a key it has never seen would fail the culture-key test.
-  const routeKeys = file === "routes" ? new Set(JSON.parse(readFileSync("src/data/tables/shapes.json", "utf8")).shapes.filter((r) => r.list === undefined && Object.keys(r.setting)[0] === "route").flatMap((r) => (r.c ?? []).map((c) => c.replace(/^!/, "")))) : undefined;
+  const routeKeys = file === "routes" ? new Set(JSON.parse(readFileSync("packages/core/src/data/tables/shapes.json", "utf8")).shapes.filter((r) => r.list === undefined && Object.keys(r.setting)[0] === "route").flatMap((r) => (r.c ?? []).map((c) => c.replace(/^!/, "")))) : undefined;
   return [...new Set([...lens.distinctness.general, ...lens.cultures.filter((c) => c.tier !== "local" && c.key !== "english").map((c) => c.key), "general", "celtic", "norman-british", "anglo-saxon"])].filter((c) => (!vocab || vocab.has(c)) && (!routeKeys || (routeKeys.has(c) && c !== "polynesian" && c !== "andean")));
 }
-/** The words English calls land by, in the sweep's list (src/styleFaults.ts ENGLISH_LAND), and the dialect words above: a new shape whose noun is one of them is the British group's and the Norse lands' only. */
+/** The words English calls land by, in the sweep's list (packages/core/src/styleFaults.ts ENGLISH_LAND), and the dialect words above: a new shape whose noun is one of them is the British group's and the Norse lands' only. */
 export const LAND_WORDS = ["Fen", "Burn", "Beck", "Wold", "Weald", "Dale", "Fell", "Tor", "Shire", "Parish", "Mere", "Tarn", "Combe", "Howe", "Haugh", "Holm", "Moss", "Law", "Hause", "Nick"];
 /** The exclusions that keep a dialect noun to the cultures that use it; undefined for a plain noun. */
 export function dialectExclusions(noun, file) {

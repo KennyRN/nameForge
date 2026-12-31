@@ -1,5 +1,5 @@
 {
-  "$comment": "Streets and districts (docs/streets-and-districts-brief.md §5–§10, §13). Words come from settlement-vocab.json through src/settlement/vocab.ts.",
+  "$comment": "Streets and districts (docs/streets-and-districts-brief.md §5–§10, §13). Words come from settlement-vocab.json through packages/core/src/settlement/vocab.ts.",
   "version": 1,
   "any": "streets, squares and districts",
   "kinds": [

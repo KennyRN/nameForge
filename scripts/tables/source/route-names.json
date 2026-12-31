@@ -1,5 +1,5 @@
 {
-  "$comment": "Route names (docs/route-names-brief.md §4–§8, §12). Words come from settlement-vocab.json through src/settlement/vocab.ts.",
+  "$comment": "Route names (docs/route-names-brief.md §4–§8, §12). Words come from settlement-vocab.json through packages/core/src/settlement/vocab.ts.",
   "version": 1,
   "any": "routes of any kind",
   "eras": [

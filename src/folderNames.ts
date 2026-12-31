@@ -2,9 +2,9 @@
 // and biome marks brief §2). The Obsidian side: it lists and reads; the rules are in noteNames.ts.
 
 import { App, normalizePath, TFile } from "obsidian";
-import { type BiomePackSource, isBiomePackContent, resolveBiomePacks } from "./biomePacks";
-import type { Biome } from "./biomes";
-import { type NoteName, nameClash, packNameOfNote } from "./noteNames";
+import { type BiomePackSource, isBiomePackContent, resolveBiomePacks } from "nameforge-core/internal/biomePacks";
+import type { Biome } from "nameforge-core/internal/biomes";
+import { type NoteName, nameClash, packNameOfNote } from "nameforge-core/internal/noteNames";
 
 /** Every markdown note directly in the folder, by file name and `packName`. */
 export async function folderNoteNames(app: App, folder: string): Promise<NoteName[]> {

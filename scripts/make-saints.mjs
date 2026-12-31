@@ -1,11 +1,11 @@
-// Second-tier tables brief §16: writes the saint lists (scripts/saints/data.mjs) into src/data/people.json under `saints`, takes away the old "holy" tables of the
+// Second-tier tables brief §16: writes the saint lists (scripts/saints/data.mjs) into packages/core/src/data/people.json under `saints`, takes away the old "holy" tables of the
 // four cultures whose saint list replaces them, and writes the lists into docs/people-tables.md. Idempotent.
 import { readFileSync, writeFileSync } from "node:fs";
 import { CLAIMS, COLONIAL_BASE, COLONIAL_REGIONAL, COLONIAL_UNIVERSAL, LISTS, MIXES, UNIVERSAL } from "./saints/data.mjs";
 import { BYZANTINE_ANCIENT, CHECKS } from "./saints/sources.mjs";
 import { serialisePeople } from "./tier6a/peopleJson.mjs";
 
-const FILE = new URL("../src/data/people.json", import.meta.url);
+const FILE = new URL("../packages/core/src/data/people.json", import.meta.url);
 const DOC = new URL("../docs/people-tables.md", import.meta.url);
 const people = JSON.parse(readFileSync(FILE, "utf8"));
 /** The saint list is the one source for these: no "holy" table of their own. */

@@ -52,7 +52,7 @@ const shapes = ([patterns, whole]) => [...patterns.split("|").map((p) => ({ p, f
 const lists = Object.fromEntries(Object.entries(POOLS).map(([name, spec]) => [name, spec.split(";").flatMap((part, i) => part.split("|").map((w) => ({ w, ...(i > 0 ? { t: [TONES[i - 1]] } : {}), sty: SC })))]));
 
 if (process.argv[1]?.endsWith("content-groups.mjs")) {
-  const data = JSON.parse(readFileSync(new URL("../../src/data/group-names.json", import.meta.url), "utf8"));
+  const data = JSON.parse(readFileSync(new URL("../../packages/core/src/data/group-names.json", import.meta.url), "utf8"));
   const index = (module) => data.families.findIndex((f) => f.section === module);
   edit("group-names.json", (j) => {
     for (const [name, entries] of Object.entries(lists)) j.append(`lists/${name}`, entries);

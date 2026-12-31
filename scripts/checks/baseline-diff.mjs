@@ -1,6 +1,6 @@
 // Read-only diff of baseline fixtures between a git ref and the working tree, grouped by culture and module.
 //   node scripts/checks/baseline-diff.mjs [--against HEAD] [--show 3] [fixture.json ...]
-// With no files, every tests/fixtures/*.json that differs from the ref. Never writes a file. Run it before re-recording,
+// With no files, every packages/core/tests/fixtures/*.json that differs from the ref. Never writes a file. Run it before re-recording,
 // and read every culture listed: cultures outside the job should not appear.
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
@@ -10,13 +10,13 @@ const args = process.argv.slice(2);
 const flag = (name, fallback) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args.splice(i, 2)[1] : fallback; };
 const ref = flag("against", "HEAD");
 const show = Number(flag("show", "3"));
-const lens = JSON.parse(readFileSync("src/data/lens.json", "utf8"));
+const lens = JSON.parse(readFileSync("packages/core/src/data/lens.json", "utf8"));
 const cultureKeys = new Set(["general", "other"]);
 for (const c of lens.cultures) { cultureKeys.add(c.key); for (const k of c.keys ?? []) cultureKeys.add(k); }
 for (const k of Object.keys(lens.legacy ?? {})) cultureKeys.add(k);
 for (const k of Object.keys(lens.mappings ?? {})) cultureKeys.add(k);
 
-const files = args.length ? args : readdirSync("tests/fixtures").filter((f) => f.endsWith(".json")).map((f) => join("tests/fixtures", f));
+const files = args.length ? args : readdirSync("packages/core/tests/fixtures").filter((f) => f.endsWith(".json")).map((f) => join("packages/core/tests/fixtures", f));
 const entries = (data, prefix = "") => {
   // Flattens a fixture to key → JSON string, one level deep (fixtures are maps of state keys to name lists).
   if (Array.isArray(data) || typeof data !== "object" || data === null) return { [prefix || "(root)"]: JSON.stringify(data) };

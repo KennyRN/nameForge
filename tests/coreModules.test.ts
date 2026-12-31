@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { replay, type Snapshot, type SNAPSHOT_SECTIONS } from "./fixtures/coreSnapshot";
 import { CoreDriver } from "./helpers/coreDriver";
 
-const saved = JSON.parse(readFileSync("tests/fixtures/core-snapshot.json", "utf8")) as Snapshot;
+const saved = JSON.parse(readFileSync("packages/core/tests/fixtures/core-snapshot.json", "utf8")) as Snapshot;
 
 for (const [section, states] of Object.entries(saved)) {
   test(`core modules: ${section}`, async () => {

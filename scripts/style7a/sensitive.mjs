@@ -1,5 +1,5 @@
 // Brief 7a-1, the owner's decision of 29 November 2026: Polynesian, Andean and the keys that map to either hold no fantastic entry. The generators drop theirs from what they build;
-// an entry other cultures share keeps them and loses the sensitive keys. (The engines also switch fantasy off for these keys, so no shared fantastic entry reaches them: src/fantasyGate.ts.)
+// an entry other cultures share keeps them and loses the sensitive keys. (The engines also switch fantasy off for these keys, so no shared fantastic entry reaches them: packages/core/src/fantasyGate.ts.)
 const CLOSED = new Set(["polynesian", "andean", "hawaiian", "maori", "w-polynesian"]);
 
 export function closeSensitive(value, keyed = false) {

@@ -1,4 +1,4 @@
-// Second-tier tables brief §16: the saint lists (real saints only), written into src/data/people.json by scripts/make-saints.mjs.
+// Second-tier tables brief §16: the saint lists (real saints only), written into packages/core/src/data/people.json by scripts/make-saints.mjs.
 // A row is [name, weight, first era, "?"]: the first era is when a place could first be named after the saint (beatification or an established local cult);
 // "?" flags a name that isn't confirmed (it is never drawn and doesn't count towards twenty). Drafts: see docs/people-tables.md.
 

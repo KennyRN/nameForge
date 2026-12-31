@@ -1,0 +1,27 @@
+{
+  "name": "nameforge-core",
+  "version": "1.0.0",
+  "description": "nameForge's name generators, without a user interface.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./icons/*": "./icons/*",
+    "./internal/*": "./src/*.ts"
+  },
+  "files": [
+    "dist",
+    "icons",
+    "LICENCE",
+    "LICENCES - Third Party",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

@@ -1,11 +1,11 @@
 // The plugin's side of the generators' definitions (docs/nameforge-core-brief.md §4, §5): the names folder as notes, each module's choices for the session, and what its sentence reads.
 
 import { type App, normalizePath, parseYaml, stringifyYaml, TFile } from "obsidian";
-import { NoteFolder } from "./core/folder";
-import { createGenerators, type Generators } from "./core/generators";
-import type { CoreEnv, ModuleContext, ModuleDefinition, NoteRef, NotesSource } from "./core/types";
+import { NoteFolder } from "nameforge-core/internal/registry/folder";
+import { createGenerators, type Generators } from "nameforge-core/internal/registry/generators";
+import type { CoreEnv, ModuleContext, ModuleDefinition, NoteRef, NotesSource } from "nameforge-core/internal/registry/types";
 import { folderNotes } from "./folderNames";
-import type { NameForgeSection } from "./sections";
+import type { NameForgeSection } from "nameforge-core/internal/sections";
 
 const env: CoreEnv = { yaml: { parse: (text) => parseYaml(text) as unknown, stringify: (value) => stringifyYaml(value) }, extraData: [] };
 let made: Generators | undefined;

@@ -9,7 +9,7 @@ const title = (s) => s.replace(/(^|[ -])([a-z])/g, (_m, a, b) => a + b.toUpperCa
 
 // ── Own fills of the 6b–6d cultures ("Oak@ft": a word and the landscapes it is drawn in) ─────────────────────────────────────────────────
 
-/** The module biome letters of src/tier6a.ts `MODULE_BIOME` (s serves seas and charts), as settings. */
+/** The module biome letters of packages/core/src/tier6a.ts `MODULE_BIOME` (s serves seas and charts), as settings. */
 const LETTER_SETTING = { d: "desert", f: "forest", g: "grassland", w: "wetland", m: "moor", t: "mountain", c: "coast", s: "sea", a: "farmland" };
 const FILL_CAT = { trees: "tree", plants: "flora", birds: "bird", beasts: "beast", water: "creature" };
 const FILL_FILES = ["tier6b", "tier6c", "tier6d"];

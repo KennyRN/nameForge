@@ -1,11 +1,11 @@
 // Prints names of one or more worlds, by module and culture, to read by eye or to paste into a report.
 //   npm run -s check worlds-sample -- --worlds dieselpunk,cyberpunk [--modules inns] [--cultures german,chinese] [--count 6] [--seed 1]
-import "../../src/lensRosterSources";
-import "../../src/fill/batch";
-import "../../src/places/sources";
-import { probeOfferedCultures, probeSpecs } from "../../tests/fixtures/lensOffersProbe";
-import { STYLE_WORLDS, worldState } from "../../tests/helpers/probeStates";
-import lens from "../../src/data/lens.json";
+import "../../packages/core/src/lensRosterSources";
+import "../../packages/core/src/fill/batch";
+import "../../packages/core/src/places/sources";
+import { probeOfferedCultures, probeSpecs } from "../../packages/core/tests/fixtures/lensOffersProbe";
+import { STYLE_WORLDS, worldState } from "../../packages/core/tests/helpers/probeStates";
+import lens from "../../packages/core/src/data/lens.json";
 
 const args = process.argv.slice(2);
 const arg = (name: string, fallback: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : fallback; };

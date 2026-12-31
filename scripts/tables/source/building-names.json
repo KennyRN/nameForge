@@ -1,5 +1,5 @@
 {
-  "$comment": "Buildings and landmarks (docs/buildings-and-landmarks-brief.md §5, §8, §12). Words come from settlement-vocab.json through src/settlement/vocab.ts; settings' text and themes are the inn settings'.",
+  "$comment": "Buildings and landmarks (docs/buildings-and-landmarks-brief.md §5, §8, §12). Words come from settlement-vocab.json through packages/core/src/settlement/vocab.ts; settings' text and themes are the inn settings'.",
   "version": 1,
   "any": "buildings and landmarks of any kind",
   "kinds": [

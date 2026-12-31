@@ -1,7 +1,7 @@
 import { addIcon } from "obsidian";
-import { GENERATOR_ICONS, ICON_BUILDINGS, ICON_MONUMENTS } from "./generatorIcons";
+import { GENERATOR_ICONS, ICON_BUILDINGS, ICON_MONUMENTS } from "nameforge-core/internal/generatorIcons";
 
-export * from "./generatorIcons";
+export * from "nameforge-core/internal/generatorIcons";
 
 export const ICON_BUILDINGS_SVG = GENERATOR_ICONS[ICON_BUILDINGS].body;
 export const ICON_MONUMENTS_SVG = GENERATOR_ICONS[ICON_MONUMENTS].body;

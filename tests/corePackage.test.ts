@@ -5,16 +5,16 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import * as core from "../src/core/index";
-import { SECTION_ORDER } from "../src/sections";
+import * as core from "../packages/core/src/index";
+import { SECTION_ORDER } from "../packages/core/src/sections";
 import * as yaml from "../node_modules/yaml/browser/index.js";
-import { PLAIN_NOTES } from "./fixtures/coreNotes";
+import { PLAIN_NOTES } from "../packages/core/tests/fixtures/coreNotes";
 import type { Snapshot } from "./fixtures/coreSnapshot";
 
 const YAML = { parse: (text: string) => yaml.parse(text) as unknown, stringify: (value: unknown) => yaml.stringify(value) as string };
 let dir: string;
 let built: { files: string[]; startBytes: number };
-const build = (...args: string[]) => spawnSync(process.execPath, ["scripts/build-core.mjs", ...args], { encoding: "utf8" });
+const build = (...args: string[]) => spawnSync(process.execPath, ["packages/core/build.mjs", ...args], { encoding: "utf8" });
 
 before(() => {
   dir = mkdtempSync(join(tmpdir(), "nameforge-core-"));
@@ -53,7 +53,7 @@ test("the build refuses what the package may not use", () => {
 
 test("a fresh process gives the recorded names, whichever module is asked first", () => {
   // Bynames, groups, routes and vessels read what the deities and realms engines register as they load.
-  const saved = JSON.parse(readFileSync("tests/fixtures/core-snapshot.json", "utf8")) as Snapshot;
+  const saved = JSON.parse(readFileSync("packages/core/tests/fixtures/core-snapshot.json", "utf8")) as Snapshot;
   const asked = ["ships", "routeNames", "epithets", "titles", "powerFactions", "mysticOrders"] as const;
   const script = join(dir, "fresh.mjs");
   writeFileSync(join(dir, "notes.json"), JSON.stringify(PLAIN_NOTES));

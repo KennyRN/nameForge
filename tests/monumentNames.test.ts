@@ -1,8 +1,8 @@
 // Monuments and statues (docs/monuments-and-statues-brief.md §15).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SETTLEMENT_VOCAB, VOCAB_CULTURE_GROUPS, VOCAB_REGIONS, inCultureGroup } from "../src/settlement/vocab";
-import { unmarkedTownPatterns } from "../src/settlement/contextShared";
+import { SETTLEMENT_VOCAB, VOCAB_CULTURE_GROUPS, VOCAB_REGIONS, inCultureGroup } from "../packages/core/src/settlement/vocab";
+import { unmarkedTownPatterns } from "../packages/core/src/settlement/contextShared";
 import {
   MONUMENT_DATA,
   MONUMENT_KINDS,
@@ -18,19 +18,19 @@ import {
   type MonumentKind,
   type MonumentName,
   type MonumentOptions,
-} from "../src/monuments/engine";
-import { STREET_DATA, breaksStreetWords, monumentNeighbours, streetBlockSet } from "../src/streets/engine";
-import { ROUTE_CULTURES, ROUTE_ERAS, routeNorm, type RouteEra } from "../src/routes/engine";
-import { mulberry32 } from "../src/markov";
+} from "../packages/core/src/monuments/engine";
+import { STREET_DATA, breaksStreetWords, monumentNeighbours, streetBlockSet } from "../packages/core/src/streets/engine";
+import { ROUTE_CULTURES, ROUTE_ERAS, routeNorm, type RouteEra } from "../packages/core/src/routes/engine";
+import { mulberry32 } from "../packages/core/src/markov";
 import monumentData from "../scripts/tables/source/monument-names.json";
-import { BUILDING_DATA, BUILDING_KINDS } from "../src/buildings/engine";
-import { modulePresetContent, parseModulePreset, type MonumentPreset } from "../src/presets";
+import { BUILDING_DATA, BUILDING_KINDS } from "../packages/core/src/buildings/engine";
+import { modulePresetContent, parseModulePreset, type MonumentPreset } from "../packages/core/src/presets";
 import { readFileSync } from "node:fs";
-import { URBAN_SECTIONS, SECTION_GROUPS, SECTION_LABELS, SWITCHER_ORDER, historySection, MONUMENT_NAMES_HISTORY_NAME } from "../src/sections";
-import { GROUP_ICONS, SECTION_ICONS } from "../src/sectionIcons";
+import { URBAN_SECTIONS, SECTION_GROUPS, SECTION_LABELS, SWITCHER_ORDER, historySection, MONUMENT_NAMES_HISTORY_NAME } from "../packages/core/src/sections";
+import { GROUP_ICONS, SECTION_ICONS } from "../packages/core/src/sectionIcons";
 import { ICON_BUILDINGS, ICON_BUILDINGS_SVG, ICON_MONUMENTS, ICON_MONUMENTS_SVG } from "../src/icons";
-import { chooseMonument, DEFAULT_MONUMENT_STATE, monumentHistoryLabel, monumentSentence, monumentSentenceText } from "../src/monuments/sentence";
-import { parseVocabularyPack } from "../src/settlement/vocab";
+import { chooseMonument, DEFAULT_MONUMENT_STATE, monumentHistoryLabel, monumentSentence, monumentSentenceText } from "../packages/core/src/monuments/sentence";
+import { parseVocabularyPack } from "../packages/core/src/settlement/vocab";
 
 /** Names from small batches (each batch holds a word once, so big batches skew shares). */
 function many(o: Omit<MonumentOptions, "count" | "seed">, n: number, size = 10): MonumentName[] {
@@ -396,7 +396,7 @@ test("§10.5: a vocabulary pack heading for the retired monument pools is ignore
 // ── §15.12 Line-up and icons ────────────────────────────────────────────────
 
 /** The path data of the one filled path in an Iconify SVG file. */
-const pathOf = (file: string) => readFileSync(`tests/fixtures/icons/${file}`, "utf8").match(/<path fill="currentColor" d="([^"]+)"/)![1];
+const pathOf = (file: string) => readFileSync(`packages/core/tests/fixtures/icons/${file}`, "utf8").match(/<path fill="currentColor" d="([^"]+)"/)![1];
 
 test("§15.12: the urban line-up is exactly six, monuments after buildings; labels and history rows find the section", () => {
   assert.deepEqual(URBAN_SECTIONS, ["settlementNames", "streetNames", "innNames", "buildingNames", "monumentNames", "settlementKit"]);

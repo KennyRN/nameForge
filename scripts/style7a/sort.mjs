@@ -1,5 +1,5 @@
 // Style tables brief, batch 7a-1 Part C: writes the table of every fantastic entry and its style tags (scripts/style7a/tags.json and docs/style-7a.md), and the count of each
-// module's high-fantasy shapes, from the tags in src/data/. apply-tags.mjs puts the tags there, by the rules of rules.mjs.
+// module's high-fantasy shapes, from the tags in packages/core/src/data/. apply-tags.mjs puts the tags there, by the rules of rules.mjs.
 import { readFileSync, writeFileSync } from "node:fs";
 import { animalEras, ANIMALS, ORDINARY, REAL } from "./retag.mjs";
 import { FOLKLORE_5A, FOLKLORE_5B, ORDINARY_ADDED } from "./folklore.mjs";
@@ -8,7 +8,7 @@ import { content72, progress72 } from "./progress.mjs";
 import { NEAR_COPIES } from "./content-land.mjs";
 import { dataFiles, dataPath } from "../tables/source/index.mjs";
 
-const STYLES = Object.fromEntries(JSON.parse(readFileSync(new URL("../../src/data/lens.json", import.meta.url), "utf8")).styles.map((s) => [s.key, s.eras]));
+const STYLES = Object.fromEntries(JSON.parse(readFileSync(new URL("../../packages/core/src/data/lens.json", import.meta.url), "utf8")).styles.map((s) => [s.key, s.eras]));
 
 const rows = [];
 const walk = (o, file, path) => {
@@ -85,7 +85,7 @@ writeFileSync(
   [
     "# Style tables, batch 7a-1: sorting the fantastic words",
     "",
-    "Written by `scripts/style7a/sort.mjs`. The style tags are in the data: each fantastic entry of `src/data/` names its styles in `sty` (put there by `scripts/style7a/apply-tags.mjs`), and only those styles draw it.",
+    "Written by `scripts/style7a/sort.mjs`. The style tags are in the data: each fantastic entry of `packages/core/src/data/` names its styles in `sty` (put there by `scripts/style7a/apply-tags.mjs`), and only those styles draw it.",
     "",
     `${rows.length} entries carry style tags (${list.length} rows below, one for each word or pattern with its tags). An entry may count for more than one style. How they were sorted, first rule that fits:`,
     "",

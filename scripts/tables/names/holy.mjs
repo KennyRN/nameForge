@@ -2,7 +2,7 @@
 //   spirits: culture-neutral English descriptions ("the Green Spirit");
 //   non-religious: civic and virtue names ("Liberty", "Concord");
 //   descriptions: what Polynesian and Andean give on the holy dial, built from a role and a domain, never a real or translated sacred name.
-// Everything is checked against src/data/real-places.json when the tables are built.
+// Everything is checked against packages/core/src/data/real-places.json when the tables are built.
 import fs from "node:fs";
 import { readJson, root } from "../lib.mjs";
 
@@ -55,7 +55,7 @@ export function descriptions() {
 
 /** Throws on an entry that is, or is the same as, a real place, group or fictional name in real-places.json. */
 export function vetAgainstRealPlaces(entries, label) {
-  const real = readJson("src/data/real-places.json");
+  const real = readJson("packages/core/src/data/real-places.json");
   const all = new Set([...real.places, ...real.towns, ...real.groups, ...real.fiction].map((s) => s.toLowerCase()));
   for (const e of entries) {
     const bare = e.replace(/^the /i, "").toLowerCase();
@@ -85,7 +85,7 @@ export function writeHolyDoc() {
     `- **Domains:** ${DOMAINS.join(", ")}.`,
     "- **Forms:** \"the {Domain} {Role}\" (\"the Sea Ancestor\", \"the Star Elder\"), and \"the Keeper of the {Domain}\".",
     `- **Entries:** ${list.length}.`,
-    "- **Checked:** every entry against `src/data/real-places.json` (places, towns, groups and fiction) when the tables are built.",
+    "- **Checked:** every entry against `packages/core/src/data/real-places.json` (places, towns, groups and fiction) when the tables are built.",
     "",
     "## Left out",
     "",

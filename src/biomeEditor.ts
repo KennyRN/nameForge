@@ -30,11 +30,11 @@ import {
   terrainRows,
   type TerrainRow,
   terrainsKey,
-} from "./biomeEditing";
-import { type Biome, type BiomeCatalogue, biomeCatalogue, biomeChoiceId, BUILT_IN_BIOMES } from "./biomes";
+} from "nameforge-core/internal/biomeEditing";
+import { type Biome, type BiomeCatalogue, biomeCatalogue, biomeChoiceId, BUILT_IN_BIOMES } from "nameforge-core/internal/biomes";
 import { folderNotes, readBiomeFolder } from "./folderNames";
-import { sanitizePackNameForFilename } from "./nameParser";
-import { nameClash, type NoteName, phraseProblem } from "./noteNames";
+import { sanitizePackNameForFilename } from "nameforge-core/internal/nameParser";
+import { nameClash, type NoteName, phraseProblem } from "nameforge-core/internal/noteNames";
 import { ensureVaultFolder } from "./paths";
 
 export interface BiomeEditorOptions {

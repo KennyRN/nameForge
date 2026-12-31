@@ -618,7 +618,7 @@ of which appears once at the end of this section.
 - Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
 - Copyright: Font Awesome Free by @fontawesome, https://fontawesome.com. Copyright Fonticons, Inc.
 - Changes: the icons were converted to inline SVG fragments, with the background rectangle removed where present, and scaled and repositioned to fit Obsidian's 100×100 icon box. Their shapes are unchanged.
-- Used for: the advanced cogs, recipe map, vehicles, sea charts anchor, spacecraft, monument, tavern tankard, guild scales and previous-generations icons, among others (see src/generatorIcons.ts and the comments in src/icons.ts).
+- Used for: the advanced cogs, recipe map, vehicles, sea charts anchor, spacecraft, monument, tavern tankard, guild scales and previous-generations icons, among others (see packages/core/src/generatorIcons.ts and the comments in src/icons.ts).
 
 ### Röntgen
 - Author: Sergey Vartanov
@@ -626,7 +626,7 @@ of which appears once at the end of this section.
 - Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
 - Copyright: Röntgen icons by Sergey Vartanov, https://github.com/enzet/Roentgen
 - Changes: the icon was converted to an inline SVG fragment and scaled to fit Obsidian's 100×100 icon box. Its shape is unchanged.
-- Used for: the buildings and landmarks icon (city gate; see src/generatorIcons.ts).
+- Used for: the buildings and landmarks icon (city gate; see packages/core/src/generatorIcons.ts).
 
 ### Codicons
 - Author: Microsoft Corporation
@@ -650,7 +650,7 @@ of which appears once at the end of this section.
 - Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
 - Copyright: Font-GIS by Jean-Marc Viglino
 - Changes: the icon was converted to an inline SVG fragment and scaled to fit Obsidian's 100×100 icon box. Its shape is unchanged.
-- Used for: see src/generatorIcons.ts.
+- Used for: see packages/core/src/generatorIcons.ts.
 
 ### Streamline Ultimate
 - Author: Streamline
@@ -658,7 +658,7 @@ of which appears once at the end of this section.
 - Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
 - Copyright: Streamline Ultimate free icons by Streamline, https://streamlinehq.com
 - Changes: the icon was converted to an inline SVG fragment and scaled to fit Obsidian's 100×100 icon box. Its shape is unchanged.
-- Used for: see src/generatorIcons.ts.
+- Used for: see packages/core/src/generatorIcons.ts.
 
 ---
 

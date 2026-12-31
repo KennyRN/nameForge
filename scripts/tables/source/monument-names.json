@@ -1,5 +1,5 @@
 {
-  "$comment": "Monuments and statues (docs/monuments-and-statues-brief.md §5, §7, §13). Words come from settlement-vocab.json through src/settlement/vocab.ts; settings' text and themes are the inn settings'. Shapes: `s` is the site pattern (§8); `kinds` limits a shared or era shape, `kind` is a culture shape's kind.",
+  "$comment": "Monuments and statues (docs/monuments-and-statues-brief.md §5, §7, §13). Words come from settlement-vocab.json through packages/core/src/settlement/vocab.ts; settings' text and themes are the inn settings'. Shapes: `s` is the site pattern (§8); `kinds` limits a shared or era shape, `kind` is a culture shape's kind.",
   "version": 1,
   "any": "monuments and statues of any kind",
   "kinds": [

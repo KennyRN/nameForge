@@ -46,7 +46,7 @@ let poolCulturesCache;
 function poolCultures() {
   if (poolCulturesCache) return poolCulturesCache;
   const out = {};
-  for (const w of JSON.parse(readFileSync("src/data/tables/words.json", "utf8")).words) for (const p of w.pool ?? []) if (/^n[A-Z]/.test(p)) { const set = (out[p] ??= new Set()); for (const c of w.c?.length ? w.c : ["*"]) set.add(c); };
+  for (const w of JSON.parse(readFileSync("packages/core/src/data/tables/words.json", "utf8")).words) for (const p of w.pool ?? []) if (/^n[A-Z]/.test(p)) { const set = (out[p] ??= new Set()); for (const c of w.c?.length ? w.c : ["*"]) set.add(c); };
   return (poolCulturesCache = out);
 }
 /** A pool serves a kind when the two cultures the lean is measured for (and every culture without its own) have words in it; a pool without them is no pool for the kind, and its shapes would be dead. */

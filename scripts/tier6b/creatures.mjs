@@ -1,4 +1,4 @@
-// Second-tier tables brief 6b: mythic creatures of the batch's cultures (12 each at core depth), written into src/data/creatures.json.
+// Second-tier tables brief 6b: mythic creatures of the batch's cultures (12 each at core depth), written into packages/core/src/data/creatures.json.
 // An entry is "name|habitats|tone"; habitats are comma-separated. Egyptian, Ethiopian, Bantu and West African gain four each; Turkic, Mongol, Arabic and Persian have twelve of their own.
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -14,7 +14,7 @@ const MORE = {
   bantu: ["nyami nyami|water|grand", "popobawa|home|grim", "chipfalamfula|water|strange", "mngwa|forest|grim"],
   "west-african": ["obayifo|home|grim", "abada|forest|strange", "mmuo|home|strange", "iroko spirit|forest|grand"],
 };
-const FILE = new URL("../../src/data/creatures.json", import.meta.url);
+const FILE = new URL("../../packages/core/src/data/creatures.json", import.meta.url);
 const j = JSON.parse(readFileSync(FILE, "utf8"));
 const parse = (s) => {
   const [name, habitats, tone] = s.split("|");

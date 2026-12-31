@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { record, replay, type Snapshot, SNAPSHOT_SECTIONS } from "./fixtures/coreSnapshot";
 
-const FILE = "tests/fixtures/core-snapshot.json";
+const FILE = "packages/core/tests/fixtures/core-snapshot.json";
 const capture = process.env.CAPTURE_CORE_SNAPSHOT;
 const saved: Snapshot = capture !== "1" && existsSync(FILE) ? (JSON.parse(readFileSync(FILE, "utf8")) as Snapshot) : {};
 

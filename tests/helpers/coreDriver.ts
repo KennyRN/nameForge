@@ -1,10 +1,10 @@
 // Drives the package's own definitions the way the plugin's modal is driven (headlessModal.ts), so that the regression snapshot can be replayed against either.
 // It draws what a host would draw, no more: segments as links, choices as menu entries, results as lines.
 import * as yaml from "../../node_modules/yaml/browser/index.js";
-import { createGenerators, type Generators } from "../../src/core/generators";
-import type { GenerateResult, ModuleContext, ModuleDefinition, NotesSource, SentenceLink } from "../../src/core/types";
+import { createGenerators, type Generators } from "../../packages/core/src/registry/generators";
+import type { GenerateResult, ModuleContext, ModuleDefinition, NotesSource, SentenceLink } from "../../packages/core/src/registry/types";
 import { renderContents } from "../../src/contents/view";
-import type { NameForgeSection } from "../../src/sections";
+import type { NameForgeSection } from "../../packages/core/src/sections";
 import type { MenuItem } from "../stubs/obsidian";
 import { FakeElement } from "./fakeDom";
 import { FakeVault, leaves, NAMES_FOLDER, type Run } from "./headlessModal";

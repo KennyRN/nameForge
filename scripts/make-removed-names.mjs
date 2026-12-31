@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { serialisePeople } from "./tier6a/peopleJson.mjs";
 
 const GONE = "Lalibela";
-const FILE = new URL("../src/data/people.json", import.meta.url);
+const FILE = new URL("../packages/core/src/data/people.json", import.meta.url);
 const people = JSON.parse(readFileSync(FILE, "utf8"));
 /** Where a list would fall below its minimum without the name, another takes its place and weight. */
 const STAND_IN = { regnalMale: "Amda Seyon", holy: "Libanos" };

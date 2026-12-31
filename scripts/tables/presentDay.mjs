@@ -1,6 +1,6 @@
 // Present-day words and the steam age (docs/single-tables-brief.md §49). A list of the batch 5a–6d content gives the steam age and the modern era one tag between them ("ST-MO"), so
 // the words of the motor car, the wireless and the package holiday were read in the steam age too. This is the one place that says which words those are: the
-// generators (make-north5a, north5b/modules) take every era before the modern one off them, and tests/presentDay.test.ts holds every table to it.
+// generators (make-north5a, north5b/modules) take every era before the modern one off them, and packages/core/tests/presentDay.test.ts holds every table to it.
 //
 // The line is about 1914. A word stays in the steam age where the thing was there: railways, telegraphs, oilfields, tourists, hill stations, yachts, trawlers, dams, tenements, seaside piers.
 

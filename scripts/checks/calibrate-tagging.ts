@@ -3,12 +3,12 @@
 //   npm run check calibrate-tagging      (then npm run tables, and again until it prints nothing to change)
 import { buildConfig } from "../tables/config/build.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
-import { generateAny, withPlanHook } from "../../tests/helpers/generate";
+import { generateAny, withPlanHook } from "../../packages/core/tests/helpers/generate";
 import { MODULES, SECOND_CULTURE, SKIP_KINDS, POLITICAL_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS } from "../tables/tagging/evokers.mjs";
 import { inModule, kindOfRow, kindsOf, kindsOfRow, targetKinds } from "../tables/tagging/share.mjs";
 import { SHAPE_SHARE } from "../tables/tagging/newShapes.mjs";
 
-const load = (n: string) => JSON.parse(readFileSync(`src/data/tables/${n}.json`, "utf8"));
+const load = (n: string) => JSON.parse(readFileSync(`packages/core/src/data/tables/${n}.json`, "utf8"));
 const shapes = load("shapes").shapes as { p: string; kind?: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; list?: number; c?: string[] }[];
 const tags = load("tags") as { neighbours: Record<string, string[]> };
 const config = buildConfig();

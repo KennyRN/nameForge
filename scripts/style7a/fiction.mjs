@@ -1,4 +1,4 @@
-// Style tables brief §5.4: the fiction section of src/data/real-places.json. Famous invented races, places, ships, factions, planets, species and things from novels, films, television
+// Style tables brief §5.4: the fiction section of packages/core/src/data/real-places.json. Famous invented races, places, ships, factions, planets, species and things from novels, films, television
 // and games, which no fixed name or fill may be. Generic genre words (elf, dwarf, orc, starship, android) are not on it. Idempotent: node scripts/style7a/fiction.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -14,7 +14,7 @@ const GROUPS = {
 };
 const NAMES = [...new Set(Object.values(GROUPS).flatMap((g) => g.split("|")))];
 
-const FILE = new URL("../../src/data/real-places.json", import.meta.url);
+const FILE = new URL("../../packages/core/src/data/real-places.json", import.meta.url);
 const text = readFileSync(FILE, "utf8");
 const data = JSON.parse(text);
 const block = ` "fiction": [\n${NAMES.map((n) => `  ${JSON.stringify(n)}`).join(",\n")}\n ]`;

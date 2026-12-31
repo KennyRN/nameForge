@@ -2,7 +2,7 @@
 // The four old region views are what the engines read once the batch columns are merged in (wilds, places, waters, routes) and the three biome views.
 import { readJson } from "../lib.mjs";
 
-/** `mergeRegionColumns` of src/northData.ts, repeated here so that the build does not read engine code. */
+/** `mergeRegionColumns` of packages/core/src/northData.ts, repeated here so that the build does not read engine code. */
 const merge = (base, cols, extra) => {
   const out = {};
   for (const [tag, row] of Object.entries(base)) out[tag] = { ...row, ...(cols?.[tag] ?? {}) };

@@ -1,14 +1,14 @@
 import { type App, type Editor, Menu, type MenuItem, Modal, normalizePath, Notice, setIcon, TFile, type TFolder } from "obsidian";
-import { AGEING_INSERT_FORMATS, type AgeingInsertFormat, DEFAULT_AGEING_INSERT_FORMAT, formatAgedName, TRAIL_SEPARATOR } from "./ageing/format";
+import { AGEING_INSERT_FORMATS, type AgeingInsertFormat, DEFAULT_AGEING_INSERT_FORMAT, formatAgedName, TRAIL_SEPARATOR } from "nameforge-core/internal/ageing/format";
 import { BiomeEditorModal } from "./biomeEditor";
-import { addEditBiomesItem } from "./biomeMenus";
-import { type Biome, biomeCatalogue } from "./biomes";
-import type { Contents } from "./contents/engine";
+import { addEditBiomesItem } from "nameforge-core/internal/biomeMenus";
+import { type Biome, biomeCatalogue } from "nameforge-core/internal/biomes";
+import type { Contents } from "nameforge-core/internal/contents/engine";
 import { renderContents } from "./contents/view";
-import { type Configuration, historyTimestamp, MAX_HISTORY_ENTRIES, parseSeedInput } from "./core/config";
-import { packTypeIconId } from "./core/packIcons";
-import type { PickerEntry, PickerType } from "./core/picker";
-import type { GeneratedItem, GenerateRequest, GenerateResult, ModuleContext, SentenceLink } from "./core/types";
+import { type Configuration, historyTimestamp, MAX_HISTORY_ENTRIES, parseSeedInput } from "nameforge-core/internal/registry/config";
+import { packTypeIconId } from "nameforge-core/internal/registry/packIcons";
+import type { PickerEntry, PickerType } from "nameforge-core/internal/registry/picker";
+import type { GeneratedItem, GenerateRequest, GenerateResult, ModuleContext, SentenceLink } from "nameforge-core/internal/registry/types";
 import { EnterFolderPathModal } from "./folderModal";
 import { folderNoteNames, folderNotes, readBiomeFolder } from "./folderNames";
 import {
@@ -17,29 +17,29 @@ import {
   ICON_SEED_COPY, ICON_SEED_LOCK, ICON_TEXT_INSERT,
 } from "./icons";
 import { renderLoading, waitForPaint, waitForTask } from "./loading";
-import { extractNamesFromMarkdown } from "./markov";
+import { extractNamesFromMarkdown } from "nameforge-core/internal/markov";
 import { ModuleHost } from "./moduleHost";
 import {
   createCompoundNamesFileContent, createMixNamesFileContent, createNamesFileContent, isCompoundPack, isValidNamePackContent, type MixPackIndexEntry, type MixSourceRef, packNameFromBody,
   parseNamesFileContent, parseTemplateFields, type PlaceGenerator, sanitizePackNameForFilename,
-} from "./nameParser";
-import { clashMessage, folderNameProblems, nameClash, nameProblem, newNameProblem, type NoteName } from "./noteNames";
+} from "nameforge-core/internal/nameParser";
+import { clashMessage, folderNameProblems, nameClash, nameProblem, newNameProblem, type NoteName } from "nameforge-core/internal/noteNames";
 import {
   type CompoundGenerator, type CompoundPart, type CompoundPartGenerator, type CompoundUse, COMPOUND_USE_PHRASES, COMPOUND_USES, compoundPartData, compoundPartFromText, partIsBreakdown,
   serialiseCompoundPart,
-} from "./packs/compound";
-import { type PlacePartKeys, placePartKeys } from "./packs/placeParts";
-import { parseNameSections, shortBreakdownLists, shortListsSaveNotice } from "./packs/sections";
+} from "nameforge-core/internal/packs/compound";
+import { type PlacePartKeys, placePartKeys } from "nameforge-core/internal/packs/placeParts";
+import { parseNameSections, shortBreakdownLists, shortListsSaveNotice } from "nameforge-core/internal/packs/sections";
 import { DEFAULT_NAMES_FOLDER, ensureVaultFolder, resolveNamesFolderPath } from "./paths";
-import { GENERIC_PLACE_NAMES_HISTORY_NAME } from "./placeShapes";
+import { GENERIC_PLACE_NAMES_HISTORY_NAME } from "nameforge-core/internal/placeShapes";
 import { confirmReplace, PresetSaveModal } from "./presetModal";
-import { GROUP_ICONS, SECTION_ICONS } from "./sectionIcons";
-import { GROUP_LABELS, historySection, type NameForgeSection, SECTION_GROUPS, SECTION_LABELS, type SectionGroup, sectionGroup, SWITCHER_ORDER } from "./sections";
-import type { Kit, KitSectionKey } from "./settlement/kit";
-import { freeNotePath, kitMarkdown, kitNoteContent, type KitNoteSettings } from "./settlement/kitFormat";
-import { chooseKit } from "./settlement/kitSentence";
+import { GROUP_ICONS, SECTION_ICONS } from "nameforge-core/internal/sectionIcons";
+import { GROUP_LABELS, historySection, type NameForgeSection, SECTION_GROUPS, SECTION_LABELS, type SectionGroup, sectionGroup, SWITCHER_ORDER } from "nameforge-core/internal/sections";
+import type { Kit, KitSectionKey } from "nameforge-core/internal/settlement/kit";
+import { freeNotePath, kitMarkdown, kitNoteContent, type KitNoteSettings } from "nameforge-core/internal/settlement/kitFormat";
+import { chooseKit } from "nameforge-core/internal/settlement/kitSentence";
 import { TakeoverView } from "./takeoverView";
-import { builtinTemplates, templateNameCount, templatePartTexts, templateText, type TemplateType, templateTypeFor } from "./templates";
+import { builtinTemplates, templateNameCount, templatePartTexts, templateText, type TemplateType, templateTypeFor } from "nameforge-core/internal/templates";
 import { HyperspaceGuideModal } from "./waters/guide";
 
 /** The kinds of name pack, apart from recipes and presets. */
@@ -987,7 +987,7 @@ export class NameForgeModal extends Modal {
     }
   }
 
-  // ── A place with its contents (single tables brief §8; the work is in src/contents) ──
+  // ── A place with its contents (single tables brief §8; the work is in packages/core/src/contents) ──
 
   private showContents(contents: Contents) {
     if (!this.resultsEl) return;

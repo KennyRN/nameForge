@@ -1,4 +1,4 @@
-// Batch 5b: keeps docs/vocabulary-pools.md and src/coverageReaders.ts in step with the pools the batch adds (`nb…`, one noun pool per module kind and one region pool per module).
+// Batch 5b: keeps docs/vocabulary-pools.md and packages/core/src/coverageReaders.ts in step with the pools the batch adds (`nb…`, one noun pool per module kind and one region pool per module).
 import { readFileSync, writeFileSync } from "node:fs";
 import { MODULES } from "./modules.mjs";
 
@@ -17,10 +17,10 @@ if (last5a === undefined) throw new Error("vocabulary-pools.md: no 5a pool rows 
 kept.splice(last5a + 1, 0, ...rows.map(([p, holds, readers]) => `| \`${p}\` | ${holds} | x, e, t, c, h | ${readers} |`));
 writeFileSync(docPath, kept.join("\n"));
 
-const rdPath = new URL("../../src/coverageReaders.ts", import.meta.url);
+const rdPath = new URL("../../packages/core/src/coverageReaders.ts", import.meta.url);
 const src = readFileSync(rdPath, "utf8").split("\n").filter((l) => !/^  "nb[A-Z]/.test(l) && !l.includes("Northern Europe brief 5b: the signature words"));
 const at = src.findIndex((l) => l.startsWith('  "direction":'));
 if (at < 0) throw new Error("coverageReaders.ts: marker not found");
 src.splice(at, 0, "  // Northern Europe brief 5b: the signature words of the cultures in the batch modules.", ...rows.map(([p, , readers]) => `  "${p}": "${readers}",`));
 writeFileSync(rdPath, src.join("\n"));
-console.log("patched docs/vocabulary-pools.md and src/coverageReaders.ts:", rows.length, "pools");
+console.log("patched docs/vocabulary-pools.md and packages/core/src/coverageReaders.ts:", rows.length, "pools");

@@ -1,5 +1,5 @@
 {
-  "$comment": "Shared settlement vocabulary (docs/route-names-brief.md §3, §6). Read through src/settlement/vocab.ts; vocabulary packs add to these pools. Every pool is listed in docs/vocabulary-pools.md.",
+  "$comment": "Shared settlement vocabulary (docs/route-names-brief.md §3, §6). Read through packages/core/src/settlement/vocab.ts; vocabulary packs add to these pools. Every pool is listed in docs/vocabulary-pools.md.",
   "version": 1,
   "eras": ["AN", "MD", "EM", "ST", "MO", "NF", "IS"],
   "cultures": ["general", "anglo-saxon", "norse", "celtic", "norman-british", "roman", "greek-byzantine", "slavic", "steppe", "arabic-persian", "indian", "chinese", "japanese", "korean", "egyptian", "ethiopian", "bantu", "west-african", "aztec", "maya", "polynesian", "andean", "french", "dutch", "iberian", "american", "italian", "spanish", "portuguese", "greek", "byzantine", "turkic", "mongol", "arabic", "persian"],

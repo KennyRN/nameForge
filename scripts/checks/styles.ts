@@ -1,11 +1,11 @@
 // Batch 7b (style tables brief §7): how far the two future worlds, and the cultures within one of them, repeat each other. For self-checks before a report:
 //   npm run check styles -- --seeds 1-10 [--modules eventNames,epithets] [--worlds steam]
 // `--worlds steam` (batch 7c) measures steampunk against the realistic steam age in the same way.
-// `--worlds dieselpunk,present-day` (batch 7d) measures any two worlds of tests/helpers/probeStates.ts.
+// `--worlds dieselpunk,present-day` (batch 7d) measures any two worlds of packages/core/tests/helpers/probeStates.ts.
 // Prints, by module: the share of space opera's names that science fiction also gives at the same seed, for the worst cultures (limit 25%); and, under each style, the pairs of
 // core-depth cultures over the style limits (40%, listed siblings 60%).
-import { measureStyle, overlap, STYLE_WORLDS, type Measured } from "../../tests/helpers/probeStates";
-import lens from "../../src/data/lens.json";
+import { measureStyle, overlap, STYLE_WORLDS, type Measured } from "../../packages/core/tests/helpers/probeStates";
+import lens from "../../packages/core/src/data/lens.json";
 
 const args = process.argv.slice(2);
 const arg = (name: string, fallback: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : fallback; };

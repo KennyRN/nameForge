@@ -46,7 +46,7 @@ export const MEDITERRANEAN6 = ["french", "spanish", "portuguese", "italian", "ro
 export const GERMANIC6 = ["dutch", "slavic"];
 const LABEL6 = { french: "French", spanish: "Spanish", portuguese: "Portuguese", italian: "Italian", roman: "Roman", greek: "Greek", byzantine: "Byzantine", iberian: "Iberian", "greek-byzantine": "Greek and Byzantine", dutch: "Dutch", slavic: "Slavic" };
 function patch6a() {
-  const tribal = read("src/data/tribal-names.json");
+  const tribal = read("packages/core/src/data/tribal-names.json");
   if (!tribal.traditions.some((t) => t.key === "french")) {
     for (const key of [...MEDITERRANEAN6, ...GERMANIC6]) {
       const from = tribal.traditions.find((t) => t.key === (GERMANIC6.includes(key) ? "germanic" : "mediterranean"));
@@ -69,13 +69,13 @@ function patch6a() {
     }
   };
   spread6(tribal);
-  write("src/data/tribal-names.json", tribal, 1);
-  const group = read("src/data/group-names.json");
+  write("packages/core/src/data/tribal-names.json", tribal, 1);
+  const group = read("packages/core/src/data/group-names.json");
   spread6(group);
-  write("src/data/group-names.json", group, 1);
-  const lens = read("src/data/lens.json");
+  write("packages/core/src/data/group-names.json", group, 1);
+  const lens = read("packages/core/src/data/lens.json");
   for (const key of [...MEDITERRANEAN6, ...GERMANIC6]) if (!lens.mappings.cultures.tribal[key]) lens.mappings.cultures.tribal[key] = { lens: [key], weights: [[key, 1]] };
-  write("src/data/lens.json", lens, 1);
+  write("packages/core/src/data/lens.json", lens, 1);
 }
 
 
@@ -97,7 +97,7 @@ export const TRIBAL6B = {
 };
 const TRIBAL6B_KEYS = Object.keys(TRIBAL6B);
 function patch6b() {
-  const tribal = read("src/data/tribal-names.json");
+  const tribal = read("packages/core/src/data/tribal-names.json");
   if (!tribal.traditions.some((t) => t.key === "turkic")) {
     for (const [key, spec] of Object.entries(TRIBAL6B)) {
       const { base, ...own } = spec;
@@ -117,18 +117,18 @@ function patch6b() {
     }
   };
   spread6b(tribal);
-  write("src/data/tribal-names.json", tribal, 1);
-  const group = read("src/data/group-names.json");
+  write("packages/core/src/data/tribal-names.json", tribal, 1);
+  const group = read("packages/core/src/data/group-names.json");
   spread6b(group);
-  write("src/data/group-names.json", group, 1);
-  const lens = read("src/data/lens.json");
+  write("packages/core/src/data/group-names.json", group, 1);
+  const lens = read("packages/core/src/data/lens.json");
   for (const key of TRIBAL6B_KEYS) if (!lens.mappings.cultures.tribal[key]) lens.mappings.cultures.tribal[key] = { lens: [key], weights: [[key, 1]] };
-  write("src/data/lens.json", lens, 1);
+  write("packages/core/src/data/lens.json", lens, 1);
 }
 
 export function patchData() {
   // ── tribal-names.json
-  const tribal = read("src/data/tribal-names.json");
+  const tribal = read("packages/core/src/data/tribal-names.json");
   if (!tribal.traditions.some((t) => t.key === "english")) {
     for (const [key, spec] of Object.entries(TRADITIONS)) {
       const { base, ...own } = spec;
@@ -137,15 +137,15 @@ export function patchData() {
     }
   }
   spread(tribal);
-  write("src/data/tribal-names.json", tribal, 1);
+  write("packages/core/src/data/tribal-names.json", tribal, 1);
 
   // ── group-names.json
-  const group = read("src/data/group-names.json");
+  const group = read("packages/core/src/data/group-names.json");
   spread(group);
-  write("src/data/group-names.json", group, 1);
+  write("packages/core/src/data/group-names.json", group, 1);
 
   // ── lens.json
-  const lens = read("src/data/lens.json");
+  const lens = read("packages/core/src/data/lens.json");
   const maps = lens.mappings.cultures;
   for (const key of NEW) maps.tribal[key] = { lens: [key], weights: [[key, 1]] };
   if (!maps.tribal.celtic.lens.includes("celtic")) maps.tribal.celtic.lens.push("celtic");
@@ -156,7 +156,7 @@ export function patchData() {
   for (const m of ["ships", "aircraft", "landVehicles"]) lens.modules[m].cultures = "vehicle5c";
   // Spacecraft is left to the style tables brief: its roster and mapping stay the thirty-four.
   lens.modules.spacecraft.sentence.roster = "vesselSpace";
-  write("src/data/lens.json", lens, 1);
+  write("packages/core/src/data/lens.json", lens, 1);
   patch6a();
   patch6b();
 }

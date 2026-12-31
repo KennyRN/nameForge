@@ -1,4 +1,4 @@
-// Northern Europe tables brief, batch 5c: writes src/data/north5c.json and docs/northern-europe-5c.md from the authored content in
+// Northern Europe tables brief, batch 5c: writes packages/core/src/data/north5c.json and docs/northern-europe-5c.md from the authored content in
 // scripts/north5c/. Run with `node scripts/make-north5c.mjs`. The output is generated: edit the content, not the JSON.
 import { readFileSync, writeFileSync } from "node:fs";
 const STONE_CIRCLES = new Set(["welsh", "scottish", "irish", "cornish", "english", "norman-british", "anglo-saxon", "french", "scandinavian", "celtic"]);
@@ -112,7 +112,7 @@ function readTagEras(t) {
   return ERAS.slice(from, (m[2] ? ERAS.indexOf(m[2]) : from) + 1);
 }
 // Titles are drawn for men and for women: no word of theirs may be a rank form that has a sex (Duke, Duchess, Lord, King…).
-const bynames = JSON.parse(readFileSync(new URL("../src/data/bynames.json", import.meta.url), "utf8"));
+const bynames = JSON.parse(readFileSync(new URL("../packages/core/src/data/bynames.json", import.meta.url), "utf8"));
 const SEXED = new Set(Object.values(bynames.ranks).flat().filter((e) => !(e.m && e.f && e.m === e.f)).flatMap((e) => [e.m, e.f].filter(Boolean)).flatMap((f) => f.toLowerCase().split(/[ -]/)));
 for (const w of ["of", "the", "and", "to"]) SEXED.delete(w);
 for (const [module, byCulture] of Object.entries(WORDS)) {
@@ -200,7 +200,7 @@ const out = {
   modules,
   native: N.NATIVE,
 };
-writeFileSync(new URL("../src/data/north5c.json", import.meta.url), `${JSON.stringify(out)}\n`);
+writeFileSync(new URL("../packages/core/src/data/north5c.json", import.meta.url), `${JSON.stringify(out)}\n`);
 
 const md = [];
 md.push("# Northern Europe tables: batch 5c\n");
@@ -229,4 +229,4 @@ for (const [module, byCulture] of Object.entries(N.NATIVE)) for (const [culture,
 md.push("\n## Loanwords (rule 4)\n");
 md.push("Dictionary words kept as English: Hanse, Landsknecht, Jaeger, Hussar, Grenadier, Coracle, Curragh, Hooker, Drifter, Lugger, Gig, Pooka, Banshee, Leprechaun, Kelpie, Selkie, Kobold, Nixie, Pisky, Claymore, Targe, Dirk, Plaid, Reiver, Kern, Gallowglass, Tolbooth, Stannary, Skald, Jarl, Thane, Landgrave, Margrave, Burgrave, Burgomaster, Zeppelin, Steelyard, Loch, Strath, Glen, Fjord, Skerry, Fell, Wold, Weald, Brogue, Doric. Each is looked up in `docs/loanwords.md`.\n");
 writeFileSync(new URL("../docs/northern-europe-5c.md", import.meta.url), `${md.join("\n")}\n`);
-console.log("wrote src/data/north5c.json", Object.keys(modules).length, "modules");
+console.log("wrote packages/core/src/data/north5c.json", Object.keys(modules).length, "modules");

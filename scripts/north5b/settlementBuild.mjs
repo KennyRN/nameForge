@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { CULTURES, INTERSTELLAR_LIST_FARM2, INTERSTELLAR_TEMPLATES, NORSE_REGIONS } from "./settlement.mjs";
 
-const people = JSON.parse(readFileSync(new URL("../../src/data/people.json", import.meta.url), "utf8")).cultures;
+const people = JSON.parse(readFileSync(new URL("../../packages/core/src/data/people.json", import.meta.url), "utf8")).cultures;
 const pick = (culture, key, n) => people[culture].historic[key].filter((e) => !e[2]).slice(0, n).map((e) => e[0]);
 const saints = (culture) => {
   const free = pick(culture, "holy", 14);

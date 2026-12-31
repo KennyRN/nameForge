@@ -3,7 +3,7 @@
 // The browser build is an ES module, which the test bundle needs.
 import * as yaml from "../../node_modules/yaml/browser/index.js";
 import { NameForgeModal, type NameForgeSettings } from "../../src/modal";
-import { type NameForgeSection, RETIRED_SECTIONS } from "../../src/sections";
+import { type NameForgeSection, RETIRED_SECTIONS } from "../../packages/core/src/sections";
 import { headless, type MenuItem, TFile, TFolder } from "../stubs/obsidian";
 import { FakeElement } from "./fakeDom";
 

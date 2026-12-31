@@ -1,10 +1,10 @@
 // nameforge-core brief §13.1: what every module of the plugin gives today, taken through the plugin's own modal (tests/helpers/headlessModal.ts) before the generators move into packages/core.
 // `record` walks each module's sentence, choosing from its real menus, and keeps each choice made; `replay` makes the same choices again, so a new choice in a menu does not shift the walk.
-import { mulberry32 } from "../../src/markov";
-import { RETIRED_SECTIONS, SECTION_ORDER, type NameForgeSection } from "../../src/sections";
+import { mulberry32 } from "../../packages/core/src/markov";
+import { RETIRED_SECTIONS, SECTION_ORDER, type NameForgeSection } from "../../packages/core/src/sections";
 import type { MenuItem } from "../stubs/obsidian";
 import { Headless, type Run } from "../helpers/headlessModal";
-import { GUARDED_NOTES, PLAIN_NOTES } from "./coreNotes";
+import { GUARDED_NOTES, PLAIN_NOTES } from "../../packages/core/tests/fixtures/coreNotes";
 
 /** One choice: the link by its place in the sentence, its words, and the menu entry picked. */
 export interface Pick { link: number; from: string; to: string; nth: number }

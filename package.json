@@ -3,10 +3,13 @@
   "version": "2.0.0",
   "description": "Break a list of names into a schema and generate new names, inside Obsidian.",
   "main": "main.js",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "check": "node scripts/checks/run.mjs",
     "dev": "node esbuild.config.mjs",
-    "build": "node esbuild.config.mjs production",
+    "build": "npm run build -w nameforge-core && node esbuild.config.mjs production",
     "test": "node scripts/run-tests.mjs",
     "offers": "node scripts/make-lens-offers.mjs",
     "coverage": "node scripts/coverage.mjs",
@@ -17,6 +20,7 @@
   "devDependencies": {
     "@types/node": "^20.11.0",
     "esbuild": "^0.21.5",
+    "nameforge-core": "*",
     "obsidian": "^1.13.1",
     "typescript": "^5.4.5",
     "yaml": "^2.9.1"

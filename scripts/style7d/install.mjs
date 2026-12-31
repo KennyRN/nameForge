@@ -222,7 +222,7 @@ if (process.argv[1]?.endsWith("install.mjs")) {
     });
     edit("inn-names.json", (j) => each(s.urban.inns, (name, names) => j.append("fantastic", own("inns", name, names, { kinds: [name], house: false }))));
     for (const module of ["buildings", "monuments"]) edit(module === "buildings" ? "building-names.json" : "monument-names.json", (j) => each(s.urban[module], (name, names) => j.append(`kindShapes/${name}`, own(module, name, names, {}, { self: true }))));
-    const data = JSON.parse(readFileSync(new URL("../../src/data/group-names.json", import.meta.url), "utf8"));
+    const data = JSON.parse(readFileSync(new URL("../../packages/core/src/data/group-names.json", import.meta.url), "utf8"));
     edit("group-names.json", (j) => {
       each(k.pools(PLACE), (n, list) => j.list(n, list));
       for (const [module, types] of Object.entries(s.groups)) {

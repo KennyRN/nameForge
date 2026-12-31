@@ -1,9 +1,9 @@
 // A place with its contents, on screen (docs/single-tables-brief.md §8.6). The page is built with the element helpers Obsidian adds, but nothing is imported from it: icons and text come in
 // through `ContentsViewHost`.
 
-import { type Contents, contentsGroups, rerollAll, rerollAnchor, rerollItem, rerollRest, setAnchor, togglePin } from "./engine";
+import { type Contents, contentsGroups, rerollAll, rerollAnchor, rerollItem, rerollRest, setAnchor, togglePin } from "nameforge-core/internal/contents/engine";
 
-export * from "./inputs";
+export * from "nameforge-core/internal/contents/inputs";
 
 export interface ContentsViewHost {
   setIcon(el: HTMLElement, icon: string): void;

@@ -1,11 +1,11 @@
-// Second-tier tables brief 6c §B1: rewrites the people tables of Indian, Chinese, Japanese and Korean in src/data/people.json (ordinary names lead, famous figures flagged and last, no gods), and writes a section of docs/people-tables.md. Content: scripts/tier6c/people-data.mjs. Idempotent.
+// Second-tier tables brief 6c §B1: rewrites the people tables of Indian, Chinese, Japanese and Korean in packages/core/src/data/people.json (ordinary names lead, famous figures flagged and last, no gods), and writes a section of docs/people-tables.md. Content: scripts/tier6c/people-data.mjs. Idempotent.
 // (older header follows)
 // already there (Egyptian, Ethiopian, Bantu, West African) and updates `resolve`, and writes a section of docs/people-tables.md. Content: scripts/tier6b/people-data.mjs. Idempotent.
 import { readFileSync, writeFileSync } from "node:fs";
 import { AMERICAN, ANDEAN, AZTEC, MAYA, POLYNESIAN } from "./tier6d/people-data.mjs";
 import { serialisePeople } from "./tier6a/peopleJson.mjs";
 
-const FILE = new URL("../src/data/people.json", import.meta.url);
+const FILE = new URL("../packages/core/src/data/people.json", import.meta.url);
 const DOC = new URL("../docs/people-tables.md", import.meta.url);
 const people = JSON.parse(readFileSync(FILE, "utf8"));
 /** The first ten names by weight of each table before this rewrite (taken from commit 54a1050). */

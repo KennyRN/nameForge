@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { NEW_ERAS } from "./settlement.mjs";
 
-const people = JSON.parse(readFileSync(new URL("../../src/data/people.json", import.meta.url), "utf8")).cultures;
+const people = JSON.parse(readFileSync(new URL("../../packages/core/src/data/people.json", import.meta.url), "utf8")).cultures;
 const labels = {
   ...JSON.parse(readFileSync(new URL("../../scripts/tables/source/world-place-names.json", import.meta.url), "utf8")).labels,
   ...JSON.parse(readFileSync(new URL("../../scripts/tables/source/tier6a.json", import.meta.url), "utf8")).settlement.labels,

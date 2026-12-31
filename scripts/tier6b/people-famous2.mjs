@@ -1,8 +1,8 @@
 // Second pass (brief §12 §4): famous figures (rulers, prophets, imams, legendary kings) that stood unflagged at the head of a list are replaced by ordinary attested names, or flagged (held to a fifth).
-// Applied to src/data/people.json with the layout the file has; run again without effect.
+// Applied to packages/core/src/data/people.json with the layout the file has; run again without effect.
 import { readFileSync, writeFileSync } from "node:fs";
 import { serialisePeople } from "../tier6a/peopleJson.mjs";
-const F = new URL("../../src/data/people.json", import.meta.url);
+const F = new URL("../../packages/core/src/data/people.json", import.meta.url);
 const j = JSON.parse(readFileSync(F, "utf8"));
 const R = (list, ordinary) => { const o = ordinary.split("|"); return Object.fromEntries(list.split("|").map((n, i) => [n, o[i % o.length]])); };
 /** culture/period/sex → { famous name: ordinary name } */

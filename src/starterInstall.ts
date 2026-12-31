@@ -4,9 +4,9 @@
 import { App, normalizePath, Notice, TFolder } from "obsidian";
 import { EnterFolderPathModal } from "./folderModal";
 import { folderNoteNames } from "./folderNames";
-import { nameClash } from "./noteNames";
-import { createWordListFileContent, sanitizePackNameForFilename } from "./nameParser";
-import { STARTER_WORD_LISTS, starterWordListBody } from "./names/starterTemplates";
+import { nameClash } from "nameforge-core/internal/noteNames";
+import { createWordListFileContent, sanitizePackNameForFilename } from "nameforge-core/internal/nameParser";
+import { STARTER_WORD_LISTS, starterWordListBody } from "nameforge-core/internal/names/starterTemplates";
 
 export function promptInstallStarterTemplates(app: App, defaultFolder: string): void {
   new EnterFolderPathModal(

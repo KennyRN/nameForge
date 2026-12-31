@@ -1,5 +1,5 @@
 {
- "$comment": "Place modules split brief (docs/place-modules-split-brief.md). Focused place modules on the wild lands engine (src/wilds/engine.ts): their own modules, kinds (with class and sources), shapes and the few tags and tables wilds.json lacks; everything else (culture, era and where multipliers, homeland, vocabulary) is wilds.json's. Sources: src/places/sources.ts.",
+ "$comment": "Place modules split brief (docs/place-modules-split-brief.md). Focused place modules on the wild lands engine (packages/core/src/wilds/engine.ts): their own modules, kinds (with class and sources), shapes and the few tags and tables wilds.json lacks; everything else (culture, era and where multipliers, homeland, vocabulary) is wilds.json's. Sources: packages/core/src/places/sources.ts.",
  "version": 1,
  "modules": {
   "lands": {
