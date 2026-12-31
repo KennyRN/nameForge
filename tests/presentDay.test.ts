@@ -1,10 +1,12 @@
 // Brief 8 §49: present-day words (motorways, airports, solar farms, package holidays) belong to the modern era and later, never to the steam age or before.
+// @ts-expect-error: a plain script
+import { dataPath } from "../scripts/tables/source/index.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { isPresentDay } from "../scripts/tables/presentDay.mjs";
 
-const read = (file: string) => JSON.parse(readFileSync(`src/data/${file}.json`, "utf8"));
+const read = (file: string) => JSON.parse(readFileSync(dataPath(`${file}.json`), "utf8"));
 const EARLIER = ["AN", "MD", "EM", "ST"];
 const isEarlier = (eras: string[] | undefined) => (eras ?? []).some((e) => EARLIER.includes(e));
 

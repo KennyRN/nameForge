@@ -1,4 +1,6 @@
 // Settlement kit (Settlement kit brief §13).
+// @ts-expect-error: a plain script
+import { dataPath } from "../scripts/tables/source/index.mjs";
 import { saintsAllowed } from "../src/saints";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -69,7 +71,7 @@ test("§13.1, brief §16: holy only where saintEras allows; trades null for indi
 
 // ── §13.2 Engines with context ──────────────────────────────────────────────
 
-const DATA = ["route-names", "street-names", "inn-names", "building-names", "monument-names", "group-names", "bynames", "vessels"].map((f) => [f, JSON.parse(readFileSync(`src/data/${f}.json`, "utf8"))] as const);
+const DATA = ["route-names", "street-names", "inn-names", "building-names", "monument-names", "group-names", "bynames", "vessels"].map((f) => [f, JSON.parse(readFileSync(dataPath(`${f}.json`), "utf8"))] as const);
 
 test("§13.2: every pattern with {town} in the eight engines is marked self or not", () => {
   for (const [file, data] of DATA) assert.deepEqual(unmarkedTownPatterns(data), [], file);
