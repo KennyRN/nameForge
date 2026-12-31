@@ -1786,6 +1786,43 @@ body .nameforge-editor-modal input.nameforge-modal__pack-name-input:focus-visibl
   font-size: var(--font-ui-small);
 }
 
+/* A place with its contents (single tables brief §8): the kit's page, with a keep and a redo button on each name. */
+.nameforge-contents__place {
+  margin-top: 0;
+}
+
+.nameforge-contents__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nameforge-contents__buttons {
+  display: flex;
+  flex: none;
+}
+
+body .nameforge-modal .nameforge-contents button.nameforge-contents__other {
+  display: inline;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  color: var(--text-accent);
+  white-space: normal;
+  text-align: start;
+  cursor: pointer;
+}
+
+.nameforge-contents__foot {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 .nameforge-history-modal__row.is-clickable {
   cursor: pointer;
 }

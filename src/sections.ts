@@ -56,6 +56,8 @@ export type NameForgeSection =
   | "deityNames"
   // Line-up brief §2.1: the deities engine's places, last in place names.
   | "sacredPlaces"
+  // Brief 8 §8: a place with its contents, last in place names.
+  | "placeContents"
   | "riverNames"
   | "explorationPlaceShapes"
   | "empireExpansionPlaceShapes"
@@ -156,6 +158,7 @@ export const SECTION_ORDER: NameForgeSection[] = [
   "routeNames",
   "sacredPlaces",
   "starsSpace",
+  "placeContents",
   ...URBAN_SECTIONS,
   ...WATERS_SECTIONS,
   ...WILDS_SECTIONS,
@@ -177,7 +180,7 @@ export const SECTION_ORDER: NameForgeSection[] = [
 export type SectionGroup = "placeNames" | "urban" | "seasCoasts" | "wildLands" | "groupNames" | "bynames" | "vehicles" | "namedThings" | "advanced";
 
 export const SECTION_GROUPS: Record<SectionGroup, NameForgeSection[]> = {
-  placeNames: [...PLACE_MODULE_SECTIONS.filter((s) => s !== "starsSpace"), "routeNames", "sacredPlaces", "starsSpace"],
+  placeNames: [...PLACE_MODULE_SECTIONS.filter((s) => s !== "starsSpace"), "routeNames", "sacredPlaces", "starsSpace", "placeContents"],
   // Urban brief §1.1: straight after place names.
   urban: URBAN_SECTIONS,
   seasCoasts: WATERS_SECTIONS,
@@ -232,6 +235,7 @@ export const SECTION_LABELS: Record<NameForgeSection, string> = {
   bookNames: "books and writings",
   deityNames: "deities",
   sacredPlaces: "sacred places",
+  placeContents: "places and their contents",
   riverNames: "river names",
   explorationPlaceShapes: "exploration into new lands",
   empireExpansionPlaceShapes: "expansion into settled lands",
@@ -312,6 +316,8 @@ export function historySection(packName: string): NameForgeSection {
   if (starts(MONUMENT_NAMES_HISTORY_NAME)) return "monumentNames";
   // Settlement kit §1.2: "settlement kit · {settlement name} · {size}…".
   if (starts(SECTION_LABELS.settlementKit)) return "settlementKit";
+  // Brief 8 §8: "places and their contents · {name} · {place} · {era} · {culture}…".
+  if (starts(SECTION_LABELS.placeContents)) return "placeContents";
   // Events brief §1.2: "events and eras · {era} · {culture}…".
   if (starts(SECTION_LABELS.eventNames)) return "eventNames";
   // Money brief §1.2: "money and coins · {era} · {culture}…".

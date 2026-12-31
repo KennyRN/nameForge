@@ -39,6 +39,7 @@ import { isPlaceClass, type PlaceClass } from "./places/classes";
 import { scaleOf } from "./places/space";
 import { SCALES, type SpaceScale } from "./space/scale";
 import { findWildsCulture, findWildsKind, wildsBiomes, wildsDefaultCulture, wildsDefaultEra, wildsDefaultWhere, wildsEras, wildsKindsAt, type WildsEra, type WildsLikeModule, type WildsWhere } from "./wilds/engine";
+import { CONTENTS_PRESET_MODULE, contentsFromPreset, contentsPresetLines, type ContentsPreset } from "./contents/format";
 import { KIT_CONTENTS, KIT_DETAILS, KIT_POSITIONS, KIT_SIZES, type KitContents, type KitDetail, type KitPosition, type KitSize } from "./settlement/kit";
 import { STREET_FUNCTIONS, STREET_KINDS, STREET_SIZES, type StreetDialect, type StreetKind, type StreetSize } from "./streets/engine";
 import { AIR_LAND, availableStyles, findVesselCulture, isAirLand, VESSEL_DATA, moduleFunctions, techChoices, type VesselModule, type VesselNaming } from "./vessels/engine";
@@ -110,7 +111,7 @@ export function isModulePresetContent(content: string): boolean {
 export function parseModulePreset(
   content: string,
   fileName: string,
-): { preset?: TribalPreset; group?: GroupPreset; byname?: BynamePreset; vessel?: VesselPreset; waters?: WatersPreset; wilds?: WildsPreset; realm?: RealmPreset; route?: RoutePreset; street?: StreetPreset; inn?: InnPreset; building?: BuildingPreset; monument?: MonumentPreset; kit?: KitPreset; event?: EventPreset; money?: MoneyPreset; time?: TimePreset; thing?: ThingPreset; peoples?: PeoplePreset; deity?: DeityPreset; nativePlace?: NativePlacePreset; exploration?: ExplorationPreset; expansion?: ExpansionPreset; problems: string[] } {
+): { preset?: TribalPreset; group?: GroupPreset; byname?: BynamePreset; vessel?: VesselPreset; waters?: WatersPreset; wilds?: WildsPreset; realm?: RealmPreset; route?: RoutePreset; street?: StreetPreset; inn?: InnPreset; building?: BuildingPreset; monument?: MonumentPreset; kit?: KitPreset; placeContents?: ContentsPreset; event?: EventPreset; money?: MoneyPreset; time?: TimePreset; thing?: ThingPreset; peoples?: PeoplePreset; deity?: DeityPreset; nativePlace?: NativePlacePreset; exploration?: ExplorationPreset; expansion?: ExpansionPreset; problems: string[] } {
   const parsed = fields(content);
   const problems: string[] = [];
   if (!parsed || parsed.values.type !== "module-preset") return { problems: ["This note isn't a module preset."] };
@@ -139,6 +140,8 @@ export function parseModulePreset(
   if (values.module === MONUMENT_PRESET_MODULE) return parseMonumentPreset(values, body, fileName);
   // Settlement kit §11: kit presets too.
   if (values.module === KIT_PRESET_MODULE) return parseKitPreset(values, body, fileName);
+  // Brief 8 §8.6: a place with its contents.
+  if (values.module === CONTENTS_PRESET_MODULE) return parseContentsPreset(values, body, fileName);
   // Events brief §12: event presets too.
   if (values.module === EVENT_PRESET_MODULE) return parseEventPreset(values, body, fileName);
   // Money brief §14: money presets too.
@@ -190,7 +193,7 @@ export function parseModulePreset(
 }
 
 /** §7.2: the note for a preset, every key written. */
-export function modulePresetContent(preset: TribalPreset | GroupPreset | BynamePreset | VesselPreset | WatersPreset | WildsPreset | RealmPreset | RoutePreset | StreetPreset | InnPreset | BuildingPreset | MonumentPreset | KitPreset | EventPreset | MoneyPreset | TimePreset | ThingPreset | PeoplePreset | DeityPreset | NativePlacePreset | ColonialPlacePreset): string {
+export function modulePresetContent(preset: TribalPreset | GroupPreset | BynamePreset | VesselPreset | WatersPreset | WildsPreset | RealmPreset | RoutePreset | StreetPreset | InnPreset | BuildingPreset | MonumentPreset | KitPreset | ContentsPreset | EventPreset | MoneyPreset | TimePreset | ThingPreset | PeoplePreset | DeityPreset | NativePlacePreset | ColonialPlacePreset): string {
   if ("placeCulture" in preset) return nativePlacePresetContent(preset);
   if ("colonialPart" in preset) return colonialPlacePresetContent(preset);
   if ("wildsModule" in preset) return wildsPresetContent(preset);
@@ -200,6 +203,7 @@ export function modulePresetContent(preset: TribalPreset | GroupPreset | BynameP
   if ("deityKind" in preset) return deityPresetContent(preset);
   if ("moneyKind" in preset) return moneyPresetContent(preset);
   if ("eventKind" in preset) return eventPresetContent(preset);
+  if ("contentsState" in preset) return contentsPresetContent(preset);
   if ("contents" in preset) return kitPresetContent(preset);
   if ("monumentKind" in preset) return monumentPresetContent(preset);
   if ("buildingKind" in preset) return buildingPresetContent(preset);
@@ -1014,6 +1018,33 @@ function monumentPresetContent(preset: MonumentPreset): string {
     preset.description.trim(),
     "",
   ].join("\n");
+}
+
+// ── A place with its contents (brief 8 §8.6) ────────────────────────────────
+
+function parseContentsPreset(values: Record<string, string>, body: string, fileName: string): { placeContents?: ContentsPreset; problems: string[] } {
+  const problems: string[] = [];
+  // The lens is the wild lands presets' own: the same keys, read by the same rules.
+  const { wilds } = parseWildsPreset({ ...values, module: wildsPresetKey("mountainNames"), kind: "any" }, "", fileName);
+  const w = wilds!;
+  const read = contentsFromPreset(values, {
+    culture: w.culture,
+    era: w.era,
+    where: w.where,
+    ...(values.scale ? { scale: values.scale as never } : {}),
+    fantastic: w.fantastic,
+    region: w.region === "all" ? undefined : w.region,
+    biome: values.biome && values.biome !== "any" ? values.biome : undefined,
+    tone: w.tone,
+    people: w.people,
+    ...mixFromPreset(values),
+  }, problems);
+  return { placeContents: { packName: values.packName || fileName, description: body.trim(), ...read }, problems };
+}
+
+function contentsPresetContent(p: ContentsPreset): string {
+  const s = p.contentsState;
+  return ["---", "type: module-preset", `module: ${CONTENTS_PRESET_MODULE}`, `packName: ${p.packName}`, ...contentsPresetLines(p, mixPresetLines(s.mixed, s.dials, s.extras)), "---", "", p.description.trim(), ""].join("\n");
 }
 
 // ── Settlement kit presets (Settlement kit brief §11) ───────────────────────

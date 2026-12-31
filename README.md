@@ -61,6 +61,7 @@ Open the binder icon, pick a group, then pick the module in the box beside it. E
 - **route names:** roads, trade routes, pilgrim ways, railways, canals, sea routes and space lanes (*Salt Way*).
 - **sacred places:** holy mountains, groves, springs and shrines of invented faiths (*Mountain of the Storm Lord*).
 - **stars and space:** planets, orbits, stars, nebulae, expanses and stations, newly explored or settled (*Providence Beach*).
+- **places and their contents:** choose a pass, an island, a marsh or some forty other places, and get a name for it and the things inside it – inns, falls, roads, villages – to keep or redo one by one.
 
 Every focused place module, and each wild lands and seas and coasts module, has a **where** link: home country, newly explored country or settled lands. Where a module's kinds fall into more than one class, a **class** link narrows them to natural, managed or constructed features. The old native place names, exploration and expansion modules have left the line-up; their saved presets still run exactly as saved, shown as plain text under "From a retired module: runs as saved", and their recipe packs still run from the pack list.
 

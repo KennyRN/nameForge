@@ -26,6 +26,7 @@ import {
   ICON_INNS,
   ICON_JET_PLANE,
   ICON_LANGUAGES,
+  ICON_LIST_TREE,
   ICON_MARTIAL,
   ICON_MONSTER_TRUCK,
   ICON_MONUMENTS,
@@ -94,6 +95,8 @@ export const SECTION_ICONS: Record<NameForgeSection, string> = {
   monumentNames: ICON_MONUMENTS,
   // Settlement kit §1.1.
   settlementKit: ICON_SETTLEMENT_KIT,
+  // Brief 8 §8: a thing and what is listed under it.
+  placeContents: ICON_LIST_TREE,
   // Events brief §1.1.
   eventNames: ICON_HISTORY,
   // Money brief §1.1: the custom icons.

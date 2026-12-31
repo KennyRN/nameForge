@@ -5,11 +5,16 @@ import { MODULE_SETTING } from "./shapes/build.mjs";
 import { CATEGORIES, catOfPool } from "./words/cats.mjs";
 import { biomeDefinitions } from "./words/others.mjs";
 import { KEY_DOC } from "./keys.mjs";
+import { CONTAINS } from "./contents/contains.mjs";
 
 /** A narrower feature and the feature it is a form of (brief §3.2). Each must be a feature of the shapes. */
 const PARENTS = { combe: "valley", tarn: "lake", gorge: "valley", ravine: "valley", clough: "valley", cove: "bay", firth: "inlet", fjord: "inlet", spring: "stream", falls: "stream", marsh: "bog", swamp: "marsh", grove: "forest", clearing: "forest", dune: "desert", oasis: "desert" };
 /** Where the heaviest base shapes put a feature in a setting that is not its natural home, the home is named here (judgement; milestone 5 reviews it). */
-const MAIN_OVERRIDE = { hill: "hill", pool: "river", deep: "chart" };
+const MAIN_OVERRIDE = { hill: "hill", pool: "river", deep: "chart",
+  // Milestone 6 (mode 2 reads the main setting to choose the module that names a child): kinds whose names in their own module come from another engine, so the base lists there are short or empty.
+  river: "river", settlement: "farmland" };
+/** Milestone 6: kinds with no shape of their own (their module delegates every name), which a place can still contain. */
+const DELEGATED = [{ key: "station", main: "space", settings: ["space"], class: "constructed", contains: [] }, { key: "maritime", parent: "building", main: "urban", settings: ["urban"], contains: [] }];
 /** §27.2: the settings a setting offers as extras ("by ‹…›"). The link offers a neighbour only once the module has rows tagged with it (§26.3). */
 export const NEIGHBOURS = {
   mountain: ["forest", "river", "hill", "moor", "grassland", "desert", "coast"],
@@ -56,7 +61,7 @@ export function buildTags({ shapes, urban = [], urbanParents = {}, poolSources, 
     const row = { key: e.key };
     if (PARENTS[e.key] && feat.has(PARENTS[e.key])) row.parent = PARENTS[e.key];
     row.main = MAIN_OVERRIDE[e.key] ?? main;
-    row.settings = settings;
+    row.settings = settings.includes(row.main) ? settings : [...settings, row.main].sort((a, b) => SETTING_ORDER.indexOf(a) - SETTING_ORDER.indexOf(b));
     if (classes[e.key]?.size === 1) row.class = [...classes[e.key]][0];
     row.contains = [];
     return row;
@@ -68,7 +73,15 @@ export function buildTags({ shapes, urban = [], urbanParents = {}, poolSources, 
     const have = features.find((x) => x.key === f);
     if (have) { if (!have.settings.includes(home)) have.settings.push(home); } else features.push({ key: f, ...(urbanParents[f] ? { parent: urbanParents[f] } : {}), main: home, settings: [home], contains: [] });
   }
+  features.push(...DELEGATED);
   features.sort((a, b) => a.key.localeCompare(b.key));
+  // §8.2 (milestone 6): what can be inside a feature, and the word for one of it.
+  for (const [key, { one, contains }] of Object.entries(CONTAINS)) {
+    const row = features.find((f) => f.key === key);
+    if (!row) throw new Error(`contains: no feature ${key}`);
+    row.one = one;
+    row.contains = Object.entries(contains).map(([child, w]) => { if (!features.some((f) => f.key === child)) throw new Error(`contains: ${key} holds unknown ${child}`); return { feature: child, w }; });
+  }
   const settings = [...Object.entries(MODULE_SETTING).map(([module, key]) => ({ key, module })), { key: "urban", module: "urbanNames" }, { key: "sacred", module: "sacredPlaces" }];
   const aliases = {};
   for (const [pool, source] of Object.entries(poolSources)) aliases[pool] = { cat: catOfPool(pool), pool, src: source };

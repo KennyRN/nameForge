@@ -156,11 +156,11 @@ function parseSettingsMarkdownContent(content: string): Partial<NameForgeSetting
 
   const body = content.slice(frontmatterMatch[0].length);
   const history = parseGenerationHistory(body);
-  // Settlement kit §1.2: each kit's block, kept in its own section.
+  // Settlement kit §1.2 (and brief 8 §8): each kit's or place's block, kept in its own section.
   const blocks = parseKitHistory(body);
   for (const entry of history) {
     const block = blocks.get(`${entry.timestamp} | ${entry.seed}`);
-    if (block && entry.packName.startsWith("settlement kit")) entry.block = block;
+    if (block && (entry.packName.startsWith("settlement kit") || entry.packName.startsWith("places and their contents"))) entry.block = block;
   }
   if (history.length > 0) {
     parsed.previousGenerations = history;

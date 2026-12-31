@@ -155,6 +155,10 @@ import { type SacredPlaceField, chooseDeity, chooseSacredPlace, DEFAULT_DEITY_ST
 import { chooseEvent, DEFAULT_EVENT_STATE, eventHistoryLabel, eventSentence, eventSentenceText, type EventSentenceState } from "./events/sentence";
 import { generateKit, rerollKit, type Kit, type KitSafeguards, type KitSectionKey } from "./settlement/kit";
 import { freeNotePath, kitMarkdown, kitNoteContent, type KitNoteSettings } from "./settlement/kitFormat";
+import { type Contents, type ContentsOptions } from "./contents/engine";
+import { contentsMarkdown, type ContentsPreset } from "./contents/format";
+import { chooseContents, contentsHistoryLabel, contentsOptions, contentsSentence, contentsSentenceText, type ContentsState, defaultContentsState } from "./contents/sentence";
+import { contentsGuardLists, pressGenerate, renderContents } from "./contents/view";
 import { chooseKit, DEFAULT_KIT_STATE, kitHistoryLabel, kitSentence, kitSentenceText, type KitSentenceState } from "./settlement/kitSentence";
 import { buildingHistoryLabel, buildingSentence, buildingSentenceText, chooseBuilding, DEFAULT_BUILDING_STATE, type BuildingSentenceState } from "./buildings/sentence";
 import { chooseInn, DEFAULT_INN_STATE, innFormFor, innHistoryLabel, innSentence, innSentenceText, type InnSentenceState } from "./inns/sentence";
@@ -271,7 +275,7 @@ import { DEFAULT_NAMES_FOLDER, ensureVaultFolder, resolveNamesFolderPath } from 
 
 /** `tribalPreset` (Presets brief §9) and `groupPreset` (Group brief §13): module preset notes, run
  * as-is from the pack dropdown. */
-type NamePackType = "breakdownPack" | "listPack" | "compoundPack" | "placePack" | "mixPack" | "recipePack" | "tribalPreset" | "groupPreset" | "bynamePreset" | "vesselPreset" | "watersPreset" | "wildsPreset" | "realmPreset" | "routePreset" | "streetPreset" | "innPreset" | "buildingPreset" | "monumentPreset" | "kitPreset" | "eventPreset" | "moneyPreset" | "calendarPreset" | "skyPreset" | "thingPreset" | "peoplePreset" | "deityPreset" | "nativePlacePreset" | "explorationPreset" | "expansionPreset";
+type NamePackType = "breakdownPack" | "listPack" | "compoundPack" | "placePack" | "mixPack" | "recipePack" | "tribalPreset" | "groupPreset" | "bynamePreset" | "vesselPreset" | "watersPreset" | "wildsPreset" | "realmPreset" | "routePreset" | "streetPreset" | "innPreset" | "buildingPreset" | "monumentPreset" | "kitPreset" | "contentsPreset" | "eventPreset" | "moneyPreset" | "calendarPreset" | "skyPreset" | "thingPreset" | "peoplePreset" | "deityPreset" | "nativePlacePreset" | "explorationPreset" | "expansionPreset";
 
 import {
   BRITISH_PLACE_NAMES_HISTORY_NAME,
@@ -362,6 +366,7 @@ function packTypeIconId(packType: NamePackType, subGenerator?: CompoundGenerator
   if (packType === "buildingPreset") return ICON_BUILDINGS;
   if (packType === "monumentPreset") return ICON_MONUMENTS;
   if (packType === "kitPreset") return ICON_SETTLEMENT_KIT;
+  if (packType === "contentsPreset") return ICON_LIST_TREE;
   if (packType === "eventPreset") return ICON_HISTORY;
   if (packType === "moneyPreset") return ICON_COINS;
   if (packType === "calendarPreset") return ICON_CALENDAR_DAYS;
@@ -753,6 +758,8 @@ export class NameForgeModal extends Modal {
   /** Settlement kit §2: the kit sentence's choices, session only, and the kit on show. */
   private kitState: KitSentenceState = { ...DEFAULT_KIT_STATE };
   private currentKit: Kit | null = null;
+  private contentsState: ContentsState = defaultContentsState();
+  private currentContents: Contents | null = null;
   /** Events brief §2: the events sentence's choices, session only. */
   private eventState: EventSentenceState = { ...DEFAULT_EVENT_STATE };
   /** Money brief §2: the money and coins sentence's choices, session only. */
@@ -1228,14 +1235,14 @@ export class NameForgeModal extends Modal {
     if (group) this.groupModule[group] = section;
     this.packDropdownEl?.toggle(section === "markov");
     this.sectionSentenceEl?.toggle(section === "markov" && (this.sectionChoices.length > 0 || !!this.retiredPresetText));
-    this.openPresetButton?.toggle(section === "markov" && (this.currentPackType === "tribalPreset" || this.currentPackType === "groupPreset" || this.currentPackType === "bynamePreset" || this.currentPackType === "vesselPreset" || this.currentPackType === "watersPreset" || this.currentPackType === "wildsPreset" || this.currentPackType === "realmPreset" || this.currentPackType === "routePreset" || this.currentPackType === "streetPreset" || this.currentPackType === "innPreset" || this.currentPackType === "buildingPreset" || this.currentPackType === "monumentPreset" || this.currentPackType === "kitPreset" || this.currentPackType === "eventPreset" || this.currentPackType === "moneyPreset" || this.currentPackType === "calendarPreset" || this.currentPackType === "skyPreset" || this.currentPackType === "thingPreset" || this.currentPackType === "peoplePreset" || this.currentPackType === "deityPreset" || (this.currentPackType === "recipePack" && !!this.settlementPreset)));
+    this.openPresetButton?.toggle(section === "markov" && (this.currentPackType === "tribalPreset" || this.currentPackType === "groupPreset" || this.currentPackType === "bynamePreset" || this.currentPackType === "vesselPreset" || this.currentPackType === "watersPreset" || this.currentPackType === "wildsPreset" || this.currentPackType === "realmPreset" || this.currentPackType === "routePreset" || this.currentPackType === "streetPreset" || this.currentPackType === "innPreset" || this.currentPackType === "buildingPreset" || this.currentPackType === "monumentPreset" || this.currentPackType === "kitPreset" || this.currentPackType === "contentsPreset" || this.currentPackType === "eventPreset" || this.currentPackType === "moneyPreset" || this.currentPackType === "calendarPreset" || this.currentPackType === "skyPreset" || this.currentPackType === "thingPreset" || this.currentPackType === "peoplePreset" || this.currentPackType === "deityPreset" || (this.currentPackType === "recipePack" && !!this.settlementPreset)));
     // Pack creation belongs to the markov generator; elsewhere the button keeps its space so the
     // box beside the trigger stays the same size.
     const colonialPart = COLONIAL_SECTION_PART[section];
     this.createPacksButton?.toggleClass("is-placeholder", section !== "markov");
     // In the colonial sections the guide button takes the create button's slot instead.
     // Tribes and kin groups and the group-name modules set everything in their sentences.
-    const tribal = section === "tribalNames" || !!familyForSection(section) || BYNAME_SECTIONS.includes(section) || VESSEL_SECTIONS.includes(section) || WATERS_SECTIONS.includes(section) || WILDS_LIKE_SECTIONS.includes(section) || section === "realms" || section === "peoplesTongues" || section === "routeNames" || section === "streetNames" || section === "innNames" || section === "buildingNames" || section === "monumentNames" || section === "settlementNames" || section === "settlementKit" || section === "eventNames" || section === "moneyNames" || section === "calendarNames" || section === "skyNames" || THING_SECTIONS.includes(section) || section === "deityNames" || section === "sacredPlaces";
+    const tribal = section === "tribalNames" || !!familyForSection(section) || BYNAME_SECTIONS.includes(section) || VESSEL_SECTIONS.includes(section) || WATERS_SECTIONS.includes(section) || WILDS_LIKE_SECTIONS.includes(section) || section === "realms" || section === "peoplesTongues" || section === "routeNames" || section === "streetNames" || section === "innNames" || section === "buildingNames" || section === "monumentNames" || section === "settlementNames" || section === "settlementKit" || section === "placeContents" || section === "eventNames" || section === "moneyNames" || section === "calendarNames" || section === "skyNames" || THING_SECTIONS.includes(section) || section === "deityNames" || section === "sacredPlaces";
     this.createPacksButton?.toggle(!colonialPart && !tribal);
     this.landButton?.refresh();
     this.guideButton?.toggle(!!colonialPart || section === "hyperspaceCharts");
@@ -1634,6 +1641,7 @@ export class NameForgeModal extends Modal {
     else if (section === "monumentNames") this.renderMonumentSentence(row);
     else if (section === "settlementNames") this.renderSettlementSentence(row);
     else if (section === "settlementKit") this.renderKitSentence(row);
+    else if (section === "placeContents") this.renderContentsSentence(row);
     else if (section === "eventNames") this.renderEventSentence(row);
     else if (section === "moneyNames") this.renderMoneySentence(row);
     else if (section === "calendarNames" || section === "skyNames") this.renderTimeSentence(row, section);
@@ -1653,7 +1661,7 @@ export class NameForgeModal extends Modal {
   private syncGeneratePill() {
     // Settlement kit §5: the kit sets its own counts.
     const ageing = this.activeSection === "nameAgeing";
-    const quantity = !ageing && this.activeSection !== "settlementKit";
+    const quantity = !ageing && this.activeSection !== "settlementKit" && this.activeSection !== "placeContents";
     this.quantityToggleEl?.toggle(quantity);
     // Ageing swaps in its own 1–5 quantity row under the name and age row.
     this.ageingControlsEl?.toggle(ageing);
@@ -2351,7 +2359,7 @@ export class NameForgeModal extends Modal {
     }
     const file = this.currentPresetPath ? this.app.vault.getFileByPath(this.currentPresetPath) : null;
     if (!(file instanceof TFile)) return;
-    const { preset, group, byname, vessel, waters, wilds, realm, route, street, inn, building, monument, kit, event, money, time, thing, peoples, deity, nativePlace, exploration, expansion } = parseModulePreset(await this.app.vault.cachedRead(file), file.basename);
+    const { preset, group, byname, vessel, waters, wilds, realm, route, street, inn, building, monument, kit, placeContents, event, money, time, thing, peoples, deity, nativePlace, exploration, expansion } = parseModulePreset(await this.app.vault.cachedRead(file), file.basename);
     if (nativePlace || exploration || expansion) {
       // Wizard retirement brief §4: the preset's choices, applied to its module for this session.
       await this.openPlacePresetInModule(file.path, nativePlace, exploration, expansion);
@@ -2403,6 +2411,13 @@ export class NameForgeModal extends Modal {
       // Events brief §12: the preset's choices, applied to the module for this session.
       this.eventState = this.eventPresetState(event);
       this.switchSection("eventNames");
+      return;
+    }
+    if (placeContents) {
+      // Brief 8 §8.6: the preset's choices, applied to the module for this session.
+      this.contentsState = placeContents.contentsState;
+      this.switchSection("placeContents");
+      if (placeContents.drawn) await this.showSavedContents(placeContents.drawn);
       return;
     }
     if (kit) {
@@ -3811,10 +3826,11 @@ export class NameForgeModal extends Modal {
   }
 
   /** §1.2: a kit's block from history, shown again without regenerating. */
-  showKitBlock(block: string) {
-    this.switchSection("settlementKit");
+  showKitBlock(block: string, section: "settlementKit" | "placeContents" = "settlementKit") {
+    this.switchSection(section);
     if (!this.resultsEl) return;
     this.currentKit = null;
+    this.currentContents = null;
     this.resultsEl.empty();
     const view = this.resultsEl.createDiv({ cls: "nameforge-kit" });
     view.createEl("pre", { cls: "nameforge-kit__block", text: block });
@@ -3934,6 +3950,109 @@ export class NameForgeModal extends Modal {
       return;
     }
     await this.runKit(this.kitPresetState(kit), `${SECTION_LABELS.settlementKit} · ${kit.packName}`, problems);
+  }
+
+  // ── A place with its contents (single tables brief §8; the work is in src/contents) ──
+
+  private renderContentsSentence(row: HTMLElement) {
+    const sentence = row.createDiv({ cls: "nameforge-modal__tribal-sentence" });
+    this.refreshBiomes();
+    for (const segment of contentsSentence(this.contentsState, this.catalogue())) {
+      if (typeof segment === "string" || segment.fixed) {
+        sentence.appendText(typeof segment === "string" ? segment : segment.text);
+        continue;
+      }
+      this.sentenceLink(sentence, segment, segment.title, () => segment.choices, segment.current, (id) => {
+        this.contentsState = chooseContents(this.contentsState, segment.field, id);
+      }, !!segment.muted);
+    }
+  }
+
+  /** The user's packs for a place and everything in it: safeguards by module, vocabulary and biomes. */
+  private async contentsInputs(options: ContentsOptions): Promise<{ inputs: Pick<ContentsOptions, "safeguards" | "honourees" | "vocab" | "catalogue">; notices: string[] }> {
+    const monuments = await this.loadMonumentGuards();
+    const safeguards: Record<string, GroupSafeguards | undefined> = { monuments: monuments.safeguards };
+    const notices = [...monuments.notices];
+    for (const [key, lists] of contentsGuardLists(options)) {
+      const guards = await this.loadSettlementSafeguards(lists);
+      safeguards[key] = guards.safeguards;
+      notices.push(...guards.notices);
+    }
+    const vocab = await this.loadSettlementVocabulary(safeguards.routes, routeWordBlocked);
+    return { inputs: { safeguards, honourees: monuments.honourees, vocab: vocab.vocab, catalogue: await this.readyCatalogue() }, notices: [...notices, ...vocab.notices] };
+  }
+
+  private async runContents(state = this.contentsState, label?: string, problems: string[] = []) {
+    const seed = this.seedLocked ? parseSeedInput(this.seedInputEl?.value) : undefined;
+    const options = contentsOptions(state);
+    const { inputs, notices } = await this.contentsInputs(options);
+    const contents = pressGenerate(this.currentContents, { ...options, seed, ...inputs });
+    this.showContents(contents);
+    await this.recordGenerationHistory(contents.items.length, label ?? contentsHistoryLabel(state, contents.anchor.text, SECTION_LABELS.placeContents), contentsMarkdown(contents));
+    this.setStatus([...new Set([...problems, ...contents.notices, ...notices])].join(" "));
+  }
+
+  /** A preset's place as it was saved, ready to be redone with the user's packs. */
+  private async showSavedContents(saved: Contents, problems: string[] = []) {
+    const { inputs, notices } = await this.contentsInputs(saved.options);
+    this.showContents({ ...saved, options: { ...saved.options, ...inputs } });
+    this.setStatus([...problems, ...notices].join(" "));
+  }
+
+  private showContents(contents: Contents) {
+    if (!this.resultsEl) return;
+    this.currentContents = contents;
+    this.currentSeed = contents.options.seed;
+    this.resultsEl.empty();
+    renderContents(this.resultsEl, contents, {
+      setIcon,
+      text: (el, text) => this.kitText(el, text),
+      icons: { redo: ICON_DICE, keep: ICON_SEED_LOCK },
+      change: (next) => {
+        const top = this.resultsEl?.querySelector(".nameforge-contents")?.scrollTop ?? 0;
+        this.showContents(next);
+        const view = this.resultsEl?.querySelector(".nameforge-contents");
+        if (view) view.scrollTop = top;
+        this.setStatus(next.notices.join(" "));
+      },
+    });
+    this.kitActions(contentsMarkdown(contents));
+  }
+
+  /** The choices, and the place on screen where it was drawn from them. */
+  private openSaveContentsPreset() {
+    const state = this.contentsState;
+    const c = this.currentContents;
+    const drawn = c && c.options.anchor === state.kind && c.options.culture === state.culture && c.options.era === state.era ? c : undefined;
+    const name = [findRouteCulture(state.culture)?.label ?? "General", drawn?.anchor.text ?? SECTION_LABELS.placeContents].join(" · ");
+    new PresetSaveModal(this.app, name, contentsSentenceText(contentsSentence(state, this.catalogue())), async (presetName, text) => {
+      if (!presetName) {
+        new Notice("nameForge: give the preset a name.");
+        return false;
+      }
+      const preset: ContentsPreset = { packName: presetName, description: text, contentsState: state, ...(drawn ? { drawn } : {}) };
+      return this.writePreset(presetName, modulePresetContent(preset), (existing) => !!parseModulePreset(existing, presetName).placeContents);
+    }).open();
+  }
+
+  /** A preset that holds a place shows it as it was saved; one without draws afresh. */
+  private async runContentsPreset() {
+    const file = this.currentPresetPath ? this.app.vault.getFileByPath(this.currentPresetPath) : null;
+    if (!(file instanceof TFile)) {
+      this.setStatus("Preset not found. Reselect it from the pack list.");
+      return;
+    }
+    const { placeContents: preset, problems } = parseModulePreset(await this.app.vault.cachedRead(file), file.basename);
+    if (!preset) {
+      this.setStatus(problems.join(" "));
+      return;
+    }
+    if (preset.drawn) {
+      await this.showSavedContents(preset.drawn, problems);
+      return;
+    }
+    this.currentContents = null;
+    await this.runContents(preset.contentsState, `${SECTION_LABELS.placeContents} · ${preset.packName}`, problems);
   }
 
   // ── Buildings and landmarks (Buildings brief) ────────────────────────────
@@ -4967,6 +5086,7 @@ export class NameForgeModal extends Modal {
         section === "monumentNames" ||
         (section === "settlementNames" && this.settlementPresetable()) ||
         section === "settlementKit" ||
+        section === "placeContents" ||
         section === "eventNames" ||
         section === "moneyNames" ||
         section === "calendarNames" ||
@@ -5036,6 +5156,10 @@ export class NameForgeModal extends Modal {
     }
     if (this.activeSection === "settlementKit") {
       this.openSaveKitPreset();
+      return;
+    }
+    if (this.activeSection === "placeContents") {
+      this.openSaveContentsPreset();
       return;
     }
     if (this.activeSection === "eventNames") {
@@ -6053,7 +6177,7 @@ export class NameForgeModal extends Modal {
     }
 
     const packType = this.currentPackType;
-    if (packType === "recipePack" || packType === "tribalPreset" || packType === "groupPreset" || packType === "bynamePreset" || packType === "vesselPreset" || packType === "watersPreset" || packType === "wildsPreset" || packType === "realmPreset" || packType === "routePreset" || packType === "streetPreset" || packType === "innPreset" || packType === "buildingPreset" || packType === "monumentPreset" || packType === "kitPreset" || packType === "eventPreset" || packType === "moneyPreset" || packType === "calendarPreset" || packType === "skyPreset" || packType === "thingPreset" || packType === "peoplePreset" || packType === "deityPreset" || isPlacePresetType(packType)) {
+    if (packType === "recipePack" || packType === "tribalPreset" || packType === "groupPreset" || packType === "bynamePreset" || packType === "vesselPreset" || packType === "watersPreset" || packType === "wildsPreset" || packType === "realmPreset" || packType === "routePreset" || packType === "streetPreset" || packType === "innPreset" || packType === "buildingPreset" || packType === "monumentPreset" || packType === "kitPreset" || packType === "contentsPreset" || packType === "eventPreset" || packType === "moneyPreset" || packType === "calendarPreset" || packType === "skyPreset" || packType === "thingPreset" || packType === "peoplePreset" || packType === "deityPreset" || isPlacePresetType(packType)) {
       this.setStatus("Recipes and presets are saved from their own editors.");
       return;
     }
@@ -6270,6 +6394,7 @@ export class NameForgeModal extends Modal {
           else if (parsed.building) packs.push({ path: child.path, packType: "buildingPreset" });
           else if (parsed.monument) packs.push({ path: child.path, packType: "monumentPreset" });
           else if (parsed.kit) packs.push({ path: child.path, packType: "kitPreset" });
+          else if (parsed.placeContents) packs.push({ path: child.path, packType: "contentsPreset" });
           else if (parsed.event) packs.push({ path: child.path, packType: "eventPreset" });
           else if (parsed.money) packs.push({ path: child.path, packType: "moneyPreset" });
           else if (parsed.thing) packs.push({ path: child.path, packType: "thingPreset" });
@@ -6433,8 +6558,8 @@ export class NameForgeModal extends Modal {
   /** A recipe pack (§6): no names of its own; it generates place names from shapes. */
   /** Presets brief §9: a tribal preset; its problems show in the status line, as a recipe's do. */
   private async loadTribalPreset(file: TFile, content: string) {
-    const { preset, group, byname, vessel, waters, wilds, realm, route, street, inn, building, monument, kit, event, money, time, thing, peoples, deity, nativePlace, exploration, expansion, problems } = parseModulePreset(content, file.basename);
-    this.currentPackType = nativePlace ? "nativePlacePreset" : exploration ? "explorationPreset" : expansion ? "expansionPreset" : wilds ? "wildsPreset" : deity ? "deityPreset" : peoples ? "peoplePreset" : thing ? "thingPreset" : time ? (time.timeModule === "sky" ? "skyPreset" : "calendarPreset") : money ? "moneyPreset" : event ? "eventPreset" : kit ? "kitPreset" : monument ? "monumentPreset" : building ? "buildingPreset" : inn ? "innPreset" : street ? "streetPreset" : route ? "routePreset" : realm ? "realmPreset" : waters ? "watersPreset" : vessel ? "vesselPreset" : byname ? "bynamePreset" : group ? "groupPreset" : "tribalPreset";
+    const { preset, group, byname, vessel, waters, wilds, realm, route, street, inn, building, monument, kit, placeContents, event, money, time, thing, peoples, deity, nativePlace, exploration, expansion, problems } = parseModulePreset(content, file.basename);
+    this.currentPackType = nativePlace ? "nativePlacePreset" : exploration ? "explorationPreset" : expansion ? "expansionPreset" : wilds ? "wildsPreset" : deity ? "deityPreset" : peoples ? "peoplePreset" : thing ? "thingPreset" : time ? (time.timeModule === "sky" ? "skyPreset" : "calendarPreset") : money ? "moneyPreset" : event ? "eventPreset" : kit ? "kitPreset" : placeContents ? "contentsPreset" : monument ? "monumentPreset" : building ? "buildingPreset" : inn ? "innPreset" : street ? "streetPreset" : route ? "routePreset" : realm ? "realmPreset" : waters ? "watersPreset" : vessel ? "vesselPreset" : byname ? "bynamePreset" : group ? "groupPreset" : "tribalPreset";
     this.currentPresetPath = file.path;
     this.currentRecipePath = undefined;
     this.currentNamesText = "";
@@ -6448,9 +6573,9 @@ export class NameForgeModal extends Modal {
     const retired = nativePlace ?? exploration ?? expansion;
     this.openPresetButton?.toggle(this.activeSection === "markov" && !retired);
     if (retired) this.renderRetiredPresetNote(retired.description);
-    const module = nativePlace ? SECTION_LABELS.placeShapes : exploration ? SECTION_LABELS.explorationPlaceShapes : expansion ? SECTION_LABELS.empireExpansionPlaceShapes : wilds ? SECTION_LABELS[wilds.wildsModule] : deity ? SECTION_LABELS[deityPresetModule(deity.deityKind)] : peoples ? SECTION_LABELS.peoplesTongues : thing ? THINGS_DATA.modules.find((m) => m.key === thing.thingModule)?.label : time ? SECTION_LABELS[time.timeModule === "sky" ? "skyNames" : "calendarNames"] : money ? SECTION_LABELS.moneyNames : event ? SECTION_LABELS.eventNames : kit ? SECTION_LABELS.settlementKit : monument ? SECTION_LABELS.monumentNames : building ? SECTION_LABELS.buildingNames : inn ? SECTION_LABELS.innNames : street ? SECTION_LABELS.streetNames : route ? SECTION_LABELS.routeNames : realm ? SECTION_LABELS.realms : waters ? SECTION_LABELS[waters.watersModule] : vessel ? SECTION_LABELS[vessel.vesselModule] : byname ? SECTION_LABELS[byname.bynameModule] : group ? findFamily(group.family)?.label : SECTION_LABELS.tribalNames;
+    const module = nativePlace ? SECTION_LABELS.placeShapes : exploration ? SECTION_LABELS.explorationPlaceShapes : expansion ? SECTION_LABELS.empireExpansionPlaceShapes : wilds ? SECTION_LABELS[wilds.wildsModule] : deity ? SECTION_LABELS[deityPresetModule(deity.deityKind)] : peoples ? SECTION_LABELS.peoplesTongues : thing ? THINGS_DATA.modules.find((m) => m.key === thing.thingModule)?.label : time ? SECTION_LABELS[time.timeModule === "sky" ? "skyNames" : "calendarNames"] : money ? SECTION_LABELS.moneyNames : event ? SECTION_LABELS.eventNames : kit ? SECTION_LABELS.settlementKit : placeContents ? SECTION_LABELS.placeContents : monument ? SECTION_LABELS.monumentNames : building ? SECTION_LABELS.buildingNames : inn ? SECTION_LABELS.innNames : street ? SECTION_LABELS.streetNames : route ? SECTION_LABELS.routeNames : realm ? SECTION_LABELS.realms : waters ? SECTION_LABELS[waters.watersModule] : vessel ? SECTION_LABELS[vessel.vesselModule] : byname ? SECTION_LABELS[byname.bynameModule] : group ? findFamily(group.family)?.label : SECTION_LABELS.tribalNames;
     this.openPresetButton?.setAttribute("title", `Open in ${module ?? SECTION_LABELS.tribalNames}`);
-    this.plugin.settings.packName = nativePlace?.packName ?? exploration?.packName ?? expansion?.packName ?? wilds?.packName ?? preset?.packName ?? group?.packName ?? byname?.packName ?? vessel?.packName ?? waters?.packName ?? realm?.packName ?? route?.packName ?? street?.packName ?? inn?.packName ?? building?.packName ?? monument?.packName ?? kit?.packName ?? event?.packName ?? money?.packName ?? time?.packName ?? thing?.packName ?? peoples?.packName ?? deity?.packName ?? file.basename;
+    this.plugin.settings.packName = nativePlace?.packName ?? exploration?.packName ?? expansion?.packName ?? wilds?.packName ?? preset?.packName ?? group?.packName ?? byname?.packName ?? vessel?.packName ?? waters?.packName ?? realm?.packName ?? route?.packName ?? street?.packName ?? inn?.packName ?? building?.packName ?? monument?.packName ?? kit?.packName ?? placeContents?.packName ?? event?.packName ?? money?.packName ?? time?.packName ?? thing?.packName ?? peoples?.packName ?? deity?.packName ?? file.basename;
     this.plugin.settings.namesFilePath = file.path;
     this.plugin.settings.folderPath = this.getFolderPath() || DEFAULT_NAMES_FOLDER;
     await this.plugin.saveSettings();
@@ -6862,6 +6987,10 @@ export class NameForgeModal extends Modal {
       await this.runKit();
       return;
     }
+    if (this.activeSection === "placeContents") {
+      await this.runContents();
+      return;
+    }
     if (this.activeSection === "eventNames") {
       await this.runEvents();
       return;
@@ -6950,6 +7079,10 @@ export class NameForgeModal extends Modal {
     }
     if (this.currentPackType === "kitPreset") {
       await this.runKitPreset();
+      return;
+    }
+    if (this.currentPackType === "contentsPreset") {
+      await this.runContentsPreset();
       return;
     }
     if (this.currentPackType === "eventPreset") {
@@ -7667,9 +7800,10 @@ class PreviousGenerationsModal extends Modal {
       const block = entry.block;
       if (block) {
         row.addClass("is-clickable");
-        row.setAttribute("title", "Show this settlement again");
+        const place = historySection(entry.packName) === "placeContents";
+        row.setAttribute("title", place ? "Show this place again" : "Show this settlement again");
         row.addEventListener("click", () => {
-          this.parent.showKitBlock(block);
+          this.parent.showKitBlock(block, place ? "placeContents" : "settlementKit");
           this.close();
         });
       }

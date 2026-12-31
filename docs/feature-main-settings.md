@@ -10,9 +10,9 @@ For milestone 6's review (§26.6, §27.1). Weights are the sum of `w` of the fea
 
 | Feature | Main now | Heaviest base list | Base weights | All-row weights | Alternative |
 |---|---|---|---|---|---|
-| hill | **hill** | moor | moor 103, hill 80 | hill 897, moor 530 | moor |
-| pool | **river** | forest | forest 42, moor 32, river 32 | river 456, forest 51, moor 32 | forest |
-| deep | **chart** | hyperspace | hyperspace 54, chart 43 | hyperspace 54, chart 43 | hyperspace |
+| hill | **hill** | moor | moor 483, hill 460 | hill 3451, moor 1838 | moor |
+| pool | **river** | forest | forest 42, moor 32, river 32 | river 3756, forest 692, moor 217 | forest |
+| deep | **chart** | hyperspace | hyperspace 54, chart 43 | chart 72, hyperspace 54 | hyperspace |
 
 - **hill:** The feature is the namesake of the hills setting, and counting every shape (culture shapes included) the hills rows hold most of its weight. The heaviest base list is the moor's, which lists hill for its tors and riggs. Alternative: moor.
 - **pool:** River shapes hold nearly all of its weight once culture shapes are counted. The base lists lead with the forest's, which is a small list. Alternative: forest.
@@ -78,7 +78,7 @@ For milestone 6's review (§26.6, §27.1). Weights are the sum of `w` of the fea
 | hill |  | hill | moor, hill | override |
 | ice |  | mountain | mountain |  |
 | inlet |  | sea | sea |  |
-| inn | street | urban | urban |  |
+| inn |  | urban | urban |  |
 | island |  | coast | coast |  |
 | isle |  | wetland | wetland |  |
 | junction | street | urban | urban |  |
@@ -86,6 +86,7 @@ For milestone 6's review (§26.6, §27.1). Weights are the sum of `w` of the fea
 | landmark |  | desert | desert, grassland |  |
 | learning | building | urban | urban |  |
 | march |  | lands | lands |  |
+| maritime | building | urban | urban |  |
 | marsh | bog | wetland | wetland |  |
 | meadow |  | grassland | grassland |  |
 | memorial | monument | urban | urban |  |
@@ -117,7 +118,7 @@ For milestone 6's review (§26.6, §27.1). Weights are the sum of `w` of the fea
 | rest | inn | urban | urban |  |
 | ride |  | forest | forest |  |
 | ridge |  | mountain | mountain, hill |  |
-| river |  | mountain | mountain, forest |  |
+| river |  | river | mountain, forest, river |  |
 | riverland |  | river | river |  |
 | road |  | route | route |  |
 | roads |  | chart | chart |  |
@@ -125,13 +126,14 @@ For milestone 6's review (§26.6, §27.1). Weights are the sum of `w` of the fea
 | route |  | desert | desert |  |
 | sacred |  | sacred | sacred |  |
 | sea |  | sea | sea, route |  |
-| settlement |  | mountain | mountain, forest, desert, moor, wetland, grassland, urban |  |
+| settlement |  | farmland | mountain, forest, desert, moor, wetland, grassland, farmland, urban |  |
 | shire |  | lands | lands |  |
 | shoal |  | hyperspace | hyperspace |  |
 | shore |  | hyperspace | hyperspace |  |
 | space |  | route | route |  |
 | spring | stream | river | river |  |
 | star |  | space | space |  |
+| station |  | space | space |  |
 | statue | monument | urban | urban |  |
 | stone |  | moor | moor |  |
 | strait |  | sea | sea, hyperspace |  |

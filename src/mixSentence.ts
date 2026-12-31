@@ -124,7 +124,7 @@ export const extrasClause = (state: MixState, offers: readonly string[]): (strin
 };
 
 /** The words the extras link shows for each setting. */
-const SETTING_LABEL: Record<string, string> = { mountain: "mountain", forest: "forest", desert: "desert", moor: "moor", wetland: "wetland", grassland: "grassland", sea: "sea", coast: "coast", chart: "sea chart", lands: "lands", river: "river", hill: "hill", farmland: "farmland", space: "space", hyperspace: "hyperspace", urban: "town", route: "road", sacred: "sacred ground" };
+export const SETTING_LABEL: Record<string, string> = { mountain: "mountain", forest: "forest", desert: "desert", moor: "moor", wetland: "wetland", grassland: "grassland", sea: "sea", coast: "coast", chart: "sea chart", lands: "lands", river: "river", hill: "hill", farmland: "farmland", space: "space", hyperspace: "hyperspace", urban: "town", route: "road", sacred: "sacred ground" };
 
 /** The extras an engine is given: only the state's own, and none when it has none. */
 export const extrasOf = (state: MixState): { extras?: string[] } => (state.extras && state.extras.length > 0 ? { extras: state.extras } : {});

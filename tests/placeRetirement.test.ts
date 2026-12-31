@@ -17,7 +17,7 @@ test("the retired modules are out of the line-up, the place names group and the 
     assert.ok(!(Object.values(SECTION_GROUPS) as string[][]).some((g) => g.includes(m)), m);
     assert.ok(!(SWITCHER_ORDER as string[]).includes(m), m);
   }
-  assert.deepEqual(SECTION_GROUPS.placeNames, ["lands", "farmland", "hillsValleys", "riversInland", "routeNames", "sacredPlaces", "starsSpace"]);
+  assert.deepEqual(SECTION_GROUPS.placeNames, ["lands", "farmland", "hillsValleys", "riversInland", "routeNames", "sacredPlaces", "starsSpace", "placeContents"]);
   assert.equal(GROUP_LABELS.placeNames, "place names");
 });
 

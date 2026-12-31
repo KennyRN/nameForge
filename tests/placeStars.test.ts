@@ -23,10 +23,10 @@ const src = (k: string): KindSources => kindsOf().find((x) => x.key === k)!.sour
 
 // ── The line-up ─────────────────────────────────────────────────────────────
 
-test("stars and space is last in the place names group, after sacred places, with its label, preset key and history", () => {
+test("stars and space is the last of the place names modules (only places and their contents follows), after sacred places, with its label, preset key and history", () => {
   assert.equal(SECTION_LABELS[S], "stars and space");
   const group = SECTION_GROUPS.placeNames;
-  assert.equal(group[group.length - 1], S);
+  assert.deepEqual(group.slice(-2), [S, "placeContents"]);
   assert.ok(group.indexOf("sacredPlaces") < group.indexOf(S));
   assert.ok(SECTION_ORDER.indexOf("sacredPlaces") < SECTION_ORDER.indexOf(S));
   assert.ok(PLACE_MODULE_SECTIONS.includes(S) && (PLACE_MODULES as string[]).includes(S));

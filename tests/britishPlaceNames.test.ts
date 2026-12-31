@@ -231,6 +231,7 @@ test("line-up: the modules in order, with their labels; river names live in plac
       "route names",
       "sacred places",
       "stars and space",
+      "places and their contents",
       "settlement names",
       "streets and districts",
       "inns and taverns",

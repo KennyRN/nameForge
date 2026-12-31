@@ -196,7 +196,37 @@ export function tagRowsForTest(hook: (row: Rec, table: "shapes" | "words") => vo
 }
 
 let shapeRowsParsed: ShapeRow[] | undefined;
-const shapeRows = (): ShapeRow[] => (shapeRowsParsed ??= tagged(expandRows("shapes", parse(shapesTable)), "shapes") as ShapeRow[]);
+const allShapeRows = (): ShapeRow[] => (shapeRowsParsed ??= tagged(expandRows("shapes", parse(shapesTable)), "shapes") as ShapeRow[]);
+// Brief 8 §8.4 (milestone 6): a row with `in` names a thing after the place it is in. Only the contents engine draws those (`anchorShapesFor`); no module's own list ever holds one.
+let moduleRows: ShapeRow[] | undefined;
+const shapeRows = (): ShapeRow[] => (moduleRows ??= allShapeRows().filter((r) => r.in === undefined));
+
+/** A feature of tags.json, as the contents engine reads it (brief 8 §8). */
+export interface FeatureInfo { key: string; main: string; settings: string[]; parent?: string; /** The word after "everything in a". */ one?: string; contains: { feature: string; w: number }[] }
+const FEATURES = new Map((TAGS as unknown as { features: FeatureInfo[] }).features.map((f) => [f.key, f]));
+export const findFeature = (key: string | undefined): FeatureInfo | undefined => (key === undefined ? undefined : FEATURES.get(key));
+/** The features a user can ask for the contents of, in the tables' order. */
+export const anchorFeatures = (): FeatureInfo[] => [...FEATURES.values()].filter((f) => f.contains.length > 0);
+/** The module a setting is drawn by. */
+export const moduleOfSetting = (setting: string): string | undefined => SETTING_MODULE[setting];
+export const settingKeys = (): string[] => TAGS.settings.map((s) => s.key);
+
+/** A shape that holds `{anchor}`. `alt` is how it reads when the anchor's name can't stand in front of a word. */
+export interface AnchorShape { p: string; alt?: string; w: number; e?: string[]; c?: string[] }
+let anchorShapesBuilt: Map<string, AnchorShape[]> | undefined;
+/** The shapes that name a `child` after the `anchor` it is in, by feature. */
+export function anchorShapesFor(child: string, anchor: string): readonly AnchorShape[] {
+  if (!anchorShapesBuilt) {
+    anchorShapesBuilt = new Map();
+    for (const r of allShapeRows()) for (const a of (r.in as string[] | undefined) ?? []) for (const f of r.feature) {
+      const key = `${f}>${a}`;
+      const list = anchorShapesBuilt.get(key) ?? [];
+      list.push({ p: r.p, w: (r.w as number | undefined) ?? 1, ...(r.alt ? { alt: r.alt as string } : {}), ...(r.e ? { e: r.e as string[] } : {}), ...(r.c ? { c: r.c } : {}) });
+      anchorShapesBuilt.set(key, list);
+    }
+  }
+  return anchorShapesBuilt.get(`${child}>${anchor}`) ?? [];
+}
 const tagged = (rows: Rec[], table: "shapes" | "words"): Rec[] => { if (rowHook) for (const r of rows) rowHook(r, table); return rows; };
 let shapesBuilt: ReturnType<typeof buildShapes> | undefined;
 const shapesPart = (): ReturnType<typeof buildShapes> => (shapesBuilt ??= buildShapes());
