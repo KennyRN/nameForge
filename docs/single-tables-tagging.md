@@ -17,31 +17,31 @@ Main kinds: peak, range, ridge.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| peak | forest | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
-| peak | river | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
-| peak | hill | 0% | 4% | 79% | 10% | 74% | 74% | 5 |
-| peak | moor | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
-| peak | grassland | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
-| peak | desert | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
-| peak | coast | 0% | 0% | 85% | 0% | 80% | 80% | 5 |
-| range | forest | 0% | 0% | 87% | 0% | 81% | 81% | 5 |
-| range | river | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
-| range | hill | 0% | 8% | 82% | 14% | 75% | 75% | 5 |
-| range | moor | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
-| range | grassland | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
-| range | desert | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
-| range | coast | 0% | 0% | 88% | 0% | 82% | 82% | 5 |
-| ridge | forest | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
-| ridge | river | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
-| ridge | hill | 0% | 0% | 78% | 9% | 70% | 70% | 5 |
-| ridge | moor | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
-| ridge | grassland | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
-| ridge | desert | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
-| ridge | coast | 0% | 0% | 85% | 0% | 76% | 76% | 5 |
+| peak | forest | 0% | 0% | 63% | 0% | 61% | 61% | 5 |
+| peak | river | 0% | 0% | 63% | 0% | 61% | 61% | 5 |
+| peak | hill | 0% | 2% | 53% | 4% | 51% | 51% | 5 |
+| peak | moor | 0% | 0% | 63% | 0% | 61% | 61% | 5 |
+| peak | grassland | 0% | 0% | 63% | 0% | 61% | 61% | 5 |
+| peak | desert | 0% | 0% | 63% | 0% | 61% | 61% | 5 |
+| peak | coast | 0% | 0% | 63% | 0% | 61% | 61% | 5 |
+| range | forest | 0% | 0% | 62% | 0% | 59% | 59% | 5 |
+| range | river | 0% | 0% | 63% | 0% | 60% | 60% | 5 |
+| range | hill | 0% | 2% | 50% | 5% | 48% | 48% | 5 |
+| range | moor | 0% | 0% | 63% | 0% | 60% | 60% | 5 |
+| range | grassland | 0% | 0% | 63% | 0% | 60% | 60% | 5 |
+| range | desert | 0% | 0% | 63% | 0% | 60% | 60% | 5 |
+| range | coast | 0% | 0% | 63% | 0% | 60% | 60% | 5 |
+| ridge | forest | 0% | 0% | 53% | 0% | 50% | 50% | 5 |
+| ridge | river | 0% | 0% | 54% | 0% | 50% | 50% | 5 |
+| ridge | hill | 0% | 0% | 42% | 3% | 40% | 40% | 5 |
+| ridge | moor | 0% | 0% | 54% | 0% | 50% | 50% | 5 |
+| ridge | grassland | 0% | 0% | 54% | 0% | 50% | 50% | 5 |
+| ridge | desert | 0% | 0% | 54% | 0% | 50% | 50% | 5 |
+| ridge | coast | 0% | 0% | 54% | 0% | 50% | 50% | 5 |
 
 ### Shapes tagged, by group
 
-- **hill** (19 patterns, 19 rows): `The {wildColour} Hills`, `The {town} Hills`, `The Barrows of Giants`, `The Sleepy Giant Hills`, `{town} Law`, `{wildColour} Law`, `Sacred Hill`, `{beast} Downs`, `{town} Downs`, `{wildColour} Downs`, `Downs of {person}`, `{person:poss} Downs`, `Downs of {town}`, `{beast} Knoll`, `{town} Knoll`, `{wildColour} Knoll`, `Knoll of {person}`, `{person:poss} Knoll`, `Knoll of {town}`
+- **hill** (21 patterns, 21 rows): `The {wildColour} Hills`, `The {town} Hills`, `The Barrows of Giants`, `The Sleepy Giant Hills`, `The Bumpy Landing Hills`, `{town} Law`, `{wildColour} Law`, `The Peak of the Shot-Down Ace`, `Sacred Hill`, `{beast} Downs`, `{town} Downs`, `{wildColour} Downs`, `Downs of {person}`, `{person:poss} Downs`, `Downs of {town}`, `{beast} Knoll`, `{town} Knoll`, `{wildColour} Knoll`, `Knoll of {person}`, `{person:poss} Knoll`, `Knoll of {town}`
 - **river** (24 patterns, 25 rows): `Gorge of the {number} Falls`, `{wildColour} Beck`, `{beast} Beck`, `{town} Beck`, `{wildColour} Burn`, `{town} Burn`, `{wildColour} Falls`, `{town} Falls`, `{beast} Falls`, `{wildQuality} Falls`, `{wildWeather} Falls`, `{person} Falls`, `{wildColour} Water`, `{beast} Spring`, `{river}`, `River {mtRiverWord}`, `{mtRiverAdj} Water`, `{beast} Water`, `{wildColour} River`, `{town} River`, `{lakeQuality} Lake`, `{lakeCreature} Lake`, `Lake of the {lakeCreature:pl}`, `Water Mountain`
 - **forest** (7 patterns, 45 rows): `{tree} {nMountainRidge}`, `{wildQuality} {tree} {nMountainRange}`, `{nMountainRange} of the {tree}`, `{nMountainRidge} of the {tree}`, `{nMountainRange} of the {wildQuality} {tree}`, `{nMountainRange} of the Lonely {tree}`, `{nLandD} of the {tree}`
 
@@ -130,32 +130,33 @@ Main kinds: forest, grove, clearing.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| forest | river | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
-| forest | hill | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
-| forest | mountain | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
-| forest | wetland | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
-| forest | farmland | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
-| forest | grassland | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
-| forest | coast | 0% | 0% | 88% | 0% | 85% | 77% | 5 |
-| grove | river | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
-| grove | hill | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
-| grove | mountain | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
-| grove | wetland | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
-| grove | farmland | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
-| grove | grassland | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
-| grove | coast | 0% | 0% | 84% | 0% | 79% | 66% | 5 |
-| clearing | river | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
-| clearing | hill | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
-| clearing | mountain | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
-| clearing | wetland | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
-| clearing | farmland | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
-| clearing | grassland | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
-| clearing | coast | 0% | 0% | 86% | 0% | 81% | 68% | 5 |
+| forest | river | 0% | 0% | 67% | 0% | 65% | 60% | 5 |
+| forest | hill | 0% | 0% | 67% | 0% | 65% | 60% | 5 |
+| forest | mountain | 0% | 0% | 67% | 0% | 65% | 60% | 5 |
+| forest | wetland | 0% | 0% | 67% | 0% | 65% | 60% | 5 |
+| forest | farmland | 0% | 0% | 67% | 0% | 65% | 60% | 5 |
+| forest | grassland | 0% | 0% | 67% | 0% | 65% | 60% | 5 |
+| forest | coast | 0% | 0% | 67% | 0% | 65% | 60% | 5 |
+| grove | river | 0% | 0% | 52% | 0% | 50% | 44% | 5 |
+| grove | hill | 0% | 0% | 52% | 0% | 50% | 44% | 5 |
+| grove | mountain | 0% | 0% | 52% | 0% | 50% | 44% | 5 |
+| grove | wetland | 0% | 0% | 52% | 0% | 50% | 44% | 5 |
+| grove | farmland | 0% | 0% | 52% | 0% | 50% | 44% | 5 |
+| grove | grassland | 0% | 0% | 52% | 0% | 50% | 44% | 5 |
+| grove | coast | 0% | 0% | 52% | 0% | 50% | 44% | 5 |
+| clearing | river | 0% | 0% | 54% | 0% | 52% | 46% | 5 |
+| clearing | hill | 0% | 0% | 54% | 0% | 52% | 46% | 5 |
+| clearing | mountain | 0% | 0% | 54% | 0% | 52% | 46% | 5 |
+| clearing | wetland | 0% | 0% | 54% | 0% | 52% | 46% | 5 |
+| clearing | farmland | 0% | 0% | 54% | 0% | 52% | 46% | 5 |
+| clearing | grassland | 0% | 0% | 54% | 0% | 52% | 46% | 5 |
+| clearing | coast | 0% | 0% | 54% | 0% | 52% | 46% | 5 |
 
 ### Shapes tagged, by group
 
+- **farmland** (3 patterns, 3 rows): `The Dizzy Pilot's Orchard`, `The Canteen Orchard`, `{person:poss} Farm {nWoodClearing}`
+- **hill** (1 patterns, 1 rows): `The Clearing of the Broken-Down Motorcade`
 - **river** (24 patterns, 24 rows): `{tree} Brook`, `{beast} Brook`, `{wildColour} Brook`, `{town} Brook`, `{fstQuality} Brook`, `{tree} Spring`, `{wildColour} Water`, `{explorerMood} Brook`, `{fstSprite} Spring`, `{god:poss} Spring`, `{river}`, `River {fstRiverWord}`, `The {fstQuality} River`, `{tree} River`, `{beast} River`, `{fstQuality} Water`, `{wildColour} River`, `River of {fstNoun}`, `{lakeQuality} Lake`, `{lakeCreature} Lake`, `Lake of the {lakeCreature:pl}`, `{lakeFuse}mere`, `Mere of the {lakeCreature:pl}`, `Spring Pool of {person}`
-- **farmland** (1 patterns, 1 rows): `{person:poss} Farm {nWoodClearing}`
 
 ### New shapes (by form)
 
@@ -228,10 +229,10 @@ Main kinds: desert, oasis, canyon.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| desert | mountain | 0% | 0% | 37% | 0% | 37% | 34% | 12 |
-| desert | river | 0% | 0% | 26% | 0% | 26% | 24% | 12 |
-| desert | coast | 0% | 5% | 24% | 5% | 24% | 21% | 12 |
-| desert | grassland | 0% | 0% | 26% | 0% | 26% | 24% | 12 |
+| desert | mountain | 0% | 0% | 11% | 0% | 11% | 10% | 12 |
+| desert | river | 0% | 0% | 7% | 0% | 7% | 7% | 12 |
+| desert | coast | 0% | 1% | 6% | 1% | 6% | 6% | 12 |
+| desert | grassland | 0% | 0% | 7% | 0% | 7% | 7% | 12 |
 | oasis | mountain | 0% | 0% | 35% | 0% | 35% | 35% | 12 |
 | oasis | river | 0% | 18% | 35% | 18% | 35% | 35% | 12 |
 | oasis | coast | 0% | 0% | 35% | 0% | 35% | 35% | 12 |
@@ -243,7 +244,7 @@ Main kinds: desert, oasis, canyon.
 
 ### Shapes tagged, by group
 
-- **coast** (5 patterns, 5 rows): `Sea of {dsrStuff}`, `The Sea of Sleeping Sands`, `Sand Sea of {town}`, `Sea of Death`, `Shore of the Sands`
+- **coast** (7 patterns, 7 rows): `Sea of {dsrStuff}`, `The Sea of Sleeping Sands`, `The Sea of Burnt Hulls`, `The Desert That Was a Sea`, `Sand Sea of {town}`, `Sea of Death`, `Shore of the Sands`
 - **grassland** (10 patterns, 10 rows): `The {dsrQuality} Plain`, `The {wildColour} Plain`, `{town} Plain`, `{dsrStone} Plain`, `Plain of {dsrStuff}`, `Plain of {moodOf}`, `{explorerMood} Plain`, `Plain of the {beast:pl}`, `{mythBeast} Plain`, `Plain of {mariaWord}`
 - **river** (5 patterns, 5 rows): `{wildColour} Spring`, `{dsrOasisWord} Spring`, `{dsrOasisWord} Water`, `{god:poss} Spring`, `{lakeQuality} Lake`
 
@@ -292,29 +293,29 @@ Main kinds: moor, hill, stone.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| moor | hill | 0% | 1% | 71% | 1% | 70% | 54% | 5 |
-| moor | river | 0% | 0% | 71% | 0% | 69% | 54% | 5 |
-| moor | wetland | 0% | 1% | 85% | 1% | 84% | 80% | 5 |
-| moor | mountain | 0% | 0% | 54% | 0% | 52% | 35% | 5 |
-| moor | forest | 0% | 2% | 53% | 2% | 51% | 35% | 5 |
-| moor | coast | 0% | 0% | 85% | 0% | 84% | 73% | 5 |
-| hill | hill | 0% | 63% | 63% | 58% | 58% | 31% | 0 |
-| hill | river | 0% | 0% | 61% | 0% | 59% | 43% | 5 |
-| hill | wetland | 0% | 0% | 79% | 0% | 77% | 74% | 5 |
-| hill | mountain | 0% | 19% | 63% | 18% | 60% | 43% | 5 |
-| hill | forest | 0% | 0% | 35% | 1% | 34% | 21% | 5 |
-| hill | coast | 0% | 0% | 79% | 0% | 77% | 64% | 5 |
-| stone | hill | 0% | 6% | 73% | 5% | 71% | 71% | 5 |
-| stone | river | 0% | 0% | 74% | 0% | 72% | 72% | 5 |
-| stone | wetland | 0% | 0% | 50% | 0% | 48% | 48% | 5 |
-| stone | mountain | 0% | 0% | 57% | 0% | 55% | 55% | 5 |
-| stone | forest | 0% | 4% | 46% | 5% | 45% | 44% | 5 |
-| stone | coast | 0% | 0% | 66% | 0% | 64% | 63% | 5 |
+| moor | hill | 0% | 0% | 35% | 0% | 35% | 30% | 5 |
+| moor | river | 0% | 0% | 35% | 0% | 35% | 30% | 5 |
+| moor | wetland | 0% | 0% | 56% | 0% | 56% | 55% | 5 |
+| moor | mountain | 0% | 0% | 20% | 0% | 20% | 17% | 5 |
+| moor | forest | 0% | 0% | 20% | 0% | 20% | 17% | 5 |
+| moor | coast | 0% | 0% | 56% | 0% | 56% | 51% | 5 |
+| hill | hill | 0% | 92% | 92% | 90% | 90% | 75% | 0 |
+| hill | river | 0% | 0% | 25% | 0% | 25% | 21% | 5 |
+| hill | wetland | 0% | 0% | 44% | 0% | 44% | 43% | 5 |
+| hill | mountain | 0% | 4% | 23% | 4% | 23% | 20% | 5 |
+| hill | forest | 0% | 0% | 10% | 0% | 10% | 9% | 5 |
+| hill | coast | 0% | 0% | 44% | 0% | 44% | 39% | 5 |
+| stone | hill | 0% | 1% | 30% | 1% | 29% | 29% | 5 |
+| stone | river | 0% | 0% | 31% | 0% | 31% | 31% | 5 |
+| stone | wetland | 0% | 0% | 14% | 0% | 14% | 14% | 5 |
+| stone | mountain | 0% | 0% | 18% | 0% | 18% | 17% | 5 |
+| stone | forest | 0% | 1% | 12% | 1% | 12% | 12% | 5 |
+| stone | coast | 0% | 0% | 23% | 0% | 23% | 23% | 5 |
 
 ### Shapes tagged, by group
 
 - **forest** (10 patterns, 48 rows): `Forest of {town}`, `{fstPond} Pond`, `The {treeFunc} Stone`, `{tree} {nMoorHill}`, `{wildQuality} {tree} {nMoorStone}`, `{nMoorStone} of the {tree}`, `{nMoorHill} of the {tree}`, `{nMoorStone} of the {wildQuality} {tree}`, `{nMoorStone} of the Wide {tree}`, `{nLandD} of the {tree}`
-- **hill** (30 patterns, 30 rows): `The Barrow-King's Moor`, `{wildColour} Rigg`, `{town} Rigg`, `{beast} Rigg`, `{town} Howe`, `{wildColour} Howe`, `{wildColour} Hill`, `{beast} Hill`, `{town} Hill`, `{mrQuality} Hill`, `{wildColour} Law`, `{town} Law`, `{folkUncanny} Hill`, `{holy:poss} Hill`, `{god:poss} Hill`, `{explorerMood} Hill`, `The {hfAdj} Hill`, `{hfOwner:poss} Howe`, `Hill of the {hfFolk}`, `The Hill of the Crowned Sleeper`, `Dragonwatch Howe`, `The Barrow of the Hollow King`, `Doom Wyrm Howe`, `The Plum Pudding Hill`, `The Pixie Pudding Hill`, `The Hill That Breathes`, `The Hollow Hill of Echoes`, `{town} Barrow`, `{wildColour} Barrow`, `Mine Hill of {person}`
+- **hill** (134 patterns, 134 rows): `The Barrow-King's Moor`, `{wildColour} Rigg`, `{town} Rigg`, `{beast} Rigg`, `{town} Howe`, `{wildColour} Howe`, `{wildColour} Hill`, `{beast} Hill`, `{town} Hill`, `{mrQuality} Hill`, `{wildColour} Law`, `{town} Law`, `{folkUncanny} Hill`, `{holy:poss} Hill`, `{god:poss} Hill`, `{explorerMood} Hill`, `The {hfAdj} Hill`, `{hfOwner:poss} Howe`, `Hill of the {hfFolk}`, `The Hill of the Crowned Sleeper`, `Dragonwatch Howe`, `The Barrow of the Hollow King`, `Doom Wyrm Howe`, `The Plum Pudding Hill`, `The Pixie Pudding Hill`, `The Hill That Breathes`, `The Hollow Hill of Echoes`, `The {soAdj} Hill`, `{soMark} Hill`, `{soOwner:poss} Hill`, `The Hill of House {person}`, `Hill of Far {town}`, `The {soAdj} Hill of {town}`, `Coronation Hill of the Sun Dukes`, `The Hill of the Star Parliament`, `The Hill of the Fallen Cruiser`, `The Hill Where the Ship Won't Start`, `The Sleepy Gunner's Hill`, `The Hollow Hill With an Engine Inside`, `The Hill That Tracks the Sun`, `{sfMark} Hill`, `Hill {sfCode}`, `{sfOwner:poss} Hill`, `The {sfAdj} Hill`, `Hill of New {town}`, `{person} Colony Hill`, `The {sfAdj} Hill of {town}`, `Antenna Hill`, `Flagpole Hill`, `Empty Dome Hill`, `Slag Heap Hill`, `Kite Hill`, `Good Signal Hill`, `The Hill on Stilts`, `The Hill That Reads as Metal`, `The {stAdj} Hill`, `{stMark} Hill`, `{stOwner:poss} Hill`, `The Hill of the {town} Company`, `{person:poss} {stMark} Hill`, `The {stAdj} Hill of {town}`, `Telescope Hill`, `The Hill of the Royal Semaphore`, `Gallows Signal Hill`, `The Hill of the Hollow Mine`, `Kite and Kettle Hill`, `The Velocipede Racers' Hill`, `The Hill That Winds Itself`, `The Hill of the Buried Machine`, `The {cfAdj} Hill`, `{cfMark} Hill`, `{cfOwner:poss} Hill`, `Hill of the {cfFolk}`, `The Other Hill of {town}`, `{person:poss} {cfMark} Hill`, `The {cfAdj} Hill of {town}`, `The Hill of the Star Coven`, `Archmage's Hill`, `The Hill of the Burnt Caravan`, `Gallowlight Hill`, `Broomstick Hill`, `The Hill of the Haunted Ice-Cream Van`, `The Hill With a Cellar`, `The Hill That Hums at Bus Time`, `The {dpAdj} Hill`, `{dpMark} Hill`, `{dpOwner:poss} Hill`, `Hill of the {dpFolk}`, `The {town} Combine Hill`, `{person:poss} {dpMark} Hill`, `The {dpAdj} Hill of {town}`, `The Hill of the Giant Eagle`, `Broadcasting Hill`, `The Hill of the Hundred Trenches`, `Curfew Hill`, `The Hill of Failed Handbrakes`, `Gin-Still Hill`, `The Hill With a Hangar Inside`, `The Hill of the Long Antenna`, `The {cpAdj} Hill`, `{cpMark} Hill`, `{cpOwner:poss} Hill`, `Hill of the {cpFolk}`, `The Leased Hill of {town}`, `{person:poss} {cpMark} Hill`, `The {cpAdj} Hill of {town}`, `Satellite Hill`, `The Hill of the Gated Towers`, `The Hill of Dead Phones`, `Eviction Hill`, `Rental Scooter Hill`, `The Hill of Unread Messages`, `The Hill That Is a Cooling Vent`, `The Hill With a Login`, `The {paAdj} Hill`, `{paMark} Hill`, `{paOwner:poss} Hill`, `Hill of the {paFolk}`, `The Last Hill of {town}`, `{person:poss} {paMark} Hill`, `The {paAdj} Hill of {town}`, `The Hill of the Last Flag`, `Sunrise Hill`, `The Hill of Shallow Graves`, `Raiders' Gallows Hill`, `The Hill of the Sledging Bathtub`, `Trolley Race Hill`, `The Hill With a Lift Shaft`, `The Hill That Is a Fallen Tower`, `{town} Barrow`, `{wildColour} Barrow`, `The Stone That Counts Down`, `The Stone of the New Law`, `Mine Hill of {person}`
 - **wetland** (28 patterns, 57 rows): `The Weeping Wyrm Moss`, `{town} Moss`, `{wildColour} Moss`, `{beast} Moss`, `{town} Mire`, `{wildColour} Mire`, `{mrQuality} Mire`, `{town} Bog`, `{wildColour} Bog`, `{folkUncanny} Bog`, `{folkUncanny} Mire`, `Mire of the {beast:pl}`, `{explorerMood} Mire`, `Mire of {mariaWord}`, `{town} Peat Bog`, `Moss of {person}`, `{person:poss} Moss`, `Moss of {town}`, `{beast} Bog`, `Bog of {person}`, `{person:poss} Bog`, `Bog of {town}`, `{beast} Fen`, `{town} Fen`, `{wildColour} Fen`, `Fen of {person}`, `{person:poss} Fen`, `Fen of {town}`
 - **mountain** (6 patterns, 6 rows): `{wildColour} Tor`, `{beast} Tor`, `{town} Tor`, `{wildShape} Tor`, `{wildColour} Pike`, `Castle Crag of {person}`
 - **river** (13 patterns, 13 rows): `{wildColour} Beck`, `{beast} Beck`, `{town} Beck`, `{wildColour} Burn`, `{town} Burn`, `{beast} Burn`, `{wildColour} Water`, `{town} Water`, `{wildColour} Brook`, `{beast} Brook`, `{wildColour} Spring`, `{river}`, `{lakeFuse}mere`
@@ -374,18 +375,18 @@ Main kinds: marsh, bog, swamp.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| marsh | river | 0% | 0% | 82% | 0% | 76% | 66% | 5 |
-| marsh | coast | 0% | 0% | 82% | 0% | 76% | 66% | 5 |
-| marsh | forest | 0% | 0% | 82% | 0% | 76% | 66% | 5 |
-| marsh | farmland | 0% | 0% | 82% | 0% | 76% | 66% | 5 |
-| marsh | moor | 0% | 2% | 83% | 1% | 77% | 67% | 5 |
-| marsh | grassland | 0% | 0% | 82% | 0% | 76% | 66% | 5 |
-| bog | river | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
-| bog | coast | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
-| bog | forest | 0% | 0% | 85% | 1% | 78% | 66% | 5 |
-| bog | farmland | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
-| bog | moor | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
-| bog | grassland | 0% | 0% | 86% | 0% | 79% | 66% | 5 |
+| marsh | river | 0% | 1% | 49% | 1% | 47% | 43% | 5 |
+| marsh | coast | 0% | 0% | 49% | 0% | 47% | 43% | 5 |
+| marsh | forest | 0% | 0% | 49% | 0% | 47% | 43% | 5 |
+| marsh | farmland | 0% | 0% | 49% | 0% | 47% | 43% | 5 |
+| marsh | moor | 0% | 0% | 50% | 0% | 48% | 44% | 5 |
+| marsh | grassland | 0% | 0% | 49% | 0% | 47% | 43% | 5 |
+| bog | river | 0% | 0% | 47% | 0% | 45% | 41% | 5 |
+| bog | coast | 0% | 0% | 47% | 0% | 45% | 41% | 5 |
+| bog | forest | 0% | 0% | 47% | 0% | 45% | 40% | 5 |
+| bog | farmland | 0% | 0% | 47% | 0% | 45% | 41% | 5 |
+| bog | moor | 0% | 1% | 48% | 1% | 46% | 41% | 5 |
+| bog | grassland | 0% | 0% | 47% | 0% | 45% | 41% | 5 |
 | swamp | river | 0% | 0% | 64% | 0% | 64% | 63% | 4 |
 | swamp | coast | 0% | 0% | 35% | 0% | 35% | 34% | 4 |
 | swamp | forest | 0% | 0% | 64% | 0% | 64% | 64% | 4 |
@@ -395,8 +396,9 @@ Main kinds: marsh, bog, swamp.
 
 ### Shapes tagged, by group
 
-- **moor** (1 patterns, 1 rows): `{town} Moor`
-- **river** (12 patterns, 12 rows): `{lakeFuse}mere`, `Mere of the {lakeCreature:pl}`, `{lakeQuality} Broad`, `{lakeCreature} Lake`, `{lakeQuality} Lake`, `{town} Ford`, `{beast} Ford`, `{fordBeast} Ford`, `{river} Delta`, `Mouths of the {river}`, `{town} Water Village`, `Steaming {wildQuality} Water`
+- **moor** (5 patterns, 5 rows): `{town} Moor`, `The Peat Reserve`, `The Peat-Barons' Bog`, `The Peat-Power Bog`, `The Wall-Builders' Peat`
+- **river** (15 patterns, 15 rows): `The Water Reclamation Marsh`, `The First Open Water`, `The Clean-Water Marsh`, `{lakeFuse}mere`, `Mere of the {lakeCreature:pl}`, `{lakeQuality} Broad`, `{lakeCreature} Lake`, `{lakeQuality} Lake`, `{town} Ford`, `{beast} Ford`, `{fordBeast} Ford`, `{river} Delta`, `Mouths of the {river}`, `{town} Water Village`, `Steaming {wildQuality} Water`
+- **coast** (1 patterns, 1 rows): `The Bog That Dreams of the Sea`
 - **forest** (9 patterns, 47 rows): `{fstPond} Pond`, `Beautiful Forest`, `{tree} {nWetBog}`, `{wildQuality} {tree} {nWetIsle}`, `{nWetIsle} of the {tree}`, `{nWetBog} of the {tree}`, `{nWetIsle} of the {wildQuality} {tree}`, `{nWetIsle} of the Reedy {tree}`, `{nLandD} of the {tree}`
 - **farmland** (2 patterns, 2 rows): `Field of Reeds`, `{person:poss} Farm {nWetIsle}`
 
@@ -463,32 +465,32 @@ Main kinds: plain, down, meadow.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| plain | river | 0% | 0% | 85% | 0% | 84% | 83% | 5 |
-| plain | hill | 0% | 1% | 85% | 1% | 84% | 83% | 5 |
-| plain | forest | 0% | 0% | 40% | 0% | 38% | 37% | 5 |
-| plain | farmland | 0% | 1% | 85% | 1% | 84% | 83% | 5 |
-| plain | desert | 0% | 0% | 56% | 0% | 54% | 53% | 5 |
-| plain | wetland | 0% | 0% | 85% | 0% | 84% | 83% | 5 |
-| down | river | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
-| down | hill | 0% | 53% | 91% | 37% | 84% | 71% | 5 |
-| down | forest | 0% | 0% | 46% | 1% | 37% | 26% | 5 |
-| down | farmland | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
-| down | desert | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
-| down | wetland | 0% | 0% | 75% | 0% | 68% | 55% | 5 |
-| meadow | river | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
-| meadow | hill | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
-| meadow | forest | 0% | 0% | 76% | 0% | 70% | 45% | 12 |
-| meadow | farmland | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
-| meadow | desert | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
-| meadow | wetland | 0% | 0% | 86% | 0% | 81% | 60% | 12 |
+| plain | river | 0% | 0% | 49% | 0% | 48% | 48% | 5 |
+| plain | hill | 0% | 0% | 49% | 0% | 48% | 48% | 5 |
+| plain | forest | 0% | 0% | 10% | 0% | 10% | 10% | 5 |
+| plain | farmland | 0% | 0% | 49% | 0% | 48% | 48% | 5 |
+| plain | desert | 0% | 0% | 18% | 0% | 18% | 18% | 5 |
+| plain | wetland | 0% | 0% | 49% | 0% | 48% | 48% | 5 |
+| down | river | 0% | 0% | 38% | 0% | 36% | 32% | 5 |
+| down | hill | 0% | 86% | 92% | 79% | 88% | 79% | 5 |
+| down | forest | 0% | 0% | 14% | 0% | 14% | 12% | 5 |
+| down | farmland | 0% | 0% | 38% | 0% | 36% | 32% | 5 |
+| down | desert | 0% | 0% | 38% | 0% | 36% | 32% | 5 |
+| down | wetland | 0% | 0% | 38% | 0% | 36% | 32% | 5 |
+| meadow | river | 0% | 0% | 52% | 0% | 50% | 36% | 12 |
+| meadow | hill | 0% | 0% | 52% | 0% | 50% | 36% | 12 |
+| meadow | forest | 0% | 0% | 37% | 0% | 35% | 23% | 12 |
+| meadow | farmland | 0% | 0% | 52% | 0% | 50% | 36% | 12 |
+| meadow | desert | 0% | 0% | 52% | 0% | 50% | 36% | 12 |
+| meadow | wetland | 0% | 0% | 52% | 0% | 50% | 36% | 12 |
 
 ### Shapes tagged, by group
 
-- **farmland** (6 patterns, 6 rows): `The Fields of the Elder Host`, `{@meadow} Farm`, `{@plain} Farm`, `Wild Field`, `Thing Field`, `{person:poss} Farm {nGrassVale}`
-- **hill** (22 patterns, 22 rows): `The Plain of a Thousand Barrows`, `{town} Down`, `{town} Downs`, `{wildColour} Down`, `The {grsQuality} Downs`, `{beast} Down`, `{wildColour} Hill`, `{beast} Hill`, `The {grsQuality} Hills`, `{town} Hills`, `{holy:poss} Down`, `The {hfAdj} Downs`, `{hfMark} Down`, `{hfOwner:poss} Down`, `The Downs of the Chalk Dragon`, `The Gallows Wyrm Downs`, `The Giant's Picnic Downs`, `The Downs That Turn Over`, `{town} Barrow`, `{wildColour} Barrow`, `The {number} Barrows`, `{mythBeast:poss} Barrow`
+- **farmland** (8 patterns, 8 rows): `The Fields of the Elder Host`, `The Fleet Review Fields`, `Hay Fever Meadow`, `{@meadow} Farm`, `{@plain} Farm`, `Wild Field`, `Thing Field`, `{person:poss} Farm {nGrassVale}`
+- **hill** (117 patterns, 117 rows): `The Plain of a Thousand Barrows`, `{town} Down`, `{town} Downs`, `{wildColour} Down`, `The {grsQuality} Downs`, `{beast} Down`, `{wildColour} Hill`, `{beast} Hill`, `The {grsQuality} Hills`, `{town} Hills`, `{holy:poss} Down`, `The {hfAdj} Downs`, `{hfMark} Down`, `{hfOwner:poss} Down`, `The Downs of the Chalk Dragon`, `The Gallows Wyrm Downs`, `The Giant's Picnic Downs`, `The Downs That Turn Over`, `The {soAdj} Downs`, `{soMark} Downs`, `The Downs of House {person}`, `Downs of Far {town}`, `The {soAdj} Downs of {town}`, `The Downs of the Grand Admirals' Rest`, `The Downs of Unmarked Graves`, `The Bouncing Moon Downs`, `The Downs With a Pulse`, `{sfMark} Downs`, `{sfOwner:poss} Downs`, `The {sfAdj} Downs`, `Downs of New {town}`, `{person} Colony Downs`, `The {sfAdj} Downs of {town}`, `The Long Runway Downs`, `Array Downs`, `The Bare Rock Downs`, `The Failed Dome Downs`, `The Escaped Sheep Downs`, `The Flask of Tea Downs`, `The Tilting Downs`, `The Blue Dusk Downs`, `The {stAdj} Downs`, `{stMark} Downs`, `The Downs of the {town} Company`, `{person:poss} {stMark} Downs`, `The {stAdj} Downs of {town}`, `The Royal Aerostat Downs`, `The Heliograph Downs`, `The Downs of the Pit Disaster`, `The Grey Smoke Downs`, `The Tumbling Glider Downs`, `The Hamper and Blanket Downs`, `The Downs of Whispering Wires`, `The {cfAdj} Downs`, `{cfMark} Downs`, `{cfOwner:poss} Downs`, `Downs of the {cfFolk}`, `The Other Downs of {town}`, `{person:poss} {cfMark} Downs`, `The {cfAdj} Downs of {town}`, `The Downs of the Moon Hunt`, `The Downs of the Sleeping Kings`, `The Downs of the Lost Picnic`, `The Pale Rider's Downs`, `The Downs of the Kite-Flying Witches`, `The Downs of Escaped Balloons and Imps`, `The Downs of the Second Moon`, `The Downs That Breathe Out`, `The {dpAdj} Downs`, `{dpMark} Downs`, `{dpOwner:poss} Downs`, `Downs of the {dpFolk}`, `The {town} Combine Downs`, `{person:poss} {dpMark} Downs`, `The {dpAdj} Downs of {town}`, `The Downs of the Fighter Aces`, `The Great Radar Downs`, `The Downs of the Empty Parachutes`, `The Tank-Trap Downs`, `The Downs of the Emergency Landing`, `The Tandem Riders' Downs`, `The Downs of Listening Ears`, `The Downs of the Chalk Arrow`, `The {cpAdj} Downs`, `{cpMark} Downs`, `{cpOwner:poss} Downs`, `Downs of the {cpFolk}`, `The Leased Downs of {town}`, `{person:poss} {cpMark} Downs`, `The {cpAdj} Downs of {town}`, `The Executive Golf Downs`, `The Wind Turbine Kings' Downs`, `The Downs of the Evicted Camps`, `The Chemical Downs`, `The Downs of Crashed Kites and Drones`, `The Subscription Downs`, `The Downs of the Listening Dishes`, `The Downs That Repeat`, `The {paAdj} Downs`, `{paMark} Downs`, `{paOwner:poss} Downs`, `Downs of the {paFolk}`, `The Last Downs of {town}`, `{person:poss} {paMark} Downs`, `The {paAdj} Downs of {town}`, `The Downs of the Free Herds`, `The Watchfire Downs`, `The Downs of the Retreat`, `The Downs of Empty Tents`, `The Downs of the Wheelbarrow Race`, `The Kite-Signal Downs`, `The Downs of White Dust`, `The Downs of Buried Sirens`, `{town} Barrow`, `{wildColour} Barrow`, `The {number} Barrows`, `{mythBeast:poss} Barrow`
+- **desert** (8 patterns, 8 rows): `The Dust Storm Flats`, `The Dust Storm Plain`, `The Downs of White Dust`, `The Meadow Sown With Salt`, `{town} Salt Lake`, `{wildColour} Dune`, `Dune Plain of {town}`, `Sand Heath of {town}`
 - **river** (11 patterns, 11 rows): `{town} Brook`, `{beast} Brook`, `{grsFlora} Brook`, `{wildColour} Brook`, `{beast} Spring`, `{river}`, `{wildColour} Water`, `{lakeQuality} Lake`, `{lakeCreature} Lake`, `{lakeFuse}mere`, `Land of the {number} Rivers`
 - **forest** (12 patterns, 50 rows): `{fstPond} Pond`, `The {treeFunc} Stone`, `The Lone {tree}`, `The {treeFunc} {tree}`, `{tree} {nGrassDown}`, `{wildQuality} {tree} {nGrassVale}`, `{nGrassVale} of the {tree}`, `{nGrassDown} of the {tree}`, `{nGrassVale} of the {wildQuality} {tree}`, `{nGrassVale} of the Broad {tree}`, `{nLandD} of the {tree}`, `{tree} Esker`
-- **desert** (4 patterns, 4 rows): `{town} Salt Lake`, `{wildColour} Dune`, `Dune Plain of {town}`, `Sand Heath of {town}`
 
 ### New shapes (by form)
 
@@ -553,14 +555,14 @@ Main kinds: sea, bay, lake.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| sea | coast | 0% | 94% | 94% | 94% | 94% | 88% | 0 |
-| sea | river | 0% | 1% | 36% | 1% | 36% | 35% | 4 |
-| sea | mountain | 0% | 0% | 30% | 0% | 30% | 28% | 4 |
-| sea | forest | 0% | 0% | 33% | 0% | 33% | 31% | 4 |
-| bay | coast | 0% | 81% | 81% | 57% | 57% | 57% | 0 |
-| bay | river | 0% | 0% | 47% | 0% | 32% | 32% | 5 |
-| bay | mountain | 0% | 0% | 89% | 0% | 81% | 81% | 5 |
-| bay | forest | 0% | 0% | 89% | 0% | 81% | 81% | 5 |
+| sea | coast | 0% | 96% | 96% | 96% | 96% | 95% | 0 |
+| sea | river | 0% | 0% | 13% | 0% | 13% | 13% | 4 |
+| sea | mountain | 0% | 0% | 10% | 0% | 10% | 10% | 4 |
+| sea | forest | 0% | 0% | 11% | 0% | 11% | 11% | 4 |
+| bay | coast | 0% | 95% | 95% | 83% | 83% | 83% | 0 |
+| bay | river | 0% | 0% | 18% | 0% | 15% | 15% | 5 |
+| bay | mountain | 0% | 0% | 67% | 0% | 62% | 62% | 5 |
+| bay | forest | 0% | 0% | 67% | 0% | 62% | 62% | 5 |
 | lake | coast | 0% | 0% | 23% | 0% | 23% | 13% | 8 |
 | lake | river | 0% | 34% | 56% | 34% | 56% | 33% | 8 |
 | lake | mountain | 0% | 0% | 52% | 0% | 52% | 33% | 8 |
@@ -568,8 +570,8 @@ Main kinds: sea, bay, lake.
 
 ### Shapes tagged, by group
 
-- **coast** (71 patterns, 104 rows): `{direction} Sea`, `{directionAdj} Sea`, `{seaColour} Sea`, `{seaQuality} Sea`, `{folk} Sea`, `Sea of the {folk}`, `Sea of {town}`, `{town} Sea`, `{person} Sea`, `Sea of {person}`, `Sea of {god}`, `{seaCreature} Sea`, `{euphemism} Sea`, `{river} Sea`, `Sea of {mariaWord}`, `{seaMonster} Sea`, `The {hfAdj} Sea`, `The {hfMark} Sea`, `Sea of the {hfFolk}`, `The Sea of the Dawn Crown`, `The Sea of Drowned Banners`, `The Bubbling Sprite Sea`, `The Sea That Dreams`, `{town} Bay`, `Bay of {town}`, `{seaCreature} Bay`, `{bayQuality} Bay`, `{seaColour} Bay`, `{direction} Bay`, `Bay of {kingdom}`, `{holy:poss} Bay`, `{person:poss} Bay`, `{explorerMood} Bay`, `Bay of {explorerMood}`, `False Bay`, `{folkUncanny} Bay`, `{seaMonster} Bay`, `The {hfAdj} Bay`, `{hfMark} Bay`, `{hfOwner:poss} Haven`, `The Bay of the Golden Fleet of Elves`, `Sea-Dragon Anchorage`, `Wreckwyrm Bay`, `Sea Maiden's Cradle`, `Dolphin Frolic Bay`, `Merrow Frolic Bay`, `The Bay Where Tides Stand Still`, `Our Sea`, `Fore Sea`, `Sea of Islands`, `Sea of Darkness`, `{lakeShape} Sea`, `The Four Seas`, `Inland Sea`, `Sea of the {skyPath}`, `Mother Sea`, `{seaColour} Mudflat Bay`, `{town} Brick Haven`, `{seaCreature} Haven`, `{town} Haven`, `{seaColour} Haven`, `Haven of {person}`, `{person:poss} Haven`, `Haven of {town}`, `{seaCreature} Harbour`, `{town} Harbour`, `{seaColour} Harbour`, `Harbour of {person}`, `{person:poss} Harbour`, `Harbour of {town}`, `{town} Ferry Bay`
-- **river** (18 patterns, 19 rows): `{river} Sea`, `Firth of {river}`, `{river} Estuary`, `{river} Mouth`, `{lakeCreature} Lake`, `Lake of the {lakeCreature:pl}`, `{lakeQuality} Lake`, `Loch of the {lakeCreature:pl}`, `{town} Water`, `{lakeFuse}water`, `{lakeFuse}mere`, `{lakeQuality} Tarn`, `{fordBeast} Ford`, `Great Water`, `Sky Water`, `Divine Water`, `{seaColour} Gorge Water`, `{town} Spring Lake`
+- **coast** (271 patterns, 304 rows): `{direction} Sea`, `{directionAdj} Sea`, `{seaColour} Sea`, `{seaQuality} Sea`, `{folk} Sea`, `Sea of the {folk}`, `Sea of {town}`, `{town} Sea`, `{person} Sea`, `Sea of {person}`, `Sea of {god}`, `{seaCreature} Sea`, `{euphemism} Sea`, `{river} Sea`, `Sea of {mariaWord}`, `{seaMonster} Sea`, `The {hfAdj} Sea`, `The {hfMark} Sea`, `Sea of the {hfFolk}`, `The Sea of the Dawn Crown`, `The Sea of Drowned Banners`, `The Bubbling Sprite Sea`, `The Sea That Dreams`, `The {soAdj} Sea`, `The {soMark} Sea`, `Sea of the {soFolk}`, `The Sea of House {person}`, `Sea of Far {town}`, `The {soAdj} Sea of {town}`, `The Sea of a Hundred Moonrises`, `The Sea of Downed Fleets`, `The Boiling Sea of the Traitor`, `The Sea of Surfing Pilots`, `The Sea That Dreams of Ships`, `The {sfAdj} Sea`, `{sfMark} Sea`, `{sfOwner:poss} Sea`, `Sea of New {town}`, `{person} Colony Sea`, `The {sfAdj} Sea of {town}`, `The New Rain Sea`, `The Hundred-Year Sea`, `The Ammonia Sea`, `The Sea of Rusting Rigs`, `The Sea We Ordered`, `The Slightly Salty Sea`, `The Sea Beneath the Crust`, `The Tideless Sea`, `The {stAdj} Sea`, `The {stMark} Sea`, `Sea of the {stFolk}`, `The Sea of the {town} Company`, `{person:poss} {stMark} Sea`, `The {stAdj} Sea of {town}`, `The Sea of the Ironclad Emperors`, `The Great Cable Sea`, `The Sea of Cut Telegraphs`, `The Coal-Smoke Sea`, `The Sea of Seasick Admirals`, `The Sea of Submarine Lamps`, `The Sea Beneath the Aether Tide`, `The {cfAdj} Sea`, `{cfMark} Sea`, `{cfOwner:poss} Sea`, `Sea of the {cfFolk}`, `The Other Sea of {town}`, `{person:poss} {cfMark} Sea`, `The {cfAdj} Sea of {town}`, `The Sea of the Elder Whale`, `The Sea of the Moon's Daughters`, `The Sea of the Unsent Distress Call`, `The Sea of Pale Swimmers`, `The Sea of Flirtatious Mermaids`, `The Sea of Lost Sunglasses`, `The Sea Below the Sea`, `The Sea That Remembers Names`, `The {dpAdj} Sea`, `{dpMark} Sea`, `{dpOwner:poss} Sea`, `Sea of the {dpFolk}`, `The {town} Combine Sea`, `{person:poss} {dpMark} Sea`, `The {dpAdj} Sea of {town}`, `The Sea of the Battle Fleets`, `The Sea of Giant Liners`, `The Sea of Periscopes`, `The Mine-Sown Sea`, `The Rum-Row Sea`, `The Sea of the Seasick Admiral`, `The Sea of Phantom Echoes`, `The Sea of the Sunken Broadcast`, `The {cpAdj} Sea`, `{cpMark} Sea`, `{cpOwner:poss} Sea`, `Sea of the {cpFolk}`, `The Leased Sea of {town}`, `{person:poss} {cpMark} Sea`, `The {cpAdj} Sea of {town}`, `The Sea of the Container Kings`, `The Sea of the Great Undersea Cables`, `The Plastic Sea`, `The Sea of Sunk Suburbs`, `The Sea of Rubber Sandals`, `The Sponsored Sea`, `The Sea of Drifting Servers`, `The Sea That Was Deleted`, `The {paAdj} Sea`, `{paMark} Sea`, `{paOwner:poss} Sea`, `Sea of the {paFolk}`, `The Last Sea of {town}`, `{person:poss} {paMark} Sea`, `The {paAdj} Sea of {town}`, `The Sea of the Raft Cities`, `The Sea of the New Sails`, `The Dead Trawler Sea`, `The Sea of Floating Coffins`, `The Sea of Unclaimed Yachts`, `The Sea of Message Bottles`, `The Sea That Came Inland`, `The Sea of Pale Whales`, `{town} Bay`, `Bay of {town}`, `{seaCreature} Bay`, `{bayQuality} Bay`, `{seaColour} Bay`, `{direction} Bay`, `Bay of {kingdom}`, `{holy:poss} Bay`, `{person:poss} Bay`, `{explorerMood} Bay`, `Bay of {explorerMood}`, `False Bay`, `{folkUncanny} Bay`, `{seaMonster} Bay`, `The {hfAdj} Bay`, `{hfMark} Bay`, `{hfOwner:poss} Haven`, `The Bay of the Golden Fleet of Elves`, `Sea-Dragon Anchorage`, `Wreckwyrm Bay`, `Sea Maiden's Cradle`, `Dolphin Frolic Bay`, `Merrow Frolic Bay`, `The Bay Where Tides Stand Still`, `The {soAdj} Bay`, `{soMark} Bay`, `{soOwner:poss} Bay`, `The Bay of House {person}`, `Bay of Far {town}`, `The {soAdj} Bay of {town}`, `The Bay of the Launching Fleets`, `The Bay of the Drowned Moonbase`, `Mutiny Bay of the Void`, `The Bay of Cheap Fuel`, `The Sunbathing Automaton's Bay`, `The Bay of Double Moontides`, `The Bay That Hails Passing Ships`, `{sfMark} Bay`, `Bay {sfCode}`, `{sfOwner:poss} Bay`, `The {sfAdj} Bay`, `Bay of New {town}`, `{person} Colony Bay`, `The {sfAdj} Bay of {town}`, `Splashdown Bay`, `Desalination Bay`, `Oil Boom Bay`, `Decommissioned Bay`, `The Inflatable Boat Bay`, `Chips by the Bay`, `The Luminous Algae Bay`, `The Bay of Breathing Buoys`, `The {stAdj} Bay`, `{stMark} Bay`, `{stOwner:poss} Bay`, `The Bay of the {town} Company`, `{person:poss} {stMark} Bay`, `The {stAdj} Bay of {town}`, `The Bay of the Grand Steam Review`, `The Bay of Golden Funnels`, `The Bay of Burst Boilers`, `Bathing-Machine Bay`, `The Bay of Runaway Deckchairs`, `The Bay of the Brass Whale`, `The Bay Where Compasses Waltz`, `The {cfAdj} Bay`, `{cfMark} Bay`, `{cfOwner:poss} Bay`, `Bay of the {cfFolk}`, `The Other Bay of {town}`, `{person:poss} {cfMark} Bay`, `The {cfAdj} Bay of {town}`, `The Bay of the Sunken Star`, `The Sea-Witch's Crown`, `The Bay of the Smiling Drowned`, `The Bay of Cold Lanterns`, `The Bay of Bickering Sirens`, `The Bay of Second-Hand Tridents`, `The Bay That Closes on Tuesdays`, `The Bay of Two Tides`, `The {dpAdj} Bay`, `{dpMark} Bay`, `{dpOwner:poss} Bay`, `Bay of the {dpFolk}`, `The {town} Combine Bay`, `{person:poss} {dpMark} Bay`, `The {dpAdj} Bay of {town}`, `The Bay of the Steel Armada`, `The Bay of the Record Crossing`, `The Bay of Burning Tankers`, `Torpedo Bay`, `The Bay of the Bathing Belles`, `The Bay of the Belly-Flop`, `The Bay of Bobbing Cylinders`, `The Bay of the Two-Man Submarine`, `The {cpAdj} Bay`, `{cpMark} Bay`, `{cpOwner:poss} Bay`, `Bay of the {cpFolk}`, `The Leased Bay of {town}`, `{person:poss} {cpMark} Bay`, `The {cpAdj} Bay of {town}`, `The Bay of the Superyachts`, `The Harbour of the Golden Containers`, `The Bay of the Oil-Slick Rainbow`, `The Bay of Dumped Bodies and Data`, `The Bay of Jet-Ski Couriers`, `The Bay of Dropped Phones`, `The Bay of the Humming Buoys`, `The Bay of the Pirate Uplink`, `The {paAdj} Bay`, `{paMark} Bay`, `{paOwner:poss} Bay`, `Bay of the {paFolk}`, `The Last Bay of {town}`, `{person:poss} {paMark} Bay`, `The {paAdj} Bay of {town}`, `The Bay of the Tanker Fortress`, `The Bay of the First Landing`, `The Bay of the Beached Liners`, `The Bay of Bad Fish`, `The Bay of the Pedal-Boat Pirates`, `The Bay of Free Lifejackets`, `The Bay of Drowned Traffic Lights`, `The Bay of Green Fire`, `The Inlet That Leads to Another Sea`, `Our Sea`, `Fore Sea`, `Sea of Islands`, `Sea of Darkness`, `{lakeShape} Sea`, `The Four Seas`, `Inland Sea`, `Sea of the {skyPath}`, `Mother Sea`, `{seaColour} Mudflat Bay`, `{town} Brick Haven`, `{seaCreature} Haven`, `{town} Haven`, `{seaColour} Haven`, `Haven of {person}`, `{person:poss} Haven`, `Haven of {town}`, `{seaCreature} Harbour`, `{town} Harbour`, `{seaColour} Harbour`, `Harbour of {person}`, `{person:poss} Harbour`, `Harbour of {town}`, `{town} Ferry Bay`
+- **river** (19 patterns, 20 rows): `{river} Sea`, `Firth of {river}`, `{river} Estuary`, `{river} Mouth`, `The Usurper's Narrow Water`, `{lakeCreature} Lake`, `Lake of the {lakeCreature:pl}`, `{lakeQuality} Lake`, `Loch of the {lakeCreature:pl}`, `{town} Water`, `{lakeFuse}water`, `{lakeFuse}mere`, `{lakeQuality} Tarn`, `{fordBeast} Ford`, `Great Water`, `Sky Water`, `Divine Water`, `{seaColour} Gorge Water`, `{town} Spring Lake`
 - **forest** (2 patterns, 2 rows): `Forest Lake of {town}`, `{seaCreature} Forest Mere`
 
 ### New shapes (by form)
@@ -605,39 +607,39 @@ Main kinds: island, headland, cove.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| island | sea | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
-| island | river | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
-| island | wetland | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
-| island | mountain | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
-| island | forest | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
-| island | grassland | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
-| island | moor | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
-| island | urban | 0% | 0% | 87% | 0% | 87% | 86% | 5 |
-| headland | sea | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
-| headland | river | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
-| headland | wetland | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
-| headland | mountain | 0% | 1% | 85% | 1% | 84% | 84% | 5 |
-| headland | forest | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
-| headland | grassland | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
-| headland | moor | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
-| headland | urban | 0% | 0% | 86% | 0% | 85% | 84% | 5 |
-| cove | sea | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
-| cove | river | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
-| cove | wetland | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
-| cove | mountain | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
-| cove | forest | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
-| cove | grassland | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
-| cove | moor | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
-| cove | urban | 0% | 0% | 82% | 0% | 81% | 81% | 5 |
+| island | sea | 0% | 0% | 62% | 0% | 62% | 61% | 5 |
+| island | river | 0% | 0% | 62% | 0% | 62% | 61% | 5 |
+| island | wetland | 0% | 0% | 62% | 0% | 62% | 61% | 5 |
+| island | mountain | 0% | 0% | 62% | 0% | 62% | 61% | 5 |
+| island | forest | 0% | 0% | 62% | 0% | 62% | 61% | 5 |
+| island | grassland | 0% | 0% | 62% | 0% | 62% | 61% | 5 |
+| island | moor | 0% | 0% | 62% | 0% | 62% | 61% | 5 |
+| island | urban | 0% | 0% | 62% | 0% | 62% | 61% | 5 |
+| headland | sea | 0% | 0% | 61% | 0% | 61% | 61% | 5 |
+| headland | river | 0% | 0% | 61% | 0% | 61% | 61% | 5 |
+| headland | wetland | 0% | 0% | 61% | 0% | 61% | 61% | 5 |
+| headland | mountain | 0% | 1% | 60% | 1% | 60% | 60% | 5 |
+| headland | forest | 0% | 0% | 61% | 0% | 61% | 61% | 5 |
+| headland | grassland | 0% | 0% | 61% | 0% | 61% | 61% | 5 |
+| headland | moor | 0% | 0% | 61% | 0% | 61% | 61% | 5 |
+| headland | urban | 0% | 0% | 61% | 0% | 61% | 61% | 5 |
+| cove | sea | 0% | 0% | 49% | 0% | 49% | 49% | 5 |
+| cove | river | 0% | 0% | 49% | 0% | 49% | 49% | 5 |
+| cove | wetland | 0% | 0% | 49% | 0% | 49% | 49% | 5 |
+| cove | mountain | 0% | 0% | 49% | 0% | 49% | 49% | 5 |
+| cove | forest | 0% | 0% | 49% | 0% | 49% | 49% | 5 |
+| cove | grassland | 0% | 0% | 49% | 0% | 49% | 49% | 5 |
+| cove | moor | 0% | 0% | 49% | 0% | 49% | 49% | 5 |
+| cove | urban | 0% | 0% | 49% | 0% | 49% | 49% | 5 |
 
 ### Shapes tagged, by group
 
-- **mountain** (9 patterns, 10 rows): `Horn of {town}`, `{seaColour} Cliffs`, `{town} Cliffs`, `{seaCreature} Cliffs`, `{shoreQuality} Cliffs`, `{town} Crag`, `{town} Scar`, `{seaCreature} Bird Cliff`, `Bird Cliff of {town}`
+- **mountain** (10 patterns, 11 rows): `Horn of {town}`, `The Head of the Listening Horn`, `{seaColour} Cliffs`, `{town} Cliffs`, `{seaCreature} Cliffs`, `{shoreQuality} Cliffs`, `{town} Crag`, `{town} Scar`, `{seaCreature} Bird Cliff`, `Bird Cliff of {town}`
 - **wetland** (1 patterns, 1 rows): `{town} Salt Marsh Coast`
 
 ### New shapes (by form)
 
-400 new shapes.
+2020 new shapes.
 
 - **headland by sea**: bare 1 (e.g. `{evSea} {nCoastHeadland}`); of 1 (e.g. `{nCoastHeadland} of the {evSea}`); prep 1 (e.g. `{nCoastHeadland} beside the {evSea}`); compound 1 (e.g. `{evSeaCompound} {nCoastHeadland}`); prep2 1 (e.g. `{nCoastHeadland} below the {evSea}`)
 - **headland by river**: bare 1 (e.g. `{evRiver} {nCoastHeadland}`); of 1 (e.g. `{nCoastHeadland} of the {evRiver}`); prep 1 (e.g. `{nCoastHeadland} beside the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nCoastHeadland}`); prep2 1 (e.g. `{nCoastHeadland} below the {evRiver}`)
@@ -687,6 +689,7 @@ Main kinds: island, headland, cove.
 - **coast by grassland**: bare 3 (e.g. `{evGrassland} Coast`); of 3 (e.g. `Coast of the {evGrassland}`); prep 3 (e.g. `Coast above the {evGrassland}`); compound 3 (e.g. `{evGrasslandCompound} Coast`)
 - **coast by moor**: bare 3 (e.g. `{evMoor} Coast`); of 3 (e.g. `Coast of the {evMoor}`); prep 3 (e.g. `Coast above the {evMoor}`); compound 3 (e.g. `{evMoorCompound} Coast`)
 - **coast by urban**: bare 3 (e.g. `{evTown} Coast`); of 3 (e.g. `Coast of the {evTown}`); prep 3 (e.g. `Coast above the {evTown}`); compound 3 (e.g. `{evTownCompound} Coast`)
+- **settlement by coast**: undefined 1620 (e.g. `{adj} Harbour`)
 
 ## seaCharts (chart)
 
@@ -694,16 +697,16 @@ Main kinds: bank, reef, race.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| bank | sea | 0% | 0% | 38% | 0% | 23% | 20% | 5 |
-| bank | coast | 0% | 0% | 38% | 0% | 23% | 20% | 5 |
-| reef | sea | 0% | 0% | 35% | 0% | 33% | 33% | 5 |
-| reef | coast | 0% | 1% | 36% | 1% | 34% | 34% | 5 |
+| bank | sea | 0% | 0% | 16% | 0% | 13% | 12% | 5 |
+| bank | coast | 0% | 0% | 16% | 0% | 13% | 12% | 5 |
+| reef | sea | 0% | 0% | 13% | 0% | 13% | 13% | 5 |
+| reef | coast | 0% | 1% | 13% | 1% | 13% | 13% | 5 |
 | race | sea | 0% | 0% | 35% | 0% | 35% | 35% | 8 |
 | race | coast | 0% | 0% | 25% | 0% | 25% | 25% | 12 |
 
 ### Shapes tagged, by group
 
-- **coast** (2 patterns, 2 rows): `The Coral Crown of the Sea King`, `{town} Haven`
+- **coast** (4 patterns, 4 rows): `The Coral Crown of the Sea King`, `The Reef of the Sea King's Teeth`, `{town} Haven`, `The Sea-Witch's Shortcut`
 
 ### New shapes (by form)
 
@@ -738,33 +741,33 @@ Main kinds: space, road, trade.
 | space | wetland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | space | grassland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | space | farmland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
-| road | mountain | 0% | 0% | 34% | 0% | 31% | 26% | 5 |
-| road | forest | 0% | 0% | 34% | 0% | 31% | 27% | 5 |
-| road | moor | 0% | 0% | 70% | 0% | 67% | 62% | 5 |
-| road | river | 0% | 0% | 73% | 0% | 70% | 65% | 5 |
-| road | hill | 0% | 1% | 46% | 1% | 42% | 36% | 5 |
-| road | coast | 0% | 0% | 73% | 0% | 70% | 66% | 5 |
-| road | desert | 0% | 0% | 74% | 0% | 71% | 66% | 5 |
-| road | wetland | 0% | 0% | 50% | 2% | 48% | 43% | 5 |
-| road | grassland | 0% | 0% | 53% | 2% | 50% | 43% | 5 |
-| road | farmland | 0% | 0% | 45% | 0% | 42% | 36% | 5 |
-| trade | mountain | 0% | 0% | 39% | 0% | 34% | 33% | 5 |
-| trade | forest | 0% | 0% | 29% | 0% | 25% | 24% | 5 |
-| trade | moor | 0% | 0% | 65% | 0% | 60% | 59% | 5 |
-| trade | river | 0% | 0% | 68% | 0% | 64% | 62% | 5 |
-| trade | hill | 0% | 0% | 39% | 0% | 35% | 33% | 5 |
-| trade | coast | 0% | 0% | 68% | 0% | 64% | 62% | 5 |
-| trade | desert | 0% | 0% | 36% | 0% | 31% | 31% | 5 |
-| trade | wetland | 0% | 0% | 53% | 0% | 48% | 46% | 5 |
-| trade | grassland | 0% | 0% | 56% | 0% | 51% | 49% | 5 |
-| trade | farmland | 0% | 0% | 39% | 0% | 35% | 33% | 5 |
+| road | mountain | 0% | 0% | 11% | 0% | 10% | 10% | 5 |
+| road | forest | 0% | 0% | 11% | 0% | 10% | 10% | 5 |
+| road | moor | 0% | 0% | 35% | 0% | 34% | 33% | 5 |
+| road | river | 0% | 0% | 38% | 0% | 37% | 36% | 5 |
+| road | hill | 0% | 0% | 16% | 0% | 16% | 15% | 5 |
+| road | coast | 0% | 0% | 39% | 0% | 38% | 36% | 5 |
+| road | desert | 0% | 0% | 39% | 0% | 38% | 37% | 5 |
+| road | wetland | 0% | 0% | 19% | 1% | 19% | 18% | 5 |
+| road | grassland | 0% | 0% | 20% | 1% | 20% | 19% | 5 |
+| road | farmland | 0% | 0% | 16% | 0% | 15% | 15% | 5 |
+| trade | mountain | 0% | 0% | 9% | 0% | 9% | 9% | 5 |
+| trade | forest | 0% | 0% | 6% | 0% | 6% | 6% | 5 |
+| trade | moor | 0% | 0% | 22% | 0% | 22% | 22% | 5 |
+| trade | river | 0% | 0% | 25% | 0% | 25% | 25% | 5 |
+| trade | hill | 0% | 0% | 9% | 0% | 9% | 9% | 5 |
+| trade | coast | 0% | 0% | 25% | 0% | 25% | 25% | 5 |
+| trade | desert | 0% | 0% | 8% | 0% | 8% | 8% | 5 |
+| trade | wetland | 0% | 0% | 15% | 0% | 14% | 14% | 5 |
+| trade | grassland | 0% | 0% | 17% | 0% | 16% | 16% | 5 |
+| trade | farmland | 0% | 0% | 9% | 0% | 9% | 9% | 5 |
 
 ### Shapes tagged, by group
 
 - **hill** (3 patterns, 3 rows): `Road Under the Hill`, `The Barefoot Barrow Path`, `Hill Pilgrim Way`
+- **river** (6 patterns, 6 rows): `The Heavy Water Run`, `The Water Caravan Road`, `The Black Water Run`, `River Road to {destination}`, `Hot Spring Path`, `Spring Path`
 - **coast** (5 patterns, 6 rows): `Sea Road to {destination}`, `{nRouteB} Sea Road`, `Kelp Shore Track`, `Lake Shore Track`, `Lake Shore Way`
-- **river** (3 patterns, 3 rows): `River Road to {destination}`, `Hot Spring Path`, `Spring Path`
-- **wetland** (4 patterns, 5 rows): `Fen Causeway`, `Marsh Drove`, `Bog Causeway`, `Marsh Causeway`
+- **wetland** (5 patterns, 6 rows): `The Motorway Under the Moss`, `Fen Causeway`, `Marsh Drove`, `Bog Causeway`, `Marsh Causeway`
 - **grassland** (2 patterns, 2 rows): `Wolds Way`, `High Pasture Track`
 - **moor** (2 patterns, 3 rows): `Peat Road`, `Heath Road`
 - **forest** (3 patterns, 3 rows): `Beech Wood Way`, `Forest Road`, `Forest Ridge Road`
@@ -846,31 +849,31 @@ Main kinds: streets, districts, squares.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| streets | river | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
-| streets | coast | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
-| streets | hill | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
-| streets | forest | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
-| streets | farmland | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
-| streets | mountain | 0% | 0% | 82% | 0% | 82% | 79% | 5 |
-| districts | river | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
-| districts | coast | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
-| districts | hill | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
-| districts | forest | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
-| districts | farmland | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
-| districts | mountain | 0% | 0% | 86% | 0% | 86% | 85% | 30 |
-| squares | river | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
-| squares | coast | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
-| squares | hill | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
-| squares | forest | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
-| squares | farmland | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
-| squares | mountain | 0% | 0% | 89% | 0% | 89% | 87% | 5 |
+| streets | river | 0% | 0% | 64% | 0% | 64% | 62% | 5 |
+| streets | coast | 0% | 0% | 64% | 0% | 64% | 62% | 5 |
+| streets | hill | 0% | 0% | 64% | 0% | 64% | 62% | 5 |
+| streets | forest | 0% | 0% | 64% | 0% | 64% | 62% | 5 |
+| streets | farmland | 0% | 0% | 64% | 0% | 64% | 62% | 5 |
+| streets | mountain | 0% | 0% | 64% | 0% | 64% | 62% | 5 |
+| districts | river | 0% | 0% | 81% | 0% | 81% | 80% | 30 |
+| districts | coast | 0% | 0% | 81% | 0% | 81% | 80% | 30 |
+| districts | hill | 0% | 0% | 81% | 0% | 81% | 80% | 30 |
+| districts | forest | 0% | 0% | 81% | 0% | 81% | 80% | 30 |
+| districts | farmland | 0% | 0% | 81% | 0% | 81% | 80% | 30 |
+| districts | mountain | 0% | 0% | 81% | 0% | 81% | 80% | 30 |
+| squares | river | 0% | 0% | 62% | 0% | 62% | 62% | 5 |
+| squares | coast | 0% | 0% | 62% | 0% | 62% | 62% | 5 |
+| squares | hill | 0% | 0% | 62% | 0% | 62% | 62% | 5 |
+| squares | forest | 0% | 0% | 62% | 0% | 62% | 62% | 5 |
+| squares | farmland | 0% | 0% | 62% | 0% | 62% | 62% | 5 |
+| squares | mountain | 0% | 0% | 62% | 0% | 62% | 62% | 5 |
 
 ### Shapes tagged, by group
 
 
 ### New shapes (by form)
 
-745 new shapes.
+5089 new shapes.
 
 - **street by river**: bare 8 (e.g. `{evRiverTown} {sw}`); of 8 (e.g. `{sw} of the {evRiverTown}`); prep 8 (e.g. `{sw} beside the {evRiverTown}`); compound 8 (e.g. `{evRiverTownCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiverTownHeight}`)
 - **street by coast**: bare 8 (e.g. `{evCoast} {sw}`); of 8 (e.g. `{sw} of the {evCoast}`); prep 8 (e.g. `{sw} beside the {evCoastNear}`); compound 8 (e.g. `{evCoastCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evCoastNear}`)
@@ -896,6 +899,9 @@ Main kinds: streets, districts, squares.
 - **monument by forest**: bare 4 (e.g. `{evForest} {mw}`); of 4 (e.g. `{mw} of the {evForest:pl}`); prep 4 (e.g. `{mw} beyond the {evForest:pl}`); compound 4 (e.g. `{evForestCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evForest:pl}`)
 - **monument by farmland**: bare 4 (e.g. `{evFarmland} {mw}`); of 4 (e.g. `{mw} of the {evFarmland}`); prep 4 (e.g. `{mw} beyond the {evFarmlandNear}`); compound 4 (e.g. `{evFarmlandCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evFarmlandNear}`)
 - **monument by mountain**: bare 4 (e.g. `{evMountain} {mw}`); of 4 (e.g. `{mw} of the {evMountain}`); prep 4 (e.g. `{mw} beyond the {evMountainNear}`); compound 4 (e.g. `{evMountainCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evMountainNear}`)
+- **settlement by river**: undefined 1368 (e.g. `{adj} Ford`)
+- **settlement by coast**: undefined 1620 (e.g. `{adj} Harbour`)
+- **settlement by hill**: undefined 1356 (e.g. `{adj} Crest`)
 
 ## innNames (urban)
 
@@ -907,18 +913,18 @@ Main kinds: tavern, inn, wayhouse.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| tavern | river | 0% | 0% | 59% | 0% | 59% | 56% | 5 |
-| tavern | coast | 0% | 0% | 59% | 0% | 59% | 56% | 5 |
-| tavern | hill | 0% | 0% | 59% | 0% | 59% | 56% | 5 |
-| tavern | forest | 0% | 0% | 59% | 0% | 59% | 56% | 5 |
-| tavern | farmland | 0% | 0% | 59% | 0% | 59% | 56% | 5 |
-| tavern | mountain | 0% | 0% | 59% | 0% | 59% | 56% | 5 |
-| inn | river | 0% | 0% | 56% | 0% | 56% | 53% | 5 |
-| inn | coast | 0% | 0% | 56% | 0% | 56% | 53% | 5 |
-| inn | hill | 0% | 0% | 56% | 0% | 56% | 53% | 5 |
-| inn | forest | 0% | 0% | 56% | 0% | 56% | 53% | 5 |
-| inn | farmland | 0% | 0% | 56% | 0% | 56% | 53% | 5 |
-| inn | mountain | 0% | 0% | 56% | 0% | 56% | 53% | 5 |
+| tavern | river | 0% | 0% | 49% | 0% | 49% | 47% | 5 |
+| tavern | coast | 0% | 0% | 49% | 0% | 49% | 47% | 5 |
+| tavern | hill | 0% | 0% | 49% | 0% | 49% | 47% | 5 |
+| tavern | forest | 0% | 0% | 49% | 0% | 49% | 47% | 5 |
+| tavern | farmland | 0% | 0% | 49% | 0% | 49% | 47% | 5 |
+| tavern | mountain | 0% | 0% | 49% | 0% | 49% | 47% | 5 |
+| inn | river | 0% | 0% | 48% | 0% | 48% | 46% | 5 |
+| inn | coast | 0% | 0% | 48% | 0% | 48% | 46% | 5 |
+| inn | hill | 0% | 0% | 48% | 0% | 48% | 46% | 5 |
+| inn | forest | 0% | 0% | 48% | 0% | 48% | 46% | 5 |
+| inn | farmland | 0% | 0% | 48% | 0% | 48% | 46% | 5 |
+| inn | mountain | 0% | 0% | 48% | 0% | 48% | 46% | 5 |
 | wayhouse | river | 0% | 0% | 60% | 0% | 60% | 56% | 5 |
 | wayhouse | coast | 0% | 0% | 60% | 0% | 60% | 56% | 5 |
 | wayhouse | hill | 0% | 0% | 60% | 0% | 60% | 56% | 5 |
@@ -931,7 +937,7 @@ Main kinds: tavern, inn, wayhouse.
 
 ### New shapes (by form)
 
-745 new shapes.
+5089 new shapes.
 
 - **street by river**: bare 8 (e.g. `{evRiverTown} {sw}`); of 8 (e.g. `{sw} of the {evRiverTown}`); prep 8 (e.g. `{sw} beside the {evRiverTown}`); compound 8 (e.g. `{evRiverTownCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiverTownHeight}`)
 - **street by coast**: bare 8 (e.g. `{evCoast} {sw}`); of 8 (e.g. `{sw} of the {evCoast}`); prep 8 (e.g. `{sw} beside the {evCoastNear}`); compound 8 (e.g. `{evCoastCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evCoastNear}`)
@@ -957,6 +963,9 @@ Main kinds: tavern, inn, wayhouse.
 - **monument by forest**: bare 4 (e.g. `{evForest} {mw}`); of 4 (e.g. `{mw} of the {evForest:pl}`); prep 4 (e.g. `{mw} beyond the {evForest:pl}`); compound 4 (e.g. `{evForestCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evForest:pl}`)
 - **monument by farmland**: bare 4 (e.g. `{evFarmland} {mw}`); of 4 (e.g. `{mw} of the {evFarmland}`); prep 4 (e.g. `{mw} beyond the {evFarmlandNear}`); compound 4 (e.g. `{evFarmlandCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evFarmlandNear}`)
 - **monument by mountain**: bare 4 (e.g. `{evMountain} {mw}`); of 4 (e.g. `{mw} of the {evMountain}`); prep 4 (e.g. `{mw} beyond the {evMountainNear}`); compound 4 (e.g. `{evMountainCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evMountainNear}`)
+- **settlement by river**: undefined 1368 (e.g. `{adj} Ford`)
+- **settlement by coast**: undefined 1620 (e.g. `{adj} Harbour`)
+- **settlement by hill**: undefined 1356 (e.g. `{adj} Crest`)
 
 ## buildingNames (urban)
 
@@ -968,18 +977,18 @@ Main kinds: defence, residence, faith.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| defence | river | 0% | 0% | 90% | 0% | 90% | 88% | 5 |
-| defence | coast | 0% | 0% | 90% | 0% | 90% | 88% | 5 |
-| defence | hill | 0% | 0% | 87% | 0% | 87% | 84% | 5 |
-| defence | forest | 0% | 0% | 88% | 0% | 88% | 85% | 5 |
-| defence | farmland | 0% | 0% | 87% | 0% | 87% | 84% | 5 |
-| defence | mountain | 0% | 0% | 88% | 0% | 88% | 85% | 5 |
-| residence | river | 0% | 0% | 52% | 0% | 52% | 46% | 5 |
-| residence | coast | 0% | 0% | 31% | 0% | 31% | 26% | 5 |
-| residence | hill | 0% | 0% | 36% | 0% | 36% | 30% | 5 |
-| residence | forest | 0% | 0% | 22% | 0% | 22% | 18% | 5 |
-| residence | farmland | 0% | 0% | 36% | 0% | 36% | 30% | 5 |
-| residence | mountain | 0% | 0% | 39% | 0% | 39% | 33% | 5 |
+| defence | river | 0% | 0% | 66% | 0% | 66% | 65% | 5 |
+| defence | coast | 0% | 0% | 66% | 0% | 66% | 65% | 5 |
+| defence | hill | 0% | 0% | 58% | 0% | 58% | 57% | 5 |
+| defence | forest | 0% | 0% | 61% | 0% | 61% | 60% | 5 |
+| defence | farmland | 0% | 0% | 58% | 0% | 58% | 57% | 5 |
+| defence | mountain | 0% | 0% | 61% | 0% | 61% | 60% | 5 |
+| residence | river | 0% | 0% | 20% | 0% | 20% | 19% | 5 |
+| residence | coast | 0% | 0% | 9% | 0% | 9% | 9% | 5 |
+| residence | hill | 0% | 0% | 11% | 0% | 11% | 11% | 5 |
+| residence | forest | 0% | 0% | 6% | 0% | 6% | 6% | 5 |
+| residence | farmland | 0% | 0% | 11% | 0% | 11% | 11% | 5 |
+| residence | mountain | 0% | 0% | 13% | 0% | 13% | 12% | 5 |
 | faith | river | 0% | 0% | 88% | 0% | 88% | 83% | 10 |
 | faith | coast | 0% | 0% | 88% | 0% | 88% | 83% | 10 |
 | faith | hill | 0% | 0% | 88% | 0% | 88% | 83% | 10 |
@@ -992,7 +1001,7 @@ Main kinds: defence, residence, faith.
 
 ### New shapes (by form)
 
-745 new shapes.
+5089 new shapes.
 
 - **street by river**: bare 8 (e.g. `{evRiverTown} {sw}`); of 8 (e.g. `{sw} of the {evRiverTown}`); prep 8 (e.g. `{sw} beside the {evRiverTown}`); compound 8 (e.g. `{evRiverTownCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiverTownHeight}`)
 - **street by coast**: bare 8 (e.g. `{evCoast} {sw}`); of 8 (e.g. `{sw} of the {evCoast}`); prep 8 (e.g. `{sw} beside the {evCoastNear}`); compound 8 (e.g. `{evCoastCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evCoastNear}`)
@@ -1018,6 +1027,9 @@ Main kinds: defence, residence, faith.
 - **monument by forest**: bare 4 (e.g. `{evForest} {mw}`); of 4 (e.g. `{mw} of the {evForest:pl}`); prep 4 (e.g. `{mw} beyond the {evForest:pl}`); compound 4 (e.g. `{evForestCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evForest:pl}`)
 - **monument by farmland**: bare 4 (e.g. `{evFarmland} {mw}`); of 4 (e.g. `{mw} of the {evFarmland}`); prep 4 (e.g. `{mw} beyond the {evFarmlandNear}`); compound 4 (e.g. `{evFarmlandCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evFarmlandNear}`)
 - **monument by mountain**: bare 4 (e.g. `{evMountain} {mw}`); of 4 (e.g. `{mw} of the {evMountain}`); prep 4 (e.g. `{mw} beyond the {evMountainNear}`); compound 4 (e.g. `{evMountainCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evMountainNear}`)
+- **settlement by river**: undefined 1368 (e.g. `{adj} Ford`)
+- **settlement by coast**: undefined 1620 (e.g. `{adj} Harbour`)
+- **settlement by hill**: undefined 1356 (e.g. `{adj} Crest`)
 
 ## monumentNames (urban)
 
@@ -1035,25 +1047,25 @@ Main kinds: cross, stone, tomb.
 | cross | forest | 0% | 0% | 94% | 0% | 93% | 93% | 5 |
 | cross | farmland | 0% | 0% | 94% | 0% | 93% | 93% | 5 |
 | cross | mountain | 0% | 0% | 94% | 0% | 93% | 93% | 5 |
-| stone | river | 0% | 0% | 91% | 0% | 91% | 88% | 5 |
-| stone | coast | 0% | 0% | 91% | 0% | 91% | 88% | 5 |
-| stone | hill | 0% | 0% | 91% | 0% | 91% | 88% | 5 |
-| stone | forest | 0% | 0% | 91% | 0% | 91% | 88% | 5 |
-| stone | farmland | 0% | 0% | 91% | 0% | 91% | 88% | 5 |
-| stone | mountain | 0% | 0% | 91% | 0% | 91% | 88% | 5 |
-| tomb | river | 0% | 0% | 35% | 0% | 35% | 31% | 5 |
-| tomb | coast | 0% | 0% | 30% | 0% | 30% | 26% | 5 |
-| tomb | hill | 0% | 0% | 61% | 0% | 61% | 56% | 5 |
-| tomb | forest | 0% | 0% | 61% | 0% | 61% | 56% | 5 |
-| tomb | farmland | 0% | 0% | 61% | 0% | 61% | 56% | 5 |
-| tomb | mountain | 0% | 0% | 61% | 0% | 61% | 56% | 5 |
+| stone | river | 0% | 0% | 66% | 0% | 66% | 64% | 5 |
+| stone | coast | 0% | 0% | 66% | 0% | 66% | 64% | 5 |
+| stone | hill | 0% | 0% | 66% | 0% | 66% | 64% | 5 |
+| stone | forest | 0% | 0% | 66% | 0% | 66% | 64% | 5 |
+| stone | farmland | 0% | 0% | 66% | 0% | 66% | 64% | 5 |
+| stone | mountain | 0% | 0% | 66% | 0% | 66% | 64% | 5 |
+| tomb | river | 0% | 0% | 10% | 0% | 10% | 10% | 5 |
+| tomb | coast | 0% | 0% | 8% | 0% | 8% | 8% | 5 |
+| tomb | hill | 0% | 0% | 24% | 0% | 24% | 23% | 5 |
+| tomb | forest | 0% | 0% | 24% | 0% | 24% | 23% | 5 |
+| tomb | farmland | 0% | 0% | 24% | 0% | 24% | 23% | 5 |
+| tomb | mountain | 0% | 0% | 24% | 0% | 24% | 23% | 5 |
 
 ### Shapes tagged, by group
 
 
 ### New shapes (by form)
 
-745 new shapes.
+5089 new shapes.
 
 - **street by river**: bare 8 (e.g. `{evRiverTown} {sw}`); of 8 (e.g. `{sw} of the {evRiverTown}`); prep 8 (e.g. `{sw} beside the {evRiverTown}`); compound 8 (e.g. `{evRiverTownCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evRiverTownHeight}`)
 - **street by coast**: bare 8 (e.g. `{evCoast} {sw}`); of 8 (e.g. `{sw} of the {evCoast}`); prep 8 (e.g. `{sw} beside the {evCoastNear}`); compound 8 (e.g. `{evCoastCompound} {sw}`); prep2 8 (e.g. `{sw} below the {evCoastNear}`)
@@ -1079,6 +1091,9 @@ Main kinds: cross, stone, tomb.
 - **monument by forest**: bare 4 (e.g. `{evForest} {mw}`); of 4 (e.g. `{mw} of the {evForest:pl}`); prep 4 (e.g. `{mw} beyond the {evForest:pl}`); compound 4 (e.g. `{evForestCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evForest:pl}`)
 - **monument by farmland**: bare 4 (e.g. `{evFarmland} {mw}`); of 4 (e.g. `{mw} of the {evFarmland}`); prep 4 (e.g. `{mw} beyond the {evFarmlandNear}`); compound 4 (e.g. `{evFarmlandCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evFarmlandNear}`)
 - **monument by mountain**: bare 4 (e.g. `{evMountain} {mw}`); of 4 (e.g. `{mw} of the {evMountain}`); prep 4 (e.g. `{mw} beyond the {evMountainNear}`); compound 4 (e.g. `{evMountainCompound} {mw}`); prep2 4 (e.g. `{mw} by the {evMountainNear}`)
+- **settlement by river**: undefined 1368 (e.g. `{adj} Ford`)
+- **settlement by coast**: undefined 1620 (e.g. `{adj} Harbour`)
+- **settlement by hill**: undefined 1356 (e.g. `{adj} Crest`)
 
 ## sacredPlaces (sacred)
 
@@ -1086,14 +1101,14 @@ Main kinds: place.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| place | mountain | 0% | 0% | 34% | 0% | 34% | 0% | 15 |
-| place | forest | 0% | 0% | 28% | 0% | 28% | 0% | 15 |
-| place | river | 0% | 0% | 32% | 0% | 32% | 0% | 15 |
-| place | hill | 0% | 0% | 32% | 0% | 32% | 0% | 15 |
-| place | coast | 0% | 0% | 59% | 0% | 59% | 0% | 15 |
-| place | moor | 0% | 0% | 59% | 0% | 59% | 0% | 15 |
-| place | wetland | 0% | 0% | 59% | 0% | 59% | 0% | 15 |
-| place | desert | 0% | 0% | 58% | 0% | 58% | 0% | 15 |
+| place | mountain | 0% | 0% | 7% | 0% | 7% | 0% | 15 |
+| place | forest | 0% | 0% | 5% | 0% | 5% | 0% | 15 |
+| place | river | 0% | 0% | 6% | 0% | 6% | 0% | 15 |
+| place | hill | 0% | 0% | 6% | 0% | 6% | 0% | 15 |
+| place | coast | 0% | 0% | 16% | 0% | 16% | 0% | 15 |
+| place | moor | 0% | 0% | 16% | 0% | 16% | 0% | 15 |
+| place | wetland | 0% | 0% | 16% | 0% | 16% | 0% | 15 |
+| place | desert | 0% | 0% | 16% | 0% | 16% | 0% | 15 |
 
 ### Shapes tagged, by group
 
@@ -1122,7 +1137,7 @@ Main kinds: shire, parish, country.
 | shire | desert | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | shire | moor | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | shire | wetland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
-| shire | grassland | 0% | 0% | 0% | 5% | 5% | 0% | 0 |
+| shire | grassland | 0% | 0% | 0% | 3% | 3% | 0% | 0 |
 | shire | river | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | shire | coast | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | shire | hill | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
@@ -1132,7 +1147,7 @@ Main kinds: shire, parish, country.
 | parish | desert | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | parish | moor | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | parish | wetland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
-| parish | grassland | 0% | 1% | 1% | 5% | 5% | 0% | 0 |
+| parish | grassland | 0% | 0% | 0% | 3% | 3% | 0% | 0 |
 | parish | river | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | parish | coast | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | parish | hill | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
@@ -1142,7 +1157,7 @@ Main kinds: shire, parish, country.
 | country | desert | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | country | moor | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | country | wetland | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
-| country | grassland | 0% | 4% | 4% | 6% | 6% | 2% | 0 |
+| country | grassland | 0% | 1% | 1% | 3% | 3% | 1% | 0 |
 | country | river | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | country | coast | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | country | hill | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
@@ -1151,9 +1166,10 @@ Main kinds: shire, parish, country.
 ### Shapes tagged, by group
 
 - **grassland** (20 patterns, 32 rows): `{grsFlora} Country`, `Little Spellbinding-in-the-Wold`, `Wolds Country`, `{town} Wolds`, `{wildColour} Wolds Shire`, `Wolds Province`, `Wolds of {town}`, `{town} Wolds Shire`, `Plain Country`, `{town} Plain`, `{wildColour} Plain Shire`, `Plain Province`, `Plain of {town}`, `{town} Plain Shire`, `Meadow Country`, `{town} Meadow`, `{wildColour} Meadow Shire`, `Meadow Province`, `Meadow of {town}`, `{town} Meadow Shire`
+- **desert** (3 patterns, 3 rows): `The Coal-Dust Dominion`, `Dune Country`, `Pine and Sand Country`
+- **river** (2 patterns, 2 rows): `The Land That Runs on Springs`, `The District of Overpriced Water`
 - **forest** (7 patterns, 45 rows): `{tree} {nLandsShire}`, `{wildQuality} {tree} {nLandsParish}`, `{nLandsParish} of the {tree}`, `{nLandsShire} of the {tree}`, `{nLandsParish} of the {wildQuality} {tree}`, `{nLandsParish} of the Upper {tree}`, `{nLandD} of the {tree}`
 - **farmland** (1 patterns, 1 rows): `{person:poss} Farm {nLandsParish}`
-- **desert** (2 patterns, 2 rows): `Dune Country`, `Pine and Sand Country`
 - **moor** (2 patterns, 2 rows): `Heath Country`, `Moor Country`
 
 ### New shapes (by form)
@@ -1197,38 +1213,39 @@ Main kinds: river, stream, lake.
 | river | desert | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | river | urban | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
 | river | coast | 0% | 0% | 0% | 0% | 0% | 0% | 0 |
-| stream | mountain | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
-| stream | forest | 0% | 3% | 79% | 2% | 64% | 56% | 5 |
-| stream | hill | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
-| stream | moor | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
-| stream | wetland | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
-| stream | grassland | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
-| stream | farmland | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
-| stream | desert | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
-| stream | urban | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
-| stream | coast | 0% | 0% | 80% | 0% | 65% | 59% | 5 |
-| lake | mountain | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
-| lake | forest | 0% | 0% | 69% | 1% | 68% | 67% | 5 |
-| lake | hill | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
-| lake | moor | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
-| lake | wetland | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
-| lake | grassland | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
-| lake | farmland | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
-| lake | desert | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
-| lake | urban | 0% | 0% | 75% | 0% | 74% | 73% | 5 |
-| lake | coast | 0% | 1% | 76% | 1% | 74% | 73% | 5 |
+| stream | mountain | 0% | 0% | 44% | 0% | 39% | 36% | 5 |
+| stream | forest | 0% | 1% | 41% | 1% | 37% | 34% | 5 |
+| stream | hill | 0% | 0% | 44% | 0% | 39% | 36% | 5 |
+| stream | moor | 0% | 0% | 44% | 0% | 39% | 36% | 5 |
+| stream | wetland | 0% | 0% | 44% | 0% | 39% | 36% | 5 |
+| stream | grassland | 0% | 0% | 44% | 0% | 39% | 36% | 5 |
+| stream | farmland | 0% | 0% | 44% | 0% | 39% | 36% | 5 |
+| stream | desert | 0% | 0% | 44% | 0% | 39% | 36% | 5 |
+| stream | urban | 0% | 0% | 44% | 0% | 39% | 36% | 5 |
+| stream | coast | 0% | 0% | 44% | 0% | 39% | 36% | 5 |
+| lake | mountain | 0% | 0% | 45% | 0% | 44% | 44% | 5 |
+| lake | forest | 0% | 0% | 37% | 0% | 37% | 37% | 5 |
+| lake | hill | 0% | 0% | 45% | 0% | 45% | 44% | 5 |
+| lake | moor | 0% | 0% | 45% | 0% | 44% | 44% | 5 |
+| lake | wetland | 0% | 0% | 45% | 0% | 44% | 44% | 5 |
+| lake | grassland | 0% | 0% | 45% | 0% | 44% | 44% | 5 |
+| lake | farmland | 0% | 0% | 45% | 0% | 44% | 44% | 5 |
+| lake | desert | 0% | 0% | 45% | 0% | 44% | 44% | 5 |
+| lake | urban | 0% | 0% | 45% | 0% | 44% | 44% | 5 |
+| lake | coast | 0% | 0% | 45% | 0% | 45% | 44% | 5 |
 
 ### Shapes tagged, by group
 
 - **forest** (10 patterns, 48 rows): `{tree} Brook`, `{tree} Well`, `{fstPond} Pond`, `{tree} {nRiverLake}`, `{wildQuality} {tree} {nRiverFalls}`, `{nRiverFalls} of the {tree}`, `{nRiverLake} of the {tree}`, `{nRiverFalls} of the {wildQuality} {tree}`, `{nRiverFalls} of the Clear {tree}`, `{nLandD} of the {tree}`
 - **wetland** (2 patterns, 2 rows): `{wetFlora} Pond`, `{wetFlora} Meadow`
 - **coast** (4 patterns, 4 rows): `The Lake That Dreams of the Sea`, `{seaColour} Sea`, `Sea of Islands`, `{lakeShape} Sea`
+- **hill** (2 patterns, 2 rows): `The Lake of Upside-Down Gaslights`, `The Reservoir of the New Law`
 - **grassland** (5 patterns, 5 rows): `{town} Meadows`, `{wetFlora} Meadow`, `{beast} Meadow`, `{wildColour} Meadow`, `{town} Water Meadow`
 - **farmland** (1 patterns, 1 rows): `{person:poss} Farm {nRiverFalls}`
 
 ### New shapes (by form)
 
-542 new shapes.
+1910 new shapes.
 
 - **stream by mountain**: bare 1 (e.g. `{evMountain} {nRiverStream}`); of 1 (e.g. `{nRiverStream} of the {evMountain}`); prep 1 (e.g. `{nRiverStream} beside the {evMountain}`); compound 1 (e.g. `{evMountainCompound} {nRiverStream}`); prep2 1 (e.g. `{nRiverStream} below the {evMountain}`)
 - **stream by forest**: bare 1 (e.g. `{evForest} {nRiverStream}`); of 1 (e.g. `{nRiverStream} of the {evForest:pl}`); prep 1 (e.g. `{nRiverStream} beside the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nRiverStream}`); prep2 1 (e.g. `{nRiverStream} below the {evForest:pl}`)
@@ -1300,6 +1317,7 @@ Main kinds: river, stream, lake.
 - **cut by desert**: bare 3 (e.g. `{evDesert} Canal`); of 3 (e.g. `Canal of the {evDesert}`); prep 3 (e.g. `Canal above the {evDesert}`); compound 3 (e.g. `{evDesertCompound} Canal`)
 - **cut by urban**: bare 3 (e.g. `{evTown} Canal`); of 3 (e.g. `Canal of the {evTown}`); prep 3 (e.g. `Canal above the {evTown}`); compound 3 (e.g. `{evTownCompound} Canal`)
 - **cut by coast**: bare 3 (e.g. `{evCoast} Canal`); of 3 (e.g. `Canal of the {evCoast}`); prep 3 (e.g. `Canal above the {evCoast}`); compound 3 (e.g. `{evCoastCompound} Canal`)
+- **settlement by river**: undefined 1368 (e.g. `{adj} Ford`)
 
 ## hillsValleys (hill)
 
@@ -1307,36 +1325,36 @@ Main kinds: hill, valley, ridge.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| hill | forest | 0% | 4% | 79% | 8% | 57% | 52% | 5 |
-| hill | river | 0% | 0% | 83% | 0% | 61% | 59% | 5 |
-| hill | farmland | 0% | 0% | 83% | 0% | 61% | 59% | 5 |
-| hill | moor | 0% | 0% | 83% | 0% | 61% | 59% | 5 |
-| hill | grassland | 0% | 0% | 82% | 3% | 61% | 59% | 5 |
-| hill | mountain | 0% | 10% | 84% | 6% | 63% | 61% | 5 |
-| valley | forest | 0% | 2% | 77% | 7% | 55% | 51% | 5 |
-| valley | river | 0% | 0% | 83% | 0% | 62% | 62% | 5 |
-| valley | farmland | 0% | 0% | 83% | 0% | 62% | 61% | 5 |
-| valley | moor | 0% | 0% | 83% | 0% | 62% | 61% | 5 |
-| valley | grassland | 0% | 0% | 83% | 3% | 63% | 61% | 5 |
-| valley | mountain | 0% | 0% | 83% | 3% | 63% | 62% | 5 |
-| ridge | forest | 0% | 3% | 78% | 8% | 52% | 49% | 5 |
-| ridge | river | 0% | 0% | 85% | 0% | 61% | 60% | 5 |
-| ridge | farmland | 0% | 0% | 85% | 0% | 61% | 60% | 5 |
-| ridge | moor | 0% | 0% | 85% | 0% | 61% | 60% | 5 |
-| ridge | grassland | 0% | 0% | 84% | 3% | 62% | 59% | 5 |
-| ridge | mountain | 0% | 3% | 85% | 4% | 63% | 62% | 5 |
+| hill | forest | 0% | 1% | 38% | 3% | 33% | 31% | 5 |
+| hill | river | 0% | 0% | 45% | 0% | 38% | 37% | 5 |
+| hill | farmland | 0% | 0% | 45% | 0% | 38% | 37% | 5 |
+| hill | moor | 0% | 0% | 45% | 0% | 38% | 37% | 5 |
+| hill | grassland | 0% | 0% | 45% | 1% | 38% | 37% | 5 |
+| hill | mountain | 0% | 2% | 46% | 3% | 39% | 38% | 5 |
+| valley | forest | 0% | 0% | 37% | 3% | 32% | 30% | 5 |
+| valley | river | 0% | 0% | 47% | 0% | 40% | 40% | 5 |
+| valley | farmland | 0% | 0% | 47% | 0% | 40% | 39% | 5 |
+| valley | moor | 0% | 0% | 47% | 0% | 40% | 39% | 5 |
+| valley | grassland | 0% | 0% | 47% | 1% | 40% | 39% | 5 |
+| valley | mountain | 0% | 0% | 47% | 1% | 40% | 40% | 5 |
+| ridge | forest | 0% | 0% | 33% | 3% | 28% | 27% | 5 |
+| ridge | river | 0% | 0% | 45% | 0% | 37% | 37% | 5 |
+| ridge | farmland | 0% | 0% | 45% | 0% | 37% | 37% | 5 |
+| ridge | moor | 0% | 0% | 45% | 0% | 37% | 37% | 5 |
+| ridge | grassland | 0% | 0% | 44% | 1% | 38% | 36% | 5 |
+| ridge | mountain | 0% | 0% | 45% | 2% | 38% | 38% | 5 |
 
 ### Shapes tagged, by group
 
 - **forest** (19 patterns, 69 rows): `{tree} Hill`, `{tree} Ridge`, `{tree} Valley`, `{tree} Hollow`, `{tree} Dell`, `{tree} {nHillValley}`, `{wildQuality} {tree} {nHillRidge}`, `{nHillRidge} of the {tree}`, `{nHillValley} of the {tree}`, `{nHillRidge} of the {wildQuality} {tree}`, `{nHillRidge} of the Bare {tree}`, `{nLandD} of the {tree}`, `{wildColour} Forest Ridge`, `{beast} Hanger`, `{town} Hanger`, `{wildColour} Hanger`, `Hanger of {person}`, `{person:poss} Hanger`, `Hanger of {town}`
-- **mountain** (16 patterns, 29 rows): `{hfOwner:poss} Tor`, `The Throne Tor of the Elf Kings`, `Corpse-King Tor`, `{town} Scar`, `{town} Crag`, `{beast} Tor`, `{town} Tor`, `{wildColour} Tor`, `Tor of {person}`, `{person:poss} Tor`, `Tor of {town}`, `{beast} Crag`, `{wildColour} Crag`, `Crag of {person}`, `{person:poss} Crag`, `Crag of {town}`
+- **mountain** (17 patterns, 30 rows): `{hfOwner:poss} Tor`, `The Throne Tor of the Elf Kings`, `Corpse-King Tor`, `{town} Scar`, `The Valley of Car-Horn Music`, `{town} Crag`, `{beast} Tor`, `{town} Tor`, `{wildColour} Tor`, `Tor of {person}`, `{person:poss} Tor`, `Tor of {town}`, `{beast} Crag`, `{wildColour} Crag`, `Crag of {person}`, `{person:poss} Crag`, `Crag of {town}`
+- **river** (3 patterns, 3 rows): `The Ridge of the Water War`, `The Valley of the Heavy Water Works`, `{town} Spring Valley`
 - **grassland** (8 patterns, 8 rows): `{grsFlora} Terraces`, `Pasture Hill of {town}`, `{beast} Wold`, `{town} Wold`, `{wildColour} Wold`, `Wold of {person}`, `{person:poss} Wold`, `Wold of {town}`
 - **farmland** (2 patterns, 2 rows): `{person:poss} Farm {nHillRidge}`, `{town} Farm Valley`
-- **river** (1 patterns, 1 rows): `{town} Spring Valley`
 
 ### New shapes (by form)
 
-306 new shapes.
+1662 new shapes.
 
 - **hill by forest**: bare 1 (e.g. `{evForest} {nHillHill}`); of 1 (e.g. `{nHillHill} of the {evForest:pl}`); prep 1 (e.g. `{nHillHill} beyond the {evForest:pl}`); compound 1 (e.g. `{evForestCompound} {nHillHill}`); prep2 1 (e.g. `{nHillHill} by the {evForest:pl}`)
 - **hill by river**: bare 1 (e.g. `{evRiver} {nHillHill}`); of 1 (e.g. `{nHillHill} of the {evRiver}`); prep 1 (e.g. `{nHillHill} beyond the {evRiver}`); compound 1 (e.g. `{evRiverCompound} {nHillHill}`); prep2 1 (e.g. `{nHillHill} by the {evRiver}`)
@@ -1374,6 +1392,7 @@ Main kinds: hill, valley, ridge.
 - **terrace by moor**: bare 3 (e.g. `The {evMoor} Terraces`); of 3 (e.g. `Terraces of the {evMoor}`); prep 3 (e.g. `Terraces above the {evMoor}`); compound 3 (e.g. `The {evMoorCompound} Terraces`)
 - **terrace by grassland**: bare 3 (e.g. `The {evGrassland} Terraces`); of 3 (e.g. `Terraces of the {evGrassland}`); prep 3 (e.g. `Terraces above the {evGrassland}`); compound 3 (e.g. `The {evGrasslandCompound} Terraces`)
 - **terrace by mountain**: bare 3 (e.g. `The {evMountain} Terraces`); of 3 (e.g. `Terraces of the {evMountain}`); prep 3 (e.g. `Terraces above the {evMountain}`); compound 3 (e.g. `The {evMountainCompound} Terraces`)
+- **settlement by hill**: undefined 1356 (e.g. `{adj} Crest`)
 
 ## farmland (farmland)
 
@@ -1381,24 +1400,24 @@ Main kinds: field, farm, enclosure.
 
 | Kind | Neighbour | Before | Tagged (shared) | After (shared) | Tagged (British) | After (British) | Lowest, any culture | New shapes |
 |---|---|---|---|---|---|---|---|---|
-| field | river | 0% | 0% | 86% | 0% | 60% | 60% | 5 |
-| field | hill | 0% | 0% | 86% | 0% | 60% | 60% | 5 |
-| field | forest | 0% | 0% | 86% | 0% | 60% | 60% | 5 |
-| field | grassland | 0% | 23% | 76% | 14% | 45% | 45% | 5 |
-| field | wetland | 0% | 0% | 86% | 0% | 60% | 60% | 5 |
-| field | moor | 0% | 0% | 86% | 0% | 60% | 60% | 5 |
-| farm | river | 0% | 0% | 84% | 0% | 60% | 60% | 5 |
-| farm | hill | 0% | 0% | 84% | 0% | 60% | 60% | 5 |
-| farm | forest | 0% | 3% | 83% | 1% | 58% | 58% | 5 |
-| farm | grassland | 0% | 3% | 79% | 8% | 54% | 54% | 5 |
-| farm | wetland | 0% | 0% | 84% | 0% | 60% | 60% | 5 |
-| farm | moor | 0% | 0% | 84% | 0% | 60% | 60% | 5 |
-| enclosure | river | 0% | 0% | 86% | 0% | 58% | 58% | 5 |
-| enclosure | hill | 0% | 0% | 86% | 0% | 58% | 58% | 5 |
-| enclosure | forest | 0% | 5% | 86% | 1% | 56% | 56% | 5 |
-| enclosure | grassland | 0% | 0% | 81% | 8% | 53% | 53% | 5 |
-| enclosure | wetland | 0% | 0% | 86% | 0% | 58% | 58% | 5 |
-| enclosure | moor | 0% | 0% | 86% | 0% | 58% | 58% | 5 |
+| field | river | 0% | 0% | 51% | 0% | 41% | 41% | 5 |
+| field | hill | 0% | 0% | 51% | 0% | 41% | 41% | 5 |
+| field | forest | 0% | 0% | 51% | 0% | 41% | 41% | 5 |
+| field | grassland | 0% | 4% | 31% | 6% | 26% | 26% | 5 |
+| field | wetland | 0% | 0% | 51% | 0% | 41% | 41% | 5 |
+| field | moor | 0% | 0% | 51% | 0% | 41% | 41% | 5 |
+| farm | river | 0% | 0% | 50% | 0% | 40% | 40% | 5 |
+| farm | hill | 0% | 0% | 50% | 0% | 40% | 40% | 5 |
+| farm | forest | 0% | 1% | 49% | 1% | 39% | 39% | 5 |
+| farm | grassland | 0% | 1% | 41% | 4% | 34% | 34% | 5 |
+| farm | wetland | 0% | 0% | 50% | 0% | 40% | 40% | 5 |
+| farm | moor | 0% | 0% | 50% | 0% | 40% | 40% | 5 |
+| enclosure | river | 0% | 0% | 48% | 0% | 37% | 37% | 5 |
+| enclosure | hill | 0% | 0% | 48% | 0% | 37% | 37% | 5 |
+| enclosure | forest | 0% | 1% | 46% | 1% | 36% | 36% | 5 |
+| enclosure | grassland | 0% | 0% | 38% | 4% | 32% | 32% | 5 |
+| enclosure | wetland | 0% | 0% | 48% | 0% | 37% | 37% | 5 |
+| enclosure | moor | 0% | 0% | 48% | 0% | 37% | 37% | 5 |
 
 ### Shapes tagged, by group
 
@@ -1453,45 +1472,45 @@ Word rows carry the settings they evoke in `setting` (§27.5). They lean the nam
 
 | Setting | Rows | By category |
 |---|---|---|
-| wetland | 171 | feature 58, flora 24, beast 23, water generic 20, tree 13, creature 13, bird 12, land generic 7, animal 1 |
-| hill | 112 | feature 82, beast 13, land generic 9, livestock 7, animal 1 |
-| coast | 132 | feature 69, creature 28, land generic 15, beast 9, bird 6, water generic 5 |
-| mountain | 158 | feature 83, beast 30, land generic 19, bird 15, livestock 9, flora 1, animal 1 |
-| grassland | 149 | feature 59, beast 31, livestock 22, flora 21, land generic 7, bird 5, animal 4 |
-| forest | 378 | tree 178, feature 69, beast 62, flora 28, bird 18, land generic 17, water generic 4, animal 2 |
-| desert | 97 | feature 53, land generic 13, beast 11, bird 6, creature 4, tree 3, flora 2, livestock 2, water generic 2, animal 1 |
+| wetland | 167 | feature 54, flora 24, beast 23, water generic 20, tree 13, creature 13, bird 12, land generic 7, animal 1 |
+| hill | 111 | feature 81, beast 13, land generic 9, livestock 7, animal 1 |
+| coast | 126 | feature 63, creature 28, land generic 15, beast 9, bird 6, water generic 5 |
+| mountain | 155 | feature 80, beast 30, land generic 19, bird 15, livestock 9, flora 1, animal 1 |
+| grassland | 145 | feature 55, beast 31, livestock 22, flora 21, land generic 7, bird 5, animal 4 |
+| forest | 374 | tree 178, feature 65, beast 62, flora 28, bird 18, land generic 17, water generic 4, animal 2 |
+| desert | 94 | feature 50, land generic 13, beast 11, bird 6, creature 4, tree 3, flora 2, livestock 2, water generic 2, animal 1 |
 | river | 229 | feature 121, creature 39, water generic 26, beast 23, bird 12, land generic 4, animal 4 |
-| moor | 107 | feature 59, flora 16, beast 8, livestock 8, bird 7, water generic 4, land generic 2, animal 2, crop 1 |
-| farmland | 91 | feature 69, crop 16, flora 3, tree 3 |
+| moor | 104 | feature 56, flora 16, beast 8, livestock 8, bird 7, water generic 4, land generic 2, animal 2, crop 1 |
+| farmland | 90 | feature 68, crop 16, flora 3, tree 3 |
 | sea | 66 | feature 66 |
-| urban | 62 | feature 62 |
+| urban | 59 | feature 59 |
 
 ### Pools of evoking words (new)
 
 - `evRiver`: Water, Stream, Brook, Ford, Spring, Weir, Rill, Falls, Pool, Eddy, Beck, Burn, Bourne, Gill, Rapids, Cascade, Torrent, Runnel, Ripple, Shallows, Spate, Flow, Race, Leat, Wash, Source, Fount, Cataract
 - `evRiverCompound`: Waterhead, Streamside, Brookside, Fordhead, Springhead, Weirhead, Waterfoot, Falls End, Waterside, Waterend, Brookhead, Brookfoot, Brookend, Fordside, Fordfoot, Fordend, Springside, Springfoot, Springend, Weirside, Weirfoot, Weirend, Burnside, Burnhead, Burnfoot, Burnend, Beckside, Beckhead, Beckfoot, Beckend, Streamhead, Streamfoot, Streamend, Gillside, Gillhead, Gillfoot, Gillend
 - `evHill`: Hill, Down, Knoll, Rise, Brow, Barrow, Slope, Hillock, Brae, Bank, Mound, Hummock, Crest, Howe, Law, Tump, Rigg, Heights, Shoulder, Swell, Bluff, Scarp, Terrace, Hump, Cairn, Round
-- `evHillCompound`: Hillhead, Hillside, Downside, Knollhead, Browhead, Barrowside, Hillfoot, Slopeside, Hillend, Downhead, Downfoot, Downend, Knollside, Knollfoot, Knollend, Browside, Browfoot, Browend, Barrowhead, Barrowfoot, Barrowend, Howeside, Howehead, Howefoot, Howeend, Lawside, Lawhead, Lawfoot, Lawend, Bankside, Bankhead, Bankfoot, Bankend, Crestside, Cresthead, Crestfoot, Crestend
+- `evHillCompound`: Hillhead, Hillside, Downside, Knollhead, Browhead, Barrowside, Hillfoot, Slopeside, Hillend, Downhead, Downfoot, Downend, Knollside, Knollfoot, Knollend, Browside, Browfoot, Browend, Barrowhead, Barrowfoot, Barrowend, Howeside, Howehead, Howefoot, Lawside, Lawhead, Lawfoot, Lawend, Bankside, Bankhead, Bankfoot, Bankend, Crestside, Cresthead, Crestfoot, Crestend
 - `evMoor`: Heather, Peat, Gorse, Bracken, Moss, Bilberry, Curlew, Grouse, Ling, Whin, Furze, Heath, Bent, Cotton, Tussock, Lapwing, Plover, Merlin, Snipe, Cranberry, Crowberry, Cloudberry, Harrier, Adder, Stonechat, Whinchat
-- `evMoorCompound`: Moorside, Moorhead, Heatherside, Peathead, Gorseside, Brackenside, Moorfoot, Mossside, Moorend, Heatherhead, Heatherfoot, Heatherend, Peatside, Peatfoot, Peatend, Gorsehead, Gorsefoot, Gorseend, Brackenhead, Brackenfoot, Brackenend, Lingside, Linghead, Lingfoot, Lingend, Whinside, Whinhead, Whinfoot, Whinend, Heathside, Heathhead, Heathfoot, Heathend
+- `evMoorCompound`: Moorside, Moorhead, Heatherside, Peathead, Gorseside, Brackenside, Moorfoot, Moorend, Heatherhead, Heatherfoot, Heatherend, Peatside, Peatfoot, Peatend, Gorsehead, Gorsefoot, Brackenhead, Brackenfoot, Brackenend, Lingside, Linghead, Lingfoot, Lingend, Whinside, Whinhead, Whinfoot, Whinend, Heathside, Heathfoot, Heathend
 - `evWetland`: Reed, Rush, Sedge, Mire, Fen, Marsh, Mud, Heron, Bog, Carr, Swamp, Bittern, Frog, Toad, Newt, Lily, Flag, Cattail, Moorhen, Coot, Teal, Dragonfly, Bulrush, Quag, Ooze, Reedbed
-- `evWetlandCompound`: Reedside, Fenside, Marshside, Fenhead, Mireside, Rushside, Marshend, Fenfoot, Reedhead, Reedfoot, Reedend, Fenend, Marshhead, Marshfoot, Mirehead, Mirefoot, Mireend, Rushhead, Rushfoot, Rushend, Bogside, Boghead, Bogfoot, Bogend, Carrside, Carrhead, Carrfoot, Carrend, Sedgeside, Sedgehead, Sedgefoot, Sedgeend
+- `evWetlandCompound`: Reedside, Fenside, Marshside, Fenhead, Mireside, Rushside, Marshend, Fenfoot, Reedhead, Reedfoot, Reedend, Fenend, Marshfoot, Mirehead, Mirefoot, Rushfoot, Rushend, Bogside, Boghead, Bogfoot, Bogend, Carrside, Carrhead, Carrfoot, Carrend, Sedgeside, Sedgehead, Sedgefoot
 - `evGrassland`: Meadow, Pasture, Clover, Lea, Field, Green, Common, Daisy, Hay, Buttercup, Cowslip, Meadowsweet, Grass, Sward, Turf, Lark, Skylark, Hare, Fescue, Pipit, Plain, Paddock, Glebe, Poppy, Thistle, Cornflower, Yarrow
-- `evGrasslandCompound`: Meadowside, Fieldhead, Greenside, Pastureside, Commonside, Meadowhead, Fieldend, Greenhead, Meadowfoot, Meadowend, Fieldside, Fieldfoot, Greenfoot, Greenend, Pasturehead, Pasturefoot, Pastureend, Commonhead, Commonfoot, Commonend, Leaside, Leahead, Leafoot, Leaend, Grassside, Grasshead, Grassfoot, Grassend, Turfside, Turfhead, Turffoot, Turfend
+- `evGrasslandCompound`: Meadowside, Fieldhead, Greenside, Pastureside, Commonside, Meadowhead, Fieldend, Greenhead, Meadowfoot, Meadowend, Fieldside, Fieldfoot, Greenfoot, Greenend, Pasturehead, Pasturefoot, Commonhead, Commonfoot, Commonend, Leaside, Leahead, Leafoot, Grasshead, Grassfoot, Grassend, Turfside, Turfhead, Turfend
 - `evDesert`: Sand, Dust, Glare, Dune, Stone, Sun, Scorch, Bone, Barren, Waste, Gravel, Grit, Heat, Camel, Scorpion, Lizard, Jackal, Vulture, Cactus, Thorn, Drought, Rubble, Shale, Flint, Sandstone
-- `evDesertCompound`: Duneside, Sandhead, Dunehead, Stonehead, Dustside, Sandfoot, Sandside, Stoneside, Dunefoot, Duneend, Sandend, Dusthead, Dustfoot, Dustend, Stonefoot, Stoneend, Flintside, Flinthead, Flintfoot, Flintend, Gravelside, Gravelhead, Gravelfoot, Gravelend, Shaleside, Shalehead, Shalefoot, Shaleend
+- `evDesertCompound`: Duneside, Sandhead, Dunehead, Stonehead, Dustside, Sandfoot, Sandside, Stoneside, Dunefoot, Sandend, Dusthead, Dustfoot, Dustend, Stonefoot, Flintside, Flinthead, Flintfoot, Flintend, Gravelside, Gravelhead, Gravelfoot, Gravelend, Shaleside, Shalehead, Shalefoot
 - `evMountain`: Crag, Cliff, Scree, Snow, Summit, Spur, Granite, Slate, Peak, Pinnacle, Tor, Fell, Boulder, Ledge, Gully, Chasm, Rock, Eagle, Raven, Glacier, Frost, Ice, Pike, Scar, Buttress, Hawk, Gale, Thunder
-- `evMountainCompound`: Cragside, Cliffside, Screehead, Snowfoot, Spurhead, Cragfoot, Slatehead, Graniteside, Craghead, Cragend, Cliffhead, Clifffoot, Cliffend, Screeside, Screefoot, Screeend, Snowside, Snowhead, Snowend, Spurside, Spurfoot, Spurend, Slateside, Slatefoot, Slateend, Torside, Torhead, Torfoot, Torend, Fellside, Fellhead, Fellfoot, Fellend, Peakside, Peakhead, Peakfoot, Peakend
+- `evMountainCompound`: Cragside, Cliffside, Screehead, Snowfoot, Spurhead, Cragfoot, Slatehead, Graniteside, Craghead, Cragend, Cliffhead, Cliffend, Screeside, Screefoot, Snowside, Snowhead, Snowend, Spurside, Spurfoot, Spurend, Slateside, Slatefoot, Torside, Torhead, Torfoot, Torend, Fellside, Fellhead, Fellfoot, Fellend, Peakside, Peakhead, Peakfoot, Peakend
 - `evSea`: Wave, Swell, Breaker, Brine, Foam, Squall, Gale, Tide, Current, Whitecap, Roller, Billow, Deep, Spindrift, Wind, Fog, Swirl, Ripple, Calm, Storm, Gleam, Drift, Haze, Ebb, Flow, Fathom
 - `evSeaCompound`: Wavecrest, Waveline, Waverun, Wavebreak, Tidecrest, Tideline, Tiderun, Tidebreak, Foamcrest, Foamline, Foamrun, Foambreak, Brinecrest, Brineline, Brinerun, Brinebreak, Swellcrest, Swellline, Swellrun, Swellbreak, Galecrest, Galeline, Galerun, Galebreak, Deepcrest, Deepline, Deeprun, Deepbreak, Fogline, Fogbank, Windline, Windrun, Stormline, Stormrun, Stormbreak, Driftline, Driftrun, Ebbline, Ebbrun, Fathomline
 - `evCoast`: Sea, Shore, Strand, Bay, Cove, Spray, Gull, Tide, Surf, Harbour, Wave, Breaker, Reef, Beach, Pebble, Shingle, Wreck, Foam, Brine, Gannet, Tern, Seal, Driftwood, Kelp, Limpet, Mussel, Anchor
-- `evCoastCompound`: Seaside, Shoreside, Bayhead, Covehead, Covefoot, Seahead, Shorehead, Bayside, Seafoot, Seaend, Shorefoot, Shoreend, Bayfoot, Bayend, Coveside, Coveend, Strandside, Strandhead, Strandfoot, Strandend, Beachside, Beachhead, Beachfoot, Beachend, Reefside, Reefhead, Reeffoot, Reefend, Tideside, Tidehead, Tidefoot, Tideend
+- `evCoastCompound`: Seaside, Shoreside, Bayhead, Covehead, Covefoot, Seahead, Shorehead, Bayside, Seafoot, Shorefoot, Bayfoot, Bayend, Coveside, Strandside, Strandhead, Strandfoot, Strandend, Beachside, Beachfoot, Beachend, Reefside, Reefhead, Reefend, Tideside, Tidehead, Tidefoot
 - `evFarmland`: Field, Plough, Barn, Farm, Orchard, Mill, Hay, Furrow, Hedge, Barley, Wheat, Oat, Flax, Hop, Apple, Pear, Granary, Dairy, Haystack, Scythe, Sheaf, Byre, Dovecote, Cart, Churn
-- `evFarmlandCompound`: Fieldside, Farmside, Barnend, Millside, Orchardside, Hedgeside, Fieldhead, Millhead, Fieldfoot, Fieldend, Farmhead, Farmfoot, Farmend, Barnside, Barnhead, Barnfoot, Millfoot, Millend, Orchardhead, Orchardfoot, Orchardend, Hedgehead, Hedgefoot, Hedgeend, Barleyside, Barleyhead, Barleyfoot, Barleyend, Wheatside, Wheathead, Wheatfoot, Wheatend
+- `evFarmlandCompound`: Fieldside, Farmside, Barnend, Millside, Orchardside, Hedgeside, Fieldhead, Millhead, Fieldfoot, Fieldend, Farmhead, Farmfoot, Farmend, Barnside, Barnhead, Barnfoot, Millfoot, Millend, Orchardhead, Orchardfoot, Orchardend, Hedgehead, Hedgefoot, Barleyside, Barleyhead, Barleyfoot, Barleyend, Wheatside, Wheathead, Wheatfoot, Wheatend
 - `evTown`: Town, Bridge, Quay, Wharf, Mill, Market, Street, Hall, Cross, Gate, Church, Square, Tower, Steeple, Lane, Alley, Forge, Smithy, Tavern, Guildhall, Cobble, Wall, Tollhouse, Pump, Well, Chimney, Rooftop, Spire
-- `evTownCompound`: Townend, Bridgehead, Quayside, Wharfside, Millside, Marketside, Streetend, Gatehouse, Townside, Townhead, Townfoot, Bridgeside, Bridgefoot, Bridgeend, Quayhead, Quayfoot, Quayend, Wharfhead, Wharffoot, Wharfend, Markethead, Marketfoot, Marketend, Streetside, Streethead, Streetfoot, Churchside, Churchhead, Churchfoot, Churchend, Towerside, Towerhead, Towerfoot, Towerend
+- `evTownCompound`: Townend, Bridgehead, Quayside, Wharfside, Millside, Marketside, Streetend, Gatehouse, Townside, Townhead, Townfoot, Bridgeside, Bridgefoot, Quayhead, Quayfoot, Quayend, Wharfhead, Wharfend, Markethead, Marketfoot, Marketend, Streetside, Streethead, Streetfoot, Churchside, Churchfoot, Churchend, Towerside, Towerhead, Towerfoot, Towerend
 - `evForest`: Oak, Ash, Elm, Birch, Alder, Hazel, Yew, Beech, Pine, Rowan, Willow, Holly, Maple, Larch, Spruce, Fir, Cedar, Hornbeam, Lime, Poplar, Aspen, Sycamore, Chestnut, Walnut, Cherry, Juniper, Hawthorn, Blackthorn, Elder
-- `evForestCompound`: Woodside, Woodend, Woodhead, Woodfoot, Wildwood, Greenwood, Forestside, Copseside, Oakside, Oakhead, Oakfoot, Oakend, Ashside, Ashhead, Ashfoot, Ashend, Elmside, Elmhead, Elmfoot, Elmend, Birchside, Birchhead, Birchfoot, Birchend, Hazelside, Hazelhead, Hazelfoot, Hazelend, Beechside, Beechhead, Beechfoot, Beechend, Pineside, Pinehead, Pinefoot, Pineend, Hollyside, Hollyhead, Hollyfoot, Hollyend
+- `evForestCompound`: Woodside, Woodend, Woodhead, Woodfoot, Wildwood, Greenwood, Forestside, Copseside, Oakside, Oakhead, Oakfoot, Oakend, Ashside, Ashfoot, Ashend, Elmside, Elmhead, Elmfoot, Elmend, Birchside, Birchfoot, Birchend, Hazelside, Hazelhead, Hazelfoot, Hazelend, Beechside, Beechfoot, Beechend, Pineside, Pinehead, Pinefoot, Hollyside, Hollyhead, Hollyfoot, Hollyend
 - `evMountainNear`: Crag, Cliff, Scree, Summit, Spur, Peak, Pinnacle, Tor, Fell, Boulder, Ledge, Gully, Chasm, Rock, Glacier, Pike, Scar, Buttress
 - `evCoastNear`: Sea, Shore, Strand, Bay, Cove, Harbour, Reef, Beach, Shingle, Wreck
 - `evFarmlandNear`: Field, Barn, Farm, Orchard, Mill, Furrow, Hedge, Granary, Dairy, Haystack, Byre, Dovecote
@@ -1557,12 +1576,12 @@ Every new word and noun is plain English that the modules already use or that ne
 | Culture | Words |
 |---|---|
 | general | Cross, Green, Market, Square, Yard, Court |
-| norman-british | Green, Cross, Market, Yard, Square, Court |
-| british | Green, Cross, Market, Yard, Square, Court |
+| norman-british | Green, Cross, Market, Close, Square, Court |
+| british | Green, Cross, Market, Close, Square, Court |
 | anglo-saxon | Green, Cross, Market, Yard, Plain, Court |
 | celtic | Green, Cross, Plain, Yard, Market, Court |
 | welsh | Green, Market, Cross, Yard, Court, Plain |
-| scottish | Cross, Yard, Market, Green, Court, Square |
+| scottish | Cross, Close, Market, Green, Court, Square |
 | irish | Green, Cross, Market, Square, Plain, Yard |
 | cornish | Cross, Green, Market, Plain, Court, Yard |
 | norse | Market, Yard, Green, Plain, Cross, Court |

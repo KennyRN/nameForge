@@ -1,5 +1,6 @@
 // Brief 8 §27.8 (milestone 5C): writes docs/single-tables-tagging.md for the batches done so far, from the tables as built.
 //   node scripts/make-tagging-doc.mjs
+import { buildConfig } from "./tables/config/build.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { PASS_WORDS, PASS_FALLBACK } from "./tables/tagging/pass.mjs";
 import { urbanRiverOf } from "./tables/tagging/urbanRiver.mjs";
@@ -9,7 +10,7 @@ import { MODULES } from "./tables/tagging/evokers.mjs";
 import { mainKinds, weightsOf, shareOf, fitsSetting, inModule, kindOfRow } from "./tables/tagging/share.mjs";
 
 const load = (n) => JSON.parse(readFileSync(`src/data/tables/${n}.json`, "utf8"));
-const tags = load("tags"), shapes = load("shapes").shapes, words = load("words").words, config = load("config");
+const tags = load("tags"), shapes = load("shapes").shapes, words = load("words").words, config = buildConfig();
 const pct = (x) => `${(x * 100).toFixed(0)}%`;
 const without = shapes.filter((r) => !r.onlyWith); // the shapes before the new ones, as tagged
 const cultures = [...new Set(shapes.flatMap((r) => (r.list === undefined ? r.c ?? [] : [])))].filter((c) => !c.startsWith("!"));

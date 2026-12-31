@@ -11,8 +11,9 @@ let LISTS;
 /** The list names of tags.json, in order (the build sets them before the tags are written). */
 export const setLists = (lists) => { LISTS = lists; };
 export const listNames = () => (LISTS ??= load("tags").lists);
-/** Whether a shape row is one of a module's: its first setting is the module's, and a module of source lists (`lists`) takes the rows of those lists, the others the rows of none. */
+/** Whether a shape row is one of a module's: its first setting is the module's, and a module of source lists (`lists`) takes the rows of those lists, the others the rows of none. A row for a place's contents (`in`) is no module's. */
 export function inModule(r, module) {
+  if (r.in) return false;
   const m = MODULES[module];
   if (firstSetting(r) !== m.setting) return false;
   if (!m.lists) return r.list === undefined;

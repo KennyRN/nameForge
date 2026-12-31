@@ -1,5 +1,6 @@
 // Brief 8 §28.2 (milestone 5C): the lean of a state, measured. The share of names that come from a shape that fits a chosen extra: the shape is a row of the module (its first setting is the
 // module's) that carries the extra in `setting` or in `onlyWith`. Names from the borrowed source route and from fixed lists do not count.
+import { buildConfig } from "../../scripts/tables/config/build.mjs";
 import { readFileSync } from "node:fs";
 import { generateAny } from "./generate";
 import { POLITICAL_KINDS, LEFT_FUNCTIONS, LEFT_KINDS } from "../../scripts/tables/tagging/evokers.mjs";
@@ -24,7 +25,7 @@ export function fittingShapes(module: string, extras: readonly string[], kind?: 
 let outsideCache: Set<string> | undefined;
 export const outsideKinds = (): Set<string> => {
   if (outsideCache) return outsideCache;
-  const config = load("config") as Record<string, { modules?: Record<string, { kinds: { key: string; sources?: { delegate?: unknown } }[] }> }>;
+  const config = buildConfig() as Record<string, { modules?: Record<string, { kinds: { key: string; sources?: { delegate?: unknown } }[] }> }>;
   const out = new Set<string>(["settlement"]);
   for (const file of ["wilds", "places", "waters"]) for (const [m, mod] of Object.entries(config[file].modules ?? {})) for (const k of mod.kinds) if (k.sources?.delegate) out.add(`${m}|${k.key}`);
   for (const [m, kinds] of Object.entries(POLITICAL_KINDS)) for (const k of kinds) out.add(`${m}|${k}`);
