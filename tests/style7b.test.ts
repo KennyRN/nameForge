@@ -8,7 +8,7 @@ import "../src/places/sources";
 import group from "../src/data/group-names.json";
 import bynames from "../src/data/bynames.json";
 import realms from "../src/data/realms.json";
-import vocab from "../src/data/settlement-vocab.json";
+import vocab from "../scripts/tables/source/settlement-vocab.json";
 import north7b from "../src/data/north7b.json";
 import coverage from "../docs/coverage.json";
 import { generatePeopleRows } from "../src/peoples/engine";

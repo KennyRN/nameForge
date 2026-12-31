@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import vocab from "../src/data/settlement-vocab.json";
+import vocab from "../scripts/tables/source/settlement-vocab.json";
 import { SETTLEMENT_VOCAB } from "../src/settlement/vocab";
 import { GROUP_LABELS, historySection, SECTION_GROUPS, SECTION_LABELS, SECTION_ORDER, SWITCHER_ORDER, WATERS_SECTIONS, WILDS_SECTIONS } from "../src/sections";
 import { countedWords } from "../src/routes/engine";

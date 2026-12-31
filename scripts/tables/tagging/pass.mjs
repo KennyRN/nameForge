@@ -24,7 +24,7 @@ export const PASS_WORDS = {
 export const PASS_FALLBACK = ["Pass", "Gap", "Gate", "Neck", "Saddle"];
 const slug = (s) => s.toLowerCase();
 
-/** The pool's entries, in the form of the old pool files (src/data/north5a.json vocab.pools): one entry for each word with the cultures that use it, and the fallback entries for the cultures not named. */
+/** The pool's entries, in the form of the old pool files (scripts/tables/source/north5a.json vocab.pools): one entry for each word with the cultures that use it, and the fallback entries for the cultures not named. */
 export function passEntries() {
   const byWord = new Map();
   for (const [culture, words] of Object.entries(PASS_WORDS)) for (const w of words) byWord.set(w, [...(byWord.get(w) ?? []), culture]);

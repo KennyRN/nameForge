@@ -4,11 +4,11 @@ import { NEW_ERAS } from "./settlement.mjs";
 
 const people = JSON.parse(readFileSync(new URL("../../src/data/people.json", import.meta.url), "utf8")).cultures;
 const labels = {
-  ...JSON.parse(readFileSync(new URL("../../src/data/world-place-names.json", import.meta.url), "utf8")).labels,
-  ...JSON.parse(readFileSync(new URL("../../src/data/tier6a.json", import.meta.url), "utf8")).settlement.labels,
-  ...JSON.parse(readFileSync(new URL("../../src/data/tier6b.json", import.meta.url), "utf8")).settlement.labels,
+  ...JSON.parse(readFileSync(new URL("../../scripts/tables/source/world-place-names.json", import.meta.url), "utf8")).labels,
+  ...JSON.parse(readFileSync(new URL("../../scripts/tables/source/tier6a.json", import.meta.url), "utf8")).settlement.labels,
+  ...JSON.parse(readFileSync(new URL("../../scripts/tables/source/tier6b.json", import.meta.url), "utf8")).settlement.labels,
 };
-const north5bLabels = JSON.parse(readFileSync(new URL("../../src/data/north5b.json", import.meta.url), "utf8")).settlement.labels;
+const north5bLabels = JSON.parse(readFileSync(new URL("../../scripts/tables/source/north5b.json", import.meta.url), "utf8")).settlement.labels;
 /** Famous figures never name a place. */
 /** Brief 6d A3: a personal name that reads as an English word or a famous place is not a place's founder ("Fuji's Eating House", "Park's Tea House"). */
 const READS_AS_WORD = new Set(["man", "park", "moon", "song", "sun", "son", "fuji", "hong"]);

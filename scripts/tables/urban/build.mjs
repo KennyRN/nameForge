@@ -1,8 +1,9 @@
 // Single tables brief §18.6 (milestone 3, step 3B): the urban shape lists (streets and districts, inns and taverns, buildings and landmarks, monuments and statues)
 // and the four urban sections of north5b.json become shape rows, one row for each entry in its old order. A list's place in its old file is the row's `list`
 // ("inns:cultureShapes.welsh"). What remains of each file (the words, kinds, sizes and multipliers) is module configuration (§18.2) and is kept in
-// config-urban.json with each shape list left as a null, so the loader can put the rebuilt list back at its path.
+// module-config.json with each shape list left as a null, so the loader can put the rebuilt list back at its path.
 import { ids, readJson, slug } from "../lib.mjs";
+import { dataPath } from "../source/index.mjs";
 
 /** The old files with a shape list, and the feature each one names. A north5b section is named for its module. */
 export const URBAN_FILES = [
@@ -49,7 +50,7 @@ export function buildUrban() {
   /** Each kind feature and the feature it is a kind of. */
   const parents = {};
   {
-    const d = readJson("src/data/deity-names.json");
+    const d = readJson("scripts/tables/source/deity-names.json");
     skeletons.deities = { ...d, shapes: d.shapes.filter((e) => !isPlace(e)) };
     for (const e of d.shapes.filter(isPlace)) {
       const row = { id: nextId(`deities.sacred.${slug(e.p)}`), p: e.p, feature: ["sacred"], setting: { sacred: 1 }, list: "deities:shapes" };
@@ -61,7 +62,7 @@ export function buildUrban() {
   }
   for (const { key, file, feature } of URBAN_FILES) {
     const found = [];
-    skeletons[key] = strip(readJson(`src/data/${file}.json`), [], found);
+    skeletons[key] = strip(readJson(dataPath(`${file}.json`)), [], found);
     for (const { path, entries } of found) {
       const f = feature ?? N5B_FEATURE[path[0]];
       if (!f) throw new Error(`no feature for ${key}:${path.join(".")}`);
@@ -86,34 +87,4 @@ export function buildUrban() {
   return { rows, skeletons, parents };
 }
 
-/** The old files' shape lists rebuilt from the rows, by `list`: { list: entries }. */
-export function listsFromUrbanRows(rows) {
-  const out = new Map();
-  for (const r of rows) {
-    if (r.list === undefined || r.src === "settlement" || r.src === "world" || r.from === "tagging/new") continue;
-    const e = {};
-    const path = r.list.split(":")[1].split(".");
-    const field = CULTURE_FIELD.test(path[path.length - 1]);
-    const mapped = path.length > 1 && path[path.length - 2] === "cultureShapes";
-    for (const [k, v] of Object.entries(r)) {
-      if (["id", "feature", "setting", "list", "src", "from"].includes(k)) continue;
-      if (k === "c" && (field || mapped)) { if (field) e.culture = v[0]; continue; }
-      e[k] = v;
-    }
-    if (!out.has(r.list)) out.set(r.list, []);
-    out.get(r.list).push(e);
-  }
-  return out;
-}
 
-/** The old lists, as read from the old files. */
-export function oldUrbanLists() {
-  const out = new Map();
-  for (const { key, file } of URBAN_FILES) {
-    const found = [];
-    strip(readJson(`src/data/${file}.json`), [], found);
-    for (const { path, entries } of found) out.set(`${key}:${path.join(".")}`, entries);
-  }
-  out.set("deities:shapes", readJson("src/data/deity-names.json").shapes.filter(isPlace));
-  return out;
-}

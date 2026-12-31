@@ -1,29 +1,18 @@
-// Single tables brief §10.1–3 (M1): the tables of src/data/tables/ have only the keys their type allows and only tag values from tags.json; their keys are
-// unique; and each old table rebuilt from the new ones matches the old file, row for row. No engine reads the tables yet. The parity test is retired with
-// the old files in milestone 7. The rebuild functions are the ones the build uses (scripts/tables/), the old files are read straight from src/data/.
+// Single tables brief §10.1–3: the tables of src/data/tables/ have only the keys their type allows and only tag values from tags.json; their keys are unique;
+// and they are what `npm run tables` builds from the source files (scripts/tables/source/). The tests that compared the tables with the old files,
+// row for row, were retired with those files in milestone 7 (§51); all of them passed on the last data they compared.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildAll, split } from "../scripts/tables/build.mjs";
-import { viewsFromRegions, oldRegionViews } from "../scripts/tables/regions/build.mjs";
-import { listsFromRows, oldListMap } from "../scripts/tables/shapes/build.mjs";
-import { listsFromUrbanRows, oldUrbanLists } from "../scripts/tables/urban/build.mjs";
-import { listsFromSettlementRows, oldSettlementLists } from "../scripts/tables/settlement/build.mjs";
-import { poolsFromRows, oldPools } from "../scripts/tables/words/pools.mjs";
-import { OTHER_SOURCES } from "../scripts/tables/words/others.mjs";
-import { rolesToLabels, oldRoleLabels } from "../scripts/tables/names/roles.mjs";
-import { stable } from "../scripts/tables/lib.mjs";
+import { collapse, expand, stable } from "../scripts/tables/lib.mjs";
 
 const load = (name: string) => JSON.parse(readFileSync(`src/data/tables/${name}.json`, "utf8"));
 const tags = load("tags");
-// §16.6: the runtime tables carry no `from`; the old file of each row is in the provenance file, which only the build and this test read.
+// §16.6: the runtime tables carry no `from`; the source file or section of each row is in the provenance file, which only scripts and this test read.
 const provenance = JSON.parse(readFileSync("scripts/tables/provenance.json", "utf8")) as { shapes: Record<string, string>; words: Record<string, string> };
 const shapes = load("shapes").shapes as Record<string, unknown>[];
 const words = load("words").words as Record<string, unknown>[];
-// A row's `list` is an index into tags.json `lists`; the parity helpers read the old place as text.
-const listed = <T extends Record<string, unknown>>(r: T): T => (typeof r.list === "number" ? { ...r, list: tags.lists[r.list] } : r);
-const shapesFrom = shapes.map((r) => listed({ ...r, from: provenance.shapes[r.id as string] }));
-const wordsFrom = words.map((r) => listed(provenance.words[r.id as string] ? { ...r, from: provenance.words[r.id as string] } : r));
 const regions = load("regions");
 const names = load("names");
 const has = (list: string[]) => new Set(list);
@@ -151,79 +140,39 @@ test("tables keys: ids, region tags, biome tags and pool aliases are unique, and
 });
 
 test("tables are what npm run tables builds from today's data", () => {
-  const { runtime: built, provenance: prov } = split(buildAll().tables);
+  const { tables, moduleConfig } = buildAll();
+  const { runtime: built, provenance: prov } = split(tables);
   assert.equal(stable(prov), stable(provenance));
   assert.equal(stable(built.shapes.shapes), stable(shapes));
   assert.equal(stable(built.words.words), stable(words));
   assert.equal(stable(built.regions), stable(regions));
   assert.equal(stable(built.tags), stable(tags));
   assert.equal(stable(built.names), stable(names));
+  assert.equal(stable(moduleConfig), stable(load("module-config")));
 });
 
-test("parity: the region and biome rows of every old table, rebuilt from regions.json", () => {
-  const old = oldRegionViews();
-  const nw = viewsFromRegions(regions);
-  const norm = (o: Record<string, Record<string, number>>) => stable(Object.fromEntries(Object.entries(o).map(([k, r]) => [k, r])));
-  // Brief 8 §16.1 (M4): a code an old row never had is now an explicit 0, and only the nine newer region codes on the 13 British rows ever lacked one.
-  const NEWER = ["DEN", "NOR", "SWE", "ICE", "NDT", "RHN", "MIT", "ALP", "OST"];
-  let zeroed = 0;
-  for (const kind of ["region", "biome"] as const) for (const view of Object.keys(old[kind])) {
-    const was = old[kind][view] as Record<string, Record<string, number>>;
-    for (const [tag, row] of Object.entries(nw[kind][view])) for (const c of Object.keys(row)) if (!(c in was[tag])) { assert.equal(row[c], 0, `${kind} ${view} ${tag} ${c}`); assert.ok(NEWER.includes(c), `${view} ${tag} ${c}`); was[tag][c] = 0; zeroed++; }
-    assert.equal(norm(nw[kind][view]), norm(was as never), `${kind} ${view}`);
+test("a table row shared by several lists gives each list back in its own order", () => {
+  const lists: Record<string, string[]> = { a: ["Ash", "Oak", "Elm"], b: ["Oak", "Ash"], c: ["Elm", "Oak", "Oak"] };
+  const items = Object.entries(lists).flatMap(([owner, words]) => words.map((w) => ({ owner, group: "g", entry: { w } })));
+  const back = expand(collapse(items) as never) as Map<string, { w: string }[]>;
+  for (const [owner, words] of Object.entries(lists)) assert.deepEqual(back.get(`${owner}\u0001g`)!.map((e) => e.w), words, owner);
+});
+
+test("tags.json lists every module once, with its kinds, and lens.json weighs only shape flags and cultures it knows", () => {
+  const lens = JSON.parse(readFileSync("src/data/lens.json", "utf8"));
+  const modules = Object.entries(tags.modules as Record<string, { family: string; any: string; kinds: { key: string }[] }>);
+  assert.equal(modules.length, 21);
+  for (const [name, m] of modules) {
+    assert.ok(m.any && m.kinds.length > 0, `${name} has kinds and a word for any of them`);
+    assert.equal(new Set(m.kinds.map((k) => k.key)).size, m.kinds.length, `${name}: no kind twice`);
   }
-  assert.ok(zeroed > 0);
-  assert.equal(stable(nw.only.wilds), stable(old.only.wilds));
-  assert.equal(stable(nw.only.waters), stable(old.only.waters));
-});
-
-test("parity: every culture and base shape list, rebuilt from shapes.json", () => {
-  const nw = listsFromRows(shapesFrom as never);
-  const old = oldListMap();
-  assert.deepEqual([...nw.keys()].sort(), [...old.keys()].sort());
-  const bad: string[] = [];
-  for (const [k, list] of old) if (stable(list) !== stable(nw.get(k))) bad.push(k);
-  assert.deepEqual(bad.slice(0, 10), []);
-});
-
-test("parity: every urban shape list (streets, inns, buildings, monuments, north5b) and the sacred places, rebuilt from shapes.json", () => {
-  const nw = listsFromUrbanRows(shapesFrom as never);
-  const old = oldUrbanLists();
-  assert.deepEqual([...nw.keys()].sort(), [...old.keys()].sort());
-  const bad: string[] = [];
-  for (const [k, list] of old) if (stable(list) !== stable(nw.get(k))) bad.push(k);
-  assert.deepEqual(bad.slice(0, 10), []);
-});
-
-test("parity: every settlement template list, size map and list of words (tier6a–d, settlement-names, world-place-names, north5b), rebuilt from the rows", () => {
-  // §43 (5C, group 3): the world cultures' extras templates (`settlement-extras:‹culture›`) are new rows, not in the old files.
-  const nw = listsFromSettlementRows(shapesFrom.filter((r) => !String((r as { from?: string }).from ?? "").startsWith("settlement-extras:")) as never, wordsFrom as never);
-  const old = oldSettlementLists();
-  assert.deepEqual([...nw.keys()].sort(), [...old.keys()].sort());
-  const bad: string[] = [];
-  for (const [k, list] of old) if (stable(list) !== stable(nw.get(k))) bad.push(k);
-  assert.deepEqual(bad.slice(0, 10), []);
-});
-
-test("parity: every vocabulary pool, as poolEntries would see it, rebuilt from words.json", () => {
-  const { pools } = oldPools();
-  const back = poolsFromRows(words.filter((w) => !provenance.words[w.id as string]) as never, Object.keys(pools));
-  const bad: string[] = [];
-  for (const [name, p] of Object.entries(pools)) {
-    const a = stable({ entries: p.entries, cultureExtra: p.cultureExtra ?? null });
-    const b = stable({ entries: back[name].entries, cultureExtra: back[name].cultureExtra ?? null });
-    if (a !== b) bad.push(name);
+  const cultures = new Set<string>(tags.cultures);
+  for (const [family, w] of Object.entries(lens.placeWeights as Record<string, any>)) { // eslint-disable-line @typescript-eslint/no-explicit-any
+    if (family === "$comment") continue;
+    for (const part of family === "north5a" ? [w.wilds, w.waters] : [w]) {
+      for (const c of [...Object.keys(part.cultureMult ?? {}), ...Object.keys(part.homeland ?? {})]) assert.ok(cultures.has(c), `${family}: ${c}`);
+    }
   }
-  assert.deepEqual(bad.slice(0, 10), []);
-});
-
-test("parity: own fills, biome lists, name words, place-shape words and world lists, rebuilt from words.json", () => {
-  for (const [key, source] of Object.entries(OTHER_SOURCES)) assert.equal(stable(source.fromRows(wordsFrom as never)), stable(source.old()), key);
-});
-
-test("parity: the roles are the labels of fill.json", () => {
-  assert.equal(stable(rolesToLabels(names.roles)), stable(oldRoleLabels()));
-  assert.equal(names.roles.length, 59);
 });
 
 // ── §20.1: the compact runtime copy of the shapes and words ─────────────────────────────────────────────────────────────────────────────────
@@ -253,19 +202,11 @@ test("runtime tables: src imports the compact copies and not the source tables",
 });
 
 // ── §18.5 (step 3D): the borrowed grammars ───────────────────────────────────────────────────────────────────────────────────────────────────
-import { buildGrammars, oldFilesFromParts, oldFiles, REFERENCE_KEYS } from "../scripts/tables/grammar/build.mjs";
+import { buildGrammars, REFERENCE_KEYS } from "../scripts/tables/grammar/build.mjs";
 
 const grammarsTable = load("grammars");
 const referenceOf = (name: string) => JSON.parse(readFileSync(`scripts/tables/reference/${name}.json`, "utf8"));
 const reference = { placeShapes: referenceOf("placeShapes"), colonialShapes: referenceOf("colonialShapes"), nameWords: referenceOf("nameWords") };
-
-test("parity: grammars.json, the reference text and the word rows rebuild place-shapes.json, colonial-shapes.json and name-words.json", () => {
-  const back = oldFilesFromParts(grammarsTable, reference, wordsFrom, OTHER_SOURCES.nameWords.fromRows(wordsFrom as never));
-  const old = oldFiles();
-  assert.deepEqual(back.placeShapes, old.placeShapes, "place-shapes.json");
-  assert.deepEqual(back.colonialShapes, old.colonialShapes, "colonial-shapes.json");
-  assert.deepEqual(back.nameWords, old.nameWords, "name-words.json");
-});
 
 test("grammars.json holds no reference text, and the files on disk are what the build writes", () => {
   const found: string[] = [];

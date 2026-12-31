@@ -4987,21 +4987,6 @@
    "highland": 0.3
   }
  },
- "eraMult": {
-  "maria": {
-   "AN": 1,
-   "MD": 1,
-   "EM": 1,
-   "ST": 1,
-   "MO": 1,
-   "NF": 6,
-   "IS": 6
-  }
- },
- "kindMult": {
-  "britishHome": {},
-  "biome": {}
- },
  "beastPools": {
   "lands": "grsBeast",
   "riversInland": "lakeCreature",

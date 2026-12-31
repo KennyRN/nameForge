@@ -2,6 +2,7 @@
 // lists. Each row is [British entry, neutral shared entry]: the first is kept, restricted to the British cultures; the second, with the same kind and tone, takes its shared place.
 // Run after content-land.mjs: node scripts/style7a/neutral.mjs. Idempotent.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dataFiles, dataPath } from "../tables/source/index.mjs";
 
 export const MOVED = [
   ["{mythBeast} Shire", "{mythBeast} County"],
@@ -107,10 +108,9 @@ export const MOVED = [
 
 const line = (e) => JSON.stringify(e).replace(/":/g, '": ').replace(/,"/g, ', "');
 if (process.argv[1]?.endsWith("neutral.mjs")) {
-  const DATA = new URL("../../src/data/", import.meta.url);
   const seen = new Set();
-  for (const f of readdirSync(DATA).filter((f) => f.endsWith(".json"))) {
-    let text = readFileSync(new URL(f, DATA), "utf8");
+  for (const f of dataFiles()) {
+    let text = readFileSync(new URL(`../../${dataPath(f)}`, import.meta.url), "utf8");
     let moved = 0;
     for (const [british, neutral] of MOVED) {
       for (const name of [british, neutral]) {
@@ -145,7 +145,7 @@ if (process.argv[1]?.endsWith("neutral.mjs")) {
         }
       }
     }
-    if (moved) { JSON.parse(text); writeFileSync(new URL(f, DATA), text); console.log(f, moved); }
+    if (moved) { JSON.parse(text); writeFileSync(new URL(`../../${dataPath(f)}`, import.meta.url), text); console.log(f, moved); }
   }
   console.log(seen.size, "of", MOVED.length, "moved this run");
 }

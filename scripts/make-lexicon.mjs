@@ -2,6 +2,7 @@
 // colour, metal, number, ordinal, virtue, weather, season and direction word lists, de-duplicated, with
 // the tags of the module entries carried over and a weight that is the median of the module weights.
 import { readFileSync, writeFileSync } from "node:fs";
+import { dataPath } from "./tables/source/index.mjs";
 
 const SOURCES = {
   colours: [["group-names.json", "lists.colour"], ["bynames.json", "lists.colourNick"], ["money-names.json", "lists.colourShort"], ["tribal-names.json", "vocabulary.colours"]],
@@ -16,7 +17,7 @@ const SOURCES = {
   gems: [["group-names.json", "lists.colourRich"]],
   directions: [["name-words.json", "categories.position-or-direction", "modern"], ["tribal-names.json", "vocabulary.directions"]],
 };
-const get = (file, path) => path.split(".").reduce((o, k) => o?.[k], JSON.parse(readFileSync(`src/data/${file}`, "utf8")));
+const get = (file, path) => path.split(".").reduce((o, k) => o?.[k], JSON.parse(readFileSync(dataPath(file), "utf8")));
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 // No module holds a list of gems and stones (they only appear inside patterns), so this kind is a seed list.
 const GEMS = "Ruby Emerald Sapphire Diamond Opal Jade Amber Garnet Onyx Pearl Topaz Amethyst Jet Agate Granite Basalt Flint Marble Slate Obsidian Quartz Coral Jasper Lapis".split(" ");

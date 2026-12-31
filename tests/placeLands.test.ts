@@ -2,10 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COVERAGE_ADAPTERS } from "../src/coverage";
-import coloniaData from "../src/data/colonial-shapes.json";
+import coloniaData from "../scripts/tables/source/colonial-shapes.json";
 import lensOffers from "../src/data/lens-offers.json";
-import placeShapes from "../src/data/place-shapes.json";
-import placesData from "../src/data/places.json";
+import placeShapes from "../scripts/tables/source/place-shapes.json";
+import placesData from "../scripts/tables/source/places.json";
 import { classesOffered } from "../src/places/classes";
 import { modulePresetContent, parseModulePreset, wildsPresetKey } from "../src/presets";
 import { historySection, PLACE_MODULE_SECTIONS, SECTION_GROUPS, SECTION_LABELS, SECTION_ORDER } from "../src/sections";

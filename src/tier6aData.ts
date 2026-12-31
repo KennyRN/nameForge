@@ -1,4 +1,4 @@
-// Second-tier tables brief, batch 6a: the batch's own data (src/data/tier6a.json, written by scripts/make-tier6a.mjs) and the merges the engines and
+// Second-tier tables brief, batch 6a: the batch's own data (scripts/tables/source/tier6a.json, written by scripts/make-tier6a.mjs) and the merges the engines and
 // coverage adapters share. No Obsidian imports.
 
 import type { NorthWorldCulture } from "./northData5b";

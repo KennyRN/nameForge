@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import vocabData from "../src/data/settlement-vocab.json";
+import vocabData from "../scripts/tables/source/settlement-vocab.json";
 import { COVERAGE_MODULES, LENS_MODULES } from "../src/lens";
 import { buildCoverage, COVERAGE_ADAPTERS, moduleCoverage } from "../src/coverage";
 import { type CoverageAdapter, makeRow, vocabularyRows, VOCAB_POOL_NAMES, eraReading, cultureTags, regionMultipliers } from "../src/coverageRows";

@@ -1,6 +1,7 @@
 // Brief 8 §28 (milestone 5C): sets the total weight of the new shapes of each cell (module, kind, neighbour) from the weights the draw itself sees, so that the shapes fitting the chosen extra hold
 // SHAPE_SHARE of the shape route for Norman & British and for the module's second culture. It reads weights, never draws a name from a seed, so no seed is tuned against. Run:
 //   npm run check calibrate-tagging      (then npm run tables, and again until it prints nothing to change)
+import { buildConfig } from "../tables/config/build.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { generateAny, withPlanHook } from "../../tests/helpers/generate";
 import { MODULES, SECOND_CULTURE, SKIP_KINDS, POLITICAL_KINDS, WATER_KINDS, WATER_SKIP_NEIGHBOURS } from "../tables/tagging/evokers.mjs";
@@ -10,7 +11,7 @@ import { SHAPE_SHARE } from "../tables/tagging/newShapes.mjs";
 const load = (n: string) => JSON.parse(readFileSync(`src/data/tables/${n}.json`, "utf8"));
 const shapes = load("shapes").shapes as { p: string; kind?: string; feature: string[]; setting: Record<string, number>; onlyWith?: string[]; w: number; list?: number; c?: string[] }[];
 const tags = load("tags") as { neighbours: Record<string, string[]> };
-const config = load("config");
+const config = buildConfig();
 const weightsFile = "scripts/tables/tagging/weights.json";
 const file = (() => { try { return JSON.parse(readFileSync(weightsFile, "utf8")); } catch { return {}; } })();
 const current: Record<string, number> = file.cells ?? {};

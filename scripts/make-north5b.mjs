@@ -1,4 +1,4 @@
-// Northern Europe tables brief, batch 5b: writes src/data/north5b.json and docs/northern-europe-5b.md from the authored content in
+// Northern Europe tables brief, batch 5b: writes scripts/tables/source/north5b.json and docs/northern-europe-5b.md from the authored content in
 // scripts/north5b/. Run with `node scripts/make-north5b.mjs`. The output is generated: edit the content, not the JSON.
 import { closeSensitive } from "./style7a/sensitive.mjs";
 import { writeFileSync } from "node:fs";
@@ -19,7 +19,7 @@ const out = {
   buildings: modules.buildings,
   monuments: modules.monuments,
 };
-writeFileSync(new URL("../src/data/north5b.json", import.meta.url), `${JSON.stringify(closeSensitive(out))}\n`);
+writeFileSync(new URL("../scripts/tables/source/north5b.json", import.meta.url), `${JSON.stringify(closeSensitive(out))}\n`);
 
 // ── The review document ────────────────────────────────────────────────────
 const md = [];
@@ -59,4 +59,4 @@ writeFileSync(new URL("../docs/northern-europe-5b.md", import.meta.url), `${md.j
 await import("./north5b/patchPools.mjs");
 // Style tables brief, batch 7a-1: the fantastic entries name their styles.
 await import("./style7a/apply-tags.mjs");
-console.log("wrote src/data/north5b.json", { cultures: settlement.cultures.length, pools: Object.keys(modules.vocab.pools).length });
+console.log("wrote scripts/tables/source/north5b.json", { cultures: settlement.cultures.length, pools: Object.keys(modules.vocab.pools).length });

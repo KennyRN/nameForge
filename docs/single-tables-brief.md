@@ -945,3 +945,15 @@ Kenny, 31 December: "Do 1, 2, & 3" (this is the first). §8 is built as written,
 7. **A preset holds what was drawn**, not only seeds: a table that changes later can't change a saved place. Redoing from it gives what redoing the original would have.
 8. **Main settings (§26.6, §27.1) reviewed.** Hill, pool, deep and ridge stay as they are. River moves from mountain to river, and settlement from mountain to farmland; `station` and `maritime` become features of their own. Nothing but the contents reads a feature's main setting, so no module's names move.
 9. **Tests:** `tests/contents.test.ts`. The line-up tests gained the new entry; no baseline changed.
+
+## 51. Amendment, 31 December 2026: the old files are retired (milestone 7)
+
+1. **The 24 files the tables replaced are out of the plugin's data.** They are now in `scripts/tables/source/`, as what `npm run tables` builds from: every shape, word and region row is still edited there and the tables are generated, as before (hard rule 5). Nothing in `src/` reads them. `scripts/tables/source/index.mjs` (`dataPath`, `dataFiles`) says where a data file is; the scripts and tests that read or walk the data use it, so every check still covers both places.
+2. **`config.json` and `config-urban.json` are gone (§17.2, §19.3).** Their parts went to three places:
+   - **`tags.json` → `modules`:** the entry of each of the 21 modules (any, eras, kinds and labels), hyperspace and routes included.
+   - **`lens.json` → `placeWeights`:** `where`, the culture, era and kind multipliers, and the homelands. They are hand-written there, except the `north5a` line, which `scripts/make-north5a.mjs` writes.
+   - **`tables/module-config.json`:** what is left, which is module configuration in §18.2's sense: safeguards, caps, series, sizes, labels, the deities' own data and the settlement files' settings.
+3. **What §17.2 asked that isn't done:** route and hyperspace kinds are listed as kinds of their modules in `tags.json`, and are already features there; the kind lists were not merged into the feature rows, because a kind carries its module's own menu text, weight and class, and one feature can be a kind of several modules.
+4. **The row-for-row comparison tests are retired:** eight in `tests/tables.test.ts` and the eleven of `tests/tableData.test.ts`. All of them passed on the final milestone 6 data, and everything the loader gives was compared once more, before and after this step: it is the same. In their place are tests that the tables are what the build writes, that no list is left empty, that a module's settings come together from the three files, and that no source file is back in `src/data/`.
+5. **Kept:** `list` on a row (the loader puts each list back in its order with it) and `scripts/tables/provenance.json` (it says which source file a row came from, so which file to edit).
+6. **No output changed:** no baseline was re-recorded.

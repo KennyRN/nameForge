@@ -1,6 +1,7 @@
 // Batch 7d: what the lens, the group types and the vessels must know about the four styles. Run after install.mjs: node scripts/style7d/settings.mjs, then npm run tables. Idempotent.
 import { readFileSync, writeFileSync } from "node:fs";
-const url = (f) => new URL(`../../src/data/${f}`, import.meta.url);
+import { dataPath } from "../tables/source/index.mjs";
+const url = (f) => new URL(`../../${dataPath(f)}`, import.meta.url);
 const read = (f) => JSON.parse(readFileSync(url(f), "utf8"));
 const write = (f, d) => writeFileSync(url(f), `${JSON.stringify(d, null, 1)}\n`);
 const w = (s) => s.split("|").map((x) => ({ w: x }));

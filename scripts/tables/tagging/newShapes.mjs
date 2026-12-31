@@ -69,7 +69,7 @@ const urbanRiver = (module, neighbour) => neighbour === "river" && URBAN_MODULES
 /** §41: and their hill shapes draw the hill words without the ones a town reads otherwise (Bank, Law). */
 const urbanHill = (module, neighbour) => neighbour === "hill" && URBAN_MODULES.has(module);
 
-/** The new shapes of the given modules, given the shapes as tagged so far (`config` is the built config.json). */
+/** The new shapes of the given modules, given the shapes as tagged so far (`config` is the module settings, from config/build.mjs). */
 export function newShapes(rows, neighbours, config, modules = Object.keys(MODULES), culture = "norman-british") {
   const out = [];
   for (const module of modules) {

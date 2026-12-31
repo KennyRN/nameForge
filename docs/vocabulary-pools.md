@@ -1,6 +1,6 @@
 # Vocabulary pools
 
-Every pool in `src/data/settlement-vocab.json`: what it holds, the tags its entries use and the modules that read it. Modules read pools through `src/settlement/vocab.ts`, so a vocabulary pack (a `type: vocabulary` note, route names brief §3.3) extends every module that reads the pool. Each brief that adds a pool or a reader adds a row or a module here.
+Every pool in `scripts/tables/source/settlement-vocab.json` (a source file: `npm run tables` turns the pools into rows of `src/data/tables/words.json`, which the plugin reads): what it holds, the tags its entries use and the modules that read it. Modules read pools through `src/settlement/vocab.ts`, so a vocabulary pack (a `type: vocabulary` note, route names brief §3.3) extends every module that reads the pool. Each brief that adds a pool or a reader adds a row or a module here.
 
 ## Entry keys
 
@@ -525,7 +525,7 @@ Every family A and B module places the same culture, era, world and region links
 
 ### The place modules, where and class
 
-Place names are five focused modules, each built on the wild lands engine and its own table (`src/data/places.json`): lands and territories, farmland and countryside, hills and valleys, rivers and inland waters, and stars and space. (The old native place names, exploration and expansion modules have left the line-up; their engines, tables and saved presets stay, and the coverage report no longer measures them.)
+Place names are five focused modules, each built on the wild lands engine and its own source file (`scripts/tables/source/places.json`, built into the tables of `src/data/tables/`): lands and territories, farmland and countryside, hills and valleys, rivers and inland waters, and stars and space. (The old native place names, exploration and expansion modules have left the line-up; their engines, tables and saved presets stay, and the coverage report no longer measures them.)
 
 - **Where:** every focused place module, each wild lands module and the first three seas and coasts modules has a three-way link: home country, newly explored country, settled lands (on home, newly explored and settled shores for the seas; newly explored and settled space for stars and space). The wild lands and waters tables carry a `settled` column beside `new`.
 - **Sources:** a kind may borrow names from a retired engine through `src/places/sources.ts`, with the shares under `sourceShares` in `lens.json`: native British shapes at home (40%), colonial part 2 in newly explored country (50%) and part 2a in settled lands (60%). A borrowed entry counts in the report for the module that borrows it, as a shared pool does.

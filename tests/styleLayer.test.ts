@@ -1,8 +1,10 @@
 // Style tables brief §2–§3, batch 7a-1: the shared style layer (Part B), each style drawing only its own entries (Part C), and the coverage report's style cells.
+// @ts-expect-error: a plain script
+import { dataFiles, dataPath } from "../scripts/tables/source/index.mjs";
 import "../src/lensRosterSources";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { rollStyle, routePlans, styleAllows, styleFor, styleWords, withoutStyle, STYLE_LAYER, type StyleTagged } from "../src/styleLayer";
 import { buildCoverage, TARGET_STYLES } from "../src/coverage";
 import { generateWildsNames, WILDS_DATA } from "../src/wilds/engine";
@@ -87,8 +89,8 @@ test("Part C: an entry is drawn only by the styles it names", () => {
 test("Part C: no data entry keeps the old shared `h: true`, and every `sty` names a style of lens.json", () => {
   const known = new Set(LENS_STYLES.map((s) => s.key));
   const bad: string[] = [];
-  for (const f of readdirSync("src/data").filter((f) => f.endsWith(".json"))) {
-    JSON.parse(readFileSync(`src/data/${f}`, "utf8"), (k, v) => {
+  for (const f of dataFiles().filter((f) => f.endsWith(".json"))) {
+    JSON.parse(readFileSync(dataPath(f), "utf8"), (k, v) => {
       if (k === "h" && v === true) bad.push(`${f}: h: true`);
       if (k === "sty" && !(Array.isArray(v) && v.length > 0 && v.every((s) => known.has(s)))) bad.push(`${f}: ${JSON.stringify(v)}`);
       return v;

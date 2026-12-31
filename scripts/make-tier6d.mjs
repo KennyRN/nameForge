@@ -1,4 +1,4 @@
-// Second-tier tables brief, batch 6d: writes src/data/tier6d.json from the authored content in scripts/tier6d/. Run with `node scripts/make-tier6d.mjs`. Generated: edit the content, not the JSON.
+// Second-tier tables brief, batch 6d: writes scripts/tables/source/tier6d.json from the authored content in scripts/tier6d/. Run with `node scripts/make-tier6d.mjs`. Generated: edit the content, not the JSON.
 import { writeFileSync } from "node:fs";
 import { buildSettlement } from "./tier6d/settlementBuild.mjs";
 import { FILLS } from "./tier6d/fills.mjs";
@@ -8,5 +8,5 @@ const out = { _about: "Second-tier tables brief, batch 6d (docs/second-tier-tabl
 out.settlement = buildSettlement();
 /** The 6c cultures' own plant, tree, bird, beast and water-creature fills (src/settlement/vocab.ts reads them in place of the shared lists). */
 out.fills = Object.fromEntries(Object.entries(FILLS).map(([c, lists]) => [c, Object.fromEntries(Object.entries(withDesert(c, lists)).map(([k, v]) => [k, tagList(v).split("|")]))]));
-writeFileSync(new URL("../src/data/tier6d.json", import.meta.url), `${JSON.stringify(out)}\n`);
-console.log("wrote src/data/tier6d.json");
+writeFileSync(new URL("../scripts/tables/source/tier6d.json", import.meta.url), `${JSON.stringify(out)}\n`);
+console.log("wrote scripts/tables/source/tier6d.json");

@@ -146,7 +146,7 @@ test("§12.3: a place fill that is a well-known real place is drawn again (\"Bat
 });
 
 test("§12.4: no word replaced by the dictionary check is left in the batch's data", async () => {
-  const north = JSON.stringify((await import("../src/data/north5a.json")).default);
+  const north = JSON.stringify((await import("../scripts/tables/source/north5a.json")).default);
   for (const w of ["Ballybetagh", "Cantred", "Callow", "Davoch", "Fank", "Fermtoun", "Fianna", "Heugh", "Knott"]) assert.ok(!new RegExp(`"[^"]*\\b${w}\\b`).test(north), w);
 });
 

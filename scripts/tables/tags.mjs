@@ -40,7 +40,7 @@ const SETTING_ORDER = Object.values(MODULE_SETTING);
 
 export function buildTags({ shapes, urban = [], urbanParents = {}, poolSources, regions, roles }) {
   const lens = readJson("src/data/lens.json");
-  const W = readJson("src/data/wilds.json"), T = readJson("src/data/waters.json"), P = readJson("src/data/places.json"), B = readJson("src/data/biomes.json"), V = readJson("src/data/settlement-vocab.json");
+  const W = readJson("scripts/tables/source/wilds.json"), T = readJson("scripts/tables/source/waters.json"), P = readJson("scripts/tables/source/places.json"), B = readJson("scripts/tables/source/biomes.json"), V = readJson("scripts/tables/source/settlement-vocab.json");
   // Features: every kind, with the settings it appears in, by total shape weight; the heaviest setting is its default main one.
   const feat = new Map();
   for (const r of shapes) {

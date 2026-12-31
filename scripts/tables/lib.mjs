@@ -1,4 +1,4 @@
-// Single tables brief §2 (M1): helpers the table builds and the parity test share. Pure JS, no Obsidian, no file writes except `writeTable`.
+// Single tables brief §2 (M1): helpers the table builds and their tests share. Pure JS, no Obsidian, no file writes except `writeTable`.
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 

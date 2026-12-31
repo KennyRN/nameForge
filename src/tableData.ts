@@ -1,13 +1,12 @@
 // Single tables brief §2, §3, §4 and §16 (milestone 2): the place engines read the tables of src/data/tables/ through this file. It builds, once at load, the
 // indexes they draw from: a module's base shapes by feature, a culture's shapes in the order the old files listed them, the vocabulary pools by pool name
-// (in the old order), and the region and biome rows by their old keys. The old place files are no longer imported. Obsidian-free.
+// (in the old order), and the region and biome rows by their old keys. A file named below is a source the tables are built from (scripts/tables/source/, §51); the plugin does not read it. Obsidian-free.
 // The shapes and words are the compact runtime copies the build writes (scripts/tables/runtime.mjs, brief §20.1); `expandRows` puts each row back as the source table holds it.
 import shapesTable from "./data/tables/runtime/shapes.json";
 import wordsTable from "./data/tables/runtime/words.json";
 import regionsTable from "./data/tables/regions.json";
 import tagsTable from "./data/tables/tags.json";
-import configTable from "./data/tables/config.json";
-import urbanTable from "./data/tables/config-urban.json";
+import moduleConfigTable from "./data/tables/module-config.json";
 import grammarsTable from "./data/tables/grammars.json";
 import lensData from "./data/lens.json";
 
@@ -19,10 +18,27 @@ interface RegionRow { key: string; views: string[]; as?: Record<string, string>;
 
 // The tables are bundled as text (scripts/esbuild-tables.mjs) and parsed when first used; a bundler without that plugin gives objects.
 const parse = (t: unknown): any => (typeof t === "string" ? JSON.parse(t) : t); // eslint-disable-line @typescript-eslint/no-explicit-any
-// The config and the tag lists are small and read at import (modules, eras, cultures, the names of the pools); the shapes, words and region rows are not.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const CONFIG = parse(configTable) as Record<string, Record<string, any>>;
-const TAGS = parse(tagsTable) as { lists: string[]; biomeDefinitions: unknown; settings: { key: string; module: string }[]; aliases: { pool: string; src?: string; cat?: string }[] };
+// The tag lists and the module settings are small and read at import; the shapes, words and region rows are not.
+const TAGS = parse(tagsTable) as { modules: Record<string, Rec & { family: string }>; lists: string[]; biomeDefinitions: unknown; settings: { key: string; module: string }[]; aliases: { pool: string; src?: string; cat?: string }[] };
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/** Each module family's settings, put together from their three places (§51): the modules' kinds, eras and labels (tags.json), the weights by flag and the homelands (lens.json), and the rest (module-config.json). */
+const CONFIG = moduleSettings();
+function moduleSettings(): Record<string, Record<string, any>> {
+  const out: Record<string, any> = { ...parse(moduleConfigTable) };
+  for (const [family, weights] of Object.entries((parse(lensData) as { placeWeights: Record<string, any> }).placeWeights)) {
+    if (family === "$comment") continue;
+    if (family === "north5a") out[family] = { ...out[family], wilds: { ...weights.wilds, ...out[family].wilds }, waters: { ...weights.waters, ...out[family].waters } };
+    else out[family] = { ...out[family], ...weights, modules: {} };
+  }
+  for (const [key, { family, ...entry }] of Object.entries(TAGS.modules)) {
+    // A family with a module list (the wild lands, the place modules, the seas) takes the entry by its name; the others are one module each.
+    if (out[family]?.modules) out[family].modules[key] = entry;
+    else if (family === "waters.hyper") out.waters = { ...out.waters, hyper: { ...entry, ...out.waters.hyper } };
+    else out[family] = { ...entry, ...out[family] };
+  }
+  return out;
+}
+/* eslint-enable @typescript-eslint/no-explicit-any */
 
 // The tables are built in three parts, each when first needed: the region rows (small, and the others read their tag names), the shapes, and the words.
 const WATERS_MODULES = ["seasLakes", "coastsIslands", "seaCharts", "hyperCharts"];
@@ -494,10 +510,8 @@ const urbanLists = (): Map<string, Rec[]> => {
   }
   return (urbanBuilt = out);
 };
-let urbanSkeletons: Record<string, unknown> | undefined;
 /** One urban file: its configuration, with a getter at the place of each shape list (a null in the skeleton) that reads the list when first used. */
 function urbanFile(key: string): Record<string, any> { // eslint-disable-line @typescript-eslint/no-explicit-any
-  urbanSkeletons ??= parse(urbanTable);
   const copy = (v: unknown, path: string[]): unknown => {
     if (Array.isArray(v)) return v.map((x, i) => copy(x, [...path, String(i)]));
     if (v && typeof v === "object") {
@@ -513,7 +527,7 @@ function urbanFile(key: string): Record<string, any> { // eslint-disable-line @t
     }
     return v;
   };
-  return copy((urbanSkeletons as Rec)[key], []) as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  return copy(CONFIG[key], []) as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const urbanLazy = (key: string): Record<string, any> => lazy(() => urbanFile(key));

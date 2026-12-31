@@ -8,7 +8,7 @@ const saints = (culture) => {
   const free = pick(culture, "holy", 14);
   return free.length >= 8 ? free : people[culture].historic.holy.slice(0, 14).map((e) => e[0]);
 };
-const labels = JSON.parse(readFileSync(new URL("../../src/data/world-place-names.json", import.meta.url), "utf8")).labels;
+const labels = JSON.parse(readFileSync(new URL("../../scripts/tables/source/world-place-names.json", import.meta.url), "utf8")).labels;
 const LABELS = { hill: "hill word", valley: "valley word", spring: "spring word", chapel: "chapel word", mine: "works word", mead: "meadow word", cove: "cove word", moor: "moor word", kirk: "church word", ford: "ford word", mouth: "mouth word", bog: "wet ground word", lake: "lake word", brook: "brook word", field: "field word", mark: "border word", free: "town word", wood: "wood word", rA: "region word", rB: "region word", farm2: "steading word" };
 // A template that serves a city also serves a great city.
 const withGreat = (codes) => (codes.includes("c") && !codes.includes("g") ? `${codes}g` : codes);

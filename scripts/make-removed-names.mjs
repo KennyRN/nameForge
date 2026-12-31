@@ -21,7 +21,7 @@ for (const table of Object.values(people.cultures.ethiopian)) {
 writeFileSync(FILE, serialisePeople(people));
 
 // The settlement names' kings: the one entry is cut from the text, so the file keeps its layout.
-const WORLD = new URL("../src/data/world-place-names.json", import.meta.url);
+const WORLD = new URL("../scripts/tables/source/world-place-names.json", import.meta.url);
 const world = readFileSync(WORLD, "utf8").split("\n").map((line) => (line.includes('"king": ["Dawit"') ? line.replace(new RegExp(`, "${GONE}(?:\\|[^"]*)?"`), "") : line)).join("\n");
 writeFileSync(WORLD, world);
 

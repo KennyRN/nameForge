@@ -1,4 +1,4 @@
-// Northern Europe tables brief, batch 5a: writes src/data/north5a.json and docs/northern-europe-5a.md from the
+// Northern Europe tables brief, batch 5a: writes scripts/tables/source/north5a.json and docs/northern-europe-5a.md from the
 // authored content in scripts/north5a/. Run with `node scripts/make-north5a.mjs`. The output is generated:
 // edit the content, not the JSON.
 import { closeSensitive } from "./style7a/sensitive.mjs";
@@ -35,13 +35,14 @@ import { CULTURES_6A, NOUNS_6A, STYLE_6A } from "./tier6a/north5a/index.mjs";
 import { CULTURES_6B, NOUNS_6B, STYLE_6B } from "./tier6b/north5a/index.mjs";
 import { CULTURES_6C, NOUNS_6C, STYLE_6C } from "./tier6c/north5a/index.mjs";
 import { CULTURES_6D, NOUNS_6D, STYLE_6D } from "./tier6d/north5a/index.mjs";
+import { dataPath } from "./tables/source/index.mjs";
 const CULTURES = [english, welsh, scottish, irish, cornish, norse, scandinavian, german, celtic, ...CULTURES_6A, ...CULTURES_6B, ...CULTURES_6C, ...CULTURES_6D];
 // §11.2: the module's own nouns, three lists per module (one per main kind), and the order each culture names in (§7).
 const NOUNS = { english: nEnglish, welsh: nWelsh, scottish: nScottish, irish: nIrish, cornish: nCornish, norse: nNorse, scandinavian: nScandinavian, german: nGerman, celtic: nCeltic, ...NOUNS_6A, ...NOUNS_6B, ...NOUNS_6C, ...NOUNS_6D };
 const STYLE = { english: "last", welsh: "first", scottish: "last", irish: "firstB", cornish: "lastB", norse: "last", scandinavian: "last", german: "last", celtic: "first", ...STYLE_6A, ...STYLE_6B, ...STYLE_6C, ...STYLE_6D };
 for (const c of CULTURES) { c.nouns = NOUNS[c.key]; c.style = STYLE[c.key]; }
 const ALL_CODES = ["COR", "WCY", "SEA", "EAN", "WMM", "WAL", "EMD", "NTH", "SBL", "SLO", "SHH", "NSI", "DEN", "NOR", "SWE", "ICE", "NDT", "RHN", "MIT", "ALP", "OST"];
-const read = (f) => JSON.parse(readFileSync(new URL(`../src/data/${f}.json`, import.meta.url), "utf8"));
+const read = (f) => JSON.parse(readFileSync(new URL(`../${dataPath(`${f}.json`)}`, import.meta.url), "utf8"));
 const wilds = read("wilds");
 const waters = read("waters");
 
@@ -235,8 +236,17 @@ writeFileSync(new URL("../docs/northern-europe-5a.md", import.meta.url), `${md.j
 }
 // Brief 8 §30.3 (milestone 5C): the words of a mountain pass, for each culture (the shapes of wilds.json take the slot).
 out.vocab.pools[PASS_POOL] = { entries: passEntries() };
-writeFileSync(new URL("../src/data/north5a.json", import.meta.url), `${JSON.stringify(closeSensitive(out))}\n`);
+// Single tables brief §51: the weights and homelands are lens data, on one line of lens.json's placeWeights; the rest is the batch's file.
+{
+  const weights = {};
+  for (const part of ["wilds", "waters"]) { const { cultureMult, homeland, ...rest } = out[part]; weights[part] = { cultureMult, homeland }; out[part] = rest; }
+  const lensFile = new URL("../src/data/lens.json", import.meta.url);
+  const text = readFileSync(lensFile, "utf8");
+  if (!/^ {2}"north5a": .*$/m.test(text)) throw new Error("lens.json: placeWeights has no north5a line");
+  writeFileSync(lensFile, text.replace(/^ {2}"north5a": .*$/m, () => `  "north5a": ${JSON.stringify(weights)}`));
+}
+writeFileSync(new URL("../scripts/tables/source/north5a.json", import.meta.url), `${JSON.stringify(closeSensitive(out))}\n`);
 await import("./north5a/patchPools.mjs");
 // Style tables brief, batch 7a-1: the fantastic entries name their styles.
 await import("./style7a/apply-tags.mjs");
-console.log("wrote src/data/north5a.json", { pools: Object.keys(out.vocab.pools).length, wilds: out.wilds.cultureShapes.length, waters: out.waters.cultureShapes.length, routes: out.routes.cultureShapes.length });
+console.log("wrote scripts/tables/source/north5a.json", { pools: Object.keys(out.vocab.pools).length, wilds: out.wilds.cultureShapes.length, waters: out.waters.cultureShapes.length, routes: out.routes.cultureShapes.length });

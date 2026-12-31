@@ -136,7 +136,7 @@ interface RouteData {
 }
 
 const ROUTE_BASE = routeData as unknown as RouteData;
-// Northern Europe brief 5a: the batch's own culture shapes and region columns (src/data/north5a.json) join the route tables.
+// Northern Europe brief 5a: the batch's own culture shapes and region columns (scripts/tables/source/north5a.json) join the route tables.
 export const ROUTE_DATA: RouteData = extend(ROUTE_BASE, {}, {
   cultureShapes: () => [...ROUTE_BASE.cultureShapes, ...(NORTH.routes.cultureShapes as unknown as RouteData["cultureShapes"])],
   regions: () => mergeRegionColumns(ROUTE_BASE.regions, NORTH.routes.regionColumns, NORTH.routes.regions),

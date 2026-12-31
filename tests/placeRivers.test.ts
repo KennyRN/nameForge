@@ -2,8 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COVERAGE_ADAPTERS } from "../src/coverage";
-import placesData from "../src/data/places.json";
-import watersData from "../src/data/waters.json";
+import placesData from "../scripts/tables/source/places.json";
+import watersData from "../scripts/tables/source/waters.json";
 import { classesOffered } from "../src/places/classes";
 import { riverSettingFor } from "../src/places/sources";
 import { modulePresetContent, parseModulePreset, wildsPresetKey } from "../src/presets";

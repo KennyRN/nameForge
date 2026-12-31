@@ -1,13 +1,13 @@
 // Single tables brief §4.3 (M1): the vocabulary pools (settlement-vocab.json, north5a.json and north5b.json `vocab.pools`) as word rows.
 // A word stored in several pools becomes one row with a `pool` list. A cultureExtra list is the pool name with "@culture" after it.
-import { collapse, expand, ids, readJson, slug } from "../lib.mjs";
+import { collapse, ids, readJson, slug } from "../lib.mjs";
 import { catOfPool } from "./cats.mjs";
 import { buildRegions } from "../regions/build.mjs";
 
 export const POOL_SOURCES = [
-  ["settlement-vocab", () => readJson("src/data/settlement-vocab.json").pools],
-  ["north5a", () => readJson("src/data/north5a.json").vocab.pools],
-  ["north5b", () => readJson("src/data/north5b.json").vocab.pools],
+  ["settlement-vocab", () => readJson("scripts/tables/source/settlement-vocab.json").pools],
+  ["north5a", () => readJson("scripts/tables/source/north5a.json").vocab.pools],
+  ["north5b", () => readJson("scripts/tables/source/north5b.json").vocab.pools],
 ];
 
 /** The pools as `SETTLEMENT_VOCAB.pools` holds them, and which file each came from. */
@@ -20,7 +20,7 @@ export function oldPools() {
 
 /** Which old region views read each pool: the pool names that shapes name in a `{pool}` slot, by the module's view (and `beastPools`). */
 function poolViews() {
-  const W = readJson("src/data/wilds.json"), T = readJson("src/data/waters.json"), P = readJson("src/data/places.json"), R = readJson("src/data/route-names.json"), N = readJson("src/data/north5a.json");
+  const W = readJson("scripts/tables/source/wilds.json"), T = readJson("scripts/tables/source/waters.json"), P = readJson("scripts/tables/source/places.json"), R = readJson("scripts/tables/source/route-names.json"), N = readJson("scripts/tables/source/north5a.json");
   const out = new Map();
   const note = (view, text) => { for (const m of String(text).matchAll(/\{([A-Za-z0-9:]+?)(?::[a-z]+)?\}/g)) { if (!out.has(m[1])) out.set(m[1], new Set()); out.get(m[1]).add(view); } };
   const scan = (view, o) => { if (typeof o === "string") return; if (Array.isArray(o)) o.forEach((x) => scan(view, x)); else if (o && typeof o === "object") { if (typeof o.p === "string") note(view, o.p); for (const v of Object.values(o)) scan(view, v); } };
@@ -51,12 +51,6 @@ function mapTag(kind, pool, tag) {
   return distinct[0] ?? tag;
 }
 export const ambiguousTags = () => keys().ambiguous;
-const unmapTag = (kind, key) => {
-  if (!Array.isArray(key)) return keys().back[kind][key] ?? key;
-  const olds = [...new Set(key.map((k) => keys().back[kind][k] ?? k))];
-  if (olds.length !== 1) throw new Error(`tag list ${key} has two old names`);
-  return olds[0];
-};
 
 /** A pool entry as a row: `w` and `pl` become `forms`. Every other key keeps its name and value. */
 export function entryToRow(e, pool) {
@@ -67,16 +61,6 @@ export function entryToRow(e, pool) {
   if (typeof rest.bt === "string") rest.bt = mapTag("biome", pool, rest.bt);
   return { forms, ...rest };
 }
-export function rowToEntry(row) {
-  // `setting` (milestone 5C) says which settings a word evokes; the old pools have no such field.
-  const { forms, setting: _setting, ...rest } = row;
-  const e = { w: forms.sg };
-  if (forms.pl !== undefined) e.pl = forms.pl;
-  if (typeof rest.rt === "string") rest.rt = unmapTag("region", rest.rt);
-  if (rest.bt !== undefined) rest.bt = unmapTag("biome", rest.bt);
-  return { ...e, ...rest };
-}
-const ROW_ONLY = ["id", "cat", "pool", "forms"];
 
 /**
  * Brief 8 §4.4 (M4D): directions are one concept with forms: "North" holds the adjective "Northern", which the `directionAdj` pool reads. The adjective rows fold into the
@@ -122,19 +106,3 @@ export function buildPoolWords() {
   return { rows: out, count, bySource, rowsBySource, pools, source };
 }
 
-/** The pools as `poolEntries` would see them, rebuilt from the rows: { name: { entries, cultureExtra? } }, with the pool names from `poolNames`. */
-export function poolsFromRows(rows, poolNames) {
-  // A direction's adjective form is the word of the `directionAdj` pool (§4.4).
-  rows = rows.flatMap((r) => (r.forms?.adj !== undefined && r.pool.includes("directionAdj") ? [{ ...r, forms: { sg: r.forms.sg }, pool: r.pool.filter((p) => p !== "directionAdj") }, { ...r, forms: { sg: r.forms.adj }, pool: ["directionAdj"] }] : [r]));
-  const lists = expand(rows.map((r) => ({ entry: rowToEntry(Object.fromEntries(Object.entries(r).filter(([k]) => !["id", "cat", "pool"].includes(k)))), owners: r.pool, group: "" })));
-  const out = {};
-  for (const name of poolNames) out[name] = { entries: lists.get(`${name}\u0001`) ?? [] };
-  for (const [k, list] of lists) {
-    const [owner] = k.split("\u0001");
-    if (!owner.includes("@")) continue;
-    const [pool, culture] = owner.split("@");
-    ((out[pool].cultureExtra ??= {}))[culture] = list;
-  }
-  return out;
-}
-void ROW_ONLY;

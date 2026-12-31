@@ -1,4 +1,6 @@
 // Brief §16: the sensitive gate for words. No sacred word in a Polynesian or Andean name, in any module and any era.
+// @ts-expect-error: a plain script
+import { dataFiles, dataPath } from "../scripts/tables/source/index.mjs";
 import "../src/lensRosterSources";
 import "../src/fill/batch";
 import "../src/places/sources";
@@ -136,6 +138,6 @@ test("fantasy is off: the tables hold no fantastic entry for these cultures", as
     for (const [k, v] of Object.entries(value)) walk(v, `${where}/${k}`, keyed || KEYS.includes(k));
   };
   const { readdirSync, readFileSync } = await import("node:fs");
-  for (const file of readdirSync("src/data").filter((f) => f.endsWith(".json"))) walk(JSON.parse(readFileSync(`src/data/${file}`, "utf8")), file, false);
+  for (const file of dataFiles().filter((f) => f.endsWith(".json"))) walk(JSON.parse(readFileSync(dataPath(file), "utf8")), file, false);
   assert.deepEqual(bad.slice(0, 15), [], `${bad.length} fantastic entries`);
 });

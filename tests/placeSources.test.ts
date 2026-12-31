@@ -203,7 +203,7 @@ test("delegated kinds ignore the shares and call their engine with the right opt
 
 // ── Where: settled ─────────────────────────────────────────────────────────
 
-import watersData from "../src/data/waters.json";
+import watersData from "../scripts/tables/source/waters.json";
 
 test("the settled column of the where multipliers: new's values except mood 1, per 3, sai 1.5", () => {
   const tables = { wilds: WILDS_DATA.where as Record<string, { home: number; new: number; settled?: number }>, waters: (watersData as unknown as { where: Record<string, { home: number; new: number; settled?: number }> }).where };

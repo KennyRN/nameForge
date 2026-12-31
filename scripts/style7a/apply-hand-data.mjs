@@ -1,9 +1,10 @@
 // The owner's retagging in the tables no generator writes (settlement-vocab.json) and the real names it takes out (real-places.json). Idempotent.
 import { readFileSync, writeFileSync } from "node:fs";
 import { REAL } from "./retag.mjs";
+import { dataPath } from "../tables/source/index.mjs";
 
 const edit = (file, change) => {
-  const url = new URL(`../../src/data/${file}`, import.meta.url);
+  const url = new URL(`../../${dataPath(file)}`, import.meta.url);
   const next = change(readFileSync(url, "utf8"));
   JSON.parse(next);
   writeFileSync(url, next);

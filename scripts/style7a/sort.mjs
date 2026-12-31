@@ -1,14 +1,14 @@
 // Style tables brief, batch 7a-1 Part C: writes the table of every fantastic entry and its style tags (scripts/style7a/tags.json and docs/style-7a.md), and the count of each
 // module's high-fantasy shapes, from the tags in src/data/. apply-tags.mjs puts the tags there, by the rules of rules.mjs.
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { animalEras, ANIMALS, ORDINARY, REAL } from "./retag.mjs";
 import { FOLKLORE_5A, FOLKLORE_5B, ORDINARY_ADDED } from "./folklore.mjs";
 import { ERAS, textOf } from "./rules.mjs";
 import { content72, progress72 } from "./progress.mjs";
 import { NEAR_COPIES } from "./content-land.mjs";
+import { dataFiles, dataPath } from "../tables/source/index.mjs";
 
-const DATA = new URL("../../src/data/", import.meta.url);
-const STYLES = Object.fromEntries(JSON.parse(readFileSync(new URL("lens.json", DATA), "utf8")).styles.map((s) => [s.key, s.eras]));
+const STYLES = Object.fromEntries(JSON.parse(readFileSync(new URL("../../src/data/lens.json", import.meta.url), "utf8")).styles.map((s) => [s.key, s.eras]));
 
 const rows = [];
 const walk = (o, file, path) => {
@@ -17,7 +17,7 @@ const walk = (o, file, path) => {
   if (Array.isArray(o.sty)) rows.push({ file, path, entry: o });
   for (const [k, v] of Object.entries(o)) walk(v, file, [...path, k]);
 };
-for (const f of readdirSync(DATA).filter((f) => f.endsWith(".json")).sort()) walk(JSON.parse(readFileSync(new URL(f, DATA), "utf8")), f, []);
+for (const f of dataFiles()) walk(JSON.parse(readFileSync(new URL(`../../${dataPath(f)}`, import.meta.url), "utf8")), f, []);
 
 const moduleOf = ({ file, path, entry }) => {
   if (typeof entry.module === "string") return entry.module;
@@ -44,7 +44,7 @@ const modules = [...new Set([...counts.keys()].map((k) => k.split("\t")[0]))].so
 const total = (s) => rows.filter((r) => r.entry.sty.includes(s)).length;
 
 // The recount: each module's high-fantasy shapes of the style's own (shared by every culture), and the fantastic shapes a culture has of its own (the 5c frames not counted).
-const read = (f) => JSON.parse(readFileSync(new URL(f, DATA), "utf8"));
+const read = (f) => JSON.parse(readFileSync(new URL(`../../${dataPath(f)}`, import.meta.url), "utf8"));
 const high = (list) => (list ?? []).filter((s) => s.sty?.includes("high-fantasy"));
 const shapeCounts = new Map();
 const shared = (module, list) => shapeCounts.set(module, { own: (shapeCounts.get(module)?.own ?? 0) + high(list).length });

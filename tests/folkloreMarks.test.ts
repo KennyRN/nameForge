@@ -3,8 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import NORTH5A from "../src/data/north5a.json";
-import NORTH5B from "../src/data/north5b.json";
+import NORTH5A from "../scripts/tables/source/north5a.json";
+import NORTH5B from "../scripts/tables/source/north5b.json";
 import { containsRealGroup, FICTION_NAMES, isRealGroup, isRealPlace } from "../src/realPlaces";
 import { animalEras, ANIMALS, ORDINARY, REAL } from "../scripts/style7a/retag.mjs";
 import { FOLKLORE_5A, FOLKLORE_5B } from "../scripts/style7a/folklore.mjs";

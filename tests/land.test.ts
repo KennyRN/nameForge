@@ -1,7 +1,7 @@
 // Land: biomes, Britain and terrains (Land brief §2, §13.1).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import biomeJson from "../src/data/biomes.json";
+import biomeJson from "../scripts/tables/source/biomes.json";
 import {
   availableTerrains,
   BIOMES,

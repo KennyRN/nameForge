@@ -22,7 +22,7 @@ import {
 import { STREET_DATA, breaksStreetWords, monumentNeighbours, streetBlockSet } from "../src/streets/engine";
 import { ROUTE_CULTURES, ROUTE_ERAS, routeNorm, type RouteEra } from "../src/routes/engine";
 import { mulberry32 } from "../src/markov";
-import monumentData from "../src/data/monument-names.json";
+import monumentData from "../scripts/tables/source/monument-names.json";
 import { BUILDING_DATA, BUILDING_KINDS } from "../src/buildings/engine";
 import { modulePresetContent, parseModulePreset, type MonumentPreset } from "../src/presets";
 import { readFileSync } from "node:fs";

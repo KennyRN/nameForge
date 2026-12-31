@@ -1,9 +1,10 @@
 // Single tables brief §18.5 (M3 step 3D): the borrowed British and colonial grammars. `place-shapes.json`, `colonial-shapes.json` and `name-words.json` build names from
 // categories, tiers, structures and contexts, so they stay grammars: `src/data/tables/grammars.json` holds them without their words (affix forms, colonial generics,
 // prefix forms, linking words: word rows, `grammarWords` below; the category words and the shape words were rows already) and without their reference-only text
-// (examples, senses, source elements: `scripts/tables/reference/`). The old files are rebuilt from the three parts by `oldFilesFromParts`, which the parity test runs.
+// (examples, senses, source elements: `scripts/tables/reference/`).
 import { readJson } from "../lib.mjs";
 import { catOfPool } from "../words/cats.mjs";
+import { dataPath } from "../source/index.mjs";
 
 /** The keys whose values are reference text only: no engine reads them (checked against src/placeShapes.ts, src/colonialShapes.ts and src/names/). */
 export const REFERENCE_KEYS = new Set(["sense", "sourceElements", "examples", "covers", "semanticForm", "frequency", "notes", "section"]);
@@ -28,28 +29,17 @@ export function stripReference(v) {
   }
   return { grammar: v, ref: undefined };
 }
-/** The inverse of `stripReference`. */
-export function putReference(g, r) {
-  if (r === undefined || r === null) return g;
-  if (Array.isArray(g)) return g.map((x, i) => putReference(x, r[i]));
-  if (g && typeof g === "object") {
-    const out = {};
-    for (const k of new Set([...Object.keys(g), ...Object.keys(r)])) out[k] = REFERENCE_KEYS.has(k) ? r[k] : putReference(g[k], r[k]);
-    return out;
-  }
-  return g;
-}
 
 const PARTS = {
   placeShapes: { file: "place-shapes", drop: [] },
   colonialShapes: { file: "colonial-shapes", drop: [] },
   nameWords: { file: "name-words", drop: ["categories", "colonialGenerics", "prefixForms", "prefixVariantForms", "linkingWords"] },
 };
-const oldFile = (name) => { const { $comment: _c, version: _v, ...rest } = readJson(`src/data/${PARTS[name].file}.json`); return rest; };
+const oldFile = (name) => { const { $comment: _c, version: _v, ...rest } = readJson(dataPath(`${PARTS[name].file}.json`)); return rest; };
 
 /**
  * Brief 8 §21.2: what each grammar category is filled from: a role of `names.json` (`{ role }`), or a word category of `tags.json` (`{ cat }`). A test checks that every category is linked.
- * The old files have no such field, so `oldFilesFromParts` and the loader leave it out again.
+ * The old files have no such field, so the loader leaves it out again.
  */
 export const FILLS = {
   placeShapes: {
@@ -102,7 +92,7 @@ export function buildGrammars() {
 const slotOf = (f) => (f.slotCategory !== undefined ? { slot: f.slotCategory } : {});
 /** What the rows hold, in the shape the old files hold it. */
 const oldWords = () => {
-  const p = readJson("src/data/place-shapes.json"), c = readJson("src/data/colonial-shapes.json"), w = readJson("src/data/name-words.json");
+  const p = readJson("scripts/tables/source/place-shapes.json"), c = readJson("scripts/tables/source/colonial-shapes.json"), w = readJson("scripts/tables/source/name-words.json");
   return {
     placeAffixForms: Object.fromEntries(p.affixes.map((a) => [a.id, a.forms])),
     colonialAffixForms: Object.fromEntries(Object.entries(c.affixTypes).map(([k, a]) => [k, a.forms])),
@@ -119,7 +109,7 @@ const oldWords = () => {
  */
 function genericParts() {
   const use = new Map();
-  for (const g of readJson("src/data/colonial-shapes.json").groups) for (const e of g.generics) {
+  for (const g of readJson("scripts/tables/source/colonial-shapes.json").groups) for (const e of g.generics) {
     const id = typeof e === "string" ? e : e.id;
     const parts = typeof e === "string" ? ["2", "2a"] : e.parts;
     use.set(id, new Set([...(use.get(id) ?? []), ...parts]));
@@ -144,39 +134,5 @@ export const grammarWords = {
     for (const w of o.linkingWords) rows.push({ cat: catOfPool("linkingWord"), forms: { sg: w }, pool: ["linkingWord"], src: "colonial", from });
     return rows;
   },
-  old: oldWords,
-  fromRows: (rows) => wordsFromRows(rows),
 };
-/** The old lists from the rows (the loader does the same in TypeScript). */
-export function wordsFromRows(rows) {
-  const out = { placeAffixForms: {}, colonialAffixForms: {}, colonialGenerics: {}, prefixForms: {}, prefixVariantForms: {}, linkingWords: [] };
-  for (const r of rows) {
-    if (!r.pool) continue;
-    const pool = r.pool[0];
-    if (pool.startsWith("affixForm/")) {
-      const [, which, id] = pool.split("/");
-      const f = { text: r.forms.sg, position: r.pos };
-      if (r.slot !== undefined) f.slotCategory = r.slot;
-      ((which === "place" ? out.placeAffixForms : out.colonialAffixForms)[id] ??= []).push(f);
-    } else if (pool.startsWith("colonialGeneric/")) (out.colonialGenerics[pool.slice(16)] ??= []).push(r.forms.sg);
-    else if (pool === "prefixForm") out.prefixForms[r.of] = r.forms.sg;
-    else if (pool === "prefixVariant") out.prefixVariantForms[r.of] = { variant: r.var, prefix: r.forms.sg };
-    else if (pool === "linkingWord") out.linkingWords.push(r.forms.sg);
-  }
-  return out;
-}
 
-/** The three old files rebuilt from `grammars.json`, the reference text, the word rows and the category words (for the parity test). */
-export function oldFilesFromParts(grammars, reference, rows, categories) {
-  const w = wordsFromRows(rows);
-  const place = putReference(grammars.placeShapes, reference.placeShapes);
-  place.affixes = place.affixes.map((a) => ({ ...a, forms: w.placeAffixForms[a.id] }));
-  const noFills = (g) => ({ ...g, categories: g.categories.map(({ fills: _f, ...c }) => c) });
-  Object.assign(place, noFills(place));
-  const colonial = noFills(putReference(grammars.colonialShapes, reference.colonialShapes));
-  colonial.affixTypes = Object.fromEntries(Object.entries(colonial.affixTypes).map(([k, a]) => [k, { ...a, forms: w.colonialAffixForms[k] }]));
-  const names = putReference(grammars.nameWords, reference.nameWords);
-  return { placeShapes: place, colonialShapes: colonial, nameWords: { categories, ...names, colonialGenerics: w.colonialGenerics, prefixForms: w.prefixForms, prefixVariantForms: w.prefixVariantForms, linkingWords: w.linkingWords } };
-}
-/** The three old files as they are, without `$comment` and `version`. */
-export const oldFiles = () => ({ placeShapes: oldFile("placeShapes"), colonialShapes: oldFile("colonialShapes"), nameWords: oldFile("nameWords") });

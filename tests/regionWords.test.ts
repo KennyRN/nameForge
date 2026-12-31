@@ -2,9 +2,9 @@
 // place modules) are drawn only for the british culture group and norse.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import wildsData from "../src/data/wilds.json";
-import watersData from "../src/data/waters.json";
-import placesData from "../src/data/places.json";
+import wildsData from "../scripts/tables/source/wilds.json";
+import watersData from "../scripts/tables/source/waters.json";
+import placesData from "../scripts/tables/source/places.json";
 import { readsBritishRegionWords } from "../src/lens";
 import { generateWildsNames } from "../src/wilds/engine";
 import { generateWatersNames } from "../src/waters/engine";

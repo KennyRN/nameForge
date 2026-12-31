@@ -1,7 +1,6 @@
 {
   "$comment": "Seas and coasts (docs/seas-and-coasts-brief.md). Words come from settlement-vocab.json through src/settlement/vocab.ts.",
   "version": 1,
-  "where": {"mood":{"home":0.1,"new":4,"settled":1},"false":{"home":0.2,"new":3,"settled":3},"sai":{"home":1,"new":2,"settled":1.5},"per":{"home":0.5,"new":2,"settled":3}},
   "regions": ["COR","WCY","SEA","EAN","WMM","WAL","EMD","NTH","SBL","SLO","SHH","NSI"],
   "regionTags": {
     "ness": {"COR":0.3,"WCY":0.5,"SEA":1,"EAN":2,"WMM":0.5,"WAL":0.3,"EMD":2,"NTH":2,"SBL":2,"SLO":1.5,"SHH":2,"NSI":3},
@@ -179,36 +178,6 @@
       "highland": 0.3
     }
   },
-  "cultureMult": {
-    "general": {"kenn":0,"euph":0,"cosmo":0},
-    "anglo-saxon": {"of":0.7,"dir":1.5,"ppl":1.5,"crt":1.5,"kenn":5,"euph":0,"cosmo":0,"sai":1.5},
-    "norse": {"of":0.5,"dir":2,"col":1.5,"god":1.5,"crt":1.5,"kenn":4,"euph":0,"cosmo":0},
-    "celtic": {"of":2,"per":1.5,"crt":1.5,"kenn":0.5,"euph":0,"cosmo":0,"sai":2},
-    "norman-british": {"of":1.2,"dir":1.5,"per":1.5,"god":0,"kenn":0,"euph":0,"cosmo":0,"sai":1.5},
-    "roman": {"of":2.5,"dir":1.5,"col":0.7,"ppl":3,"crt":0.5,"shp":0.5,"kenn":0,"euph":0,"cosmo":0},
-    "greek-byzantine": {"of":2,"ppl":1.5,"per":3,"god":2,"crt":0.7,"kenn":0,"euph":5,"cosmo":0},
-    "slavic": {"col":2,"ppl":2,"god":0,"kenn":0,"euph":0,"cosmo":0},
-    "steppe": {"of":0.7,"col":3,"per":0.5,"god":0,"kenn":0,"euph":0,"cosmo":0},
-    "arabic-persian": {"of":3,"col":1.5,"ppl":3,"god":0,"kenn":0,"euph":0,"cosmo":0},
-    "indian": {"of":1.5,"per":2,"kenn":0,"euph":0,"cosmo":5},
-    "chinese": {"of":0.3,"dir":3,"col":2,"ppl":0.5,"per":0.5,"god":0.5,"shp":2,"kenn":0,"euph":0,"cosmo":0},
-    "japanese": {"of":0.5,"dir":2,"col":1.5,"ppl":0.5,"per":0.5,"god":0.5,"shp":3,"kenn":0,"euph":0,"cosmo":0},
-    "korean": {"of":0.3,"dir":4,"col":1.5,"ppl":0.5,"per":0.5,"god":0.5,"kenn":0,"euph":0,"cosmo":0},
-    "egyptian": {"col":2,"ppl":0.5,"per":0.5,"god":3,"kenn":0,"euph":0,"cosmo":0},
-    "ethiopian": {"of":1.5,"col":2,"kenn":0,"euph":0,"cosmo":0},
-    "bantu": {"of":1.5,"god":1.5,"crt":2,"kenn":0,"euph":0,"cosmo":0},
-    "west-african": {"crt":1.5,"kenn":0,"euph":0,"cosmo":0},
-    "aztec": {"col":1.5,"per":0.5,"god":3,"kenn":0,"euph":0,"cosmo":0},
-    "maya": {"col":1.5,"per":0.5,"god":3,"kenn":0,"euph":0,"cosmo":0},
-    "polynesian": {"of":2,"per":1.5,"god":0,"crt":1.5,"kenn":0,"euph":0,"cosmo":0},
-    "andean": {"per":0.5,"god":0,"kenn":0,"euph":0,"cosmo":0}
-  },
-  "eraMult": {
-    "mood": {"AN":0.2,"MD":0.5,"EM":2,"ST":1.5,"MO":0.5,"NF":1,"IS":1},
-    "per": {"AN":0.5,"MD":0.7,"EM":1.5,"ST":2,"MO":1.5,"NF":1,"IS":1},
-    "maria": {"AN":1,"MD":1,"EM":1,"ST":1,"MO":1,"NF":6,"IS":6},
-    "ship": {"AN":0,"MD":0,"EM":0.5,"ST":2,"MO":2,"NF":1,"IS":1}
-  },
   "modules": {
     "seasLakes": {
       "any": "waters of any kind",
@@ -247,7 +216,6 @@
       ]
     }
   },
-  "kindMult": {"oceanHome":0.3,"lakeHome":1.5},
   "shapes": {
     "seasLakes": {
       "ocean": [

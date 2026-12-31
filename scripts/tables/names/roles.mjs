@@ -23,6 +23,3 @@ export function buildRoles() {
   for (const l of Object.keys(groupOf)) if (!labels[l]) throw new Error(`role "${l}" is not a label of fill.json`);
   return roles;
 }
-/** The labels of fill.json, as the parity test reads them. */
-export const oldRoleLabels = () => readJson("src/data/fill.json").labels;
-export const rolesToLabels = (roles) => Object.fromEntries(roles.map(({ key, group: _g, ...rest }) => [key, rest]));

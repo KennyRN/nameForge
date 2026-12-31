@@ -1,5 +1,7 @@
 // Shared lens brief §7.2 (M1): the lens is whole and every module's own roster, era, setting and style
 // value reads in lens terms. The data tables are walked, so a value the mappings miss fails here.
+// @ts-expect-error: a plain script
+import { dataFiles, dataPath } from "../scripts/tables/source/index.mjs";
 import { test } from "node:test";
 import { COVERAGE_ADAPTERS } from "../src/coverage";
 import { colonialCoverage } from "../src/names/coverage";
@@ -408,7 +410,7 @@ test("§4.3: the steampunk names are listed", () => {
 
 // ── Walking the data ────────────────────────────────────────────────────────
 
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 test("every culture key in any data table is one the lens knows", () => {
   const known = new Set<string>(Object.keys({ ...cultureMapping("shared"), ...cultureMapping("north"), ...cultureMapping("tribal"), ...cultureMapping("colonial"), ...cultureMapping("vehicle") }));
@@ -438,7 +440,7 @@ test("every culture key in any data table is one the lens knows", () => {
       walk(v, file, `${path}.${k}`);
     }
   };
-  for (const f of readdirSync("src/data").filter((n) => n.endsWith(".json") && n !== "lens.json")) walk(JSON.parse(readFileSync(`src/data/${f}`, "utf8")), f, "");
+  for (const f of dataFiles().filter((n) => n.endsWith(".json") && n !== "lens.json")) walk(JSON.parse(readFileSync(dataPath(f), "utf8")), f, "");
   assert.ok(seen.objects > 300, `the walk found the culture keys (${seen.objects})`);
   assert.deepEqual(unknown, []);
 });

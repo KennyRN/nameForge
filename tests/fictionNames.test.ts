@@ -1,7 +1,9 @@
 // Style tables brief §5.4 and §7: no fixed name or fill in the data is a famous invented race, place, ship, faction, planet or thing.
+// @ts-expect-error: a plain script
+import { dataFiles, dataPath } from "../scripts/tables/source/index.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { FICTION_NAMES } from "../src/realPlaces";
 
 const norm = (s: string): string => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[’]/g, "'").toLowerCase().trim().replace(/^the\s+/, "");
@@ -29,7 +31,7 @@ test("§5.4: no fixed name or fill, as a whole entry or as a phrase inside one, 
     } else if (Array.isArray(value)) value.forEach((v) => walk(v, where));
     else if (value && typeof value === "object") for (const [key, v] of Object.entries(value)) if (!NOT_NAMES.has(key)) walk(v, `${where}/${key}`);
   };
-  for (const file of readdirSync("src/data").filter((f) => f.endsWith(".json") && f !== "real-places.json")) walk(JSON.parse(readFileSync(`src/data/${file}`, "utf8")), file);
+  for (const file of dataFiles().filter((f) => f.endsWith(".json") && f !== "real-places.json")) walk(JSON.parse(readFileSync(dataPath(file), "utf8")), file);
   assert.ok(seen > 100000, `${seen} strings`);
   assert.deepEqual([...bad].slice(0, 20), [], `${bad.size} names from fiction`);
 });

@@ -8,7 +8,7 @@ import "../src/places/sources";
 import group from "../src/data/group-names.json";
 import bynames from "../src/data/bynames.json";
 import realms from "../src/data/realms.json";
-import vocab from "../src/data/settlement-vocab.json";
+import vocab from "../scripts/tables/source/settlement-vocab.json";
 import coverage from "../docs/coverage.json";
 import { generateGroupNames, groupSetting } from "../src/groups/engine";
 import { isMoreWorld, readFantastic, styleFor, worldIn } from "../src/styleLayer";

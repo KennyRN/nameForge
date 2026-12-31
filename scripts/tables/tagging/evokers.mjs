@@ -93,7 +93,7 @@ export function dialectCultures(word) {
 export function allCultures(file) {
   const lens = JSON.parse(readFileSync("src/data/lens.json", "utf8"));
   // The waters engine reads the settlement vocabulary's cultures (German is not one of them); the wild lands and places read the lens' own.
-  const sv = file === "waters" ? JSON.parse(readFileSync("src/data/settlement-vocab.json", "utf8")) : undefined;
+  const sv = file === "waters" ? JSON.parse(readFileSync("scripts/tables/source/settlement-vocab.json", "utf8")) : undefined;
   const vocab = sv ? new Set(sv.cultures.filter((c) => !(sv.moneyOnly ?? []).includes(c))) : undefined;
   // The route shapes name the cultures the routes engine reads; a key it has never seen would fail the culture-key test.
   const routeKeys = file === "routes" ? new Set(JSON.parse(readFileSync("src/data/tables/shapes.json", "utf8")).shapes.filter((r) => r.list === undefined && Object.keys(r.setting)[0] === "route").flatMap((r) => (r.c ?? []).map((c) => c.replace(/^!/, "")))) : undefined;

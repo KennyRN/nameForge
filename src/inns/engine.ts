@@ -256,7 +256,7 @@ const LIGHT_OR_GRIM = (t: readonly string[] | undefined) => !!t && (t.includes("
 const COLOURS = new Set([...groupListWords("colour", "FL").map(([w]) => w), "Black", "White", "Red", "Blue", "Green", "Golden", "Grey", "Silver", "Pied", "Copper"]);
 const BIRDS = new Set(groupListWords("bird", "FL").map(([w]) => w));
 
-/** Second-tier 6b, Part A: a core-depth culture's own sign lists (src/data/inn-signs.json); the others read the shared lists. */
+/** Second-tier 6b, Part A: a core-depth culture's own sign lists (scripts/tables/source/inn-signs.json); the others read the shared lists. */
 interface SignLists { creatures: string[]; objects: string[]; trades: string[]; colours: string[]; persons: string[]; descriptions: string[]; places: string[] }
 const OWN_SIGNS = (INN_SIGNS as unknown as { cultures: Record<string, SignLists> }).cultures;
 const ownSigns = (ctx: Ctx): SignLists | undefined => OWN_SIGNS[ctx.culture.key];

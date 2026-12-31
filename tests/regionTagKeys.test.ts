@@ -3,8 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { NORTH } from "../src/northData";
-import wilds from "../src/data/wilds.json";
-import waters from "../src/data/waters.json";
+import wilds from "../scripts/tables/source/wilds.json";
+import waters from "../scripts/tables/source/waters.json";
 
 test("no key in regionTagFor is also a base region tag", () => {
   const clashes: string[] = [];

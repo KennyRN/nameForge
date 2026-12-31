@@ -2,9 +2,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COVERAGE_ADAPTERS } from "../src/coverage";
-import coloniaData from "../src/data/colonial-shapes.json";
+import coloniaData from "../scripts/tables/source/colonial-shapes.json";
 import lensOffers from "../src/data/lens-offers.json";
-import placesData from "../src/data/places.json";
+import placesData from "../scripts/tables/source/places.json";
 import { classesOffered } from "../src/places/classes";
 import { drawFromSource, type KindSources } from "../src/places/sources";
 import { groupScale, groupsAtScale, kindScales, kindScalesAt, scaleForDraw } from "../src/places/space";

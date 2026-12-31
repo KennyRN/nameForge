@@ -60,7 +60,7 @@ edit("named-things.json", (j) => {
   }
 });
 
-const FILE = new URL("../../src/data/settlement-vocab.json", import.meta.url);
+const FILE = new URL("../../scripts/tables/source/settlement-vocab.json", import.meta.url);
 let text = readFileSync(FILE, "utf8");
 const SHARED = "Gazette|Courier|Herald|Chronicle|Post|Echo|Clarion|Sentinel|Observer|Advertiser|Intelligencer|Argus|Messenger|Register|Bulletin|Mercury".split("|");
 const line = (e) => JSON.stringify(e).replace(/":/g, '": ').replace(/,"/g, ', "');

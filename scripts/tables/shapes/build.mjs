@@ -1,6 +1,6 @@
 // Single tables brief §3 (M1): every place shape of the focused modules in one table. A shape stored once per culture becomes one row with a `c` list.
 // Each row is tagged with its origin module's setting alone, at weight 1, and with its kind as a feature (§3.2).
-import { collapse, expand, ids, readJson, slug, stable } from "../lib.mjs";
+import { collapse, ids, readJson, slug } from "../lib.mjs";
 import { buildRegions } from "../regions/build.mjs";
 
 /** The setting each module's shapes fit, and the old region view its tags belong to. */
@@ -18,7 +18,7 @@ export const LOOKUP_SETS = [["celtic", "welsh", "scottish", "irish", "cornish"],
 
 /** The sources: a base list per module and kind, and a flat culture list. `from` names the old file or section. */
 export function oldShapeLists() {
-  const W = readJson("src/data/wilds.json"), T = readJson("src/data/waters.json"), P = readJson("src/data/places.json"), R = readJson("src/data/route-names.json"), N = readJson("src/data/north5a.json");
+  const W = readJson("scripts/tables/source/wilds.json"), T = readJson("scripts/tables/source/waters.json"), P = readJson("scripts/tables/source/places.json"), R = readJson("scripts/tables/source/route-names.json"), N = readJson("scripts/tables/source/north5a.json");
   const lists = [];
   // The entries in the order the old files list them (a culture list interleaves cultures), for the build.
   const stream = [];
@@ -64,7 +64,6 @@ function keyMaps() {
 /** §20.3 (milestone 5A): the sizes of a place shape are size names, as the settlement rows hold them (the old files wrote a string of codes). */
 export const SIZE_NAMES = { h: "hamlet", v: "village", t: "town", c: "city", g: "great" };
 const sizesOf = (codes) => [...codes].map((c) => { if (!SIZE_NAMES[c]) throw new Error(`unknown size code ${c}`); return SIZE_NAMES[c]; });
-const codesOf = (names) => names.map((n) => Object.keys(SIZE_NAMES).find((c) => SIZE_NAMES[c] === n)).join("");
 
 /** A culture list's entries lose `culture` (the row's `c` names it); a route shape's `r` is its region tag (`rt`). Both module and kind are in the row's setting and feature. */
 function toRow(list, entry, maps) {
@@ -78,17 +77,6 @@ function toRow(list, entry, maps) {
   if (typeof e.bt === "string") e.bt = maps.fwd("biome", view, e.bt);
   if (typeof e.sz === "string") e.sz = sizesOf(e.sz);
   return e;
-}
-function toOld(list, e, maps) {
-  const view = VIEW_OF_MODULE(list.module);
-  const out = { ...e };
-  if (list.module === "routeNames") {
-    if (typeof out.rt === "string") { out.r = maps.rev("region", "routes", out.rt); delete out.rt; }
-    if (out.rw && typeof out.rw === "object" && typeof out.rw.r === "string") out.rw = { ...out.rw, r: maps.rev("region", "routes", out.rw.r) };
-  } else if (typeof out.rt === "string") out.rt = maps.rev("region", view, out.rt);
-  if (typeof out.bt === "string") out.bt = maps.rev("biome", view, out.bt);
-  if (Array.isArray(out.sz)) out.sz = codesOf(out.sz);
-  return out;
 }
 
 export function buildShapes() {
@@ -129,38 +117,5 @@ export function buildShapes() {
 
 /** A source whose entries are per culture (a `culture` key in the old list; a `c` list in the table). */
 export const isCultureFrom = (from) => from.endsWith("cultureShapes") || from.startsWith("north5a/");
-/** Which of the old culture lists carried `module`; the route lists carried only `kind`. */
-const HAD_MODULE = (from) => isCultureFrom(from) && !from.startsWith("routes/") && !from.endsWith("/routes");
 
-/** The old lists rebuilt from the rows, by `from|module|kind|owner` (owner "" for a base list). */
-export function listsFromRows(rows) {
-  const maps = keyMaps();
-  // The rows written for the extras link (milestone 5C) and for a place's contents (milestone 6) have no old list.
-  const items = rows.filter((r) => r.list === undefined && !r.onlyWith && !r.in).map((r) => {
-    const setting = Object.keys(r.setting)[0];
-    const l = { from: r.from, module: SETTING_MODULE[setting], kind: r.feature[0] };
-    const entry = { ...r };
-    for (const k of ["id", "feature", "setting", "src", "from", "base"]) delete entry[k];
-    let owners = [""];
-    if (isCultureFrom(r.from)) { owners = entry.c; delete entry.c; }
-    return { l, entry, owners };
-  });
-  const lists = expand(items.map(({ l, entry, owners }) => ({ entry: { l, entry }, owners, group: `${l.from}|${l.module}|${l.kind}` })));
-  const out = new Map();
-  for (const [k, list] of lists) {
-    const [owner, group] = k.split("\u0001");
-    out.set(`${group}|${owner}`, list.map(({ l, entry }) => {
-      const e = toOld(l, entry, maps);
-      if (isCultureFrom(l.from)) { e.culture = owner; e.kind = l.kind; if (HAD_MODULE(l.from)) e.module = l.module; }
-      return e;
-    }));
-  }
-  return out;
-}
 
-/** The same map from the old lists. */
-export function oldListMap() {
-  const out = new Map();
-  for (const l of oldShapeLists()) out.set(`${l.from}|${l.module}|${l.kind}|${l.owner}`, l.entries);
-  return out;
-}

@@ -1,12 +1,12 @@
 // Batch 7a-1 Part C: puts the sorting table's style tags into the data: every `"h": true` becomes `"sty": [...]`, by the rules of rules.mjs. Edited as text, so each file keeps
 // its layout. Idempotent; the generators that write these files run it last.
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { sort } from "./rules.mjs";
+import { dataFiles, dataPath } from "../tables/source/index.mjs";
 
-const DATA = new URL("../../src/data/", import.meta.url);
 let total = 0;
-for (const f of readdirSync(DATA).filter((f) => f.endsWith(".json")).sort()) {
-  const url = new URL(f, DATA);
+for (const f of dataFiles()) {
+  const url = new URL(`../../${dataPath(f)}`, import.meta.url);
   const text = readFileSync(url, "utf8");
   const found = [];
   const walk = (o) => {

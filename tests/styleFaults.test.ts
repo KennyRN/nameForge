@@ -1,11 +1,13 @@
 // Batch 7a-2, owner's correction after group 1: the shared style lists are culture-neutral, three faults of the layer stay out, no style word crowds a culture's names, and every word
 // high fantasy prints is an English dictionary word or its English sense. Run over the 15 land and sea modules and the four urban ones and the seven group ones the three vehicle ones the three byname ones, realms and the eight of group 4 (batch 7a-2), every culture they offer, seeds 1 to 10.
+// @ts-expect-error: a plain script
+import { dataFiles, dataPath } from "../scripts/tables/source/index.mjs";
 import "../src/lensRosterSources";
 import "../src/fill/batch";
 import "../src/places/sources";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { probeOfferedCultures, probeSpecs } from "./fixtures/lensOffersProbe";
 import { creatureWord, creaturesFor, CREATURE_CULTURES } from "../src/creatures";
 import { ENGLISH_LAND, isBritish, NOT_BRITISH_ANIMALS, PHRASE_AFTER_PREPOSITION, UNFINISHED_FILL, vesselStyleWords } from "../src/styleFaults";
@@ -48,7 +50,7 @@ test("the shared high-fantasy entries carry no English folklore being and no Eng
     }
     for (const [k, v] of Object.entries(e)) walk(v, file, [...path, k]);
   };
-  for (const f of readdirSync("src/data").filter((f) => f.endsWith(".json") && f !== "north5a.json" && f !== "north5b.json" && f !== "north5c.json" && f !== "north5d.json" && !f.startsWith("tier6") && f !== "real-places.json")) walk(JSON.parse(readFileSync(`src/data/${f}`, "utf8")), f, []);
+  for (const f of dataFiles().filter((f) => f.endsWith(".json") && f !== "north5a.json" && f !== "north5b.json" && f !== "north5c.json" && f !== "north5d.json" && !f.startsWith("tier6") && f !== "real-places.json")) walk(JSON.parse(readFileSync(dataPath(f), "utf8")), f, []);
   // "Copse" and "heath" are ordinary English; the two older entries below say "copse" and are not on the list.
   assert.deepEqual(bad.slice(0, 15), [], `${bad.length}`);
 });

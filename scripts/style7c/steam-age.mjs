@@ -2,10 +2,11 @@
 // objects in place, so the files keep their layout. Run: node scripts/style7c/steam-age.mjs. Idempotent.
 import { readFileSync, writeFileSync } from "node:fs";
 import { span } from "../style7a/insert.mjs";
+import { dataPath } from "../tables/source/index.mjs";
 
 /** Rewrites the value at each path, in the layout (one line or many) the value had. */
 function rewrite(file, changes) {
-  const url = new URL(`../../src/data/${file}`, import.meta.url);
+  const url = new URL(`../../${dataPath(file)}`, import.meta.url);
   let text = readFileSync(url, "utf8");
   let changed = 0;
   for (const [path, change] of changes(JSON.parse(text))) {

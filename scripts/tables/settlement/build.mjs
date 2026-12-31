@@ -2,9 +2,10 @@
 // settlement part of north5b.json. A template with its size codes ("Saint {saint}": "hvtcg") is a shape row with `sz`; a template with a weight is a shape row
 // with `w`; a word with size codes (a generic or an affix) is a word row with `sz`; a list word is a word row. `list` is the place of each in its old file
 // ("tier6a:settlement.sizes.french.eras.medieval"), and rows follow the old key order. What remains of each file (the cultures' labels and guides, the era maps,
-// the Markov corpora, the labels) is module configuration (§18.2), kept in config-urban.json with each extracted list left as a null.
+// the Markov corpora, the labels) is module configuration (§18.2), kept in module-config.json with each extracted list left as a null.
 import { ids, readJson, slug } from "../lib.mjs";
 import { LIST_KIND_CAT } from "../words/cats.mjs";
+import { dataPath } from "../source/index.mjs";
 
 export const SETTLEMENT_FILES = ["tier6a", "tier6b", "tier6c", "tier6d", "settlement-names", "world-place-names", "north5b", "inn-signs"];
 /** The size codes of a template or a word, and the tags they stand for (§18.4). */
@@ -17,7 +18,6 @@ export function wordOf(s) {
   const i = t.indexOf("|");
   return { forms: i < 0 ? { sg: t } : { sg: t.slice(0, i), pl: t.slice(i + 1) }, nf };
 }
-export const rawOf = (r) => `${r.forms.sg}${r.forms.pl !== undefined ? `|${r.forms.pl}` : ""}${r.nf ? "~" : ""}`;
 /** The word categories of the old list kinds (as the world lists were converted in milestone 1). */
 // Brief 8 §23.2 (M4): the world lists of people are person categories (and the lists of peoples, gods and holy things their own), so the people and holy dials see them.
 const LIST_CAT = { person: "person", emperor: "person", founder: "person", king: "person", lord: "person", monarch: "person", pharaoh: "person", surname: "person", prince: "person", sage: "person", raja: "person", tribe: "folk", people: "folk", ggod: "deity", holyname: "holy", spirit: "holy", colours: "colour", creatures: "creature", descriptions: "quality", objects: "object", persons: "person", places: "place", trades: "trade", domestic: "livestock", wild: "beast", bird: "bird", tree: "tree", plant: "flora", adj: "quality", colour: "colour", size: "quality", animal: "beast", name: "person", god: "deity", holy: "sacred", church: "built generic", water: "water generic", hill: "land generic", field: "land generic", castle: "built generic", craft: "trade", town: "built generic", river: "water generic", valley: "land generic", farm: "built generic", spring: "water generic", chapel: "built generic", mine: "built generic", mead: "land generic", saint: "holy", fort: "built generic", han: "built generic", bazaar: "built generic", mosque: "built generic", baths: "built generic", pasture: "land generic", steppe: "land generic", spec: "word", gen: "generic" };
@@ -73,7 +73,7 @@ export function buildSettlement() {
   const nextId = ids();
   const shapes = [], words = [], skeletons = {};
   for (const file of SETTLEMENT_FILES) {
-    const json = readJson(`src/data/${file}.json`);
+    const json = readJson(dataPath(`${file}.json`));
     let skeleton;
     let found;
     if (file === "north5b") {
@@ -105,23 +105,3 @@ export function buildSettlement() {
   return { shapes, words, skeletons };
 }
 
-const CODE_OF = Object.fromEntries(Object.entries(SIZE_CODE).map(([k, v]) => [v, k]));
-/** The old lists rebuilt from the rows: { list: array or object }. */
-export function listsFromSettlementRows(shapeRows, wordRows) {
-  const out = new Map();
-  const push = (list, item, key, code) => {
-    if (code !== undefined) { if (!out.has(list)) out.set(list, {}); out.get(list)[key] = code; } else { if (!out.has(list)) out.set(list, []); out.get(list).push(item); }
-  };
-  for (const r of shapeRows) if (r.list !== undefined && (r.src === "settlement" || r.src === "world")) r.sz ? push(r.list, null, r.p, r.sz.map((s) => CODE_OF[s]).join("")) : push(r.list, [r.p, r.w]);
-  for (const r of wordRows) if (r.list !== undefined) r.sz ? push(r.list, null, r.forms.sg, r.sz.map((s) => CODE_OF[s]).join("")) : push(r.list, rawOf(r));
-  return out;
-}
-export function oldSettlementLists() {
-  const out = new Map();
-  for (const file of SETTLEMENT_FILES) {
-    const json = readJson(`src/data/${file}.json`);
-    const { found } = strip(file, file === "north5b" ? { settlement: json.settlement } : json);
-    for (const { path, entries } of found) out.set(`${file}:${path.join(".")}`, entries);
-  }
-  return out;
-}

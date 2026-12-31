@@ -1,4 +1,4 @@
-// Northern Europe tables brief, batch 5a: the batch's own data (src/data/north5a.json, written by
+// Northern Europe tables brief, batch 5a: the batch's own data (scripts/tables/source/north5a.json, written by
 // scripts/make-north5a.mjs) and the merges the engines and coverage adapters share. No Obsidian imports.
 
 import lensData from "./data/lens.json";

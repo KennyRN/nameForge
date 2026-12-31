@@ -1,5 +1,6 @@
 // Batch 7a-2: adds entries to a JSON data file as text, one line each, so the file keeps its layout. Idempotent: an entry already in its array (by `p` or `w`) is left alone.
 import { readFileSync, writeFileSync } from "node:fs";
+import { dataPath } from "../tables/source/index.mjs";
 
 /** The offsets of the opening and closing brackets of the array or object at `path`. */
 export function span(text, path) {
@@ -36,7 +37,7 @@ const closing = (text, path) => span(text, path)[1];
 const line = (e) => JSON.stringify(e).replace(/":/g, '": ').replace(/,"/g, ', "');
 
 export function edit(file, change) {
-  const url = new URL(`../../src/data/${file}`, import.meta.url);
+  const url = new URL(`../../${dataPath(file)}`, import.meta.url);
   let text = readFileSync(url, "utf8");
   let added = 0;
   const insert = (path, lines) => {
